@@ -549,6 +549,20 @@ def release(job, review=False, ctx=None, today=None, handoff_at=None, question=N
         warn("registry not available ({}); nothing released".format(ex))
         return (1 if handoff_at is not None else EXIT_GO), "{}: edit cap unavailable.".format(job)
     msg = ["{}: slot released{}.".format(job, " (with Dan)" if review else " (finished)")]
+    if review and not os.environ.get("EDITCAP_DIR"):
+        try:
+            shared_dir = str(Path(__file__).resolve().parent.parent)
+            if shared_dir not in sys.path:
+                sys.path.insert(0, shared_dir)
+            import notify_review
+            notify_review.notify_review(
+                job,
+                title=(e.get("title") if isinstance(e, dict) else "") or "",
+                url=link or "",
+                note=question or "",
+            )
+        except Exception:
+            pass
     if rq.get(job, {}).get("live"):
         msg.append("Note: {} still has {} step(s) in the render queue; they count as a slot until they finish."
                    .format(job, rq[job]["live"]))

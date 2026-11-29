@@ -1,3 +1,7 @@
+## Always notify Dan when a video is ready for review (Dan, 2026-11-29)
+
+Standing rule for Claude, Codex and Antigravity. Whenever a video cut or reviewable round is ready for Dan's review, notify him right away in chat AND via an M6 macOS notification (`python3 .claude/skills/_shared/notify_review.py`, also fired automatically by `queue.py set <ID> delivered|draft_review` and `editcap.py release <ID> --review`). Any chat that launches a background or M2 edit monitors it so Dan gets alerted in chat the moment the review page is live. Full rule: AGENTS.md, same heading. Memory: `notify-when-video-ready-for-review`.
+
 ## Never start a handoff yourself (Dan, 2026-11-29)
 
 Dan: "Never start handoffs yourself by default going forward." "Only if I authorize." Write the handoff, give the ready-to-paste starter prompt and recommended model, and wait. Start it only when Dan says to, or asked for it in the same request. This covers new sessions, background CLI launches, scheduled auto-starts and automatic fresh-task video rounds, and overrides older auto-start wording. Continuing your own task in the same chat is not a handoff. Memory: `never-start-handoffs-yourself`.
@@ -106,7 +110,7 @@ The `task-wrapup` mod (`~/.claude/mods/task-wrapup`, on for every session on thi
 
 At most 4 steps. Video edit: the first step is the review page link; setup task: the thumbnail choices. A handoff step says fire now or after review, with its starter prompt above the boxes. Nothing to do: the only step is "Nothing. This is done." Skip the boxes only for a quick question-and-answer reply. Dan: *"make all tasks going forward use that modification."*
 
-**Enforcement (2026-10-16):** the prompt rule alone was skipped in long or older sessions, so a Stop hook (`~/.claude/hooks/wrapup-check.py`, registered in `~/.claude/settings.json`) now sends Claude back to add the boxes when a turn that used tools ends without them. Takes effect in sessions opened after this date.
+**Enforcement (2026-10-16; Antigravity 2026-11-29):** the prompt rule alone was skipped in long or older sessions, so a Stop hook (`~/.claude/hooks/wrapup-check.py`, registered in `~/.claude/settings.json`) now sends Claude back to add the boxes when a turn that used tools ends without them. Antigravity runs the exact same rule and Stop hook via `~/.gemini/config/plugins/task-wrapup/` on both M6 and M2 (plus `GEMINI.md`). Takes effect in sessions opened after this date.
 
 ## Suggested-task chips: plain language only (Dan, 2026-10-16)
 

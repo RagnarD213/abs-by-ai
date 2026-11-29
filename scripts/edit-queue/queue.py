@@ -289,6 +289,22 @@ def run(args):
         print("Claude sessions also mirror it to the artifact db (write_db set):")
         print(json.dumps(export([j])[0]))
         sync_review_handoff(j)
+        if args.state in REVIEW_STATES and not os.environ.get("EDIT_QUEUE_DIR"):
+            try:
+                sys.path.insert(0, str(Path(ROOT) / ".claude/skills/_shared"))
+                import notify_review
+                notify_review.notify_review(
+                    j["id"],
+                    title=j.get("title") or "",
+                    url=j.get("review_url") or "",
+                    note=j.get("review_question") or "",
+                )
+            except Exception:
+                pass
+            finally:
+                shared_dir = str(Path(ROOT) / ".claude/skills/_shared")
+                if shared_dir in sys.path:
+                    sys.path.remove(shared_dir)
     elif args.cmd == "add":
         new = json.load(open(args.json_file))
         new = new if isinstance(new, list) else [new]

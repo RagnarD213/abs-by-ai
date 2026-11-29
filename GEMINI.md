@@ -48,9 +48,38 @@ Whenever Dan corrects you, gives a new preference or rule, approves a standard, 
 
 ---
 
-## 4. Core Guardrails (Always Active)
+## 4. End-of-Task Wrap-Up (Exact Copy of Claude & Codex, Dan's Preference)
 
-- **Plain-English communication:** Dan is a non-technical founder. Explain actions and results simply, in a direct, businesslike tone. Put numbered action items at the bottom when Dan has decisions or next steps.
+Installed globally on both Macs at `~/.gemini/config/plugins/task-wrapup/` (rule + `Stop` hook `wrapup_check.py`) and repeated here for any session without global plugins.
+
+Whenever a reply finishes a task, finishes a work phase, or stops to wait for Dan (a review, a pick, an approval), end it with exactly these two blockquote boxes, last thing in the message, with nothing after them. Skip them only for a quick question-and-answer reply with no task.
+
+> **What was done**
+> One to three short sentences in plain language a non-technical person understands: what actually happened and whether the requested work is finished, partly done, not built yet, blocked or waiting. No file paths, no jargon. Never imply an unverified step is complete.
+
+> **Your next steps**
+> 1. Each thing Dan must do, as a command starting with a verb, with the clickable link or location he needs (review page URL, thumbnail page, Google Doc, Drive folder).
+> 2. Say plainly whether Dan has reviewed it yet, e.g. "Review the cut (not reviewed yet): <link>".
+
+Rules:
+- At most 4 short numbered steps. If Dan has nothing to do, the only step is: `Nothing. This is done.`
+- `Your next steps` may only contain what the AI truly cannot do: payment or password entry, Dan's review or approval, irreversible or over-budget actions, or a taste decision with no sensible default. Do everything else yourself first.
+- For video work, distinguish rendered, checked, awaiting Dan's review, approved, uploaded and scheduled; mention only relevant stages and claim each only when verified. A rendered preview is not approval or publication. Put the review page link first for an edit, or thumbnail choices first for setup; say whether Dan has reviewed them and exactly what to check or choose. For a few revisions, give timestamps/watch ranges so he need not rewatch everything. If no review link exists, give the available file/location and state what is missing. State any blocker and who must act.
+- If a handoff exists, a step says whether to start it now or only after Dan's review, with its starter prompt above the boxes.
+- Keep the wrap-up brief, with supporting technical detail above it. Do not use em dashes in the wrap-up.
+
+---
+
+## 5. Always Notify Dan When a Video Is Ready for Review (Dan, 2026-11-29)
+
+- Whenever a video edit, cut, or reviewable round is ready for Dan's review, actively notify him right away: post the review link and wrap-up in chat AND send a macOS desktop notification on his M6 (`python3 .claude/skills/_shared/notify_review.py <JOB> --title "<Title>" --url "<Review URL>"`). `queue.py set <ID> delivered|draft_review` and `editcap.py release <ID> --review` also fire this alert automatically on the M6 (including over SSH from the M2).
+- When a chat launches a video edit in the background or remotely on the M2 (for example via `ssh m2 ...`), do not leave it silent after starting: set a recurring check (`schedule`) or background monitor so the chat itself wakes up and notifies Dan as soon as the review page is live.
+
+---
+
+## 6. Core Guardrails (Always Active)
+
+- **Plain-English communication:** Dan is a non-technical founder. Explain actions and results simply, in a direct, businesslike tone, and end every task turn with the two wrap-up boxes above.
 - **Protect Claude and Codex (`protect-codex-and-other-ais`):** Before any machine-level path, symlink, config, or hook change, verify it does not break Claude Code or Codex. Never turn on Codex fast mode (`service_tier="priority"`) without asking Dan first.
 - **Safe git pushes only:** From the main project folder, commit and push ONLY with `scripts/git/safe-push.sh -m "<message>" -- <your files>`. Never run `git pull --rebase`, `git stash`, or `git add -A` here.
 - **No secrets or private media in git:** Never commit personal photos, videos, credentials, or private docs to this public repository.

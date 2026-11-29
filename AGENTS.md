@@ -1,3 +1,7 @@
+## Always notify Dan when a video is ready for review (Dan, 2026-11-29)
+
+Standing rule for Claude, Codex and Antigravity. Whenever any video edit, cut or reviewable round is ready for Dan's review, actively notify him right away: post the review link and two-box wrap-up in chat AND send a macOS notification on his M6 via `python3 .claude/skills/_shared/notify_review.py <JOB> --title "<Title>" --url "<Review URL>"` (also fired automatically by `queue.py set <ID> delivered|draft_review` and `editcap.py release <ID> --review`, including over SSH from the M2). When a chat launches a video edit in the background or remotely on the M2 (for example via SSH), do not leave it silent: monitor or schedule a wake-up check so the chat itself alerts Dan as soon as the review page is live. Memory: `notify-when-video-ready-for-review`.
+
 ## Never start a handoff yourself (Dan, 2026-11-29)
 
 Dan: "Never start handoffs yourself by default going forward." "Only if I authorize." Write the handoff, give the ready-to-paste starter prompt and recommended model, and wait. Start it only when Dan says to, or asked for it in the same request. This covers new sessions, background CLI launches, scheduled auto-starts and automatic fresh-task video rounds, and overrides older auto-start wording. Continuing your own task in the same chat is not a handoff. Memory: `never-start-handoffs-yourself`.
