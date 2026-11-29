@@ -3,9 +3,9 @@ name: ad-setup
 description: Take a FINISHED ad video (usually an editor's HD final shared as a Google Drive link) all the way to running — file it in the project folder, upload it to YouTube unlisted with a description, chapters, tags, the AI-content disclosure and a clean thumbnail, then add it to the Google Ads Demand Gen conversion campaign (one ad group per landing page, its own audience, compliant copy) and record the ids. Use whenever Dan says an ad is "complete", "final", "approved", sends an HD link and asks to "upload it", "set it up", "add it to the campaign", "put it in Google Ads", or adds a new version (a vertical) of an ad already running — even if he doesn't say "/ad-setup". Reviewing a cut is /revisions; filing alone is /editor-deliveries; thumbnails alone are /youtube-packaging.
 ---
 
-## Setup owner (Dan, 2026-11-07)
+## Setup handoff (Dan, 2026-11-29)
 
-Codex owns the complete setup for videos edited by either Claude or Codex, including images and setup files. Claude is used only when Dan explicitly requests it, for example because his Codex allowance is low; never switch automatically or infer the exception. This overrides older one-Claude handoffs and executor recommendations below. Reuse the existing setup package and preserve approvals, cover picks and publishing rules.
+Claude and Codex write video setup handoffs for Gemini in the official Antigravity app. Give Dan the starter prompt and let him start the session himself. Read the current [setup routing and blind thumbnail rules](../_shared/VIDEO-RULES.md#video-setup-handoffs-go-to-gemini-in-antigravity-dan-2026-11-29) before handing off or carrying out explicitly assigned setup. Reuse existing work and preserve approvals, cover picks and category-specific publishing rules.
 
 Read `_shared/VIDEO-RULES.md` first.
 
@@ -106,7 +106,7 @@ of creative corrections. Dan then decides whether the changed HD itself is the n
 `--allow-window MM:SS-MM:SS` is only for a different task: verifying a known, explicitly approved revision between two
 versions. Never use allowed windows to make a non-identical HD export pass this resolution-only identity check.
 
-> **Current thumbnail mix (Dan, 2026-10-25):** Follow the shared five-choice rule: two distinct AI Dan concepts, one real pool OR studio photo, and two history-guided Codex choices. The historical clean-thumbnail recipe below does not replace this mix or actual pick approval.
+> **Current thumbnail mix (Dan, 2026-11-29):** Show the shared blind eight-option review with five Codex designs and three native Antigravity designs. Wait for Dan’s pick before upload. Use the older clean-thumbnail recipe as an asset reference.
 
 ## 2. Title and tags
 
@@ -139,7 +139,7 @@ Never the word "trick" (Dan's rule), never a result promise in the first two lin
 
 ## 4. Thumbnail choices, then the approved selection
 
-Use the 2026-10-25 five-choice mix in `_shared/VIDEO-RULES.md`: two distinct AI Dan concepts, one real pool OR studio photo, and two history-guided Codex choices. Show the five and wait for Dan's pick; generate with Codex on the subscription. The older clean-look recipe below is an optional asset reference for the real-photo choice, not a requirement to build two studio backgrounds or install a choice before approval.
+Use the blind eight-option mix in `_shared/VIDEO-RULES.md`. Show all eight together and wait for Dan's pick. The older clean-look recipe below is an optional asset reference for the real-photo choice.
 
 ```bash
 python3 .claude/skills/ad-setup/ruler.py studio-gray-87 studio-white-57 --out /tmp/ruler.jpg   # then LOOK at it

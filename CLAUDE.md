@@ -72,11 +72,10 @@ Applies to both Claude and Codex, including exercise demos, editing, marketing a
 - Fallback stays within existing task/session spending limits. State the estimate, track actual spend and explain the fallback; ask only if the applicable authorization or cap does not cover it. No subscription upgrades or credit purchases are implied.
 - This supersedes older Codex-only image routing, paid-1080p-first exercise recipes and rush-only API routing in skills, memory and unexecuted handoffs. Preserve required quality gates, source-blind reviews, real-photo pixels and existing approved assets. It does not change the live app's generation for visitors or narration/audio providers.
 
-## Setup owner: Codex by default (Dan, 2026-11-07)
+## Video setup handoffs go to Gemini in Antigravity (Dan, 2026-11-29)
 
-- **Codex handles setup for both Claude-edited and Codex-edited videos**, including covers/thumbnails, setup files, backups, metadata, uploads and verified scheduling or shared waitlist placement. Keep images and setup with one Codex owner to avoid unnecessary AI coordination.
-- **Claude handles setup only when Dan explicitly requests it**, for example when his Codex allowance is low. Do not infer the exception, ask routinely, or switch automatically because of usage. Unless Dan requests Claude, use Codex.
-- This supersedes the October 1 one-Claude-setup rule, older setup routing and unexecuted handoff model/owner recommendations. Reuse an existing setup package; do not duplicate active work or interrupt another owner. Preserve required cover picks, existing approvals and category-specific publishing rules.
+Claude and Codex write one setup handoff and ready-to-paste starter prompt for Gemini in the official Antigravity app for every finalized video. This covers organic long-form, Shorts/Reels, paid ads, websites, VSLs and checkout upsells. Dan starts the app session himself. Follow the setup ownership, device access and blind thumbnail rules in [AGENTS.md](AGENTS.md). This supersedes the November 7 Codex setup-owner rule. Preserve existing approvals and active setup work.
+
 
 ## Meeting hours (Dan, 2026-11-06)
 

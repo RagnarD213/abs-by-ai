@@ -120,7 +120,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Ads and marketing](hub-ads.md): Ads rules and research: never organic, all-campaign engagement ads, Ads API, proven direct response, VSL, cart teardown, funnels
 - [App and site internals](hub-app.md): The product: trainer, nutritionist, Sleep Coach, native apps, Stripe, Railway, email, SixPackAbs site, deploy traps
 
-- [Setup owner](setup-owner-codex.md): 11-07: Codex does setup for both editors; Claude only when Dan explicitly asks
+- [Video setup handoffs](video-setup-handoffs-antigravity.md): 11-29: Claude and Codex write them for Gemini in the official Antigravity app. Dan starts the session.
 - [Ads: no drug terms in metadata](ads-no-drug-terms-in-metadata.md): 11-18 advertised videos never show Zepbound/GLP-1/needle/vial in title, description, thumbnail, ad text; neutral title until ads end
 - [Private video off the site](private-video-comes-off-the-site.md): 11-18 video made private/unlisted/deleted = its sixpackabs.com page to draft same day, verify home page + /videos/
 - [Real demos + down-arrow CTA](real-demos-and-down-arrow-cta.md): 11-19 exercise demos in any video = real B-roll (gym + home); funnel video CTA = "Click the button below" + down arrows, no in-video button

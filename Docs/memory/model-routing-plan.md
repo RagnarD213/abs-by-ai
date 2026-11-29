@@ -14,7 +14,7 @@ metadata:
 
 **Fable 5.2, 2026-11-09:** supersedes the Fable 5.1 lines below for hard coding, risky-code review and a 3-round video-reviewer trial; see AGENTS.md Model routing and [[fable-5-2-release]]. Editorial work stays on Opus.
 
-**Setup ownership, November 7, 2026:** Codex handles the complete setup for videos from either editor. Claude is used only if Dan explicitly requests it, for example when Codex allowance is low. This supersedes older setup-owner recommendations below. See [[setup-owner-codex]].
+**Current setup routing, November 29, 2026:** Claude and Codex write video setup handoffs for Gemini in the official Antigravity app. Dan starts the session. See [[video-setup-handoffs-antigravity]]. Older setup-owner instructions below are historical.
 
 
 **Green-screen routing (Dan, 2026-10-27, replaces the 10-25 "Codex owns green-screen" rule):** no fixed AI; a video stays with the AI it started on. For a NEW green-screen job recommend Claude (Opus 5.5 high) for long-form and Codex (newest Sol high) for reaction Shorts: his lean, not a rule. Dan: "Claude is our likely champion for long-form green screen, probably Codex for the short form." Detail: [[video-editing-executor-routing]], [[greenscreen-reaction-format]].

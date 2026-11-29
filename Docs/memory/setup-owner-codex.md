@@ -1,10 +1,12 @@
 ---
 name: setup-owner-codex
-description: "11-07: Codex handles all video setup for either editor; Claude only when Dan explicitly requests it, such as low Codex allowance."
+description: "Historical November 7 Codex setup ownership, superseded by Gemini in official Antigravity."
 metadata:
   type: feedback
   modified: 2026-11-07
 ---
+
+**Superseded November 29, 2026.** Follow [[video-setup-handoffs-antigravity]] for current setup.
 
 Dan, November 7, 2026: "For both Claude and Codex the new standing rule is: Codex does the setup" and "unless I request it, have Codex do the setup".
 

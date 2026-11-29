@@ -431,13 +431,15 @@ Choose one specific question or reason to follow for each post. Use the post's t
 
 ## Finalizing a video always includes its setup handoff (Dan, 2026-11-02)
 
-Every video finalization automatically includes a complete setup handoff in the same reply: approved master/hash and approval, thumbnail or cover choices and Dan's pick, backup, metadata, platform setup, queue or shared waiting-list placement, verification and a setup receipt. Add it to `Handoffs/README.md` OPEN, and give the ready-to-paste starter prompt, recommended model/effort and “start now” instruction directly in chat. Never wait for Dan to ask. An edit being finalized is not a video being set up, uploaded or scheduled. Reuse an existing setup task/handoff instead of duplicating it; include any remaining approved revision in that handoff. Follow the full rule in `.claude/skills/_shared/VIDEO-RULES.md`, “Final approval always hands off to setup.” Existing cover-pick and publication approvals still apply; a handoff request alone does not create or message a task.
+Every video finalization includes a complete setup handoff for Gemini in the official Antigravity app in the same reply. Include the approved master/hash and approval, thumbnail or cover choices and Dan's pick, backup, metadata, platform setup, queue or shared waiting-list placement, verification and a setup receipt. Add it to `Handoffs/README.md` OPEN, and give the ready-to-paste starter prompt, recommended model/effort and “start now” instruction directly in chat. Never wait for Dan to ask. An edit being finalized is not a video being set up, uploaded or scheduled. Reuse an existing setup task/handoff instead of duplicating it; include any remaining approved revision in that handoff. Follow the full rule in `.claude/skills/_shared/VIDEO-RULES.md`, “Final approval always hands off to setup.” Existing cover-pick and publication approvals still apply; a handoff request alone does not create or message a task.
 
-## Setup owner: Codex by default (Dan, 2026-11-07)
+## Video setup handoffs go to Gemini in Antigravity (Dan, 2026-11-29)
 
-- **Codex handles setup for both Claude-edited and Codex-edited videos**, including covers/thumbnails, setup files, backups, metadata, uploads and verified scheduling or shared waitlist placement. Keep images and setup with one Codex owner to avoid unnecessary AI coordination.
-- **Claude handles setup only when Dan explicitly requests it**, for example when his Codex allowance is low. Do not infer the exception, ask routinely, or switch automatically because of usage. Unless Dan requests Claude, use Codex.
-- This supersedes the October 1 one-Claude-setup rule, older setup routing and unexecuted handoff model/owner recommendations. Reuse an existing setup package; do not duplicate active work or interrupt another owner. Preserve required cover picks, existing approvals and category-specific publishing rules.
+- Claude and Codex write every new video setup handoff for Gemini in the official Antigravity app. This covers organic long-form, Shorts/Reels, paid ads, and website videos including VSLs and post-purchase upsells, regardless of who edited the video.
+- Give Dan one setup brief and a ready-to-paste starter prompt for Antigravity. Dan starts the session himself. Follow the standing restriction on Gemini and Antigravity CLIs, paid APIs, consumer OAuth bridges, proxies and wrappers.
+- Antigravity owns setup. Follow the blind thumbnail rule for the five Codex designs and the three native Antigravity designs, and wait for Dan's pick. Follow each video's existing upload, scheduling and release workflow.
+- This supersedes the November 7 Codex setup-owner rule and older default routing. Reuse existing work and preserve approvals. Dan's explicit direction for a specific job takes precedence.
+
 
 ## Categorize every video before editing it (Dan, 2026-10-04)
 
