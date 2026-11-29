@@ -7,6 +7,16 @@ often: if a step below no longer matches the screen, find the control by its lab
 You get a job folder. Everything you need is in `JOBDIR/veo/job.json`: per clip the `upload_start` / `upload_end` JPEGs,
 the `prompt`, `aspect` and `model`. Only clips with `"status": "queued"` and `"route": "flow"` are yours.
 
+## Pacing while Flow is on Dan's primary Google account (Dan, 2026-11-29): read first
+
+Driving Flow in Chrome is allowed, for Claude and Codex, only like this. It applies to video and images. Temporary until Dan moves Flow to a separate, dedicated Google account.
+
+- **One agent, one Flow tab at a time**, across Claude and Codex together. Never two runners or browser sessions at once.
+- **Pause about 8 to 20 seconds, varied,** between submissions and between downloads. Never fire them back to back.
+- **5 to 10 clips or frames per run.** With more queued, do one chunk, collect it, stop and report the ids left; the next chunk starts after a real break.
+- **Never automate login, password entry, account settings or billing pages.** On any CAPTCHA, identity check or unusual security prompt, **stop immediately** and tell Dan. Do not click it, reload or retry around it.
+- Never drive Flow through `agy`, the `gemini` CLI or any OAuth token, proxy or wrapper: Chrome UI only.
+
 ## 0. Before you start
 
 - Use supported browser tools in the current client, in this job’s own new tab. Native Mac file-picker controls are allowed when the supported uploader is unavailable. Never touch another job’s tabs.
@@ -69,7 +79,7 @@ For each queued clip, in job order:
    grid with a percentage; the prompt box clears and the Start/End slots empty.
 5. Record it: `python3 veo.py mark JOBDIR A1 submitted` (this also logs the credits spent).
 
-Submit the next clip right away; Flow runs several at once. Do not wait for one to finish before submitting the next.
+Before the next submit, pause a natural, varied 8 to 20 seconds. You need not wait for the clip to finish. Stop at 10 submissions in one run (see Pacing above).
 Measured 2026-10-17: one Veo 3.1 Fast frames-to-video clip took about 70 s from submit to finished.
 
 ## 6. Wait, then collect each finished clip
@@ -83,6 +93,8 @@ Flow titles each finished tile itself ("Businessman smirking at desk"). Tie it t
 More options** → **Rename**, **wait about a second** for the box, select all (cmd+a), type the clip id (`A1`), Enter.
 Typing too early appends to the old title. Tiles start newest first, but the grid re-sorts after renames and reloads:
 find tiles by name, or click **Videos** in the left sidebar to hide the uploaded frames.
+
+Pause a varied 8 to 20 seconds between downloads, one at a time, never a bulk burst.
 
 Always collect the **full native original** first. In the November 17 Flow UI, the tile’s direct Download button saved native 720p immediately. Right-clicking the completed asset group opened Rename and a Download submenu with **720p Original size** and **1080p Upscaled**. Reinspect the current UI rather than assuming this layout persists. Do not click paid 4K or Upgrade options without applicable authorization. Rename first, wait for the edit box, select all and confirm the exact saved title.
 

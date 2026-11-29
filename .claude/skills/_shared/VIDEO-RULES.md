@@ -222,7 +222,7 @@ Applies to both Claude and Codex, including exercise demos, editing, marketing a
 - Fallback stays within existing task/session spending limits. State the estimate, track actual spend and explain the fallback; ask only if the applicable authorization or cap does not cover it. No subscription upgrades or credit purchases are implied.
 - This supersedes older Codex-only image routing, paid-1080p-first exercise recipes and rush-only API routing in skills, memory and unexecuted handoffs. Preserve required quality gates, source-blind reviews, real-photo pixels and existing approved assets. It does not change the live app's generation for visitors or narration/audio providers.
 
-Use `_shared/veo/FLOW-RUNBOOK.md` for motion and `_shared/blind-image/FLOW-IMAGE-RUNBOOK.md` for images. Claude may use the `flow-veo` runner; Codex uses the supported browser tools. Read live credit balances and export options rather than assuming historical plan limits.
+Use `_shared/veo/FLOW-RUNBOOK.md` for motion and `_shared/blind-image/FLOW-IMAGE-RUNBOOK.md` for images. Claude may use the `flow-veo` runner; Codex uses the supported browser tools. While Flow is on Dan's primary Google account: one runner and tab at a time, varied 8 to 20 s pauses between submits and downloads, 5 to 10 per run, stop on any CAPTCHA or verification prompt (AGENTS.md, "Google Flow in Chrome"). Read live credit balances and export options rather than assuming historical plan limits.
 
 ## Video rounds start automatically; editor chooses same task or fresh handoff (Dan, 2026-10-20)
 

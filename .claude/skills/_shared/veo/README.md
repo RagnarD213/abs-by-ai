@@ -10,7 +10,7 @@ Paid API generation is a fallback only after a documented subscription failure f
 2. Route to Flow first under the rule above. `veo.py route --said "<instruction>"` defaults to Flow even for rush words. After a recorded failure use `--subscription-failed "<evidence path/reason>"`; an explicit job-specific override uses `--api-request "<Dan’s words>"`. Routing does not grant spending beyond the applicable authorization.
 3. Queue each clip: `veo.py add JOBDIR A1 --start A1-start.png --end A1-end.png --prompt-file A1.txt [--aspect 9:16]`.
    It refuses frames that have not passed the frame gate and reviewer, and stages small JPEG copies for upload.
-4. **Claude:** spawn the `flow-veo` agent (`.claude/agents/flow-veo.md`, Sonnet 5 medium) with `run_in_background: true`
+4. **One Flow runner at a time, paced (Dan, 2026-11-29; FLOW-RUNBOOK "Pacing").** **Claude:** spawn the `flow-veo` agent (`.claude/agents/flow-veo.md`, Sonnet 5 medium) with `run_in_background: true`
    and the JOBDIR, then go back to editing. In a session started before that agent file existed, spawn a general-purpose
    Sonnet agent told to read it first. **Codex:** follow `FLOW-RUNBOOK.md` in your own browser session (Chrome or
    computer use), as a parallel task if you have one.

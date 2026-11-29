@@ -11,6 +11,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Restore Google Flow driving with lighter, human-like pacing](handoff-20261129-flow-driving-light-human-pacing.md), 2026-11-29. **OPEN: Part A (Claude) done 2026-11-29. Dan starts Part B (Codex GPT-6.2 Sol Medium, Standard).** Explicitly restore Flow driving in Chrome under light, slow, single-agent pacing until Dan moves Flow to a separate Google account; keep `agy`/`gemini` CLI strictly banned.
 - [Claude's scheduled tasks moved to Gemini / Antigravity](gemini-scheduled-tasks-20261129/README.md), 2026-11-29. **OPEN: Dan starts it in Antigravity on the M6 (newest Gemini Pro, High).** All Claude schedules are stopped; nothing queues videos, writes articles or pins comments until set up.
 - [Clear space on the M6, M2 and Extreme](handoff-20261129-m6-m2-extreme-space-cleanup.md), 2026-11-29. **OPEN: Dan starts in Plan drive space cleanup. Codex GPT-6.2 Sol Medium, Standard.** Recover M6 headroom first, then Extreme and M2 internal. Protect active reviews and renders. Use this brief for a fresh three-drive pass.
 - Joint Vigor VSL AD R27 (client feedback round), 2026-11-27. **OPEN: start now. Claude Opus 5.5 high. Hard deadline Sat 11-28 9 AM ET (save and unplug).** Handoff is private: SRM job folder, `HANDOFF-20261127-FEEDBACK-3-R27.md`.

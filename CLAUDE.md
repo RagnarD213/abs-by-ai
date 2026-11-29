@@ -9,6 +9,18 @@ Standing rule for Claude and Codex, every project.
 
 Why: Clause 6 of Google's Antigravity Additional Terms bans reaching Antigravity or Gemini CLI through third-party software, wrappers, proxies or outside coding agents. Breaking it has disabled access (permanent on a second offense) and puts Dan's whole Google account (Gmail, Drive, YouTube, Google Ads) at risk. Memory: `no-google-subscription-from-third-party-apps`.
 
+## Google Flow in Chrome: light, human-like pacing until moved to a separate Google account (Dan, 2026-11-29)
+
+Standing rule for Claude and Codex. **Driving Google Flow (`flow.google.com`) in Dan's already signed-in Chrome is allowed**, for video clips and images, under the limits below. Google subscription first still applies. The ban above on `agy`, the `gemini` CLI, `gemini.sh` and any Google OAuth token, proxy or wrapper is unchanged.
+
+- **One agent, one Flow tab at a time**, across Claude and Codex together. No parallel `flow-veo` agents or concurrent Flow browser sessions. If another is running, wait.
+- **Human-like pacing:** pause about 8 to 20 seconds, varied (never a fixed or zero delay), between clip or image submissions and between downloads. No rapid-fire submits or bulk download bursts.
+- **Small batches:** 5 to 10 clips or frames per run. Split larger jobs into chunks with real breaks between them.
+- **Safety stops:** never automate Google login, password entry, account settings or billing pages. On any CAPTCHA, identity check or unusual security prompt, **stop immediately** and tell Dan. Never click through it or retry around it.
+- **Temporary:** this protects Dan's primary Google account (Gmail, Drive, YouTube, Google Ads). Once Dan moves Flow to a separate, dedicated Google account, he can relax the pacing for that account.
+
+Runbooks: `.claude/skills/_shared/veo/FLOW-RUNBOOK.md`, `.claude/skills/_shared/blind-image/FLOW-IMAGE-RUNBOOK.md`. Memory: `veo-subscription-first`.
+
 ## Always notify Dan when a video is ready for review (Dan, 2026-11-29)
 
 Standing rule for Claude, Codex and Antigravity. Whenever a video cut or reviewable round is ready for Dan's review, notify him right away in chat AND via an M6 macOS notification (`python3 .claude/skills/_shared/notify_review.py`, also fired automatically by `queue.py set <ID> delivered|draft_review` and `editcap.py release <ID> --review`). Any chat that launches a background or M2 edit monitors it so Dan gets alerted in chat the moment the review page is live. Full rule: AGENTS.md, same heading. Memory: `notify-when-video-ready-for-review`.

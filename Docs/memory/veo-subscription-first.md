@@ -1,6 +1,6 @@
 ---
 name: veo-subscription-first
-description: "11-08: Claude and Codex use Google AI/Flow for video first, attempt images there too; paid API fallback only after recorded subscription failure"
+description: "11-08: Google AI/Flow first for video and images, paid API only after recorded failure; 11-29: Flow in Chrome allowed but paced (one tab, 8-20 s, 5-10 per run, stop on CAPTCHA)"
 metadata:
   node_type: memory
   type: feedback
@@ -22,3 +22,15 @@ Dan, 2026-11-08: "we always use a Google AI subscription to save on costs for th
 Procedure: `.claude/skills/_shared/veo/README.md`, `FLOW-RUNBOOK.md`, and `_shared/blind-image/FLOW-IMAGE-RUNBOOK.md`. Preserve START/END and motion gates, independent reviews, real-photo pixels and required blind comparison sets. Google Flow plan limits and export options must be checked live; old exercise-demo paid1080p recipes do not establish subscription failure. Live app visitor generation and narration providers stay outside this rule.
 
 Veo Fast remains the default; use Quality only when Dan requests it by name. Keep the existing model/take comparison rules in the Veo README. This replaces the October 17/20 rush-only and ask-for-every-fallback rules; budget alone never skips subscription generation. Existing authorizations and caps still limit a paid fallback.
+
+## Google Flow in Chrome: light, human-like pacing until moved to a separate Google account (Dan, 2026-11-29)
+
+Standing rule for Claude and Codex. **Driving Google Flow (`flow.google.com`) in Dan's already signed-in Chrome is allowed**, for video clips and images, under the limits below. Google subscription first still applies. The ban in [[no-google-subscription-from-third-party-apps]] on `agy`, the `gemini` CLI, `gemini.sh` and any Google OAuth token, proxy or wrapper is unchanged.
+
+- **One agent, one Flow tab at a time**, across Claude and Codex together. No parallel `flow-veo` agents or concurrent Flow browser sessions. If another is running, wait.
+- **Human-like pacing:** pause about 8 to 20 seconds, varied (never a fixed or zero delay), between clip or image submissions and between downloads. No rapid-fire submits or bulk download bursts.
+- **Small batches:** 5 to 10 clips or frames per run. Split larger jobs into chunks with real breaks between them.
+- **Safety stops:** never automate Google login, password entry, account settings or billing pages. On any CAPTCHA, identity check or unusual security prompt, **stop immediately** and tell Dan. Never click through it or retry around it.
+- **Temporary:** this protects Dan's primary Google account (Gmail, Drive, YouTube, Google Ads). Once Dan moves Flow to a separate, dedicated Google account, he can relax the pacing for that account.
+
+Runbooks: `.claude/skills/_shared/veo/FLOW-RUNBOOK.md`, `.claude/skills/_shared/blind-image/FLOW-IMAGE-RUNBOOK.md`.
