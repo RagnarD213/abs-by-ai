@@ -29,3 +29,9 @@ Claude Opus 5.5 High (Antigravity). Read-only investigation. No site, DNS, ad, c
 Not reproduced. No current redirect or reference to ParkLogic or the named domains on any host we control. Remaining gap: Google's own scan record. Nothing fixed or staged; nothing to roll back.
 
 Evidence: tmp/spa-ads-remediation-20261129/ (ads-read.json, ads-read2.json, policy-live.json, headers.txt, extra-checks.txt, desktop-science-headers.txt, home-*.html, gtag.js, rest-*.json).
+
+## Deeper pass, 12:35-12:42 Central
+- Fetched all 381 sitemap URLs as mobile AdsBot (321 x 200, 57 internal 301 to media files, 3 x 404 stale video URLs). Zero hits for any flagged string; every referenced host is WordPress/Automattic, Google, YouTube, Instagram, PostHog, jsDelivr, gravatar, our own domains, NIH DailyMed, Creative Commons.
+- Real Chrome (headless, flagged domains blocked by route) on homepage, 4 profiles, google.com referrer, with and without gclid: requests only to sixpackabs.com, wp.com, Google tag/Analytics, PostHog, jsDelivr. No blocked request, no off-site navigation. Several loads got WordPress.com's own /__challenge "Checking your browser" hashcash page (a8c edge, no third-party references); Chrome ran it automatically. Method discontinued.
+- crt.sh: 55 historical hostnames, mostly parking era to mid-2025 (deals and www.deals to 2025-06; ww1, ww7, ww12; go, go2, cbd, acv, pay etc.). GoDaddy-issued apex and pay certs Oct 2025 - Feb 2026; Google Trust Services from Mar 2026 (WordPress.com). Only live names: apex, www, shop (Shopify), try (Railway Abs by AI app). All others NXDOMAIN at ns1.wordpress.com and 8.8.8.8.
+- Proposed fix (needs Dan's approval, DNS): connect deals, www.deals and ww12 to the WordPress.com site as secondary domains so Google's cited URLs 301 to https://sixpackabs.com/ instead of NXDOMAIN. Rollback: remove the connections and records. Full proposal in the Antigravity chat artifact subdomain-fix-proposal.md.
