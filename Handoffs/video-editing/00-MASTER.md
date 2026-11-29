@@ -81,7 +81,7 @@ Deliverable: 9:16 master ≤0:59 + 16:9 from the same edit. The square comes aft
 | [DS-22](DS-22-how-to-use-the-ab-wheel.md) | How To Use The Ab Wheel | C1672 | UPLOADED | S |
 | [DS-23](DS-23-how-to-do-side-laterals.md) | How To Do Side Laterals | C1672 | UPLOADED | S |
 | [DS-24](DS-24-how-to-do-rear-delt-flys.md) | How To Do Rear Delt Flys | C1672 | UPLOADED | S |
-| [DS-25](DS-25-how-to-do-m100s.md) | How To Do M100s | C1672 | READY | S |
+| [DS-25](DS-25-how-to-do-m100s.md) | How To Do M100s | C1672 | DELIVERED: awaiting Dan | S |
 
 ### 1C · Organic long-form (9)
 
@@ -282,7 +282,7 @@ RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840
 | job | video | rolls | status | size |
 |---|---|---|---|---|
 | [WV-03](WV-03-great-again-t-vsl.md) | Great Again T VSL | C1903 | DRAFT: asset choices waiting for Dan | L |
-| [WV-04](WV-04-great-again-t-upsell-1-prepaid-packs.md) | Great Again T Upsell 1: Prepaid Packs | C1904 | DELIVERED: awaiting Dan | M |
+| [WV-04](WV-04-great-again-t-upsell-1-prepaid-packs.md) | Great Again T Upsell 1: Prepaid Packs | C1904 | FINALIZED | M |
 | [WV-05](WV-05-great-again-t-upsell-2-eternal-burn-am-pm.md) | Great Again T Upsell 2: Eternal Burn AM/PM | C1904 | DELIVERED: awaiting Dan | M |
 | [WV-06](WV-06-great-again-t-upsell-3-electro-creatine.md) | Great Again T Upsell 3: Electro-Creatine | C1904 | DRAFT: asset choices waiting for Dan | M |
 | [WV-07](WV-07-great-again-t-upsell-4-abs-by-ai.md) | Great Again T Upsell 4: Abs By AI | C1904 | DELIVERED: awaiting Dan | M |
