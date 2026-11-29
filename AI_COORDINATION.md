@@ -202,7 +202,9 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **Muhammad Shorts Batch B SFC Setup - HOLD 2026-10-27, Claude.** DS-13/06/10 waitlisted Jan 7/14/21 2027. `Docs/MUHAMMAD_SHORTS_BATCH_B_SETUP_RECEIPT_20261027.md`
 
-**DS-02/03/07/11 HOLD 2026-10-27, Claude.** Waitlist Feb 4-25 2027. `Docs/DS02_03_07_11_SETUP_RECEIPT_20261027.md`
+**DS-02:QUEUED:2026-11-29:Claude.** YouTube Tue-Dec-15;captions,article-check-next.
+
+**DS-03/07/11:HOLD:2026-11-29:Claude.** Waitlist;DS-03-cover-unregistered. `Docs/DS02_03_07_11_SETUP_RECEIPT_20261027.md`
 
 
 **DS-20 - QUEUED 2026-11-21, Claude.** YouTube Thu Dec 10 9 AM. Then: captions, article check.
@@ -313,7 +315,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RO-14:QUEUED-JAN3-2027:2026-10-22:Claude.** `Docs/RO14_SETUP_RECEIPT_20261022.md`
 
-**RO-20C HOLD 2026-10-21, Claude.** Waitlist, Dec 6. `Docs/RO20C_SETUP_RECEIPT_20261021.md`
+**RO-20C:QUEUED:2026-11-29:Claude.** YouTube Wed-Dec-16;captions,article-check-next.
 
 
 
