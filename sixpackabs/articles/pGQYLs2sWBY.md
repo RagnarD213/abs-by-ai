@@ -1,9 +1,9 @@
 ---
-id: TBD
-post_id: TBD
-slug: TBD
+id: pGQYLs2sWBY
+post_id: 1273
+slug: intermittent-fasting-the-best-way-to-get-abs
 title: Intermittent Fasting: The Best Way To Get Abs
-excerpt: Why intermittent fasting is the best way I've found to get abs in 10 years, how to start by skipping breakfast, and 3 mistakes to avoid.
+excerpt: Why intermittent fasting is the best way I've found to get abs: start by skipping breakfast, build up slowly, and avoid 3 mistakes.
 ---
 Intermittent fasting is the number one most powerful way I've found to get six pack abs. I've been doing intermittent fasting for about 10 years and it has totally changed my life. It's made it easier to get lean. It's made it easier to keep my abs. It's made me more productive and I feel better.
 
@@ -37,11 +37,11 @@ Mike Tyson once said, "Everybody has a plan until they get punched in the face."
 
 Intermittent fasting you can execute when life punches you in the face. You're sick, there's an emergency, you got in an argument with your girlfriend. You still fast your five hours.
 
-### 2. Health Benefits Beyond Fat Loss
+### 2. There May Be Health Benefits Too
 
-This won't make an immediate difference for how your abs look. But if you want to live a long and healthy life, if you want to avoid heart disease and cancer, I believe this makes a tremendous difference long term.
+This won't make an immediate difference for how your abs look. But I believe fasting is good for you long term, beyond the fat loss.
 
-The reason is autophagy. When you're fasting, your cells run out of fuel. So they break down the most damaged, most diseased and oldest parts of your cells for fuel. That renews your cells.
+The reason I give in the video is autophagy. When you're fasting and your cells are short on fuel, they break down old and damaged parts of themselves and recycle them.
 
 ### 3. It Saves Your Mornings
 
@@ -67,7 +67,7 @@ The easiest way to start intermittent fasting is to skip your breakfast and keep
 
 To help with the hunger, drink black coffee. I drink cold brew black coffee. It's a little less acidic, so it's easier on your stomach when you're fasting.
 
-If you really want to take the fat loss to the next level, you can add a GLP-1 like Zepbound, Ozempic, tirzepatide, semaglutide, or even retatrutide. These can eliminate hunger nearly entirely in your fasting window, so fasting is nearly effortless from the get-go. You don't have to do that, though. Plenty of people started fasting without one, myself included.
+In the video I also mention GLP-1 medications as an optional add-on for hunger. Those are prescription drugs, so that's a conversation for you and your doctor. You don't need one to start fasting. Plenty of people started without one, myself included.
 
 Here's the game plan:
 
@@ -83,7 +83,7 @@ This sabotaged my results for a while. When you don't eat for part of the day, [
 
 ### Eating within two hours of bed
 
-It [disrupts your sleep](/videos/8-hours-in-bed-is-not-8-hours-of-sleep/). It also stretches your fast. Eight hours of sleep plus two hours before bed is already 10 hours. Add five in the morning and that's a 15 hour fast. You sleep better and lose more fat.
+It can [disrupt your sleep](/videos/8-hours-in-bed-is-not-8-hours-of-sleep/). Cutting off earlier also stretches your fast. Eight hours of sleep plus two hours before bed is already 10 hours. Add five in the morning and that's a 15 hour fast.
 
 ### Breaking your fast with alcohol
 
@@ -93,6 +93,6 @@ This is the most important one. No alcohol with your first meal, and God forbid 
 
 Try skipping breakfast, try these steps, and let me know in the comments on the video how it goes.
 
-[Try Abs By AI free for 7 days]({CTA}). You get an AI image of your future self with six pack abs, and seeing it motivates you to do the work. You also get an AI macro tracker, an AI personal trainer and an AI nutritionist.
+[Try Abs By AI free for 7 days]({CTA}). You get an AI macro tracker, an AI personal trainer and an AI nutritionist.
 
-_This is general fitness information, not medical advice._
+_This is general fitness information, not medical advice. Some images in the video are AI-generated visualizations, and they're labeled._
