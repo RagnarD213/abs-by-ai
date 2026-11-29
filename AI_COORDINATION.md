@@ -35,6 +35,8 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 # ACTIVE
 
+**How To Do M100s (DS-25) — AWAITING-DAN 2026-11-29, Gemini (M2).** SFC R1 delivered (64.0s, 39/39 delivery gate PASS, 12/12 audio gate PASS, independent agy audit SHIP); edit slot released. Review: `http://127.0.0.1:9845/` (M2+M6) & `Videos to Review/How To Do M100s SFC R1 - full short.mp4`.
+
 **GAT-funnel:LIVE-NOT-LAUNCHED:2026-11-18:Claude.** Round 8 live. Next: Grokbot test orders; one-page checkout handoff in README. `Docs/GAT_SALES_PAGE_BUILD_RECEIPT_20261117.md`.
 
 **RO-39:AWAITING-DAN:2026-11-29:Codex:M2.** R1 first review delivered at http://127.0.0.1:9840/: opening, colour/voice choices, narrated assets and four optional AI pairs. Current opening 4880d204; known tone-only audio mismatch remains provisional. Full film and new motion wait for choices. Render/edit slot released. `Docs/RO39_RESUME_20261128.md`.
@@ -86,6 +88,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 **Ten Exercises LFC Setup QUEUED 2026-11-13, Codex.** Approved 2-revised installed; four schedules verified Jan29 9AM YouTube, Jan30 noon socials. RO-32 uploaded; SL-38 registered. Release checks: public YouTube before socials, covers/SRT/tags. `Docs/RO32_SETUP_RECEIPT_20261113.md`.
 
 **GreatAgainT-VSL-R8(WV-03):WITH-DAN:2026-11-21:Codex,M2.** First full film, 23:46. [Round 8 review](http://127.0.0.1:9830/). Next: Dan approves or leaves timestamped changes.
+**GATUpsell2(WV-05):R2-IN-PROGRESS:2026-11-19:Claude,M2.** Moved to the M2 at Dan's request; M2 slot held. Building cards, E02 motion, new AI frame pairs, full film. `/Volumes/Extreme/_edit_work/WV-05/round2-plan/RESUME.md`.
 **GATUpsell2(WV-05):R5-WITH-DAN:2026-11-21:Codex,M2.** Full 10:03 draft independently checked. [Private review](http://127.0.0.1:9905/) and exact VLC copy ready. Next: Dan's review.
 **GATUpsell4(WV-07):R1-WITH-DAN:2026-11-19:Claude,M6.** Round 1 page http://127.0.0.1:9878/; slot released; remaining key pieces run in background. Next: Dan's reply starts the full build. `~/Projects/_edit_work/WV-07/round1/ROUND-1-NOTES.md`.
 **GATUpsell3(WV-06):PAUSED-FOR-CODEX-TRANSFER:2026-11-20:Claude,M2.** Slot released, nothing running. R1 page http://127.0.0.1:9879/ waits for Dan. Handoff `Handoffs/handoff-20261120-wv06-transfer-to-codex.md`.
@@ -214,7 +217,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 **Love Handles HOLD 2026-10-30, Codex01a188fd.** Setup complete; approved middle thumbnail installed. Automatic waitlist, four slots needed. No Dan action. `Docs/RO30_SETUP_RECEIPT_20261030.md`.
 
 
-**Brief:2026-11-20:Codex.** Edition/image verified; Shopify unavailable; maintenance incomplete.
+**Brief:2026-11-29:Codex.** Edition/new image, all15 metrics, full stored document and owner page verified. Daily local run proven today; revenue overlap counted once. Next: tomorrow’s scheduled edition. Shared collector overlap and existing board maintenance remain open.
 
 
 **DS-01 HOLD 2026-10-27, Claude.** Waitlist, Jan 28. `Docs/DS01_SETUP_RECEIPT_20261027.md`
@@ -278,7 +281,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **Video Views - HANDOFF 2026-10-07, Codex.** `24321429584`: $2 CPV, $5/day, zero spend. Thumbnail: `Handoffs/handoff-20261007-belly-fat-emergency-thumbnail-replacement.md`. Next: Oct 8 spend check.
 
-**Nightly footage - 2026-11-18, Codex/Claude.** Nine shoots verified on Seagate and Drive; 8 pm copy-only routine active. Extreme free space varies with editing jobs; check before new ingest. Originals retained; deletion paused. Next: keep copying new shoots and decide a separate offload step. Detail: `Handoffs/handoff-20261005-claude-nightly-footage-offload.md`.
+**Nightly footage - SPACE CRITICAL 2026-11-28, Codex/Claude.** Extreme reconnected; nine shoots still verified on Seagate and Drive. Extreme has only 29 GiB free. Originals retained; deletion paused; 8 pm copy-only routine active. Next: edit-work owners urgently free space before new ingest. Detail: `Handoffs/handoff-20261005-claude-nightly-footage-offload.md`.
 
 **Codex revisions recovery - OPEN 2026-10-05, Codex.** Tool fixes and test Doc delivered; external video judge failed the known case. Fresh passes: 0. Next: eligible short plus sealed Claude Doc, then complete motion/AI coverage and blind comparison. Keep Claude editorial default. Detail: `Handoffs/results-20261005-codex-revisions-quality-recovery.md`.
 
