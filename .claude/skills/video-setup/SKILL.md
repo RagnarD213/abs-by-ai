@@ -1,12 +1,12 @@
 ---
 name: video-setup
 description: >
-  Take a FINISHED organic/content video, long-form or a dedicated Short (usually an editor's final shared as a Google Drive link) all the way to scheduled on every platform: download and file it (project folder, Extreme drive and Google Drive), add it to the Edit Queue, make five thumbnail choices with Codex in the command line (five unique designs: two AI images of Dan, one real pool or studio photo, two history-guided Codex choices; GPT-6.1 Sol high) and stop for Dan's pick, write the title, description with chapters and tags, and queue YouTube, Facebook, Instagram @danrosefit, and TikTok for release through Blotato. Use whenever Dan says a content video is "finished", "done", "final", sends a Drive link and asks to "queue it up", "set it up on all platforms", "put it in Blotato", "schedule it", or "get it on YouTube and everything else", even if he doesn't say "/video-setup". Paid ads go through /ad-setup; reviewing a cut is /revisions; thumbnails alone are /youtube-packaging; cutting Shorts is /shorts.
+  Take a FINISHED organic/content video, long-form or a dedicated Short (usually an editor's final shared as a Google Drive link) all the way to scheduled on every platform: download and file it (project folder, Extreme drive and Google Drive), add it to the Edit Queue, prepare eight blind thumbnail choices with the shared Codex and Gemini mix and stop for Dan's pick, write the title, description with chapters and tags, and queue YouTube, Facebook, Instagram @danrosefit, and TikTok for release through Blotato. Use whenever Dan says a content video is "finished", "done", "final", sends a Drive link and asks to "queue it up", "set it up on all platforms", "put it in Blotato", "schedule it", or "get it on YouTube and everything else", even if he doesn't say "/video-setup". Paid ads go through /ad-setup; reviewing a cut is /revisions; thumbnails alone are /youtube-packaging; cutting Shorts is /shorts.
 ---
 
-## Setup owner (Dan, 2026-11-07)
+## Setup handoff (Dan, 2026-11-29)
 
-Codex owns the complete setup for videos edited by either Claude or Codex, including images and setup files. Claude is used only when Dan explicitly requests it, for example because his Codex allowance is low; never switch automatically or infer the exception. This overrides older one-Claude handoffs and executor recommendations below. Reuse the existing setup package and preserve approvals, cover picks and publishing rules.
+Claude and Codex write video setup handoffs for Gemini in the official Antigravity app. Give Dan the starter prompt and let him start the session himself. Read the current [setup routing and blind thumbnail rules](../_shared/VIDEO-RULES.md#video-setup-handoffs-go-to-gemini-in-antigravity-dan-2026-11-29) before handing off or carrying out explicitly assigned setup. Reuse existing work and preserve approvals, cover picks and category-specific publishing rules.
 
 ## Setup is not a video edit (Dan, 2026-11-16)
 
@@ -18,7 +18,7 @@ Follow `AGENTS.md` and `_shared/VIDEO-RULES.md`, "Review-panel testing stays sil
 
 > **Shared writing rules (2026-10-06):** before writing, read `.claude/skills/_shared/WRITING-RULES.md`. It holds the rules every writing skill follows and the list of memory entries (`Docs/memory/`) to read. Where it and this skill disagree, the newer dated line wins.
 
-> **Image generation: Codex only (Dan, 2026-10-01).** Every still image this skill generates (backgrounds, plates, AI frames, thumbnails, covers, posts, retouch passes) is made with `.claude/skills/_shared/codex-image.sh` on the ChatGPT subscription. Where the steps below name Nano Banana Pro, Gemini, Seedream, FLUX, `gemini-image.js`, `rep-t2i.js` or `replicate-edit.js` for a still image, use the helper instead. Read `.claude/skills/_shared/IMAGE-GENERATION.md` first. Video generation is unchanged.
+> **Image generation:** Follow the shared blind thumbnail rule for five Codex designs and three native Antigravity designs. See `_shared/VIDEO-RULES.md` and `_shared/IMAGE-GENERATION.md` for source rules.
 
 Read `_shared/VIDEO-RULES.md` first.
 
@@ -30,7 +30,7 @@ descriptions and thumbnails… Before setting it up, though, make the thumbnail 
 Everything below ran end to end that day. Historical result: YouTube `b_bS9NdmL-g` (scheduled under the retired native-publication workflow for Sun 09-20 9 AM CT, thumbnails 5 vs 1 in Test & Compare), Blotato
 schedules 4413699 / 4413701 / 4413702 / 4413703; record in `BLOTATO_QUEUE_PROGRESS.md`.
 
-**Thumbnails are made in this setup task by Codex on the subscription (mix updated 2026-10-25).** Make five unique designs: two AI images of Dan acting out the topic, one real photo from either the pool or studio shoot, and two Codex choices based on his actual approved-cover history. More AI Dan is allowed in those two discretionary slots; do not require object-only designs. Inspect recent picks and their final images before the plan. Use `_shared/codex-image.sh` with the newest supported stable GPT at high effort (currently `gpt-6.1-sol`), show all five, then stop for picks. Full rule: `_shared/VIDEO-RULES.md`, "Thumbnails: the five, each its own design, always made by Codex". No separate image task. Existing approvals stay locked.
+**Thumbnails.** Use the shared blind eight-option review with five distinct Codex designs and three distinct native Antigravity designs. Review actual past picks and preserve approved covers.
 
 **Blotato-only YouTube (Dan, 2026-10-01): there is NO Private holding upload any more. Blotato creates the one public
 YouTube video at release time (title, description, thumbnail, AI flag all travel in its YouTube target). Never upload to
@@ -136,11 +136,11 @@ Switch it in Studio (`studio.youtube.com/video/<id>/edit` → Visibility → Pri
      (memory `drive-always-public`), then `rclone lsl` to confirm the byte count. Give Dan the folder link.
   - A dedicated Short gets the same two copies under `Short-form video content/` on each drive.
 
-## Step 2: five thumbnail variations, then STOP for Dan's pick (made here, with Codex on the subscription)
+## Step 2: eight blind thumbnail variations, then stop for Dan’s pick
 
 **YouTube thumbnail capitalization (Dan, 2026-10-28): capitalize the first letter of every word, including short words such as At, In, To, Me and And; preserve proper names and acronyms. Example: "This Boring Daily Routine Got Me Abs At 41." This replaces the older all-caps recipe below.**
 
-This task makes the five itself with `_shared/codex-image.sh --model gpt-6.1-sol --effort high` (Dan, 2026-10-02; one Codex setup owner, Claude only at Dan’s explicit request). The pick is saved as `<title> - thumbnail FINAL.jpg` (1280x720 JPEG, under 2 MB) in
+The Antigravity setup owner uses three native designs and five Codex designs under the shared blind rule. If the Codex set is missing, give Dan the image-only starter prompt. Show all eight together and record Dan’s pick. The pick is saved as `<title> - thumbnail FINAL.jpg` (1280x720 JPEG, under 2 MB) in
 `social media graphics/youtube/thumbnails/<title>/` and used for Blotato's `youtube_cover_url`.
 
 Dan's standing mix (updated 2026-10-25): **two distinct AI images of Dan in the topic, one real pool OR studio photograph, and two history-guided Codex choices.** The discretionary choices may also be AI Dan; do not fill them mechanically with no-Dan concepts. All five must be different designs. Review actual recent picks and selected images first; the five Calories Shorts C picks are a current reference. Read `/coverimage` and `/youtube-packaging` for the full quality and source rules. The older recipe below is an asset reference, not the current required source count or mix.
