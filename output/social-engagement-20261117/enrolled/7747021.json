@@ -1,0 +1,29 @@
+{
+  "id": "7747021",
+  "platform": "facebook",
+  "account": "47105",
+  "scheduled_at": "2027-01-26T00:00:00.000Z",
+  "title": "The Only 5 Machines You Need At The Gym",
+  "topic": "gym machines",
+  "format": "short",
+  "treatment": "question",
+  "prompt": "Which of these 5 gym machines is your favorite, or which one would you swap out?",
+  "desired": {
+    "target": {
+      "pageId": "1294282227094660",
+      "mediaType": "reel",
+      "targetType": "facebook",
+      "firstComment": "Which of these 5 gym machines is your favorite, or which one would you swap out?"
+    },
+    "content": {
+      "text": "Here are the only five machines you need at the gym if you want to lose your belly fat, build muscle, and get six pack abs. These five machines train your whole body with very low risk of injury:\n\n1. Leg Press (legs)\n2. Lat Pull-Down (wide back)\n3. Chest Fly Machine (chest)\n4. Cable Machine (cable crunches for abs, plus cable curls and tricep push-downs for arms)\n5. Bike or StairMaster (15 minutes of cardio)\n\nFor each strength machine, do one easy warm-up set of 10 to 15 reps, then two strict working sets of 8 to 12 reps with as much weight as you can hit. Count down to three slowly on the way down, then explode up.\n\nGo to SixPackAbs.com for all my newest videos.\n\nhttps://sixpackabs.com/?utm_source=facebook&utm_medium=short&utm_campaign=only-5-gym-machines&utm_content=ds98-only-5-gym-machines\n\nWhich of these 5 gym machines is your favorite, or which one would you swap out?\n\n#GymMachines #WorkoutTips #SixPackAbs #BuildMuscle #Shorts",
+      "platform": "facebook",
+      "mediaUrls": [
+        "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/7ac0caea-62e3-4c08-b84d-16c982813157.mp4"
+      ]
+    },
+    "accountId": "47105"
+  },
+  "caption_only": true,
+  "placement": "caption and scheduled first comment"
+}
