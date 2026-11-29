@@ -2,7 +2,7 @@
 
 Standing rule for Claude and Codex, every project.
 
-- **Forbidden:** from Claude Code, Codex, or any script they launch, never invoke `agy` (including `agy -p`), the `gemini` CLI, or any Antigravity/Gemini consumer OAuth token, proxy or wrapper. This includes `.claude/skills/_shared/gemini-cli/gemini.sh` (it runs `agy` on Dan's account) and anything that calls it, such as the Gemini step in `client-vsl/tools/delivery_gate.py`.
+- **Forbidden:** from Claude Code, Codex, or any script they launch, never invoke `agy` (including `agy -p`), the `gemini` CLI, or any Antigravity/Gemini consumer OAuth token, proxy or wrapper. This includes indirect calls through other tools, agents, or machines. The former `gemini.sh` wrapper has been retired. The client video delivery check uses the paid API key.
 - **Never auto-launch an Antigravity session for Dan.** If a task belongs in Antigravity, write the handoff and let Dan start it himself inside the official Antigravity app.
 - **Allowed:** Gemini through a paid Google AI Studio API key (`GEMINI_API_KEY`) or Vertex AI; Dan running Antigravity natively himself; Google Flow in Chrome (unchanged).
 - This overrides every older rule, skill, memory, receipt or handoff that says to run `agy` or `gemini.sh`, including Gemini quality review, which now goes through the API key.

@@ -1,7 +1,7 @@
 # Antigravity (agy) re-edit test: long-form chroma key film, from scratch
 
 **Category: LFC (long-form content), green screen. Test only, nothing ships, nothing is uploaded or scheduled.**
-Date 2026-11-24. Owner: whoever Dan starts (Codex Sol high babysits `agy`; or Claude).
+Date 2026-11-24. Completed test. The original test brief below is kept for reference.
 
 ## Goal
 Dan wants to know if Gemini in Antigravity (`agy`, agentic, on his Google AI subscription, never the paid key) edits a long-form chroma key film better than the Gemini desktop app did. Rebuild a film we already finished from scratch, then compare it with our approved master.
@@ -11,11 +11,11 @@ Reacting To Celebrity Ozempic Transformations (RO-24), the long-form green-scree
 
 ## Rules for the Gemini run
 - Give `agy` ONLY: raw footage, the final script/transcript, and the written standards (`_shared/chroma-key/README.md`, `longform-greenscreen-standard/README.md`, `_shared/greenscreen-bg/README.md`, `_shared/VIDEO-RULES.md`). It must NOT see the approved master or our build files (blind test).
-- `gemini.sh` is answer-only; use `agy` in its agentic mode (check `agy --help`; do not use plan mode). Work in `~/Projects/_edit_work/AGY-RO24/`. Run `editcap.py acquire AGY-RO24` and `renderq.py` before heavy steps, as for any edit.
-- Quota exit 3: wait, never switch to a paid key. Log every `agy` call, time and token counts.
+- The original agentic run used `~/Projects/_edit_work/AGY-RO24/`. The edit-cap and render-queue rules applied to heavy steps.
+- The test budget was limited to the subscription. Timing and usage were recorded for comparison.
 - Key to the house standard (Claude R2 key, calibrated per source). Do not let Gemini invent its own key recipe.
 
-- Model (default picked by Claude, Dan can change): `agy -m gemini-4-neon-high`. On a failed step retry that step on `gemini-4-neon-xhigh`; one optional rerun on `gemini-4-carbon-high` to see if the model matters. Record the model per call.
+- Model (default picked by Claude, Dan can change): `gemini-4-neon-high`. On a failed step retry that step on `gemini-4-neon-xhigh`; one optional rerun on `gemini-4-carbon-high` to see if the model matters. Record the model per call.
 - Gemini desktop app attempt: Dan has not named its model or file. Search Drive (Dan's recent Gemini/green screen files) and `~/Downloads`, `Media/` for it; if found include it on the review page and record its model, else report that it is missing and compare against R5 only.
 
 ## Compare (write `Docs/AGY_CHROMA_TEST_20261124.md`)
@@ -28,7 +28,6 @@ Reacting To Celebrity Ozempic Transformations (RO-24), the long-form green-scree
 ## Done means
 A review page link for Dan, the measurement table, and a one-line verdict (better / same / worse than the desktop app, with evidence). Slot released with `--review`. No upload, no schedule, no board entry beyond one line.
 
-## Starter prompt
-"Read Handoffs/handoff-20261124-antigravity-chroma-key-reedit-test.md and run it. Blind rebuild of the RO-24 Celebrity Ozempic long-form with Antigravity agy, then the comparison page. Test only."
+## Status
 
-Recommended model: Codex GPT-6.2 Sol, high effort, M2 (has the drives). Claude is paused for usage until the Thursday reset.
+The blind rebuild is complete. See the [RO-24 test receipt](../Docs/AGY_CHROMA_TEST_20261124.md) for the measured results and review link. For any future Antigravity test, prepare a fresh handoff for Dan to start in the official app, following [AGENTS.md](../AGENTS.md).
