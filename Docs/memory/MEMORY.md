@@ -80,6 +80,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Design: Astra first](design-astra-first.md): 11-17: Astra won the blind GAT page contest; page/site/cart design goes to Codex Astra high; Dan's feedback to all models
 
 - [Thumbnail five](thumbnail-standard-codex-in-setup.md): Codex makes five unique designs; 2 AI Dan, 1 real photo, 2 history-guided
+- [Thumbnails on every video setup](thumbnail-options-all-video-setups.md): 11-29: every video setup (incl. website/VSL/upsell) presents blind 5 Codex + 3 Google/Gemini thumbnail options (X1-X8) before installing
 - [Cover picks](cover-picks-ai-dan-acting-topic.md): 10-21: AI Dan acting the title out, yellow band; expressive when the topic needs it
 - [Bottom-title cover rule](cover-bottom-title-layout-rule.md): 10-27: bigger picture, no pill, much larger bottom title
 - [Cover photos](cover-photo-selection.md): shoot photos, sharp abs

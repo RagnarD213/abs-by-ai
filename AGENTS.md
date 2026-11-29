@@ -21,6 +21,13 @@ Standing rule for Claude and Codex. **Driving Google Flow (`flow.google.com`) in
 
 Runbooks: `.claude/skills/_shared/veo/FLOW-RUNBOOK.md`, `.claude/skills/_shared/blind-image/FLOW-IMAGE-RUNBOOK.md`. Memory: `veo-subscription-first`.
 
+## Thumbnail options on every video setup, website videos included (Dan, 2026-11-29)
+
+Standing rule for Claude, Codex and Antigravity. Whenever any video is set up — organic long-form, Shorts/Reels, paid ads, **or website, VSL and post-purchase upsell videos** — always build and show Dan thumbnail options in the standard blind Codex + Gemini mix before installing a final thumbnail (do not leave a video on an auto-generated frame without showing options unless Dan explicitly waives them).
+
+- **Standard blind 8-option mix:** **5 Codex designs** (`.claude/skills/_shared/codex-image.sh` on Dan's ChatGPT subscription: 2 distinct AI Dan acting out the topic, 1 real pool or studio photo cutout preserving original pixels on a generated background, and 2 history-guided choices) plus **3 Google/Gemini designs** (distinct extra designs following the same mix and pick-history guidance, never copies of the five; Antigravity uses its native built-in image generator, while Claude and Codex use Google Flow in Chrome under the 2026-11-29 pacing rule). Zero paid image APIs.
+- **Blind review:** shuffle all 8 options through `.claude/skills/_shared/blind-image/blind.py` as neutral `X1`–`X8` labels (no model names in chat, filenames or pages; log picks with `blind.py pick`; reveal scorecard only when asked), set headlines in code, serve a review page via `_shared/review_server.py`, and wait for Dan's pick before installing the thumbnail in Studio or the website player. Memory: `thumbnail-options-all-video-setups`.
+
 ## Always notify Dan when a video is ready for review (Dan, 2026-11-29)
 
 Standing rule for Claude, Codex and Antigravity. Whenever any video edit, cut or reviewable round is ready for Dan's review, actively notify him right away: post the review link and two-box wrap-up in chat AND send a macOS notification on his M6 via `python3 .claude/skills/_shared/notify_review.py <JOB> --title "<Title>" --url "<Review URL>"` (also fired automatically by `queue.py set <ID> delivered|draft_review` and `editcap.py release <ID> --review`, including over SSH from the M2). When a chat launches a video edit in the background or remotely on the M2 (for example via SSH), do not leave it silent: monitor or schedule a wake-up check so the chat itself alerts Dan as soon as the review page is live. Memory: `notify-when-video-ready-for-review`.
