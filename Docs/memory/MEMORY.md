@@ -25,6 +25,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [LLC EIN location](llc-ein-drive-location.md): 11-04: EIN letters are in Drive (pointer only, number never stored); Dan types it himself
 - [Personal facts](dan-personal-facts-for-scripts.md): glycine, Oura
 - [Never start handoffs yourself](never-start-handoffs-yourself.md): 11-29: write it, give the starter prompt, wait for Dan's word to start
+- [Gmail single line breaks](gmail-single-line-breaks-no-double-spacing.md): 11-29: no double blank lines or spaced list/detail lines in Gmail; visually check compose screenshot before Send
 ## Machine, repo and models
 - [Work drive order](work-drive-order.md): 11-06: internal first, then Extreme, Seagate last; Seagate corrupts copies, checksum always
 - [Auto push](auto-commit-push.md): safe-push.sh only, no rebase

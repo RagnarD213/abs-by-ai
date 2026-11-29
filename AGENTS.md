@@ -1,3 +1,7 @@
+## Gmail and outward-facing emails: single line breaks, visually checked before Send (Dan, 2026-11-29)
+
+Standing rule for Claude, Codex and Antigravity. Never send a Gmail message with double blank lines between paragraphs or blank lines separating consecutive list items, `Key: Value` detail lines, or `Thanks,` / `Dan`. Double-spaced emails look like pasted AI output. In Gmail's `div[role="textbox"]` compose editor, plain-text `\n\n` via `insertText` or `innerText` can inflate into double `<div><br></div><div><br></div>` gaps: use at most one `<div><br></div>` between paragraphs, adjacent `<div>...</div>` lines (zero blank lines) inside lists, detail blocks and sign-offs, and always inspect a screenshot of the populated Gmail compose box against the thread's incoming human emails before clicking Send. Memory: `gmail-single-line-breaks-no-double-spacing`.
+
 ## Never call Gemini or Antigravity on Dan's Google subscription from Claude or Codex (Dan, 2026-11-29)
 
 Standing rule for Claude and Codex, every project.
