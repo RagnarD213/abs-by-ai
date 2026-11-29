@@ -2,9 +2,9 @@ CONTENT (LFC). Task name: `I Crashed My Tesla LFC R1`.
 
 # RO-39: I Crashed My Tesla Because I Didn't Trust FSD
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**Source registered November 14, 2026 from the 11/13 shoot.**
 
-**Resumed by Dan on M2, November 20, 2026.** Original chat reclaimed the edit slot and started the saved finishing chain. K01–K15 are preserved; K16–K30 remain to process. The chain finishes contextual previews and checks. No checked first-review delivery or full-film approval exists yet. The earlier pause checkpoint is retained as history.
+**Original chat resumed on M2, November 28.** All 30 frozen key pieces and the narrated review exports exist. Native key repairs/checks, a five-frame framing correction and optional AI frame comparisons are in progress. The cached page has not received its final refresh; no first-review delivery, approval or full-film render is claimed. See `Docs/RO39_RESUME_20261128.md`. Earlier pause/resume records are retained as history.
 
 ## Read first
 

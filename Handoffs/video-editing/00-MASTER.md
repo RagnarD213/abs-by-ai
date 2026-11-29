@@ -277,7 +277,7 @@ Dan, 2026-11-02: re-edit the 8 top ads on the SRM site so SRM holds its own copi
 ### 1C5 · 11/13 shoot, green screen (added 2026-11-14)
 Roll map and formats: `Docs/SHOOT_1113_FOOTAGE_REPORT.md`. Great Again T ads and sales videos are ADs; the rest is CONTENT.
 
-RO-39 resumed on M2 at Dan’s request, November 20. Preserved keys are being reused; contextual previews and checks are in production. No first-review delivery yet. [Resume record](../../Docs/RO39_RESUME_20261120.md).
+RO-39 resumed in its original chat on M2, November 28. The opening and all narrated asset previews are rendered; key repairs, current-file checks and optional frame pairs are in progress. First review has not been delivered. [Resume checkpoint](../../Docs/RO39_RESUME_20261128.md).
 
 | job | video | rolls | status | size |
 |---|---|---|---|---|
