@@ -6,6 +6,8 @@ CONTENT (LFC). Task name: `I Crashed My Tesla LFC R1`.
 
 **R1 first review delivered November 29, 2026.** [Open the checked review](http://127.0.0.1:9840/): 61.495-second opening, three colour choices, four matched voice choices, all 22 narrated asset placements plus backgrounds, and four optional complete AI frame pairs. Current opening SHA-256: `4880d204bd896ccc8070ca08ae9567d39074b2f4e9a13246fb99eaa77d1c0115`. Native key/hair and bounded independent visual reviews are complete; the known tone-only audio mismatch remains disclosed and no audible listen is claimed. Awaiting Dan’s choices, with no full film, new motion, upload or scheduling. The M2 render/edit slot is released. See `Docs/RO39_RESUME_20261128.md`; earlier dated source checks below are history.
 
+**R2 revisions received November 29.** [Manual R2 handoff](RO-39-round-2-revisions.md) saves Dan’s exact notes, current files and next actions. Dan starts a fresh Codex GPT-6.2 Sol High chat on the M2 himself. No R2 render or generation has started; R1 remains the reviewed comparison.
+
 ## Read first
 
 `00-RULES.md`, `.claude/skills/_shared/VIDEO-RULES.md`, and the shoot report `Docs/SHOOT_1113_FOOTAGE_REPORT.md` (format, orientation, camera clock, full roll map).
