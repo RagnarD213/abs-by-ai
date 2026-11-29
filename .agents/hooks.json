@@ -6,6 +6,63 @@
         "type": "command",
         "command": "python3 ./hooks/session_start_memory.py",
         "timeout": 10
+      },
+      {
+        "type": "command",
+        "command": "python3 ./hooks/sync_migrated_skills.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "abs-by-ai-safety-guards": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/safety_adapter.py no_http_server",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python3 ./hooks/safety_adapter.py blotato_ad_guard",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/safety_adapter.py voice_hard_rules",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/safety_adapter.py board_check",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/safety_adapter.py git_drift_check",
+            "timeout": 5
+          }
+        ]
       }
     ]
   }
