@@ -277,7 +277,7 @@ Dan, 2026-11-02: re-edit the 8 top ads on the SRM site so SRM holds its own copi
 ### 1C5 · 11/13 shoot, green screen (added 2026-11-14)
 Roll map and formats: `Docs/SHOOT_1113_FOOTAGE_REPORT.md`. Great Again T ads and sales videos are ADs; the rest is CONTENT.
 
-RO-39 resumed in its original chat on M2, November 28. The opening and all narrated asset previews are rendered; key repairs, current-file checks and optional frame pairs are in progress. First review has not been delivered. [Resume checkpoint](../../Docs/RO39_RESUME_20261128.md).
+RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840/) for the 61.5-second opening, colour/voice choices, all narrated assets and four optional AI pairs. Awaiting Dan; no full film or new motion. The M2 render/edit slot is released. [Delivery and resume record](../../Docs/RO39_RESUME_20261128.md).
 
 | job | video | rolls | status | size |
 |---|---|---|---|---|
@@ -305,7 +305,7 @@ RO-39 resumed in its original chat on M2, November 28. The opening and all narra
 | [RA-33](RA-33-great-again-t-s11-3-signs-your-testosterone-is-dropping.md) | Great Again T S11: 3 Signs Your Testosterone Is Dropping | C1906 | READY | S |
 | [RA-34](RA-34-great-again-t-s13-how-to-keep-your-gut-after-40.md) | Great Again T S13: How To Keep Your Gut After 40 | C1906 | READY | S |
 | [RA-35](RA-35-great-again-t-s21-the-frog-study-in-45-seconds.md) | Great Again T S21: The Frog Study In 45 Seconds | C1906 | READY | S |
-| [RO-39](RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md) | I Crashed My Tesla Because I Didn't Trust FSD | C1914 | IN PROGRESS | L |
+| [RO-39](RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md) | I Crashed My Tesla Because I Didn't Trust FSD | C1914 | DRAFT: asset choices waiting for Dan | L |
 | [RO-40](RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. | C1914 + C1915 | READY | L |
 | [RO-41](RO-41-i-ranked-15-healthy-foods-from-actually-healthy-to-basically.md) | I Ranked 15 "Healthy" Foods From Actually Healthy To Basically Candy | C1915 | BLOCKED | L |
 | [RO-42](RO-42-why-bulking-is-a-scam.md) | Why Bulking Is a Scam | C1915 | READY | L |

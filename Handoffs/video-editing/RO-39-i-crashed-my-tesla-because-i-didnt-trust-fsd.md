@@ -4,7 +4,7 @@ CONTENT (LFC). Task name: `I Crashed My Tesla LFC R1`.
 
 **Source registered November 14, 2026 from the 11/13 shoot.**
 
-**Original chat resumed on M2, November 28.** All 30 frozen key pieces and the narrated review exports exist. Native key repairs/checks, a five-frame framing correction and optional AI frame comparisons are in progress. The cached page has not received its final refresh; no first-review delivery, approval or full-film render is claimed. See `Docs/RO39_RESUME_20261128.md`. Earlier pause/resume records are retained as history.
+**R1 first review delivered November 29, 2026.** [Open the checked review](http://127.0.0.1:9840/): 61.495-second opening, three colour choices, four matched voice choices, all 22 narrated asset placements plus backgrounds, and four optional complete AI frame pairs. Current opening SHA-256: `4880d204bd896ccc8070ca08ae9567d39074b2f4e9a13246fb99eaa77d1c0115`. Native key/hair and bounded independent visual reviews are complete; the known tone-only audio mismatch remains disclosed and no audible listen is claimed. Awaiting Dan’s choices, with no full film, new motion, upload or scheduling. The M2 render/edit slot is released. See `Docs/RO39_RESUME_20261128.md`; earlier dated source checks below are history.
 
 ## Read first
 
@@ -47,12 +47,12 @@ Read-only resume check: batch `chat-RO-39-R1` remains enabled and queued with ze
 - Original footage context is recorded in `Handoffs/handoff-20261112-next-shoot-outlines.md`, the Tesla section: impact reported at about 43 s in the rear minute. This is a lookup hint, **not a verified edit point**. Inspect both native recordings silently, match the front/rear timeline, and build the narrated crash sequence from what they actually show. No frames or motion were inspected in this resume check.
 - Keep private insurance data, other people's names, trucking-company identifiers, claim/police numbers and exact location out of public records and the film. Select/crop actual footage as needed without obscuring the incident. Do not copy the claims folder or its records into the repo.
 
-No cut map, key calibration, rendered preview, media QC or review link exists yet. First-review approval stop remains required.
+At the November 17 source-preparation check, no cut map, key calibration, rendered preview, media QC or review link existed. The current R1 first-review delivery is recorded above. The approval stop before the full film still applies.
 
 ## Starter prompts
 
 **Claude: Opus 5.5, high effort.**
 > CONTENT (LFC). Name this chat "I Crashed My Tesla LFC R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md`: cut "I Crashed My Tesla Because I Didn't Trust FSD" from the 11/13 green-screen shoot, rolls C1914. Use /longform-edit (long-form green-screen standard: `.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`). Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.
 
-**Codex: GPT-6.1 Sol, high effort.**
+**Codex: GPT-6.2 Sol, high effort.**
 > CONTENT (LFC). Name this chat "I Crashed My Tesla LFC R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md`: cut "I Crashed My Tesla Because I Didn't Trust FSD" from the 11/13 green-screen shoot, rolls C1914. Use `$long-form-content-edit` with the long-form green-screen standard (`.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`). Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.

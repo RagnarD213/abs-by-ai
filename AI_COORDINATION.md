@@ -37,7 +37,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **GAT-funnel:LIVE-NOT-LAUNCHED:2026-11-18:Claude.** Round 8 live. Next: Grokbot test orders; one-page checkout handoff in README. `Docs/GAT_SALES_PAGE_BUILD_RECEIPT_20261117.md`.
 
-**RO-39:IN-PROGRESS:2026-11-28:Codex:M2.** Original chat resumed; all 30 keys and narrated previews rendered, native fixes/checks and optional frame pairs in progress. First review not delivered; full film waits. `Docs/RO39_RESUME_20261128.md`.
+**RO-39:AWAITING-DAN:2026-11-29:Codex:M2.** R1 first review delivered at http://127.0.0.1:9840/: opening, colour/voice choices, narrated assets and four optional AI pairs. Current opening 4880d204; known tone-only audio mismatch remains provisional. Full film and new motion wait for choices. Render/edit slot released. `Docs/RO39_RESUME_20261128.md`.
 
 **CLIPLIB-V2:REVIEW:2026-11-18:Codex:M2.** 14 X1 whole frame pairs approved; 6 UNDECIDED held. 33 motion submissions produced 32 native videos and one refunded technical failure; 346 of 5,000 credits used, 0 reserved. All 38 provider files (32 native, 6 exports) archived with fresh original/M2/archive/Drive SHA verification. Fourteen exact-file candidates from thirteen selected scenes passed picture gates/fresh review and are on :9875; the old bag motion remains rejected. One simpler replacement whole frame pair is checked and ready on :9876, awaiting a new Dan pick before motion; its comparison branch failed both allowed versions. 231 raw stills preserved. M6 remains with Joint Vigor. No Dan motion approval or usable keeper IDs. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
