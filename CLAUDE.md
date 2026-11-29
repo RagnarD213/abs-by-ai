@@ -1,3 +1,14 @@
+## Never call Gemini or Antigravity on Dan's Google subscription from Claude or Codex (Dan, 2026-11-29)
+
+Standing rule for Claude and Codex, every project.
+
+- **Forbidden:** from Claude Code, Codex, or any script they launch, never invoke `agy` (including `agy -p`), the `gemini` CLI, or any Antigravity/Gemini consumer OAuth token, proxy or wrapper. This includes `.claude/skills/_shared/gemini-cli/gemini.sh` (it runs `agy` on Dan's account) and anything that calls it, such as the Gemini step in `client-vsl/tools/delivery_gate.py`.
+- **Never auto-launch an Antigravity session for Dan.** If a task belongs in Antigravity, write the handoff and let Dan start it himself inside the official Antigravity app.
+- **Allowed:** Gemini through a paid Google AI Studio API key (`GEMINI_API_KEY`) or Vertex AI; Dan running Antigravity natively himself; Google Flow in Chrome (unchanged).
+- This overrides every older rule, skill, memory, receipt or handoff that says to run `agy` or `gemini.sh`, including Gemini quality review, which now goes through the API key.
+
+Why: Clause 6 of Google's Antigravity Additional Terms bans reaching Antigravity or Gemini CLI through third-party software, wrappers, proxies or outside coding agents. Breaking it has disabled access (permanent on a second offense) and puts Dan's whole Google account (Gmail, Drive, YouTube, Google Ads) at risk. Memory: `no-google-subscription-from-third-party-apps`.
+
 ## Always notify Dan when a video is ready for review (Dan, 2026-11-29)
 
 Standing rule for Claude, Codex and Antigravity. Whenever a video cut or reviewable round is ready for Dan's review, notify him right away in chat AND via an M6 macOS notification (`python3 .claude/skills/_shared/notify_review.py`, also fired automatically by `queue.py set <ID> delivered|draft_review` and `editcap.py release <ID> --review`). Any chat that launches a background or M2 edit monitors it so Dan gets alerted in chat the moment the review page is live. Full rule: AGENTS.md, same heading. Memory: `notify-when-video-ready-for-review`.

@@ -2,6 +2,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 
 - [Google subscription first](veo-subscription-first.md): 11-08 Claude + Codex video and image attempts on Google/Flow; paid API only after recorded subscription failure
 ## Working with Dan
+- [Never run Gemini/Antigravity from Claude or Codex](no-google-subscription-from-third-party-apps.md): 11-29 account-ban risk: no agy, gemini CLI, gemini.sh or OAuth bridge on his subscription, no auto-launch; API key/Vertex fine; Dan starts Antigravity himself
 - Agency (SRM) work: 11-02: Upwork, outreach, no-calls rule and SRM email memory live in the Social Response Marketing project (`~/Projects/Claude/Projects/Social Response Marketing`)
 - [Client ledger gates client work](client-ledger-gates-client-work.md): 11-19: every client instruction itemized in his exact words the turn it arrives; client_ledger.py gate before build, review and any send; never 'approved by client' without his quote
 - [Client message lessons](client-message-lessons.md): 11-27 greet back by name, recommend with a business reason, commit a delivery day; never invent facts about Dan
@@ -124,7 +125,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Real demos + down-arrow CTA](real-demos-and-down-arrow-cta.md): 11-19 exercise demos in any video = real B-roll (gym + home); funnel video CTA = "Click the button below" + down arrows, no in-video button
 - [Delegate to Codex until Nov 26](delegate-to-codex-until-nov-26.md): 11-20: Claude usage low; until Thu 11-26 delegate as much as possible to Codex, incl. Claude-owned edits
 - [Ask before Codex fast mode](ask-before-codex-fast-mode.md): 11-24: never use the priority (fast) tier without asking Dan, especially when usage is low
-- [Gemini agy for next long-form green screen](gemini-agy-next-longform-greenscreen.md): 11-25 default after RO-24 blind rebuild passed; not yet an AGENTS.md rule
+- [Gemini agy for next long-form green screen](gemini-agy-next-longform-greenscreen.md): 11-25 default after RO-24 blind rebuild passed; Dan launches it natively, never Claude/Codex; not yet an AGENTS.md rule
 - [January 2027 launch plan](january-2027-launch-plan.md): 11-27: Dec month plan; GAT + greens live in Jan, $5k-8k ad cash, ChatGPT $500 plan ends 12-20, goal $10k revenue and $10k projected profit
 - [Notify when video ready for review](notify-when-video-ready-for-review.md): 11-29: always notify Dan in chat + M6 desktop alert (`notify_review.py`, auto-fired by `queue.py` and `editcap.py`) whenever a video is ready for review
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert
