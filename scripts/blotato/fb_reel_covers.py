@@ -38,6 +38,7 @@ import os
 import re
 import subprocess
 import urllib.request
+import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "fb_reel_covers.json")
@@ -103,7 +104,12 @@ def main() -> int:
         next_url = page.get("paging", {}).get("next")
         if not next_url:
             break
-        page = get(next_url.split(GRAPH + "/", 1)[1], tok)
+        next_parts = urllib.parse.urlsplit(next_url)
+        if next_parts.hostname != "graph.facebook.com":
+            raise ValueError("Unexpected Facebook pagination host")
+        next_path = re.sub(r"^/v[0-9.]+/", "", next_parts.path).lstrip("/")
+        next_query = urllib.parse.urlencode([(k, v) for k, v in urllib.parse.parse_qsl(next_parts.query) if k != "access_token"])
+        page = get(next_path + ("?" + next_query if next_query else ""), tok)
     for r in reels:
         line = first_line(r.get("description"))
         hit = next((c for c in config if first_line(c["match"]) == line), None)
