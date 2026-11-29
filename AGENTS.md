@@ -1,3 +1,7 @@
+## Never start a handoff yourself (Dan, 2026-11-29)
+
+Dan: "Never start handoffs yourself by default going forward." "Only if I authorize." Write the handoff, give the ready-to-paste starter prompt and recommended model, and wait. Start it only when Dan says to, or asked for it in the same request. This covers new sessions, background CLI launches, scheduled auto-starts and automatic fresh-task video rounds, and overrides older auto-start wording. Continuing your own task in the same chat is not a handoff. Memory: `never-start-handoffs-yourself`.
+
 ## A video made private comes off sixpackabs.com the same day (Dan, 2026-11-18)
 
 Standing rule for Claude and Codex. Whenever any video is made private (also unlisted or deleted) on YouTube, whoever does it, or whoever notices it, takes its page off sixpackabs.com in the same step: set its `spa_video` post (and any article post for it) to **draft**, never delete, then check sixpackabs.com's home page and /videos/ for the title and confirm the page returns 404 or is gone. A private video shows a broken player to every visitor but Dan. The hourly sync drafts pages whose video leaves the public feed (`Docs/SIXPACKABS_SITE.md`), but do not wait for it: do it by hand immediately. A page drafted by hand stays draft; restore it (publish) only when the video is public again. Verify the video's real YouTube privacy first (`curl` the oEmbed URL: 200 = public or unlisted, 401 = private). Memory: `private-video-comes-off-the-site`.

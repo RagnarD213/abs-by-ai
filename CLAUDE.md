@@ -1,3 +1,7 @@
+## Never start a handoff yourself (Dan, 2026-11-29)
+
+Dan: "Never start handoffs yourself by default going forward." "Only if I authorize." Write the handoff, give the ready-to-paste starter prompt and recommended model, and wait. Start it only when Dan says to, or asked for it in the same request. This covers new sessions, background CLI launches, scheduled auto-starts and automatic fresh-task video rounds, and overrides older auto-start wording. Continuing your own task in the same chat is not a handoff. Memory: `never-start-handoffs-yourself`.
+
 ## A video made private comes off sixpackabs.com the same day (Dan, 2026-11-18)
 
 Standing rule, Claude and Codex. When any video is made private, unlisted or deleted on YouTube, set its sixpackabs.com page (and article) to draft right away, never delete, and verify the page is gone from the home page and /videos/. Full rule: AGENTS.md, same heading. Memory: `private-video-comes-off-the-site`.
