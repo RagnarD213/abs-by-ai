@@ -168,3 +168,13 @@ The exact approved R5 9:16 master (`528,286,955` bytes, SHA-256 `099ff36ff79ea1f
 | WV-05 Great Again T \| Eternal Burn AM/PM | Codex R5 | 9:16 | 10:03 | https://youtu.be/VNnMIqJeVaU | yes, R5 approved 11-29 (N10 7:31–7:39 live-funnel hold preserved) | Studio auto-generated frame 2 (Dan on camera; all 3 Studio frames show Dan on camera) |
 
 Receipt: `Docs/WV05_YOUTUBE_SETUP_RECEIPT_20261129.md`. No organic publishing.
+
+## 2026-11-29: WV-07 Great Again T Upsell 4 (Abs By AI) R4
+
+The exact approved R4 9:16 master (`257,629,852` bytes, SHA-256 `43777f2ade34e200beb37ec8d05ce91c6a34944f236f5bcbe3da3af2fdb92905`, `1080×1920`, `4:38.879`) uploaded unchanged to `Daniel Rose` (`@danrosefit`, `UC236gjadarHAhEhOMYNGJ9g`), verified Unlisted, HD processed (`1080p HD`), embeddable, English (`defaultLanguage=en`, `defaultAudioLanguage=en`), not made for kids, AI use = No (zero AI video clips; real camera/exercise footage, Soft Blue Light graphics, real app screens with two non-person food bowl photos and a labeled in-app goal image documented in receipt), no claims or restrictions. Private Drive backup verified (`1YflqoZq3thPq121H6Yw6RxBE1FxTeqf0`). Storefront page `/pages/great-again-t-upsell-4` still returns 404; separate checkout rollout remains pending.
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| WV-07 Great Again T \| Abs By AI | Codex R4 | 9:16 | 4:39 | https://youtu.be/tV6G1Mfh5is | yes, R4 approved 11-29 | Approved blind pick Round 2 · X2 (`WV-07 \| 9x16 \| R2-X2 FINAL.jpg`, `Wait! One Final Step / Great Again T Workout & Nutrition Program / One Time Discount Opportunity!`, installed and served maxres read back 11-29) |
+
+Receipt: `Docs/WV07_YOUTUBE_SETUP_RECEIPT_20261129.md`. No organic publishing.
