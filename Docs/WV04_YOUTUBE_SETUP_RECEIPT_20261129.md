@@ -22,7 +22,10 @@ Verified November 29, 2026. Scope limited to YouTube upload and Studio setup (`H
 - **Language:** `English` (both Video language and Title & description language saved and read back after reload; API `defaultLanguage: "en"`, `defaultAudioLanguage: "en"`)
 - **Audience:** `No, it's not made for kids` (`madeForKids: false`, `selfDeclaredMadeForKids: false`)
 - **Captions:** Burned-in captions in video; no separate caption track uploaded
-- **Thumbnail:** Studio auto-generated thumbnail 2 (Dan on camera; all 3 auto-generated frames visually confirmed to show Dan on camera; no custom cover uploaded)
+- **Thumbnail:** Approved custom 9:16 thumbnail **X3-revised** (`ONE TIME DISCOUNT OPPORTUNITY FOR GREAT AGAIN T. 66% OFF.` — empty bottle vs 6-bottle stack; chosen from an 8-option blind set `X1`–`X8` and approved after Dan's text revision). Installed via `scripts/youtube/set-thumbnail.js` and visually verified from the served YouTube `maxresdefault.jpg` (`1280×720`, `111,820` bytes); API reports `hasCustomThumbnail: true`.
+  - Final PNG (`1080×1920`, `2,089,294` bytes): `social media graphics/youtube/thumbnails/Great Again T Prepaid Pack Upgrade/FINAL-APPROVED/WV-04 | 9x16 | X3-revised FINAL.png` (SHA-256 `c945b7eba99b43eef140cf2601404f8a58fc11204f2dca90e76c9d3095700bc4`) — ready for website upsell player poster reuse
+  - Final JPG (`1080×1920`, `456,439` bytes, uploaded to YouTube): `social media graphics/youtube/thumbnails/Great Again T Prepaid Pack Upgrade/FINAL-APPROVED/WV-04 | 9x16 | X3-revised FINAL.jpg` (SHA-256 `2983de2115c8a0ac8b1ed0b07502155a89816020cd6804438ed7f27092a51669`)
+  - Discount calculation: biggest bundle is 9 bottles for `$299` (`$33.22/bottle`) vs `$97` base = `65.75%` off → `66% off` (6-bottle `$199` bundle = `65.81%` off → `66% off`)
 - **AI use disclosure:** `Yes` (verified checked in Studio for the realistic AI-generated salad shot at 5:35)
 - **Visibility:** `Unlisted` (verified in Studio after reload and via YouTube Data API)
 - **Embedding:** `Allow embedding` checked in Studio; API `embeddable: true`; YouTube oEmbed returned HTTP 200

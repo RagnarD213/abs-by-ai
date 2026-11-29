@@ -155,7 +155,7 @@ The exact approved R5 9:16 master (`519,529,216` bytes, SHA-256 `e7df11bb30cf824
 
 | Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
 |---|---|---|---|---|---|---|
-| WV-04 Great Again T \| Prepaid Pack Upgrade | Codex R5 | 9:16 | 8:31 | https://youtu.be/REWjK3AA7Xc | yes, R5 approved 11-21 / 11-29 | Studio auto-generated frame 2 (Dan on camera; all 3 Studio frames show Dan on camera) |
+| WV-04 Great Again T \| Prepaid Pack Upgrade | Codex R5 | 9:16 | 8:31 | https://youtu.be/REWjK3AA7Xc | yes, R5 approved 11-21 / 11-29 | Approved blind pick X3-revised (`WV-04 \| 9x16 \| X3-revised FINAL.jpg`, `ONE TIME DISCOUNT OPPORTUNITY FOR GREAT AGAIN T. 66% OFF.`, installed and served maxres read back 11-29) |
 
 Receipt: `Docs/WV04_YOUTUBE_SETUP_RECEIPT_20261129.md`. No organic publishing.
 
