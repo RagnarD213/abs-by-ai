@@ -167,3 +167,6 @@ Videos to Review/
 
 # Dan voice corpus: raw text, never in the public repo (mirrored to Drive 1FE1_fv6XhV96w4OQDji51w7Lrz6ZpiOM)
 voice-corpus/
+
+# Private job handoffs (public repo)
+Handoffs/gemini-scheduled-tasks-20261129/private/

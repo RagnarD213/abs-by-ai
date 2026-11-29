@@ -128,6 +128,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Gemini agy for next long-form green screen](gemini-agy-next-longform-greenscreen.md): 11-25 default after RO-24 blind rebuild passed; Dan launches it natively, never Claude/Codex; not yet an AGENTS.md rule
 - [January 2027 launch plan](january-2027-launch-plan.md): 11-27: Dec month plan; GAT + greens live in Jan, $5k-8k ad cash, ChatGPT $500 plan ends 12-20, goal $10k revenue and $10k projected profit
 - [Notify when video ready for review](notify-when-video-ready-for-review.md): 11-29: always notify Dan in chat + M6 desktop alert (`notify_review.py`, auto-fired by `queue.py` and `editcap.py`) whenever a video is ready for review
+- [Claude schedules stopped](claude-scheduled-tasks-stopped.md): 11-29: all moved to Gemini/Antigravity; queue top-up and other routines don't run in Claude; don't recreate
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert
 - [Exercise demo length](exercise-demo-length-15s.md): 11-15: every demo targets 15 s, minimum 10 s; 1-2 reps too brief, add cues like rep pace
 - [Major decisions with Claude](claude-codex-major-decisions.md): 10-28: independent proposals, evidence-based comparison, openly revise, merge once, one implementation owner; reusable template in Docs
