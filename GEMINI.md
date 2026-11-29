@@ -79,8 +79,8 @@ Rules:
 
 ## 6. Benchmark Every Video Against Approved Claude/Codex Masters Before Review (Dan, 2026-11-29)
 
-- Before showing Dan any video review page, benchmark the rendered video side-by-side against an approved Claude or Codex master from the same shoot/format across **colour, voice, B-roll continuity, framing, graphics, and pacing** (by measurement AND by eye at native size).
-- Always reuse Claude and Codex's proven shoot recipes (for example, on 8/28 pool rolls: Claude's 65-point `ra14/round2/colour/lab.py` LUT with highlight knee, vibrance, S-curve contrast, and skin-only golden hue rotation, plus daylight-matched B-roll; for voice: `voice_chain.py` fitted EQ first with Dan's October 12 bass lift **appended**, never replacing the fitted EQ, verified 12/12 on `audio_gate.py`).
+- **Hard gate before Dan's review (focus especially on colour correction and voice):** never send a video to Dan for review until **colour correction and voice** are double-checked and verified up to Claude and Codex's standards (in addition to framing, cuts, graphics, and B-roll continuity), compared side-by-side by measurement AND by eye at native size against an approved Claude or Codex master from the same shoot/format.
+- Always reuse Claude and Codex's proven shoot recipes (for example, on 8/28 pool rolls: Claude's 65-point `ra14/round2/colour/lab.py` LUT with highlight knee, vibrance, S-curve contrast, and skin-only golden hue rotation, plus daylight-matched B-roll, as approved in DS-25 R2 Look A; for voice: `voice_chain.py` fitted EQ first with Dan's October 12 bass lift + smooth mid/treble polish **appended**, never replacing the fitted EQ, verified 12/12 on `audio_gate.py`, as approved in DS-25 R2 Voice A).
 - If the comparison shows anything weaker than Claude or Codex would ship, fix and re-render **before** presenting the review page to Dan.
 
 ---
