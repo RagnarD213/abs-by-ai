@@ -462,7 +462,11 @@
   "added": "2026-10-21",
   "parent_config": "scripts/blotato/configs/ro17-3-healthy-foods.json",
   "after": "scripts/blotato/configs/ro17-3-healthy-foods.json",
-  "planned": "2026-12-14 09:00"
+  "planned": "2026-12-14 09:00",
+  "queued": {
+   "date": "2026-11-29",
+   "main": "2026-12-14T15:00:00.000Z"
+  }
  },
  {
   "config": "scripts/blotato/configs/sl19-short2-trail-mix-more-calories-than-a-big-mac.json",
@@ -472,7 +476,11 @@
   "added": "2026-10-21",
   "parent_config": "scripts/blotato/configs/ro17-3-healthy-foods.json",
   "after": "scripts/blotato/configs/ro17-3-healthy-foods.json",
-  "planned": "2026-12-15 09:00"
+  "planned": "2026-12-15 09:00",
+  "queued": {
+   "date": "2026-11-29",
+   "main": "2026-12-15T15:00:00.000Z"
+  }
  },
  {
   "config": "scripts/blotato/configs/ds02-getting-abs-looksmaxxes-your-face.json",
@@ -481,7 +489,11 @@
   "label": "How Getting Abs Looksmaxxes Your Face",
   "added": "2026-10-27",
   "note": "Muhammad final HD. Approved cover (B with larger title). Target Thu 2027-02-04, 9 AM America/Chicago. Four media uploads hash-checked.",
-  "planned": "2026-12-15 18:00"
+  "planned": "2026-12-15 18:00",
+  "queued": {
+   "date": "2026-11-29",
+   "main": "2026-12-16T00:00:00.000Z"
+  }
  },
  {
   "config": "scripts/blotato/configs/ro20c-what-to-buy.json",
@@ -489,7 +501,11 @@
   "job": "RO-20C",
   "label": "What To Buy For Your Health At Every Income Level",
   "added": "2026-10-21",
-  "kitchen": true
+  "kitchen": true,
+  "queued": {
+   "date": "2026-11-29",
+   "main": "2026-12-16T15:00:00.000Z"
+  }
  },
  {
   "config": "scripts/blotato/configs/ds03-3-most-important-supplements-for-men.json",
