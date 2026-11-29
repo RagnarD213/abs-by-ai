@@ -148,3 +148,13 @@ The exact approved R1 9:16 (sha256 `22501825…c2d2`) uploaded unchanged, verifi
 | RA-09 Do You Think AI Is Changing The World | Claude R1 | 9:16 | 0:59 | https://youtu.be/RToVv-Xgfj8 | yes, R1 approved 10-22 | Round 3 design C, real pool photo-13 with natural background, USE AI TO GET REAL ABS + REAL PHOTO OF ME, NOT AI-GENERATED, installed/read back |
 
 Trial group 200913806626, ad 829196685786. Receipt: `Docs/RA09_SETUP_RECEIPT_20261022.md`. No organic publishing.
+
+## 2026-11-29: WV-04 Great Again T Upsell 1 (Prepaid Packs) R5
+
+The exact approved R5 9:16 master (`519,529,216` bytes, SHA-256 `e7df11bb30cf824dff99d448e939d71b3a4fde9caad9a2ee0c2be221b05b877e`, `1080×1920`, `8:30.710`) uploaded unchanged to `Daniel Rose` (`@danrosefit`, `UC236gjadarHAhEhOMYNGJ9g`), verified Unlisted, HD processed (`1080p HD`), embeddable, English, not made for kids, AI use = Yes (realistic generated salad shot at 5:35), no claims or restrictions. YouTube setup only; separate checkout staging and Drive backup remain pending.
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| WV-04 Great Again T \| Prepaid Pack Upgrade | Codex R5 | 9:16 | 8:31 | https://youtu.be/REWjK3AA7Xc | yes, R5 approved 11-21 / 11-29 | Studio auto-generated frame 2 (Dan on camera; all 3 Studio frames show Dan on camera) |
+
+Receipt: `Docs/WV04_YOUTUBE_SETUP_RECEIPT_20261129.md`. No organic publishing.
