@@ -1,4 +1,4 @@
-"""Use native audio/video on the Gemini API when the subscription CLI gives only stills."""
+"""Use native audio/video on the Gemini API, billed to the API key, never the consumer subscription."""
 import json
 import math
 import os
@@ -25,7 +25,7 @@ def api_key():
         match = re.match(r"""\s*(?:export\s+)?GEMINI_API_KEY\s*=\s*["']?([^"'\s]+)""", line)
         if match:
             return match[1]
-    raise ValueError("Gemini API key is unavailable for native video fallback")
+    raise ValueError("Gemini API key is unavailable for the native video check")
 
 
 def call(path, key, data=None, headers=None, method=None):

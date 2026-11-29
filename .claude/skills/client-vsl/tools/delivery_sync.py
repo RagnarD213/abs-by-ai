@@ -61,7 +61,8 @@ def srt_cues(path, duration, fps):
         if len(lines) < 3 or not lines[0].isdigit() or not (match := pattern.fullmatch(lines[1].strip())):
             raise ValueError(f"invalid SRT cue in {path}: {block[:85]}")
         start, end = map(seconds, match.groups())
-        words = tokens(re.sub(r"<[^>]+>", "", " ".join(lines[2:])))
+        visible = re.sub(r"<[^>]+>", "", " ".join(lines[2:]))
+        words = tokens(re.sub(r"(?<!\S)&(?!\S)", " and ", visible))
         if not 0 <= start < end <= duration + 1 / fps or not words:
             raise ValueError(f"SRT cue {lines[0]} has invalid timing or empty text")
         if cues and start < cues[-1][0]:
@@ -71,7 +72,16 @@ def srt_cues(path, duration, fps):
 
 
 def transcript_words(words):
-    expanded = [(token, word["t"], word["e"]) for word in words for token in tokens(word["w"])]
+    expanded = []
+    for word in words:
+        spoken = word["w"].strip()
+        if spoken == "&":
+            spoken = "and"
+        # Whisper can time the symbol separately from the preceding number.
+        # Keep that spoken unit and its own timestamps, as with "98%" in SRT.
+        if expanded and expanded[-1][0].isdigit() and spoken in ("%", "+"):
+            spoken = "percent" if spoken == "%" else "plus"
+        expanded.extend((token, word["t"], word["e"]) for token in tokens(spoken))
     if not expanded or any(not 0 <= start <= end < math.inf for _, start, end in expanded):
         raise ValueError("Whisper did not produce a usable word transcript")
     return expanded
@@ -119,6 +129,33 @@ def caption_alignment(srt, words, duration, fps):
             "cue_count": len(cues), "max_allowed_s": SYNC_TOLERANCE,
             "transcribed_words": len(words), "caption_words": len(expected),
             "word_mismatches": missing + insertions, "timing_violations": timing}
+
+
+def caption_word_retry(words, isolated, start, end):
+    """Replace a disputed passage only between reliable audio transcript anchors."""
+    nearby = [(index, word) for index, word in enumerate(words)
+              if isolated[0][1] - 0.5 <= word[1] <= isolated[-1][2] + 0.5]
+    correspondences = difflib.SequenceMatcher(
+        None, [word[0] for _, word in nearby], [word[0] for word in isolated], autojunk=False,
+    )
+    left = right = None
+    for block in correspondences.get_matching_blocks():
+        # Two adjacent words establish which occurrence this clip recognized.
+        for offset in range(block.size - 1):
+            i, j = block.a + offset, block.b + offset
+            pairs = [(nearby[i + k][1], isolated[j + k]) for k in (0, 1)]
+            if any(abs(first[1] - second[1]) > 0.5 for first, second in pairs):
+                continue
+            if max(pairs[1][0][2], pairs[1][1][2]) <= start:
+                left = (nearby[i + 1][0] + 1, j + 2)
+            if right is None and min(pairs[0][0][1], pairs[0][1][1]) >= end:
+                right = (nearby[i][0], j)
+    if left is None or right is None or left[0] >= right[0] or left[1] >= right[1]:
+        return None
+    replacement = words[:left[0]] + isolated[left[1]:right[1]] + words[right[0]:]
+    if any(a[1] > b[1] for a, b in zip(replacement, replacement[1:])):
+        return None
+    return replacement
 
 
 def check_source_ranges(data, duration, fps):

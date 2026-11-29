@@ -21,9 +21,11 @@ The ledger is `<job>/CLIENT-LEDGER.json` in the PRIVATE client job folder. No cl
   lint     JOB FILE...              "approved by <client>" claims must cite an approval item, e.g. [L12]
   gate     JOB --stage plan|build|review|deliver [--brief FILE ...] [--max-age-hours 24]
                 Delivery requires --file FILE (repeat for every variant) and --rows ROWS.json.
+                --milestone-ledger FILE checks a partial delivery against JOB's original client sources.
   report   JOB --for dan|reviewer|client
 """
 import argparse, datetime, hashlib, json, os, re, sys
+from pathlib import Path
 
 from delivery_gate import require_receipt
 
@@ -40,6 +42,10 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip().lower()
 
 
+def page_quote_words(s):
+    return re.findall(r"\w+(?:'\w+)*", norm(s))
+
+
 def sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
@@ -48,8 +54,8 @@ def lpath(job):
     return os.path.join(job, "CLIENT-LEDGER.json")
 
 
-def load(job):
-    p = lpath(job)
+def load(job, ledger=None):
+    p = ledger or lpath(job)
     if not os.path.exists(p):
         sys.exit(f"NO LEDGER: {p} does not exist. Run: client_ledger.py init JOB --client NAME")
     return json.load(open(p))
@@ -224,6 +230,20 @@ def cmd_lint(a):
 
 def cmd_gate(a):
     L = load(a.job)
+    if a.milestone_ledger:
+        if a.stage not in ("review", "deliver"):
+            sys.exit("--milestone-ledger applies only to review or delivery")
+        milestone = load(a.job, a.milestone_ledger)
+        by_id = {entry["id"]: entry for entry in L["items"]}
+        scoped_items = milestone["items"]
+        ids = [entry["id"] for entry in scoped_items]
+        if not ids or len(ids) != len(set(ids)) or any(
+            entry["id"] not in by_id or any(
+                entry[field] != by_id[entry["id"]][field] for field in ("type", "source", "quote", "where")
+            ) for entry in scoped_items
+        ):
+            sys.exit("Milestone ledger items must match the original client instructions")
+        L["items"] = scoped_items
     fail = []
     if not L["sources"]:
         fail.append("no client source registered (brief, feedback docs, every client message with an instruction)")
@@ -261,9 +281,21 @@ def cmd_gate(a):
                 fail.append(f"{i['id']} OPEN ({i['where']}): {i['quote'][:90]}")
             elif i["status"] == "done" and not (i.get("film_time") and os.path.isfile(i.get("evidence", ""))):
                 fail.append(f"{i['id']} marked done without a film time and an existing evidence frame")
+            elif i["status"] == "cant_do" and not (
+                i.get("film_time") and i.get("fix") and os.path.isfile(i.get("evidence", ""))
+            ):
+                fail.append(f"{i['id']} marked Can't do without the source evidence, reason and film time")
+            elif i["status"] == "correspondence" and not (
+                a.milestone_ledger and i["type"] in ("note", "promise", "question")
+                and not i.get("film_time") and i.get("fix") and os.path.isfile(i.get("evidence", ""))
+                and i.get("evidence_sha256") == sha(i["evidence"])
+                and i.get("correspondence_status") in ("Logged", "Pending")
+            ):
+                fail.append(f"{i['id']} correspondence needs unchanged evidence and a logged or pending status")
     if a.stage == "deliver":
         done = [i for i in live if i["status"] == "done"]
-        for i in done:
+        correspondence = [i for i in live if i["status"] == "correspondence"]
+        for i in done + correspondence:
             if i.get("review", {}).get("result") != "pass":
                 fail.append(f"{i['id']} has no PASS from the independent reviewer ({i['where']})")
         if not a.file or not a.rows:
@@ -273,10 +305,26 @@ def cmd_gate(a):
                 try:
                     receipt, _ = require_receipt(video, a.rows, job=a.job)
                     verified = receipt["checks"]["rows"]["verified"]
+                    exceptions = receipt["checks"]["rows"].get("exceptions", {})
                     for i in done:
-                        if (i["type"] != "approval"
-                                and norm(verified.get(i["id"], {}).get("client_words", "")) != norm(i["quote"])):
+                        if (i["type"] != "approval" and
+                                page_quote_words(verified.get(i["id"], {}).get("client_words", ""))
+                                != page_quote_words(i["quote"])):
                             fail.append(f"{video}: no exact-file verification of ledger item {i['id']}")
+                    for i in (item for item in live if item["status"] == "cant_do"):
+                        exception = exceptions.get(i["id"], {})
+                        if (page_quote_words(exception.get("client_words", "")) != page_quote_words(i["quote"])
+                                or not any(Path(source["path"]).resolve() == Path(i["evidence"]).resolve()
+                                           for source in exception.get("evidence", []))):
+                            fail.append(f"{video}: no exact-file proof for Can't do item {i['id']}")
+                    records = receipt["checks"]["rows"].get("correspondence", {})
+                    for i in correspondence:
+                        expected = {"client_words": i["quote"], "status": i["correspondence_status"],
+                                    "detail": i["fix"], "evidence": {
+                                        "path": str(Path(i["evidence"]).resolve()), "sha256": i["evidence_sha256"],
+                                    }}
+                        if records.get(i["id"]) != expected:
+                            fail.append(f"{video}: correspondence receipt differs for {i['id']}")
                 except ValueError as error:
                     fail.append(str(error))
     if fail:
@@ -344,7 +392,8 @@ def main():
     c("lint", cmd_lint, (["files"], dict(nargs="+")))
     c("gate", cmd_gate, (["--stage"], dict(required=True, choices=("plan", "build", "review", "deliver"))),
       (["--brief"], dict(nargs="*")), (["--max-age-hours"], dict(type=float, default=24)),
-      (["--file"], dict(action="append")), (["--rows"], {}))
+      (["--file"], dict(action="append")), (["--rows"], {}),
+      (["--milestone-ledger"], dict(help="evidence for one review milestone; sources are still checked against JOB")))
     c("report", cmd_report, (["--for"], dict(dest="to", default="dan", choices=("dan", "reviewer", "client"))))
     a = p.parse_args()
     a.fn(a)

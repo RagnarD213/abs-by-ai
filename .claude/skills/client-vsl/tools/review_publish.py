@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from delivery_gate import require_receipt, sha256
+from delivery_gate import CANT_DO, require_receipt, sha256
 
 
 def checked_review(video, captions, rows_path, job):
@@ -14,17 +14,21 @@ def checked_review(video, captions, rows_path, job):
     except ValueError as error:
         raise SystemExit(str(error)) from None
     confirmed = receipt["checks"]["rows"]["verified"]
+    exceptions = receipt["checks"]["rows"].get("exceptions", {})
     for row in rows["asked"]:
         verification = confirmed.get(row["id"])
-        row["verdict"] = "Done" if verification else "not yet"
-        row["t"] = verification["t"] if verification else None
-        if not verification:
+        exception = exceptions.get(row["id"])
+        row["verdict"] = "Done" if verification else CANT_DO if exception else "not yet"
+        evidence = verification or exception
+        row["t"] = evidence["t"] if evidence else None
+        if not evidence:
             row["fix"] = ""
     for row in rows.get("open", []):
         row.pop("t", None)
     rows["checks"] = [
-        "Caption timing, picture-to-dialogue source times and Gemini video with audio passed.",
-        "Independent whole-film review with sound passed.",
+        "Caption timing and picture-to-dialogue source times passed.",
+        "An independent reviewer checked the full video and soundtrack with tools.",
+        "Gemini is an advisory check. Confirmed defects block delivery.",
         f"{len(confirmed)} rows verified against the final film's transcript.",
         f"Video SHA-256 {receipt['sha256']}",
     ]
