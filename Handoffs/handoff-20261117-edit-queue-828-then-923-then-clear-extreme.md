@@ -11,8 +11,7 @@ Dan's decision, 2026-11-17: finish the last edits that still need the 8/28 and 9
 Run each in its own task, in this order. Each edit task runs `editroute.py pick` then `editcap.py acquire` first (rules in `AGENTS.md`). The two clear handoffs run only after Dan has approved the edits above them.
 
 **A. 8/28 shoot (229 GB)**
-1. `How To Do M100s SFC R1`: `Handoffs/video-editing/DS-25-how-to-do-m100s.md` (B-roll found: roll C1736 on the 10/15 shoot). Claude Opus 5.5, high.
-   > Read `Handoffs/video-editing/00-RULES.md`, then execute `Handoffs/video-editing/DS-25-how-to-do-m100s.md` including its 2026-11-17 update: cut the dedicated short "How To Do M100s" (SFC) from its 8/28 raw takes and the 10/15 C1736 B-roll. Best take of every line, 1080x1920, 45-66 s, J2 captions, every B-roll cue filled, corrected and checked in the render, lav picked per file, 8/28 S-Log3 conversion. Every gate, independent audit, deliver, send me the review copy, update the queue.
+1. `How To Do M100s SFC R1`: `Handoffs/video-editing/DS-25-how-to-do-m100s.md`. **Gemini (`agy`, Neon High) on the M2, rewritten 2026-11-29.** Use the starter command at the bottom of that file; do not fire a Claude or Codex version.
 2. `Pushup Masterclass LFC R2`: `Handoffs/video-editing/RO-09-pushup-masterclass.md`. Claude Opus 5.5, high.
    > Read `Handoffs/video-editing/00-RULES.md`, then execute `Handoffs/video-editing/RO-09-pushup-masterclass.md` including its 2026-11-17 update: cut the Pushup Masterclass (LFC, 16:9) from 8/28 rolls C1680, C1681, GoPro angles and the 10/15 pickup C1732. First search once more for the spoken teaching; if it is not found, build the demonstration-only film with level cards and say so in the review. Every gate, independent audit, deliver, send me the review copy, update the queue.
 3. `Clear 8-28 Shoot Setup`: `Handoffs/handoff-20261117-clear-828-shoot-from-extreme.md`. Claude Sonnet 5.5, medium. **Fire only after I have approved both 8/28 edits.**
