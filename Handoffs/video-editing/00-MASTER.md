@@ -81,7 +81,7 @@ Deliverable: 9:16 master ≤0:59 + 16:9 from the same edit. The square comes aft
 | [DS-22](DS-22-how-to-use-the-ab-wheel.md) | How To Use The Ab Wheel | C1672 | UPLOADED | S |
 | [DS-23](DS-23-how-to-do-side-laterals.md) | How To Do Side Laterals | C1672 | UPLOADED | S |
 | [DS-24](DS-24-how-to-do-rear-delt-flys.md) | How To Do Rear Delt Flys | C1672 | UPLOADED | S |
-| [DS-25](DS-25-how-to-do-m100s.md) | How To Do M100s | C1672 | DELIVERED: awaiting Dan | S |
+| [DS-25](DS-25-how-to-do-m100s.md) | How To Do M100s | C1672 | UPLOADED | S |
 
 ### 1C · Organic long-form (9)
 
@@ -236,7 +236,7 @@ Thirty dedicated Shorts and two long-form recordings. Working content sources: E
 | [DS-95](DS-95-what-to-do-your-first-day-at-the-gym.md) | What To Do Your First Day At The Gym | 10/23 C1891 | READY | S |
 | [DS-96](DS-96-how-to-pick-the-right-weight-on-every-exercise.md) | How To Pick The Right Weight On Every Exercise | 10/23 C1891 | READY | S |
 | [DS-97](DS-97-how-to-stop-feeling-embarrassed-at-the-gym-when-you-re-fat.md) | How To Stop Feeling Embarrassed At The Gym When You're Fat | 10/23 C1891 | READY | S |
-| [DS-98](DS-98-the-only-5-machines-you-need-at-the-gym.md) | The Only 5 Machines You Need At The Gym | 10/23 C1891 | DELIVERED: awaiting Dan | S |
+| [DS-98](DS-98-the-only-5-machines-you-need-at-the-gym.md) | The Only 5 Machines You Need At The Gym | 10/23 C1891 | UPLOADED | S |
 | [DS-99](DS-99-why-i-use-machines-and-cables-instead-of-barbells-at-41.md) | Why I Use Machines And Cables Instead Of Barbells At 41 | 10/23 C1891 | READY | S |
 | [DS-100](DS-100-the-3-gym-exercises-i-never-do.md) | The 3 Gym Exercises I Never Do | 10/23 C1892 | READY | S |
 | [DS-101](DS-101-the-only-2-exercises-you-need-for-a-wide-back.md) | The Only 2 Exercises You Need For A Wide Back | 10/23 C1892 | READY | S |
@@ -277,13 +277,13 @@ Dan, 2026-11-02: re-edit the 8 top ads on the SRM site so SRM holds its own copi
 ### 1C5 · 11/13 shoot, green screen (added 2026-11-14)
 Roll map and formats: `Docs/SHOOT_1113_FOOTAGE_REPORT.md`. Great Again T ads and sales videos are ADs; the rest is CONTENT.
 
-RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840/) for the 61.5-second opening, colour/voice choices, all narrated assets and four optional AI pairs. Awaiting Dan; no full film or new motion. The M2 render/edit slot is released. [Delivery and resume record](../../Docs/RO39_RESUME_20261128.md).
+RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840/) for the 61.5-second opening, colour/voice choices, all narrated assets and four optional AI pairs. Awaiting Dan; no full film or new motion. The M2 render/edit slot is released. [Delivery and resume record](../../Docs/RO39_RESUME_20261128.md). R2 revisions are saved in the [manual R2 handoff](RO-39-round-2-revisions.md); Dan starts the new chat. No R2 production has started.
 
 | job | video | rolls | status | size |
 |---|---|---|---|---|
 | [WV-03](WV-03-great-again-t-vsl.md) | Great Again T VSL | C1903 | DRAFT: asset choices waiting for Dan | L |
 | [WV-04](WV-04-great-again-t-upsell-1-prepaid-packs.md) | Great Again T Upsell 1: Prepaid Packs | C1904 | FINALIZED | M |
-| [WV-05](WV-05-great-again-t-upsell-2-eternal-burn-am-pm.md) | Great Again T Upsell 2: Eternal Burn AM/PM | C1904 | DELIVERED: awaiting Dan | M |
+| [WV-05](WV-05-great-again-t-upsell-2-eternal-burn-am-pm.md) | Great Again T Upsell 2: Eternal Burn AM/PM | C1904 | FINALIZED | M |
 | [WV-06](WV-06-great-again-t-upsell-3-electro-creatine.md) | Great Again T Upsell 3: Electro-Creatine | C1904 | DRAFT: asset choices waiting for Dan | M |
 | [WV-07](WV-07-great-again-t-upsell-4-abs-by-ai.md) | Great Again T Upsell 4: Abs By AI | C1904 | DELIVERED: awaiting Dan | M |
 | [RA-17](RA-17-great-again-t-l01-eat-more-of-this-less-of-this.md) | Great Again T L01: Eat More Of This, Less Of This | C1913 + C1911 + C1905 | READY | M |

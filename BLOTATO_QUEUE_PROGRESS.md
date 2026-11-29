@@ -1,3 +1,7 @@
+## DONE: How To Do M100s (DS-25), scheduled November 29, 2026
+
+Approved 59.49s final cut (1.0763x minimum acceleration from approved R2, 12/12 Audio Gate PASS) and approved cover X5 (native 1080x1920 IG + YT layouts). All four live Blotato schedules created and read back for Tuesday, January 26, 2027 at 9:00 AM Central (`2027-01-26T15:00:00.000Z`, earliest open Phase 3 non-kitchen Short slot after DS-98 took Jan 25 6 PM): Facebook 7748213, Instagram 7748215, TikTok 7748216, YouTube 7748217 (queue 186/200). All media and cover bytes SHA-256 verified on upload and on saved-post readback; Facebook cover registered on repo, M6, and M2; TikTok frame-0 cover verified lossless with bit-identical AAC. Pinned comment saved in config (`scripts/blotato/configs/ds25-how-to-do-m100s.json`). [Receipt](Docs/DS25_SETUP_RECEIPT_20261129.md).
+
 ## Got Abs? You need to see this. (RO-28 re-edit), scheduled November 18, 2026
 
 Release Thursday November 19. YouTube 7163158 at 10 AM Central. Facebook 7163160, Instagram 7163161, TikTok 7163163 at noon Central. X1 Studio portrait. Saved queue, timestamps, captions and covers verified. Noon posts depend on public YouTube. The 9 AM Rear Delt Flys Short stays in place. [Receipt](Docs/RO28_GOT_ABS_SETUP_RECEIPT_20261118.md).
@@ -9,6 +13,10 @@ Revised X5 R2 approved. All four saved/read-back schedules: January 23, 2027 at6
 ## WAITLISTED - DS-39 ChatGPT Coach, November 15, 2026
 
 Cover A approved and installed in both layouts. Approved off-the-cuff R5, cover assets and verified TikTok cover-first copy uploaded; complete four-platform package is on the shared video waiting list. Planned January12,2027 at6PM Central, subject to actual queue capacity. Blotato199/200; no live DS39 schedules created. Config: scripts/blotato/configs/ds39-chatgpt-coach.json. Existing shared top-up owns scheduling. Keyword COACH applies to Instagram; other platforms use direct links. Article and pinned question use existing post-release routines. Public tile verification remains after release.
+
+## DS-41: Kevin James Cheat, setup complete and waitlisted November15 2026
+
+Exact approved off the cuff R2 retained; revised X3 pair approved/installed. All four publishing assets fully downloaded/SHA256 verified. Shared waitlist plans January11 2027 at6PM Central for YouTube/Facebook/Instagram @danrosefit/TikTok; live199/200, zero DS41 schedules. FOOD keyword, original video title retained; no native YouTube upload. [Receipt](Docs/DS41_SETUP_RECEIPT_20261115.md).
 
 ## DS-42: The Drink Post Malone Quit, scheduled November 14, 2026
 
@@ -667,3 +675,7 @@ All three films and exact covers approved. Backups verified on project, Extreme 
 ## DONE — Hormozi: You're Not Hungry, You're Bored. (DS-109)
 
 Scheduled January14,2027 at6PM America/Chicago on YouTube7055960, Facebook7055957, Instagram67203/7055958 and TikTok7055959. Exact approved R4 master SHA256 ce7c496e037ae91d1a74495f120e1d4c214c629df05c7493d7de88280941ca54, MD5 70b85a14916d253a7c914446be8b2a18. Revised B R3 cover approved, installed and both hosted covers hash-verified. TikTok one-frame cover copy SHA256 b9659c8240722146f4633deb2fa5751ebe6fc0d0903f911434796a0696d348c6,2022original picture packets and3164AACpayloads unchanged. Four actual saved media downloads verified. Queue194/200, cover audit0issues, ad_guardCLEAN; no pending waitlist hold. FOOD keyword, organic rootUTMs, pinned question prepared, post-release Short article routine applies. Public release/actual tile checks remain future. Receipt: Docs/DS109_SETUP_RECEIPT_20261116.md.
+
+## DONE: The Only 5 Machines You Need At The Gym (DS-98), 2026-11-29
+
+Scheduled Monday, January 25, 2027 at 6:00 PM America/Chicago (`2027-01-26T00:00:00.000Z`) on Facebook 7747021, Instagram @danrosefit 7747023, TikTok 7747024, and YouTube 7747026. Approved X2 master SHA-256 `100128432a0d902183b33ca8d1e1ec145da61b62077e5dc236168b3bda0a8d2d` preserved unchanged and backed up to project, Extreme, and Google Drive (`1j0Kb9RhzEx0sAP9fId7sv9OpnVHE_g7W`). Checked 15 Mbps H.264 High distribution copy (`0d8df7a6...`) and BT.709 TikTok cover-first copy (`cfb3f9bc...`) verified with bit-identical AAC audio (`8c20d0de...`). Cover X2 approved and installed; Facebook cover registered in repo, M6, and M2 installers. All four saved posts' actual media and covers downloaded and hash-verified. Queue 182/200, ad_guard CLEAN, cover_audit 0 issues. Edit Queue marked uploaded. Post-release public cover, YouTube pin, and Short article checks remain future. Receipt: `Docs/DS98_SETUP_RECEIPT_20261129.md`.

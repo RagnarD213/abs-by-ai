@@ -35,11 +35,9 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 # ACTIVE
 
-**How To Do M100s (DS-25) — AWAITING-DAN 2026-11-29, Gemini (M2).** SFC R1 delivered (64.0s, 39/39 delivery gate PASS, 12/12 audio gate PASS, independent agy audit SHIP); edit slot released. Review: `http://127.0.0.1:9845/` (M2+M6) & `Videos to Review/How To Do M100s SFC R1 - full short.mp4`.
-
 **GAT-funnel:LIVE-NOT-LAUNCHED:2026-11-18:Claude.** Round 8 live. Next: Grokbot test orders; one-page checkout handoff in README. `Docs/GAT_SALES_PAGE_BUILD_RECEIPT_20261117.md`.
 
-**RO-39:AWAITING-DAN:2026-11-29:Codex:M2.** R1 first review delivered at http://127.0.0.1:9840/: opening, colour/voice choices, narrated assets and four optional AI pairs. Current opening 4880d204; known tone-only audio mismatch remains provisional. Full film and new motion wait for choices. Render/edit slot released. `Docs/RO39_RESUME_20261128.md`.
+**RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
 
 **CLIPLIB-V2:REVIEW:2026-11-18:Codex:M2.** 14 X1 whole frame pairs approved; 6 UNDECIDED held. 33 motion submissions produced 32 native videos and one refunded technical failure; 346 of 5,000 credits used, 0 reserved. All 38 provider files (32 native, 6 exports) archived with fresh original/M2/archive/Drive SHA verification. Fourteen exact-file candidates from thirteen selected scenes passed picture gates/fresh review and are on :9875; the old bag motion remains rejected. One simpler replacement whole frame pair is checked and ready on :9876, awaiting a new Dan pick before motion; its comparison branch failed both allowed versions. 231 raw stills preserved. M6 remains with Joint Vigor. No Dan motion approval or usable keeper IDs. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
@@ -81,7 +79,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 
 
-**DS-98 three-way blind edit: WAITING FOR DAN, 2026-11-20.** All three Round 2 films passed independent checks. [Checked Round 2 review and changed ranges](http://127.0.0.1:18901/) delivered to the originating chat. M2 edit slot released for review; R1 preserved. No final approval, upload or scheduling. [Round 2 handoff](Handoffs/video-editing/DS-98-round-2-full-film-revisions.md).
+**DS-98:QUEUED:2026-11-29:Antigravity.** Scheduled Mon Jan 25, 2027 6 PM CT on all 4 platforms (FB 7747021, IG 7747023, TT 7747024, YT 7747026); X2 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article routines; delete after release. `Docs/DS98_SETUP_RECEIPT_20261129.md`.
 
 
 
@@ -89,7 +87,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **GreatAgainT-VSL-R8(WV-03):WITH-DAN:2026-11-21:Codex,M2.** First full film, 23:46. [Round 8 review](http://127.0.0.1:9830/). Next: Dan approves or leaves timestamped changes.
 **GATUpsell2(WV-05):R2-IN-PROGRESS:2026-11-19:Claude,M2.** Moved to the M2 at Dan's request; M2 slot held. Building cards, E02 motion, new AI frame pairs, full film. `/Volumes/Extreme/_edit_work/WV-05/round2-plan/RESUME.md`.
-**GATUpsell2(WV-05):R5-WITH-DAN:2026-11-21:Codex,M2.** Full 10:03 draft independently checked. [Private review](http://127.0.0.1:9905/) and exact VLC copy ready. Next: Dan's review.
+**GATUpsell2(WV-05):R5-FINALIZED:2026-11-29:Codex,M2.** Dan approved the exact Round 5 master. [Setup handoff](Handoffs/handoff-20261129-wv05-upsell-2-setup.md) awaits Dan’s manual Antigravity start.
 **GATUpsell4(WV-07):R1-WITH-DAN:2026-11-19:Claude,M6.** Round 1 page http://127.0.0.1:9878/; slot released; remaining key pieces run in background. Next: Dan's reply starts the full build. `~/Projects/_edit_work/WV-07/round1/ROUND-1-NOTES.md`.
 **GATUpsell3(WV-06):PAUSED-FOR-CODEX-TRANSFER:2026-11-20:Claude,M2.** Slot released, nothing running. R1 page http://127.0.0.1:9879/ waits for Dan. Handoff `Handoffs/handoff-20261120-wv06-transfer-to-codex.md`.
 **GATUpsell3(WV-06):R1-WITH-DAN:2026-11-19:Claude,M2.** Round 1 page http://127.0.0.1:9879/ (M2+M6); slot released; last key pieces and audio recheck finish in background. Next: Dan's reply starts the full build. `/Volumes/Extreme/_edit_work/WV-06/RESUME.md`.
@@ -106,7 +104,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **GAT-upsells:DAN-EDITING-WINNERS:2026-11-11:Claude:Doc-1lOl-CdLLIkvMQmECAmHz2WmrHfbpDOzxMuKlTMtXRcc;copy-edit-after;factcheck:Docs/GAT_UPSELL_SCRIPTS_FACTCHECK_20261111.md.**
 
-**SPA-Ads:2026-11-10:Codex.** Google+host-review;[next](Docs/SIXPACKABS_TEXT_COMPLIANCE_CLEANUP_20261110.md).
+**SPA-Ads:APPEALED:2026-11-29:Gemini.** Subdomain/path 301s+SSL live; appeal `62313222` filed; case `6-9185000041268` sent (`1a22943594ee2333`); `24453238073` PAUSED. Recheck Dec 1-2: `Docs/SIXPACKABS_ADS_REMEDIATION_20261129.md`.
 
 
 

@@ -97,7 +97,7 @@ Status: **Live** = in Blotato (re-read 2026-10-28); **Waitlist** = finished, on 
 | Sat Jan 9 | 3 | 6 PM | The Drink Post Malone Quit (DS-42) | Live |
 | Mon Jan 11 | 3 | 9 AM | Surgeons Now Carve Fake Abs Into Belly Fat. Don't Do It. (DS-34) | Waitlist |
 | Mon Jan 11 | 3 | 9 AM | Your Metabolism Is Not The Reason You're Fat (DS-107) | Waitlist |
-| Mon Jan 11 | 3 | 6 PM | OPEN | Not booked |
+| Mon Jan 11 | 3 | 6 PM | Kevin James Tried One Cheat Day A Week. It Wrecked His Diet. (DS-41) | Waitlist |
 | Tue Jan 12 | 3 | 9 AM | How To Do Chest Flies On The Machine (DS-78, gym) | Live |
 | Tue Jan 12 | 3 | 6 PM | He Hired ChatGPT As His Coach For A Year. He's Right. (DS-39) | Waitlist |
 | Thu Jan 14 | 3 | 9 AM | What Every Body Fat Percentage Looks Like | Waitlist |
@@ -113,8 +113,8 @@ Status: **Live** = in Blotato (re-read 2026-10-28); **Waitlist** = finished, on 
 | Sat Jan 23 | 3 | 9 AM | Snack on Protein, Not Carbs | Waitlist |
 | Sat Jan 23 | 3 | 6 PM | Use Smaller Plates To Lose Fat (DS-108) | Queued |
 | Mon Jan 25 | 3 | 9 AM | Make Fasting Easier With Black Coffee | Waitlist |
-| Mon Jan 25 | 3 | 6 PM | OPEN | Not booked |
-| Tue Jan 26 | 3 | 9 AM | OPEN | Not booked |
+| Mon Jan 25 | 3 | 6 PM | The Only 5 Machines You Need At The Gym (DS-98) | Queued |
+| Tue Jan 26 | 3 | 9 AM | How To Do M100s (DS-25) | Queued |
 | Tue Jan 26 | 3 | 6 PM | OPEN | Not booked |
 | Thu Jan 28 | 3 | 9 AM | Top 5 Ab Exercises For Six Pack Abs | Waitlist |
 | Thu Jan 28 | 3 | 6 PM | Eat Protein First To Keep Muscle While Losing Fat (SL-13 A) | Waitlist |
@@ -130,7 +130,7 @@ Approved one-off exceptions kept: Sat Oct 31 noon Five Minute Exercises (DS-55),
 - Non-kitchen Shorts brought forward into the freed November slots: Do Women Like The Dad Bod? (DS-35) Oct 31 (was Dec 19), Alex Hormozi Asks A Fat Guy (DS-44, off-the-cuff R2) Nov 3 (was Dec 17), Does Cristiano Ronaldo's Electric Shock Ab Belt Work? (DS-33) Nov 11 (was Dec 24), Bill Maher Asks If You've Ever Seen A Fat 90-Year-Old (DS-40) Nov 13 (was Dec 31), Let AI Do Your Homework (DS-31) Nov 16 (was Dec 3), Build Your Value Before You Date (SL-18) Nov 20 (was Dec 12).
 - Muhammad Batch A moved from February into the December two-a-day slots, since February is the lowest-value month for them: How Getting Abs Looksmaxxes Your Face (DS-02) Dec 15, The 3 Most Important Supplements (DS-03) Dec 17, Top 3 Ways To Use AI To Get Abs (DS-07) Dec 17, Why You Must Weigh Yourself Daily (DS-11) Dec 19. They are the fallback for any phase 1 film-less day (Nov 15, 18, 22). Batch B (DS-13, 06, 10, 01) keeps its Thursdays Jan 7, 14, 21, 28.
 - Blitz parents: Belly Fat Shorts (SL-07) follow their parent on Dec 27: Dec 28, 29, 31, Jan 2, Jan 4. Calories Not Losing Weight Shorts (SL-08) follow RO-10 on Jan 17: Jan 18, 19, 21 6 PM, 23, 25 (all five were Jan 4 to 11 and would have aired before their parent).
-- Still unedited, no date: other Aug 28 Shorts (DS-15, 19, 25, probably poolside), Keep Your Muscle cuts (SL-12), Boring Abs At 40 (SL-26), Why You're Not Losing Weight (SL-23), Make Time (SL-25), Invest In Your Health (SL-20/21/22, February).
+- Still unedited, no date: Keep Your Muscle cuts (SL-12), Boring Abs At 40 (SL-26), Why You're Not Losing Weight (SL-23), Make Time (SL-25), Invest In Your Health (SL-20/21/22, February).
 
 October29: SL-11 finalized films and exact R4 covers approved; all uploads/preflights complete. Three waiting-list slots reserved after RO-02 January15 public release: January16 at9AM/6PM and January18 at6PM Central. Queue full; dates are plans, not live schedules. Receipt: `Docs/SL11_SETUP_RECEIPT_20261029.md`.
 
@@ -140,8 +140,12 @@ November 13: DS-19 (Battle Ropes, X8 text V3) and DS-15 (Jiu Jitsu, X3) setup co
 
 November 14: DS-34 Surgeon Fake Abs setup complete with A Clean Stamp. Four-platform shared waiting-list plan reserves January 11, 2027 at 9 AM Central. Exact approved film preserved, all publishing assets/backups checksum verified, TikTok complete silent playback checked. This is a waiting-list plan, not a live schedule. Receipt: `Docs/DS34_SETUP_COMPLETION_20261114.md`.
 
+November 15: DS-41 exact off the cuff R2 and revised X3 cover pair approved. All four publishing assets hash-verified; one shared waitlist entry reserves January 11, 2027 at 6 PM Central for YouTube, Facebook, Instagram @danrosefit and TikTok. Queue 199/200, so this is a plan, not a live schedule. Receipt: `Docs/DS41_SETUP_RECEIPT_20261115.md`.
+
 November 15: SL-21 What To Cut setup complete. Shared waiting-list plans February 8/10/12, 2027 at 9 AM Central, restaurants/vacation/therapy in order, after SL-20 February 1/3/5 and RO-20B December 11. All four targets ready, kitchen=true and parent dependencies saved. Blotato 199/200; planned dates, not live schedules. Receipt: `Docs/SL21_SETUP_RECEIPT_20261115.md`.
 
 November 15: DS-107 finalized film and Round 3 Y2 covers (seam-only fix pre-approved) fully prepared with verified media and covers for all four platforms. Shared waitlist reserves January 11 at 9 AM Central, phase 3 green screen. Blotato 199/200, so this is a planned waitlist slot, not a live schedule. `Docs/DS107_SETUP_RECEIPT_20261115.md`.
 
 November16: DS-109 finalized R4 and exact revised B R3 pair approved. Four actual Blotato schedules read back for January14,2027 at6PM Central: YouTube7055960, Facebook7055957, Instagram7055958, TikTok7055959. All publishing assets and saved-post bytes hash-verified. This is scheduled, not a planned waitlist slot. Receipt: Docs/DS109_SETUP_RECEIPT_20261116.md.
+
+November 29: DS-25 How To Do M100s finalized 59.49s R3 cut and approved X5 cover pair installed. Four live Blotato schedules read back and hash-verified for Tuesday, January 26, 2027 at 9:00 AM Central (`2027-01-26T15:00:00.000Z`, earliest open Phase 3 non-kitchen Short slot after DS-98 took Jan 25 6 PM): Facebook 7748213, Instagram 7748215, TikTok 7748216, YouTube 7748217 (queue 186/200). Receipt: `Docs/DS25_SETUP_RECEIPT_20261129.md`.

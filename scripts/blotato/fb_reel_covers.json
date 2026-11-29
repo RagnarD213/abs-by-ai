@@ -1661,6 +1661,18 @@
     "h": 1920
   },
   {
+    "job": "DS-41",
+    "slug": "ds41-kevin-james-cheat-day",
+    "schedule": "pending-ds41",
+    "when": "2027-01-12T00:00:00.000Z",
+    "match": "You can't outwork a bad diet.",
+    "cover": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ds41-X3-revised.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approved": "Round2 X3 revised headline, Dan Approved 2026-11-15",
+    "sha256": "26dd9695ccc53cc16030445d92e8e5ba4cbf5d360e02e7acd6cf91561a384d66"
+  },
+  {
     "job": "SL-21",
     "slug": "sl21-short1",
     "schedule": "pending-sl21-short1",
@@ -1716,6 +1728,14 @@
     "note": "Approved exact revised B November16; four actual schedules saved for January14,2027 at6PM Central. Cover pixels verified."
   },
   {
+    "job": "DS-108",
+    "match": "Buying smaller plates will make you eat less, and it's the easiest change you'll ever make.",
+    "cover": "scripts/blotato/fb_covers/ds108-X5-R2-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X5 R2 on 2026-11-16"
+  },
+  {
     "match": "Think you don't have time to work out? You might be losing that time every day in your car.",
     "cover": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/Short-form video content/covers/approved-ds30/R2-X4-Car-Fixed-Instagram.jpg",
     "w": 1080,
@@ -1747,5 +1767,14 @@
     "w": 1080,
     "h": 1920,
     "approval": "Dan approved X2 on 2026-11-29"
+  },
+  {
+    "job": "DS-25",
+    "when": "2027-01-26T15:00:00.000Z",
+    "match": "M100s: 3 minutes of home cardio that beats 20 minutes of jogging. Zero equipment.",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X5 on 2026-11-29",
+    "cover": "scripts/blotato/fb_covers/ds25-X5-approved.jpg"
   }
 ]
