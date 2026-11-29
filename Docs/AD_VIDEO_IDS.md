@@ -158,3 +158,13 @@ The exact approved R5 9:16 master (`519,529,216` bytes, SHA-256 `e7df11bb30cf824
 | WV-04 Great Again T \| Prepaid Pack Upgrade | Codex R5 | 9:16 | 8:31 | https://youtu.be/REWjK3AA7Xc | yes, R5 approved 11-21 / 11-29 | Studio auto-generated frame 2 (Dan on camera; all 3 Studio frames show Dan on camera) |
 
 Receipt: `Docs/WV04_YOUTUBE_SETUP_RECEIPT_20261129.md`. No organic publishing.
+
+## 2026-11-29: WV-05 Great Again T Upsell 2 (Eternal Burn AM/PM) R5
+
+The exact approved R5 9:16 master (`528,286,955` bytes, SHA-256 `099ff36ff79ea1f890d936798dab36871f10e5703543035f3cfbc573825cbbb8`, `1080×1920`, `10:02.869`) uploaded unchanged to `Daniel Rose` (`@danrosefit`, `UC236gjadarHAhEhOMYNGJ9g`), verified Unlisted, HD processed, embeddable, English, not made for kids, AI use = No (zero AI video clips; Storyblocks stock inserts and non-person botanical/product stills documented in receipt), no claims or restrictions. Private Drive backup verified. N10 quantitative bar comparison hold (7:31–7:39) preserved before live funnel placement; separate checkout rollout remains pending.
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| WV-05 Great Again T \| Eternal Burn AM/PM | Codex R5 | 9:16 | 10:03 | https://youtu.be/VNnMIqJeVaU | yes, R5 approved 11-29 (N10 7:31–7:39 live-funnel hold preserved) | Studio auto-generated frame 2 (Dan on camera; all 3 Studio frames show Dan on camera) |
+
+Receipt: `Docs/WV05_YOUTUBE_SETUP_RECEIPT_20261129.md`. No organic publishing.
