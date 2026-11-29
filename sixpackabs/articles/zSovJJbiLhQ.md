@@ -1,10 +1,10 @@
 ---
-id: TBD
-post_id: TBD
-slug: TBD
+id: zSovJJbiLhQ
+post_id: 1285
+slug: my-honest-oura-ring-review-after-1-5-years-the-good-bad-ugly
 excerpt: My honest Oura Ring review after 1.5 years: why finger beats wrist for sleep, what it costs, the downsides, and how it compares to WHOOP and Apple Watch.
 ---
-Is the Oura Ring worth it? For most people, yes. I've worn mine for about a year and a half, I paid for it myself, and nobody sponsored this review. The short version: everybody needs a sleep tracker, and if you can afford one, the Oura Ring is the best one I've tried. It has real downsides, and WHOOP is a fair alternative, so here is the honest good, bad and ugly.
+Is the Oura Ring worth it? For most people, yes. I've worn mine for about a year and a half, I paid for it myself, and nobody sponsored this review. The short version: everybody needs a sleep tracker, and if you can afford one, the Oura Ring is the one I'd pick. It has real downsides, and WHOOP is a fair alternative, so here is the honest good, bad and ugly.
 
 ## Why I started tracking my sleep
 
@@ -16,7 +16,7 @@ Sleep is as important as your workouts and your nutrition, and it shows up in ho
 
 Sleep is not just a matter of hours in bed. A tracker makes three things obvious:
 
-- **Timing.** When you go to bed matters. Being asleep between about 10 p.m. and 2 a.m. gets you more out of your sleep, so for most people an earlier bedtime helps, even with the same total hours.
+- **Timing.** When you go to bed matters. For most people an earlier bedtime means better sleep, even with the same total hours.
 - **Deep sleep.** This is where you recover, mostly early in the night.
 - **REM sleep.** Important for your body and your brain. Things like alcohol can wreck your REM sleep without changing how long you sleep.
 
@@ -59,6 +59,6 @@ For most people, yes. Everyone should have a sleep tracker, and the Oura Ring an
 
 ## Track sleep, then act on it
 
-If you want to see what you could look like with a six-pack, [generate a free AI image of your future self]({CTA}). The app also includes an AI sleep coach that adjusts your warm-up, workouts and nutrition plan based on how you slept, so a bad night makes your plan easier to follow instead of just telling you to take it easy. It pairs with what you learn from [tracking your sleep and weight every day](/videos/my-top-10-tips-for-getting-six-pack-abs-at-40-years-old/), and with an [evening routine that avoids late-night snacking](/videos/the-ai-trick-that-killed-my-late-night-snacking/).
+You can [try Abs By AI free for 7 days]({CTA}). The app includes an AI sleep coach. After a bad night, it extends your warm-up and adjusts your workouts and nutrition plan so the plan is easier to follow while staying low calorie, instead of just telling you to take it easy. It pairs with what you learn from [tracking your sleep and weight every day](/videos/my-top-10-tips-for-getting-six-pack-abs-at-40-years-old/), and with an [evening routine that avoids late-night snacking](/videos/the-ai-trick-that-killed-my-late-night-snacking/).
 
 _This is general fitness information, not medical advice. Some images in the video are AI-generated visualizations, and they're labeled._
