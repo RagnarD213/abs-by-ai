@@ -12,8 +12,7 @@ Run each in its own task, in this order. Each edit task runs `editroute.py pick`
 
 **A. 8/28 shoot (229 GB)**
 1. `How To Do M100s SFC R1`: `Handoffs/video-editing/DS-25-how-to-do-m100s.md`. **Gemini (`agy`, Neon High) on the M2, rewritten 2026-11-29.** Use the starter command at the bottom of that file; do not fire a Claude or Codex version.
-2. `Pushup Masterclass LFC R2`: `Handoffs/video-editing/RO-09-pushup-masterclass.md`. Claude Opus 5.5, high.
-   > Read `Handoffs/video-editing/00-RULES.md`, then execute `Handoffs/video-editing/RO-09-pushup-masterclass.md` including its 2026-11-17 update: cut the Pushup Masterclass (LFC, 16:9) from 8/28 rolls C1680, C1681, GoPro angles and the 10/15 pickup C1732. First search once more for the spoken teaching; if it is not found, build the demonstration-only film with level cards and say so in the review. Every gate, independent audit, deliver, send me the review copy, update the queue.
+2. `Pushup Masterclass LFC R2`: `Handoffs/video-editing/RO-09-pushup-masterclass.md`. **Gemini (`agy`, Neon High) on the M2, prepared 2026-11-29.** Use the starter command at the bottom of that file, only when Dan authorizes it.
 3. `Clear 8-28 Shoot Setup`: `Handoffs/handoff-20261117-clear-828-shoot-from-extreme.md`. Claude Sonnet 5.5, medium. **Fire only after I have approved both 8/28 edits.**
    > Read `Handoffs/handoff-20261117-clear-828-shoot-from-extreme.md` and execute it: confirm the gate, verify every file by SHA-256 on the Seagate and by rclone check on Google Drive, then remove the 8/28 shoot from the Extreme drive, leaving the receipt and restore pointers, and push the receipt.
 
