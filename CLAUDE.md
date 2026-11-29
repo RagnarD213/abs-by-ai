@@ -21,6 +21,10 @@ Standing rule for Claude and Codex. **Driving Google Flow (`flow.google.com`) in
 
 Runbooks: `.claude/skills/_shared/veo/FLOW-RUNBOOK.md`, `.claude/skills/_shared/blind-image/FLOW-IMAGE-RUNBOOK.md`. Memory: `veo-subscription-first`.
 
+## Benchmark every video against approved Claude/Codex masters before Dan's review (Dan, 2026-11-29)
+
+Standing rule for Antigravity/Gemini, Claude and Codex. Before sending any video to Dan for review, compare colour, voice, B-roll continuity, framing, graphics, and pacing side-by-side against an approved Claude or Codex master from the same shoot/format (reusing their proven LUT and voice pipelines rather than simplified substitutes). Fix any gap before Dan sees the review page. Full rule: AGENTS.md and `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `benchmark-against-claude-codex-before-review`.
+
 ## Always notify Dan when a video is ready for review (Dan, 2026-11-29)
 
 Standing rule for Claude, Codex and Antigravity. Whenever a video cut or reviewable round is ready for Dan's review, notify him right away in chat AND via an M6 macOS notification (`python3 .claude/skills/_shared/notify_review.py`, also fired automatically by `queue.py set <ID> delivered|draft_review` and `editcap.py release <ID> --review`). Any chat that launches a background or M2 edit monitors it so Dan gets alerted in chat the moment the review page is live. Full rule: AGENTS.md, same heading. Memory: `notify-when-video-ready-for-review`.

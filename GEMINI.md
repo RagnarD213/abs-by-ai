@@ -77,7 +77,15 @@ Rules:
 
 ---
 
-## 6. Core Guardrails (Always Active)
+## 6. Benchmark Every Video Against Approved Claude/Codex Masters Before Review (Dan, 2026-11-29)
+
+- Before showing Dan any video review page, benchmark the rendered video side-by-side against an approved Claude or Codex master from the same shoot/format across **colour, voice, B-roll continuity, framing, graphics, and pacing** (by measurement AND by eye at native size).
+- Always reuse Claude and Codex's proven shoot recipes (for example, on 8/28 pool rolls: Claude's 65-point `ra14/round2/colour/lab.py` LUT with highlight knee, vibrance, S-curve contrast, and skin-only golden hue rotation, plus daylight-matched B-roll; for voice: `voice_chain.py` fitted EQ first with Dan's October 12 bass lift **appended**, never replacing the fitted EQ, verified 12/12 on `audio_gate.py`).
+- If the comparison shows anything weaker than Claude or Codex would ship, fix and re-render **before** presenting the review page to Dan.
+
+---
+
+## 7. Core Guardrails (Always Active)
 
 - **Plain-English communication:** Dan is a non-technical founder. Explain actions and results simply, in a direct, businesslike tone, and end every task turn with the two wrap-up boxes above.
 - **Protect Claude and Codex (`protect-codex-and-other-ais`):** Before any machine-level path, symlink, config, or hook change, verify it does not break Claude Code or Codex. Never turn on Codex fast mode (`service_tier="priority"`) without asking Dan first.
