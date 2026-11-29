@@ -2,10 +2,10 @@
 
 Standing rule for Claude and Codex, every project.
 
-- **Forbidden:** from Claude Code, Codex, or any script they launch, never invoke `agy` (including `agy -p`), the `gemini` CLI, or any Antigravity/Gemini consumer OAuth token, proxy or wrapper. This includes indirect calls through other tools, agents, or machines. The former `gemini.sh` wrapper has been retired. The client video delivery check uses the paid API key.
+- **Forbidden:** from Claude Code, Codex, or any script they launch, never invoke `agy` (including `agy -p`), the `gemini` CLI, or any Antigravity/Gemini consumer OAuth token, proxy or wrapper. This includes indirect calls through other tools, agents, or machines. The former `gemini.sh` wrapper has been retired. The client video delivery check runs on Codex.
 - **Never auto-launch an Antigravity session for Dan.** If a task belongs in Antigravity, write the handoff and let Dan start it himself inside the official Antigravity app.
-- **Allowed:** Gemini through a paid Google AI Studio API key (`GEMINI_API_KEY`) or Vertex AI; Dan running Antigravity natively himself; Google Flow in Chrome (unchanged).
-- This overrides every older rule, skill, memory, receipt or handoff that says to run `agy` or `gemini.sh`, including Gemini quality review, which now goes through the API key.
+- **Use Codex instead, no paid API (Dan, 2026-11-29):** work that would have gone to Gemini from Claude, Codex or their scripts, including quality review, runs on Codex on the ChatGPT subscription. Do not swap in a paid Gemini API or Vertex. Dan running Antigravity natively himself and Google Flow in Chrome are unchanged.
+- This overrides every older rule, skill, memory, receipt or handoff that says to run `agy` or `gemini.sh`, or to send a Gemini quality review.
 
 Why: Clause 6 of Google's Antigravity Additional Terms bans reaching Antigravity or Gemini CLI through third-party software, wrappers, proxies or outside coding agents. Breaking it has disabled access (permanent on a second offense) and puts Dan's whole Google account (Gmail, Drive, YouTube, Google Ads) at risk. Memory: `no-google-subscription-from-third-party-apps`.
 
@@ -297,6 +297,8 @@ When Dan asks to check out or buy something, do every step available before paym
 - This authorization does not permit deleting historical analytics data, changing feature flags that alter app behavior for users, granting other people access to analytics accounts, or purchasing paid analytics plans.
 
 ## Standing authorization for Gemini quality review
+
+**Superseded 2026-11-29 (Dan: "Use Codex instead, don't use any paid API"):** quality reviews run on Codex. The lines below are history.
 
 - Dan authorizes sending project materials, including raw footage, rendered previews, and processed or untreated audio, to Gemini for quality review without asking each time (2026-09-12).
 - Ask for permission only when the estimated cost of a Gemini quality-review run or batch exceeds **$5**. State the estimate before running and record actual usage; do not split a batch to avoid the limit.

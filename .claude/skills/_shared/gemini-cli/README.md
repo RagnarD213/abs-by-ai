@@ -1,8 +1,8 @@
-# Gemini API and manual Antigravity handoffs
+# Retired: use Codex
 
 The shared `gemini.sh` subscription wrapper was retired on November 29, 2026. The old entry point exits with instructions. See the standing rule in [AGENTS.md](../../../../AGENTS.md).
 
-For programmatic Gemini requests, use a paid Google AI Studio key via `GEMINI_API_KEY` or use Vertex AI. The [client video delivery check](../../client-vsl/tools/delivery_gemini.py) is an existing example of a direct API-key integration for video review.
+Work that used Gemini runs on Codex on the ChatGPT subscription, never a paid API (Dan, 2026-11-29). The [client video delivery check](../../client-vsl/tools/delivery_gate.py) is an example.
 
 For work that needs Antigravity, prepare a handoff with the project folder, exact input paths, requested output, and a prompt Dan can paste into the official app. Dan opens the app and starts the task himself. For example:
 

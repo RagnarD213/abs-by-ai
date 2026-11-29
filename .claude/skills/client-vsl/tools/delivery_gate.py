@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Require exact-file sync, blind audiovisual review and transcript-verified client rows."""
 import argparse
+import shutil
 import concurrent.futures
 import datetime
 import fcntl
@@ -14,7 +15,6 @@ import subprocess
 import sys
 import tempfile
 
-from delivery_gemini import budget as gemini_budget, cost as gemini_cost, native_review
 from delivery_sync import (
     SYNC_TOLERANCE, caption_alignment, caption_word_retry, check_source_ranges, joint_vigor_plan,
     probe, srt_cues, tokens, transcript_words,
@@ -240,149 +240,106 @@ def verify_rows(data, review, words, duration):
             "verified": verified, "exceptions": exceptions, "correspondence": correspondence, "problems": problems}
 
 
-def review_part(file, start, end, fps, artifacts):
-    part_duration = end - start
-    output = artifacts / f"{file.stem}.txt"
-    prompt = (
-        "Review the attached MP4 directly as moving video with its audio. Review from the opening to the last "
-        "frame. Report EVERY visible-speaking moment where lips do not match speech, and every shot that "
-        "contradicts the words. Normal narrated B-roll, labeled dramatizations, silent expressions, and "
-        "cutaways while a narrator continues are valid. Only judge a person's lips when that person visibly "
-        "appears to be the audible speaker. For each issue include short spoken words and concrete visible "
-        "evidence, rather than a general impression or a visual style. Use seconds relative to the attachment. "
-        "If you cannot hear the actual audio or inspect the moving picture, or only sampled stills are available, "
-        "mark UNAVAILABLE. No tools, external files, or inference from on-screen captions. "
-        f"The expected span is approximately {part_duration:.2f} seconds; report the actual inspected span. "
-        'Return only JSON with these keys: {"verdict":"PASS|FAIL|UNAVAILABLE","moving_video":true,'
-        '"audio":true,"inspected_seconds":0,"last_picture":"specific visual near the end",'
-        '"spoken_samples":[{"t":0,"quote":"exact consecutive words heard"}],'
-        '"findings":[{"start_s":0,"end_s":0,"kind":"lip_sync|picture_speech","detail":"what happened"}]}. '
-        "Include speech examples around the first and last thirds if speech is present and an empty findings "
-        "list if no issue. State uncertainty as an issue. Do not infer what is beyond your input."
+# The check keeps its old "gemini" key so earlier receipts stay valid, but Codex runs it on the
+# ChatGPT subscription. No paid API and never Dan's Google subscription (AGENTS.md, 2026-11-29).
+CODEX_APP = Path("/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex")
+CODEX_MODEL = "gpt-6.2-sol"
+PART_SECONDS = 60
+SHEET_FRAMES = 12
+
+
+def codex_command():
+    """Return the Codex CLI and an environment that can only bill the ChatGPT subscription."""
+    program = str(CODEX_APP) if CODEX_APP.exists() else shutil.which("codex")
+    if not program:
+        raise ValueError("Codex CLI is not installed on this Mac")
+    env = {key: value for key, value in os.environ.items() if key not in ("OPENAI_API_KEY", "CODEX_API_KEY")}
+    login = subprocess.run([program, "login", "status"], env=env, capture_output=True, text=True, timeout=60)
+    if login.returncode or "ChatGPT" not in login.stdout + login.stderr:
+        raise ValueError("Codex is not signed in with ChatGPT; refusing to risk paid API billing")
+    return program, env
+
+
+def codex_review_part(video, start, end, ffmpeg, words, folder):
+    """Compare one stretch of the film, one still per second, with the words spoken over it."""
+    folder.mkdir()
+    subprocess.run(
+        [ffmpeg, "-nostdin", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{end - start:.3f}", "-i", str(video),
+         "-an", "-vf", "fps=1,scale=480:480:force_original_aspect_ratio=decrease,pad=480:ih,"
+         f"tile=4x3:padding=6:color=red", "-fps_mode", "vfr", str(folder / "sheet%02d.jpg")],
+        check=True, capture_output=True, text=True,
     )
-    # API key only: never Dan's consumer Google subscription (AGENTS.md, 2026-11-29).
-    raw = native_review(file, prompt, output, part_duration)
-    raw = raw.strip()
-    raw = re.sub(r"^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$", "", raw, flags=re.I)
+    sheets = sorted(folder.glob("sheet*.jpg"))
+    if not sheets:
+        raise ValueError("no frames could be taken from this part")
+    spoken = "\n".join(f"{onset - start:.1f} {word}" for word, onset, _ in words if start <= onset < end)
+    prompt = (
+        f"You are checking {end - start:.1f} seconds of a sales video. The {len(sheets)} attached sheets hold one "
+        f"still per second, {SHEET_FRAMES} per sheet, read left to right then top to bottom: the first still of "
+        f"sheet 1 is second 0, the first of sheet 2 is second {SHEET_FRAMES}, and so on. Black cells after the "
+        "last frame are padding. Below is the narration with the second each word starts.\n"
+        "Report every shot that contradicts the words. Normal narrated B-roll, labeled dramatizations and "
+        "cutaways while a narrator continues are valid. Do not judge lip sync or audio: you only have stills. "
+        "Use no tools or files. Return only JSON: "
+        '{"verdict":"PASS|FAIL|UNAVAILABLE","frames_seen":0,"last_picture":"what the final still shows",'
+        '"findings":[{"start_s":0,"end_s":0,"kind":"picture_speech","detail":"what happened"}]}\n\n'
+        f"Narration:\n{spoken or '(no speech in this part)'}"
+    )
+    program, env = codex_command()
+    output = folder / "reply.txt"
+    command = [program, "exec", "--ignore-user-config", "--skip-git-repo-check", "--ephemeral", "-s", "read-only",
+               "-C", str(folder), "-m", CODEX_MODEL, "-c", 'model_reasoning_effort="medium"',
+               "-o", str(output), *[f"--image={sheet}" for sheet in sheets], "-"]
+    try:
+        process = subprocess.run(command, input=prompt, env=env, capture_output=True, text=True, timeout=600)
+    except subprocess.TimeoutExpired:
+        raise ValueError("Codex review timed out") from None
+    if process.returncode:
+        raise ValueError(f"Codex exit {process.returncode}: {process.stderr.strip()[-500:]}")
+    raw = re.sub(r"^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$", "", output.read_text().strip(), flags=re.I)
     report = strict_json(raw)
-    if isinstance(report, list) and len(report) == 1:
-        report = report[0]
-    if report["moving_video"] is not True or report["audio"] is not True or report["verdict"] == "UNAVAILABLE":
-        raise ValueError("Gemini could not inspect moving picture with native audio")
-    if not abs(float(report["inspected_seconds"]) - part_duration) <= max(1.0, 2 / fps):
-        raise ValueError("Gemini did not inspect this complete part")
-    if not report["last_picture"].strip():
-        raise ValueError("Gemini did not report the ending picture")
-    if not isinstance(report["findings"], list) or not isinstance(report["spoken_samples"], list):
-        raise ValueError("Gemini did not return structured findings and speech samples")
+    if report["verdict"] not in ("PASS", "FAIL"):
+        raise ValueError(f"Codex could not review this part ({report['verdict']!r})")
+    if not report["last_picture"].strip() or not isinstance(report["findings"], list):
+        raise ValueError("Codex did not return the ending picture and structured findings")
     findings = []
     for finding in report["findings"]:
         first = float(finding["start_s"])
         last = float(finding["end_s"])
-        if not 0 <= first <= last <= part_duration + 1 or not finding["detail"].strip():
-            raise ValueError("Gemini returned a finding without a usable timestamp or detail")
+        if not 0 <= first <= last <= end - start + 1 or not finding["detail"].strip():
+            raise ValueError("Codex returned a finding without a usable timestamp or detail")
         findings.append({**finding, "start_s": round(start + first, 3), "end_s": round(start + last, 3)})
-    if report["verdict"] not in ("PASS", "FAIL"):
-        raise ValueError(f"unrecognized Gemini verdict {report['verdict']!r}")
     return {"result": "PASS" if report["verdict"] == "PASS" and not findings else "FAIL",
-            "findings": findings, "start_s": start, "end_s": end,
-            "spoken_samples": report["spoken_samples"]}
+            "findings": findings, "sheets": len(sheets), "reply": output.read_text()}
 
 
-def gemini_split_times(video, ffprobe, max_seconds=45, max_video_bytes=92_000_000):
-    """Choose existing keyframes while leaving space for audio and MP4 overhead."""
-    scan = subprocess.run(
-        [str(ffprobe), "-v", "error", "-select_streams", "v:0", "-show_packets",
-         "-show_entries", "packet=pts_time,size,flags", "-of", "json", str(video)],
-        check=True, capture_output=True, text=True,
-    )
-    groups = []
-    for packet in strict_json(scan.stdout)["packets"]:
-        if "K" in packet["flags"]:
-            groups.append([float(packet["pts_time"]), 0])
-        if not groups:
-            raise ValueError("Gemini attachment input does not start with a video keyframe")
-        groups[-1][1] += int(packet["size"])
-    if not groups:
-        raise ValueError("Gemini attachment input has no video packets")
-    cuts = []
-    first = groups[0][0]
-    size = 0
-    for timestamp, group_size in groups:
-        if group_size > max_video_bytes:
-            raise ValueError("One video keyframe group exceeds the maximum Gemini attachment size")
-        if size and (size + group_size > max_video_bytes or timestamp - first >= max_seconds):
-            cuts.append(timestamp)
-            first, size = timestamp, 0
-        size += group_size
-    return cuts
-
-
-def gemini_review(video, duration, fps, ffmpeg, artifacts):
+def gemini_review(video, duration, fps, ffmpeg, words, artifacts):
+    if not words:
+        raise ValueError("no final-file transcript to compare the picture against")
     artifacts.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="client-av-") as scratch:
-        scratch = Path(scratch)
-        # Stream copy keeps moving frames and audio from the exact checked movie.
-        # Allow for variable video bitrate when choosing the attachment boundaries.
-        cuts = gemini_split_times(video, Path(ffmpeg).with_name("ffprobe"))
-        timing = ["-segment_times", ",".join(f"{cut:.6f}" for cut in cuts),
-                  "-segment_time_delta", f"{0.5 / fps:.9f}"] if cuts else [
-                      "-segment_time", str(duration + 1)
-                  ]
-        subprocess.run(
-            [ffmpeg, "-nostdin", "-v", "error", "-i", str(video), "-map", "0:v:0", "-map", "0:a:0",
-             "-c", "copy", "-f", "segment", *timing, "-reset_timestamps", "1",
-             "-segment_list", str(scratch / "parts.csv"), str(scratch / "part%03d.mp4")],
-            check=True, capture_output=True, text=True,
-        )
-        parts = [(scratch / name, float(start), float(end))
-                 for name, start, end in (line.split(",") for line in (scratch / "parts.csv").read_text().splitlines())]
-        if not parts or abs(parts[-1][2] - duration) > 2 / fps:
-            raise ValueError("Gemini attachment split does not cover the end of the file")
-        previous_end = 0
-        for file, start, end in parts:
-            if abs(start - previous_end) > 2 / fps or start >= end:
-                raise ValueError(f"gap or invalid interval in Gemini attachments near {start:.2f}s")
-            if file.stat().st_size >= 95_000_000:
-                raise ValueError("Gemini attachment exceeds the safe limit; use a smaller keyframe interval")
-            previous_end = end
-        reserved = gemini_budget(parts)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as workers:
-            results = list(workers.map(
-                lambda part: checked_call(lambda: review_part(*part, fps, artifacts)), parts,
-            ))
-        for result, (file, start, end) in zip(results, parts):
-            result.update(start_s=start, end_s=end, attachment_sha256=sha256(file))
-    costs = [gemini_cost(load_json(file)["usageMetadata"]) for file in artifacts.glob("*.api.json")]
-    return {"result": "PASS" if all(part["result"] == "PASS" for part in results) else "FAIL",
-            "parts": results, "estimated_usd": round(sum(c[0] for c in costs), 6),
-            "usage_upper_usd": round(sum(c[1] for c in costs), 6),
-            "reserved_max_usd": round(reserved, 6),
-            "billing": "Gemini API"}
+    spans = [(float(start), min(float(start + PART_SECONDS), duration))
+             for start in range(0, int(duration) + 1, PART_SECONDS) if start < duration - 1 / fps]
+
+    def run(item):
+        index, (start, end) = item
+        result = checked_call(lambda: codex_review_part(video, start, end, ffmpeg, words,
+                                                        artifacts / f"part{index:03d}"))
+        reply = result.pop("reply", None)
+        if reply:
+            (artifacts / f"part{index:03d}.txt").write_text(reply)
+        return {**result, "start_s": start, "end_s": end}
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as workers:
+        parts = list(workers.map(run, enumerate(spans)))
+    return {"result": "PASS" if parts and all(part["result"] == "PASS" for part in parts) else "FAIL",
+            "parts": parts, "billing": "ChatGPT subscription (Codex)", "lip_sync_checked": False}
 
 
-def check_gemini_speech(report, words):
-    for part in report.get("parts", []):
-        if "spoken_samples" not in part:
-            continue
-        start, end = part["start_s"], part["end_s"]
-        if any(start + 2 < onset < end - 2 for _, onset, _ in words) and not any(
-            any(abs(hit - (start + float(sample["t"]))) <= 5
-                for hit in matching_quote(words, sample["quote"]))
-            for sample in part["spoken_samples"]
-        ):
-            part.update(result="FAIL", error="Gemini's speech sample did not match the final-file transcription")
-            report["result"] = "FAIL"
-    return report
-
-
-def resolve_gemini_flags(review, audit, digest, words):
+def resolve_gemini_flags(review, audit, digest):
     """Reconcile each advisory flag with documented evidence from the exact export."""
     if audit["sha256"] != digest or review["sha256"] != digest:
         raise ValueError("Gemini flag review is for different video bytes")
     report = audit["checks"]
-    supplemental_cost = 0
-    supplemental_upper = 0
     for supplement in review.get("supplements", []):
         if fingerprint(Path(supplement["path"])) != supplement:
             raise ValueError("Gemini segment retry has changed")
@@ -390,15 +347,12 @@ def resolve_gemini_flags(review, audit, digest, words):
         if retry["sha256"] != digest:
             raise ValueError("Gemini segment retry is for different video bytes")
         part = retry["part"]
-        identity = (part["start_s"], part["end_s"], part["attachment_sha256"])
+        identity = (part["start_s"], part["end_s"], part.get("attachment_sha256"))
         matches = [index for index, original in enumerate(report["parts"]) if original.get("error")
-                   and identity == (original["start_s"], original["end_s"], original["attachment_sha256"])]
-        if len(matches) != 1 or not retry["responses"] or "spoken_samples" not in part:
+                   and identity == (original["start_s"], original["end_s"], original.get("attachment_sha256"))]
+        if len(matches) != 1 or not retry["responses"] or part.get("error"):
             raise ValueError("Gemini retry must match one incomplete segment, with its original provider response")
         report["parts"][matches[0]] = part
-        supplemental_cost += retry["estimated_usd"]
-        supplemental_upper += retry["usage_upper_usd"]
-    report = check_gemini_speech(report, words)
     parts = report.get("parts", [])
     pending = [flag for part in parts for flag in part.get("findings", [])]
     decisions = review["decisions"]
@@ -417,9 +371,7 @@ def resolve_gemini_flags(review, audit, digest, words):
     return {"result": "FAIL" if confirmed else "PASS", "parts": parts, "reviewed_flags": decisions,
             "confirmed_flags": confirmed, "unconfirmed_flags": pending,
             "incomplete_parts": incomplete, "advisory_error": report.get("error"),
-            "original_result": report["result"], "billing": report.get("billing"),
-            "estimated_usd": round(report.get("estimated_usd", 0) + supplemental_cost, 6),
-            "usage_upper_usd": round(report.get("usage_upper_usd", 0) + supplemental_upper, 6)}
+            "original_result": report["result"], "billing": report.get("billing")}
 
 
 def checked_caption_evidence(video, srt, proof_path, digest, duration, fps, ffmpeg):
@@ -598,26 +550,24 @@ def run_checks(video, job, rows, digest, evidence, gemini_adjudication=None, cap
                     or inputs["gemini"] != adjudication["audit"]):
                 raise ValueError("Gemini adjudication needs the original, unchanged exact-file audit")
             verify_captions_and_rows()
-            checks["gemini"] = checked_call(lambda: resolve_gemini_flags(adjudication, load_json(audit_path), digest, words))
+            checks["gemini"] = checked_call(lambda: resolve_gemini_flags(adjudication, load_json(audit_path), digest))
             for index, decision in enumerate(checks["gemini"].get("reviewed_flags", [])):
                 for source_index, source in enumerate(decision["evidence"]):
                     inputs[f"gemini_flag_{index}_{source_index}"] = source
             for index, supplement in enumerate(adjudication.get("supplements", [])):
                 inputs[f"gemini_retry_{index}"] = supplement
         else:
+            verify_captions_and_rows()
             with tempfile.TemporaryDirectory(prefix="gemini-evidence-", dir=run_artifacts) as temp:
-                with concurrent.futures.ThreadPoolExecutor(max_workers=1) as workers:
-                    gemini = workers.submit(
-                        checked_call, lambda: gemini_review(video, duration, fps, speech.FF, Path(temp))
-                    )
-                    verify_captions_and_rows()
-                    advisory = checked_call(lambda: check_gemini_speech(gemini.result(), words))
+                advisory = checked_call(
+                    lambda: gemini_review(video, duration, fps, speech.FF, words, Path(temp)))
                 # Preserve the model's replies even when no PASS can be issued.
                 audit = run_artifacts / "gemini-av-review.json"
                 audit_data = {"sha256": digest, "checks": advisory,
-                              "responses": {file.name: file.read_text(errors="replace") for file in Path(temp).iterdir()}}
+                              "responses": {file.name: file.read_text(errors="replace")
+                                            for file in Path(temp).glob("*.txt")}}
                 write_json(audit, audit_data)
-                checks["gemini"] = resolve_gemini_flags({"sha256": digest, "decisions": []}, audit_data, digest, words)
+                checks["gemini"] = resolve_gemini_flags({"sha256": digest, "decisions": []}, audit_data, digest)
                 inputs["gemini"] = fingerprint(audit)
         for key, artifact in inputs.items():
             if sha256(Path(artifact["path"])) != artifact["sha256"]:
@@ -636,7 +586,7 @@ def run_checks(video, job, rows, digest, evidence, gemini_adjudication=None, cap
             counts = ("timing_violations", "word_mismatches", "mismatches", "problems")
             detail = ", ".join(f"{len(check[key])} {key.replace('_', ' ')}" for key in counts if check.get(key))
             if name == "gemini":
-                detail = f"{len(check['confirmed_flags'])} confirmed audiovisual defect(s)"
+                detail = f"{len(check['confirmed_flags'])} confirmed picture defect(s)"
         print(f"  {name}: {check['result']}" + (f" ({detail})" if detail else ""))
     if receipt.get("error"):
         print(f"  {receipt['error']}")

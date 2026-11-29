@@ -43,7 +43,7 @@ class DeliveryGateTests(unittest.TestCase):
         proof = {"flag": flag, "verdict": "NOT CONFIRMED", "observed": "Source frames match the recorded speech.",
                  "evidence": [fingerprint(self.video)]}
         review = {"sha256": "exact-video", "decisions": [proof]}
-        result = delivery_gate.resolve_gemini_flags(review, audit, "exact-video", self.words)
+        result = delivery_gate.resolve_gemini_flags(review, audit, "exact-video")
         self.assertEqual(result["result"], "PASS")
         self.assertEqual(result["incomplete_parts"], [incomplete])
         retry = self.job / "retry.json"
@@ -57,7 +57,7 @@ class DeliveryGateTests(unittest.TestCase):
         def resolve(decisions):
             data = delivery_gate.load_json(audit_path)
             return delivery_gate.resolve_gemini_flags({**review, "decisions": decisions}, data,
-                                                     "exact-video", self.words)
+                                                     "exact-video")
         self.assertEqual(resolve([])["unconfirmed_flags"], [flag])
         self.assertEqual(resolve([])["result"], "PASS")
         self.assertEqual(resolve([proof])["result"], "PASS")

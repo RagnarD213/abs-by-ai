@@ -2,7 +2,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 
 - [Google subscription first](veo-subscription-first.md): 11-08 Claude + Codex video and image attempts on Google/Flow; paid API only after recorded subscription failure
 ## Working with Dan
-- [Never run Gemini/Antigravity from Claude or Codex](no-google-subscription-from-third-party-apps.md): 11-29 account-ban risk: no agy, gemini CLI, gemini.sh or OAuth bridge on his subscription, no auto-launch; API key/Vertex fine; Dan starts Antigravity himself
+- [Never run Gemini/Antigravity from Claude or Codex](no-google-subscription-from-third-party-apps.md): 11-29 account-ban risk: no agy, gemini CLI, gemini.sh or OAuth bridge on his subscription, no auto-launch; use Codex instead, no paid API; Dan starts Antigravity himself
 - Agency (SRM) work: 11-02: Upwork, outreach, no-calls rule and SRM email memory live in the Social Response Marketing project (`~/Projects/Claude/Projects/Social Response Marketing`)
 - [Client ledger gates client work](client-ledger-gates-client-work.md): 11-19: every client instruction itemized in his exact words the turn it arrives; client_ledger.py gate before build, review and any send; never 'approved by client' without his quote
 - [Client message lessons](client-message-lessons.md): 11-27 greet back by name, recommend with a business reason, commit a delivery day; never invent facts about Dan
