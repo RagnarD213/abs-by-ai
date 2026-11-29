@@ -1738,5 +1738,14 @@
     "cover": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ro28-got-abs-x1.jpg",
     "w": 1280,
     "h": 720
+  },
+  {
+    "job": "DS-98",
+    "when": "2027-01-26T00:00:00.000Z",
+    "match": "Here are the only five machines you need at the gym if you want to lose your belly fat, build muscle, and get six pack abs. These five machines train your whole body with very low risk of injury:",
+    "cover": "scripts/blotato/fb_covers/ds98-X2-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X2 on 2026-11-29"
   }
 ]
