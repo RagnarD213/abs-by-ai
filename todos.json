@@ -467,6 +467,13 @@
       "recurring": false,
       "addedAt": "2026-11-27",
       "addedBy": "assistant"
+    },
+    {
+      "text": "Cook meal prep 11/29",
+      "priority": "unassigned",
+      "recurring": false,
+      "addedAt": "2026-11-29",
+      "addedBy": "assistant"
     }
   ],
   "handoffs": [
