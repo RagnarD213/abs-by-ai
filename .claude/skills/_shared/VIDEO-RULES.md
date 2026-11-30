@@ -1482,6 +1482,12 @@ something that we can publish."* Every point below is a standing rule for every 
 
 ## One delivery gate, versioned, on the delivered file (2026-09-11)
 
+- **Run the delivery checks before Dan reviews a complete cut (Dan, 2026-11-30).** Run the format's
+  delivery gate on the exact export before sharing the review link or requesting approval. Fix failed
+  checks and run the gate on the corrected file before showing it. If a check cannot be resolved,
+  state the issue and its timestamps in the review request so Dan can decide while watching the cut.
+  At setup, verify that the approved file matches the checked file. Recheck a changed export before
+  asking Dan to approve it.
 - **Every delivered video goes through `.claude/skills/_shared/deliver/gate.py --format <fmt>` and
   carries its PASS stamp.** One gate for all seven video skills, run on the file that actually goes
   out. Every bound lives in `_shared/deliver/formats.py` beside the file and the date it was measured
