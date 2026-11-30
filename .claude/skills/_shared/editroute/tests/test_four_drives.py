@@ -131,6 +131,12 @@ class FourDrives(unittest.TestCase):
                 storage.check(Path(directory)/job, 2, job.lower(), commit=True, expected='internal')
                 self.assertEqual(storage.read()[job.lower()]['remaining_gb'], 20)
 
+    def test_owner_clock_skew_keeps_recent_data_but_never_refreshes_stale_data(self):
+        status = dict(sampled_at=5000, work_drives={'fresh': {'at': 4999.9}, 'stale': {'at': 4900}})
+        er.normalize_measurement_times(status, received=1000, elapsed=0.5)
+        self.assertAlmostEqual(status['work_drives']['fresh']['at'], 999.4)
+        self.assertEqual(status['work_drives']['stale']['at'], 899.5)
+
     def test_archive_proof_cannot_be_reused_for_other_size_or_old_snapshot(self):
         self.all_fast_short()
         proof = self.route()[0]['archive_proof']

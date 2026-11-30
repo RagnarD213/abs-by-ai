@@ -1909,6 +1909,11 @@ def workdir(job, need_gb=20.0, source=None, create=True, why=None, *, required_p
     if required_path is not None and path.resolve() != Path(required_path).resolve():
         raise RuntimeError(f'stored work path changed from {required_path} to {path}; verify handover before resuming')
     if create:
+        if not editroute.holder(job, statuses)[0]:
+            plan = editroute.reserve_direct_work(job, need_gb, host)
+            path = Path(plan['path'])
+            if required_path is not None and path.resolve() != Path(required_path).resolve():
+                raise RuntimeError(f'stored work path changed from {required_path} to {path}; retry routing')
         editroute.claim_storage(plan, job, need_gb, create=True)
     return path.resolve()
 

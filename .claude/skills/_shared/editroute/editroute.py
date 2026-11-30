@@ -459,6 +459,7 @@ def local_status(job=None):
                                         slow_drives=st.get("slow_drives"), load=st.get("load")), sort_keys=True) + "\n")
         except OSError:
             pass
+    st['sampled_at'] = time.time()
     return st
 
 
@@ -531,6 +532,20 @@ def installed_command(repo, entry, args, commit=None):
             shlex.quote(repo) + ' run ' + shlex.join([*version, entry, *args]))
 
 
+def normalize_measurement_times(status, received, elapsed):
+    """Translate an owner's measurement age into the receiving Mac's clock."""
+    sampled_at = status.get('sampled_at')
+    for row in status.get('work_drives', {}).values():
+        if 'at' in row:
+            owner_at = row['at']
+            row['owner_at'] = owner_at
+            if sampled_at is None or sampled_at < owner_at:
+                row['error'] = 'owner did not provide a valid measurement age'
+            else:
+                # Counting the whole request is conservative and avoids depending on clock agreement.
+                row['at'] = received - (sampled_at - owner_at + elapsed)
+
+
 def remote_status(h, job=None, c=None):
     c = c or cfg()
     hc = c["hosts"][h]
@@ -553,7 +568,9 @@ def remote_status(h, job=None, c=None):
             st = json.loads(r.stdout)
             if st.get("host") != h:
                 raise RuntimeError("SSH answered for an unexpected Mac")
-            st["reachable"], st["rtt_s"], st["attempts"] = True, round(time.time() - t0, 2), attempt
+            received = time.time()
+            normalize_measurement_times(st, received, received - t1)
+            st["reachable"], st["rtt_s"], st["attempts"] = True, round(received - t0, 2), attempt
             return st
         except subprocess.TimeoutExpired:
             err = "no answer within {:.0f} s".format(limit)
@@ -924,6 +941,31 @@ def claim_storage(plan, job, need, priority=False, *, create=False):
     if result.returncode:
         raise RuntimeError(f"{host} storage reservation refused: {(result.stderr or result.stdout).strip()}")
     return result.stdout.strip()
+
+
+def reserve_direct_work(job, need, requesting_host):
+    """Serialize first allocation of one job across both Macs, including direct workdir calls."""
+    config = cfg()
+    primary = config['primary']
+    if me() != primary:
+        hc = config['hosts'][primary]
+        args = ['reserve-direct-work', job, str(need), requesting_host]
+        script = Path(hc['repo']) / '.claude/skills/_shared/editroute/editroute.py'
+        command = (installed_command(hc['repo'], 'route', args) if os.environ.get('EDIT_QUEUE_RELEASE')
+                   else shlex.join(['python3', '-B', str(script), *args]))
+        result = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=3', hc['ssh'], command],
+                                capture_output=True, text=True, timeout=45, stdin=subprocess.DEVNULL)
+        if result.returncode:
+            raise RuntimeError('primary work reservation failed: ' + (result.stderr or result.stdout).strip())
+        return json.loads(result.stdout)
+    with _Lock(state_dir()):
+        plan, reasons = work_plan(job, need, gather(job, config), config, requesting_host)
+        if not plan:
+            raise RuntimeError('work storage must wait in place. ' + '; '.join(reasons))
+        if plan['host'] != requesting_host:
+            raise RuntimeError(f"run the edit on {plan['host']} to use {plan['drive']} at {plan['path']}")
+        claim_storage(plan, job, need)
+        return plan
 
 
 def waiting_key(w):
@@ -1482,6 +1524,15 @@ def main(argv):
         import unittest
         suite = unittest.defaultTestLoader.discover(str(HERE / "tests"))
         return 0 if unittest.TextTestRunner(verbosity=1).run(suite).wasSuccessful() else 1
+    if cmd == 'reserve-direct-work':
+        job, need, requester = rest
+        if me() != cfg().get('primary') or requester not in cfg().get('hosts', {}):
+            sys.exit('direct reservations must go through the primary Mac')
+        try:
+            print(json.dumps(reserve_direct_work(job, float(need), requester)))
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+            sys.exit(str(exc))
+        return 0
     if cmd == 'reserve-work':
         job, need, drive, path, device, *flags = rest
         host = me()

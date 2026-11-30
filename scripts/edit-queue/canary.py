@@ -89,10 +89,15 @@ def storage_test(host):
             raise RuntimeError('staged source readback differs')
         scratch = rq.scratch_dir(job, need_gb=0.01)
         temporary = scratch/'render.png'
-        # Only disposable evidence, no production edit slot or render ticket.
-        env = dict(os.environ, GATE_OFF='1', GATE_GROUP=job)
-        subprocess.run([eq.FFMPEG, '-v', 'error', '-nostdin', '-i', str(staged), '-frames:v', '1',
-                        str(temporary)], env=env, capture_output=True, text=True, check=True, timeout=35)
+        # This still-frame command is exempt from production render tickets.
+        env = dict(os.environ, GATE_GROUP=job)
+        try:
+            subprocess.run([eq.FFMPEG, '-v', 'error', '-nostdin', '-i', str(staged), '-frames:v', '1',
+                            str(temporary)], env=env, capture_output=True, text=True, check=True, timeout=45)
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f'FFmpeg did not open or render {staged} within 45 seconds') from exc
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(f'FFmpeg failed on {staged}: {exc.stderr.strip()}') from exc
         rendered = work/'render.png'
         png = temporary.read_bytes()
         os.replace(temporary, rendered)
