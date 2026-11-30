@@ -29,6 +29,9 @@ import onepage  # noqa: E402
 sys.argv = _argv
 
 THEME = pathlib.Path.home() / 'Projects/Claude/Projects/SixPackAbs Shop Theme'
+if '--theme-dir' in sys.argv:
+    _ti = sys.argv.index('--theme-dir')
+    THEME = pathlib.Path(sys.argv[_ti + 1]).expanduser().resolve()
 PREVIEW = HERE / 'live-preview'
 
 # ---------------------------------------------------------------- settings
@@ -51,8 +54,11 @@ CFG = {
     'discount': 'FREEMONTH',  # Shopify code (id 1565132063042): 100% off Great Again T, subscription only, first payment only, one per customer
     'trialOpen': True,        # False: the free-month button only works with ?preview=1 (see RECEIPT: Shopify adds $9.99
                               # shipping to each $67 refill until the shop's shipping is fixed). True opens it to everyone.
-    'video': None,            # {'phone': url, 'desk': url, 'poster': url} once Great Again T VSL (WV-03) is approved
-    'revealAt': 0,            # seconds into the film where Dan says "So if you already know you want this"
+    'video': {                # WV-03 Round 16 (1.0x, Unlisted YouTube staging; direct phone/desk MP4 still supported in gat.js)
+        'youtubeId': 'WRg1qdaf3UA',
+        'poster': 'gat-poster.jpg',
+    },
+    'revealAt': 983.917,      # 00:16:23.917 ("so if you" -> "tap the button" at 00:16:25.685)
     'onePage': 'on',          # the one-page order form (pay on our page through Stripe; server: gat-checkout.js in the app repo).
                               # 'off': never. 'preview': only at /pages/great-again-t-order?onepage=1. 'on': for everyone, and
                               # ?classic=1 brings back the two-step Shopify checkout (the fallback).
@@ -73,7 +79,7 @@ def hero_live():
     return ('<section class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="stage">'
             '<h1>Eat More Of These Foods And Less Of Those Foods To Naturally Boost Your T</h1>'
             '<div class="player" id="player"><div class="player-fill" aria-hidden="true"></div>'
-            f'<img class="poster" src="{gen.A}poster.jpg" alt="Daniel Rose presenting whole eggs and egg whites">'
+            f'<img class="poster" src="{gen.A}poster.jpg" alt="Daniel Rose presenting Great Again T and natural food swaps">'
             + gen.SOUND.replace('<div class="sound">', '<button type="button" class="sound" id="soundBox">').replace('</span></div>', '</span></button>')
             + '</div></div></section>'
             '<p class="watch">This is a science-based presentation backed by real research. To see the research supporting the food swaps in this video, see the studies below.</p>')
@@ -105,6 +111,13 @@ LIVE_CSS = '''
 .pre .offerbar,.pre .arrows,.pre #offer{display:none}
 .revealed .read{display:none}
 .player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0e1615}
+.player .poster{z-index:1}
+.player .yt-box{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .25s ease;background:#0e1615}
+.player.is-playing .yt-box{opacity:1}
+.player .yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .yt-shield{position:absolute;inset:0;z-index:3;cursor:pointer;background:transparent}
+.player .yt-shield[hidden]{display:none}
+.player .sound{z-index:4}
 button.sound{font:inherit;border:0;cursor:pointer;text-align:left}
 .sound[hidden]{display:none}
 .sound[aria-hidden=true]{cursor:default}

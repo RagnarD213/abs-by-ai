@@ -178,3 +178,13 @@ The exact approved R4 9:16 master (`257,629,852` bytes, SHA-256 `43777f2ade34e20
 | WV-07 Great Again T \| Abs By AI | Codex R4 | 9:16 | 4:39 | https://youtu.be/tV6G1Mfh5is | yes, R4 approved 11-29 | Approved blind pick Round 2 · X2 (`WV-07 \| 9x16 \| R2-X2 FINAL.jpg`, `Wait! One Final Step / Great Again T Workout & Nutrition Program / One Time Discount Opportunity!`, installed and served maxres read back 11-29) |
 
 Receipt: `Docs/WV07_YOUTUBE_SETUP_RECEIPT_20261129.md`. No organic publishing.
+
+## 2026-11-30: WV-03 Great Again T Main VSL R16
+
+The exact approved R16 9:16 master (`1,216,518,441` bytes, SHA-256 `e058f3f2158b101cdccec2d4e8da9f3baea9cb78c8f1ed36419c850a900abc50`, `1080×1920`, `23:44.356` at 1.0×) uploaded unchanged to `Daniel Rose` (`@danrosefit`, `UC236gjadarHAhEhOMYNGJ9g`), verified Unlisted, embeddable, English, not made for kids, AI use = Yes (realistic AI person scenes and factory dramatization), zero separate YouTube caption track (burned-in captions only). Private Drive backup verified (`1W0GGJT7356Jm1bzTrUvUFQckeTalfYWW`). Staged on unpublished Shopify theme `196663869762` (`SixPackAbs GAT VSL Staging`) with offer reveal at `16:23.917` (`983.917` s); live theme `#195457614146` remains untouched pending rollout authorization.
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| WV-03 Great Again T \| Daniel Rose | Codex R16 (1.0×) | 9:16 | 23:44 | https://youtu.be/WRg1qdaf3UA | yes, R16 approved 11-30 (inherited audio tone finding carried forward) | Clean 9:16 fallback poster (`WV-03 \| 9x16 \| Fallback Poster FINAL.jpg`, `EAT MORE OF THESE / LESS OF THOSE / TO NATURALLY BOOST YOUR T`, installed and served maxres read back 11-30) |
+
+Receipt: `Docs/WV03_VSL_SETUP_RECEIPT_20261130.md`. No organic publishing.

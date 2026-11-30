@@ -35,6 +35,12 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 # ACTIVE
 
+**WV-03-Setup:STAGED:2026-11-30:Gemini.** R16 (1.0x) Unlisted `WRg1qdaf3UA` (HD, AI=Yes, English, 0 claims), private Drive backup `1W0GGJT7356Jm1bzTrUvUFQckeTalfYWW`, fallback poster installed, staged on unpublished Shopify theme `196663869762` with `16:23.917` reveal (phone+desktop verified). Live `#195457614146` untouched. Next: Dan/Claude authorize live rollout and audio-tone disposition. `Docs/WV03_VSL_SETUP_RECEIPT_20261130.md`.
+
+**DS-26:REVIEW:2026-11-30:Codex:M2.** Wispr Flow SFC R2 ready at http://127.0.0.1:9975/. B and Gentle Bass selected. Next: Dan checks 0:19–0:39 and approves or revises. Final delivery checks remain open.
+
+**DS-32:REVIEW:2026-11-30:Codex:M2.** AI Job SFC R2 is ready at http://127.0.0.1:9933/. Brighter Warm Vivid, approved Voice A and the 0:39 caption fix checked. Next: Dan reviews the brighter look.
+
 **RO-09:REVIEW:2026-11-29:Gemini:M2.** Pushup Masterclass LFC R2 (2:52 1080p demo-only, Pixabay 10091, independent audit SHIP) ready at http://127.0.0.1:9861/. Slot released; Edit Queue delivered rev 9 (Claude sync pending). Next: Dan reviews. `Docs/RO09_R2_DELIVERY_RECEIPT_20261129.md`.
 
 **GAT-funnel:LIVE-NOT-LAUNCHED:2026-11-18:Claude.** Round 8 live. Next: Grokbot test orders; one-page checkout handoff in README. `Docs/GAT_SALES_PAGE_BUILD_RECEIPT_20261117.md`.
@@ -83,7 +89,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **GAT-upsells:DAN-EDITING-WINNERS:2026-11-11:Claude:Doc-1lOl-CdLLIkvMQmECAmHz2WmrHfbpDOzxMuKlTMtXRcc;copy-edit-after;factcheck:Docs/GAT_UPSELL_SCRIPTS_FACTCHECK_20261111.md.**
 
-**SPA-Ads:APPEALED:2026-11-29:Gemini.** Subdomain/path 301s+SSL live; appeal `62313222` filed; case `6-9185000041268` sent (`1a22943594ee2333`); `24453238073` PAUSED. Recheck Dec 1-2: `Docs/SIXPACKABS_ADS_REMEDIATION_20261129.md`.
+**SPA-Ads:SYNC-24H:2026-11-30:Gemini.** `Unreliable Claims` cleared + `sixpackabs.com` confirmed clean by support (`1a22bcc03597d998`); Ad `831186217897` edited/saved on Ads page; reply `1a22d1e547b49fd6` sent; `24453238073` PAUSED; `7cb936ac` push-pending. Recheck Dec 1: `Docs/SIXPACKABS_ADS_REMEDIATION_20261129.md`.
 
 
 
