@@ -233,6 +233,67 @@ const EXERCISES = [
     setup: "Select enough assistance for controlled reps, kneel on the support pad and take the overhead handles.", execution: "Pull your chest up toward the handles, then lower slowly. Keep a slight bend in your elbows at the bottom and breathe out as you pull.", mistake: "Dropping into a dead hang or swinging. Keep the elbows slightly bent at the bottom and control the return.", swap: "lat-pulldown", video: null },
   { id: "assisted-dip", name: "Assisted Dip", equip: "full", cat: "push", muscles: "triceps, chest, shoulders",
     setup: "Select enough assistance for controlled reps, kneel on the support pad and hold the dip handles.", execution: "Bend your elbows to lower your body in a controlled motion, then press through the handles to rise. Keep your shoulders down and breathe out as you press.", mistake: "Dropping too quickly or shrugging the shoulders. Use enough assistance to keep each rep controlled.", swap: "machine-chest-press", video: null },
+  // Dan-approved real demos, Batch 5 (2026-11-30).
+  {
+    "id": "dip",
+    "name": "Bodyweight Dip",
+    "equip": "full",
+    "cat": "push",
+    "muscles": "chest, triceps, shoulders",
+    "setup": "Grip parallel dip bars and support yourself with straight arms. Bend your knees and keep your shoulders down.",
+    "execution": "Lean your chest slightly forward. Bend your elbows to lower under control, then press through the bars to return to the top. Breathe out as you push up.",
+    "mistake": "Swinging the legs for momentum or shrugging the shoulders. Keep the movement controlled.",
+    "swap": "cable-tricep-pushdown",
+    "video": null
+  },
+  {
+    "id": "weighted-dip",
+    "name": "Weighted Dip (Chain)",
+    "equip": "full",
+    "cat": "push",
+    "muscles": "chest, triceps, shoulders",
+    "setup": "Set the chain securely across your upper back before gripping the parallel bars. Support your weight with straight arms and shoulders down.",
+    "execution": "Keep your chest slightly forward. Lower under control, then press through the bars to return to the top. Keep your legs steady.",
+    "mistake": "Using a swinging leg kick to move the weight or allowing the chain to shift during the rep.",
+    "swap": "dip",
+    "video": null
+  },
+  {
+    "id": "cable-curl",
+    "name": "Cable Bicep Curl",
+    "equip": "full",
+    "cat": "pull",
+    "muscles": "biceps, forearms",
+    "setup": "Attach a bar to a low cable pulley. Stand firmly and hold the bar with your palms up, keeping your elbows close to your sides.",
+    "execution": "Curl the bar toward your shoulders without driving your hips. Lower the weight under control instead of letting it drop.",
+    "mistake": "Swinging the hips or leaning back to move a weight that is too heavy.",
+    "swap": "db-curl",
+    "video": null
+  },
+  {
+    "id": "decline-situp",
+    "name": "Decline Medicine-Ball Sit-Up",
+    "equip": "full",
+    "cat": "abs",
+    "muscles": "abs, hip flexors",
+    "setup": "Secure your feet under the pads of a decline bench. Hold a medicine ball firmly in both hands.",
+    "execution": "Curl your ribs toward your hips and breathe out as you come up. Lower your back to the bench with control, keeping a firm grip on the ball.",
+    "mistake": "Throwing the ball forward for momentum or dropping backward onto the bench.",
+    "swap": "crunch",
+    "video": null
+  },
+  {
+    "id": "incline-db-press",
+    "name": "Incline Dumbbell Press",
+    "equip": "full",
+    "cat": "push",
+    "muscles": "upper chest, shoulders, triceps",
+    "setup": "Lie against an incline bench with a dumbbell in each hand. Keep your wrists stacked over your elbows.",
+    "execution": "Keep your back against the bench. Press the weights upward, then lower smoothly until the dumbbells reach chest level. Keep every repetition controlled.",
+    "mistake": "Bouncing out of the bottom or letting the wrists fold backward under the weights.",
+    "swap": "machine-chest-press",
+    "video": null
+  },
 ];
 
 // Equipment tiers unlock cumulatively (v3: none ⊂ min ⊂ full).
