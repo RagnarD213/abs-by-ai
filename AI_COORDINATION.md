@@ -46,6 +46,8 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **SL-36:S1-S2-QUEUED:2026-11-30:Antigravity.** S1 Feb2 (7810008/09/11/13, X7) & S2 Feb4 (7809992/93/94/96, X3) 9AM CT all 4 verified (191/200). S3 covers live: http://127.0.0.1:9983/. `Docs/SL36_SETUP_RECEIPT_20261130.md`.
 
+**DS-50/106/51:COVERS-REVIEW:2026-11-30:Antigravity.** DS-50 cleared + 3-copy backed up; DS-106/DS-51 audio holds audited. Blind X1-X8 covers live: http://127.0.0.1:9986/ (SL-36 S3 at :9983). Next: Dan's cover picks + DS-106/DS-51 audio calls. `Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md`.
+
 **DS-32:HOLD:2026-11-30:Codex.** AI Job R2 as-is with X1. Shared waitlist Feb 6, 9 AM CT. Next: existing release routine. `Docs/DS32_SETUP_RECEIPT_20261130.md`.
 
 **RO-09:REVIEW:2026-11-29:Gemini:M2.** Pushup Masterclass LFC R2 (2:52 1080p demo-only, Pixabay 10091, independent audit SHIP) ready at http://127.0.0.1:9861/. Slot released; Edit Queue delivered rev 9 (Claude sync pending). Next: Dan reviews. `Docs/RO09_R2_DELIVERY_RECEIPT_20261129.md`.
@@ -57,7 +59,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 **CLIPLIB-V2:REVIEW:2026-11-18:Codex:M2.** 14 X1 frame pairs approved; 6 UNDECIDED held. 32 native videos archived with verified hashes (346/5,000 credits). 14 checked motion candidates from 13 scenes are on :9875 (old bag rejected). One replacement bag frame pair is on :9876 awaiting Dan's pick before motion; comparison branch failed. 231 raw stills saved. No Dan motion approval or keeper IDs yet. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
 
-**REALDEMOS-B04:REVIEW:2026-11-21:Codex01a1e613:M2.** Five checked demos/copy: http://127.0.0.1:9818/. Await Dan, including pull-up camera crop. Store after approval; no live install.
+**REALDEMOS-B04:INSTALLING:2026-11-30:Codex01a1e613:M2.** Dan approved all five/copy and pull-up crop, authorized live install. Commit e3e5958a; safe-push stopped on other-owner GAT R2-R5 staged deletions; checkout-sync will push same commit. Library/Drive filing running.
 
 
 **DS-109:SETUP:DONE:2026-11-16:Codex.** Four schedules verified Jan14,2027 at 6PM Central: YT7055960 FB7055957 IG7055958 TT7055959. Revised B approved. Receipt Docs/DS109_SETUP_RECEIPT_20261116.md. No owner action or edit slot; public release pending.
