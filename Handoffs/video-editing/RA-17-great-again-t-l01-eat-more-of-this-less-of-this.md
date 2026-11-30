@@ -2,7 +2,7 @@ AD (Great Again T long ad). Task name: `GAT L01 AD R1`.
 
 # RA-17: Great Again T L01: Eat More Of This, Less Of This
 
-**Opening take review, November 30.** [Open the review on Dan’s Mac](http://127.0.0.1:10057/). The 1080p reel contains 16 readings. The page also includes two keyed food gestures, three colors and four voice options. Recommended picks are H4, B1, W1 and A1 with Warm color and the house bass lift. Dan’s choices are pending. The planned ad runs about 4:40. After the selections, finish the opening and present the asset review before rendering the full ad.
+**Edited opening ready for Dan, November 30.** [Watch the continuous 1:05 opening](http://127.0.0.1:10057/). Dan approved H4, Warm color and house bass and delegated the remaining takes. The opening uses B1, W1 and A1. Its 1080p file passed the independent picture review and the exact-file audio check. Dan’s approval of this opening is pending. The proposed full ad is about 4:40 and awaits the remaining approvals.
 
 ## Read first
 

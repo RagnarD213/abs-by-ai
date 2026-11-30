@@ -41,7 +41,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RA-18:TAKE-REVIEW:2026-11-30:Codex.** [Opening picks](http://127.0.0.1:10048/).
 
-**RA-17:IN PROGRESS:2026-11-30:Codex:M2.** Cutting approved opening.
+**RA-17:REVIEW:2026-11-30:Codex:M2.** [Edited opening](http://127.0.0.1:10057/).
 
 
 **SL-36:COVERS-REVIEW:2026-11-30:Antigravity.** Shorts 1 & 2 masters, SRTs and checks SHA-256 verified on M2, Extreme and Drive. Blind covers live: http://127.0.0.1:9982/ (nothing queued). Short 3 held pending Dan. Next: cover picks, then Blotato.
