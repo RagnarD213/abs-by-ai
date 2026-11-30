@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Make the overnight editing system stable](handoff-20261130-overnight-system-stability.md), 2026-11-30. **OPEN: Dan starts a new Codex chat, GPT-6.2 Sol High, Standard.** Install a verified runtime separate from shared project edits, fix the current release mismatch, diagnose the M2 background file-access timeout, and prove both Macs pass stability checks. No production batch or overnight pilot is authorized.
+
 - [I Crashed My Tesla LFC R2](video-editing/RO-39-round-2-revisions.md), 2026-11-29. **OPEN: Dan starts a new Codex chat, GPT-6.2 Sol High, Standard, on the M2.** Impact-first opening, two new AI frame pairs, FSD driving B-roll, later real-damage reveal, no plate blurs and repeated-line repair. R1 preserved; R2 not started.
 - [Claude's scheduled tasks moved to Gemini / Antigravity](gemini-scheduled-tasks-20261129/README.md), 2026-11-29. **OPEN: Dan starts it in Antigravity on the M6 (newest Gemini Pro, High).** All Claude schedules are stopped; nothing queues videos, writes articles or pins comments until set up.
 - [Clear space on the M6, M2 and Extreme](handoff-20261129-m6-m2-extreme-space-cleanup.md), 2026-11-29. **OPEN: Dan starts in Plan drive space cleanup. Codex GPT-6.2 Sol Medium, Standard.** Recover M6 headroom first, then Extreme and M2 internal. Protect active reviews and renders. Use this brief for a fresh three-drive pass.
@@ -85,7 +87,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 
 
-- [Overnight batch: make queued edits start, fix background file access, surface blockers](handoff-20261118-overnight-batch-start-and-permission-fixes.md), November 18, 2026. **EXECUTED by Claude except the pilot: six fixes, tests and live checks done ([receipt](../Docs/OVERNIGHT_BATCH_REPAIRS_20261118.md)). Waiting on the Full Disk Access grant below, then Dan's three pilot videos and go.**
+- [Overnight batch: make queued edits start, fix background file access, surface blockers](handoff-20261118-overnight-batch-start-and-permission-fixes.md), November 18, 2026. **HISTORICAL REPAIRS EXECUTED; pilot not proven.** [Repair receipt](../Docs/OVERNIGHT_BATCH_REPAIRS_20261118.md). The old Full Disk Access blocker is not a current diagnosis; use the [November 30 stability handoff](handoff-20261130-overnight-system-stability.md) for the current release mismatch and M2 file-access timeout. Pilot remains a separate later step.
 
 - [Kevin James Cheat SFC Setup: approved off the cuff R2](handoff-20261114-ds41-kevin-james-cheat-approved-film-setup.md), updated2026-11-15. **SETUP COMPLETE, WAITLISTED, Codex01a1dc60.** Revised X3 approved/installed; four uploaded assets hash-verified. Shared waiting-list plan January11 2027 at6PM Central, all four destinations; queue199/200, no live schedules. [Receipt](../Docs/DS41_SETUP_RECEIPT_20261115.md). No Dan action; shared top-up owns scheduling. EditQueue finalized pending actual post readbacks.
 
