@@ -2,7 +2,7 @@
 
 Combined investigation and live remediation across `GA ISSUE OPUS` (Claude Opus 5.5 High) and `GA ISSUE CARBON` (Gemini 4 High + Claude Opus 5.5 High writer/API).
 
-**Current status (2026-11-29 15:44 CST):** Live subdomain, path-redirect, sitemap, and edge-cache fixes applied and verified (`219/219` baseline URLs HTTP 200). Policy Manager `Compromised Site` appeal **`62313222`** (`Made changes to comply with policy`) is **`In progress`**. Support update sent on Case **`6-9185000041268`** (`1a22943594ee2333`). Both labels (`Compromised Site` and `Unreliable Claims`) remain `DISAPPROVED` pending Google's 72-hour automated recrawl. **Campaign `24453238073` remains `PAUSED`.**
+**Current status (2026-11-30 09:42 CST):** On `2026-11-30 03:32 CST` (`1a22bcc03597d998`), Google Ads Support (`Sujit`, Case **`6-9185000041268`**) confirmed: (1) **`Unreliable Claims` (`MISLEADING_CONTENT`) is removed** from Ad `831186217897` (verified clear in API), and (2) Google's specialist team **confirmed `https://sixpackabs.com/` is clean** (up to 24h system sync; `parklogic.com/` evidence is already gone from API). Per Sujit's instructions, edited and saved Ad `831186217897` directly on `Campaigns > Ads` (`Explore workout videos...` -> `Watch workout videos...`, zero Policy Manager appeal) and sent Dan-approved confirmation reply **`1a22d1e547b49fd6`** (`2026-11-30 09:41 CST`, single-line-break verified). `Compromised Site` still shows on the ad row pending Google's 24-hour domain sync (`2026-12-01`). **Campaign `24453238073` remains `PAUSED`.**
 
 ---
 
@@ -42,5 +42,14 @@ Combined investigation and live remediation across `GA ISSUE OPUS` (Claude Opus 
 
 ---
 
-## 4. Next Follow-Up (After Google's 24 to 72 Hour Recrawl)
-- Check `node scripts/ads/api/client.js policy 24453238073`, Policy Manager Appeal `62313222`, and Gmail case `6-9185000041268` in 48 to 72 hours (`2026-12-01` or `2026-12-02`) to confirm both `COMPROMISED_SITE` and `MISLEADING_CONTENT` clear on Ad `831186217897` and its 5 text assets. Keep Campaign `24453238073` `PAUSED` until Dan chooses to launch.
+## 4. November 30, 2026 Support Confirmation, Direct Ad Resubmission & Next Follow-Up
+1. **Google Ads Support Reply (`2026-11-30 03:32 CST`, Message `1a22bcc03597d998`, `Sujit`):**
+   - Confirmed `Unreliable Claims` policy label was removed from Ad `831186217897` (verified via `scripts/ads/api/client.js`: `MISLEADING_CONTENT` and `websiteList: ["parklogic.com/"]` are both gone from Ad `831186217897` and all 5 active text assets).
+   - Confirmed Google's dedicated specialist team completed a fresh review of `https://sixpackabs.com/` and verified the domain is **clean**, with full Google Ads system synchronization completing within up to **24 hours**. (Self-service Appeal `62313222` closed as `Failed` overnight before that specialist clean-domain review synchronized.)
+   - Instructed resubmitting Ad `831186217897` directly on `Campaigns > Ads` (making a minor edit and clicking `Save` on the Ads page rather than Policy Manager) while keeping Campaign `24453238073` paused.
+2. **Direct Ad Edit & Save on `Campaigns > Ads` (`2026-11-30 09:18 CST`):**
+   - Edited Ad `831186217897` in Campaign `24453238073` (`[SEARCH] Brand - SixPackAbs.com - US`), Ad Group `202364288815` (`Brand - SixPackAbs.com`), changing only Description 2 from `"Explore workout videos, read articles and learn more about Daniel Rose."` to `"Watch workout videos, read articles and learn more about Daniel Rose."` (Final URL `https://sixpackabs.com/`, pinned Headline 1 `SixPackAbs.com`, Headlines 2 and 3, and Description 1 unchanged; `Ad strength` moved to `Pending`; Campaign `24453238073` verified `PAUSED` at `$0.00` spend in both UI and API).
+3. **Dan-Approved Reply Sent (`2026-11-30 09:41 CST`, Message `1a22d1e547b49fd6`):**
+   - Sent Reply All on thread `1a1ee2a6b4030041` (`[6-9185000041268] Multiple Polices`) to `ads-support@google.com` and CC `ifeanyic@xwf.google.com` thanking Sujit and Chiamaka and confirming the direct `Campaigns > Ads` edit/save (`0` leftover drafts in `#drafts`; single-line-break formatting verified visually before and after Send).
+4. **Next Follow-Up (`2026-12-01`, After 24-Hour Sync Window):**
+   - Run `node scripts/ads/api/client.js policy 24453238073` (or check `Campaigns > Ads` Status column) after `2026-12-01 09:30 CST` to confirm `COMPROMISED_SITE` clears on Ad `831186217897` and transitions to `APPROVED` / `Eligible` (while Campaign `24453238073` stays `PAUSED`). If `Compromised Site` still shows after 24 hours, reply on Case `6-9185000041268` as Sujit requested.
