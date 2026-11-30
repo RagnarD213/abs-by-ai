@@ -35,6 +35,8 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 # ACTIVE
 
+**RO-09:REVIEW:2026-11-29:Gemini:M2.** Pushup Masterclass LFC R2 (2:52 1080p demo-only, Pixabay 10091, independent audit SHIP) ready at http://127.0.0.1:9861/. Slot released; Edit Queue delivered rev 9 (Claude sync pending). Next: Dan reviews. `Docs/RO09_R2_DELIVERY_RECEIPT_20261129.md`.
+
 **GAT-funnel:LIVE-NOT-LAUNCHED:2026-11-18:Claude.** Round 8 live. Next: Grokbot test orders; one-page checkout handoff in README. `Docs/GAT_SALES_PAGE_BUILD_RECEIPT_20261117.md`.
 
 **RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
