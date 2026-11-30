@@ -6,7 +6,7 @@ Parent colour L1 and voice V1 are approved for all three Shorts. Short 1 is cont
 
 Short 2 has only one requested change at about 0:32: show real Dan pushup footage on the instruction to add pushups, then Dan says it is set. Short 3's new context opening naming the two kinds of man boobs was explicitly approved November 30. The complete revised Short 3 remains for final review. Exact decisions/quotes/source ranges: [receipt](../../Docs/SL36_REVIEW_DECISIONS_20261130.md). Do not ask for look/voice or opening choices again.
 
-Original Claude Opus High session `2d80caad-c293-475e-8ad4-7af8edd2ac2a` resumed on M6, following Dan's recorded November 18 move there. No duplicate SL-36 worker was active. Preserve R2; build/recheck only the revised Shorts in `/Users/danrrose/Projects/_edit_work/SL-36/round3/`. Do not create a fresh editorial owner. Review rendering/checks are in progress; no new review-ready, upload or schedule is claimed at this checkpoint. Current old R2 link remains http://127.0.0.1:9816/ until new revision delivery is verified.
+Original Claude Opus High session `2d80caad-c293-475e-8ad4-7af8edd2ac2a` resumed on M6, following Dan's recorded November 18 move there. No duplicate SL-36 worker was active. Preserve R2; build/recheck only the revised Shorts in `/Users/danrrose/Projects/_edit_work/SL-36/round3/`. Do not create a fresh editorial owner. Revised Shorts 2/3 are rendered and checked: full delivery gate 39/39 on each, fresh independent visual review0 open defects. New review http://127.0.0.1:9819/#s3. Short 2’s condition is fulfilled and it is ready for setup with Short 1; Short 3 awaits final review (0:00–0:16 and 0:25–0:30). Old R2 link9816 stays historical. No platform upload or schedule.
 
 # Historical state, November 18, 2026
 

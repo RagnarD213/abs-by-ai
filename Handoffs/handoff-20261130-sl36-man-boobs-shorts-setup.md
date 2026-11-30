@@ -1,6 +1,6 @@
 # Man Boobs Shorts Setup
 
-**OPEN, November 30, 2026. Start now with approved Short 1.** CONTENT (SFL), organic Shorts/Reels. Owner: Gemini in the official Antigravity app, newest available Gemini Pro, High effort. Dan starts it manually. This handoff has not been launched. No Gemini/Antigravity CLI, OAuth bridge, wrapper or paid API calls from Codex or Claude.
+**OPEN, November 30, 2026. Start now with approved Shorts 1 and 2.** CONTENT (SFL), organic Shorts/Reels. Owner: Gemini in the official Antigravity app, newest available Gemini Pro, High effort. Dan starts it manually. This handoff has not been launched. No Gemini/Antigravity CLI, OAuth bridge, wrapper or paid API calls from Codex or Claude.
 
 ## Read first and preserve
 
@@ -15,17 +15,19 @@ Dan: “The parent voice and color correction are approved for all shorts. You c
 Approved file on M6: `/Users/danrrose/Projects/_edit_work/SL-36/round2/review/media/short1.mp4`.
 SHA-256 `bc67d2c9281db39180c84c9e9e3f79b15d9071d0e15968c2b1c4c702488ea53d`; 52.374 s, 1080x1920. Build duplicate: `/Users/danrrose/Projects/_edit_work/SL-36/round2/build/A/manboobs-short1_man-boobs-or-chest-fat-do-this-check.mp4`.
 
-Preserve exact bytes. This is content-approved, not uploaded or scheduled. Audio gate and hair checks passed in R2; full delivery gate/watch and independent final review were not yet complete when this handoff was created. Read latest `R3-RECORD.json` or coordinator receipt for the actual current checks and any unresolved findings; do not convert missing checks into passes. No audible listening claim. Cover/backup work can start while final technical evidence is reconciled; do not install or schedule an unchecked final.
+Preserve exact bytes. This exact approved file now passes the full official delivery gate 39/39 and independent visual review with 0 open defects. The producer’s initial pre-judgment failures are historical; current `round3/R3-RECORD.json` and coordinator receipt contain the final PASS stamps. No audible listening pass is claimed. This video has not been uploaded to publishing platforms or scheduled.
 
 Verified permanent copies are already filed under `Short-form video content/man-boobs SL-36/Man Boobs Or Chest Fat Do This Check - SL-36-1.mp4` on the M2 project Expansion location and Extreme. [Drive master](https://drive.google.com/file/d/10IM19YG_Ww-0eC_oZ68eZOqZp6AIQmcb/view) in [SL-36 folder](https://drive.google.com/drive/folders/180gh29e1T2RgUnztGLnRh6vkjZOFOQQc). All three SHA-256 checked, including actual Drive download/readback. Reuse these, do not upload duplicate backups. Verify intended sharing during setup. Short 1's temporary VLC review copies were removed; its original managed page and build evidence remain.
 
 ### Short 2: You Can't Spot Reduce Chest Fat
 
-Dan conditionally approved after one precise revision at about 0:32: show real Dan pushups on “add push-ups … to your workouts this week.” Preserve all else. Original Claude is revising this in the existing SL-36 session. Read its final candidate and coordinator receipt before setup, verify exact hash and that the sole change was satisfied. Do not use the old R2 file (`70e386f0…`) as the revised final. Do not start another editor or manufacture final approval from this handoff.
+Dan conditionally approved after one precise revision at about 0:32: show real Dan pushups on “add push-ups … to your workouts this week.” Preserve all else. Original Claude completed this in the existing SL-36 session. Read its final candidate and coordinator receipt before setup, verify exact hash and that the sole change was satisfied. Do not use the old R2 file (`70e386f0…`) as the revised final. Do not start another editor or manufacture final approval from this handoff.
+
+The requested Short 2 revision is now rendered and independently checked visually. Candidate `/Users/danrrose/Projects/_edit_work/SL-36/round3/candidates/manboobs-short2_you-cant-spot-reduce-chest-fat.mp4`, SHA-256 `5e82a7e24cbf7fbcbebb2e56c06146d6764a8876c057b65182dbb17968585fdc`,41.366 s. Encoded audio is identical to approved R2. Project/Extreme backups are filed as `man-boobs SL-36/You Cant Spot Reduce Chest Fat - SL-36-2.mp4`; [Drive master](https://drive.google.com/file/d/1g1vns3n2vWGmuEUjp5M83CAXGXlhsz5g/view) was downloaded back and SHA-256 verified. Reuse these copies. The full official re-gate now passes 39/39, with independent visual review complete and 0 open defects. Dan’s conditional approval is fulfilled; this exact checked file is ready for setup.
 
 ### Short 3: Why Diet Won't Fix True Gynecomastia
 
-The new opening in the approval receipt is approved; the complete revised render remains for Dan's review. Do not upload/schedule this Short until its exact revised final is approved. Do not treat approval of the opening as final video approval. Add its eventual approved hash to this same handoff.
+The new opening in the approval receipt is approved; the complete revised render remains for Dan's review at http://127.0.0.1:9819/#s3. Exact candidate SHA-256 `ae5fb43ba6c6c2187c5c5f3f4a7fd1632276519bdf0dc9e1ba24481b0887fa3a`,52.139 s; full delivery gate 39/39 and independent visual review pass. Do not upload/schedule this Short until its exact revised final is approved. Do not treat approval of the opening as final video approval. Add its eventual approved hash to this same handoff.
 
 ## Parent and release constraints
 
@@ -41,4 +43,4 @@ Parent: RO-31, **How To Get Rid Of Man Boobs**, SHA-256 `bce049d0d1defeb95f9e56d
 
 ## Starter prompt for Dan
 
-Man Boobs Shorts Setup. Read `Handoffs/handoff-20261130-sl36-man-boobs-shorts-setup.md` and execute it in the official Antigravity app. Start now with approved Short 1. Preserve the approved parent colour and voice, verify the exact master/checks/backups, make the eight blind cover choices, stop for my cover pick, then complete organic four-platform Blotato setup or shared waitlist placement. Reconcile Short 2's checked pushup revision before adding it; keep Short 3 pending my final render approval. Never release a Short before its parent is public. Do not duplicate existing setup work.
+Man Boobs Shorts Setup. Read `Handoffs/handoff-20261130-sl36-man-boobs-shorts-setup.md` and execute it in the official Antigravity app. Start now with approved Shorts 1 and 2. Preserve the approved parent colour and voice, verify the exact master/checks/backups, make the eight blind cover choices, stop for my cover pick, then complete organic four-platform Blotato setup or shared waitlist placement. Use the checked and approved Short 2 pushup revision; keep Short 3 pending my final render approval. Never release a Short before its parent is public. Do not duplicate existing setup work.

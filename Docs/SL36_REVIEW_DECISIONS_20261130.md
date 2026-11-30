@@ -2,6 +2,16 @@
 
 This receipt continues the four-content-video task. Do not ask Dan to repeat these choices or restart the old horizontal-selection round.
 
+## Verified final outcome
+
+[Revised review page](http://127.0.0.1:9819/#s3), 1080p. All3 final files pass the official full delivery gate 39/39, with no failures or unmeasured rows; independent watch review has0 open defects. Actual served Short 2/3 bytes were downloaded from the managed page and SHA-256 checked. Players were tested muted, then left paused at0 with normal sound ready for Dan's Play click. No audible listening pass is claimed.
+
+Shorts 1 and 2 are approved for setup. Short 3's revised complete cut is awaiting Dan's final review: watch 0:00–0:16 for the approved context addition and 0:25–0:30 for the corrected bar entrance. No platform upload, publication or schedule has been performed. New AI generation0, new generation spend $0.
+
+Short 3's exact VLC copy is in `Videos to Review/Man Boobs SFL R3 - short 3 - Why Diet Wont Fix True Gynecomastia.mp4`; M2 copy/readback verified. Native Finder folder navigation was attempted but did not complete; the file remains available and the review page is open. The old R2 page9816 remains intact as historical evidence.
+
+Detailed final checks: `/Users/danrrose/Projects/_edit_work/SL-36/round3/coordinator-checks/FINAL-DELIVERY-CHECKS.json`. Producer record preserved as `R3-EDITOR-RECORD.json`; current `R3-RECORD.json` adds final coordinator verification.
+
 ## Decisions
 - All three Shorts: approved parent long-form colour (L1) and voice (V1). Preserve them.
 - Short 1, **Man Boobs Or Chest Fat? Do This Check**: content approved; setup expressly authorized. Exact approved R2 file SHA-256 `bc67d2c9281db39180c84c9e9e3f79b15d9071d0e15968c2b1c4c702488ea53d`, 52.374 seconds, 1080x1920. Do not re-render this approved file.
@@ -44,3 +54,10 @@ The last “approved” responds to the full proposed opening quoted above. Do n
 - [Google Drive master](https://drive.google.com/file/d/10IM19YG_Ww-0eC_oZ68eZOqZp6AIQmcb/view), in [this set's folder](https://drive.google.com/drive/folders/180gh29e1T2RgUnztGLnRh6vkjZOFOQQc). The actual uploaded file was downloaded back and SHA-256 checked, not inferred from upload success. Intended link-sharing permissions remain for setup to verify.
 - All three copies match the approved SHA-256, 51,160,385 bytes. Removed only Short 1's temporary R1 proposal A and R2 copies (and matching AppleDouble sidecars) from Videos to Review after permanent copies were verified. Historical build/review evidence remains intact.
 - Private detailed preservation receipt: `/Users/danrrose/Projects/_edit_work/SL-36/SHORT1-FILING-20261130.json`.
+
+## Rendered revisions and independent review
+
+- Short 2 final candidate SHA-256 `5e82a7e24cbf7fbcbebb2e56c06146d6764a8876c057b65182dbb17968585fdc`, 41.366 s. Pushup insert approximately31.73–35.05s; whole body, handles/hands/feet stay visible. Its encoded audio stream is identical to R2 (SHA-256 `51f7a0dbfb43877d7df91f6514b35825249f99b1da634dd186e06cdda6dda5a3`). Same-hash project/Extreme copies filed in `man-boobs SL-36/You Cant Spot Reduce Chest Fat - SL-36-2.mp4`, plus [Drive master](https://drive.google.com/file/d/1g1vns3n2vWGmuEUjp5M83CAXGXlhsz5g/view), verified by actual download/readback. Link-sharing still for setup to verify.
+- Short 3 final candidate SHA-256 `ae5fb43ba6c6c2187c5c5f3f4a7fd1632276519bdf0dc9e1ba24481b0887fa3a`, about52.14s. New approved opening adds 11.64s; watch 0:00–0:16. Corrected two blank diagram entrance frames and the previously recorded early G1 glass. Source ranges include natural decay/room-tone handles16.58–21.30 and 27.38–34.30, with no extra spoken words.
+- Fresh independent Codex watch reviewer opened all 110 emitted images, inspected native repair/benchmark frames, and judged all 51 boundaries. A35images, B38images, C37images; all logs inspected=true,0 open defects. Exact hash-bound evidence under `round3/independent-review/`. Numerical/offline checks are not an audible listen.
+- Initial full gate A/B37/39, C38/39: watch judgments arrived after those runs; A/B additionally reported real-photo chip correlation0.833 because the checking template used left anchoring while the original centered label rasterized1pixel differently. Native labels are present and correct. Corrected evidence is drawn from the ORIGINAL renderer, not copied from delivered pixels: even crop[176,322,730,66], correlation>=0.995, threshold unchanged0.85. Media is unchanged. Original plans/log results preserved. The official full re-gate subsequently passed 39/39 on every Short; these are historical findings, not current blockers.

@@ -1,3 +1,7 @@
+# Current checkpoint, November 30, 2026
+
+[All four current review links/status](../Docs/FOUR_CONTENT_REVIEW_STATUS_20261130.md). Man Boobs R3 revisions are checked; Shorts 1/2 approved for setup and Short 3 revised cut awaits final review. All Man Boobs choices/approval quotes are saved; do not ask for them again. Original Claude owner/session retained, with the later Dan-authorized November 18 move to M6 preserved. Remaining three R2 pages retain disclosed quality decisions. Historical handoff follows.
+
 # Four organic content videos: Round 2 continuation
 
 **OPEN. Prepared November 16, 2026 at Dan's request for a fresh Codex chat.** This is the complete handoff for all four reviews, including his latest Sleep directions. Start the authorized continuation now when this brief is invoked. Do not ask Dan to repeat his picks, approve these revisions again, start editor cards or manage pins.
