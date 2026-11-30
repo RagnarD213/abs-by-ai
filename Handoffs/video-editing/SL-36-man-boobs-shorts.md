@@ -1,6 +1,14 @@
-CONTENT (SFL). Man Boobs SFL R2.
+CONTENT (SFL). Man Boobs SFL R3.
 
-# Current state, November 18, 2026
+# Current state, November 30, 2026
+
+Parent colour L1 and voice V1 are approved for all three Shorts. Short 1 is content-approved and setup authorized; its exact R2 bytes are preserved and backed up on the M2 project drive, Extreme and Drive (all SHA-256 verified). [Setup handoff](../handoff-20261130-sl36-man-boobs-shorts-setup.md) is for Dan to start manually in the official Antigravity app.
+
+Short 2 has only one requested change at about 0:32: show real Dan pushup footage on the instruction to add pushups, then Dan says it is set. Short 3's new context opening naming the two kinds of man boobs was explicitly approved November 30. The complete revised Short 3 remains for final review. Exact decisions/quotes/source ranges: [receipt](../../Docs/SL36_REVIEW_DECISIONS_20261130.md). Do not ask for look/voice or opening choices again.
+
+Original Claude Opus High session `2d80caad-c293-475e-8ad4-7af8edd2ac2a` resumed on M6, following Dan's recorded November 18 move there. No duplicate SL-36 worker was active. Preserve R2; build/recheck only the revised Shorts in `/Users/danrrose/Projects/_edit_work/SL-36/round3/`. Do not create a fresh editorial owner. Review rendering/checks are in progress; no new review-ready, upload or schedule is claimed at this checkpoint. Current old R2 link remains http://127.0.0.1:9816/ until new revision delivery is verified.
+
+# Historical state, November 18, 2026
 
 R2 first vertical review is with Dan (needs his picks). Three actual 1080x1920 drafts in the parent's look and voice, colour choices
 L1/L2/L3 on matching frames and level-matched voice choices V1/V2/V3, each title with its full transcript: http://127.0.0.1:9816/
