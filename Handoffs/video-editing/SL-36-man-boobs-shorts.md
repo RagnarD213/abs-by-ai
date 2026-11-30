@@ -1,3 +1,7 @@
+# Final approval and setup handoff, November30,2026
+
+All three complete Man Boobs Shorts are now approved. Dan explicitly approved Short3 after reviewing its revised context opening and requested Codex setup of all four original content jobs. Use only [the combined Codex setup handoff](../handoff-20261130-four-content-videos-setup-codex.md), reusing the existing S1/S2 covers at http://127.0.0.1:9982/. No re-render or repeat look/voice choice is needed. Historical revision checkpoints follow.
+
 CONTENT (SFL). Man Boobs SFL R3.
 
 # Current state, November 30, 2026

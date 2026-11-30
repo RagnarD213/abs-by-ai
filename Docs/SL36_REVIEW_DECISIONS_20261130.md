@@ -4,7 +4,7 @@ This receipt continues the four-content-video task. Do not ask Dan to repeat the
 
 ## Verified final outcome
 
-[Revised review page](http://127.0.0.1:9819/#s3), 1080p. All3 final files pass the official full delivery gate 39/39, with no failures or unmeasured rows; independent watch review has0 open defects. Actual served Short 2/3 bytes were downloaded from the managed page and SHA-256 checked. Players were tested muted, then left paused at0 with normal sound ready for Dan's Play click. No audible listening pass is claimed.
+[Revised review page](http://127.0.0.1:9819/#s3), 1080p. All 3 final files pass the official full delivery gate 39/39, with no failures or unmeasured rows; independent watch review has 0 open defects. Actual served Short 2/3 bytes were downloaded from the managed page and SHA-256 checked. Players were tested muted, then left paused at0 with normal sound ready for Dan's Play click. No audible listening pass is claimed.
 
 Shorts 1 and 2 are approved for setup. Short 3's revised complete cut is awaiting Dan's final review: watch 0:00–0:16 for the approved context addition and 0:25–0:30 for the corrected bar entrance. No platform upload, publication or schedule has been performed. New AI generation0, new generation spend $0.
 
@@ -61,3 +61,11 @@ The last “approved” responds to the full proposed opening quoted above. Do n
 - Short 3 final candidate SHA-256 `ae5fb43ba6c6c2187c5c5f3f4a7fd1632276519bdf0dc9e1ba24481b0887fa3a`, about52.14s. New approved opening adds 11.64s; watch 0:00–0:16. Corrected two blank diagram entrance frames and the previously recorded early G1 glass. Source ranges include natural decay/room-tone handles16.58–21.30 and 27.38–34.30, with no extra spoken words.
 - Fresh independent Codex watch reviewer opened all 110 emitted images, inspected native repair/benchmark frames, and judged all 51 boundaries. A35images, B38images, C37images; all logs inspected=true,0 open defects. Exact hash-bound evidence under `round3/independent-review/`. Numerical/offline checks are not an audible listen.
 - Initial full gate A/B37/39, C38/39: watch judgments arrived after those runs; A/B additionally reported real-photo chip correlation0.833 because the checking template used left anchoring while the original centered label rasterized1pixel differently. Native labels are present and correct. Corrected evidence is drawn from the ORIGINAL renderer, not copied from delivered pixels: even crop[176,322,730,66], correlation>=0.995, threshold unchanged0.85. Media is unchanged. Original plans/log results preserved. The official full re-gate subsequently passed 39/39 on every Short; these are historical findings, not current blockers.
+
+## Subsequent final approval and Codex setup request
+
+Dan: “And also short 3 is approved. Give me the handoff for Codex to set all three up”. Then: “Actually let's set all four of these videos up. I'm not sure if we set the first one up already”.
+
+The complete revised Short 3, SHA-256 `ae5fb43ba6c6c2187c5c5f3f4a7fd1632276519bdf0dc9e1ba24481b0887fa3a`, is now final-approved. All three Man Boobs Shorts are approved. Parent L1/V1 choices remain locked. Project/Extreme copies of Short 3 were hash-verified and its finalized temporary VLC copy removed. Drive master file id `1b4qBYnWVhTKeSmWHhZlvUFFUbSTloF8a`; verify actual-download receipt `SHORT3-FILING-20261130.json` in the job root.
+
+[Combined Codex setup handoff](../Handoffs/handoff-20261130-four-content-videos-setup-codex.md) supersedes the earlier native-Antigravity execution prompt. Existing S1/S2 cover gallery 9982 is preserved. Parent RO-31's four live schedules were verified; no duplicate Short schedules were identified in the inspected configs/waitlist/live queue. Other three jobs have setup authorization with their recorded technical holds preserved, not silently waived. No new setup chat or publishing action was launched by preparing this handoff.
