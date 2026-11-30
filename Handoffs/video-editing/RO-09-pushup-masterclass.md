@@ -1,5 +1,7 @@
 CONTENT · organic long-form (LFC) · RO-09 · Editor: Gemini
 
+**BLOCKED 2026-11-30: do not run.** Dan rejected the music-only R2 cut. Silent videos are not edited when narration is missing: it needs a script and Dan's narration or filmed A-roll first. The 8/28 raw footage may be moved to the Seagate and Drive meanwhile. The starter command below is withdrawn.
+
 # RO-09: "Pushup Masterclass: 6 Levels From Beginner To Advanced"
 
 Task name `Pushup Masterclass LFC R2`. **Prepared for Gemini 2026-11-29.** This replaces the Claude and Codex versions (older history is in git). Dan 2026-11-17: finish it, so the 8/28 shoot can leave the Extreme drive.
@@ -57,9 +59,3 @@ The six levels: 1 incline (couch/table/wall), 2 knee, 3 standard floor, 4 standa
 - Report: review link, what you made and decided, what is missing, time and `/usage` before and after. The pinned Edit Queue page still needs a Claude session to sync it.
 
 This and How To Do M100s (DS-25) are the two edits holding the 8/28 shoot on the Extreme drive.
-
-## Starter command (Dan runs it, or authorizes Claude to)
-
-```bash
-ssh m2 'cd "$HOME/Projects/Claude/Projects/Abs By AI"; nohup ~/.local/bin/agy --model gemini-4-neon-high --dangerously-skip-permissions --print-timeout 0 -p "Start Pushup Masterclass LFC R2. Read and execute Handoffs/video-editing/RO-09-pushup-masterclass.md exactly. Do the whole job yourself with zero Claude, Codex or paid API. Finish at the review page and report to me." > "$HOME/Projects/_edit_work/RO-09-agy.log" 2>&1 < /dev/null & echo started'
-```

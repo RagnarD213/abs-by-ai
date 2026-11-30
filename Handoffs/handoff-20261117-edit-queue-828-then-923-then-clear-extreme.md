@@ -11,10 +11,9 @@ Dan's decision, 2026-11-17: finish the last edits that still need the 8/28 and 9
 Run each in its own task, in this order. Each edit task runs `editroute.py pick` then `editcap.py acquire` first (rules in `AGENTS.md`). The two clear handoffs run only after Dan has approved the edits above them.
 
 **A. 8/28 shoot (229 GB)**
-1. `How To Do M100s SFC R1`: `Handoffs/video-editing/DS-25-how-to-do-m100s.md`. **Gemini (`agy`, Neon High) on the M2, rewritten 2026-11-29.** Use the starter command at the bottom of that file; do not fire a Claude or Codex version.
-2. `Pushup Masterclass LFC R2`: `Handoffs/video-editing/RO-09-pushup-masterclass.md`. **Gemini (`agy`, Neon High) on the M2, prepared 2026-11-29.** Use the starter command at the bottom of that file, only when Dan authorizes it.
-3. `Clear 8-28 Shoot Setup`: `Handoffs/handoff-20261117-clear-828-shoot-from-extreme.md`. Claude Sonnet 5.5, medium. **Fire only after I have approved both 8/28 edits.**
-   > Read `Handoffs/handoff-20261117-clear-828-shoot-from-extreme.md` and execute it: confirm the gate, verify every file by SHA-256 on the Seagate and by rclone check on Google Drive, then remove the 8/28 shoot from the Extreme drive, leaving the receipt and restore pointers, and push the receipt.
+1. `How To Do M100s`: **done** (scheduled Jan 26, 2027). Do not fire.
+2. `Pushup Masterclass`: **blocked** until Dan records narration. Do not fire.
+3. `Clear 8-28 Shoot Setup`: `Handoffs/handoff-20261117-clear-828-shoot-from-extreme.md`. **Gemini in the Antigravity app, ready now** (rewritten 2026-11-30). Paste the starter prompt in that file.
 
 **B. 9/23 shoot (195 GB)**
 4. `AI Job SFC R1`: `Handoffs/video-editing/DS-32-ai-job-short.md` (roll C1720). Claude Opus 5.5, high.
