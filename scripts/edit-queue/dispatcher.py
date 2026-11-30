@@ -85,14 +85,16 @@ def gather(cfg, data):
     return {
         "now": datetime.datetime.now(),
         "pause_file": os.path.exists(eq.PAUSE_FILE),
-        "free_gb": None if eq.RELEASE else volume_free_gb(cfg["stop"]["volume"]),
+        "free_gb": volume_free_gb(cfg["stop"]["volume"]) if os.environ.get("EDIT_QUEUE_CONFIG") else None,
+        "check_legacy_volume": bool(os.environ.get("EDIT_QUEUE_CONFIG")),
         "idle_seconds": hid_idle_seconds(),
         "foreign_builds": foreign_builds(ps_table(), claim_pids),
         "auth": {e: eq.auth_ok(e, cfg) for e in execs},
         "pid_alive": q.pid_alive,
         "master": read(q.MASTER),
         "board": read(os.path.join(eq.ROOT, "AI_COORDINATION.md")),
-        "work_dirs": {j["id"]: eq.existing_work_dirs(cfg, j["id"]) for j in data["jobs"]},
+        "work_dirs": {j["id"]: eq.existing_work_dirs(cfg, j["id"]) for j in data["jobs"]
+                      if j["state"] in cfg["unattended"]["launch_states"]},
         "missing_sources": {j["id"]: missing_sources(j, cfg) for j in data["jobs"]
                             if j["state"] in cfg["unattended"]["launch_states"]},
     }
@@ -201,9 +203,9 @@ def decide(data, cfg, facts, scoreboard):
     # 3. stop conditions: any one of them and nothing launches
     if facts["pause_file"]:
         out["stops"].append("PAUSE file present (Dan's off switch)")
-    if not eq.RELEASE and facts["free_gb"] is None:
+    if facts.get("check_legacy_volume", True) and facts["free_gb"] is None:
         out["stops"].append(f"{cfg['stop']['volume']} is not mounted")
-    elif not eq.RELEASE and facts["free_gb"] < cfg["stop"]["min_free_gb"]:
+    elif facts.get("check_legacy_volume", True) and facts["free_gb"] < cfg["stop"]["min_free_gb"]:
         out["stops"].append(f"{cfg['stop']['volume']} has {facts['free_gb']:.0f} GB free, under {cfg['stop']['min_free_gb']}")
     waiting = [j["id"] for j in jobs if j["state"] in cfg["stop"]["review_queue_states"]]
     if len(waiting) >= cfg["stop"]["review_queue_limit"]:
@@ -347,7 +349,7 @@ def launch(job_id, executor, cfg, by_hand=False, no_budget=False):
         job = q.find(data, job_id)
         launch_state = job["state"]
         try:
-            wd = str(eq.sibling('batch_runner').allocate_work(job_id, eq.work_need(job))) if eq.RELEASE else eq.work_dir(cfg, job_id)
+            wd = str(eq.sibling('batch_runner').allocate_work(job_id, eq.work_need(job))) if not os.environ.get('EDIT_QUEUE_CONFIG') else eq.work_dir(cfg, job_id)
         except (OSError, RuntimeError, ValueError) as exc:
             return False, str(exc)
         prior = eq.scoreboard_latest(job_id) if launch_state == "frames_approved" else None
@@ -452,6 +454,11 @@ def tick(dry_run=False, verbose=False):
         return {"canary": True}
     if not dry_run and not os.environ.get("EDIT_QUEUE_DIR"):
         batch.tick()
+    if eq.RELEASE and not dry_run and (batch.maintenance() or os.path.exists(eq.PAUSE_FILE)):
+        # The named batch and its health checks already ran. Do not scan media for paused backlog discovery.
+        reason = 'release maintenance' if batch.maintenance() else 'backlog PAUSE file'
+        print(f'Legacy edit queue: {reason}; launching nothing', flush=True)
+        return dict(stops=[reason], launches=[])
     cfg, data = eq.load_config(), q.load()
     d = decide(data, cfg, gather(cfg, data), eq.scoreboard_load())
     batch_control = eq.sibling("batch").read(eq.sibling("batch").HOME/"snapshot.json",{}).get("control",{}) if not os.environ.get("EDIT_QUEUE_DIR") else {}
