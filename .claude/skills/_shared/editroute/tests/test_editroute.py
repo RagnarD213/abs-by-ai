@@ -34,6 +34,9 @@ def st(host, in_use=(), waiting=(), edits=None, load5=1.0, ncpu=12, pressure=1, 
         e.setdefault(j, "waiting")
     out = dict(host=host, reachable=True, ncpu=ncpu, load=[load5, load5, load5], pressure=pressure,
                drives=[dict(drive='internal',free_gb=500)], storage_commitments={},editcap=dict(cap=CFG["hosts"][host]["slots"], in_use=list(in_use), waiting=list(waiting), edits=e))
+    names = [*CFG['hosts'][host]['work_before_internal'], 'internal', *CFG['hosts'][host].get('archive_drives', [])]
+    out['work_drives'] = {name: dict(at=time.time(), device=1, free_gb=500,
+                                   target=f'/Volumes/{name}/_edit_work/DS-200') for name in names}
     if job is not None:
         out["job"] = job
     return out
@@ -112,17 +115,10 @@ class Config(unittest.TestCase):
             r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env)
             self.assertEqual(r.stdout.strip(), want, (h, r.stderr))
 
-    def test_new_work_uses_internal_first_on_both_macs(self):
-        from unittest.mock import patch
-        sys.path.insert(0,str(SHARED/'renderq'));import renderq
-        with tempfile.TemporaryDirectory() as d:
-            ext,internal=Path(d)/'Extreme',Path(d)/'internal'
-            ext.mkdir();internal.mkdir()
-            with patch.object(renderq,'find_workdir',return_value=None),patch.object(renderq,'mounted_work_drives',return_value=[('Extreme',ext)]),patch.object(renderq,'INTERNAL_WORK',internal),patch.object(renderq.work_storage,'check',return_value='fixture room'):
-                with patch.dict(os.environ,{'EDITROUTE_HOST':'m2'}):
-                    self.assertEqual(renderq.workdir('DS-200'),internal/'DS-200')
-                with patch.dict(os.environ,{'EDITROUTE_HOST':'m6'}):
-                    self.assertEqual(renderq.workdir('DS-201'),internal/'DS-201')
+    def test_new_work_uses_local_flash_drive_first(self):
+        for host, drive in [('m6', 'SSK SSD'), ('m2', 'Extreme')]:
+            plan, _ = er.work_plan('DS-200', 20, both(), CFG, host)
+            self.assertEqual((plan['host'], plan['drive']), (host, drive))
 
 
 class Rules(unittest.TestCase):
@@ -368,7 +364,8 @@ class SleepingDrive(unittest.TestCase):
 
     def _awake(self, name, root, job, network=False):
         names = {}
-        found = er._job_dirs(name, root, ("_edit_work",), job, names) if job else []
+        with unittest.mock.patch.object(er.storage, 'physical_path', side_effect=lambda p: (p, p, name)):
+            found = er._job_dirs(name, root, ("_edit_work",), job, names) if job else []
         return dict(free_gb=1234, names=names if job else None, job_folders=found)
 
     def _asleep(self, name, root, job, network=False):

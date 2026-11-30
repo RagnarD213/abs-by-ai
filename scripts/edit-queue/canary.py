@@ -46,6 +46,10 @@ def pending():
         doc = dict(id=req['id'], started=time.time(), pid=os.getpid(), parent=os.getppid(), rows=[],launcher_sha256=hashlib.sha256(Path(eq.__file__).read_bytes()).hexdigest(),executors_sha256=hashlib.sha256(json.dumps(cfg['executors'],sort_keys=True).encode()).hexdigest())
         doc.update(host=batch.here(), release=eq.RELEASE, interpreter=sys.executable,
                    context='launchd' if batch.launchd_context() else 'interactive')
+        try:
+            doc['storage'] = storage_test(doc['host'])
+        except Exception as exc:
+            doc['storage'] = dict(passed=False, error=str(exc))
         save(result, doc)
         for executor in ('claude', 'codex'):
             for role in ('editor', 'reviewer'):
@@ -60,11 +64,49 @@ def pending():
                 row['seconds'] = round(time.monotonic()-started, 2)
                 doc['rows'].append(row)
                 save(result, doc)
-        doc.update(finished=time.time(), passed=all(row['passed'] for row in doc['rows']))
+        doc.update(finished=time.time(), passed=doc['storage']['passed'] and all(row['passed'] for row in doc['rows']))
         save(result, doc)
         save(HOME / 'canary-latest.json', doc)
         print('Real session canary:', result, 'PASS' if doc['passed'] else 'FAIL', flush=True)
         return True
+
+
+def storage_test(host):
+    """Silent, disposable render through the same storage entry point as the batch worker."""
+    worker = eq.sibling('batch_runner')
+    job = f'_storage-canary-{host}-{uuid.uuid4().hex[:8]}'
+    sys.path.insert(0, str(worker.b.SHARED/'editroute'))
+    import editroute
+    import storage
+    rq = editroute._renderq()
+    work = worker.allocate_work(job, 0.02)
+    try:
+        stages = rq.work_child(work, work/'footage', create=True)
+        staged = stages/'source.ppm'
+        pixels = b'P6\n32 32\n255\n' + bytes([22, 91, 143]) * 1024
+        staged.write_bytes(pixels)
+        if staged.read_bytes() != pixels:
+            raise RuntimeError('staged source readback differs')
+        scratch = rq.scratch_dir(job, need_gb=0.01)
+        temporary = scratch/'render.png'
+        # Only disposable evidence, no production edit slot or render ticket.
+        env = dict(os.environ, GATE_OFF='1', GATE_GROUP=job)
+        subprocess.run([eq.FFMPEG, '-v', 'error', '-nostdin', '-i', str(staged), '-frames:v', '1',
+                        str(temporary)], env=env, capture_output=True, text=True, check=True, timeout=35)
+        rendered = work/'render.png'
+        png = temporary.read_bytes()
+        os.replace(temporary, rendered)
+        if not png.startswith(b'\x89PNG\r\n\x1a\n') or png != rendered.read_bytes():
+            raise RuntimeError('render output readback differs')
+        _, _, drive = storage.physical_path(work)
+        locations = {name: str(path) for name, path in
+                     [('work', work), ('staged', staged), ('scratch', scratch), ('output', rendered)]}
+        devices = {name: Path(path).stat().st_dev for name, path in locations.items()}
+        if len(set(devices.values())) != 1:
+            raise RuntimeError('work, staged media, scratch and render reached different devices')
+        return dict(passed=True, drive=drive, devices=devices, paths=locations, sha256=hashlib.sha256(png).hexdigest())
+    finally:
+        storage.consume(job)
 
 
 def run_one(root, cfg, row):

@@ -49,11 +49,17 @@ def locate(job, statuses=None, config=None, here=None):
         return dict(job=job, host=here, here=here, state="unmanaged", reason="No two-Mac configuration here.")
     statuses = gather_without_stdin(job, config) if statuses is None else statuses
     unavailable = [h for h in config["hosts"] if not statuses.get(h, {}).get("reachable")]
+    host, reason = er.holder(job, statuses)
     if unavailable:
+        local = (statuses.get(here) or {}).get("job") or {}
+        if (host == here and local.get("local_handoff") and
+                er.storage.volume_name(local["local_handoff"]) not in er.storage.ARCHIVE_DRIVES):
+            return dict(job=job, host=here, here=here, state="existing",
+                        reason="Dan's verified travel checkpoint is on this Mac.",
+                        folders=[local["local_handoff"]])
         return dict(job=job, host=None, here=here, state="unresolved",
                     reason="Cannot verify edit ownership; {} did not answer. Retry the check; do not start a local copy."
                     .format(", ".join(unavailable)))
-    host, reason = er.holder(job, statuses)
     folders = ((statuses.get(host) or {}).get("job") or {}).get("folders", [])
     return dict(job=job, host=host, here=here, state="existing" if host else "new",
                 reason=reason or "No existing edit found; use editroute.py pick for a new edit.",
@@ -104,12 +110,31 @@ def command_for(info, command, config, cwd=None):
             "-o", "ServerAliveCountMax=3", hc.get("ssh", host), " ".join(shlex.quote(s) for s in runner)]
 
 
-def run(job, command, cwd=None):
+def run(job, command, cwd=None, need=20):
     info = locate(job)
     if info["state"] != "existing":
         print(info["reason"], file=sys.stderr)
         return EXIT_UNRESOLVED
-    argv = command_for(info, command, er.cfg(), cwd)
+    config = er.cfg()
+    hc = config['hosts'][info['host']]
+    script = str(Path(hc['repo']) / '.claude/skills/_shared/renderq/renderq.py')
+    checked = command_for(info, ['python3', '-B', script, 'workdir', info['job'], '--need', str(need)],
+                          config)
+    reservation = subprocess.run(checked, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    if reservation.returncode:
+        print(reservation.stderr or reservation.stdout, file=sys.stderr)
+        return EXIT_UNRESOLVED
+    if cwd:
+        # Resolve on the owning Mac so a legacy Extreme alias cannot re-enter Seagate work.
+        validation = ("import pathlib,sys; p=pathlib.Path(sys.argv[1]).resolve(); "
+                      "repo=pathlib.Path(sys.argv[2]).resolve(); work=pathlib.Path(sys.argv[3]).resolve(); "
+                      "sys.exit(0 if p.is_relative_to(repo) or p.is_relative_to(work) else 6)")
+        check_cwd = command_for(info, ['python3', '-c', validation, cwd, hc['repo'],
+                                      reservation.stdout.strip().splitlines()[-1]], config)
+        if subprocess.run(check_cwd, stdin=subprocess.DEVNULL).returncode:
+            print('Resume cwd resolves outside the verified work folder or project checkout.', file=sys.stderr)
+            return EXIT_UNRESOLVED
+    argv = command_for(info, command, config, cwd)
     print("{}: running on {} from the original chat".format(info["job"], info["host"]), file=sys.stderr, flush=True)
     # No timeout or automatic retry: a disconnected build may still be alive.
     return subprocess.call(argv)
@@ -124,6 +149,7 @@ def main(argv=None):
     p = sub.add_parser("run")
     p.add_argument("job")
     p.add_argument("--cwd")
+    p.add_argument("--need", type=float, default=20)
     argsv = sys.argv[1:] if argv is None else argv
     before, sep, command = argsv, False, []
     if "--" in argsv:
@@ -135,7 +161,7 @@ def main(argv=None):
     if not sep or not command:
         parser.error("run needs -- COMMAND [ARG ...]")
     try:
-        return run(args.job, command, args.cwd)
+        return run(args.job, command, args.cwd, args.need)
     except (OSError, ValueError, KeyError) as ex:
         print("resume: {}. Nothing retried or moved.".format(ex), file=sys.stderr)
         return EXIT_UNRESOLVED

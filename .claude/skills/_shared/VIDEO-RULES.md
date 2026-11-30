@@ -1653,11 +1653,7 @@ the edit slots of both Macs into a time range on the edit desk (http://127.0.0.1
 - **Per-drive caps:** each drive runs at most its cap of heavy steps at once, Extreme 2, Expansion 3, internal 6,
   Seagate 2 until measured (`renderq/drives.json`, measured with `renderq/drivebench.py`). A waiter whose drive is full
   steps aside and the next job on another drive goes first. `renderq.py drives` shows each drive's load and free space.
-- **Every new job's work folder comes from the queue:** `python3 .claude/skills/_shared/renderq/renderq.py workdir
-  <JOB> --need <GB>` prints and creates it: the job's existing `/Volumes/<drive>/_edit_work/<JOB>/` on any drive (a job
-  never splits across drives), else one on the least busy plugged-in work drive with room (Extreme keeps 30 GB free,
-  the hard disks 100 GB). Do not type a drive for a new job. `--source <footage>` steers away from the hard disk the
-  footage is on; `--why` prints the scores. Rounds of an existing video stay in its folder.
+- **Editing storage.** Prefer the assigned Mac’s directly attached editing SSD (SSK SSD on the M6, Extreme on the M2), then its internal SSD when the work leaves at least 80 GB free. If neither fits, check both fast drives on the other Mac and run on the drive’s owner when the job can move. Expansion is for originals and checksummed archives. Use it for edits only when fresh owner checks confirm all four faster drives lack room for that specific job and the M2 can reserve enough room on Expansion. Busy slots, missing volumes, permission failures, cached readings and unreachable Macs do not count as shortages. Give `renderq.py workdir JOB --need GB` the peak additional space for staged media, scratch, intermediates and exports. Keep running rounds in place. Move older work between rounds using a verified copy, a small local render and an updated owner path. Keep the original and review links. Never rely on Expansion as the only copy.
 - **Throwaway files go in scratch on the internal SSD:** `renderq.py scratch <JOB>` prints `/tmp/absbyai-scratch/<JOB>`
   while the internal SSD keeps 50 GB free (else `_scratch` in the job folder). Frame dumps, test renders, temporary
   intermediates that nothing reads after the step that made them. Never review images, anything Dan sees, or caches a

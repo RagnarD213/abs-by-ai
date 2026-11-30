@@ -87,7 +87,21 @@ def paused_reason(job_id, executor, cfg):
 # ---------------------------------------------------------------- work directories
 
 def work_dir(cfg, job_id):
+    if os.environ.get('EDIT_QUEUE_WORKDIR'):
+        return os.environ['EDIT_QUEUE_WORKDIR']
+    if not os.environ.get('EDIT_QUEUE_CONFIG'):
+        from pathlib import Path
+        sys.path.insert(0, str(Path(CODE_ROOT)/'.claude/skills/_shared/editroute'))
+        import editroute
+        existing = editroute._renderq().find_workdir(job_id)
+        if existing is not None:
+            return str(existing)
     return os.path.join(cfg["work_root"], job_id)
+
+
+def work_need(job):
+    return float(job.get('need_gb', {'S': 10.0, 'M': 20.0, 'L': 40.0}[job['size']]))
+
 
 
 def asset_allowed_roots(cfg):
@@ -111,6 +125,8 @@ def non_queue_files(path):
 def existing_work_dirs(cfg, job_id):
     """Hand-fired jobs named their folders ra01, ds-17, AV-01. One with a build in it means: someone has
     been here, so the queue keeps out. A folder holding only the queue's own logs does not count."""
+    if not os.environ.get('EDIT_QUEUE_CONFIG'):
+        return [work_dir(cfg, job_id)] if non_queue_files(work_dir(cfg, job_id)) else []
     want = {job_id.lower(), job_id.lower().replace("-", "")}
     try:
         names = os.listdir(cfg["work_root"])

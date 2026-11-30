@@ -15,7 +15,7 @@ Rule: VIDEO-RULES.md, "Two Macs". README.md beside this file.
     editroute.py where JOB      which Mac holds JOB's work folder / edit slot (rule 1)
     editroute.py status [--json]
                                 one table for both Macs: slots, cores, load, line, review pages from the M2
-    editroute.py fetch JOB SRC [SRC ...] [--to DIR]
+    editroute.py fetch JOB SRC [SRC ...] [--to DIR] [--need-gb GB]
             On the M6: copy footage from the M2's drives (read only there) into this Mac's job folder.
     editroute.py push PATH [PATH ...]
             On the M2: copy finished files into the M6's project folder at the same place (an older copy there
@@ -31,7 +31,7 @@ Rules (Dan, handoff 03): 1 a job with a work folder stays on its Mac; 2 a Mac Da
 (Shorts, ad cutdowns, later-round revisions) to the M6 first; 4 long unattended work (long-form R1, full chroma key,
 exercise-demo batches) to the M2 first; 5 a full preferred Mac (or an M6 under Dan's own load) sends the edit to the
 other; 6 anything else to the Mac with the smaller share of its slots in use, the M6 on a tie, so from idle:
-M6, M2, M2, M6, M2; 7 both full: the combined line, oldest first. An unreachable Mac counts as full.
+M6, M2, M2, M6, M2; 7 both full: the combined line, oldest first. An unreachable Mac counts as full for edit slots only.
 """
 import datetime as dt
 import json
@@ -54,7 +54,7 @@ import hostcfg                                                       # noqa: E40
 import priority as job_priority
 import storage
 
-VERSION = 2
+VERSION = 3
 EXIT_GO, EXIT_WAIT, EXIT_TIMEOUT, EXIT_ERR = 0, 3, 4, 1
 POLL_S = float(os.environ.get("EDITROUTE_POLL") or 30.0)
 WAITER_STALE_S = 5 * 60            # a combined-line entry whose wait loop has not looked in this long is skipped
@@ -250,14 +250,15 @@ def _job_dirs(drive, root, folders, job, names_out=None):
         if names_out is not None:
             names_out[folder] = sorted(names)
         for n in names:
-            if not job or n.lower() != job.lower():
+            if not job or n.casefold().replace("-", "") != job.casefold().replace("-", ""):
                 continue
             p = Path(root) / folder / n
             try:
                 if p.is_dir():
-                    out.append(dict(drive=drive, path=str(p), entries=len(os.listdir(str(p))),
-                                    mtime=p.stat().st_mtime))
-            except OSError:
+                    real, _, physical = storage.physical_path(p) if not os.environ.get('GATE_DRIVE_MAP') else (p, p, drive)
+                    out.append(dict(drive=physical, path=str(real), alias=str(p), entries=len(os.listdir(real)),
+                                    mtime=real.stat().st_mtime))
+            except (OSError, RuntimeError, ValueError):
                 continue
     return out
 
@@ -370,6 +371,24 @@ def find_job_folders(job):
     return probe_drives(job)[1]
 
 
+def local_handoff(job, host, folders, filename="TRAVEL-OWNER.json"):
+    """Find a verified, explicitly transferred checkpoint on this Mac's working drive."""
+    for folder in folders:
+        if folder.get("cached"):
+            continue
+        workdir = Path(folder["path"])
+        record = _read_json(workdir / filename, {})
+        if not isinstance(record, dict) or record.get("job") != job or record.get("owner") != host:
+            continue
+        relative_checkpoint = record.get("checkpoint")
+        if not isinstance(relative_checkpoint, str) or not relative_checkpoint:
+            continue
+        checkpoint = (workdir / relative_checkpoint).resolve()
+        if checkpoint.is_relative_to(workdir.resolve()) and checkpoint.is_file():
+            return str(workdir)
+    return None
+
+
 def local_status(job=None):
     """This Mac's state, as plain data (also what the other Mac reads over ssh)."""
     h = me()
@@ -420,7 +439,15 @@ def local_status(job=None):
     except Exception:
         st["git"] = None
     if job:
+        st["work_drives"] = work_snapshot(job, hc, st["drives"])
         st["job"] = dict(folders=job_folders, editcap=(st.get("editcap") or {}).get("edits", {}).get(job))
+        migrated = local_handoff(job, h, [f for f in job_folders if f['drive'] not in storage.ARCHIVE_DRIVES],
+                                 "STORAGE-HANDOVER.json")
+        handoff = migrated or local_handoff(job, h, job_folders)
+        if handoff:
+            st["job"]["local_handoff"] = handoff
+        if migrated:
+            st["job"]["storage_handover"] = migrated
     st["reviews"] = _read_json(state_dir() / "reviews.json", {})
     lap("git")
     st['storage_commitments']=storage.read()
@@ -524,6 +551,8 @@ def remote_status(h, job=None, c=None):
                 raise RuntimeError((r.stderr or r.stdout).strip().splitlines()[-1] if (r.stderr or r.stdout).strip()
                                    else "exit {}".format(r.returncode))
             st = json.loads(r.stdout)
+            if st.get("host") != h:
+                raise RuntimeError("SSH answered for an unexpected Mac")
             st["reachable"], st["rtt_s"], st["attempts"] = True, round(time.time() - t0, 2), attempt
             return st
         except subprocess.TimeoutExpired:
@@ -580,6 +609,11 @@ def holder(job, statuses):
         if j.get("folders") or j.get("editcap"):
             found[h] = j
     if not found:
+        now = time.time()
+        reserved = [h for h, st in statuses.items() for key, record in st.get('storage_commitments', {}).items()
+                    if key.casefold() == job.casefold() and 0 <= now - record.get('t', 0) < 30 * 60]
+        if len(reserved) == 1:
+            return reserved[0], f'rule 1: {job} already has a recent work reservation on {reserved[0]}.'
         return None, ""
     def desc(h):
         j = found[h]
@@ -593,6 +627,8 @@ def holder(job, statuses):
         return h, "rule 1: {} already has its work on the {} ({}). A job never moves mid-flight.".format(
             job, h, desc(h))
     for test, why in ((lambda j: j.get("editcap") in live, "its edit slot is live there"),
+                      (lambda j: j.get("storage_handover"), "the current verified working copy was migrated there"),
+                      (lambda j: j.get("local_handoff"), "Dan transferred the verified working checkpoint there"),
                       (lambda j: j.get("editcap") == "with-dan", "it is with Dan from there")):
         hit = [h for h in found if test(found[h])]
         if len(hit) == 1:
@@ -720,19 +756,174 @@ def _forward(argv):
     except (OSError, subprocess.SubprocessError):
         print('wait\nPrimary routing authority unreachable; no claim recorded.')
         return EXIT_WAIT
-    return subprocess.call(["ssh", "-o", "BatchMode=yes", hc.get("ssh", p),
-                            " ".join(["python3", shlex.quote(script)] + [shlex.quote(a) for a in argv])])
+    command = (installed_command(hc['repo'], 'route', argv) if os.environ.get('EDIT_QUEUE_RELEASE')
+               else shlex.join(['python3', '-B', script, *argv]))
+    return subprocess.call(["ssh", "-o", "BatchMode=yes", hc.get("ssh", p), command])
 
 
-def claim_storage(host,job,need,priority=False):
-    """Owner-side recheck/reservation, serialized inside the existing global route lock."""
-    import base64
-    hc=cfg()['hosts'][host]
-    code="import sys;sys.path.insert(0,sys.argv[1]);import storage,priority,editroute;rq=editroute._renderq();p=rq.workdir(sys.argv[2],need_gb=float(sys.argv[3]),create=False);sys.exit(3) if sys.argv[4]=='1' and (not rq.feature('priority') or priority.legacy_cap_waiters()) else None;storage.check(p,float(sys.argv[3]),sys.argv[2],commit=True);priority.update('set',sys.argv[2]) if sys.argv[4]=='1' else None"
-    argv=['python3','-c',code,hc['repo']+'/.claude/skills/_shared/editroute',job,str(need),'1' if priority else '0']
-    if host!=me():argv=['ssh','-o','BatchMode=yes',hc.get('ssh',host),' '.join(shlex.quote(a) for a in argv)]
-    r=subprocess.run(argv,capture_output=True,text=True,timeout=30,stdin=subprocess.DEVNULL)
-    if r.returncode:raise RuntimeError('owner storage reservation refused: '+r.stderr[-400:])
+def work_snapshot(job, hc, drives):
+    """Measure the actual work roots on their owner. Cached and share rows cannot prove a shortage."""
+    rq = _renderq()
+    rows = {}
+    for drive in [*hc.get('work_before_internal', []), 'internal', *hc.get('archive_drives', [])]:
+        root = rq.INTERNAL_WORK if drive == 'internal' else Path('/Volumes') / drive / '_edit_work'
+        status = next((row for row in drives if row['drive'] == drive), {})
+        if not status or status.get('asleep') or status.get('network'):
+            rows[drive] = dict(error='missing, shared or did not answer the live drive check')
+            continue
+        try:
+            with storage.locked():
+                measurement = storage.measure(root, drive)
+                records = storage.read()
+                measurement['committed_gb'] = storage.committed(records, job, drive)
+                prior = next((v for k, v in records.items() if k.casefold() == job.casefold()), {})
+                measurement['own_gb'] = prior.get('remaining_gb', 0) if prior.get('drive') == drive else 0
+            path = root / job
+            measurement['target'] = str(path)
+            try:
+                _, parent, _ = storage.physical_path(path, drive)
+                if not parent.is_dir() or not os.access(parent, os.W_OK | os.X_OK):
+                    raise PermissionError(f'cannot write {parent}')
+            except (OSError, RuntimeError, ValueError) as exc:
+                measurement['target_error'] = str(exc)
+            rows[drive] = measurement
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+            rows[drive] = dict(error=str(exc))
+    return rows
+
+
+def work_plan(job, need, statuses, config, preferred, allowed=None):
+    """Select one physical work folder, or explain exactly why placement must wait."""
+    storage.validate_need(need)
+    now = time.time()
+    hosts = config['hosts']
+    order = [h for h in dict.fromkeys([preferred, *hosts]) if h in hosts]
+    allowed = set(order if allowed is None else allowed)
+    fast, archive = [], []
+    for host in order:
+        st = statuses.get(host, {})
+        configured = hosts[host]
+        for drive in [*configured.get('work_before_internal', []), 'internal', *configured.get('archive_drives', [])]:
+            measured = st.get('work_drives', {}).get(drive, {})
+            row = dict(host=host, drive=drive, decision='unknown')
+            if not st.get('reachable'):
+                row['reason'] = st.get('error') or 'Mac did not answer'
+            elif measured.get('error') or not 0 <= now - measured.get('at', 0) <= storage.SNAPSHOT_MAX_AGE_S:
+                row['reason'] = measured.get('error') or 'fresh owner measurement missing'
+            else:
+                remaining = max(need, measured.get('own_gb', 0))
+                fits, reason = storage.available(measured.get('free_gb'), measured.get('committed_gb', 0),
+                                                 remaining, drive)
+                row.update(at=measured['at'], device=measured['device'], path=measured['target'], reason=reason,
+                           decision=('fit' if fits else 'short') if measured.get('free_gb') is not None else 'unknown',
+                           target_error=measured.get('target_error'))
+            (archive if drive in storage.ARCHIVE_DRIVES else fast).append(row)
+
+    def explanation(row):
+        return "{host} {drive}: {decision} ({reason})".format(**row)
+
+    reasons = [explanation(row) for row in fast]
+    owner, _ = holder(job, statuses)
+    ownership = (statuses.get(owner, {}).get('job') or {})
+    existing = ownership.get('folders', [])
+    if owner and not existing:
+        if owner not in allowed:
+            return None, [f'{owner} owns the existing slot or storage reservation', *reasons]
+        allowed = {owner}
+    handover = ownership.get('local_handoff')
+    if handover:
+        existing = [f for f in existing if f['path'] == handover]
+    live = ownership.get('editcap') in ('active', 'promoted', 'waiting', 'parked')
+    if existing and all(f.get('cached') for f in existing):
+        return None, ['existing work is known only from a cached drive reading', *reasons]
+
+    existing_fast = [f for f in existing if not f.get('cached') and f['drive'] not in storage.ARCHIVE_DRIVES]
+    existing_archive = [f for f in existing if not f.get('cached') and f['drive'] in storage.ARCHIVE_DRIVES]
+    # If both copies exist, only a verified handover may override an existing archive folder.
+    if existing_archive and not handover:
+        existing_fast = []
+    if existing_fast:
+        folder = max(existing_fast, key=lambda f: f['mtime'])
+        candidate = next((r for r in fast if r['host'] == owner and r['drive'] == folder['drive']), None)
+        if candidate and candidate['decision'] == 'fit' and owner in allowed:
+            return dict(candidate, path=folder['path'], target_error=None), reasons
+        return None, ['existing work needs room on its owning drive or a verified handover between rounds', *reasons]
+
+    if not existing_archive:
+        for row in fast:
+            if row['host'] in allowed and row['decision'] == 'fit' and not row.get('target_error'):
+                return row, reasons
+    elif any(row['decision'] == 'fit' for row in fast):
+        return None, ['existing Seagate work needs a verified SSD handover before the next round', *reasons]
+
+    all_short = len(fast) == 4 and all(row['decision'] == 'short' for row in fast)
+    if all_short and 'm2' in allowed and not (live and owner != 'm2'):
+        for row in archive:
+            if row['host'] != 'm2' or row['decision'] != 'fit':
+                continue
+            folder = next((f for f in existing_archive if f['drive'] == row['drive']), None)
+            if not folder and (existing_archive or row.get('target_error')):
+                continue
+            proof = dict(job=job, need_gb=need, drive=row['drive'], fast=fast)
+            return dict(row, path=folder['path'] if folder else row['path'], archive_proof=proof), [
+                'Seagate exception: all four faster drives are confirmed short', *reasons, explanation(row)]
+    reasons.extend(explanation(row) for row in archive if row['drive'] == 'Expansion' or row['decision'] != 'unknown')
+    reasons.extend(row['target_error'] for row in [*fast, *archive] if row.get('target_error'))
+    return None, reasons
+
+
+def select_work(job, kind, rnd, chroma, named, move, statuses, c, reserved=None, queue=False, need=20,
+                preferred=None):
+    """Apply the slot/ownership rules, then consider storage without treating slots as disk capacity."""
+    host, reasons = decide(job, kind, rnd, chroma, named, move, statuses, c, reserved, queue)
+    held, _ = holder(job, statuses)
+    if preferred and not held and not named and statuses.get(preferred, {}).get('reachable'):
+        host = preferred
+        reasons = [f'{job} already has a recent route to {preferred}; rechecking that drive.']
+    if host == 'wait':
+        return None, reasons
+    cap = capacity(statuses, c, reserved)
+    allowed = [host] if held or named or preferred else [h for h in cap if cap[h]['free'] > 0]
+    plan, details = work_plan(job, need, statuses, c, preferred or host, allowed)
+    if plan:
+        reasons.append(f"work storage: {plan['host']} {plan['drive']} at {plan['path']}")
+    else:
+        reasons.append('work storage: wait for available space and ownership')
+    return plan, reasons + details
+
+
+def claim_storage(plan, job, need, priority=False, *, create=False):
+    """Owner-side recheck. An archive claim obtains fresh cross-Mac proof again on the M2."""
+    host = plan['host']
+    if host == me():
+        rq = _renderq()
+        if priority and (not rq.feature('priority') or job_priority.legacy_cap_waiters()):
+            raise RuntimeError('priority mode is not ready')
+        proof = plan.get('archive_proof')
+        if plan['drive'] in storage.ARCHIVE_DRIVES and not proof:
+            fresh, reasons = work_plan(job, need, gather(job), cfg(), host, [host])
+            if not fresh or fresh['path'] != plan['path'] or not fresh.get('archive_proof'):
+                raise RuntimeError('archive placement changed: ' + '; '.join(reasons))
+            proof = fresh['archive_proof']
+        why = storage.check(plan['path'], need, job, commit=True, expected=plan['drive'],
+                            device=plan['device'], create=create, archive_proof=proof, host=host)
+        if priority:
+            job_priority.update('set', job)
+        return why
+    hc = cfg()['hosts'][host]
+    args = ['reserve-work', job, str(need), plan['drive'], plan['path'], str(plan['device'])]
+    if priority:
+        args.append('--priority')
+    if os.environ.get('EDIT_QUEUE_RELEASE'):
+        command = installed_command(hc['repo'], 'route', args)
+    else:
+        script = Path(hc['repo']) / '.claude/skills/_shared/editroute/editroute.py'
+        command = shlex.join(['python3', '-B', str(script), *args])
+    result = subprocess.run(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=3', hc.get('ssh', host), command],
+                            capture_output=True, text=True, timeout=35, stdin=subprocess.DEVNULL)
+    if result.returncode:
+        raise RuntimeError(f"{host} storage reservation refused: {(result.stderr or result.stdout).strip()}")
+    return result.stdout.strip()
 
 
 def waiting_key(w):
@@ -742,16 +933,12 @@ def waiting_key(w):
             editcap.Calendar().date(w['job'],w.get('release'))[0],w.get('since',0))
 
 
-def ready_on(w,host,c,res,now):
-    if now-w.get('seen',w.get('since',0))>WAITER_STALE_S:return False
-    statuses=gather(w['job'],c)
-    if any(not statuses.get(h,{}).get('reachable') for h in c.get('hosts',{})):return False
-    selected,_=decide(w['job'],w['kind'],w.get('round',1),w.get('chroma'),w.get('named'),False,statuses,c,res)
-    st=statuses.get(host,{})
-    has_space=any(not x.get('asleep') and not x.get('network') and not x.get('cached') and
-                  storage.available(x.get('free_gb'),sum(v['remaining_gb'] for k,v in st.get('storage_commitments',{}).items() if k!=w['job'] and v['drive']==x.get('drive')),w.get('need_gb',20),x.get('drive'))[0]
-                  for x in st.get('drives',[]))
-    return selected==host and has_space
+def ready_on(w, host, c, res, now):
+    if now - w.get('seen', w.get('since', 0)) > WAITER_STALE_S:
+        return False
+    plan, _ = select_work(w['job'], w['kind'], w.get('round', 1), w.get('chroma'), w.get('named'),
+                          False, gather(w['job'], c), c, res, need=w.get('need_gb', 20))
+    return plan is not None and plan['host'] == host
 
 
 def cmd_pick(job, kind=None, rnd=1, chroma=False, named=None, move=False, dry=False, as_json=False, queue=False, priority=False, need_gb=20.0):
@@ -768,18 +955,13 @@ def cmd_pick(job, kind=None, rnd=1, chroma=False, named=None, move=False, dry=Fa
             print('wait\nOwnership/configuration incomplete; no new route claimed.')
             return EXIT_WAIT
         held, _ = holder(job, statuses)
+        res = reservations([e for e in past if e.get("job") != job], now)
+        preferred = None
         if prev and not named and not held and now - prev[-1]["t"] < float(c.get("reserve_min", 30)) * 60:
-            host, reasons = prev[-1]["host"], ["{} was routed to the {} {} min ago ({}); same Mac again.".format(
-                job, prev[-1]["host"], int((now - prev[-1]["t"]) // 60), prev[-1].get("why", [""])[0])]
-        else:
-            res = reservations([e for e in past if e.get("job") != job], now)
-            host, reasons = decide(job, kind, rnd, chroma, named, move, statuses, c, res, queue)
-        if host != 'wait':
-            st=statuses[host]
-            candidates=[x for x in st.get('drives',[]) if not x.get('asleep') and not x.get('cached') and not x.get('network')
-                        and storage.available(x.get('free_gb'),sum(v['remaining_gb'] for k,v in st.get('storage_commitments',{}).items() if k!=job and v['drive']==x.get('drive')),need_gb,x.get('drive'))[0]]
-            if not candidates:
-                reasons.append('storage: no freshly checked local drive fits additional need and reserve');host='wait'
+            preferred = prev[-1]['host']
+        plan, reasons = select_work(job, kind, rnd, chroma, named, move, statuses, c, res, queue, need_gb,
+                                    preferred=preferred)
+        host = plan['host'] if plan else 'wait'
         for h, st in statuses.items():
             if not st.get("reachable"):
                 reasons.append("Note: the {} did not answer ({}).".format(h, st.get("error")))
@@ -795,10 +977,12 @@ def cmd_pick(job, kind=None, rnd=1, chroma=False, named=None, move=False, dry=Fa
             if earlier:
                 reasons.append('combined line: an older/owed eligible job owns this opening');host='wait'
         if host!='wait' and not dry:
-            try:claim_storage(host,job,need_gb,priority)
+            try:claim_storage(plan,job,need_gb,priority)
             except (RuntimeError,subprocess.SubprocessError) as e:host='wait';reasons.append(str(e))
         entry = dict(t=round(now, 1), job=job, kind=kind, round=int(rnd or 1), chroma=bool(chroma), named=named,
                      host=host, why=reasons, by=me(), dry=bool(dry), queue=bool(queue), priority=bool(priority), need_gb=need_gb)
+        if host != 'wait':
+            entry['work_storage'] = plan
         if not dry:
             record(entry, d)
             line = _read_json(d / "waiting.json", {})
@@ -864,21 +1048,21 @@ def cmd_wait(job, max_hours=24.0, poll=POLL_S):
                 if w["job"] != job and now - w.get("seen", 0) > WAITER_STALE_S:
                     continue                                   # nobody is waiting on it any more
                 specific = statuses if w['job']==job else gather(w['job'],c)
-                if any(not s.get('reachable') for s in specific.values()):continue
-                host, reasons = decide(w["job"], w["kind"], w.get("round", 1), w.get("chroma"), w.get('named'), False,
-                                       specific, c, res)
-                if host == "wait":
+                plan, reasons = select_work(w["job"], w["kind"], w.get("round", 1), w.get("chroma"), w.get('named'),
+                                            False, specific, c, res, need=w.get('need_gb', 20))
+                if not plan:
                     if w["job"] == job:
                         break
                     continue                                   # an older waiter that cannot start yet
+                host = plan["host"]
                 if w["job"] != job:
                     res.setdefault(host, []).append(w["job"])  # an older waiter gets this slot first
                     continue
-                try:claim_storage(host,job,w.get('need_gb',20),w.get('priority',False))
+                try:claim_storage(plan,job,w.get('need_gb',20),w.get('priority',False))
                 except (RuntimeError,subprocess.SubprocessError):break
                 record(dict(t=round(now, 1), job=job, kind=w["kind"], round=w.get("round", 1),
                             chroma=bool(w.get("chroma")), named=None, host=host, why=reasons, by=me(),
-                            dry=False, from_line=True), d)
+                            dry=False, from_line=True, work_storage=plan), d)
                 for other in line.values():
                     if other['job']!=job and ready_on(other,host,c,res,now):
                         other['skips']=other.get('skips',0)+1
@@ -1028,7 +1212,7 @@ def _ssh(h, command, timeout=60):
                            hc.get("ssh", h), command], capture_output=True, text=True, timeout=timeout)
 
 
-def cmd_fetch(job, srcs, to=None):
+def cmd_fetch(job, srcs, to=None, need=None):
     """M6: copy footage from the M2 (read only there) into this Mac's job folder."""
     c = cfg()
     here = me()
@@ -1037,8 +1221,9 @@ def cmd_fetch(job, srcs, to=None):
         print("This is the {}: the footage is on this Mac's own drives; use it in place.".format(here))
         return EXIT_ERR
     job = job_code(job)
-    dest = Path(to) if to else Path(_renderq().workdir(job)) / "footage"
-    dest.mkdir(parents=True, exist_ok=True)
+    rq = _renderq()
+    work = rq.workdir(job, need_gb=float(need) if need is not None else 20)
+    dest = rq.work_child(work, Path(to) if to else work / 'footage', create=True)
     t0 = time.time()
     for s in srcs:
         _rsync("{}:{}".format(c["hosts"][other].get("ssh", other), _remote_path(s)), str(dest) + "/")
@@ -1297,6 +1482,18 @@ def main(argv):
         import unittest
         suite = unittest.defaultTestLoader.discover(str(HERE / "tests"))
         return 0 if unittest.TextTestRunner(verbosity=1).run(suite).wasSuccessful() else 1
+    if cmd == 'reserve-work':
+        job, need, drive, path, device, *flags = rest
+        host = me()
+        allowed = hostcfg.host(host) or {}
+        if drive not in [*allowed.get('work_before_internal', []), 'internal', *allowed.get('archive_drives', [])]:
+            sys.exit(f'{host} does not own {drive}')
+        try:
+            print(claim_storage(dict(host=host, drive=drive, path=path, device=int(device)),
+                                job, float(need), '--priority' in flags))
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+            sys.exit(str(exc))
+        return 0
     if cmd == "local-status":
         o, _ = _opts(rest, {"--json": False, "--job": True})
         print(json.dumps(local_status(job_code(o["--job"]) if o.get("--job") else None), default=str), flush=True)      # the caller reads this line and stops waiting
@@ -1336,10 +1533,10 @@ def main(argv):
     if cmd == "where":
         return cmd_where(rest[0])
     if cmd == "fetch":
-        o, pos = _opts(rest, {"--to": True})
+        o, pos = _opts(rest, {"--to": True, "--need-gb": True})
         if len(pos) < 2:
             sys.exit("usage: editroute.py fetch JOB SRC [SRC ...] [--to DIR]")
-        return cmd_fetch(pos[0], pos[1:], o.get("--to"))
+        return cmd_fetch(pos[0], pos[1:], o.get("--to"), o.get("--need-gb"))
     if cmd == "push":
         o, pos = _opts(rest, {"--to-host": True})
         return cmd_push(pos, o.get("--to-host"))

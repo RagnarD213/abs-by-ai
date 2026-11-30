@@ -118,8 +118,9 @@ class Optimization(unittest.TestCase):
             storage.check(self.d/'job1',20,'JOB1',commit=True)
             with self.assertRaisesRegex(RuntimeError,'storage:'):storage.check(self.d/'job2',20,'JOB2',commit=True)
             storage.consume('JOB1',20);storage.check(self.d/'job2',20,'JOB2',commit=True)
-        with patch.object(rq,'find_workdir',return_value=self.d/'existing'),patch.object(storage,'check',side_effect=RuntimeError('no growth space')):
-            with self.assertRaisesRegex(RuntimeError,'wait in place'):rq.workdir('EXISTING')
+        with patch.object(er, 'gather', return_value={'m6': {'reachable': True}}), \
+             patch.object(er, 'me', return_value='m6'), patch.object(er, 'work_plan', return_value=(None, ['no growth space'])):
+            with self.assertRaisesRegex(RuntimeError, 'wait in place'):rq.workdir('EXISTING')
     def test_unknown_occupancy_and_active_night(self):
         s={h:dict(reachable=True,editcap={'error':'unreadable'}) for h in ('m6','m2')}
         self.assertEqual(er.capacity(s,er.cfg())['m6']['free'],0)

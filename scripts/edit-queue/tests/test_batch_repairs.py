@@ -158,6 +158,7 @@ class SourceCheckThroughTheStartDecision(Base):
         passing_probe(self.home)
         digest=b.fingerprints()['digest']
         name,self.k=self.enqueue();b.handle(dict(op='preflight',proof=dict(passed=True,digest=digest)));b.handle(dict(op='start',batch=name,digest=digest))
+        self.use(patch.object(b, 'routed_claims', return_value={self.k: {'host': 'm2'}}))
     def test_dashboard_docs_and_tests_edits_still_start(self):
         for name in ('scripts/edit-dashboard/desk_records.py','scripts/edit-queue/README.md','scripts/edit-queue/tests/test_batch.py',
                      '.claude/skills/_shared/editcap/selftest.py','.claude/skills/_shared/renderq/bench10.py','scripts/edit-queue/scoreboard.json'):
@@ -299,6 +300,7 @@ class RealFixtureWorkerOnM2(Base):
         self.use(patch.object(b,'observe_local',return_value={}))
         passing_probe(self.home)
         name,k=self.enqueue(placement='m2');self.start(name)
+        self.use(patch.object(b, 'routed_claims', return_value={k: {'host': 'm2'}}))
         b.tick()
         deadline=time.time()+20
         while time.time()<deadline and self.snap()['batches'][name]['jobs'][k]['status']!='delivered':time.sleep(.2)

@@ -4,7 +4,7 @@ Dan, 2026-11-14: keep both Macs' fast drives free so edits always run on the int
 
 Every night at 2:15 AM a LaunchAgent (`com.absbyai.jobarchive`) on each Mac runs `jobarchive.py run --until 8`:
 - It looks at `~/Projects/_edit_work`, `~/_edit_work` and, on the Mac the Extreme is plugged into (the M2),
-  `/Volumes/Extreme/_edit_work`. Drives shared over the cable (the M6's SMB mounts) are left to the M2.
+  `/Volumes/Extreme/_edit_work`. On the M6 it also checks `/Volumes/SSK SSD/_edit_work`. Drives shared over the cable (the M6's SMB mounts) are left to the M2.
 - It moves a folder to `/Volumes/Expansion/_finished_edit_jobs/<mac>-<drive>/<JOB>/` only when nothing in it
   changed for 14 days and nothing still uses it (see the script's docstring for every keep rule: edit cap,
   render queue, running processes, review on the board or edit cap, keep.txt, and any skill, script, rule

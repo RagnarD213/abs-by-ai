@@ -149,6 +149,16 @@ def candidate_stamps(files):
         raise ValueError('candidate lacks current exact-file gate evidence: '+str(exc))
 
 
+def allocate_work(job, need_gb, required_path=None):
+    """The worker and the installed canary enter storage through the same allocator."""
+    sys.path.insert(0, str(b.SHARED/'editroute'))
+    import editroute
+    try:
+        return editroute._renderq().workdir(job, float(need_gb), required_path=required_path)
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+        raise StartupWait('work folder: ' + str(exc), 'storage') from exc
+
+
 def main(claim_path):
     owned=b.read(claim_path);row=owned['row'];name=owned['batch'];k=owned['key'];token=row['claim']['token']
     jobid=row['id'];cfg=eq.load_config();executor=row['executor']
@@ -196,11 +206,8 @@ def main(claim_path):
         registry=b.read(Path(os.environ.get('EDITCAP_DIR','/tmp/absbyai-editcap'))/'registry.json',{})
         if registry.get('edits',{}).get(jobid,{}).get('state')!='active':raise StartupWait('editcap did not record an active slot','infrastructure')
         has_slot=True
-        work=subprocess.run([sys.executable,str(b.SHARED/'renderq/renderq.py'),'workdir',jobid,'--need',str(row['need_gb'])],capture_output=True,text=True,timeout=45)
-        if work.returncode:raise StartupWait('work folder: '+(work.stdout+work.stderr)[-600:],'storage')
-        wd=Path(work.stdout.strip().splitlines()[-1])
-        if not wd.is_absolute() or not wd.is_dir():raise RuntimeError('renderq did not return a usable work folder')
-        if row.get('workdir') and str(wd)!=row['workdir']:raise RuntimeError('resume must use the original work folder')
+        selected = row['claim'].get('work_storage') or {}
+        wd = allocate_work(jobid, row['need_gb'], selected.get('path') or row.get('workdir'))
         progress(workdir=str(wd),phase='preparing editor')
         brief=base64.b64decode(owned['brief'],validate=True)
         if hashlib.sha256(brief).hexdigest()!=row['brief_sha256']:raise ValueError('brief hash mismatch')
@@ -228,7 +235,7 @@ def main(claim_path):
         instructions=f'''Read AGENTS.md, .claude/skills/_shared/VIDEO-RULES.md, WORK_PACKET.json and BUDGET.json first.
 You are the single unattended editor for {row['title']} ({jobid}), round {row['round']}.
 Your work folder is {wd}; the runner already holds and heartbeats your edit slot. Use renderq for heavy steps.
-On M6, copy the needed source footage to the internal work folder with editroute.py fetch before heavy work; never encode against a network share.
+Stage the needed footage under this work folder before heavy editing. On M6 use editroute.py fetch; never encode against a network share.
 Do not use ps to impose the old two-build cap, run editroute wait, acquire/release editcap yourself, or change queue state.
 Do not upload, publish, schedule, send messages, change shared scheduling code, or spawn supervisors or a final reviewer. Required asset/frame checks still follow the existing skill.
 Resume existing verified work and provider receipts in this folder. Never repeat a paid request without reconciling its result.

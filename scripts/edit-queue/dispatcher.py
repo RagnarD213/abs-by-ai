@@ -85,7 +85,7 @@ def gather(cfg, data):
     return {
         "now": datetime.datetime.now(),
         "pause_file": os.path.exists(eq.PAUSE_FILE),
-        "free_gb": volume_free_gb(cfg["stop"]["volume"]),
+        "free_gb": None if eq.RELEASE else volume_free_gb(cfg["stop"]["volume"]),
         "idle_seconds": hid_idle_seconds(),
         "foreign_builds": foreign_builds(ps_table(), claim_pids),
         "auth": {e: eq.auth_ok(e, cfg) for e in execs},
@@ -201,9 +201,9 @@ def decide(data, cfg, facts, scoreboard):
     # 3. stop conditions: any one of them and nothing launches
     if facts["pause_file"]:
         out["stops"].append("PAUSE file present (Dan's off switch)")
-    if facts["free_gb"] is None:
+    if not eq.RELEASE and facts["free_gb"] is None:
         out["stops"].append(f"{cfg['stop']['volume']} is not mounted")
-    elif facts["free_gb"] < cfg["stop"]["min_free_gb"]:
+    elif not eq.RELEASE and facts["free_gb"] < cfg["stop"]["min_free_gb"]:
         out["stops"].append(f"{cfg['stop']['volume']} has {facts['free_gb']:.0f} GB free, under {cfg['stop']['min_free_gb']}")
     waiting = [j["id"] for j in jobs if j["state"] in cfg["stop"]["review_queue_states"]]
     if len(waiting) >= cfg["stop"]["review_queue_limit"]:
@@ -283,10 +283,14 @@ def this_mac():
     return name if r.returncode == 0 and re.match(r"^[a-z0-9-]+$", name) else None
 
 
-def route(job_id, dry=False):
+def route(job_id, dry=False, need=20, named=None):
     """(host, why) from the router for an unattended launch of job_id; host is None when it gave no answer.
     dry=True asks without recording; dry=False records the decision (holds the slot for 30 minutes)."""
-    cmd = [sys.executable, ROUTER, "pick", job_id, "--queue", "--json"] + (["--dry-run"] if dry else [])
+    cmd = [sys.executable, ROUTER, "pick", job_id, "--queue", "--json", "--need-gb", str(need)]
+    if dry:
+        cmd.append("--dry-run")
+    if named:
+        cmd.extend(["--host", named])
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
         if r.returncode not in (0, 3):                       # 0 = a Mac, 3 = both full
@@ -342,6 +346,10 @@ def launch(job_id, executor, cfg, by_hand=False, no_budget=False):
             return False, why
         job = q.find(data, job_id)
         launch_state = job["state"]
+        try:
+            wd = str(eq.sibling('batch_runner').allocate_work(job_id, eq.work_need(job))) if eq.RELEASE else eq.work_dir(cfg, job_id)
+        except (OSError, RuntimeError, ValueError) as exc:
+            return False, str(exc)
         prior = eq.scoreboard_latest(job_id) if launch_state == "frames_approved" else None
         reuse_row = bool(prior and prior.get("asset_flow", {}).get("stage_one_ended") and
                          not prior.get("asset_flow", {}).get("finishing_ended"))
@@ -352,7 +360,6 @@ def launch(job_id, executor, cfg, by_hand=False, no_budget=False):
             eq.scoreboard_update(row["run_id"], outcome="running", ended=None, asset_flow=flow)
         else:
             row = eq.new_run_row(job, executor, cfg)
-        wd = eq.work_dir(cfg, job_id)
         os.makedirs(wd, exist_ok=True)
         budget_doc = eq.start_budget(job, cfg, wd, row["run_id"], no_budget=no_budget,
                                      preserve_renders=reuse_row)
@@ -379,7 +386,8 @@ def launch(job_id, executor, cfg, by_hand=False, no_budget=False):
         q.save(data)  # durable before spawn; a crash leaves a claim, never an unclaimed child
         try:
             proc = subprocess.Popen(runner_cmd,
-                                    stdin=subprocess.DEVNULL, stdout=log, stderr=log, cwd=eq.ROOT, start_new_session=True)
+                                    stdin=subprocess.DEVNULL, stdout=log, stderr=log, cwd=eq.ROOT, start_new_session=True,
+                                    env=dict(os.environ, EDIT_QUEUE_WORKDIR=wd))
         except OSError as e:
             job.pop('claim',None)
             q.save(data)
@@ -454,7 +462,8 @@ def tick(dry_run=False, verbose=False):
         if batch.maintenance() or start_block or not batch.launchd_context():
             d["launches"] = []
             d["stops"].append(start_block or "background release maintenance or unavailable launchd context")
-    route_launches(d, dry_run)                # two Macs: only what the router gives to this Mac
+    jobs_by_id = {job['id']: job for job in data['jobs']}
+    route_launches(d, dry_run, route_fn=lambda jid, dry: route(jid, dry, eq.work_need(jobs_by_id[jid])))
     print(report(d, dry_run))
     if verbose:
         for j, w in d["skipped"].items():
@@ -517,13 +526,13 @@ def main():
         why = d["skipped"].get(a.id) or (stops[0] if stops else None)
         if why or (a.id, eq.executor_for(a.id, cfg)) not in d.get("eligible", []):
             sys.exit(f"NOT launching {a.id}: {why or 'not eligible'}")
-        if not a.ignore_router:
-            mac = this_mac()
-            host, rwhy = route(a.id, dry=True) if mac else (None, "the two-Mac router does not know this Mac")
-            if host != mac:
-                sys.exit(f"NOT launching {a.id} on this Mac: the two-Mac router says {host or 'nothing'}. {rwhy} "
-                         f"Launch it there, or pass --ignore-router if Dan named this Mac.")
-            route(a.id, dry=False)
+        mac = this_mac()
+        if not mac:
+            sys.exit('The two-Mac router does not know this Mac')
+        need = eq.work_need(q.find(data, a.id))
+        host, rwhy = route(a.id, dry=False, need=need, named=mac if a.ignore_router else None)
+        if host != mac:
+            sys.exit(f"NOT launching {a.id} on this Mac: {host or 'no route'}. {rwhy}")
         print(launch(a.id, eq.executor_for(a.id, cfg), cfg, by_hand=True, no_budget=a.no_budget)[1])
 
 

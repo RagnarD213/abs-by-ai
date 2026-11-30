@@ -23,7 +23,7 @@ Built 2026-09-17–18 (Phases 0–2), including the two-stage asset-approval flo
   numbers in `config.json` under `budget`. A specific job can override that row with a `budget` object in `jobs.json`.
 
 It will never launch anything when: the PAUSE file exists · 4 videos are already waiting for your review ·
-the Extreme drive is unplugged or under 150 GB free · both build slots are busy (your own sessions count) · it
+no eligible editing drive fits the job · both build slots are busy (your own sessions count) · it
 already started 3 jobs tonight · the tool it needs is signed out or hit its usage limit in the last 2 hours.
 While you are using the Mac (keyboard or mouse in the last 10 minutes) it uses one slot, not two.
 
@@ -110,7 +110,7 @@ checked first: a paused queue never calls the router. Tests: `TwoMacRouting` in 
 
 ## The contract with a launched session (`preamble.md`)
 
-Work in `/Volumes/Extreme/_edit_work/<JOB>/`. The runner writes `WORK_PACKET.json`: one short change list plus the
+Work in the folder selected for the job by the storage router. The runner writes `WORK_PACKET.json`: one short change list plus the
 approved elements that must survive. The editor records fingerprint-backed reuse in `REUSE_REPORT.json`, and checks
 risky source choices with short moving previews in `PRE_RENDER_CHECK.json`, then runs `pre_render_check.py` before a
 full render. Finish by writing `DELIVERY.json` there, or `BLOCKED.md` for a real blocker. Do **not** set `delivered`:
@@ -228,16 +228,11 @@ globals collide under one unittest-discovery process; fixture routers never quer
 
 - **Direct launches on both Macs.** The M2 to M6 to M2 SSH hop is gone; an M2 edit no longer needs the M6 awake.
   Drive access comes from Full Disk Access for the exact Python the `com.absbyai.edit-queue` agent runs.
-- **Background file-access check.** Every launchd tick re-checks (every 30 minutes, or at once on request) that
-  the agent itself can create, write, rename and delete in `Videos to Review/`, the internal work folder and each
-  mounted `/Volumes/{Extreme,Expansion}/_edit_work` (a drive counts only if it is really mounted; a leftover
-  folder at an unmounted path never passes, and an absent share does not block internal work). It runs in a child
-  of the agent's own Python with a 60-second deadline, inside a per-Mac `.absbyai-batch-probe-<mac>` folder (never
-  a link; cleanup removes only its own two file names). Required on every Mac: Videos to Review, the internal work
-  folder and the Extreme work folder; Expansion is reported but does not block. Status reads only the saved
-  record and needs all four steps on a mounted volume for each required folder; it never touches a drive. `batch.py drive-probe --launchd` asks this Mac's agent and waits. Preflight
-  requires each Mac's agent to answer that exact request and pass every folder it needs at the same resolved
-  path; a cached pass is not enough. A chat's shell passing proves nothing; only the agent's record counts.
+- **Background file-access check.** The launchd Python checks the delivery folder, internal editing root and
+  directly attached editing SSD (SSK on the M6, Extreme on the M2), with create, write, rename, readback and cleanup.
+  Expansion has no routine editing write probe. Its delivery location is checked if the established review path
+  resolves there. Formal preflight requires a fresh answer on both Macs; each job still rechecks its actual path and
+  space before writing. `batch.py drive-probe --launchd` requests a receipt from that Mac’s agent.
 - **Ledger unreachable versus a local fault.** Only a failure to reach the M2 ledger is reported as global; any
   other tick fault stops only that Mac's claims. Receipts give real states (`NOT WAITING: ... DELIVERED`,
   `CAN START LATER: ... after <time>`) and count paused groups. Takeover actions name the exact round
@@ -287,8 +282,7 @@ Dan's first test night begins only after he says go. A passed launcher canary is
 - A chat that must wait copies a self-contained brief and uses `batch.py enqueue-chat JOB --round N --brief /absolute/brief.md --title 'Recognizable title' --size S --kind SFC --executor codex --need-gb 10 --target 'first review'`. It does not run `editroute.py wait`. Registration is not a running editor. Its last line says CAN START or WILL NOT START with the reason; relay that line to Dan word for word.
 
 A spec contains `{"jobs":[{"id":"DS-106","round":1,"title":"Protein Snack Can","size":"S","order":1,"kind":"SFC","executor":"claude","need_gb":20,"target":"first review only","chroma":true,"brief":"brief.md"}]}`.
-Brief paths are relative to the spec or absolute. Preserve the film's existing editor. Placement is fixed at enqueue:
-existing work owner, otherwise M2 for long-form/chroma/drive-bound work, otherwise either Mac. Longest size first,
+Brief paths are relative to the spec or absolute. Preserve the film's existing editor. The queue preserves the existing owner, an explicit `assigned_host` or drive-bound work. Other jobs use the usual Mac preferences and fresh drive capacity before each claim. Longest size first,
 then Dan's order. Active chat production cannot be transferred by enqueue.
 
 The ledger is `~/.absbyai-batch/NAME/{manifest.json,state.json,briefs/}` on the M2, outside Git, with one flock for
@@ -355,7 +349,7 @@ Use the existing queue agent's exact Python, currently
 3. On each Mac, request the real launcher check with
    `"$py" -B ~/.absbyai-edit-runtime/launch.py --project "$repo" run canary request`.
    Let the regular agent tick consume it. Verify four replies in `~/.absbyai-batch/canary-latest.json`
-   for this release. Run `... run batch preflight --check-only`, then `... run batch preflight` to save
+   plus the disposable work-folder, media, scratch and render proof for this release. Run `... run batch preflight --check-only`, then `... run batch preflight` to save
    a passing receipt. This does not enable any batches. Inspect the queue and remove only the temporary
    maintenance markers once it is safe to allow the original settings to take effect.
 4. To roll back, promote the previous approved commit on both Macs while maintenance is in place.
@@ -366,6 +360,5 @@ Use the existing queue agent's exact Python, currently
 
 For a fresh background drive check use `... run batch drive-probe --launchd`. The agent records
 the request, release, interpreter, resolved path, mount identity, and exact operation and elapsed time
-if a probe stalls. It retries a failed required-folder check on the existing interval. An unmounted
-optional Expansion work folder does not fail the required checks. The review folder is required,
+if a probe stalls. It retries a failed required-folder check on the existing interval. Expansion has no routine editing probe. The review folder is required,
 even when it resolves to Expansion. No SSH-shell result substitutes for an agent result.

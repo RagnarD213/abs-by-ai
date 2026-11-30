@@ -36,7 +36,7 @@ it gets the fix only when it is restarted by its owner. Tests: `editroute/tests/
 Each Mac has its own queue. The core budget comes from `../editroute/hosts.json`: the M6 hands out 6 of its 12
 cores while Dan is at it (keyboard or mouse used in the last 30 min) and 10 when he is away or 10 PM to 7 AM; the M2
 hands out 8. `GATE_BUDGET` still overrides; `GATE_NO_HOSTCFG=1` restores the old rule (the selftest uses it). New
-work folders on the M2 go on the Extreme before its nearly full internal drive. Details: `../editroute/README.md`.
+editing uses the SSK on the M6 or Extreme on the M2 before that Mac’s internal SSD. Details: `../editroute/README.md`.
 
 # Render queue (`renderq`)
 
@@ -48,13 +48,10 @@ lane, drives, work and scratch folders) and `Handoffs/results-20261021-renderq-v
 ## For sessions (Claude and Codex)
 
 - **Just start the job.** Heavy steps queue themselves. Do not count builds with `ps` and do not write your own wait loop.
-- **New job, new folder:** `python3 .claude/skills/_shared/renderq/renderq.py workdir RO-27 --need 40` prints (and
-  creates) the job's work folder: the one it already has on any drive, else `/Volumes/<drive>/_edit_work/RO-27` on the
-  least busy work drive with room. `--source <footage>` steers away from the hard disk holding the footage; `--why`
-  shows the scores. Never type a drive name for a new job.
-- **Throwaway files:** `renderq.py scratch RO-27` prints a scratch folder on the internal SSD (`/tmp/absbyai-scratch/RO-27`)
-  while it keeps 50 GB free, else `_scratch` in the job folder. Frame dumps, test renders, temporary intermediates.
-  Not for review images or anything a later round needs: scratch untouched for 48 h is deleted.
+- `workdir JOB --need GB [--no-create] [--why]` uses the same physical placement as editroute. Pass peak additional
+  space for footage, scratch, intermediates and exports. `--no-create` previews the location and `--why` prints the
+  capacity decisions. If the peer owns the selected drive, run the edit there. `scratch JOB --need GB` stays inside
+  the admitted job folder. `ABSBYAI_SCRATCH` may specify a subfolder that resolves inside it.
 - **Run builds in the background** (`run_in_background`, `nohup`, a chain script). A queued step can wait longer than
   the 10-minute Bash timeout, and a killed waiter loses its place in line.
 - **See the line:** `python3 .claude/skills/_shared/renderq/renderq.py status` (cores and GB per holder, both budgets,

@@ -9,8 +9,8 @@ built 2026-11-14, receipt `Docs/TWO_MAC_EDIT_ROUTING_RECEIPT_20261114.md`):
 | Cores for edits while Dan is at the Mac | 6 of 12 | 8 of 10 |
 | Cores when Dan is away 30+ min, or 10 PM to 7 AM | 10 (all but 2) | 8 |
 | Goes here first | Shorts (SFC, SFL), ad cutdowns, later-round revisions | long-form R1, full chroma key, exercise-demo batches |
-| Footage | copied from the M2 with `editroute.py fetch` (internal SSD only) | read in place on the Extreme / Seagate |
-| New work folders | internal SSD | Extreme first (internal has ~54 GB free), then internal, then Seagate |
+| Footage | copied from the M2 with `editroute.py fetch` (local job folder) | stage under the assigned work folder |
+| New work folders | SSK SSD, then internal | Extreme, then internal |
 | Review pages | served here | served here AND on the M6, same link (automatic) |
 
 All the numbers are in `hosts.json`. Change one there and `editcap.py` (slots), `renderq.py` (cores, work-folder
@@ -42,7 +42,7 @@ order) and `editroute.py` follow on the next call. The M2 has its own checkout: 
    the same file, so `push` proves it (same checksum) and says "already on the m6 through the shared drive". Git changes (master list, queue) are committed and
    pushed from the M2's own checkout as usual.
 7. **Footage for an M6 edit:** `editroute.py fetch <JOB> "/Volumes/Extreme/<shoot folder>/C1730.MP4" ...` copies it
-   from the M2 into this Mac's job folder (`~/Projects/_edit_work/<JOB>/footage/`). The originals are only read.
+   from the M2 into this Mac's job folder (the selected work folder’s `footage/` directory). The originals are only read.
    Archive moves to the Seagate are done on the M2, where the drive is plugged in.
 
 ## Commands
@@ -174,11 +174,18 @@ Only 30 minutes of confirmed idle grants ten. M2 remains eight. A missing occupa
 no automatic capacity. The primary route lock must be held; an unreachable primary cannot create
 a second combined line. Promotion rechecks each job's ownership.
 
-`pick` accepts `--priority --need-gb GB`. The owner rechecks and reserves additional bytes, using
-`storage.py` and the same reserve calculation as `renderq.workdir`: 80 GB internal, 30 GB Extreme,
-100 GB Expansion. Existing jobs must also have room for growth. Cached/asleep or network drives
-cannot supply new storage. `editcap release` abandons the job's remaining commitment. For a long
-job, use `storage.consume(JOB, GB)` as reserved bytes are actually consumed; it is incremental.
+Prefer the assigned Mac’s directly attached editing SSD (SSK SSD on the M6, Extreme on the M2), then its internal SSD when the work leaves at least 80 GB free. If neither fits, check both fast drives on the other Mac and run on the drive’s owner when the job can move. Expansion is for originals and checksummed archives. Use it for edits only when fresh owner checks confirm all four faster drives lack room for that specific job and the M2 can reserve enough room on Expansion. Busy slots, missing volumes, permission failures, cached readings and unreachable Macs do not count as shortages. Give `renderq.py workdir JOB --need GB` the peak additional space for staged media, scratch, intermediates and exports. Keep running rounds in place. Move older work between rounds using a verified copy, a small local render and an updated owner path. Keep the original and review links. Never rely on Expansion as the only copy. The existing reserves are 100 GB on SSK and Expansion and 30 GB on Extreme. Use `storage.consume(JOB, GB)` as reserved bytes are consumed. An archive admission records the estimate and four supporting owner decisions in the reservation and routing output.
+
+### Move an existing edit between rounds
+
+Confirm on both Macs that the current round has stopped and the owning chat or saved queue claim is known.
+Reserve the copy size plus additional work space on the destination SSD. Read the source only. Copy the working
+checkpoint and required data, compare the full file set and SHA-256 hashes, check symlinks and any absolute build
+paths, and run a small render from the new SSD. Keep the old review endpoint served from its existing root.
+After successful readback, add `STORAGE-HANDOVER.json` in the verified destination with the canonical `job`,
+destination `owner` (m6 or m2), and a relative `checkpoint` file, with the source and verification receipt in
+the job notes. Update active scripts and any pending claim path. Confirm `editroute.py where JOB` and
+`renderq.py workdir JOB --need GB --no-create --why` agree before starting the next round.
 
 Review mirrors copy into private staging first. `mirror_accept.py` verifies the port, page root and
 job identity before staging and again under a destination lock before refreshing a cache. A failed

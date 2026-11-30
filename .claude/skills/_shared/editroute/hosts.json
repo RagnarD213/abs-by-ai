@@ -29,8 +29,10 @@
         "ADCUT",
         "REV"
       ],
-      "work_before_internal": [],
-      "drives_note": "No drives of its own. The Extreme and Seagate stay plugged into the M2; since 2026-11-14 they also reach this Mac as network shares at the same names. An M6 edit still works on this Mac's internal SSD (never a heavy encode against a share) and copies the footage it needs with editroute.py fetch. Job folders on a share count as the M2's.",
+      "work_before_internal": [
+        "SSK SSD"
+      ],
+      "drives_note": "Prefer SSK SSD on M6, then internal with 80 GB free. Expansion is for source and archive, with editing allowed only after four verified capacity shortages.",
       "load_guard": true
     },
     "m2": {
@@ -57,10 +59,16 @@
         "EXDEMO",
         "QUEUE"
       ],
-      "work_before_internal": [],
-      "drives_note": "Holds the Extreme and Seagate. Work folders use internal SSD if 80 GB reserve remains, then Extreme, then Seagate. M2 edits read local footage in place.",
+      "work_before_internal": [
+        "Extreme"
+      ],
+      "drives_note": "Prefer Extreme on M2, then internal with 80 GB free. Expansion is for source and archive, with editing allowed only after four verified capacity shortages.",
       "mirror_reviews_to": "m6",
-      "load_guard": false
+      "load_guard": false,
+      "archive_drives": [
+        "Expansion",
+        "Seagate"
+      ]
     }
   }
 }

@@ -60,7 +60,7 @@ LABEL = "com.absbyai.jobarchive"
 F_NOCACHE = 48
 BOARD_WORDS = re.compile(r"REVIEW|AWAITING|BUILDING|NEEDS DAN|PICK", re.I)
 DEFAULT_ROOTS = [("internal", HOME / "Projects" / "_edit_work"), ("internal", HOME / "_edit_work"),
-                 ("Extreme", Path("/Volumes/Extreme/_edit_work"))]
+                 ("Extreme", Path("/Volumes/Extreme/_edit_work")), ("SSK", Path("/Volumes/SSK SSD/_edit_work"))]
 
 HASHER = r'''
 import fcntl, hashlib, json, os, sys
@@ -466,7 +466,7 @@ def free_gb(path):
 
 
 def warn_low_space():
-    for label, p in (("internal drive", HOME), ("Extreme", Path("/Volumes/Extreme"))):
+    for label, p in (("internal drive", HOME), ("Extreme", Path("/Volumes/Extreme")), ("SSK SSD", Path("/Volumes/SSK SSD"))):
         f = free_gb(p) if p.exists() else None
         if f is not None and f < LOW_FREE_GB:
             msg = "{} on {} has only {:.0f} GB free".format(label, host().upper(), f)

@@ -5,10 +5,8 @@
     python3 renderq.py run [opts] -- CMD...   run CMD once a slot is free (heavy by default; --light, --priority,
                                               --group VIDEO, --label TEXT)
     python3 renderq.py wait [--light]         get in line, return when it is this caller's turn (holds nothing)
-    python3 renderq.py workdir JOB [--need GB] [--source PATH]   the job's work folder: its existing one, else a new
-                                              one on the least busy drive with room (prints the path, creates it)
-    python3 renderq.py scratch JOB [--need GB]  a scratch folder for throwaway frames and test renders: the internal
-                                              SSD while it has room, else the job's own drive
+    python3 renderq.py workdir JOB [--need GB] [--no-create] [--why]  reserve the job's physical editing drive
+    python3 renderq.py scratch JOB [--need GB]  scratch within that job's admitted work folder
     python3 renderq.py drives                 each drive: heavy steps running and waiting on it, its cap, free space
     python3 renderq.py why [TICKET]           why a waiting step has not started (all waiters, or one by its line
                                               number, pid, label or video)
@@ -73,6 +71,7 @@ import signal
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -112,14 +111,8 @@ DRIVE_CAP_DEFAULT = 2                   # a drive drives.json does not know yet
 SCRATCH = Path(os.environ.get("GATE_SCRATCH") or "/tmp/absbyai-scratch")   # internal SSD; Codex can write /tmp
 SCRATCH_RESERVE_GB = 50.0               # the internal SSD keeps this much free (macOS swap grows into it)
 SCRATCH_PRUNE_H = 48                    # a scratch folder nobody touched for this long is deleted
-WORK_RESERVE_GB = {"Extreme": 30.0}     # a work drive keeps this much free (default below)
-WORK_RESERVE_DEFAULT_GB = 100.0
-# Dan, 2026-11-06: work happens on the internal drive when it fits, then the Extreme, then the Seagate (Expansion)
-# only when neither has room. The internal drive keeps INTERNAL_WORK_RESERVE_GB free (macOS swap grows into it).
 INTERNAL_WORK = Path(os.environ.get("GATE_INTERNAL_WORK") or (Path.home() / "Projects" / "_edit_work"))
-INTERNAL_WORK_RESERVE_GB = 80.0
-DRIVE_TIER = {"Extreme": 1}             # everything else on the list (Expansion/Seagate) is tier 2
-WORK_DRIVES = ("Extreme", "Expansion", "Seagate")
+WORK_DRIVES = ("SSK SSD", "Extreme", "Expansion", "Seagate")
 # Job folders live in <drive>/_edit_work/<job>; Codex rounds also used <drive>/Abs By AI Edit Work/<job> (Expansion).
 # Both are found and counted; new folders go in _edit_work.
 WORK_FOLDERS = ("_edit_work", "Abs By AI Edit Work")
@@ -1876,49 +1869,59 @@ def drive_report(states=None, tickets=None, recent=True):
     return rows
 
 
-def workdir(job, need_gb=20.0, source=None, create=True, why=None):
-    """Reuse a job in place only with room for its additional growth; never choose a full disk."""
-    hit=find_workdir(job)
-    candidates=[]
-    if hit:
-        candidates=[hit]
-    else:
-        drives={n:r for n,r in mounted_work_drives()}
-        first=_host_work_before_internal() if not os.environ.get('GATE_DRIVE_MAP') else []
-        candidates += [drives[n]/'_edit_work'/job for n in first if n in drives]
-        if not os.environ.get('GATE_DRIVE_MAP'):candidates.append(INTERNAL_WORK/job)
-        reports={r['drive']:r for r in drive_report()}
-        ordered=sorted((n for n in drives if n not in first),key=lambda n:(DRIVE_TIER.get(n,2),reports.get(n,{}).get('score',0),n))
-        candidates += [drives[n]/'_edit_work'/job for n in ordered]
-    failures=[]
-    for path in candidates:
-        try:
-            if os.environ.get('GATE_DRIVE_MAP'):
-                # Explicit fixture drives use the same reserve calculation with their mapped identity.
-                name=drive_of(path); free=_free_gb(path.parent.parent)
-                reserve=float(os.environ.get('GATE_WORK_RESERVE_GB',work_storage.reserve_gb(name)))
-                ok=free-need_gb>=reserve;msg='fixture space after need and reserve: '+str(free-need_gb-reserve)
-                if not ok:raise RuntimeError(msg)
-            else:msg=work_storage.check(path,need_gb,job,commit=create)
-            if create:path.mkdir(parents=True,exist_ok=True)
-            if why is not None:why.append(str(path)+': '+msg)
-            return path
-        except (OSError,RuntimeError) as e:
-            failures.append(str(path)+': '+str(e))
-            if why is not None:why.append(failures[-1])
-    raise RuntimeError('no eligible work storage; wait in place. '+'; '.join(failures))
+def workdir(job, need_gb=20.0, source=None, create=True, why=None, *, required_path=None):
+    """Use the router's placement and recheck the exact drive on the local Mac before writing."""
+    if not job or Path(job).name != job or job.startswith(('.', '-')):
+        raise ValueError('work folder needs a single job name')
+    work_storage.validate_need(need_gb)
+    if os.environ.get('GATE_DRIVE_MAP'):
+        # Synthetic filesystems for the standalone render queue tests.
+        hit = find_workdir(job)
+        paths = [hit] if hit else [root / '_edit_work' / job for drive, root in mounted_work_drives()
+                                   if drive not in work_storage.ARCHIVE_DRIVES]
+        fixture_root = Path(tempfile.gettempdir()).resolve()
+        for path in paths:
+            if not path.resolve().is_relative_to(fixture_root) and not path.resolve().is_relative_to(Path('/private/tmp')):
+                raise RuntimeError('mapped work fixtures must resolve below a temporary directory')
+            reserve = float(os.environ.get('GATE_WORK_RESERVE_GB', work_storage.reserve_gb(drive_of(path))))
+            if _free_gb(path.parent.parent) >= reserve + need_gb:
+                if create:
+                    path.mkdir(parents=True, exist_ok=True)
+                return path
+        raise RuntimeError('no eligible fixture work storage')
+    import editroute
+    config = editroute.cfg()
+    host = editroute.me()
+    if host not in config.get('hosts', {}):
+        raise RuntimeError('cannot verify the owning Mac for edit storage')
+    statuses = editroute.gather(job, config)
+    if not statuses.get(host, {}).get('reachable'):
+        raise RuntimeError(f'{host} could not verify its edit storage: {statuses.get(host, {}).get("error")}')
+    plan, reasons = editroute.work_plan(job, need_gb, statuses, config, host)
+    if why is not None:
+        why.extend(reasons)
+    if not plan:
+        raise RuntimeError('work storage must wait in place. ' + '; '.join(reasons))
+    if plan['host'] != host:
+        raise RuntimeError(f"run the edit on {plan['host']} to use {plan['drive']} at {plan['path']}. " +
+                           '; '.join(reasons))
+    path = Path(plan['path'])
+    if required_path is not None and path.resolve() != Path(required_path).resolve():
+        raise RuntimeError(f'stored work path changed from {required_path} to {path}; verify handover before resuming')
+    if create:
+        editroute.claim_storage(plan, job, need_gb, create=True)
+    return path.resolve()
 
 
-def _host_work_before_internal():
-    """Drives this Mac puts a NEW job folder on before its internal SSD (editroute/hosts.json; [] = Dan's order)."""
-    if os.environ.get("GATE_NO_HOSTCFG"):
-        return []
-    try:
-        sys.path.insert(0, str(SHARED / "editroute"))
-        import hostcfg                                          # noqa: E402
-        return hostcfg.work_before_internal()
-    except Exception:
-        return []
+def work_child(work, target, *, create=False):
+    """A staging or scratch path must stay physically inside its admitted job folder."""
+    work, _, drive = work_storage.physical_path(work)
+    path, parent, _ = work_storage.physical_path(target, drive)
+    if not path.is_relative_to(work) or parent.stat().st_dev != work.stat().st_dev:
+        raise RuntimeError(f'{target} resolves outside its allocated work folder ({work})')
+    if create:
+        path.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 def _job_name(job=None):
@@ -1963,23 +1966,16 @@ def _prune_scratch():
 
 
 def scratch_dir(job=None, need_gb=2.0):
-    """A folder for throwaway work: frame dumps, test renders, temporary intermediates nothing reads after the
-    step that made them. On the internal SSD (fast, and off the busy external drives) while it keeps
-    SCRATCH_RESERVE_GB free after `need_gb`; otherwise `_scratch` inside the job's work folder. Folders untouched
-    for SCRATCH_PRUNE_H hours are deleted, so review images and anything Dan sees go in the work folder."""
-    if os.environ.get("ABSBYAI_SCRATCH"):
-        p = Path(os.environ["ABSBYAI_SCRATCH"])
-        p.mkdir(parents=True, exist_ok=True)
-        return p
+    """Keep transient production files on the job's admitted device, including overrides."""
     job = re.sub(r"[^\w.-]+", "_", _job_name(job))[:80]
-    _prune_scratch()
-    reserve = float(os.environ.get("GATE_SCRATCH_RESERVE_GB") or SCRATCH_RESERVE_GB)
-    if _free_gb(SCRATCH.parent if SCRATCH.parent.exists() else "/tmp") - float(need_gb) >= reserve:
-        p = SCRATCH / job
-    else:
-        p = workdir(job, need_gb=need_gb) / "_scratch"
-    p.mkdir(parents=True, exist_ok=True)
-    return p
+    if os.environ.get('GATE_DRIVE_MAP'):
+        _prune_scratch()
+        reserve = float(os.environ.get('GATE_SCRATCH_RESERVE_GB') or SCRATCH_RESERVE_GB)
+        path = SCRATCH / job if _free_gb(SCRATCH.parent) >= reserve + need_gb else workdir(job, need_gb) / '_scratch'
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+    work = workdir(job, need_gb=need_gb)
+    return work_child(work, os.environ.get('ABSBYAI_SCRATCH') or work / '_scratch', create=True)
 
 
 # ------------------------------------------------------------------------------------------------ review servers
@@ -2351,12 +2347,18 @@ def main(argv):
             k += 1
         job = pos[0] if pos else None
         if cmd == "scratch":
-            print(scratch_dir(job, need_gb=float(opts["need"] or 2)))
+            try:
+                print(scratch_dir(job, need_gb=float(opts["need"] or 2)))
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+                sys.exit(str(exc))
             return 0
         if not job:
             sys.exit("usage: renderq.py workdir JOB [--need GB] [--source PATH] [--no-create] [--why]")
         why = []
-        print(workdir(job, need_gb=float(opts["need"] or 20), source=opts["source"], create=opts["create"], why=why))
+        try:
+            print(workdir(job, need_gb=float(opts["need"] or 20), source=opts["source"], create=opts["create"], why=why))
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+            sys.exit(str(exc))
         if opts["why"]:
             sys.stderr.write("\n".join(why) + "\n")
         return 0

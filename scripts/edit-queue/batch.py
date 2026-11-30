@@ -222,6 +222,7 @@ def handle(req):
             c=control();c.update(enabled=True,started=now);write(HOME/'control.json',c);return state
         if op=='claim':
             c=control()
+            routed = req.get('routed')
             if not c.get('enabled') or not c.get('preflight',{}).get('passed') or req['digest']!=c.get('preflight',{}).get('digest'):return None
             live=[]
             for d in snapshot()['batches'].values():
@@ -234,7 +235,8 @@ def handle(req):
                 state=read(p/'state.json')
                 if not state['enabled']:continue
                 for k,r in state['jobs'].items():
-                    if r['status']=='queued' and r['not_before']<=now and r['placement'] in ('any',req['host']) and not r.get('held'):
+                    if (r['status']=='queued' and r['not_before']<=now and not r.get('held')
+                            and (k in routed if routed is not None else r['placement'] in ('any',req['host']))):
                         if eq.paused_reason(r['id'],r['executor'],eq.load_config()):continue
                         if r['id'] in req.get('unavailable',[]):continue
                         if r.get('host_defer',{}).get(req['host'],0)>now:continue
@@ -249,6 +251,8 @@ def handle(req):
             if hashlib.sha256(brief).hexdigest()!=row['brief_sha256']:raise ValueError('stored brief changed')
             row.update(status='claimed',attempts=row['attempts']+1)
             row['claim']=dict(token=uuid.uuid4().hex,owner=req['host'],at=now,heartbeat=now,pid=None,birth=None,phase='starting')
+            if routed is not None:
+                row['claim']['work_storage'] = routed[k]
             row['first_started']=row.get('first_started',now)
             write(p/'state.json',state)
             brief=(p/'briefs'/(k+'.md')).read_bytes()
@@ -403,10 +407,7 @@ def fingerprints(fresh_probe=False):
 # drives: on Nov 17-18 it could not write the M2 work drive or the M6's Videos to Review folder.
 PROBE_DIR = '.absbyai-batch-probe'   # + '-<host>': one private folder per Mac per checked folder, never a link
 PROBE_FILES = ('probe.txt','probe-renamed.txt')   # the only names cleanup ever removes
-# Required on every Mac: the delivery folder, the internal work folder and the Extreme work folder (the handoff's
-# explicit proof). Expansion is checked and reported when mounted but never blocks: finals reach it through
-# Videos to Review, which is checked on its own.
-REQUIRED_PROBE_LABELS = ('Videos to Review','internal work folder','Extreme work folder')
+REQUIRED_PROBE_LABELS = ('Videos to Review', 'internal work folder')
 PROBE_TIMEOUT_S = 60
 PROBE_ANSWER_S = 180   # the agent wakes every two minutes and kickstart cannot interrupt a running tick
 
@@ -418,14 +419,15 @@ def volume_root(path):
 
 
 def probe_folders():
-    """(label, folder, required, create_root). Mirrors renderq: internal work first, then mounted drives."""
+    """Probe the delivery directory and this Mac’s two fast editing roots."""
     override=os.environ.get('EDIT_BATCH_PROBE_FOLDERS')
     if override:
         return [(f['label'],Path(f['path']),bool(f.get('required',True)),bool(f.get('create',False))) for f in json.loads(override)]
     internal=Path(os.environ.get('GATE_INTERNAL_WORK') or Path.home()/'Projects/_edit_work')
-    return [('Videos to Review',Path(eq.ROOT)/'Videos to Review',True,False),('internal work folder',internal,True,True),
-            ('Extreme work folder',Path('/Volumes/Extreme/_edit_work'),True,True),
-            ('Expansion work folder',Path('/Volumes/Expansion/_edit_work'),False,True)]
+    drive = 'SSK SSD' if here() == 'm6' else 'Extreme'
+    return [('Videos to Review', Path(eq.ROOT)/'Videos to Review', True, False),
+            ('internal work folder', internal, True, True),
+            (drive + ' work folder', Path('/Volumes')/drive/'_edit_work', True, True)]
 
 
 def drive_probe(folders=None, host=None, emit=None):
@@ -456,9 +458,10 @@ def drive_probe(folders=None, host=None, emit=None):
         box=None
         try:
             real=Path(os.path.realpath(folder));r['resolved']=str(real)
-            expected=folder
+            expected=folder.parent.resolve()/folder.name
             if label=='Videos to Review' and folder.is_symlink():
-                expected=Path(os.path.abspath(folder.parent/os.readlink(folder)))
+                target=Path(os.path.abspath(folder.parent/os.readlink(folder)))
+                expected=target.parent.resolve()/target.name
             r['expected_resolved']=str(expected)
             if eq.RELEASE and real!=expected:
                 raise ValueError('resolved to '+str(real)+'; expected '+str(expected))
@@ -468,8 +471,13 @@ def drive_probe(folders=None, host=None, emit=None):
                 # A leftover folder at an unmounted /Volumes path is the internal disk, never the drive.
                 r.update(passed=False,skipped=True,mounted=False,error='drive not mounted ('+vol+')');finish(r);continue
             r['mounted']=True
-            if vol:
-                st=os.stat(vol);r['volume']=dict(dev=st.st_dev,ino=st.st_ino)
+            if label != 'Videos to Review' and not os.environ.get('EDIT_BATCH_PROBE_FOLDERS') and folders is None:
+                sys.path.insert(0, str(SHARED/'editroute'))
+                import storage
+                expected_drive = label.removesuffix(' work folder')
+                storage.physical_path(real, expected_drive)
+            st = os.stat(vol or Path.home())
+            r['volume'] = dict(dev=st.st_dev, ino=st.st_ino)
             operation='create';progress(r,operation)
             if not real.is_dir() and create_root:real.mkdir(parents=True,exist_ok=True)
             if not real.is_dir():
@@ -612,9 +620,10 @@ def launchd_probe_status(now=None, request_id=None):
     if not doc:return dict(ok=False,problem='no background file-access check has run yet on this Mac')
     seen={f.get('label'):f for f in doc.get('folders',[])};problems=[]
     if 'all folders' in seen:problems.append('all folders ('+seen['all folders'].get('error','failed')+')')
-    labels=list(REQUIRED_PROBE_LABELS) if not os.environ.get('EDIT_BATCH_PROBE_FOLDERS') else [
-        f['label'] for f in json.loads(os.environ['EDIT_BATCH_PROBE_FOLDERS']) if f.get('required',True)]
-    paths={label:str(path) for label,path,_,_ in probe_folders()}
+    definitions = probe_folders()
+    paths = {label: str(path) for label, path, _, _ in definitions}
+    strict = bool(request_id) or not eq.RELEASE
+    labels = [label for label, _, required, _ in definitions if required and (strict or label == 'Videos to Review')]
     for label in labels:
         f=seen.get(label)
         if 'all folders' in seen:break
@@ -630,7 +639,7 @@ def launchd_probe_status(now=None, request_id=None):
                        doc.get('host')!=here() or doc.get('interpreter')!=sys.executable):
         problem='background file-access check does not match this Mac, release and service interpreter'
     elif problems:problem='the background agent cannot use: '+'; '.join(problems)
-    elif eq.RELEASE and (not doc.get('passed') or len(seen)!=len(doc.get('folders',[]))):
+    elif eq.RELEASE and ((strict and not doc.get('passed')) or len(seen)!=len(doc.get('folders',[]))):
         problem='background file-access check is incomplete'
     elif request_id and doc.get('request')!=request_id:problem='the background agent did not answer a fresh file-access check'
     elif now-doc.get('at',0)>PROBE_MAX_AGE_S:problem='the background file-access check is older than six hours'
@@ -1073,6 +1082,34 @@ def maintenance():
     return bool(eq.RELEASE and (eq.sibling('release').BASE/'maintenance').exists())
 
 
+def routed_claims(snapshot):
+    """Measure fresh storage before the ledger grants an owner; the runner rechecks before writing."""
+    sys.path.insert(0, str(SHARED/'editroute'))
+    import editroute
+    config = editroute.cfg()
+    host = here()
+    plans = {}
+    now = time.time()
+    for batch in snapshot['batches'].values():
+        if not batch['enabled']:
+            continue
+        for key_, row in batch['jobs'].items():
+            if row['status'] != 'queued' or row.get('held') or row['not_before'] > now:
+                continue
+            if row.get('host_defer', {}).get(host, 0) > now:
+                continue
+            job = row['id']
+            statuses = editroute.gather(job, config)
+            named = row.get('assigned_host')
+            if row.get('workdir') or row.get('drive_bound'):
+                named = row['placement'] if row['placement'] != 'any' else named
+            plan, _ = editroute.select_work(job, row['kind'], row['round'], row.get('chroma'),
+                                             named, False, statuses, config, need=float(row['need_gb']))
+            if plan and plan['host'] == host:
+                plans[key_] = plan
+    return plans
+
+
 def tick():
     HOME.mkdir(parents=True,exist_ok=True)
     with (HOME/'tick.lock').open('a') as lock:
@@ -1097,13 +1134,16 @@ def tick():
             snap=rpc('tick',host=here(),observation=observation);save_snapshot(snap)
             reconcile(snap)
             start_block=gate(snap['control'])
-            if not start_block:
+            if not start_block and snap['control'].get('enabled'):
                 while True:
                     cap=subprocess.run([sys.executable,str(SHARED/'editcap/editcap.py'),'status','--json'],capture_output=True,text=True,timeout=30)
                     if cap.returncode:raise RuntimeError('editcap status unavailable: '+cap.stderr[-300:])
                     ec=json.loads(cap.stdout)
                     if maintenance():break
-                    owned=rpc('claim',host=here(),digest=fp['digest'],occupied=ec['in_use'],slots=ec['cap'])
+                    routed = routed_claims(snap)
+                    if not routed:
+                        break
+                    owned=rpc('claim',host=here(),digest=fp['digest'],occupied=ec['in_use'],slots=ec['cap'],routed=routed)
                     if not owned:break
                     snap=rpc('snapshot');save_snapshot(snap)
                     row=owned['row'];token=row['claim']['token']
@@ -1117,6 +1157,7 @@ def tick():
                     except OSError:
                         rpc('recover',batch=owned['batch'],key=owned['key'],token=token,host=here(),pid_alive=False,spawn_failed=True)
                     finally:log.close()
+                    snap=rpc('snapshot')
             snap=rpc('snapshot');save_snapshot(snap)
             if start_block:snap['start_block']=start_block
             write(HOME/'start-block.json',dict(at=time.time(),host=here(),start_block=start_block))
@@ -1161,9 +1202,11 @@ def enqueue(name,path):
         if any(not st.get('reachable') for st in statuses.values()):raise ValueError('both Macs must be reachable to establish placement at enqueue')
         if job_live(job['id'],statuses):
             raise ValueError(job['id']+' has active production; batch enqueue cannot transfer a live chat')
-        if owner:placement=owner
-        elif job['kind']=='LFC' or job['chroma'] or job['drive_bound']:placement='m2'
-        else:placement='any'
+        if job.get('assigned_host') and job['assigned_host'] not in editroute.cfg()['hosts']:
+            raise ValueError('assigned_host must be m6 or m2')
+        if owner and job.get('assigned_host') and owner != job['assigned_host']:
+            raise ValueError(f'{job["id"]} has working files on {owner}; verify a handover first')
+        placement = owner or job.get('assigned_host') or ('m2' if job['drive_bound'] else 'any')
         job['placement']=placement
         brief=Path(job.pop('brief'));brief=brief if brief.is_absolute() else source.parent/brief
         data=brief.read_bytes();job['brief_sha256']=hashlib.sha256(data).hexdigest()
@@ -1271,7 +1314,7 @@ def main():
     print(json.dumps(result,indent=2));return 0
 
 if __name__=='__main__':
-    if not eq.RELEASE and eq.sibling('release').BOOTSTRAP.is_file() and (eq.sibling('release').BASE/'current.json').is_file():
+    if sys.argv[1:2] != ['_probe-worker'] and not eq.RELEASE and eq.sibling('release').BOOTSTRAP.is_file() and (eq.sibling('release').BASE/'current.json').is_file():
         driver=eq.sibling('release').BOOTSTRAP
         python='/Library/Developer/CommandLineTools/usr/bin/python3'
         os.execv(python,[python,'-B',str(driver),'--project',eq.ROOT,'run','batch',*sys.argv[1:]])

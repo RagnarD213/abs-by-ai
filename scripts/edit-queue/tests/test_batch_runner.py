@@ -34,6 +34,7 @@ class WorkerTests(unittest.TestCase):
         self.claim_path=self.home/'runs'/self.token/'claim.json';b.write(self.claim_path,self.claim)
         use(patch.object(w.subprocess,'Popen'))
         use(patch.object(w.subprocess,'run',side_effect=self.fake_command))
+        use(patch.object(w,'allocate_work',side_effect=self.fake_workdir))
         use(patch.object(w.signal,'signal'))
         use(patch.object(b,'kick'))
         use(patch.object(w,'review_link',return_value='http://127.0.0.1:9850/'))
@@ -52,10 +53,13 @@ class WorkerTests(unittest.TestCase):
                 b.write(self.cap/'registry.json',{'version':1,'edits':{'SL-36':{'state':'active'}}})
             if 'release' in command:self.released+=1
             return subprocess.CompletedProcess(command,0,'','')
-        if 'workdir' in command:
-            if self.mode=='storage':return subprocess.CompletedProcess(command,1,'','storage temporarily full')
-            return subprocess.CompletedProcess(command,0,str(self.wd)+'\n','')
         return subprocess.CompletedProcess(command,0,'','')
+
+    def fake_workdir(self, job, need, required_path=None):
+        if self.mode == 'storage':
+            raise w.StartupWait('storage temporarily full', 'storage')
+        return self.wd
+
     def fake_session(self,executor,cfg,wd,prompt,log,role,timeout,**kwargs):
         self.sessions.append((executor,role));self.prompts=getattr(self,'prompts',{});self.prompts[role]=prompt
         if role=='batch-format-repair':

@@ -43,6 +43,22 @@ class Resume(unittest.TestCase):
         self.assertEqual(result["state"], "unresolved")
         self.assertIsNone(result["host"])
 
+    def test_explicit_travel_checkpoint_can_resume_with_source_mac_offline(self):
+        states = statuses("m6")
+        states["m6"]["job"]["local_handoff"] = "/work/DS-39"
+        states["m2"] = dict(reachable=False)
+        result = rs.locate("DS-39", states, config(), "m6")
+        self.assertEqual((result["host"], result["state"], result["folders"]),
+                         ("m6", "existing", ["/work/DS-39"]))
+
+    def test_explicit_travel_checkpoint_takes_precedence_over_source_review(self):
+        states = statuses("m2")
+        states["m6"]["job"] = dict(folders=[dict(path="/travel/DS-39", entries=4, mtime=1)],
+                                    local_handoff="/travel/DS-39")
+        self.assertEqual(rs.locate("DS-39", states, config(), "m6")["host"], "m6")
+        states["m2"]["job"]["editcap"] = "active"
+        self.assertEqual(rs.locate("DS-39", states, config(), "m6")["host"], "m2")
+
     def test_new_edit_still_uses_normal_routing(self):
         result = rs.locate("DS-39", statuses(None), config(), "m6")
         self.assertEqual(result["state"], "new")
@@ -78,6 +94,7 @@ class Resume(unittest.TestCase):
     def test_run_does_not_start_an_ai_or_retry_failure(self):
         info = dict(job="DS-39", host="m2", here="m6", state="existing")
         with patch.object(rs, "locate", return_value=info), patch.object(rs.er, "cfg", return_value=config()), \
+                patch.object(rs.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, '/work/DS-39', '')), \
                 patch.object(rs.subprocess, "call", return_value=255) as call, contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(rs.run("DS-39", ["hostname"]), 255)
             call.assert_called_once()
