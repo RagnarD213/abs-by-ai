@@ -2084,19 +2084,17 @@
    "claude": "Read `Handoffs/video-editing/00-RULES.md`, then execute `Handoffs/video-editing/DS-32-ai-job-short.md`: cut \"AI Job (short)\" from 9/23 roll C1720 with /shorts. Best take of every line, every gate, independent audit, deliver, send me the review copy, update the master list.",
    "codexModel": "GPT-6 Astra, high",
    "codex": "Read `Handoffs/video-editing/00-RULES.md` (Codex column + environment table), then execute `Handoffs/video-editing/DS-32-ai-job-short.md` with `$long-form-content-edit`. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "draft_review",
-   "note": "Round 2. Brighter Warm Vivid, approved Voice A, and corrected caption at 0:39. Exact file checked and awaiting Dan.",
+   "state": "finalized",
+   "note": "Dan approved Round 2 on November 30. Setup in progress in the same chat. Cover approval and release are pending.",
    "sub": "9/23 shoot",
    "order": 98,
    "updated": "2026-11-30",
    "by": "Codex",
-   "rev": 6,
+   "rev": 7,
    "syncedRev": 2,
    "editor": "Codex",
    "needs": "",
-   "review_ready_at": 1796052774.8544068,
-   "review_question": "Compare the first six seconds against the original Warm Vivid and confirm the brighter grade.",
-   "review_url": "http://127.0.0.1:9933/"
+   "completed_at": 1796066558.3537521
   },
   {
    "id": "SL-05",
