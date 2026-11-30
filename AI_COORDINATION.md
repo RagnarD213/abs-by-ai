@@ -39,7 +39,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **DS-29:COVERS-REVIEW:2026-11-30:Antigravity.** Master + SRT hash-verified on project folder, Extreme and Drive (`1OyKUdv1wpbMstumfITXf3MFq4AC9jxwt`). Blind X1-X8 covers live: http://127.0.0.1:9985/ (nothing queued). Next: Dan's cover pick, then Blotato/waitlist setup.
 
-**RA-18:TAKE-REVIEW:2026-11-30:Codex.** [Opening picks](http://127.0.0.1:10048/).
+**RA-18:REVIEW:2026-11-30:Codex.** [Hook and food reveal](http://127.0.0.1:10060/).
 
 **RA-17:REVIEW:2026-11-30:Codex:M2.** [Edited opening](http://127.0.0.1:10057/).
 
