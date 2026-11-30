@@ -15,7 +15,7 @@ Dated rules: dedicated and cut Shorts share the same slots. A Short never airs b
 
 Status: **Live** = in Blotato (re-read 2026-10-28); **Waitlist** = finished, on the shared waiting list with this slot; **Not booked** = open: needs an edited, approved, non-kitchen Short (any Short in phase 2).
 
-## Dated Shorts, Oct 29 to Jan 31
+## Dated Shorts, Oct 29 to Feb 6
 
 | Date | Phase | Time | Short | Status |
 |---|---|---|---|---|
@@ -120,6 +120,8 @@ Status: **Live** = in Blotato (re-read 2026-10-28); **Waitlist** = finished, on 
 | Thu Jan 28 | 3 | 6 PM | Eat Protein First To Keep Muscle While Losing Fat (SL-13 A) | Waitlist |
 | Sat Jan 30 | 3 | 9 AM | Eat Less Without Counting Every Calorie (SL-13 B) | Waitlist |
 | Sat Jan 30 | 3 | 6 PM | Keep Your Steps Up While You Diet (SL-13 C) | Waitlist |
+
+| Sat Feb 6 | 4 | 9 AM | Let AI Do Your Job So You Have Time To Work Out (DS-32) | Waitlist |
 
 Approved one-off exceptions kept: Sat Oct 31 noon Five Minute Exercises (DS-55), Thu Dec 10 5 PM Fat Millionaire (DS-05) beside Five Levels Of Pushups at 9 AM.
 

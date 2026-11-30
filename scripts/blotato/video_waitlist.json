@@ -1192,5 +1192,14 @@
   "added": "2026-11-16",
   "kitchen": false,
   "gym": false
+ },
+ {
+  "config": "scripts/blotato/configs/ds32-ai-job.json",
+  "kind": "short",
+  "job": "DS-32",
+  "label": "Let AI Do Your Job So You Have Time To Work Out",
+  "added": "2026-11-30",
+  "kitchen": false,
+  "gym": false
  }
 ]
