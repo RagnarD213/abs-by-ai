@@ -2,7 +2,7 @@ AD (Great Again T long ad). Task name: `GAT L01 AD R1`.
 
 # RA-17: Great Again T L01: Eat More Of This, Less Of This
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**Opening take review, November 30.** [Open the review on Dan’s Mac](http://127.0.0.1:10057/). The 1080p reel contains 16 readings. The page also includes two keyed food gestures, three colors and four voice options. Recommended picks are H4, B1, W1 and A1 with Warm color and the house bass lift. Dan’s choices are pending. The planned ad runs about 4:40. After the selections, finish the opening and present the asset review before rendering the full ad.
 
 ## Read first
 
@@ -17,7 +17,7 @@ Times are minutes:seconds into each roll from an audio pass: close, not frame-ac
 | roll | range | notes |
 |---|---|---|
 | `C1913` | 5:03-12:40 | horizontal reshoot Dan called the keeper |
-| `C1911` | 0:06-4:39 | earlier landscape take, unannounced |
+| `C1911` | 0:06-4:39 | Checked against the filming script on Nov 30. This is the L03 high-protein read, including the potato swap and its own close. Only lines shared verbatim with L01 are potential pickups. |
 | `C1905` | 0:00-8:38 | portrait take, alternates only |
 
 Orientation: **landscape 3840x2160**. Sony FX30, 29.97p, S-Cinetone / Rec.709 (grade as Rec.709, no log LUT). One stereo LPCM audio stream.

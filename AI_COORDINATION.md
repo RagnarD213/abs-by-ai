@@ -36,6 +36,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 # ACTIVE
 
 **RA-18:TAKE-REVIEW:2026-11-30:Codex.** [Opening picks](http://127.0.0.1:10048/).
+**RA-17:REVIEW:2026-11-30:Codex:M2.** [Takes, color, voice](http://127.0.0.1:10057/).
 
 **DS-29:REVIEW:2026-11-30:Codex:M2.** [Review](http://127.0.0.1:9976/).
 
