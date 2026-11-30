@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [DS-29 Robot Lawn Mower Short setup](handoff-20261130-ds29-robot-lawn-mower-setup.md), 2026-11-30. **OPEN. Dan starts in the official Antigravity app on M6 with Gemini 4 Neon, High.** Brighter Warm Vivid and Full Bass are approved. Verify backups, review the blind covers, then queue the organic Short after Dan's pick.
+
 - [Four Content Videos Setup, Codex](handoff-20261130-four-content-videos-setup-codex.md), 2026-11-30. **OPEN: Dan starts one Codex chat, GPT-6.2 Sol High, Standard.** All3 Man Boobs Shorts approved; reuse [S1/S2 cover choices](http://127.0.0.1:9982/), preserve the already-scheduled parent. Includes Protein Snack, Sleep63 and Fat Not Muscle, retaining their technical holds before publication. Six exports, no duplicate setup task.
 
 - [Make the overnight editing system stable](handoff-20261130-overnight-system-stability.md), 2026-11-30. **OPEN: Dan starts a new Codex chat, GPT-6.2 Sol High, Standard.** Install a verified runtime separate from shared project edits, fix the current release mismatch, diagnose the M2 background file-access timeout, and prove both Macs pass stability checks. No production batch or overnight pilot is authorized.

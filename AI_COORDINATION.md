@@ -38,7 +38,6 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 **RA-18:TAKE-REVIEW:2026-11-30:Codex.** [Opening picks](http://127.0.0.1:10048/).
 **RA-17:REVIEW:2026-11-30:Codex:M2.** [Takes, color, voice](http://127.0.0.1:10057/).
 
-**DS-29:REVIEW:2026-11-30:Codex:M2.** [Review](http://127.0.0.1:9976/).
 
 **WV-03-Setup:STAGED:2026-11-30:Gemini.** R16 (1.0x) Unlisted `WRg1qdaf3UA` (HD, AI=Yes, English, 0 claims), private Drive backup `1W0GGJT7356Jm1bzTrUvUFQckeTalfYWW`, fallback poster installed, staged on unpublished Shopify theme `196663869762` with `16:23.917` reveal (phone+desktop verified). Live `#195457614146` untouched. Next: Dan/Claude authorize live rollout and audio-tone disposition. `Docs/WV03_VSL_SETUP_RECEIPT_20261130.md`.
 
