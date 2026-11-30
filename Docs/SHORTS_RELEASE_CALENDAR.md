@@ -121,7 +121,8 @@ Status: **Live** = in Blotato (re-read 2026-10-28); **Waitlist** = finished, on 
 | Sat Jan 30 | 3 | 9 AM | Eat Less Without Counting Every Calorie (SL-13 B) | Waitlist |
 | Sat Jan 30 | 3 | 6 PM | Keep Your Steps Up While You Diet (SL-13 C) | Waitlist |
 
-| Sat Feb 6 | 4 | 9 AM | Let AI Do Your Job So You Have Time To Work Out (DS-32) | Waitlist |
+| Sat Feb 6 | 4 | 9 AM | Make Time To Work Out With A Robot Lawn Mower (DS-29) | Queued |
+| Tue Feb 9 | 4 | 9 AM | Let AI Do Your Job So You Have Time To Work Out (DS-32) | Waitlist |
 
 Approved one-off exceptions kept: Sat Oct 31 noon Five Minute Exercises (DS-55), Thu Dec 10 5 PM Fat Millionaire (DS-05) beside Five Levels Of Pushups at 9 AM.
 
@@ -153,3 +154,5 @@ November16: DS-109 finalized R4 and exact revised B R3 pair approved. Four actua
 November 29: DS-25 How To Do M100s finalized 59.49s R3 cut and approved X5 cover pair installed. Four live Blotato schedules read back and hash-verified for Tuesday, January 26, 2027 at 9:00 AM Central (`2027-01-26T15:00:00.000Z`, earliest open Phase 3 non-kitchen Short slot after DS-98 took Jan 25 6 PM): Facebook 7748213, Instagram 7748215, TikTok 7748216, YouTube 7748217 (queue 186/200). Receipt: `Docs/DS25_SETUP_RECEIPT_20261129.md`.
 
 November 30: SL-36 Man Boobs Shorts 1 & 2 scheduled on all four platforms after parent RO-31 (Jan 24, 2027 9 AM CT), with approved masters uploaded byte-for-byte, approved covers installed (Short 1 X7, Short 2 X3), and all 8 saved Blotato schedules full-download SHA-256 verified (queue 191/200): Short 1 (Man Boobs Or Chest Fat? Do This Check) Tue Feb 2, 2027 9:00 AM CT (`2027-02-02T15:00:00.000Z`, FB 7810008, IG 7810009, TT 7810011, YT 7810013); Short 2 (You Can't Spot Reduce Chest Fat) Thu Feb 4, 2027 9:00 AM CT (`2027-02-04T15:00:00.000Z`, FB 7809992, IG 7809993, TT 7809994, YT 7809996). Short 3 (Why Diet Won't Fix True Gynecomastia) awaits Dan's cover pick for the next open slot after Feb 6, 2027. Receipt: `Docs/SL36_SETUP_RECEIPT_20261130.md`.
+
+November 30: DS-29 Make Time To Work Out With A Robot Lawn Mower finalized 55.19s R1 cut and approved X5 cover pair installed. Four live Blotato schedules read back and full-download SHA-256 verified for Saturday, February 6, 2027 at 9:00 AM Central (`2027-02-06T15:00:00.000Z`): Facebook 7810681, Instagram 7810682, TikTok 7810683, YouTube 7810684 (queue 194/200, ad_guard CLEAN, cover_audit 0 issues). Waitlisted DS-32 has no live schedules and slides to the next open Phase 4 slot (Tue Feb 9). Receipt: `Docs/DS29_SETUP_RECEIPT_20261130.md`.

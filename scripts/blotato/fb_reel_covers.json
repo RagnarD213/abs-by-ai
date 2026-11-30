@@ -1812,5 +1812,14 @@
     "w": 1080,
     "h": 1920,
     "approval": "Dan approved cover Round 4 X1 on 2026-11-30"
+  },
+  {
+    "job": "DS-29",
+    "when": "2027-02-06T15:00:00.000Z",
+    "match": "No time to work out? It might be your lawn mower's fault.",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X5 on 2026-11-30",
+    "cover": "scripts/blotato/fb_covers/ds29-X5-approved.jpg"
   }
 ]
