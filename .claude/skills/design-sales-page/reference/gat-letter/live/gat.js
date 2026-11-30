@@ -99,6 +99,138 @@
         if (CFG.revealAt > 0 && t >= CFG.revealAt) reveal('video');
       });
       v.addEventListener('ended', function () { track('gat_video_end'); reveal('video-end'); });
+    } else if (player && film && film.youtubeId) {
+      var ytBox = document.createElement('div');
+      ytBox.className = 'yt-box';
+      var ytTarget = document.createElement('div');
+      ytTarget.id = 'gatYtTarget';
+      ytBox.appendChild(ytTarget);
+      var shield = document.createElement('div');
+      shield.className = 'yt-shield';
+      shield.setAttribute('aria-hidden', 'true');
+      player.insertBefore(ytBox, box);
+      player.insertBefore(shield, box);
+
+      var yMarks = [30, 60, 120, 300, 600, 900], yHit = {}, ySound = false, yt = null, ytReady = false, pendingStart = false;
+      var blockAuto = /[?&]noautoplay=1(&|$)/.test(window.location.search);
+
+      var activateSound = function () {
+        if (!yt || !ytReady) return;
+        try {
+          yt.seekTo(0, true);
+          yt.unMute();
+          yt.setVolume(100);
+          yt.playVideo();
+        } catch (e) {}
+      };
+
+      var yStart = function () {
+        if (ySound) return;
+        ySound = true;
+        box.hidden = true;
+        shield.hidden = true;
+        player.classList.add('is-playing');
+        track('gat_video_play');
+        if (ytReady) activateSound();
+        else pendingStart = true;
+      };
+
+      box.addEventListener('click', yStart);
+      shield.addEventListener('click', yStart);
+
+      var checkTime = function () {
+        if (!ySound || !yt || !ytReady || typeof yt.getCurrentTime !== 'function') return;
+        var t = 0;
+        try { t = yt.getCurrentTime() || 0; } catch (e) { return; }
+        for (var i = 0; i < yMarks.length; i++) {
+          if (t >= yMarks[i] && !yHit[yMarks[i]]) { yHit[yMarks[i]] = 1; track('gat_video_watch', { seconds: yMarks[i] }); }
+        }
+        if (CFG.revealAt > 0 && t >= CFG.revealAt) reveal('video');
+      };
+      window.setInterval(checkTime, 250);
+
+      var mountYt = function () {
+        if (yt || !window.YT || !window.YT.Player) return;
+        var vars = {
+          autoplay: blockAuto ? 0 : 1,
+          mute: 1,
+          playsinline: 1,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          iv_load_policy: 3,
+          cc_load_policy: 0,
+          fs: 1,
+          enablejsapi: 1
+        };
+        if (window.location.origin && window.location.origin !== 'null') vars.origin = window.location.origin;
+        yt = new window.YT.Player('gatYtTarget', {
+          host: 'https://www.youtube-nocookie.com',
+          videoId: film.youtubeId,
+          width: '100%',
+          height: '100%',
+          playerVars: vars,
+          events: {
+            onReady: function (ev) {
+              yt = ev.target;
+              ytReady = true;
+              try {
+                var iframe = yt.getIframe && yt.getIframe();
+                if (iframe) iframe.setAttribute('title', 'Video: Daniel Rose, founder of SixPackAbs.com');
+              } catch (e) {}
+              if (pendingStart) {
+                pendingStart = false;
+                activateSound();
+              } else if (!blockAuto) {
+                try { yt.mute(); yt.playVideo(); } catch (e) {}
+              }
+            },
+            onStateChange: function (ev) {
+              var S = window.YT && window.YT.PlayerState;
+              if (!S) return;
+              if (ev.data === S.PLAYING) {
+                player.classList.add('is-playing');
+              } else if (ev.data === S.ENDED) {
+                if (!ySound) {
+                  try { yt.seekTo(0, true); yt.playVideo(); } catch (e) {}
+                } else {
+                  track('gat_video_end');
+                  reveal('video-end');
+                }
+              }
+            },
+            onError: function () {
+              player.classList.remove('is-playing');
+            }
+          }
+        });
+      };
+
+      window.__gatPlayer = {
+        getPlayer: function () { return yt; },
+        isReady: function () { return ytReady; },
+        isSound: function () { return ySound; },
+        isPlaying: function () { return player.classList.contains('is-playing'); },
+        start: yStart,
+        checkTime: checkTime,
+        revealAt: CFG.revealAt
+      };
+
+      if (window.YT && window.YT.Player) {
+        mountYt();
+      } else {
+        var prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          if (typeof prevReady === 'function') prevReady();
+          mountYt();
+        };
+        if (!$('script[src*="youtube.com/iframe_api"]')) {
+          var s = document.createElement('script');
+          s.src = 'https://www.youtube.com/iframe_api';
+          s.async = true;
+          document.head.appendChild(s);
+        }
+      }
     } else if (box) {
       box.setAttribute('aria-hidden', 'true'); box.tabIndex = -1;   /* no film yet: the poster stands in */
     }

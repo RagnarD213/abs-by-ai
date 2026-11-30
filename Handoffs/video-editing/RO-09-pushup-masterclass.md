@@ -30,6 +30,33 @@ Task name `Pushup Masterclass LFC R2`. **Prepared for Gemini 2026-11-29.** This 
 ## Source (8/28 shoot, main camera, 4K 29.97 S-Log3)
 Folder: `/Volumes/Extreme/abs by ai 8:28 shoot | jeff | dan | ads, dedicated shorts, b roll, scripted long form content/main camera/`
 
+### Restore note (8/28 raw files archived 2026-11-30)
+
+The 8/28 raw shoot was verified and cleared off the Extreme drive on 2026-11-30 (`Docs/CLEAR_828_SHOOT_RECEIPT_20261130.md`). All `.roll.md` / `.roll.json` / `.roll/` transcript and contact-sheet sidecars stayed on Extreme, and the Level 1 clip (`10:15` shoot `C1732.MP4`) stayed put on Extreme.
+
+Once Dan provides narration and RO-09 is unblocked, restore the files below (about 14.8 GB for the primary 6 MP4s + sidecars; add `GP010044.MP4` + `GP010044.LRV` if GoPro 1 chapter 2 is needed) from either copy and verify SHA-256 before editing:
+
+- **Seagate:** `/Volumes/Expansion/Abs By AI Raw Footage/abs by ai 8:28 shoot | jeff | dan | ads, dedicated shorts, b roll, scripted long form content/`
+- **Google Drive (note fullwidth `／` in `8／28`):** `gdrive_backup:Abs By AI Raw Footage/abs by ai 8／28 shoot | jeff | dan | ads, dedicated shorts, b roll, scripted long form content`
+
+| Relative path | Size (bytes) | SHA-256 |
+| :--- | ---: | :--- |
+| `main camera/C1680.MP4` | 4,832,200,023 | `3616ebc27d292f2486df16c1d866c64af60c3ab84c2d06fdffb7576a1c721a7c` |
+| `main camera/C1680M01.XML` | 2,109 | `3df6a8ab80c11b02d5f0e4a9e7c530ee59039a823d285387c7f15cbe5605b7db` |
+| `main camera/C1681.MP4` | 1,074,033,251 | `c37bf543f6da994c33a3addc73d5ea70701bd8c03f0950c757d6b240ac35e2ba` |
+| `main camera/C1681M01.XML` | 2,109 | `4cbce026f34e3fc33a9c9650fefd36517a088a396283ac4fa7840b91d6ec95df` |
+| `main camera/C1684.MP4` | 738,484,003 | `d1edfc3422ce437b9e6506fea45c7a37c21b144f90cbdcf9352d010f458ca9fe` |
+| `main camera/C1684M01.XML` | 2,109 | `30e4c6ec021052595463a708bfc8ec95aa2eb05972ec044981cbbc1bf6d3298d` |
+| `regular gopro 1/GOPR0044.MP4` | 4,002,133,274 | `c030574e06431838e20edf544949b0b6e5a938b89a418caa0a74e9c8aad1d127` |
+| `regular gopro 1/GOPR0044.THM` | 15,234 | `fbacc587e464eebd512c1f7bd14ea5b557ba75f0d8e265e3c150e7e037bb168a` |
+| `regular gopro 1/GOPR0044.LRV` | 178,275,142 | `eb54f49c78e86d063a829e0606a03cd70e1304b6f2d2d6bc417c5dee27b64842` |
+| `regular gopro 2/GH010276.MP4` | 3,559,443,156 | `bfcdf557a5592b2e7d21deae1fb0606fe71333909b033740733ee5d85441d72e` |
+| `regular gopro 2/GH010276.THM` | 22,690 | `5a646b56bf4337a9cb91410fa6dfb4b70b2b34b28deb32e948163408d5248146` |
+| `regular gopro 2/GH010277.MP4` | 388,081,461 | `9b463aa8cf1ec915070469d69eb32cbeed37034573af91cc851697cccb808f66` |
+| `regular gopro 2/GH010277.THM` | 16,027 | `cfb2a518eec8401a96404df70b5cb11e3ea25ca9af1c20620f37a97b5c52a4bc` |
+| *(Optional GoPro 1 ch. 2)* `regular gopro 1/GP010044.MP4` | 2,826,045,616 | `e625375daa172f6ce1fa2ab406f9814548506af30877c1ba81b095d59c2d9d25` |
+| *(Optional GoPro 1 ch. 2)* `regular gopro 1/GP010044.LRV` | 125,875,218 | `ef5c32d0b7dde46bdbc8a60d14f23c368e1c3f8e804e84bdc15571d752ad57b6` |
+
 | roll | what is on it | use |
 |---|---|---|
 | **C1680** (4:24) | The main ladder. Dan on the blue mat by the pool, profile angle, far framing. Knee pushups, standard pushups, then pushups on handles, with kneeling rests between sets (he faces the camera at the start and between sets). Silent: mean audio -78 dB. | levels 2, 3, 4 (and probably 5, verify) |
