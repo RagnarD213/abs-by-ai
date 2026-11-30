@@ -1,0 +1,101 @@
+{
+  "job": "REALDEMOS-B04",
+  "date": "2026-11-30",
+  "by": "Dan",
+  "exact": "These are approved, including the pull-up crop. Go ahead and install everything in the app.",
+  "scope": "All five final demos and proposed exercise-library entries; pull-up original camera crop explicitly accepted.",
+  "files": {
+    "captains-chair-leg-raise": {
+      "master_sha256": "24fcf3128616b4e9d616f1a7ab2a7db44138401520941b9c0c00d4fbcb0753f3",
+      "app_sha256": "65d781b750a780cfb88f11499230b2f69119505b1b4020d67bb2aac2379b6b74",
+      "duration": 14.981633333333333,
+      "frames": 449
+    },
+    "machine-calf-raise": {
+      "master_sha256": "789df219af1806f8fe016dd7d757381caca01b4e1a841ae1e121427be9656141",
+      "app_sha256": "6daf3b950f27840e158d1d141636b2eabaf64ee6f0098e2bf5eb2f339f92d26b",
+      "duration": 12.512500000000001,
+      "frames": 375
+    },
+    "machine-hip-thrust": {
+      "master_sha256": "ee0298db5b5cd603478f0e93dc3ebed9372a73427d5e52903cde1b30b9fc6807",
+      "app_sha256": "a0921d62d5947dd8095402d58af02f5d1d0ee83bf7a129daa6212e93acc705a7",
+      "duration": 14.481133333333334,
+      "frames": 434
+    },
+    "assisted-pullup": {
+      "master_sha256": "7e7479a5a59cf7c7234840110df7e1dffe2d929a440b59b2b98fbe5aef7610c7",
+      "app_sha256": "f57f9a884085b66bafb37fef08621853d455c845e7951f0fdcab5899c9d34532",
+      "duration": 14.948266666666667,
+      "frames": 448
+    },
+    "assisted-dip": {
+      "master_sha256": "03da516e489bdbed562f68d9894255bacd3da82758d4dc7b2aafa07d3fed82fd",
+      "app_sha256": "9cc7fac74e014099c78b86afdef9fd7d67acb9c64cacc774cd5afc879c927fbb",
+      "duration": 14.981633333333333,
+      "frames": 449
+    }
+  },
+  "copy": [
+    {
+      "id": "captains-chair-leg-raise",
+      "name": "Captain's Chair Leg Raise",
+      "equip": "full",
+      "cat": "abs",
+      "muscles": "abs, hip flexors",
+      "setup": "Rest your forearms on the pads, hold the handles and keep your back supported.",
+      "execution": "Brace your abs and raise your legs in front of you. Lower slowly with control and breathe out as you lift.",
+      "mistake": "Swinging to lift the legs. Keep the movement controlled rather than using momentum.",
+      "swap": "lying-leg-raise",
+      "video": null
+    },
+    {
+      "id": "machine-calf-raise",
+      "name": "Standing Calf Raise Machine",
+      "equip": "full",
+      "cat": "legs",
+      "muscles": "calves",
+      "setup": "Place your shoulders under the pads and the balls of your feet on the platform. Hold the handles and keep your knees straight.",
+      "execution": "Rise onto the balls of your feet, then lower your heels below the platform for a full calf stretch. Keep a steady controlled rhythm.",
+      "mistake": "Bouncing or bending the knees to move the weight. Keep the knees straight and control the full range.",
+      "swap": "calf-raise",
+      "video": null
+    },
+    {
+      "id": "machine-hip-thrust",
+      "name": "Hip Thrust Machine",
+      "equip": "full",
+      "cat": "legs",
+      "muscles": "glutes, hamstrings",
+      "setup": "Position your upper back against the support, secure the hip pad or belt and plant both feet on the platform. Hold the handles.",
+      "execution": "Drive through your feet to raise your hips and squeeze your glutes at the top. Lower with control while keeping your core braced.",
+      "mistake": "Arching the lower back to force the hips higher. Finish by squeezing the glutes rather than leaning back.",
+      "swap": "glute-bridge",
+      "video": null
+    },
+    {
+      "id": "assisted-pullup",
+      "name": "Assisted Pull-Up",
+      "equip": "full",
+      "cat": "pull",
+      "muscles": "lats, biceps",
+      "setup": "Select enough assistance for controlled reps, kneel on the support pad and take the overhead handles.",
+      "execution": "Pull your chest up toward the handles, then lower slowly. Keep a slight bend in your elbows at the bottom and breathe out as you pull.",
+      "mistake": "Dropping into a dead hang or swinging. Keep the elbows slightly bent at the bottom and control the return.",
+      "swap": "lat-pulldown",
+      "video": null
+    },
+    {
+      "id": "assisted-dip",
+      "name": "Assisted Dip",
+      "equip": "full",
+      "cat": "push",
+      "muscles": "triceps, chest, shoulders",
+      "setup": "Select enough assistance for controlled reps, kneel on the support pad and hold the dip handles.",
+      "execution": "Bend your elbows to lower your body in a controlled motion, then press through the handles to rise. Keep your shoulders down and breathe out as you press.",
+      "mistake": "Dropping too quickly or shrugging the shoulders. Use enough assistance to keep each rep controlled.",
+      "swap": "machine-chest-press",
+      "video": null
+    }
+  ]
+}

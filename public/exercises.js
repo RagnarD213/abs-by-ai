@@ -221,6 +221,18 @@ const EXERCISES = [
     setup: 'Hang from a pull-up bar, shoulders active.', execution: 'Curl the knees up toward the chest tilting the pelvis, then lower slowly without swinging.', mistake: 'Swinging into momentum — pause at the bottom of every rep.', swap: 'lying-leg-raise', video: 'https://www.youtube.com/watch?v=l7OroezzX9k' },
   { id: 'ab-wheel-rollout', name: 'Ab Wheel Rollout', equip: 'min', cat: 'abs', muscles: 'entire core',
     setup: 'Kneel holding the wheel under your shoulders.', execution: 'Roll forward keeping the hips tucked and abs braced as far as you can control, then pull back.', mistake: 'Lower back sagging into an arch — shorten the rollout until you can keep the brace.', swap: 'plank', video: 'https://www.youtube.com/watch?v=rqiTPdK1c_I' },
+
+  // Approved real-footage gym demos, Batch 4 (Dan, 2026-11-30).
+  { id: "captains-chair-leg-raise", name: "Captain's Chair Leg Raise", equip: "full", cat: "abs", muscles: "abs, hip flexors",
+    setup: "Rest your forearms on the pads, hold the handles and keep your back supported.", execution: "Brace your abs and raise your legs in front of you. Lower slowly with control and breathe out as you lift.", mistake: "Swinging to lift the legs. Keep the movement controlled rather than using momentum.", swap: "lying-leg-raise", video: null },
+  { id: "machine-calf-raise", name: "Standing Calf Raise Machine", equip: "full", cat: "legs", muscles: "calves",
+    setup: "Place your shoulders under the pads and the balls of your feet on the platform. Hold the handles and keep your knees straight.", execution: "Rise onto the balls of your feet, then lower your heels below the platform for a full calf stretch. Keep a steady controlled rhythm.", mistake: "Bouncing or bending the knees to move the weight. Keep the knees straight and control the full range.", swap: "calf-raise", video: null },
+  { id: "machine-hip-thrust", name: "Hip Thrust Machine", equip: "full", cat: "legs", muscles: "glutes, hamstrings",
+    setup: "Position your upper back against the support, secure the hip pad or belt and plant both feet on the platform. Hold the handles.", execution: "Drive through your feet to raise your hips and squeeze your glutes at the top. Lower with control while keeping your core braced.", mistake: "Arching the lower back to force the hips higher. Finish by squeezing the glutes rather than leaning back.", swap: "glute-bridge", video: null },
+  { id: "assisted-pullup", name: "Assisted Pull-Up", equip: "full", cat: "pull", muscles: "lats, biceps",
+    setup: "Select enough assistance for controlled reps, kneel on the support pad and take the overhead handles.", execution: "Pull your chest up toward the handles, then lower slowly. Keep a slight bend in your elbows at the bottom and breathe out as you pull.", mistake: "Dropping into a dead hang or swinging. Keep the elbows slightly bent at the bottom and control the return.", swap: "lat-pulldown", video: null },
+  { id: "assisted-dip", name: "Assisted Dip", equip: "full", cat: "push", muscles: "triceps, chest, shoulders",
+    setup: "Select enough assistance for controlled reps, kneel on the support pad and hold the dip handles.", execution: "Bend your elbows to lower your body in a controlled motion, then press through the handles to rise. Keep your shoulders down and breathe out as you press.", mistake: "Dropping too quickly or shrugging the shoulders. Use enough assistance to keep each rep controlled.", swap: "machine-chest-press", video: null },
 ];
 
 // Equipment tiers unlock cumulatively (v3: none ⊂ min ⊂ full).
