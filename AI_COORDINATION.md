@@ -46,8 +46,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **SL-36:COVERS-REVIEW:2026-11-30:Antigravity.** Shorts 1 & 2 masters, SRTs and checks SHA-256 verified on M2, Extreme and Drive. Blind covers live: http://127.0.0.1:9982/ (nothing queued). Short 3 held pending Dan. Next: cover picks, then Blotato.
 
-**DS-32:SETUP:2026-11-30:Codex.** Dan approved AI Job R2 and asked for setup in this chat. Master filed. Next: finish cover comparison, get Dan’s pick, then verify release placement.
-**DS-32:REVIEW:2026-11-30:Codex:M2.** AI Job SFC R2 is ready at http://127.0.0.1:9933/. Brighter Warm Vivid, approved Voice A and the 0:39 caption fix checked. Next: Dan reviews the brighter look.
+**DS-32:HOLD:2026-11-30:Codex.** AI Job R2 as-is with X1. Shared waitlist Feb 6, 9 AM CT. Next: existing release routine. `Docs/DS32_SETUP_RECEIPT_20261130.md`.
 
 **RO-09:REVIEW:2026-11-29:Gemini:M2.** Pushup Masterclass LFC R2 (2:52 1080p demo-only, Pixabay 10091, independent audit SHIP) ready at http://127.0.0.1:9861/. Slot released; Edit Queue delivered rev 9 (Claude sync pending). Next: Dan reviews. `Docs/RO09_R2_DELIVERY_RECEIPT_20261129.md`.
 
