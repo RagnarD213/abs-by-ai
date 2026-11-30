@@ -1,3 +1,11 @@
+## Never produce a silent video when narration is missing (Dan, 2026-11-30)
+
+Dan, after rejecting Pushup Masterclass (`RO-09` LFC R2) because it had no spoken narration: *"We can't ship a video like this. You shouldn't have edited it without any narration. It doesn't even make sense. Let's make a standing rule in the future where, if you can't find the narration, don't ever produce any silent videos like this."*
+
+- **Hard gate before editing or rendering (Claude, Codex, Antigravity):** Before acquiring an edit slot, building graphics or rendering any finished video (long-form, Short, ad, website video or exercise demo), verify that spoken narration exists (Dan's filmed talking A-roll, a recorded voiceover, or an explicitly approved narration track).
+- **Missing narration = STOP and block:** If you search the drives, `.roll.md` logs and Google Drive and cannot find spoken narration, **never** build a silent, music-only or text-card-only replacement cut. Mark the job `blocked` in the Edit Queue (`--needs "Missing spoken narration/A-roll"`), report what is missing, and stop immediately for Dan's direction.
+- **No implicit override:** Older handoffs, outlines or prior rounds that mention "demonstration only" do not authorize producing a narration-free finished video. Only build a silent/music-only video if Dan explicitly asks for a silent video in the current request (silent B-roll source clips filed in the clip library are assets, not finished videos). Full rule: `AGENTS.md`. Memory: `no-silent-videos-without-narration`.
+
 ## Benchmark every video against approved Claude/Codex masters before Dan's review (Dan, 2026-11-29)
 
 Dan, after DS-25 R1's colour and voice fell short of Claude and Codex's standard: *"Going forward when you produce a video, I want you to check and see if it's up to Claude and Codex standards before presenting it to me. If you catch something like this, which isn't as good as what Claude and Codex would do, I want you to fix it before my review."*

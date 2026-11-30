@@ -1,3 +1,7 @@
+## Never produce a silent video when narration is missing (Dan, 2026-11-30)
+
+Standing rule for Claude, Codex and Antigravity. Before editing or rendering any finished video (long-form, Short, ad, website video or exercise demo), confirm spoken narration exists (filmed A-roll, recorded voiceover, or an explicitly approved narration track). If you cannot find the narration on the drives or Google Drive, **STOP**, mark the job `blocked` in the Edit Queue, and tell Dan. Never assemble a silent, music-only or text-card-only video unless Dan explicitly asks for one. Full rule: AGENTS.md and `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `no-silent-videos-without-narration`.
+
 ## Gmail and outward-facing emails: single line breaks, visually checked before Send (Dan, 2026-11-29)
 
 Standing rule for Claude, Codex and Antigravity. Never send Gmail emails with double blank lines between paragraphs or blank lines inside lists, `Key: Value` blocks, or `Thanks,` / `Dan` (double spacing is an AI giveaway, often caused by `\n\n` in Gmail's `contenteditable` box). Use one blank line between paragraphs, tight single line breaks inside lists/details/sign-offs, and inspect a compose screenshot before clicking Send. Full rule: AGENTS.md. Memory: `gmail-single-line-breaks-no-double-spacing`.

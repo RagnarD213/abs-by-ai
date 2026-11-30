@@ -11,6 +11,10 @@ description: >
   description, five thumbnails) use /video-setup.
 ---
 
+## Narration check first (Dan, 2026-11-30)
+
+Before acquiring an edit slot or building any cut, verify that spoken narration exists (filmed talking A-roll, recorded voiceover, or an explicitly approved narration track). If narration cannot be found on the drives or Google Drive, **STOP**, mark the job `blocked` in the Edit Queue, and tell Dan. Never edit or render a silent, music-only or text-card-only video unless Dan explicitly asks for one. Rule: `_shared/VIDEO-RULES.md`, "Never produce a silent video when narration is missing".
+
 ## Edit slot first (Dan, 2026-10-21)
 
 At most 5 edits do production at once. Before this edit's first production step (render-queue job, AI generation,

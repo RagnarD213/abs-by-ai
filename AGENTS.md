@@ -1,3 +1,11 @@
+## Never produce a silent video when narration is missing (Dan, 2026-11-30)
+
+Standing rule for Claude, Codex and Antigravity. Dan (rejecting Pushup Masterclass `RO-09` LFC R2): *"We can't ship a video like this. You shouldn't have edited it without any narration. It doesn't even make sense. Let's make a standing rule in the future where, if you can't find the narration, don't ever produce any silent videos like this."*
+
+- **Check for spoken narration before any production:** Before acquiring an edit slot, building graphics or rendering any cut (long-form, Short, ad, website video or exercise demo), confirm that spoken narration exists (filmed talking A-roll, recorded voiceover, or an explicitly approved voiceover track).
+- **Stop and block if narration is missing:** If you cannot find the spoken narration on the drives, shoot footage reports or Google Drive, **do not** assemble a silent, music-only or title-card-only video. Mark the job `blocked` in the Edit Queue with what is missing, and stop immediately to ask Dan (film it, record/generate voiceover, or drop it).
+- **Exception:** Only build a silent or music-only finished video if Dan explicitly asks for a silent video in the current request (reusable raw B-roll / clip-library exports are source assets, not finished videos). Older handoff notes such as "demonstration only" do not authorize shipping a narration-free video. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `no-silent-videos-without-narration`.
+
 ## Gmail and outward-facing emails: single line breaks, visually checked before Send (Dan, 2026-11-29)
 
 Standing rule for Claude, Codex and Antigravity. Never send a Gmail message with double blank lines between paragraphs or blank lines separating consecutive list items, `Key: Value` detail lines, or `Thanks,` / `Dan`. Double-spaced emails look like pasted AI output. In Gmail's `div[role="textbox"]` compose editor, plain-text `\n\n` via `insertText` or `innerText` can inflate into double `<div><br></div><div><br></div>` gaps: use at most one `<div><br></div>` between paragraphs, adjacent `<div>...</div>` lines (zero blank lines) inside lists, detail blocks and sign-offs, and always inspect a screenshot of the populated Gmail compose box against the thread's incoming human emails before clicking Send. Memory: `gmail-single-line-breaks-no-double-spacing`.
