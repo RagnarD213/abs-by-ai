@@ -41,10 +41,10 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RA-18:REVIEW:2026-11-30:Codex.** [Hook and food reveal](http://127.0.0.1:10060/).
 
-**RA-17:REVIEW:2026-11-30:Codex:M2.** [Edited opening](http://127.0.0.1:10057/).
+**RA-17:REVIEW:2026-11-30:Codex:M2.** [Larger foods](http://127.0.0.1:10057/food-size.html).
 
 
-**SL-36:COVERS-REVIEW:2026-11-30:Antigravity.** Shorts 1 & 2 masters, SRTs and checks SHA-256 verified on M2, Extreme and Drive. Blind covers live: http://127.0.0.1:9982/ (nothing queued). Short 3 held pending Dan. Next: cover picks, then Blotato.
+**SL-36:S1-S2-QUEUED:2026-11-30:Antigravity.** S1 Feb2 (7810008/09/11/13, X7) & S2 Feb4 (7809992/93/94/96, X3) 9AM CT all 4 verified (191/200). S3 covers live: http://127.0.0.1:9983/. `Docs/SL36_SETUP_RECEIPT_20261130.md`.
 
 **DS-32:HOLD:2026-11-30:Codex.** AI Job R2 as-is with X1. Shared waitlist Feb 6, 9 AM CT. Next: existing release routine. `Docs/DS32_SETUP_RECEIPT_20261130.md`.
 

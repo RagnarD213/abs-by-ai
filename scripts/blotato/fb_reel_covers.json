@@ -1787,6 +1787,24 @@
     "cover": "scripts/blotato/fb_covers/ds26-X4-approved.jpg"
   },
   {
+    "job": "SL-36-1",
+    "when": "2027-02-02T15:00:00.000Z",
+    "match": "You think that you have man boobs, but you don't. You probably just have chest fat, and it comes off the same way that your belly fat does.",
+    "cover": "scripts/blotato/fb_covers/sl36-s1-X7-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X7 on 2026-11-30"
+  },
+  {
+    "job": "SL-36-2",
+    "when": "2027-02-04T15:00:00.000Z",
+    "match": "Your chest leans out with the rest of you, and you can't spot reduce it any more than you can spot reduce your belly.",
+    "cover": "scripts/blotato/fb_covers/sl36-s2-X3-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X3 on 2026-11-30"
+  },
+  {
     "job": "DS-32",
     "when": "2027-02-06T15:00:00.000Z",
     "match": "No time to work out? Start with the most boring, time-consuming part of your job.",

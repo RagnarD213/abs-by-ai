@@ -683,3 +683,10 @@ Scheduled January14,2027 at6PM America/Chicago on YouTube7055960, Facebook705595
 ## DONE: The Only 5 Machines You Need At The Gym (DS-98), 2026-11-29
 
 Scheduled Monday, January 25, 2027 at 6:00 PM America/Chicago (`2027-01-26T00:00:00.000Z`) on Facebook 7747021, Instagram @danrosefit 7747023, TikTok 7747024, and YouTube 7747026. Approved X2 master SHA-256 `100128432a0d902183b33ca8d1e1ec145da61b62077e5dc236168b3bda0a8d2d` preserved unchanged and backed up to project, Extreme, and Google Drive (`1j0Kb9RhzEx0sAP9fId7sv9OpnVHE_g7W`). Checked 15 Mbps H.264 High distribution copy (`0d8df7a6...`) and BT.709 TikTok cover-first copy (`cfb3f9bc...`) verified with bit-identical AAC audio (`8c20d0de...`). Cover X2 approved and installed; Facebook cover registered in repo, M6, and M2 installers. All four saved posts' actual media and covers downloaded and hash-verified. Queue 182/200, ad_guard CLEAN, cover_audit 0 issues. Edit Queue marked uploaded. Post-release public cover, YouTube pin, and Short article checks remain future. Receipt: `Docs/DS98_SETUP_RECEIPT_20261129.md`.
+
+## DONE (Shorts 1 & 2): Man Boobs Shorts (SL-36), 2026-11-30
+
+Shorts 1 & 2 scheduled across all four platforms after parent RO-31 (Jan 24, 2027 9:00 AM CT), exact approved masters uploaded byte-for-byte, approved covers installed (Short 1 X7, Short 2 X3), Facebook covers synced to repo/M6/M2 installers, and all 8 saved Blotato posts downloaded and SHA-256 verified (queue 191/200, ad_guard CLEAN, cover_audit 0 issues):
+- Short 1 (`Man Boobs Or Chest Fat? Do This Check`, SHA-256 `bc67d2c9...`, `ai_generated: true`): Tue Feb 2, 2027 9:00 AM CT (`2027-02-02T15:00:00.000Z`), FB `7810008`, IG `7810009`, TT `7810011`, YT `7810013`.
+- Short 2 (`You Can't Spot Reduce Chest Fat`, SHA-256 `5e82a7e2...`, `ai_generated: false`): Thu Feb 4, 2027 9:00 AM CT (`2027-02-04T15:00:00.000Z`), FB `7809992`, IG `7809993`, TT `7809994`, YT `7809996`.
+Short 3 (`Why Diet Won't Fix True Gynecomastia`) is approved and awaiting Dan's cover pick at `http://127.0.0.1:9983/` for the next open slot after Feb 6, 2027. Receipt: `Docs/SL36_SETUP_RECEIPT_20261130.md`.
