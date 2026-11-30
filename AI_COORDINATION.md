@@ -37,7 +37,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 
-**DS-29:COVERS-REVIEW:2026-11-30:Antigravity.** Master + SRT hash-verified on project folder, Extreme and Drive (`1OyKUdv1wpbMstumfITXf3MFq4AC9jxwt`). Blind X1-X8 covers live: http://127.0.0.1:9985/ (nothing queued). Next: Dan's cover pick, then Blotato/waitlist setup.
+**DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Sat Feb 6, 2027 9 AM CT on all 4 platforms (FB 7810681, IG 7810682, TT 7810683, YT 7810684); X5 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article checks; delete after release. `Docs/DS29_SETUP_RECEIPT_20261130.md`.
 
 **RA-18:REVIEW:2026-11-30:Codex.** [Hook and food reveal](http://127.0.0.1:10060/).
 
@@ -45,6 +45,8 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 
 **SL-36:S1-S2-QUEUED:2026-11-30:Antigravity.** S1 Feb2 (7810008/09/11/13, X7) & S2 Feb4 (7809992/93/94/96, X3) 9AM CT all 4 verified (191/200). S3 covers live: http://127.0.0.1:9983/. `Docs/SL36_SETUP_RECEIPT_20261130.md`.
+
+**DS-50/106/51:COVERS-REVIEW:2026-11-30:Antigravity.** DS-50 cleared + 3-copy backed up; DS-106/DS-51 audio holds audited. Blind X1-X8 covers live: http://127.0.0.1:9986/ (SL-36 S3 at :9983). Next: Dan's cover picks + DS-106/DS-51 audio calls. `Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md`.
 
 **DS-32:HOLD:2026-11-30:Codex.** AI Job R2 as-is with X1. Shared waitlist Feb 6, 9 AM CT. Next: existing release routine. `Docs/DS32_SETUP_RECEIPT_20261130.md`.
 
@@ -57,7 +59,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 **CLIPLIB-V2:REVIEW:2026-11-18:Codex:M2.** 14 X1 frame pairs approved; 6 UNDECIDED held. 32 native videos archived with verified hashes (346/5,000 credits). 14 checked motion candidates from 13 scenes are on :9875 (old bag rejected). One replacement bag frame pair is on :9876 awaiting Dan's pick before motion; comparison branch failed. 231 raw stills saved. No Dan motion approval or keeper IDs yet. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
 
-**REALDEMOS-B04:REVIEW:2026-11-21:Codex01a1e613:M2.** Five checked demos/copy: http://127.0.0.1:9818/. Await Dan, including pull-up camera crop. Store after approval; no live install.
+**REALDEMOS-B04:INSTALLING:2026-11-30:Codex01a1e613:M2.** Dan approved all five/copy and pull-up crop, authorized live install. Commit e3e5958a; safe-push stopped on other-owner GAT R2-R5 staged deletions; checkout-sync will push same commit. Library/Drive filing running.
 
 
 **DS-109:SETUP:DONE:2026-11-16:Codex.** Four schedules verified Jan14,2027 at 6PM Central: YT7055960 FB7055957 IG7055958 TT7055959. Revised B approved. Receipt Docs/DS109_SETUP_RECEIPT_20261116.md. No owner action or edit slot; public release pending.

@@ -1,0 +1,52 @@
+{
+  "captains-chair-leg-raise": {
+    "mp4": {
+      "sha256": "65d781b750a780cfb88f11499230b2f69119505b1b4020d67bb2aac2379b6b74",
+      "bytes": 876232
+    },
+    "jpg": {
+      "sha256": "baece85ef56268257572434599b8de734ae82c20b9d1ee6559c15f91feb163a1",
+      "bytes": 73264
+    }
+  },
+  "machine-calf-raise": {
+    "mp4": {
+      "sha256": "6daf3b950f27840e158d1d141636b2eabaf64ee6f0098e2bf5eb2f339f92d26b",
+      "bytes": 803696
+    },
+    "jpg": {
+      "sha256": "64bb489dfe9c86bf374178e67333951d71195fd0572672bf933916a633e60ebe",
+      "bytes": 73960
+    }
+  },
+  "machine-hip-thrust": {
+    "mp4": {
+      "sha256": "a0921d62d5947dd8095402d58af02f5d1d0ee83bf7a129daa6212e93acc705a7",
+      "bytes": 1297667
+    },
+    "jpg": {
+      "sha256": "dd082baf0e59658a7fc20157588c6879a3ff53d9eaa4f60c09bc42c19972c968",
+      "bytes": 71128
+    }
+  },
+  "assisted-pullup": {
+    "mp4": {
+      "sha256": "f57f9a884085b66bafb37fef08621853d455c845e7951f0fdcab5899c9d34532",
+      "bytes": 865243
+    },
+    "jpg": {
+      "sha256": "a900e3fe9f806c785aa667e994db11b053f7ab01aa5409fe463325a7e05c97e3",
+      "bytes": 71570
+    }
+  },
+  "assisted-dip": {
+    "mp4": {
+      "sha256": "9cc7fac74e014099c78b86afdef9fd7d67acb9c64cacc774cd5afc879c927fbb",
+      "bytes": 718588
+    },
+    "jpg": {
+      "sha256": "3dfa2c8005bdd3daab1d050ef53d63b276c49bbb07d677d59a0dedad1a43ebf9",
+      "bytes": 73010
+    }
+  }
+}
