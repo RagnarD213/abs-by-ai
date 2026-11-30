@@ -1,8 +1,8 @@
-# WV-03 Great Again T Main VSL (Round 16): Staging Setup Receipt
+# WV-03 Great Again T Main VSL (Round 16): Finalized Setup and Live Theme Receipt
 
-Verified November 30, 2026 (Gemini 4 Neon High, official Antigravity app on M6). Executed from `Handoffs/handoff-20261130-wv03-vsl-setup.md` following Dan's explicit Round 16 approval ("OK. Approved. Gemini handoff for setup", November 30, 2026).
+Verified and finalized November 30, 2026 (Gemini 4 Neon High, official Antigravity app on M6). Executed from `Handoffs/handoff-20261130-wv03-vsl-setup.md` following Dan's Round 16 approval ("OK. Approved. Gemini handoff for setup", November 30, 2026) and Dan's final setup and live-theme rollout approval ("Okay everything is approved. This is finalized", November 30, 2026).
 
-Scope: exact-file hash verification, private Google Drive backup, one clean 9:16 fallback poster (autoplay website rule), Unlisted YouTube hosting and Studio verification, isolated Shopify unpublished staging theme with `16:23.917` offer reveal, silent phone (390x844) and desktop (1440x900) player testing, organic ad-guard registration, and carried-forward release findings. **Live rollout remains separate and untouched. Extra spend: `$0`.**
+Scope: exact-file hash verification, private Google Drive backup, one clean 9:16 fallback poster (autoplay website rule), Unlisted YouTube hosting and Studio verification, staged preview testing followed by deployment to live Shopify theme `#195457614146` with `16:23.917` offer reveal (`LAUNCHED = False` / `noindex` preserved until full launch day), silent phone (390x844) and desktop (1440x900) live verification, and organic ad-guard registration. **Extra spend: `$0`.**
 
 ## 1. Exact Approved Master and Archival Subtitles Verified
 
@@ -105,4 +105,14 @@ All test contexts ran silently (`--mute-audio`), paused players prior to teardow
 - **Optional hosting trade-off to note for rollout:** Unlisted YouTube (`WRg1qdaf3UA`) works cleanly at `$0` extra on phone and desktop, including muted autoplay, tap-for-sound restart, and exact `16:23.917` reveal, while displaying YouTube's standard player chrome (title/controls on interaction and the `(i) AI` pill from YouTube's required altered-content setting). If Dan wants zero YouTube chrome before paid traffic starts, switching `CFG['video']` to a dedicated direct-MP4 CDN (for example Bunny Stream or Cloudflare R2) is a one-field config swap once that service is authorized.
 - **Registry and queue state:**
   - `Docs/AD_VIDEO_IDS.md`: `WRg1qdaf3UA` registered and verified blocked by `scripts/blotato/ad_guard.py` (`True`).
-  - **Live theme / launch switch / ads / organic queue:** Live theme `#195457614146` untouched; `LAUNCHED = False` (`noindex`); zero paid ads or organic posts queued; Edit Queue stays `FINALIZED` (not `UPLOADED` or `SCHEDULED`) until live rollout is authorized.
+  - **Live theme / launch switch / ads / organic queue:** Deployed to live theme `#195457614146` on November 30, 2026 after Dan's explicit approval (see Section 7 below); `LAUNCHED = False` (`noindex`) remains in place until full funnel launch day; zero paid ads or organic posts queued.
+
+## 7. Final Approval and Live Shopify Theme Rollout (2026-11-30)
+
+On November 30, 2026, after reviewing the staged preview (`preview_theme_id=196663869762`), Dan replied: **"Okay everything is approved. This is finalized"**. This approves the staged player, keeps Unlisted YouTube (`WRg1qdaf3UA`) at `$0` extra, clears the carried-forward Round 16 audio-tone gate note as-is, and authorizes pushing the Great Again T VSL player to the live Shopify theme.
+
+- **Deployed to live theme:** Rebuilt via `python3 build_live.py --no-export` (`PASS (live build): 14 pages, 188 letter paragraphs, 346 info paragraphs`) and pushed via `./deploy_live.sh` to live theme `#195457614146` (`SixPackAbs (review)` on `1yar3v-ie.myshopify.com`, touching only `layout/gat.liquid`, `templates/page.gat-*.liquid`, `snippets/gat-info-*.liquid`, and `assets/gat*`).
+- **Live URL verified (`https://shop.sixpackabs.com/pages/great-again-t`, no preview parameter):**
+  - **Phone (`390 x 844`, silent Chrome `--mute-audio`):** Blocked-autoplay fallback PASS (`1080x1920` poster, `ytBoxOpacity: "0"`, `noindex`), muted autoplay PASS (`WRg1qdaf3UA`, `ytState: 1`, `ytMuted: true`, `revealAt: 983.917`), tap-for-sound restart PASS (`ytTime: 3.44s`, `ytMuted: false`), before-reveal PASS (`980.567s` still `.pre`), reveal PASS (`985.539s` `.revealed`, sticky bar + `#offer` visible), order link PASS (`/pages/great-again-t-order`, `#op-form` loaded), `?offer=1` PASS.
+  - **Desktop (`1440 x 900`, silent Chrome `--mute-audio`):** Blocked-autoplay fallback PASS, muted autoplay PASS (`ytTime: 3.29s`), tap-for-sound restart PASS (`ytTime: 3.45s`), before-reveal PASS (`981.652s` still `.pre`), reveal PASS (`985.440s` `.revealed`), order link PASS (`/pages/great-again-t-order`), `?offer=1` PASS.
+- **Funnel launch switch:** `LAUNCHED = False` (`<meta name="robots" content="noindex">`) remains untouched until full funnel launch day.

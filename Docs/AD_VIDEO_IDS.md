@@ -181,7 +181,7 @@ Receipt: `Docs/WV07_YOUTUBE_SETUP_RECEIPT_20261129.md`. No organic publishing.
 
 ## 2026-11-30: WV-03 Great Again T Main VSL R16
 
-The exact approved R16 9:16 master (`1,216,518,441` bytes, SHA-256 `e058f3f2158b101cdccec2d4e8da9f3baea9cb78c8f1ed36419c850a900abc50`, `1080×1920`, `23:44.356` at 1.0×) uploaded unchanged to `Daniel Rose` (`@danrosefit`, `UC236gjadarHAhEhOMYNGJ9g`), verified Unlisted, embeddable, English, not made for kids, AI use = Yes (realistic AI person scenes and factory dramatization), zero separate YouTube caption track (burned-in captions only). Private Drive backup verified (`1W0GGJT7356Jm1bzTrUvUFQckeTalfYWW`). Staged on unpublished Shopify theme `196663869762` (`SixPackAbs GAT VSL Staging`) with offer reveal at `16:23.917` (`983.917` s); live theme `#195457614146` remains untouched pending rollout authorization.
+The exact approved R16 9:16 master (`1,216,518,441` bytes, SHA-256 `e058f3f2158b101cdccec2d4e8da9f3baea9cb78c8f1ed36419c850a900abc50`, `1080×1920`, `23:44.356` at 1.0×) uploaded unchanged to `Daniel Rose` (`@danrosefit`, `UC236gjadarHAhEhOMYNGJ9g`), verified Unlisted, HD processed, embeddable, English, not made for kids, AI use = Yes (realistic AI person scenes and factory dramatization), zero copyright claims, zero separate YouTube caption track (burned-in captions only). Private Drive backup verified (`1W0GGJT7356Jm1bzTrUvUFQckeTalfYWW`). Approved and finalized by Dan on 2026-11-30; deployed to live Shopify theme `#195457614146` (`shop.sixpackabs.com/pages/great-again-t`, `revealAt: 983.917`, `noindex` preserved until full funnel launch).
 
 | Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
 |---|---|---|---|---|---|---|
