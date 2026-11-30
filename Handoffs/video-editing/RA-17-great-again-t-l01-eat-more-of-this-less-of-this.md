@@ -2,7 +2,7 @@ AD (Great Again T long ad). Task name: `GAT L01 AD R1`.
 
 # RA-17: Great Again T L01: Eat More Of This, Less Of This
 
-**Food graphic revision, November 30.** Dan approved the rest of the [1:05 edited opening](http://127.0.0.1:10057/). Keep the approved follow-through, Warm color and house bass. [Watch the H3 camera take and see all three larger food pairs](http://127.0.0.1:10057/food-size.html). H3 retains the complete spoken hook, with narrower points to all six foods. Each picture is 1.60 to 2.15 times its previous linear size in the still examples. All six clear Dan at their proposed cue times. These are placement proofs. The current cut still contains H4.
+**Revised opening, November 30.** Dan chose H3 and the larger food graphics shown in the [approved size examples](http://127.0.0.1:10057/food-size.html). The [revised 1:05 opening](http://127.0.0.1:10057/h3-opening.html) uses H3 from C1913 at filmed speed with Warm color and the house bass lift. At 0:16.62 it returns to the previously approved opening. All 1,441 pictures after that cut match frame for frame, and the original encoded soundtrack and timing carry through. Dan’s review of the revised opening is pending. The full ad awaits this review.
 
 ## Read first
 
