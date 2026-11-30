@@ -41,7 +41,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RA-18:REVIEW:2026-11-30:Codex.** [Hook and food reveal](http://127.0.0.1:10060/).
 
-**RA-17:REVIEW:2026-11-30:Codex:M2.** [Larger foods](http://127.0.0.1:10057/food-size.html).
+**RA-17:REVIEW:2026-11-30:Codex:M2.** [H3](http://127.0.0.1:10057/h3-opening.html)
 
 
 **SL-36:S1-S2-QUEUED:2026-11-30:Antigravity.** S1 Feb2 (7810008/09/11/13, X7) & S2 Feb4 (7809992/93/94/96, X3) 9AM CT all 4 verified (191/200). S3 covers live: http://127.0.0.1:9983/. `Docs/SL36_SETUP_RECEIPT_20261130.md`.
