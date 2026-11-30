@@ -1,0 +1,112 @@
+{
+  "captains-chair-leg-raise": {
+    "library_id": "B0789",
+    "source_id": "B0584",
+    "library_path": "03 B-Roll - Real Footage/dan-filmed/B0789_trainer-captains-chair-leg-raise-real-b04_16x9_15s.mp4",
+    "drive_id": "1qfm2nRboRQql44PcyUfZ47arlIbESmAn",
+    "master_sha256": "24fcf3128616b4e9d616f1a7ab2a7db44138401520941b9c0c00d4fbcb0753f3",
+    "drive_sha256_verified": "24fcf3128616b4e9d616f1a7ab2a7db44138401520941b9c0c00d4fbcb0753f3",
+    "drive_md5_verified": "cd22ec59a33931f6fa0abe6ee4523afc",
+    "source_shots": [
+      {
+        "clip": "B0584",
+        "master": "O23-C1794-01-T01",
+        "source_path": "/Volumes/Extreme/_edit_work/SHOOT-20261023/library-masters/O23-C1794-01-T01.mp4",
+        "src_first_frame": 161,
+        "src_last_frame": 609,
+        "src_in": 5.372033333333333,
+        "src_out": 20.353666666666665,
+        "at_frame": 0,
+        "at": 0
+      }
+    ]
+  },
+  "machine-calf-raise": {
+    "library_id": "B0790",
+    "source_id": "B0631",
+    "library_path": "03 B-Roll - Real Footage/dan-filmed/B0790_trainer-machine-calf-raise-real-b04_16x9_13s.mp4",
+    "drive_id": "1k4-pW16ty2rs445U7vX8TfKo54Yo6Hpu",
+    "master_sha256": "789df219af1806f8fe016dd7d757381caca01b4e1a841ae1e121427be9656141",
+    "drive_sha256_verified": "789df219af1806f8fe016dd7d757381caca01b4e1a841ae1e121427be9656141",
+    "drive_md5_verified": "c1e9396bba93b2bda2dd936e1db6220a",
+    "source_shots": [
+      {
+        "clip": "B0631",
+        "master": "O23-C1823-01-T01",
+        "source_path": "/Volumes/Extreme/_edit_work/SHOOT-20261023/library-masters/O23-C1823-01-T01.mp4",
+        "src_first_frame": 65,
+        "src_last_frame": 439,
+        "src_in": 2.168833333333333,
+        "src_out": 14.681333333333333,
+        "at_frame": 0,
+        "at": 0
+      }
+    ]
+  },
+  "machine-hip-thrust": {
+    "library_id": "B0791",
+    "source_id": "B0637",
+    "library_path": "03 B-Roll - Real Footage/dan-filmed/B0791_trainer-machine-hip-thrust-real-b04_16x9_14s.mp4",
+    "drive_id": "16z2JUNQ_Z9DOmbnUf2TZyRDP8ywzbQuM",
+    "master_sha256": "ee0298db5b5cd603478f0e93dc3ebed9372a73427d5e52903cde1b30b9fc6807",
+    "drive_sha256_verified": "ee0298db5b5cd603478f0e93dc3ebed9372a73427d5e52903cde1b30b9fc6807",
+    "drive_md5_verified": "acac13745a67b3481dc5cf4e37490fcb",
+    "source_shots": [
+      {
+        "clip": "B0637",
+        "master": "O23-C1826-01-T01",
+        "source_path": "/Volumes/Extreme/_edit_work/SHOOT-20261023/library-masters/O23-C1826-01-T01.mp4",
+        "src_first_frame": 90,
+        "src_last_frame": 523,
+        "src_in": 3.003,
+        "src_out": 17.484133333333332,
+        "at_frame": 0,
+        "at": 0
+      }
+    ]
+  },
+  "assisted-pullup": {
+    "library_id": "B0792",
+    "source_id": "B0611",
+    "library_path": "03 B-Roll - Real Footage/dan-filmed/B0792_trainer-assisted-pullup-real-b04_16x9_15s.mp4",
+    "drive_id": "1Ip7DX95farHKsuK-LFruJXjHwI3xjU7j",
+    "master_sha256": "7e7479a5a59cf7c7234840110df7e1dffe2d929a440b59b2b98fbe5aef7610c7",
+    "drive_sha256_verified": "7e7479a5a59cf7c7234840110df7e1dffe2d929a440b59b2b98fbe5aef7610c7",
+    "drive_md5_verified": "fa396d6d398641fe93c807aac1f201e6",
+    "source_shots": [
+      {
+        "clip": "B0611",
+        "master": "O23-C1808-01-T01",
+        "source_path": "/Volumes/Extreme/_edit_work/SHOOT-20261023/library-masters/O23-C1808-01-T01.mp4",
+        "src_first_frame": 149,
+        "src_last_frame": 596,
+        "src_in": 4.971633333333333,
+        "src_out": 19.919900000000002,
+        "at_frame": 0,
+        "at": 0
+      }
+    ]
+  },
+  "assisted-dip": {
+    "library_id": "B0793",
+    "source_id": "B0609",
+    "library_path": "03 B-Roll - Real Footage/dan-filmed/B0793_trainer-assisted-dip-real-b04_16x9_15s.mp4",
+    "drive_id": "15K91vUPWuOmtDN3MFhepYfQvPAzA5ttw",
+    "master_sha256": "03da516e489bdbed562f68d9894255bacd3da82758d4dc7b2aafa07d3fed82fd",
+    "drive_sha256_verified": "03da516e489bdbed562f68d9894255bacd3da82758d4dc7b2aafa07d3fed82fd",
+    "drive_md5_verified": "c3dc44af7add8085bd914b251823a6b3",
+    "source_shots": [
+      {
+        "clip": "B0609",
+        "master": "O23-C1806-01-T01",
+        "source_path": "/Volumes/Extreme/_edit_work/SHOOT-20261023/library-masters/O23-C1806-01-T01.mp4",
+        "src_first_frame": 111,
+        "src_last_frame": 559,
+        "src_in": 3.7037,
+        "src_out": 18.685333333333332,
+        "at_frame": 0,
+        "at": 0
+      }
+    ]
+  }
+}

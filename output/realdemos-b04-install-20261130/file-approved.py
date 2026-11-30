@@ -43,9 +43,10 @@ for entry in approval['copy']:
     remote=subprocess.run([lib.RCLONE,'lsjson',lib.DRIVE_REMOTE+rec['library_path'],'--stat','--hash','--drive-root-folder-id='+lib.DRIVE_ROOT],capture_output=True,text=True,check=True)
     drive=json.loads(remote.stdout)
     assert drive['Size']==local.stat().st_size
-    assert drive['Hashes']['MD5']==hashlib.md5(local.read_bytes()).hexdigest()
+    assert drive['Hashes']['sha256']==sha(local)
+    assert drive['Hashes']['md5']==hashlib.md5(local.read_bytes()).hexdigest()
     assert drive['ID']==rec['drive_id']
-    registered[eid]={'library_id':rec['id'],'source_id':shot['clip'],'library_path':rec['library_path'],'drive_id':rec['drive_id'],'master_sha256':sha(local),'drive_md5_verified':drive['Hashes']['MD5'],'source_shots':clear['quality'][eid]['source']}
+    registered[eid]={'library_id':rec['id'],'source_id':shot['clip'],'library_path':rec['library_path'],'drive_id':rec['drive_id'],'master_sha256':sha(local),'drive_sha256_verified':drive['Hashes']['sha256'],'drive_md5_verified':drive['Hashes']['md5'],'source_shots':clear['quality'][eid]['source']}
     (receipt/'REGISTERED-APPROVED-ASSETS.json').write_text(json.dumps(registered,indent=2)+'\n')
     print('VERIFIED',eid,rec['id'],'local SHA256 and Drive MD5',flush=True)
 subprocess.run(['python3',str(cli),'sheet'],cwd=repo,check=True)
