@@ -47,7 +47,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SHARED = HERE.parent
-REPO = SHARED.parents[2]
+REPO = Path(os.environ.get("EDIT_QUEUE_PROJECT_ROOT") or SHARED.parents[2])
 sys.path.insert(0, str(HERE))
 import hostcfg                                                       # noqa: E402
 
@@ -496,11 +496,21 @@ def _first_answer(argv, limit):
                 pass
 
 
+def installed_command(repo, entry, args, commit=None):
+    commit = commit or os.environ.get("EDIT_QUEUE_RELEASE")
+    python = os.environ.get("EDIT_QUEUE_PYTHON", "/Library/Developer/CommandLineTools/usr/bin/python3")
+    version = ["--commit", commit] if commit else []
+    return (shlex.quote(python) + ' -B "$HOME/.absbyai-edit-runtime/launch.py" --project ' +
+            shlex.quote(repo) + ' run ' + shlex.join([*version, entry, *args]))
+
+
 def remote_status(h, job=None, c=None):
     c = c or cfg()
     hc = c["hosts"][h]
     script = "{}/.claude/skills/_shared/editroute/editroute.py".format(hc["repo"])
     cmd = "python3 {} local-status --json{}".format(shlex.quote(script), " --job " + shlex.quote(job) if job else "")
+    if os.environ.get("EDIT_QUEUE_RELEASE"):
+        cmd=installed_command(hc["repo"], "route", ["local-status", "--json", *(["--job",job] if job else [])])
     limit = float(c.get("remote_timeout_s", 8))
     t0 = time.time()
     err = "?"
@@ -1162,7 +1172,12 @@ def mirror_review(port, root, job=None):
     source='{}:{}'.format(me(),root)
     # The owner expands ~ in Python, not in a shell string. Validate BEFORE copying.
     args=['python3',helper,str(port),dest,job,source]
-    r=_ssh(dest_host,' '.join(shlex.quote(a) for a in args))
+    release=os.environ.get("EDIT_QUEUE_RELEASE")
+    def mirror(argv):
+        if release:
+            return installed_command(drepo,'mirror',argv[2:],release)
+        return shlex.join(argv)
+    r=_ssh(dest_host,mirror(args))
     if r.returncode:raise RuntimeError('mirror preflight refused: '+r.stderr[-400:])
     import uuid
     stage='/tmp/abs-review-stage-'+uuid.uuid4().hex
@@ -1170,10 +1185,13 @@ def mirror_review(port, root, job=None):
     if r.returncode:raise RuntimeError('mirror staging failed')
     _rsync(str(cache)+'/', '{}:{}/'.format(c['hosts'][dest_host].get('ssh',dest_host),_remote_path(stage)))
     args += [stage,drepo+'/.claude/skills/_shared/review_server.py']
-    r=_ssh(dest_host,' '.join(shlex.quote(a) for a in args),timeout=120)
+    r=_ssh(dest_host,mirror(args),timeout=120)
     if r.returncode:raise RuntimeError('mirror refresh refused: '+(r.stderr or r.stdout)[-400:])
     note=json.dumps(dict(job=job,source=source,port=port))
-    r=_ssh(dest_host,' '.join(shlex.quote(a) for a in ['python3',drepo+'/.claude/skills/_shared/editroute/editroute.py','note-review',str(port),note]))
+    note_args=['note-review',str(port),note]
+    note_cmd=(installed_command(drepo,'route',note_args,release) if release else
+              shlex.join(['python3',drepo+'/.claude/skills/_shared/editroute/editroute.py',*note_args]))
+    r=_ssh(dest_host,note_cmd)
     if r.returncode:raise RuntimeError('mirror note failed')
     return "http://127.0.0.1:{}/".format(int(port))
 

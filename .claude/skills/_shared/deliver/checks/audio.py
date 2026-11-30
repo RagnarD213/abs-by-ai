@@ -22,7 +22,7 @@ import numpy as np
 from .. import common as C
 from ..common import Row, unmeasured
 
-SHARED_AUDIO = os.path.join(C.REPO, ".claude/skills/_shared/audio")
+SHARED_AUDIO = os.path.join(C.CODE_ROOT, ".claude/skills/_shared/audio")
 
 
 def stamp(key, pr, cfg, plan, video):

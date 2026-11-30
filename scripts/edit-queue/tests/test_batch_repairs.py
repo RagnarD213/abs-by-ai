@@ -201,7 +201,7 @@ class BackgroundFileAccess(Base):
         locked=self.root/'locked';locked.mkdir();locked.chmod(0o500)
         try:[r]=b.drive_probe(self.folders(locked))
         finally:locked.chmod(0o700)
-        self.assertFalse(r['passed']);self.assertEqual(r['error'],'PermissionError: Permission denied')
+        self.assertFalse(r['passed']);self.assertEqual(r['error'],'create: PermissionError: Permission denied')
     def test_missing_root_is_created_where_the_allocator_would(self):
         root=self.root/'internal/_edit_work'
         [r]=b.drive_probe([('internal work folder',root,True,True)])

@@ -324,3 +324,48 @@ that Mac for ten minutes. Executor allowance backoff is shared, doubles from two
 by another job merely waiting for the same allowance. The old `editroute.py wait` remains usable while batches are
 disabled; after activation, newly submitted `chat-*` batches inherit current enablement. Existing armed waiters or
 render-only live jobs cannot be transferred into a batch.
+
+## Installed runtime (November 30, 2026)
+
+The two scheduled services enter through `~/.absbyai-edit-runtime/launch.py`. The driver reads
+`current.json` once, verifies the manifest and files, and launches from `releases/<full Git commit>/`.
+It does not follow `origin/main` during a tick. The driver and release are on each Mac's internal disk.
+Keep earlier releases. A running worker and its render and mirror helpers continue to use the release
+they started with, while ledger requests go to the active M2 coordinator.
+
+Queue policy, group holds, the PAUSE file, slot/core/drive settings, jobs, review approvals, work folders,
+and review copies still come from their existing live locations. The released config selects the
+executor binaries, models and flags. Project rules and job instructions are read live. The runner's
+prompt, validation code, render queue wrapper and review utilities are pinned to the release. Installed
+Python packages and the existing FFmpeg executables are Mac dependencies. Existing interactive editing
+continues through its original entry points.
+
+### Promote or roll back
+
+Use the existing queue agent's exact Python, currently
+`/Library/Developer/CommandLineTools/usr/bin/python3`, and the host's live project path for `$repo`.
+
+1. Record the existing `current.json` on both Macs and check the live ledger for eligible queued work
+   before lifting maintenance later. Create `~/.absbyai-edit-runtime/maintenance` on both Macs. This
+   temporarily holds new automatic starts while preserving the queue's existing controls and claims.
+2. From the clean release source, run `python3 -B scripts/edit-queue/release.py --project "$repo" stage COMMIT`
+   on each Mac. This checks that the exact commit is reachable from pushed main. Then run
+   `"$py" -B ~/.absbyai-edit-runtime/launch.py --project "$repo" promote COMMIT` on each Mac.
+   Compare `verify` output. Normal promotions do not reload the periodic dispatcher or its workers.
+3. On each Mac, request the real launcher check with
+   `"$py" -B ~/.absbyai-edit-runtime/launch.py --project "$repo" run canary request`.
+   Let the regular agent tick consume it. Verify four replies in `~/.absbyai-batch/canary-latest.json`
+   for this release. Run `... run batch preflight --check-only`, then `... run batch preflight` to save
+   a passing receipt. This does not enable any batches. Inspect the queue and remove only the temporary
+   maintenance markers once it is safe to allow the original settings to take effect.
+4. To roll back, promote the previous approved commit on both Macs while maintenance is in place.
+   Repeat the checks before lifting maintenance. The one-time migration from the mutable checkout uses
+   `switch_launchd.py` and keeps the original plists. If initial migration must be undone, restore
+   those plists while the dispatcher is idle and restore the prior preflight as appropriate. Do not
+   use the original `install.sh` to update a versioned installation.
+
+For a fresh background drive check use `... run batch drive-probe --launchd`. The agent records
+the request, release, interpreter, resolved path, mount identity, and exact operation and elapsed time
+if a probe stalls. It retries a failed required-folder check on the existing interval. An unmounted
+optional Expansion work folder does not fail the required checks. The review folder is required,
+even when it resolves to Expansion. No SSH-shell result substitutes for an agent result.

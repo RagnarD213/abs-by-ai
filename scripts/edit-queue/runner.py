@@ -22,7 +22,7 @@ eq.unshadow()
 q = eq.sibling("queue")
 asset = eq.sibling("asset_approval")
 QUEUE_PY = os.path.join(eq.HERE, "queue.py")
-FFMPEG = os.path.join(eq.ROOT, "Media", "video_edit", "bin", "ffmpeg")
+FFMPEG = eq.FFMPEG
 FFPROBE = os.path.join(eq.ROOT, "Media", "video_edit", "bin", "ffprobe")
 BUDGET_EXCEEDED_CODE = -10
 OUTER_TIMEOUT_CODE = -9
@@ -336,7 +336,7 @@ def validate_draft_delivery(workdir, work_packet, approval_packet):
 def _placeholder_stamp_errors(files):
     """A Phase-2 delivery must carry the current shared-gate PASS for the new row."""
     errors = []
-    skills = os.path.join(eq.ROOT, ".claude", "skills")
+    skills = os.path.join(eq.CODE_ROOT, ".claude", "skills")
     if skills not in sys.path:
         sys.path.insert(0, skills)
     try:

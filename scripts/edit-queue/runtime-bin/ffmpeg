@@ -1,0 +1,5 @@
+#!/bin/sh
+# Use this worker's render queue code with the existing host FFmpeg binary.
+set -eu
+real="$EDIT_QUEUE_PROJECT_ROOT/Media/video_edit/bin/ffmpeg.real"
+exec "$EDIT_QUEUE_PYTHON" -B "$EDIT_QUEUE_CODE_ROOT/.claude/skills/_shared/renderq/ffshim.py" "$real" "$@"

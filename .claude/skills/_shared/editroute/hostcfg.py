@@ -25,7 +25,9 @@ _cfg = [None, None]                                   # (mtime, parsed)
 
 
 def config_path():
-    return Path(os.environ.get("EDITROUTE_HOSTS") or HERE / "hosts.json")
+    project = os.environ.get("EDIT_QUEUE_PROJECT_ROOT")
+    default = Path(project) / ".claude/skills/_shared/editroute/hosts.json" if project else HERE / "hosts.json"
+    return Path(os.environ.get("EDITROUTE_HOSTS") or default)
 
 
 def load():

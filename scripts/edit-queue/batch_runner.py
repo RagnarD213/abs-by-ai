@@ -141,7 +141,7 @@ def review_link(info):
 
 def candidate_stamps(files):
     """Reuse the shared gate's exact-file/version check without adding editorial thresholds."""
-    sys.path.insert(0,str(Path(eq.ROOT)/'.claude/skills'))
+    sys.path.insert(0,str(Path(eq.CODE_ROOT)/'.claude/skills'))
     try:
         from _shared.deliver import gate
         for file in files:gate.require_stamp(file,quiet=True)
@@ -250,6 +250,14 @@ The final delivery must have every existing gate and self-check on the exact fil
 Exit 0 without a fresh outcome file is a failure. Do not invent a perceptual listen from silent checks.
 Full renders obey the existing budget. Stop exploration at the soft deadline. Preserve every unchanged approval.
 \nCOPIED BRIEF:\n{brief_text}'''
+        if eq.RELEASE:
+            instructions += (
+                f"\nQueue tools for this session are pinned at {eq.CODE_ROOT}. Use the absolute paths there "
+                "for editroute, editcap, renderq, the delivery gate, and review_server. Use the pinned "
+                "scripts/edit-queue/preamble.md for the schema. Read job information and current rules "
+                f"from {eq.ROOT}, and keep writing to the existing project and work folders. "
+                f"The pinned FFmpeg command is {eq.FFMPEG}.\n"
+            )
         marker_path=wd/'BATCH-OUTCOME.json'
         launch_state='frames_approved' if row.get('assets_approved') else 'ready'
         if not checkpoint.get('candidate'):

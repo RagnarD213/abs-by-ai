@@ -11,10 +11,14 @@ started from here (logging.handlers and concurrent.futures import it). Every scr
 import contextlib, datetime, fcntl, glob, importlib.util, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-CONFIG = os.environ.get("EDIT_QUEUE_CONFIG") or os.path.join(HERE, "config.json")   # env override: tests only
-SCOREBOARD = os.environ.get("EDIT_QUEUE_SCOREBOARD") or os.path.join(HERE, "scoreboard.json")
-PAUSE_FILE = os.environ.get("EDIT_QUEUE_PAUSE_FILE") or os.path.join(HERE, "PAUSE")
+CODE_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+ROOT = os.environ.get("EDIT_QUEUE_PROJECT_ROOT") or CODE_ROOT
+DATA = os.path.join(ROOT, "scripts", "edit-queue")
+RELEASE = os.environ.get("EDIT_QUEUE_RELEASE")
+FFMPEG = os.path.join(HERE, "runtime-bin", "ffmpeg") if RELEASE else os.path.join(ROOT, "Media", "video_edit", "bin", "ffmpeg")
+CONFIG = os.environ.get("EDIT_QUEUE_CONFIG") or os.path.join(DATA, "config.json")   # env override: tests only
+SCOREBOARD = os.environ.get("EDIT_QUEUE_SCOREBOARD") or os.path.join(DATA, "scoreboard.json")
+PAUSE_FILE = os.environ.get("EDIT_QUEUE_PAUSE_FILE") or os.path.join(DATA, "PAUSE")
 PREAMBLE = os.path.join(HERE, "preamble.md")
 REVIEWER_BRIEF = os.path.join(HERE, "reviewer-brief.md")
 BUDGET_NAME = "BUDGET.json"
@@ -38,11 +42,19 @@ def sibling(name):
 
 def load_config(path=None):
     with open(path or CONFIG) as f:
-        return json.load(f)
+        cfg = json.load(f)
+    if RELEASE and path is None:
+        with open(os.path.join(HERE, "config.json")) as f:
+            cfg["executors"] = json.load(f)["executors"]
+    return cfg
 
 
 def save_config(cfg, path=None):
     path = path or CONFIG
+    if RELEASE:
+        # A group pause edits live settings without replacing the site's executor configuration.
+        with open(path) as f:
+            cfg = dict(cfg, executors=json.load(f)["executors"])
     with open(path + ".tmp", "w") as f:
         json.dump(cfg, f, indent=2, ensure_ascii=False)
         f.write("\n")

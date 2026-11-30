@@ -39,48 +39,87 @@ def pending():
         result = root / 'result.json'
         if result.exists() and json.loads(result.read_text()).get('finished'):
             return False
+        if eq.RELEASE and req.get('release') != eq.RELEASE:
+            return False
         cfg = eq.load_config()
+        batch = eq.sibling('batch')
         doc = dict(id=req['id'], started=time.time(), pid=os.getpid(), parent=os.getppid(), rows=[],launcher_sha256=hashlib.sha256(Path(eq.__file__).read_bytes()).hexdigest(),executors_sha256=hashlib.sha256(json.dumps(cfg['executors'],sort_keys=True).encode()).hexdigest())
+        doc.update(host=batch.here(), release=eq.RELEASE, interpreter=sys.executable,
+                   context='launchd' if batch.launchd_context() else 'interactive')
         save(result, doc)
         for executor in ('claude', 'codex'):
             for role in ('editor', 'reviewer'):
-                token = 'CANARY_' + uuid.uuid4().hex
-                prompt = ('This is an authorized one-turn launcher readiness test for the '+role+
-                          ' role, not a video job. Use no tools and do no work. Reply with exactly: '+token)
-                command = eq.build_command(executor, cfg, str(root), 'review-canary' if role=='reviewer' else 'edit-canary')
-                reply = root / (executor+'-'+role+'-reply.txt')
-                if executor == 'claude':
-                    command[command.index('--output-format')+1] = 'json'
-                    command += ['--max-turns', '1']
-                else:
-                    command[-1:-1] = ['--output-last-message', str(reply)]
-                started = time.time()
+                ex = cfg['executors'][executor]
+                row = dict(executor=executor, role=role, model=ex.get('model'), effort=ex.get('effort'),
+                           host=doc['host'], release=eq.RELEASE, code=None, pid=None, passed=False)
+                started = time.monotonic()
                 try:
-                    run = subprocess.run(command, input=prompt, capture_output=True, text=True,
-                                         cwd=eq.ROOT, timeout=180)
-                    (root / (executor+'-'+role+'.log')).write_text(run.stdout+'\n'+run.stderr)
-                    if executor == 'claude':
-                        answer = json.loads(run.stdout).get('result', '')
-                        reply.write_text(answer)
-                    else:
-                        answer = reply.read_text() if reply.exists() else ''
-                    row = dict(executor=executor, role=role, code=run.returncode,
-                               passed=run.returncode==0 and answer.strip()==token,
-                               reply=str(reply), seconds=round(time.time()-started,2))
+                    run_one(root, cfg, row)
                 except Exception as exc:
-                    row = dict(executor=executor, role=role, passed=False, error=str(exc))
-                doc['rows'].append(row); save(result, doc)
+                    row['error'] = str(exc)
+                row['seconds'] = round(time.monotonic()-started, 2)
+                doc['rows'].append(row)
+                save(result, doc)
         doc.update(finished=time.time(), passed=all(row['passed'] for row in doc['rows']))
         save(result, doc)
         save(HOME / 'canary-latest.json', doc)
         print('Real session canary:', result, 'PASS' if doc['passed'] else 'FAIL', flush=True)
         return True
 
+
+def run_one(root, cfg, row):
+    executor,role=row['executor'],row['role']
+    valid,reason=eq.model_ok(executor,cfg)
+    if not valid:
+        raise RuntimeError(reason)
+    token = 'CANARY_' + uuid.uuid4().hex
+    prompt = ('This is a one-turn launcher readiness test for the '+role+
+              ' role. Use no tools. Reply with exactly: '+token)
+    command = eq.build_command(executor, cfg, str(root), 'review-canary' if role=='reviewer' else 'edit-canary')
+    row['binary'] = command[0]
+    reply = root / (executor+'-'+role+'-reply.txt')
+    log = root / (executor+'-'+role+'.log')
+    if executor == 'claude':
+        command[command.index('--output-format')+1] = 'json'
+        command += ['--max-turns', '1', '--tools', '']
+    else:
+        command[-1:-1] = ['--output-last-message', str(reply)]
+    # Use only the logged-in subscription paths. Do not permit inherited API credentials or provider overrides.
+    env = {k:v for k,v in os.environ.items() if k not in (
+        'OPENAI_API_KEY','ANTHROPIC_API_KEY','ANTHROPIC_AUTH_TOKEN','OPENAI_BASE_URL','ANTHROPIC_BASE_URL',
+        'CLAUDE_CODE_USE_BEDROCK','CLAUDE_CODE_USE_VERTEX','CLAUDE_CODE_USE_FOUNDRY')}
+    with log.open('w') as output:
+        with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=output, stderr=subprocess.PIPE,
+                              cwd=eq.ROOT, env=env, text=True, start_new_session=True) as proc:
+            row['pid']=proc.pid
+            try:
+                _,err=proc.communicate(prompt,timeout=180)
+            except subprocess.TimeoutExpired:
+                import signal
+                os.killpg(proc.pid,signal.SIGKILL)
+                _,err=proc.communicate()
+                row['error']='session timed out'
+            row['code']=proc.returncode
+    try:
+        if executor == 'claude':
+            response=json.loads(log.read_text())
+            answer=response.get('result','')
+            # Session logs include the provider's resolved model for aliases such as opus.
+            row['actual_models']=list(response.get('modelUsage',{}))
+            reply.write_text(answer)
+        else:
+            answer=reply.read_text() if reply.exists() else ''
+        row.update(passed=row['code']==0 and answer.strip()==token, reply=str(reply))
+    finally:
+        with log.open('a') as output:
+            output.write('\n'+err)
+
+
 if __name__ == '__main__':
     HOME.mkdir(parents=True, exist_ok=True)
     if len(sys.argv)>1 and sys.argv[1]=='request':
         ident = time.strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:6]
-        save(HOME / 'canary-request.json', dict(id=ident, requested=time.time()))
+        save(HOME / 'canary-request.json', dict(id=ident, requested=time.time(), release=eq.RELEASE))
         print(ident)
     else:
-        pending()
+        sys.exit('Use canary.py request, then let the background dispatcher consume it.')

@@ -270,7 +270,7 @@ def decide(data, cfg, facts, scoreboard):
 # guesses). Unattended launches are routed as their own class, QUEUE, which hosts.json sends to the M2 first.
 
 ROUTER = os.environ.get("EDIT_QUEUE_ROUTER") or os.path.join(
-    eq.ROOT, ".claude", "skills", "_shared", "editroute", "editroute.py")
+    eq.CODE_ROOT, ".claude", "skills", "_shared", "editroute", "editroute.py")
 
 
 def this_mac():
@@ -439,15 +439,21 @@ def report(d, dry):
 
 
 def tick(dry_run=False, verbose=False):
-    if not dry_run and eq.sibling("canary").pending():
+    batch = eq.sibling("batch")
+    if not dry_run and (not eq.RELEASE or batch.launchd_context()) and eq.sibling("canary").pending():
         return {"canary": True}
     if not dry_run and not os.environ.get("EDIT_QUEUE_DIR"):
-        eq.sibling("batch").tick()
+        batch.tick()
     cfg, data = eq.load_config(), q.load()
     d = decide(data, cfg, gather(cfg, data), eq.scoreboard_load())
     batch_control = eq.sibling("batch").read(eq.sibling("batch").HOME/"snapshot.json",{}).get("control",{}) if not os.environ.get("EDIT_QUEUE_DIR") else {}
     if batch_control.get("stopped") and not batch_control.get("enabled"):
         d["launches"] = []; d["stops"].append("batch.py stop: new starts disabled")
+    if eq.RELEASE and not dry_run:
+        start_block=batch.read(batch.HOME/"start-block.json", {}).get("start_block")
+        if batch.maintenance() or start_block or not batch.launchd_context():
+            d["launches"] = []
+            d["stops"].append(start_block or "background release maintenance or unavailable launchd context")
     route_launches(d, dry_run)                # two Macs: only what the router gives to this Mac
     print(report(d, dry_run))
     if verbose:

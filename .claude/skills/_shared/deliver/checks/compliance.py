@@ -36,7 +36,7 @@ def _asset_module():
 
 
 def _approval_roots(root):
-    path = os.path.join(root, "scripts", "edit-queue", "config.json")
+    path = os.path.join(C.REPO, "scripts", "edit-queue", "config.json")
     with open(path) as fh:
         cfg = json.load(fh)
     roots = []

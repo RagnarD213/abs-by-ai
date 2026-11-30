@@ -19,11 +19,11 @@ import uuid
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eq_common as eq
 eq.unshadow()
-sys.path.insert(0, str(Path(eq.ROOT)/'.claude/skills/_shared/editroute'))
+sys.path.insert(0, str(Path(eq.CODE_ROOT)/'.claude/skills/_shared/editroute'))
 import hostcfg
 
 HOME = Path(os.environ.get('EDIT_BATCH_HOME') or Path.home()/'.absbyai-batch')
-SHARED = Path(eq.ROOT)/'.claude/skills/_shared'
+SHARED = Path(eq.CODE_ROOT)/'.claude/skills/_shared'
 # Only what the scheduler and its workers execute or read at run time (2026-11-18): the edit desk, tests,
 # docs, fixtures and snapshots no longer stop starts, so another session's unsaved edits there are harmless.
 SOURCE_ROOTS = ['.claude/skills/_shared/'+n for n in ('editroute','editcap','renderq')] + ['scripts/edit-queue']
@@ -78,6 +78,12 @@ def here():
 def remote(host, args, payload=None, timeout=25):
     hc = hostcfg.host(host)
     command = 'cd '+shlex.quote(hc['repo'])+' && python3 -B scripts/edit-queue/batch.py '+shlex.join(args)
+    if eq.RELEASE:
+        # Ledger RPCs follow the coordinator's active implementation. Existing workers keep their local
+        # runner and helpers pinned; the coordinator still validates the old workers' claim tokens.
+        command = ('"$HOME/.absbyai-edit-runtime/launch.py"')
+        command = (shlex.quote(sys.executable)+' -B '+command+
+                   ' --project '+shlex.quote(hc['repo'])+' run batch '+shlex.join(args))
     run = subprocess.run(['ssh','-oBatchMode=yes','-oConnectTimeout=3',hc.get('ssh',host),command],
                          input=json.dumps(payload) if payload is not None else None,
                          capture_output=True, text=True, timeout=timeout)
@@ -352,7 +358,7 @@ def scheduler_file(name):
     return True
 
 
-def fingerprints(fresh_probe=False):
+def checkout_source():
     """Bind installed source bytes to pushed Git objects, not the shared checkout's dirty HEAD."""
     files=subprocess.check_output(['git','ls-tree','-rz','origin/main','--',*SOURCE_ROOTS],cwd=eq.ROOT)
     hashes={};dirty=[]
@@ -366,13 +372,31 @@ def fingerprints(fresh_probe=False):
         gitsha=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
         if gitsha!=blob:dirty.append(name)
         hashes[name]=hashlib.sha256(data).hexdigest()
-    canary=read(HOME/'canary-latest.json',{})
     digest=hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest()
+    commit=subprocess.check_output(['git','rev-parse','origin/main'],cwd=eq.ROOT,text=True).strip()
+    return hashes, dirty, digest, commit
+
+
+def fingerprints(fresh_probe=False):
+    if eq.RELEASE:
+        release=eq.sibling('release')
+        digest=os.environ['EDIT_QUEUE_MANIFEST_SHA256']
+        commit=eq.RELEASE
+        hashes,dirty=release.inspect(Path(eq.CODE_ROOT),dict(commit=commit,manifest_sha256=digest))
+    else:
+        hashes,dirty,digest,commit=checkout_source()
+    canary=read(HOME/'canary-latest.json',{})
     launcher_ok=(canary.get('launcher_sha256')==hashlib.sha256(Path(eq.__file__).read_bytes()).hexdigest() and canary.get('executors_sha256')==hashlib.sha256(json.dumps(eq.load_config()['executors'],sort_keys=True).encode()).hexdigest())
+    if eq.RELEASE:
+        launcher_ok=(launcher_ok and canary.get('release')==eq.RELEASE and
+                     canary.get('context')=='launchd' and canary.get('host')==here() and
+                     canary.get('interpreter')==sys.executable and canary.get('passed') and
+                     {(r.get('executor'),r.get('role')) for r in canary.get('rows',[]) if r.get('passed')}==
+                     {(executor,role) for executor in EDITOR_NAMES for role in ('editor','reviewer')})
     request_id=request_launchd_probe() if fresh_probe else None
     return dict(host=here(),launcher_ok=launcher_ok,hashes=hashes,digest=digest,dirty=dirty,canary=canary,
                 drive_probe=launchd_probe_status(request_id=request_id),
-                commit=subprocess.check_output(['git','rev-parse','origin/main'],cwd=eq.ROOT,text=True).strip())
+                commit=commit, installed=bool(eq.RELEASE))
 
 
 # ---- Background file access (2026-11-18). The launchd Python, not a chat's shell, must be able to use the
@@ -404,45 +428,79 @@ def probe_folders():
             ('Expansion work folder',Path('/Volumes/Expansion/_edit_work'),False,True)]
 
 
-def drive_probe(folders=None, host=None):
+def drive_probe(folders=None, host=None, emit=None):
     """Create, write, rename and delete inside each folder exactly as a worker would. Runs only inside the
     deadline-bounded child (run_probe_with_deadline); nothing outside it touches the drives."""
     results=[];box_name=PROBE_DIR+'-'+(host or here())
+
+    def progress(row, operation):
+        now=time.monotonic()
+        operations=row.setdefault('operations',[])
+        if operations:
+            previous=operations[-1]
+            previous['seconds']=round(now-previous.pop('started'),3)
+        operations.append(dict(name=operation,started=now))
+        if emit:
+            emit(dict(progress=dict(row, operation=operation)))
+
+    def finish(row):
+        if row.get('operations'):
+            last=row['operations'][-1]
+            last['seconds']=round(time.monotonic()-last.pop('started'),3)
+        results.append(row)
+        if emit:
+            emit(dict(result=row))
     for label,folder,required,create_root in (probe_folders() if folders is None else folders):
         r=dict(label=label,path=str(folder),required=required,steps=[])
+        operation='resolve path';progress(r,operation)
+        box=None
         try:
             real=Path(os.path.realpath(folder));r['resolved']=str(real)
+            expected=folder
+            if label=='Videos to Review' and folder.is_symlink():
+                expected=Path(os.path.abspath(folder.parent/os.readlink(folder)))
+            r['expected_resolved']=str(expected)
+            if eq.RELEASE and real!=expected:
+                raise ValueError('resolved to '+str(real)+'; expected '+str(expected))
+            operation='check mount';progress(r,operation)
             vol=volume_root(real)
             if vol and not os.path.ismount(vol):
                 # A leftover folder at an unmounted /Volumes path is the internal disk, never the drive.
-                r.update(passed=False,skipped=True,mounted=False,error='drive not mounted ('+vol+')');results.append(r);continue
+                r.update(passed=False,skipped=True,mounted=False,error='drive not mounted ('+vol+')');finish(r);continue
             r['mounted']=True
             if vol:
                 st=os.stat(vol);r['volume']=dict(dev=st.st_dev,ino=st.st_ino)
+            operation='create';progress(r,operation)
             if not real.is_dir() and create_root:real.mkdir(parents=True,exist_ok=True)
             if not real.is_dir():
-                r.update(passed=False,error='folder missing');results.append(r);continue
+                r.update(passed=False,error='folder missing');finish(r);continue
             box=real/box_name
             if box.is_symlink():raise RuntimeError('probe folder '+box_name+' is a link; refusing to use it')
-            leftovers=[str(box/n) for n in PROBE_FILES if (box/n).exists()] if box.is_dir() else []
+            operation='clean previous probe';progress(r,operation)
+            leftovers=[str(box/n) for n in PROBE_FILES if os.path.lexists(box/n)] if box.is_dir() else []
             for x in leftovers:Path(x).unlink()
             if leftovers:r['cleared_leftovers']=leftovers
+            operation='create';progress(r,operation)
             box.mkdir(exist_ok=True);r['steps'].append('create')
             f=box/PROBE_FILES[0]
-            with f.open('w') as h:h.write('absbyai batch probe\n');h.flush();os.fsync(h.fileno())
+            operation='write';progress(r,operation)
+            with f.open('x') as h:h.write('absbyai batch probe\n');h.flush();os.fsync(h.fileno())
             r['steps'].append('write')
+            operation='rename';progress(r,operation)
             moved=box/PROBE_FILES[1];os.replace(f,moved);r['steps'].append('rename')
+            operation='read back';progress(r,operation)
             ok=moved.read_text()=='absbyai batch probe\n'
+            operation='delete';progress(r,operation)
             moved.unlink();box.rmdir();r['steps'].append('delete')
             r['passed']=ok
             if not ok:r['error']='read back differs'
         except Exception as exc:
-            # Stable text: the folder is named by its label, never a probe file name.
-            r.update(passed=False,error=type(exc).__name__+': '+(getattr(exc,'strerror',None) or str(exc)))
-            box=Path(r.get('resolved',folder))/box_name
-            try:r['leftovers']=[str(box/n) for n in PROBE_FILES if (box/n).exists()]
-            except OSError:r['leftovers']=['unreadable: '+str(box)]
-        results.append(r)
+            r.update(passed=False,operation=operation,
+                     error=operation+': '+type(exc).__name__+': '+(getattr(exc,'strerror',None) or str(exc)))
+            if box is not None and operation not in ('resolve path','check mount'):
+                # Leave known names for the next probe if this volume is inaccessible.
+                r['cleanup_scope']=[str(box/n) for n in PROBE_FILES]
+        finish(r)
     return results
 
 
@@ -458,34 +516,75 @@ def process_executable(pid=None):
 
 
 def run_probe_with_deadline():
-    """The probe runs in a child of this same interpreter (same launchd responsibility), with a deadline,
-    so a hung share can never stall the tick."""
-    proc=subprocess.Popen([sys.executable,'-B',str(Path(__file__).resolve()),'_probe-worker',here()],stdin=subprocess.DEVNULL,
-                          stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
-    try:
-        out,err=proc.communicate(timeout=PROBE_TIMEOUT_S)
-        return json.loads(out),None
-    except subprocess.TimeoutExpired:
-        proc.kill()
-        try:proc.communicate(timeout=5)
-        except subprocess.TimeoutExpired:pass
-        return None,'file-access check timed out after '+str(PROBE_TIMEOUT_S)+' s (a drive or share is hung)'
-    except ValueError:
-        return None,'file-access check crashed: '+(err or '')[-300:]
+    """Retain the completed folders and the exact in-flight operation if a filesystem call hangs."""
+    HOME.mkdir(parents=True,exist_ok=True)
+    with (HOME/'probe.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            return [],'previous file-access check is still running'
+        # The child inherits the lock. If a wedged filesystem keeps it alive after SIGKILL, a later
+        # tick must not touch its files or open another worker on the same volume.
+        proc=subprocess.Popen([sys.executable,'-B',str(Path(__file__).resolve()),'_probe-worker',here()],
+                              stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                              start_new_session=True,pass_fds=(lock.fileno(),))
+        error=None
+        try:
+            out,err=proc.communicate(timeout=PROBE_TIMEOUT_S)
+            if proc.returncode:
+                error='file-access check crashed: '+err.decode(errors='replace')[-300:]
+        except subprocess.TimeoutExpired as exc:
+            out=exc.output or b''
+            error='file-access check timed out after '+str(PROBE_TIMEOUT_S)+' s'
+            proc.kill()
+            try:
+                out,_=proc.communicate(timeout=1)
+            except subprocess.TimeoutExpired:
+                proc.stdout.close()
+                proc.stderr.close()
+    results=[]
+    active=None
+    for line in out.splitlines():
+        try:
+            event=json.loads(line)
+        except ValueError:
+            continue
+        if 'result' in event:
+            results.append(event['result'])
+            active=None
+        elif 'progress' in event:
+            active=event['progress']
+    if error and active:
+        last=active['operations'][-1]
+        last['seconds']=round(time.monotonic()-last.pop('started'),3)
+        last['timed_out']=True
+        active.update(passed=False,error=active['operation']+': '+error)
+        results.append(active)
+        error=None
+    return results,error
+
+
+def probe_response_path(request_id):
+    return HOME/'drive-probe-responses'/(checked_name(request_id)+'.json')
 
 
 def record_probe(context=None, request=None, deadline=True):
     context=context or ('launchd' if launchd_context() else 'interactive')
+    started=time.time()
     if deadline:folders,error=run_probe_with_deadline()
     else:folders,error=drive_probe(),None
-    if error:folders=[dict(label='all folders',passed=False,required=True,error=error)]
+    if error:folders.append(dict(label='all folders',passed=False,required=True,error=error))
     previous=read(HOME/('drive-probe-'+context+'.json'),{})
     required=[f for f in folders if f.get('label') in REQUIRED_PROBE_LABELS or f.get('required')]
-    doc=dict(at=time.time(),host=here(),context=context,interpreter=sys.executable,
+    expected={label for label,_,required,_ in probe_folders() if required}
+    doc=dict(at=time.time(),started=started,host=here(),context=context,release=eq.RELEASE,interpreter=sys.executable,
              real_interpreter=os.path.realpath(sys.executable),process=process_executable(),pid=os.getpid(),
              # The last answered request survives timed checks, so an answered request is never re-run.
              request=(request or {}).get('id') or previous.get('request'),answered_now=bool(request),
-             passed=bool(required) and all(f['passed'] for f in required),folders=folders)
+             passed=expected.issubset({f['label'] for f in required}) and all(f['passed'] for f in required),
+             requested_at=(request or {}).get('at'),folders=folders)
+    if request:
+        write(probe_response_path(request['id']),doc)
     write(HOME/('drive-probe-'+context+'.json'),doc)
     return doc
 
@@ -496,7 +595,7 @@ def maybe_probe():
     last=read(HOME/'drive-probe-launchd.json',{});request=read(HOME/'drive-probe-request.json',{})
     age=time.time()-last.get('at',0)
     pending=request.get('id') and request.get('id')!=last.get('request')
-    if pending or age>PROBE_EVERY_S or (not last.get('passed') and age>300):
+    if pending or last.get('release')!=eq.RELEASE or age>PROBE_EVERY_S or (not last.get('passed') and age>300):
         return record_probe('launchd',request if pending else None)
     return None
 
@@ -505,39 +604,59 @@ def launchd_probe_status(now=None, request_id=None):
     """OK only for a fresh launchd record (answering the request, when given) in which every required folder was
     really created, written, renamed and deleted on a mounted volume. Reads the saved record only: no drive or
     share is touched here, so a hung mount cannot stall a tick."""
-    now=now or time.time();doc=read(HOME/'drive-probe-launchd.json',{})
+    now=now or time.time()
+    doc=read(probe_response_path(request_id),{}) if request_id and eq.RELEASE else read(HOME/'drive-probe-launchd.json',{})
+    if request_id and eq.RELEASE and (doc.get('request')!=request_id or not doc.get('answered_now') or
+                                    not 0 < (doc.get('requested_at') or 0) <= (doc.get('started') or 0) <= (doc.get('at') or 0)):
+        return dict(ok=False,problem='the background agent did not answer a fresh file-access check')
     if not doc:return dict(ok=False,problem='no background file-access check has run yet on this Mac')
     seen={f.get('label'):f for f in doc.get('folders',[])};problems=[]
     if 'all folders' in seen:problems.append('all folders ('+seen['all folders'].get('error','failed')+')')
     labels=list(REQUIRED_PROBE_LABELS) if not os.environ.get('EDIT_BATCH_PROBE_FOLDERS') else [
         f['label'] for f in json.loads(os.environ['EDIT_BATCH_PROBE_FOLDERS']) if f.get('required',True)]
+    paths={label:str(path) for label,path,_,_ in probe_folders()}
     for label in labels:
         f=seen.get(label)
         if 'all folders' in seen:break
         if not f:problems.append(label+' (not checked by the background agent)')
         elif not f.get('passed'):problems.append(label+' ('+f.get('error','failed')+')')
-        elif f.get('steps')!=['create','write','rename','delete'] or not f.get('resolved') or f.get('mounted') is False:
+        elif (f.get('steps')!=['create','write','rename','delete'] or not f.get('resolved') or
+              f.get('mounted') is False or (eq.RELEASE and (
+                  f.get('path')!=paths[label] or f.get('expected_resolved')!=f['resolved'] or not Path(f['resolved']).is_absolute() or
+                  (label!='Videos to Review' and f['resolved']!=paths[label]) or
+                  f.get('mounted') is not True or (volume_root(f['resolved']) and not f.get('volume'))))):
             problems.append(label+' (not fully tested)')
-    if problems:problem='the background agent cannot use: '+'; '.join(problems)
+    if eq.RELEASE and (doc.get('release')!=eq.RELEASE or doc.get('context')!='launchd' or
+                       doc.get('host')!=here() or doc.get('interpreter')!=sys.executable):
+        problem='background file-access check does not match this Mac, release and service interpreter'
+    elif problems:problem='the background agent cannot use: '+'; '.join(problems)
+    elif eq.RELEASE and (not doc.get('passed') or len(seen)!=len(doc.get('folders',[]))):
+        problem='background file-access check is incomplete'
     elif request_id and doc.get('request')!=request_id:problem='the background agent did not answer a fresh file-access check'
     elif now-doc.get('at',0)>PROBE_MAX_AGE_S:problem='the background file-access check is older than six hours'
     else:problem=None
     return dict(ok=not problem,problem=problem,at=doc.get('at'),interpreter=doc.get('interpreter'),
-                real_interpreter=doc.get('real_interpreter'),process=doc.get('process'))
+                real_interpreter=doc.get('real_interpreter'),process=doc.get('process'),request=doc.get('request'))
 
 
 def request_launchd_probe(wait_s=PROBE_ANSWER_S):
     """Ask this Mac's own launchd agent for a fresh check, then wait for its answer. Returns the request id."""
-    request=dict(id=uuid.uuid4().hex,at=time.time());write(HOME/'drive-probe-request.json',request)
-    kick()
-    deadline=request['at']+wait_s
-    while time.time()<deadline:
-        if read(HOME/'drive-probe-launchd.json',{}).get('request')==request['id']:break
-        time.sleep(2)
-    return request['id']
+    HOME.mkdir(parents=True,exist_ok=True)
+    with (HOME/'probe-request.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        request=dict(id=uuid.uuid4().hex,at=time.time())
+        write(HOME/'drive-probe-request.json',request)
+        kick()
+        deadline=time.monotonic()+wait_s
+        while time.monotonic()<deadline:
+            answer=probe_response_path(request['id']) if eq.RELEASE else HOME/'drive-probe-launchd.json'
+            if read(answer,{}).get('request')==request['id']:
+                break
+            time.sleep(2)
+        return request['id']
 
 
-def preflight():
+def preflight(save=True):
     # Both Macs answer their fresh file-access request at the same time, so a busy Mac cannot double the wait.
     import concurrent.futures
     other='m2' if here()=='m6' else 'm6'
@@ -547,14 +666,17 @@ def preflight():
         remote_fp=pending.result()
     problems=[]
     for fp in (local,remote_fp):
-        if fp['dirty']:problems.append(fp['host']+' source differs from pushed main: '+', '.join(fp['dirty']))
+        if fp['dirty']:problems.append(fp['host']+' '+source_problem(fp))
         probe=fp.get('drive_probe') or {}
         if not probe.get('ok'):problems.append(fp['host']+' '+(probe.get('problem') or 'background file-access check missing'))
         if not fp['launcher_ok'] or not fp['canary'].get('passed') or len(fp['canary'].get('rows',[]))!=4:problems.append(fp['host']+' real-session canary incomplete')
-    if local['hashes']!=remote_fp['hashes']:problems.append('scheduler hashes differ between Macs')
+    if local['hashes']!=remote_fp['hashes'] or (
+            (local.get('installed') or remote_fp.get('installed')) and local['commit']!=remote_fp['commit']):
+        problems.append('scheduler release differs between Macs')
     proof=dict(passed=not problems,at=time.time(),digest=local['digest'],problems=problems,
                hosts={f['host']:dict(commit=f['commit'],canary=f['canary'].get('id'),drive_probe=f.get('drive_probe')) for f in (local,remote_fp)})
-    rpc('preflight',proof=proof);return proof
+    if save:rpc('preflight',proof=proof)
+    return proof
 
 
 def identity(pid):
@@ -942,6 +1064,15 @@ def worker_spawn_fields(proc, via_ssh):
     return {prefix+'pid':proc.pid,prefix+'birth':identity(proc.pid)}
 
 
+def source_problem(fp):
+    label='installed release failed verification' if fp.get('installed') else 'installed source differs from pushed main'
+    return label+': '+', '.join(fp['dirty'])
+
+
+def maintenance():
+    return bool(eq.RELEASE and (eq.sibling('release').BASE/'maintenance').exists())
+
+
 def tick():
     HOME.mkdir(parents=True,exist_ok=True)
     with (HOME/'tick.lock').open('a') as lock:
@@ -954,7 +1085,10 @@ def tick():
             fp=fingerprints()
             def gate(control):
                 probe=launchd_probe_status()
-                if fp['dirty']:return 'installed source differs from pushed main: '+', '.join(fp['dirty'])
+                if fp['dirty']:return source_problem(fp)
+                if maintenance():return 'release maintenance is holding new starts'
+                if eq.RELEASE and not launchd_context():return 'new starts require the background service'
+                if eq.RELEASE and not fp['launcher_ok']:return 'this release needs successful background launcher checks'
                 if control.get('enabled') and fp['digest']!=control.get('preflight',{}).get('digest'):return 'scheduler changed since preflight'
                 return None if probe['ok'] else probe['problem']
             # This Mac's own start gate travels with its observation, so the other Mac's report and receipts know it.
@@ -968,6 +1102,7 @@ def tick():
                     cap=subprocess.run([sys.executable,str(SHARED/'editcap/editcap.py'),'status','--json'],capture_output=True,text=True,timeout=30)
                     if cap.returncode:raise RuntimeError('editcap status unavailable: '+cap.stderr[-300:])
                     ec=json.loads(cap.stdout)
+                    if maintenance():break
                     owned=rpc('claim',host=here(),digest=fp['digest'],occupied=ec['in_use'],slots=ec['cap'])
                     if not owned:break
                     snap=rpc('snapshot');save_snapshot(snap)
@@ -1076,7 +1211,7 @@ def receipt(name):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);sub=ap.add_subparsers(dest='cmd',required=True)
-    sub.add_parser('_rpc');p=sub.add_parser('_probe-worker');p.add_argument('host');sub.add_parser('preflight');sub.add_parser('tick');sub.add_parser('stop');sub.add_parser('status')
+    sub.add_parser('_rpc');p=sub.add_parser('_probe-worker');p.add_argument('host');p=sub.add_parser('preflight');p.add_argument('--check-only',action='store_true');sub.add_parser('tick');sub.add_parser('stop');sub.add_parser('status')
     p=sub.add_parser('fingerprints');p.add_argument('--fresh-probe',action='store_true')
     p=sub.add_parser('drive-probe',help='check background file access; --launchd asks this Mac\'s agent and waits')
     p.add_argument('--launchd',action='store_true')
@@ -1096,20 +1231,21 @@ def main():
     if args.cmd=='_rpc':result=handle(json.load(sys.stdin))
     elif args.cmd=='fingerprints':result=fingerprints(fresh_probe=args.fresh_probe)
     elif args.cmd=='_probe-worker':
-        print(json.dumps(drive_probe(host=args.host)));return 0
+        drive_probe(host=args.host,emit=lambda event:print(json.dumps(event),flush=True));return 0
     elif args.cmd=='drive-probe':
         if args.launchd:
             request_id=request_launchd_probe()
             status=launchd_probe_status(request_id=request_id)
-            answered=read(HOME/'drive-probe-launchd.json',{}).get('request')==request_id
-            result=dict(answered=answered,record=read(HOME/'drive-probe-launchd.json',{}),status=status)
+            record=read(probe_response_path(request_id),{}) if eq.RELEASE else read(HOME/'drive-probe-launchd.json',{})
+            answered=record.get('request')==request_id
+            result=dict(answered=answered,record=record,status=status)
             print(json.dumps(result,indent=2))
             print(('PASS' if result['status']['ok'] else 'FAIL')+' '+here()+' background agent: '+(result['status']['problem'] or 'every folder: create, write, rename, delete')
                   +('' if answered else ' (agent did not answer within '+str(PROBE_ANSWER_S)+' s; shown result is the last saved one)'))
             return 0 if result['status']['ok'] and answered else 2
         result=record_probe('interactive')
     elif args.cmd in ('hold','unhold'):result=rpc(args.cmd,batch=args.batch,key=args.key,reason=getattr(args,'reason',None),by='Dan')
-    elif args.cmd=='preflight':result=preflight()
+    elif args.cmd=='preflight':result=preflight(save=not args.check_only)
     elif args.cmd=='tick':result=tick()
     elif args.cmd=='enqueue':result=enqueue(args.batch,args.manifest)
     elif args.cmd=='enqueue-chat':
@@ -1135,5 +1271,9 @@ def main():
     print(json.dumps(result,indent=2));return 0
 
 if __name__=='__main__':
+    if not eq.RELEASE and eq.sibling('release').BOOTSTRAP.is_file() and (eq.sibling('release').BASE/'current.json').is_file():
+        driver=eq.sibling('release').BOOTSTRAP
+        python='/Library/Developer/CommandLineTools/usr/bin/python3'
+        os.execv(python,[python,'-B',str(driver),'--project',eq.ROOT,'run','batch',*sys.argv[1:]])
     try:sys.exit(main())
     except Exception as exc:print(str(exc),file=sys.stderr);sys.exit(1)

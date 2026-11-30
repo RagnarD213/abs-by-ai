@@ -79,7 +79,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SHARED = HERE.parent
-REPO = SHARED.parents[2]
+REPO = Path(os.environ.get("EDIT_QUEUE_PROJECT_ROOT") or SHARED.parents[2])
 # /tmp, not the home folder: Codex's workspace-write sandbox (the overnight queue's default) may write /tmp but not
 # ~ (tested 2026-10-20). Every session must use the same folder or the line splits in two.
 DIR = Path(os.environ.get("GATE_DIR") or "/tmp/absbyai-renderq")
@@ -107,7 +107,7 @@ QUICK_S = 20.0                          # heavy ffmpeg work on media this short 
 QUICK_FRAMES = 600                      # ... or this few frames
 QUICK_CLIP_S = 15.0                     # clipcheck.py on a clip this short is QUICK
 QUICK_HF_S = 10.0                       # a HyperFrames graphic this short is QUICK
-DRIVES_FILE = HERE / "drives.json"      # measured per-drive caps (drivebench.py --save)
+DRIVES_FILE = REPO / ".claude/skills/_shared/renderq/drives.json"      # measured per-drive caps (drivebench.py --save)
 DRIVE_CAP_DEFAULT = 2                   # a drive drives.json does not know yet
 SCRATCH = Path(os.environ.get("GATE_SCRATCH") or "/tmp/absbyai-scratch")   # internal SSD; Codex can write /tmp
 SCRATCH_RESERVE_GB = 50.0               # the internal SSD keeps this much free (macOS swap grows into it)

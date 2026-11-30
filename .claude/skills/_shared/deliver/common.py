@@ -20,11 +20,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # With three it resolved to <repo>/.claude, which made `_shared/audio/require_stamp.py`
 # unimportable (audio:stamp read NOT MEASURED on every run) and quietly sent ffmpeg resolution
 # past the repo's own build to the Extreme SSD's -- working by luck on this Mac and nowhere else.
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+CODE_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+REPO = os.environ.get("EDIT_QUEUE_PROJECT_ROOT") or CODE_ROOT
 
 
 def _find(tool):
     """ffmpeg/ffprobe, in preference order: the repo's own build, the SSD's, then $PATH."""
+    pinned = os.environ.get("EDIT_QUEUE_CODE_ROOT")
+    if tool == "ffmpeg" and pinned:
+        return os.path.join(pinned, "scripts/edit-queue/runtime-bin/ffmpeg")
     for p in (os.path.join(REPO, "Media/video_edit/bin", tool),
               f"/Volumes/Extreme/_edit_work/bin/{tool}",
               shutil.which(tool) or ""):

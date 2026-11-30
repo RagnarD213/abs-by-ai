@@ -42,10 +42,12 @@ def main():
     with (base/(str(port)+'.mirror.lock')).open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX);preflight(port,dest,job,source)
         if len(sys.argv)==5:return
-        stage=Path(sys.argv[5]);server=sys.argv[6]
+        stage=Path(sys.argv[5])
+        pinned=os.environ.get('EDIT_QUEUE_CODE_ROOT')
+        server=str(Path(pinned)/'.claude/skills/_shared/review_server.py') if pinned else sys.argv[6]
         dest.mkdir(parents=True,exist_ok=True)
         subprocess.run(['rsync','-a',str(stage)+'/',str(dest)+'/'],check=True)
         (dest/'.mirror-owner.json').write_text(json.dumps(dict(job=job,source=source)))
-        subprocess.run(['python3',server,str(port),str(dest)],env=dict(os.environ,ABS_REVIEW_NO_MIRROR='1'),check=True)
+        subprocess.run([sys.executable,server,str(port),str(dest)],env=dict(os.environ,ABS_REVIEW_NO_MIRROR='1'),check=True)
 
 if __name__=='__main__':main()

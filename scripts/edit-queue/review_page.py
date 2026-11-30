@@ -18,7 +18,7 @@ eq.unshadow()
 q = eq.sibling("queue")
 asset = eq.sibling("asset_approval")
 PORT = int(os.environ.get("EDIT_QUEUE_PORT", "8830"))
-SNAPSHOT = os.environ.get("EDIT_QUEUE_SNAPSHOT") or os.path.join(eq.HERE, "review-snapshot.html")
+SNAPSHOT = os.environ.get("EDIT_QUEUE_SNAPSHOT") or os.path.join(eq.DATA, "review-snapshot.html")
 SYSTEMIC = ["", "audio", "framing", "colour", "captions", "graphics", "cut/pacing"]
 E = html.escape
 

@@ -42,7 +42,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SHARED = HERE.parent
-REPO = SHARED.parents[2]
+REPO = Path(os.environ.get("EDIT_QUEUE_PROJECT_ROOT") or SHARED.parents[2])
 # /tmp, like renderq: Codex's workspace-write sandbox can write /tmp but not ~. All sessions must share one folder.
 DIR = Path(os.environ.get("EDITCAP_DIR") or "/tmp/absbyai-editcap")
 

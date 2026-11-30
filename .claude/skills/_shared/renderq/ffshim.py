@@ -7,5 +7,7 @@ real, args = sys.argv[1], sys.argv[2:]
 try:
     import renderq
 except Exception:
+    if os.environ.get("EDIT_QUEUE_RELEASE"):
+        raise
     os.execv(real, [real] + args)
 renderq.ffmpeg_main(real, args)

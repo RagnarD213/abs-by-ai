@@ -433,7 +433,7 @@ class Runner(unittest.TestCase):
         cx = eq.build_command("codex", CFG, "/w/AV-01")
         self.assertIn('approval_policy="never"', cx); self.assertEqual(cx[-1], "-"); self.assertIn("/w/AV-01", cx)
         # Dan, 2026-09-17: edits run Sol / high; the queue's own review sessions use review_effort
-        self.assertIn("gpt-6.1-sol", cx); self.assertIn('model_reasoning_effort="high"', cx)
+        self.assertIn("gpt-6.2-sol", cx); self.assertIn('model_reasoning_effort="high"', cx)
         if eq.resolve_binary("claude", CFG):
             cl = eq.build_command("claude", CFG, "/w/AV-01", "review-1")
             self.assertIn("-p", cl); self.assertIn("bypassPermissions", cl); self.assertIn("--strict-mcp-config", cl)

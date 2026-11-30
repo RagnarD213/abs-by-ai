@@ -121,7 +121,7 @@
         "~/.config/rclone",
         "~/.cache"
       ],
-      "model": "gpt-6.1-sol",
+      "model": "gpt-6.2-sol",
       "effort": "high",
       "_models": "Dan, 2026-09-17: edits run Sol / high (Codex) and Opus / high (Claude). Commit 3403c6b overwrote this to Sol/medium + Fable/high by accident; restored 2026-09-18 by the Phase 0 proof session.",
       "auth_check": [

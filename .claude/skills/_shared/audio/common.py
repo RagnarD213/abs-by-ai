@@ -16,7 +16,8 @@ import hashlib, json, os, re, subprocess
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))   # _shared/audio -> skills -> .claude -> repo
+CODE_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
+REPO = os.environ.get("EDIT_QUEUE_PROJECT_ROOT") or CODE_ROOT   # _shared/audio -> skills -> .claude -> repo
 SR = 48000
 EDGES = [80, 150, 250, 400, 600, 900, 1400, 2200, 3500, 5500, 9000]      # the gate's 10 bands
 CENTRES = [int(round((lo * hi) ** 0.5)) for lo, hi in zip(EDGES, EDGES[1:])]
@@ -29,7 +30,8 @@ def _first(*cands):
         if c and os.path.exists(c): return c
     return None
 
-FF = _first(os.path.join(REPO, "Media/video_edit/bin/ffmpeg"), "/Volumes/Extreme/_edit_work/bin/ffmpeg")
+PINNED_FF = os.path.join(CODE_ROOT, "scripts/edit-queue/runtime-bin/ffmpeg") if os.environ.get("EDIT_QUEUE_RELEASE") else None
+FF = _first(PINNED_FF, os.path.join(REPO, "Media/video_edit/bin/ffmpeg"), "/Volumes/Extreme/_edit_work/bin/ffmpeg")
 FFP = _first(os.path.join(REPO, "Media/video_edit/bin/ffprobe"), "/Volumes/Extreme/_edit_work/bin/ffprobe")
 if not FF or not FFP:
     raise SystemExit("ffmpeg/ffprobe not found at Media/video_edit/bin or /Volumes/Extreme/_edit_work/bin")

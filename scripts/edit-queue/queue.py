@@ -29,7 +29,8 @@ finalized, uploaded, stalled. (unedited = old edit scrapped, redo from scratch; 
 import argparse, contextlib, datetime, fcntl, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+ROOT = os.environ.get("EDIT_QUEUE_PROJECT_ROOT") or CODE_ROOT
 DIR = os.environ.get("EDIT_QUEUE_DIR") or os.path.join(ROOT, "Handoffs", "video-editing")  # env override: tests only
 JOBS = os.path.join(DIR, "jobs.json")
 MASTER = os.path.join(DIR, "00-MASTER.md")
@@ -206,7 +207,7 @@ def sync_review_handoff(job):
     """Deliver the committed queue event to the edit register on the production Mac."""
     if job["state"] not in REVIEW_STATES + ("finalized", "uploaded"):
         return
-    shared = Path(ROOT) / ".claude/skills/_shared"
+    shared = Path(CODE_ROOT) / ".claude/skills/_shared"
     args = (["forget", job["id"]] if job["state"] in ("finalized", "uploaded") else
             ["handoff", job["id"], str(job["review_ready_at"])])
     cmd = [sys.executable, str(shared / "editcap/editcap.py"), *args]
@@ -291,7 +292,7 @@ def run(args):
         sync_review_handoff(j)
         if args.state in REVIEW_STATES and not os.environ.get("EDIT_QUEUE_DIR"):
             try:
-                sys.path.insert(0, str(Path(ROOT) / ".claude/skills/_shared"))
+                sys.path.insert(0, str(Path(CODE_ROOT) / ".claude/skills/_shared"))
                 import notify_review
                 notify_review.notify_review(
                     j["id"],
@@ -302,7 +303,7 @@ def run(args):
             except Exception:
                 pass
             finally:
-                shared_dir = str(Path(ROOT) / ".claude/skills/_shared")
+                shared_dir = str(Path(CODE_ROOT) / ".claude/skills/_shared")
                 if shared_dir in sys.path:
                     sys.path.remove(shared_dir)
     elif args.cmd == "add":

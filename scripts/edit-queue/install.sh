@@ -3,6 +3,10 @@
 #   scripts/edit-queue/install.sh            install + start. The queue starts PAUSED if no PAUSE decision exists yet.
 #   scripts/edit-queue/install.sh uninstall  stop + remove both jobs (scripts, job list and scoreboard are untouched)
 set -eu
+if [ -f "$HOME/.absbyai-edit-runtime/current.json" ]; then
+  echo "Versioned installation detected. Use the installed runtime procedure in README.md." >&2
+  exit 1
+fi
 HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 ROOT="$(CDPATH= cd -- "$HERE/../.." && pwd)"
 AGENTS="$HOME/Library/LaunchAgents"
