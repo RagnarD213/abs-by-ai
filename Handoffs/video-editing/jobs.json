@@ -5342,18 +5342,16 @@
    "claude": "AD (Great Again T upsell video). Name this chat \"GAT Upsell 3 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/WV-06-great-again-t-upsell-3-electro-creatine.md`: cut \"Great Again T Upsell 3: Electro-Creatine\" from the 11/13 green-screen shoot, rolls C1904. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T upsell video). Name this chat \"GAT Upsell 3 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/WV-06-great-again-t-upsell-3-electro-creatine.md`: cut \"Great Again T Upsell 3: Electro-Creatine\" from the 11/13 green-screen shoot, rolls C1904. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "draft_review",
-   "note": "Full Round 5 draft rendered on M2. Approved tire flip plus transition repairs and bottom AI disclosures. Independent review cleared all 58 picture boundaries and the exact caption and restart rechecks passed. Strict voice, pacing, headroom and lower-body disclosure overlap flags are documented. Awaiting full-draft review.",
+   "state": "finalized",
+   "note": "Dan approved the exact Round 5 full draft on November 30 after viewing the tire flip in context. Hash-verified final master and Gemini setup handoff are ready on M6. Setup pending.",
    "order": 235,
    "updated": "2026-11-30",
    "by": "Codex",
-   "rev": 17,
+   "rev": 18,
    "syncedRev": 1,
    "editor": "Codex",
    "needs": "",
-   "review_ready_at": 1796051593.027766,
-   "review_question": "Review the full Round 5 draft. The approved tire flip covers the 2:38 note. Approve the draft or send any final edits.",
-   "review_url": "http://127.0.0.1:9926/"
+   "completed_at": 1796075493.765745
   },
   {
    "id": "WV-07",
