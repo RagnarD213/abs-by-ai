@@ -44,7 +44,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 **RA-17:REVIEW:2026-11-30:Codex:M2.** [Edited opening](http://127.0.0.1:10057/).
 
 
-**SL-36:COVERS-REVIEW:2026-11-30:Antigravity.** Shorts 1 & 2 masters, SRTs and checks SHA-256 verified on M2, Extreme and Drive. Blind covers live: http://127.0.0.1:9982/ (nothing queued). Short 3 held pending Dan. Next: cover picks, then Blotato.
+**SL-36:S1-S2-QUEUED:2026-11-30:Antigravity.** S1 Feb2 (7810008/09/11/13, X7) & S2 Feb4 (7809992/93/94/96, X3) 9AM CT all 4 verified (191/200). S3 covers live: http://127.0.0.1:9983/. `Docs/SL36_SETUP_RECEIPT_20261130.md`.
 
 **DS-32:SETUP:2026-11-30:Codex.** Dan approved AI Job R2 and asked for setup in this chat. Master filed. Next: finish cover comparison, get Dan’s pick, then verify release placement.
 **DS-32:REVIEW:2026-11-30:Codex:M2.** AI Job SFC R2 is ready at http://127.0.0.1:9933/. Brighter Warm Vivid, approved Voice A and the 0:39 caption fix checked. Next: Dan reviews the brighter look.
