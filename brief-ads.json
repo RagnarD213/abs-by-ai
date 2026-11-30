@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-09-29T19:12:51.573Z",
-  "day": "2026-09-28",
+  "generatedAt": "2026-11-30T12:31:28.396Z",
+  "day": "2026-11-29",
   "window": {
-    "from": "2026-09-21",
-    "to": "2026-09-28",
+    "from": "2026-11-22",
+    "to": "2026-11-29",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 93.04,
-    "spend7dMean": 112.8,
-    "deltaPct": -0.18,
+    "spendYesterday": 80.55,
+    "spend7dMean": 127.43,
+    "deltaPct": -0.37,
     "platformsLive": [
       "meta",
       "google"
@@ -22,8 +22,8 @@
       "platform": "meta",
       "scope": "ad",
       "kind": "ad_rejected",
-      "name": "POST | untitled | TEST::17928711516410181",
-      "headline": "Ad \"POST | untitled | TEST::17928711516410181\" is with issues",
+      "name": "REEL | If you're on Adderall or any ADHD drug, quit today | BOOST::18654733126039710",
+      "headline": "Ad \"REEL | If you're on Adderall or any ADHD drug, quit today | BOOST::18654733126039710\" is disapproved",
       "detail": "It is not delivering until this is resolved.",
       "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525"
     },
@@ -32,8 +32,18 @@
       "platform": "meta",
       "scope": "ad",
       "kind": "ad_rejected",
-      "name": "POST | untitled | TEST::18410209768086969",
-      "headline": "Ad \"POST | untitled | TEST::18410209768086969\" is with issues",
+      "name": "POST | untitled | TEST::17914144113529217",
+      "headline": "Ad \"POST | untitled | TEST::17914144113529217\" is with issues",
+      "detail": "It is not delivering until this is resolved.",
+      "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525"
+    },
+    {
+      "severity": "high",
+      "platform": "meta",
+      "scope": "ad",
+      "kind": "ad_rejected",
+      "name": "IMAGE | Never start your day with carbs | TEST::18175444426443388",
+      "headline": "Ad \"IMAGE | Never start your day with carbs | TEST::18175444426443388\" is with issues",
       "detail": "It is not delivering until this is resolved.",
       "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525"
     },
@@ -41,21 +51,31 @@
       "severity": "high",
       "platform": "google",
       "scope": "campaign",
-      "kind": "spend_stopped",
-      "name": "Brand - Search - US",
-      "headline": "Brand - Search - US stopped spending",
-      "detail": "$0.00 yesterday against a 7-day average of $5.77/day — status reads ENABLED.",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24086091285"
+      "kind": "zero_results",
+      "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
+      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $38.63 for zero conversions",
+      "detail": "Across the last 8 days.",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
     },
     {
       "severity": "high",
       "platform": "google",
       "scope": "campaign",
       "kind": "spend_stopped",
-      "name": "[DAN] [DGEN] [ENGAGEMENT] [RMKTG] FMU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT | youtube viewers",
-      "headline": "[DAN] [DGEN] [ENGAGEMENT] [RMKTG] FMU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT | youtube viewers stopped spending",
-      "detail": "$0.00 yesterday against a 7-day average of $4.81/day — status reads PAUSED.",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24169507109"
+      "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
+      "headline": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA stopped spending",
+      "detail": "$0.00 yesterday against a 7-day average of $41.84/day — status reads PAUSED.",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155"
+    },
+    {
+      "severity": "medium",
+      "platform": "google",
+      "scope": "campaign",
+      "kind": "cpa_degraded",
+      "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
+      "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.09",
+      "detail": "Its own 7-day average is $1.69 (+201%).",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
     }
   ],
   "winners": [],
@@ -65,28 +85,28 @@
       "platform": "meta",
       "account": "act_2143998876461525",
       "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525",
-      "spend": 13.65,
-      "spend7dMean": 10.8,
-      "deltaPct": 0.26,
+      "spend": 0,
+      "spend7dMean": 0,
+      "deltaPct": null,
       "campaigns": [
         {
           "id": "120250753198730682",
           "name": "[AUTO] IG PROFILE VISITS - danrosefit",
           "status": "ACTIVE",
-          "resultLabel": "profile visit",
-          "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525&selected_campaign_ids=120250753198730682",
-          "spend": 13.65,
-          "results": 149,
-          "impressions": 1499,
-          "clicks": 148,
-          "costPerResult": 0.09,
+          "resultLabel": "result",
+          "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525",
+          "spend": 0,
+          "results": 0,
+          "impressions": 0,
+          "clicks": 0,
+          "costPerResult": null,
           "baseline": {
-            "days": 7,
-            "meanSpend": 10.8,
-            "totalSpend": 75.63,
-            "clicks": 711,
-            "results": 711,
-            "costPerResult": 0.11
+            "days": 0,
+            "meanSpend": 0,
+            "totalSpend": 0,
+            "clicks": 0,
+            "results": 0,
+            "costPerResult": null
           }
         }
       ],
@@ -96,8 +116,8 @@
           "platform": "meta",
           "scope": "ad",
           "kind": "ad_rejected",
-          "name": "POST | untitled | TEST::17928711516410181",
-          "headline": "Ad \"POST | untitled | TEST::17928711516410181\" is with issues",
+          "name": "REEL | If you're on Adderall or any ADHD drug, quit today | BOOST::18654733126039710",
+          "headline": "Ad \"REEL | If you're on Adderall or any ADHD drug, quit today | BOOST::18654733126039710\" is disapproved",
           "detail": "It is not delivering until this is resolved.",
           "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525"
         },
@@ -106,8 +126,18 @@
           "platform": "meta",
           "scope": "ad",
           "kind": "ad_rejected",
-          "name": "POST | untitled | TEST::18410209768086969",
-          "headline": "Ad \"POST | untitled | TEST::18410209768086969\" is with issues",
+          "name": "POST | untitled | TEST::17914144113529217",
+          "headline": "Ad \"POST | untitled | TEST::17914144113529217\" is with issues",
+          "detail": "It is not delivering until this is resolved.",
+          "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525"
+        },
+        {
+          "severity": "high",
+          "platform": "meta",
+          "scope": "ad",
+          "kind": "ad_rejected",
+          "name": "IMAGE | Never start your day with carbs | TEST::18175444426443388",
+          "headline": "Ad \"IMAGE | Never start your day with carbs | TEST::18175444426443388\" is with issues",
           "detail": "It is not delivering until this is resolved.",
           "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525"
         }
@@ -119,257 +149,298 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 79.39,
-      "spend7dMean": 102,
-      "deltaPct": -0.22,
+      "spend": 80.55,
+      "spend7dMean": 127.43,
+      "deltaPct": -0.37,
       "yesterday": {
-        "from": "2026-09-28",
-        "to": "2026-09-28",
-        "spend": 79.38,
-        "clicks": 103,
-        "conversions": 36,
-        "estSubscribers": 18.37,
-        "estCostPerSubscriber": 4.32
+        "from": "2026-11-29",
+        "to": "2026-11-29",
+        "spend": 80.55,
+        "clicks": 328,
+        "conversions": 272,
+        "estSubscribers": 138.78,
+        "estCostPerSubscriber": 0.58
       },
       "last7d": {
-        "from": "2026-09-22",
-        "to": "2026-09-28",
-        "spend": 696.21,
-        "clicks": 958,
-        "conversions": 290,
-        "estSubscribers": 147.96,
-        "estCostPerSubscriber": 4.71
+        "from": "2026-11-23",
+        "to": "2026-11-29",
+        "spend": 731.89,
+        "clicks": 2265,
+        "conversions": 1675,
+        "estSubscribers": 854.59,
+        "estCostPerSubscriber": 0.86
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
       "campaigns": [
         {
-          "id": "24243839443",
-          "name": "[DAN] [DGEN] [CONVERSION] MU 25-54 | US+CA | ad 1 + ad 2 | start vs home",
+          "id": "24422704023",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
           "status": "ENABLED",
           "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24243839443",
-          "spend": 47.35,
-          "results": 0,
-          "impressions": 7018,
-          "clicks": 66,
-          "costPerResult": null,
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
+          "spend": 31.19,
+          "results": 43,
+          "impressions": 4721,
+          "clicks": 52,
+          "costPerResult": 0.73,
           "baseline": {
             "days": 7,
-            "meanSpend": 56.33,
-            "totalSpend": 394.28,
-            "clicks": 657,
-            "results": 10.061382,
-            "costPerResult": 39.19
+            "meanSpend": 27.19,
+            "totalSpend": 190.35,
+            "clicks": 358,
+            "results": 283,
+            "costPerResult": 0.67
           },
           "yesterday": {
-            "from": "2026-09-28",
-            "to": "2026-09-28",
-            "spend": 47.35,
-            "clicks": 66,
-            "conversions": 0,
-            "estSubscribers": 0,
-            "estCostPerSubscriber": null
+            "from": "2026-11-29",
+            "to": "2026-11-29",
+            "spend": 31.19,
+            "clicks": 52,
+            "conversions": 43,
+            "estSubscribers": 21.94,
+            "estCostPerSubscriber": 1.42
           },
           "last7d": {
-            "from": "2026-09-22",
-            "to": "2026-09-28",
-            "spend": 404.39,
-            "clicks": 664,
-            "conversions": 10.06,
-            "estSubscribers": 5.13,
-            "estCostPerSubscriber": 78.78
+            "from": "2026-11-23",
+            "to": "2026-11-29",
+            "spend": 200.24,
+            "clicks": 356,
+            "conversions": 284,
+            "estSubscribers": 144.9,
+            "estCostPerSubscriber": 1.38
           },
-          "estSubscribers": 5.13,
-          "estCostPerSubscriber": 78.78,
+          "estSubscribers": 144.9,
+          "estCostPerSubscriber": 1.38,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
           "id": "24163535721",
-          "name": "[DAN] [DGEN] [ENGAGEMENT] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 25.07,
-          "results": 7,
-          "impressions": 2875,
-          "clicks": 9,
-          "costPerResult": 3.58,
+          "spend": 28.88,
+          "results": 43,
+          "impressions": 8907,
+          "clicks": 60,
+          "costPerResult": 0.67,
           "baseline": {
             "days": 7,
-            "meanSpend": 25.26,
-            "totalSpend": 176.85,
-            "clicks": 68,
-            "results": 65,
-            "costPerResult": 2.72
+            "meanSpend": 29.99,
+            "totalSpend": 209.91,
+            "clicks": 566,
+            "results": 413,
+            "costPerResult": 0.51
           },
           "yesterday": {
-            "from": "2026-09-28",
-            "to": "2026-09-28",
-            "spend": 25.07,
-            "clicks": 9,
-            "conversions": 7,
-            "estSubscribers": 3.57,
-            "estCostPerSubscriber": 7.02
+            "from": "2026-11-29",
+            "to": "2026-11-29",
+            "spend": 28.88,
+            "clicks": 60,
+            "conversions": 43,
+            "estSubscribers": 21.94,
+            "estCostPerSubscriber": 1.32
           },
           "last7d": {
-            "from": "2026-09-22",
-            "to": "2026-09-28",
-            "spend": 176.44,
-            "clicks": 64,
-            "conversions": 57,
-            "estSubscribers": 29.08,
-            "estCostPerSubscriber": 6.07
+            "from": "2026-11-23",
+            "to": "2026-11-29",
+            "spend": 212.59,
+            "clicks": 543,
+            "conversions": 396,
+            "estSubscribers": 202.04,
+            "estCostPerSubscriber": 1.05
           },
-          "estSubscribers": 29.08,
-          "estCostPerSubscriber": 6.07,
+          "estSubscribers": 202.04,
+          "estCostPerSubscriber": 1.05,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
           "id": "24122099676",
-          "name": "[DAN] [DGEN] [ENGAGEMENT] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 4.97,
-          "results": 29,
-          "impressions": 3511,
-          "clicks": 26,
-          "costPerResult": 0.17,
+          "spend": 9.96,
+          "results": 184,
+          "impressions": 26962,
+          "clicks": 208,
+          "costPerResult": 0.05,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.25,
-            "totalSpend": 36.74,
-            "clicks": 221,
-            "results": 230,
-            "costPerResult": 0.16
+            "meanSpend": 5.72,
+            "totalSpend": 40.02,
+            "clicks": 972,
+            "results": 765,
+            "costPerResult": 0.05
           },
           "yesterday": {
-            "from": "2026-09-28",
-            "to": "2026-09-28",
-            "spend": 4.97,
-            "clicks": 26,
-            "conversions": 29,
-            "estSubscribers": 14.8,
-            "estCostPerSubscriber": 0.34
+            "from": "2026-11-29",
+            "to": "2026-11-29",
+            "spend": 9.96,
+            "clicks": 208,
+            "conversions": 184,
+            "estSubscribers": 93.88,
+            "estCostPerSubscriber": 0.11
           },
           "last7d": {
-            "from": "2026-09-22",
-            "to": "2026-09-28",
-            "spend": 36.83,
-            "clicks": 204,
-            "conversions": 212,
-            "estSubscribers": 108.16,
-            "estCostPerSubscriber": 0.34
+            "from": "2026-11-23",
+            "to": "2026-11-29",
+            "spend": 49.98,
+            "clicks": 1180,
+            "conversions": 949,
+            "estSubscribers": 484.18,
+            "estCostPerSubscriber": 0.1
           },
-          "estSubscribers": 108.16,
-          "estCostPerSubscriber": 0.34,
+          "estSubscribers": 484.18,
+          "estCostPerSubscriber": 0.1,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
-          "id": "24148587722",
-          "name": "Search - US - Non-Brand - AI Abs Preview",
+          "id": "24316408288",
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
           "status": "ENABLED",
           "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24148587722",
-          "spend": 2,
-          "results": 0,
-          "impressions": 6,
-          "clicks": 2,
-          "costPerResult": null,
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
+          "spend": 5.09,
+          "results": 1,
+          "impressions": 387,
+          "clicks": 6,
+          "costPerResult": 5.09,
           "baseline": {
             "days": 7,
-            "meanSpend": 4.58,
-            "totalSpend": 32.06,
-            "clicks": 19,
-            "results": 5,
-            "costPerResult": 6.41
+            "meanSpend": 7.95,
+            "totalSpend": 55.67,
+            "clicks": 90,
+            "results": 33,
+            "costPerResult": 1.69
           },
           "yesterday": {
-            "from": "2026-09-28",
-            "to": "2026-09-28",
-            "spend": 2,
-            "clicks": 2,
-            "conversions": 0,
-            "estSubscribers": 0,
+            "from": "2026-11-29",
+            "to": "2026-11-29",
+            "spend": 5.09,
+            "clicks": 6,
+            "conversions": 1,
+            "estSubscribers": 0.51,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-09-22",
-            "to": "2026-09-28",
-            "spend": 27.1,
-            "clicks": 18,
-            "conversions": 4,
-            "estSubscribers": 2.04,
-            "estCostPerSubscriber": 13.28
+            "from": "2026-11-23",
+            "to": "2026-11-29",
+            "spend": 53.78,
+            "clicks": 87,
+            "conversions": 30,
+            "estSubscribers": 15.31,
+            "estCostPerSubscriber": 3.51
           },
-          "estSubscribers": 2.04,
-          "estCostPerSubscriber": 13.28,
+          "estSubscribers": 15.31,
+          "estCostPerSubscriber": 3.51,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
-          "id": "24086091285",
-          "name": "Brand - Search - US",
+          "id": "24437265255",
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
           "status": "ENABLED",
           "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24086091285",
-          "spend": 0,
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
+          "spend": 4.06,
+          "results": 1,
+          "impressions": 248,
+          "clicks": 2,
+          "costPerResult": 4.06,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 9.42,
+            "totalSpend": 65.96,
+            "clicks": 55,
+            "results": 22,
+            "costPerResult": 3
+          },
+          "yesterday": {
+            "from": "2026-11-29",
+            "to": "2026-11-29",
+            "spend": 4.06,
+            "clicks": 2,
+            "conversions": 1,
+            "estSubscribers": 0.51,
+            "estCostPerSubscriber": null
+          },
+          "last7d": {
+            "from": "2026-11-23",
+            "to": "2026-11-29",
+            "spend": 50.64,
+            "clicks": 49,
+            "conversions": 16,
+            "estSubscribers": 8.16,
+            "estCostPerSubscriber": 6.2
+          },
+          "estSubscribers": 8.16,
+          "estCostPerSubscriber": 6.2,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24305381214",
+          "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
+          "spend": 1.37,
           "results": 0,
-          "impressions": 3,
+          "impressions": 79,
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 6,
-            "meanSpend": 5.77,
-            "totalSpend": 34.64,
-            "clicks": 7,
-            "results": 5.938618,
-            "costPerResult": 5.83
+            "days": 7,
+            "meanSpend": 5.32,
+            "totalSpend": 37.26,
+            "clicks": 25,
+            "results": 0,
+            "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-09-28",
-            "to": "2026-09-28",
-            "spend": 0,
+            "from": "2026-11-29",
+            "to": "2026-11-29",
+            "spend": 1.37,
             "clicks": 0,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-09-22",
-            "to": "2026-09-28",
-            "spend": 22.89,
-            "clicks": 5,
-            "conversions": 4.94,
-            "estSubscribers": 2.52,
-            "estCostPerSubscriber": 9.08
+            "from": "2026-11-23",
+            "to": "2026-11-29",
+            "spend": 32.37,
+            "clicks": 21,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
           },
-          "estSubscribers": 2.52,
-          "estCostPerSubscriber": 9.08,
+          "estSubscribers": 0,
+          "estCostPerSubscriber": null,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
-          "id": "24169507109",
-          "name": "[DAN] [DGEN] [ENGAGEMENT] [RMKTG] FMU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT | youtube viewers",
-          "status": "PAUSED",
+          "id": "24086091285",
+          "name": "[SEARCH] Brand - Search - US",
+          "status": "ENABLED",
           "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24169507109",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24086091285",
           "spend": 0,
           "results": 0,
           "impressions": 0,
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 7,
-            "meanSpend": 4.81,
-            "totalSpend": 33.67,
-            "clicks": 3,
-            "results": 2,
-            "costPerResult": 16.84
+            "days": 1,
+            "meanSpend": 0,
+            "totalSpend": 0,
+            "clicks": 0,
+            "results": 0,
+            "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-09-28",
-            "to": "2026-09-28",
+            "from": "2026-11-29",
+            "to": "2026-11-29",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -377,39 +448,90 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-09-22",
-            "to": "2026-09-28",
-            "spend": 28.57,
-            "clicks": 3,
-            "conversions": 2,
-            "estSubscribers": 1.02,
-            "estCostPerSubscriber": 28
+            "from": "2026-11-23",
+            "to": "2026-11-29",
+            "spend": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
           },
-          "estSubscribers": 1.02,
-          "estCostPerSubscriber": 28,
+          "estSubscribers": 0,
+          "estCostPerSubscriber": null,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24316364155",
+          "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
+          "status": "PAUSED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155",
+          "spend": 0,
+          "results": 0,
+          "impressions": 0,
+          "clicks": 0,
+          "costPerResult": null,
+          "baseline": {
+            "days": 4,
+            "meanSpend": 41.84,
+            "totalSpend": 167.36,
+            "clicks": 38,
+            "results": 0,
+            "costPerResult": null
+          },
+          "yesterday": {
+            "from": "2026-11-29",
+            "to": "2026-11-29",
+            "spend": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
+          },
+          "last7d": {
+            "from": "2026-11-23",
+            "to": "2026-11-29",
+            "spend": 132.29,
+            "clicks": 29,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
+          },
+          "estSubscribers": 0,
+          "estCostPerSubscriber": null,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         }
       ],
       "anomalies": [
         {
+          "severity": "medium",
+          "platform": "google",
+          "scope": "campaign",
+          "kind": "cpa_degraded",
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
+          "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.09",
+          "detail": "Its own 7-day average is $1.69 (+201%).",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
+        },
+        {
           "severity": "high",
           "platform": "google",
           "scope": "campaign",
-          "kind": "spend_stopped",
-          "name": "Brand - Search - US",
-          "headline": "Brand - Search - US stopped spending",
-          "detail": "$0.00 yesterday against a 7-day average of $5.77/day — status reads ENABLED.",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24086091285"
+          "kind": "zero_results",
+          "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
+          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $38.63 for zero conversions",
+          "detail": "Across the last 8 days.",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
         },
         {
           "severity": "high",
           "platform": "google",
           "scope": "campaign",
           "kind": "spend_stopped",
-          "name": "[DAN] [DGEN] [ENGAGEMENT] [RMKTG] FMU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT | youtube viewers",
-          "headline": "[DAN] [DGEN] [ENGAGEMENT] [RMKTG] FMU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT | youtube viewers stopped spending",
-          "detail": "$0.00 yesterday against a 7-day average of $4.81/day — status reads PAUSED.",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24169507109"
+          "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
+          "headline": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA stopped spending",
+          "detail": "$0.00 yesterday against a 7-day average of $41.84/day — status reads PAUSED.",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155"
         }
       ],
       "winners": []
@@ -417,21 +539,21 @@
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-09-29T18:16:47.418Z",
-    "ageHours": 0.93,
+    "lastRunAt": "2026-11-30T12:18:53.474Z",
+    "ageHours": 0.21,
     "stale": false,
-    "dryRun": false,
-    "enabled": true,
+    "dryRun": true,
+    "enabled": false,
     "report": {
       "caps": {
         "reason": null,
         "testsCap": 300,
-        "testsMtd": 129.21,
+        "testsMtd": 0,
         "totalCap": 500,
-        "totalMtd": 297.97,
+        "totalMtd": 24.6,
         "capReached": false,
-        "testsCommitted": 136.43,
-        "totalCommitted": 305.19
+        "testsCommitted": 0,
+        "totalCommitted": 24.6
       },
       "pair": {
         "ads": [
@@ -458,367 +580,437 @@
       "skips": [],
       "tests": [
         {
-          "label": "IMAGE | Sodium is why the scale jumped 4 pounds overnight | TEST::17935154031127049",
+          "label": "REEL | Bigger shoulders make your waist look smaller | TEST::18118379470977276",
           "media": {
-            "id": "17935154031127049",
-            "type": "IMAGE",
-            "title": "Sodium is why the scale jumped 4 pounds overnight",
-            "caption": "Sodium is why the scale jumped 4 pounds overnight. You did not gain 4 pounds of ",
-            "postedAt": "2026-09-19T14:00:29+0000",
-            "permalink": "https://www.instagram.com/p/DdeLL1QFZUO/"
-          },
-          "phase": "done",
-          "spend": 4.62,
-          "status": "PAUSED",
-          "visits": 80,
-          "adsetId": "120251063435350682",
-          "endTime": "2026-09-24T09:18:57-0500",
-          "mediaId": "17935154031127049",
-          "verdict": {
-            "spend": 4.59,
-            "reason": "$0.06/visit beats the champion's $0.09/visit (80 visits)",
-            "result": "win",
-            "visits": 80,
-            "adsetId": "120251063435350682",
-            "costPerVisit": 0.06
-          },
-          "createdAt": "2026-09-19T09:18:59-0500",
-          "impressions": 605,
-          "costPerVisit": 0.06
-        },
-        {
-          "label": "IMAGE | Milk is not a health food if you want abs | TEST::17909933289467493",
-          "media": {
-            "id": "17909933289467493",
-            "type": "IMAGE",
-            "title": "Milk is not a health food if you want abs",
-            "caption": "Milk is not a health food if you want abs. A glass with every meal is 400 calori",
-            "postedAt": "2026-09-11T22:00:26+0000",
-            "permalink": "https://www.instagram.com/p/DdKbwNFnXQN/"
-          },
-          "phase": "done",
-          "spend": 4.53,
-          "status": "PAUSED",
-          "visits": 74,
-          "adsetId": "120250931319700682",
-          "endTime": "2026-09-16T17:16:08-0500",
-          "mediaId": "17909933289467493",
-          "verdict": {
-            "spend": 4.53,
-            "reason": "$0.06/visit beats the champion's $0.08/visit (74 visits)",
-            "result": "win",
-            "visits": 74,
-            "adsetId": "120250931319700682",
-            "costPerVisit": 0.06
-          },
-          "createdAt": "2026-09-11T17:16:09-0500",
-          "impressions": 606,
-          "costPerVisit": 0.06
-        },
-        {
-          "label": "IMAGE | Pick a sport, not a cardio machine | TEST::17983238982111705",
-          "media": {
-            "id": "17983238982111705",
-            "type": "IMAGE",
-            "title": "Pick a sport, not a cardio machine",
-            "caption": "Pick a sport, not a cardio machine. The treadmill isn't better than kickboxing. ",
-            "postedAt": "2026-09-02T22:00:26+0000",
-            "permalink": "https://www.instagram.com/p/DczQmVTmKvm/"
-          },
-          "phase": "done",
-          "spend": 4.51,
-          "status": "PAUSED",
-          "visits": 71,
-          "adsetId": "120250868066640682",
-          "endTime": "2026-09-13T15:59:17-0500",
-          "mediaId": "17983238982111705",
-          "verdict": {
-            "spend": 4.51,
-            "reason": "$0.06/visit beats the champion's $0.10/visit (71 visits)",
-            "result": "win",
-            "visits": 71,
-            "adsetId": "120250868066640682",
-            "costPerVisit": 0.06
-          },
-          "createdAt": "2026-09-08T15:59:21-0500",
-          "impressions": 507,
-          "costPerVisit": 0.06
-        },
-        {
-          "label": "IMAGE | Three-minute rounds at home, no equipment | TEST::18020502953723603",
-          "media": {
-            "id": "18020502953723603",
-            "type": "IMAGE",
-            "title": "Three-minute rounds at home, no equipment",
-            "caption": "Three-minute rounds at home, no equipment. Shadow boxing is free cardio that req",
-            "postedAt": "2026-09-19T22:00:26+0000",
-            "permalink": "https://www.instagram.com/p/DdfCHJIHa9q/"
-          },
-          "phase": "done",
-          "spend": 4.52,
-          "status": "PAUSED",
-          "visits": 70,
-          "adsetId": "120251067439560682",
-          "endTime": "2026-09-24T17:18:38-0500",
-          "mediaId": "18020502953723603",
-          "verdict": {
-            "spend": 4.52,
-            "reason": "$0.07/visit beats the champion's $0.09/visit (69 visits)",
-            "result": "win",
-            "visits": 69,
-            "adsetId": "120251067439560682",
-            "costPerVisit": 0.07
-          },
-          "createdAt": "2026-09-19T17:18:39-0500",
-          "impressions": 619,
-          "costPerVisit": 0.06
-        },
-        {
-          "label": "IMAGE | Ten minutes of jump rope beats thirty on a treadmill | TEST::18144562216559806",
-          "media": {
-            "id": "18144562216559806",
-            "type": "IMAGE",
-            "title": "Ten minutes of jump rope beats thirty on a treadmill",
-            "caption": "Ten minutes of jump rope beats thirty on a treadmill. Same calorie burn in a thi",
-            "postedAt": "2026-09-06T22:00:26+0000",
-            "permalink": "https://www.instagram.com/p/Dc9jxykoGbh/"
-          },
-          "phase": "done",
-          "spend": 4.52,
-          "status": "PAUSED",
-          "visits": 66,
-          "adsetId": "120250868070210682",
-          "endTime": "2026-09-13T15:59:17-0500",
-          "mediaId": "18144562216559806",
-          "verdict": {
-            "spend": 4.52,
-            "reason": "$0.07/visit beats the champion's $0.10/visit (66 visits)",
-            "result": "win",
-            "visits": 66,
-            "adsetId": "120250868070210682",
-            "costPerVisit": 0.07
-          },
-          "createdAt": "2026-09-08T15:59:52-0500",
-          "impressions": 584,
-          "costPerVisit": 0.07
-        },
-        {
-          "label": "IMAGE | Try to knee yourself in the face | TEST::17911245750466310",
-          "media": {
-            "id": "17911245750466310",
-            "type": "IMAGE",
-            "title": "Try to knee yourself in the face",
-            "caption": "Try to knee yourself in the face. That's the cue for a real sit-up. If your head",
-            "postedAt": "2026-09-13T22:00:31+0000",
-            "permalink": "https://www.instagram.com/p/DdPlWaxGG3u/"
-          },
-          "phase": "done",
-          "spend": 4.51,
-          "status": "PAUSED",
-          "visits": 53,
-          "adsetId": "120250956316700682",
-          "endTime": "2026-09-18T17:16:37-0500",
-          "mediaId": "17911245750466310",
-          "verdict": {
-            "spend": 4.51,
-            "reason": "$0.09/visit does not beat the champion's $0.07/visit (ties keep the champion)",
-            "result": "lose",
-            "visits": 52,
-            "adsetId": "120250956316700682",
-            "costPerVisit": 0.09
-          },
-          "createdAt": "2026-09-13T17:16:38-0500",
-          "impressions": 475,
-          "costPerVisit": 0.09
-        },
-        {
-          "label": "IMAGE | Train your abs every single day | TEST::18133073164657545",
-          "media": {
-            "id": "18133073164657545",
-            "type": "IMAGE",
-            "title": "Train your abs every single day",
-            "caption": "Train your abs every single day. Abs recover fast. They're built to work all day",
-            "postedAt": "2026-09-09T22:00:31+0000",
-            "permalink": "https://www.instagram.com/p/DdFSLHplpDf/"
-          },
-          "phase": "done",
-          "spend": 4.53,
-          "status": "PAUSED",
-          "visits": 49,
-          "adsetId": "120250888181140682",
-          "endTime": "2026-09-14T17:16:20-0500",
-          "mediaId": "18133073164657545",
-          "verdict": {
-            "spend": 4.52,
-            "reason": "$0.09/visit does not beat the champion's $0.09/visit (ties keep the champion)",
-            "result": "lose",
-            "visits": 49,
-            "adsetId": "120250888181140682",
-            "costPerVisit": 0.09
-          },
-          "createdAt": "2026-09-09T17:16:22-0500",
-          "impressions": 552,
-          "costPerVisit": 0.09
-        },
-        {
-          "label": "REEL | This $17 infomercial gimmick beats every crunch | TEST::17996865398991415",
-          "media": {
-            "id": "17996865398991415",
+            "id": "18118379470977276",
             "type": "VIDEO",
-            "title": "This $17 infomercial gimmick beats every crunch",
-            "caption": "This $17 infomercial gimmick beats every crunch. The ab wheel keeps your abs und",
-            "postedAt": "2026-09-13T14:02:24+0000",
-            "permalink": "https://www.instagram.com/reel/DdOubn3FFWS/"
+            "title": "Bigger shoulders make your waist look smaller",
+            "caption": "Bigger shoulders make your waist look smaller. That's why I train side laterals:",
+            "postedAt": "2026-10-08T14:01:03+0000",
+            "permalink": "https://www.instagram.com/reel/DePGTjggiwV/"
           },
-          "phase": "done",
-          "spend": 4.5,
+          "phase": "ready",
+          "spend": 0.43,
+          "status": "PAUSED",
+          "visits": 7,
+          "adsetId": "120251401134740682",
+          "endTime": "2026-10-13T09:18:12-0500",
+          "mediaId": "18118379470977276",
+          "verdict": {
+            "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+            "result": "lose",
+            "estFollows": 0,
+            "costPerVisit": null,
+            "costPerFollow": null
+          },
+          "createdAt": "2026-10-08T09:18:20-0500",
+          "estFollows": 0,
+          "impressions": 58,
+          "costPerVisit": 0.06,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Your protein shake might be working against you | TEST::18030962000681029",
+          "media": {
+            "id": "18030962000681029",
+            "type": "IMAGE",
+            "title": "Your protein shake might be working against you",
+            "caption": "Your protein shake might be working against you. Whey digests fast and spikes in",
+            "postedAt": "2026-10-07T22:00:26+0000",
+            "permalink": "https://www.instagram.com/p/DeNYbAkibU4/"
+          },
+          "phase": "ready",
+          "spend": 1.79,
+          "status": "PAUSED",
+          "visits": 23,
+          "adsetId": "120251386612280682",
+          "endTime": "2026-10-12T17:18:30-0500",
+          "mediaId": "18030962000681029",
+          "verdict": {
+            "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+            "result": "lose",
+            "estFollows": 0,
+            "costPerVisit": null,
+            "costPerFollow": null
+          },
+          "createdAt": "2026-10-07T17:18:37-0500",
+          "estFollows": 0,
+          "impressions": 209,
+          "costPerVisit": 0.08,
+          "costPerFollow": null
+        },
+        {
+          "label": "POST | untitled | TEST::17914144113529217",
+          "media": {
+            "id": "17914144113529217",
+            "type": null,
+            "title": "untitled",
+            "caption": ""
+          },
+          "phase": "ready",
+          "spend": 0.05,
+          "status": "PAUSED",
+          "visits": 0,
+          "adsetId": "120251378089090682",
+          "endTime": "2026-10-12T09:19:14-0500",
+          "mediaId": "17914144113529217",
+          "verdict": {
+            "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+            "result": "lose",
+            "estFollows": 0,
+            "costPerVisit": null,
+            "costPerFollow": null
+          },
+          "createdAt": "2026-10-07T09:19:23-0500",
+          "estFollows": 0,
+          "impressions": 12,
+          "costPerVisit": null,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Try to knee yourself in the face | TEST::18117889771984703",
+          "media": {
+            "id": "18117889771984703",
+            "type": "VIDEO",
+            "title": "Try to knee yourself in the face",
+            "caption": "Try to knee yourself in the face. That's the cue. It sounds ridiculous and it in",
+            "postedAt": "2026-10-06T22:01:01+0000",
+            "permalink": "https://www.instagram.com/reel/DeKzq3okb5q/"
+          },
+          "phase": "ready",
+          "spend": 3.35,
+          "status": "PAUSED",
+          "visits": 13,
+          "adsetId": "120251365666990682",
+          "endTime": "2026-10-11T17:16:12-0500",
+          "mediaId": "18117889771984703",
+          "verdict": {
+            "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+            "result": "lose",
+            "estFollows": 0,
+            "costPerVisit": null,
+            "costPerFollow": null
+          },
+          "createdAt": "2026-10-06T17:16:16-0500",
+          "estFollows": 0,
+          "impressions": 271,
+          "costPerVisit": 0.26,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Do this before a photo shoot or a pool party | TEST::18132549169737677",
+          "media": {
+            "id": "18132549169737677",
+            "type": "VIDEO",
+            "title": "Do this before a photo shoot or a pool party",
+            "caption": "Do this before a photo shoot or a pool party. 30 seconds of bicep curls, 30 seco",
+            "postedAt": "2026-10-06T14:00:42+0000",
+            "permalink": "https://www.instagram.com/reel/DeJ8tPxCsxE/"
+          },
+          "phase": "ready",
+          "spend": 5.24,
+          "status": "PAUSED",
+          "visits": 34,
+          "adsetId": "120251358002640682",
+          "endTime": "2026-10-11T09:19:58-0500",
+          "mediaId": "18132549169737677",
+          "verdict": {
+            "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+            "result": "lose",
+            "estFollows": 0,
+            "costPerVisit": null,
+            "costPerFollow": null
+          },
+          "createdAt": "2026-10-06T09:20:05-0500",
+          "estFollows": 0,
+          "impressions": 500,
+          "costPerVisit": 0.15,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Flexibility is trainable at 40 | TEST::18100065050543871",
+          "media": {
+            "id": "18100065050543871",
+            "type": "IMAGE",
+            "title": "Flexibility is trainable at 40",
+            "caption": "Flexibility is trainable at 40. I could not do this five years ago. Nothing abou",
+            "postedAt": "2026-10-05T22:00:25+0000",
+            "permalink": "https://www.instagram.com/p/DeIO1JcFKgs/"
+          },
+          "phase": "ready",
+          "spend": 6.33,
+          "status": "PAUSED",
+          "visits": 72,
+          "adsetId": "120251344450820682",
+          "endTime": "2026-10-10T17:15:38-0500",
+          "mediaId": "18100065050543871",
+          "verdict": {
+            "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+            "result": "lose",
+            "estFollows": 0,
+            "costPerVisit": null,
+            "costPerFollow": null
+          },
+          "createdAt": "2026-10-05T17:15:44-0500",
+          "estFollows": 0,
+          "impressions": 762,
+          "costPerVisit": 0.09,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | One extra sentence makes AI macros far more accurate | TEST::18027701594878988",
+          "media": {
+            "id": "18027701594878988",
+            "type": "IMAGE",
+            "title": "One extra sentence makes AI macros far more accurate",
+            "caption": "One extra sentence makes AI macros far more accurate. Don't just photograph the ",
+            "postedAt": "2026-10-04T22:00:26+0000",
+            "permalink": "https://www.instagram.com/p/DeFqCPhmiMt/"
+          },
+          "phase": "ready",
+          "spend": 8.22,
+          "status": "PAUSED",
+          "visits": 65,
+          "adsetId": "120251324217430682",
+          "endTime": "2026-10-09T17:17:15-0500",
+          "mediaId": "18027701594878988",
+          "verdict": {
+            "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+            "result": "lose",
+            "estFollows": 0,
+            "costPerVisit": null,
+            "costPerFollow": null
+          },
+          "createdAt": "2026-10-04T17:17:21-0500",
+          "estFollows": 0,
+          "impressions": 848,
+          "costPerVisit": 0.13,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | A mirror check is not vanity, it's data | TEST::17988787386060791",
+          "media": {
+            "id": "17988787386060791",
+            "type": "IMAGE",
+            "title": "A mirror check is not vanity, it's data",
+            "caption": "A mirror check is not vanity, it's data. Standing in front of the mirror and fle",
+            "postedAt": "2026-10-03T22:00:26+0000",
+            "permalink": "https://www.instagram.com/p/DeDFPgBidRe/"
+          },
+          "phase": "ready",
+          "spend": 9.81,
+          "status": "PAUSED",
+          "visits": 90,
+          "adsetId": "120251312248270682",
+          "endTime": "2026-10-08T17:16:29-0500",
+          "mediaId": "17988787386060791",
+          "verdict": {
+            "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+            "result": "lose",
+            "estFollows": 0,
+            "costPerVisit": null,
+            "costPerFollow": null
+          },
+          "createdAt": "2026-10-03T17:16:34-0500",
+          "estFollows": 0,
+          "impressions": 1215,
+          "costPerVisit": 0.11,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Kettlebell deadlifts are a great exercise you can do at… | TEST::17910527622542431",
+          "media": {
+            "id": "17910527622542431",
+            "type": "VIDEO",
+            "title": "Kettlebell deadlifts are a great exercise you can do at…",
+            "caption": "Kettlebell deadlifts are a great exercise you can do at home, but most people do",
+            "postedAt": "2026-10-03T14:00:43+0000",
+            "permalink": "https://www.instagram.com/reel/DeCOVGPCAUL/"
+          },
+          "phase": "ready",
+          "spend": 9.78,
           "status": "PAUSED",
           "visits": 48,
-          "adsetId": "120250952645250682",
-          "endTime": "2026-09-18T09:17:38-0500",
-          "mediaId": "17996865398991415",
+          "adsetId": "120251307097910682",
+          "endTime": "2026-10-08T09:21:18-0500",
+          "mediaId": "17910527622542431",
           "verdict": {
-            "spend": 4.5,
-            "reason": "$0.09/visit does not beat the champion's $0.07/visit (ties keep the champion)",
+            "reason": "0 estimated follows on $0.00, needs 2 to be believed",
             "result": "lose",
-            "visits": 48,
-            "adsetId": "120250952645250682",
-            "costPerVisit": 0.09
+            "estFollows": 0,
+            "costPerVisit": null,
+            "costPerFollow": null
           },
-          "createdAt": "2026-09-13T09:17:40-0500",
-          "impressions": 460,
-          "costPerVisit": 0.09
+          "createdAt": "2026-10-03T09:21:26-0500",
+          "estFollows": 0,
+          "impressions": 1151,
+          "costPerVisit": 0.2,
+          "costPerFollow": null
         },
         {
-          "label": "IMAGE | Make AI interview you before it writes your plan | TEST::18132309220641613",
+          "label": "IMAGE | Never start your day with carbs | TEST::18175444426443388",
           "media": {
-            "id": "18132309220641613",
+            "id": "18175444426443388",
             "type": "IMAGE",
-            "title": "Make AI interview you before it writes your plan",
-            "caption": "Make AI interview you before it writes your plan. Ask for a workout and you get ",
-            "postedAt": "2026-09-16T22:00:24+0000",
-            "permalink": "https://www.instagram.com/p/DdXTugnlu2c/"
+            "title": "Never start your day with carbs",
+            "caption": "Never start your day with carbs. How you break your fast decides how the rest of",
+            "postedAt": "2026-10-02T22:00:29+0000",
+            "permalink": "https://www.instagram.com/p/DeAgcmNoLQw/"
           },
           "phase": "done",
-          "spend": 4.51,
+          "spend": 1.99,
           "status": "PAUSED",
-          "visits": 45,
-          "adsetId": "120251013823880682",
-          "endTime": "2026-09-21T17:16:13-0500",
-          "mediaId": "18132309220641613",
+          "visits": 20,
+          "adsetId": "120251298309020682",
+          "endTime": "2026-10-07T17:16:15-0500",
+          "mediaId": "18175444426443388",
           "verdict": {
-            "spend": 4.5,
-            "reason": "$0.10/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "spend": 1.99,
+            "reason": "0.7 estimated follows on $1.99, needs 2 to be believed",
             "result": "lose",
-            "visits": 44,
-            "adsetId": "120251013823880682",
-            "costPerVisit": 0.1
+            "visits": 20,
+            "adsetId": "120251298309020682",
+            "estFollows": 0.7,
+            "costPerVisit": 0.1,
+            "costPerFollow": 2.84
           },
-          "createdAt": "2026-09-16T17:16:15-0500",
-          "impressions": 537,
-          "costPerVisit": 0.1
+          "createdAt": "2026-10-02T17:16:20-0500",
+          "estFollows": 0,
+          "impressions": 208,
+          "costPerVisit": 0.1,
+          "costPerFollow": null
         },
         {
-          "label": "REEL | 3 sets of ab wheel rollouts | TEST::17999415380804402",
+          "label": "REEL | Why bodybuilders suck their stomach in | TEST::18228291529330173",
           "media": {
-            "id": "17999415380804402",
+            "id": "18228291529330173",
             "type": "VIDEO",
-            "title": "3 sets of ab wheel rollouts",
-            "caption": "3 sets of ab wheel rollouts. Grab a wheel and do this one with me. Kneel with th",
-            "postedAt": "2026-09-20T14:02:04+0000",
-            "permalink": "https://www.instagram.com/reel/DdgwBSXFgDJ/"
+            "title": "Why bodybuilders suck their stomach in",
+            "caption": "Why bodybuilders suck their stomach in. You've seen the distended guts on stage ",
+            "postedAt": "2026-10-01T22:00:43+0000",
+            "permalink": "https://www.instagram.com/reel/Dd97qM5E8kf/"
           },
           "phase": "done",
-          "spend": 4.59,
+          "spend": 9.9,
           "status": "PAUSED",
-          "visits": 45,
-          "adsetId": "120251076818310682",
-          "endTime": "2026-09-25T09:16:44-0500",
-          "mediaId": "17999415380804402",
+          "visits": 37,
+          "adsetId": "120251280524750682",
+          "endTime": "2026-10-06T17:16:44-0500",
+          "mediaId": "18228291529330173",
           "verdict": {
-            "spend": 4.59,
-            "reason": "$0.10/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "spend": 9.9,
+            "reason": "1.4 estimated follows on $9.90, needs 2 to be believed",
             "result": "lose",
-            "visits": 45,
-            "adsetId": "120251076818310682",
-            "costPerVisit": 0.1
+            "visits": 37,
+            "adsetId": "120251280524750682",
+            "estFollows": 1.4,
+            "costPerVisit": 0.27,
+            "costPerFollow": 7.07
           },
-          "createdAt": "2026-09-20T09:16:48-0500",
-          "impressions": 511,
-          "costPerVisit": 0.1
+          "createdAt": "2026-10-01T17:16:46-0500",
+          "estFollows": 0,
+          "impressions": 789,
+          "costPerVisit": 0.27,
+          "costPerFollow": null
         },
         {
-          "label": "IMAGE | Your supplements are about 3% of your results | TEST::17874665394562729",
+          "label": "IMAGE | Skip the kettlebell swing | TEST::18118552615984780",
           "media": {
-            "id": "17874665394562729",
+            "id": "18118552615984780",
             "type": "IMAGE",
-            "title": "Your supplements are about 3% of your results",
-            "caption": "Your supplements are about 3% of your results. Not zero. But if your sleep, prot",
-            "postedAt": "2026-09-04T22:00:27+0000",
-            "permalink": "https://www.instagram.com/p/Dc4aMF3iQEt/"
+            "title": "Skip the kettlebell swing",
+            "caption": "Skip the kettlebell swing. Do the deadlift instead. A swing is a ballistic movem",
+            "postedAt": "2026-09-30T22:00:27+0000",
+            "permalink": "https://www.instagram.com/p/Dd7W21jmuG8/"
           },
           "phase": "done",
-          "spend": 4.51,
+          "spend": 9.92,
           "status": "PAUSED",
-          "visits": 41,
-          "adsetId": "120250868068030682",
-          "endTime": "2026-09-13T15:59:17-0500",
-          "mediaId": "17874665394562729",
+          "visits": 73,
+          "adsetId": "120251262037850682",
+          "endTime": "2026-10-05T17:15:42-0500",
+          "mediaId": "18118552615984780",
           "verdict": {
-            "spend": 4.51,
-            "reason": "$0.11/visit does not beat the champion's $0.07/visit (ties keep the champion)",
+            "spend": 9.92,
+            "reason": "$4.51/follower does not beat the champion's $1.55/follower (ties keep the champion)",
             "result": "lose",
-            "visits": 41,
-            "adsetId": "120250868068030682",
-            "costPerVisit": 0.11
+            "visits": 73,
+            "adsetId": "120251262037850682",
+            "estFollows": 2.2,
+            "costPerVisit": 0.14,
+            "costPerFollow": 4.51
           },
-          "createdAt": "2026-09-08T15:59:37-0500",
-          "impressions": 475,
-          "costPerVisit": 0.11
+          "createdAt": "2026-09-30T17:15:47-0500",
+          "estFollows": 0,
+          "impressions": 1120,
+          "costPerVisit": 0.14,
+          "costPerFollow": null
         },
         {
-          "label": "IMAGE | Eat your biggest meal earlier than you think | TEST::18171647218403973",
+          "label": "REEL | This is the arm workout I do before every photo shoot | TEST::18389865145161526",
           "media": {
-            "id": "18171647218403973",
-            "type": "IMAGE",
-            "title": "Eat your biggest meal earlier than you think",
-            "caption": "Eat your biggest meal earlier than you think. A huge meal right before bed means",
-            "postedAt": "2026-09-25T22:00:27+0000",
-            "permalink": "https://www.instagram.com/p/Ddue4d6oLQl/"
+            "id": "18389865145161526",
+            "type": "VIDEO",
+            "title": "This is the arm workout I do before every photo shoot",
+            "caption": "This is the arm workout I do before every photo shoot. Two to six minutes, a cou",
+            "postedAt": "2026-09-30T14:03:55+0000",
+            "permalink": "https://www.instagram.com/reel/Dd6f-bJgXNJ/"
           },
-          "phase": "running",
-          "spend": 4.15,
-          "status": "ACTIVE",
-          "visits": 34,
-          "adsetId": "120251180666670682",
-          "endTime": "2026-09-30T17:18:49-0500",
-          "mediaId": "18171647218403973",
-          "verdict": null,
-          "createdAt": "2026-09-25T17:18:52-0500",
-          "impressions": 393,
-          "costPerVisit": 0.12
+          "phase": "done",
+          "spend": 9.9,
+          "status": "PAUSED",
+          "visits": 183,
+          "adsetId": "120251256090700682",
+          "endTime": "2026-10-05T09:19:30-0500",
+          "mediaId": "18389865145161526",
+          "verdict": {
+            "spend": 9.9,
+            "reason": "$1.55/follower beats the champion's $2.18/follower (6.4 estimated follows)",
+            "result": "win",
+            "visits": 183,
+            "adsetId": "120251256090700682",
+            "estFollows": 6.4,
+            "costPerVisit": 0.05,
+            "costPerFollow": 1.55
+          },
+          "createdAt": "2026-09-30T09:19:44-0500",
+          "estFollows": 0,
+          "impressions": 1269,
+          "costPerVisit": 0.05,
+          "costPerFollow": null
         },
         {
-          "label": "IMAGE | Your abs have four muscle groups, not one | TEST::18144179356572775",
+          "label": "REEL | 8 hours in bed is not 8 hours of sleep | TEST::17872311336649833",
           "media": {
-            "id": "18144179356572775",
-            "type": "IMAGE",
-            "title": "Your abs have four muscle groups, not one",
-            "caption": "Your abs have four muscle groups, not one. Rectus abdominis, obliques, transvers",
-            "postedAt": "2026-09-27T22:00:27+0000",
-            "permalink": "https://www.instagram.com/p/DdzoeJMD2vY/"
+            "id": "17872311336649833",
+            "type": "VIDEO",
+            "title": "8 hours in bed is not 8 hours of sleep",
+            "caption": "8 hours in bed is not 8 hours of sleep. You went to bed at 10 and got up at 6 an",
+            "postedAt": "2026-09-29T22:00:43+0000",
+            "permalink": "https://www.instagram.com/reel/Dd4yExvgixY/"
           },
-          "phase": "running",
-          "spend": 2.3,
-          "status": "ACTIVE",
-          "visits": 18,
-          "adsetId": "120251203723280682",
-          "endTime": "2026-10-02T17:15:08-0500",
-          "mediaId": "18144179356572775",
-          "verdict": null,
-          "createdAt": "2026-09-27T17:15:11-0500",
-          "impressions": 203,
-          "costPerVisit": 0.13
+          "phase": "done",
+          "spend": 9.94,
+          "status": "PAUSED",
+          "visits": 25,
+          "adsetId": "120251241850600682",
+          "endTime": "2026-10-04T17:16:31-0500",
+          "mediaId": "17872311336649833",
+          "verdict": {
+            "spend": 9.94,
+            "reason": "1.1 estimated follows on $9.94, needs 2 to be believed",
+            "result": "lose",
+            "visits": 25,
+            "adsetId": "120251241850600682",
+            "estFollows": 1.1,
+            "costPerVisit": 0.4,
+            "costPerFollow": 9.04
+          },
+          "createdAt": "2026-09-29T17:16:35-0500",
+          "estFollows": 0,
+          "impressions": 636,
+          "costPerVisit": 0.4,
+          "costPerFollow": null
         },
         {
           "label": "IMAGE | Track how long you were asleep, not how long you were in bed | TEST::18129810488578491",
@@ -830,423 +1022,127 @@
             "postedAt": "2026-09-28T22:00:27+0000",
             "permalink": "https://www.instagram.com/p/Dd2NRIrEZuY/"
           },
-          "phase": "running",
-          "spend": 1.33,
-          "status": "ACTIVE",
-          "visits": 10,
+          "phase": "done",
+          "spend": 9.86,
+          "status": "PAUSED",
+          "visits": 91,
           "adsetId": "120251223699360682",
           "endTime": "2026-10-03T17:17:10-0500",
           "mediaId": "18129810488578491",
-          "verdict": null,
+          "verdict": {
+            "spend": 9.86,
+            "reason": "$3.08/follower does not beat the champion's $1.39/follower (ties keep the champion)",
+            "result": "lose",
+            "visits": 91,
+            "adsetId": "120251223699360682",
+            "estFollows": 3.2,
+            "costPerVisit": 0.11,
+            "costPerFollow": 3.08
+          },
           "createdAt": "2026-09-28T17:17:12-0500",
-          "impressions": 111,
-          "costPerVisit": 0.13
+          "estFollows": 0,
+          "impressions": 1000,
+          "costPerVisit": 0.11,
+          "costPerFollow": null
         },
         {
-          "label": "IMAGE | Protein powder is food, not a supplement | TEST::18135403525712727",
+          "label": "IMAGE | Your abs have four muscle groups, not one | TEST::18144179356572775",
           "media": {
-            "id": "18135403525712727",
+            "id": "18144179356572775",
             "type": "IMAGE",
-            "title": "Protein powder is food, not a supplement",
-            "caption": "Protein powder is food, not a supplement. It sits in the supplement aisle so it ",
-            "postedAt": "2026-09-20T22:00:27+0000",
-            "permalink": "https://www.instagram.com/p/Ddhm6GkoPz0/"
+            "title": "Your abs have four muscle groups, not one",
+            "caption": "Your abs have four muscle groups, not one. Rectus abdominis, obliques, transvers",
+            "postedAt": "2026-09-27T22:00:27+0000",
+            "permalink": "https://www.instagram.com/p/DdzoeJMD2vY/"
           },
           "phase": "done",
-          "spend": 4.54,
+          "spend": 9.92,
           "status": "PAUSED",
-          "visits": 34,
-          "adsetId": "120251080532770682",
-          "endTime": "2026-09-25T17:19:28-0500",
-          "mediaId": "18135403525712727",
+          "visits": 111,
+          "adsetId": "120251203723280682",
+          "endTime": "2026-10-02T17:15:08-0500",
+          "mediaId": "18144179356572775",
           "verdict": {
-            "spend": 4.5,
-            "reason": "$0.13/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "spend": 9.92,
+            "reason": "$2.31/follower does not beat the champion's $1.48/follower (ties keep the champion)",
             "result": "lose",
-            "visits": 34,
-            "adsetId": "120251080532770682",
-            "costPerVisit": 0.13
+            "visits": 111,
+            "adsetId": "120251203723280682",
+            "estFollows": 4.3,
+            "costPerVisit": 0.09,
+            "costPerFollow": 2.31
           },
-          "createdAt": "2026-09-20T17:19:30-0500",
-          "impressions": 397,
-          "costPerVisit": 0.13
+          "createdAt": "2026-09-27T17:15:11-0500",
+          "estFollows": 0,
+          "impressions": 1066,
+          "costPerVisit": 0.09,
+          "costPerFollow": null
         },
         {
-          "label": "IMAGE | Set an alarm for 11pm | TEST::18413323867084393",
+          "label": "REEL | Never start your day with carbs | TEST::17901849270581189",
           "media": {
-            "id": "18413323867084393",
-            "type": "IMAGE",
-            "title": "Set an alarm for 11pm",
-            "caption": "Set an alarm for 11pm. Not to sleep. To tell you the kitchen is closed. The hour",
-            "postedAt": "2026-09-23T22:00:25+0000",
-            "permalink": "https://www.instagram.com/p/DdpVSrkla37/"
-          },
-          "phase": "done",
-          "spend": 4.58,
-          "status": "PAUSED",
-          "visits": 29,
-          "adsetId": "120251141142260682",
-          "endTime": "2026-09-28T17:18:07-0500",
-          "mediaId": "18413323867084393",
-          "verdict": {
-            "spend": 4.58,
-            "reason": "$0.16/visit does not beat the champion's $0.08/visit (ties keep the champion)",
-            "result": "lose",
-            "visits": 29,
-            "adsetId": "120251141142260682",
-            "costPerVisit": 0.16
-          },
-          "createdAt": "2026-09-23T17:18:09-0500",
-          "impressions": 451,
-          "costPerVisit": 0.16
-        },
-        {
-          "label": "REEL | Stop doing ab exercises until you can actually see your abs | TEST::18624174223051709",
-          "media": {
-            "id": "18624174223051709",
+            "id": "17901849270581189",
             "type": "VIDEO",
-            "title": "Stop doing ab exercises until you can actually see your abs",
-            "caption": "Stop doing ab exercises until you can actually see your abs. You already have a ",
-            "postedAt": "2026-09-08T22:00:42+0000",
-            "permalink": "https://www.instagram.com/reel/DdCtYQOF69_/"
+            "title": "Never start your day with carbs",
+            "caption": "Never start your day with carbs. Cereal, toast, oatmeal, a banana on the way out",
+            "postedAt": "2026-09-26T22:01:25+0000",
+            "permalink": "https://www.instagram.com/reel/DdxDyUoDQdT/"
           },
           "phase": "done",
-          "spend": 4.54,
-          "status": "PAUSED",
-          "visits": 27,
-          "adsetId": "120250868876510682",
-          "endTime": "2026-09-13T17:18:44-0500",
-          "mediaId": "18624174223051709",
-          "verdict": {
-            "spend": 4.54,
-            "reason": "$0.17/visit does not beat the champion's $0.10/visit (ties keep the champion)",
-            "result": "lose",
-            "visits": 27,
-            "adsetId": "120250868876510682",
-            "costPerVisit": 0.17
-          },
-          "createdAt": "2026-09-08T17:18:46-0500",
-          "impressions": 438,
-          "costPerVisit": 0.17
-        },
-        {
-          "label": "REEL | Hundreds of crunches, and your waist never changed shape | TEST::18142961083581796",
-          "media": {
-            "id": "18142961083581796",
-            "type": "VIDEO",
-            "title": "Hundreds of crunches, and your waist never changed shape",
-            "caption": "Hundreds of crunches, and your waist never changed shape. Because a crunch train",
-            "postedAt": "2026-09-21T22:02:43+0000",
-            "permalink": "https://www.instagram.com/reel/DdkLylujl5e/"
-          },
-          "phase": "done",
-          "spend": 4.52,
-          "status": "PAUSED",
-          "visits": 24,
-          "adsetId": "120251101329720682",
-          "endTime": "2026-09-26T17:15:07-0500",
-          "mediaId": "18142961083581796",
-          "verdict": {
-            "spend": 4.52,
-            "reason": "$0.19/visit does not beat the champion's $0.08/visit (ties keep the champion)",
-            "result": "lose",
-            "visits": 24,
-            "adsetId": "120251101329720682",
-            "costPerVisit": 0.19
-          },
-          "createdAt": "2026-09-21T17:15:09-0500",
-          "impressions": 368,
-          "costPerVisit": 0.19
-        },
-        {
-          "label": "REEL | Your protein shake might be stopping your abs | TEST::18140555551597443",
-          "media": {
-            "id": "18140555551597443",
-            "type": "VIDEO",
-            "title": "Your protein shake might be stopping your abs",
-            "caption": "Your protein shake might be stopping your abs. Not because protein is bad. Becau",
-            "postedAt": "2026-09-10T22:01:24+0000",
-            "permalink": "https://www.instagram.com/reel/DdH3EbdlWIe/"
-          },
-          "phase": "done",
-          "spend": 4.5,
-          "status": "PAUSED",
-          "visits": 21,
-          "adsetId": "120250910902520682",
-          "endTime": "2026-09-15T17:17:51-0500",
-          "mediaId": "18140555551597443",
-          "verdict": {
-            "spend": 4.5,
-            "reason": "$0.21/visit does not beat the champion's $0.08/visit (ties keep the champion)",
-            "result": "lose",
-            "visits": 21,
-            "adsetId": "120250910902520682",
-            "costPerVisit": 0.21
-          },
-          "createdAt": "2026-09-10T17:17:53-0500",
-          "impressions": 407,
-          "costPerVisit": 0.21
-        },
-        {
-          "label": "REEL | Hire a maid instead of a personal trainer | TEST::18122536861661975",
-          "media": {
-            "id": "18122536861661975",
-            "type": "VIDEO",
-            "title": "Hire a maid instead of a personal trainer",
-            "caption": "Hire a maid instead of a personal trainer. Sounds backwards. It isn't — not if y",
-            "postedAt": "2026-09-03T22:00:43+0000",
-            "permalink": "https://www.instagram.com/reel/Dc11aEEG5a9/"
-          },
-          "phase": "done",
-          "spend": 4.58,
-          "status": "PAUSED",
-          "visits": 21,
-          "adsetId": "120250868067070682",
-          "endTime": "2026-09-13T15:59:17-0500",
-          "mediaId": "18122536861661975",
-          "verdict": {
-            "spend": 4.56,
-            "reason": "$0.22/visit does not beat the champion's $0.10/visit (ties keep the champion)",
-            "result": "lose",
-            "visits": 21,
-            "adsetId": "120250868067070682",
-            "costPerVisit": 0.22
-          },
-          "createdAt": "2026-09-08T15:59:28-0500",
-          "impressions": 423,
-          "costPerVisit": 0.22
-        },
-        {
-          "label": "REEL | Train abs every single day | TEST::17978977431092975",
-          "media": {
-            "id": "17978977431092975",
-            "type": "VIDEO",
-            "title": "Train abs every single day",
-            "caption": "Train abs every single day. You've been told to rest them like legs. Abs aren't ",
-            "postedAt": "2026-09-15T22:00:43+0000",
-            "permalink": "https://www.instagram.com/reel/DdUu8YaFMZL/"
-          },
-          "phase": "done",
-          "spend": 4.61,
-          "status": "PAUSED",
-          "visits": 20,
-          "adsetId": "120250992837930682",
-          "endTime": "2026-09-20T17:20:00-0500",
-          "mediaId": "17978977431092975",
-          "verdict": {
-            "spend": 4.61,
-            "reason": "$0.23/visit does not beat the champion's $0.07/visit (ties keep the champion)",
-            "result": "lose",
-            "visits": 20,
-            "adsetId": "120250992837930682",
-            "costPerVisit": 0.23
-          },
-          "createdAt": "2026-09-15T17:20:03-0500",
-          "impressions": 340,
-          "costPerVisit": 0.23
-        },
-        {
-          "label": "REEL | Most people jump rope with both feet — and that's why… | TEST::18089968919673234",
-          "media": {
-            "id": "18089968919673234",
-            "type": "VIDEO",
-            "title": "Most people jump rope with both feet — and that's why…",
-            "caption": "Most people jump rope with both feet — and that's why they keep tripping. Skip o",
-            "postedAt": "2026-09-18T22:00:56+0000",
-            "permalink": "https://www.instagram.com/reel/DdcdWSFkU-0/"
-          },
-          "phase": "done",
-          "spend": 4.5,
-          "status": "PAUSED",
-          "visits": 19,
-          "adsetId": "120251053598720682",
-          "endTime": "2026-09-23T17:19:57-0500",
-          "mediaId": "18089968919673234",
-          "verdict": {
-            "spend": 4.5,
-            "reason": "$0.24/visit does not beat the champion's $0.09/visit (ties keep the champion)",
-            "result": "lose",
-            "visits": 19,
-            "adsetId": "120251053598720682",
-            "costPerVisit": 0.24
-          },
-          "createdAt": "2026-09-18T17:19:59-0500",
-          "impressions": 372,
-          "costPerVisit": 0.24
-        },
-        {
-          "label": "REEL | You can have abs and still look wide | TEST::17991572051994947",
-          "media": {
-            "id": "17991572051994947",
-            "type": "VIDEO",
-            "title": "You can have abs and still look wide",
-            "caption": "You can have abs and still look wide. That is what nobody explains. Crunches bui",
-            "postedAt": "2026-09-14T22:00:48+0000",
-            "permalink": "https://www.instagram.com/reel/DdSKJ3oDzg7/"
-          },
-          "phase": "done",
-          "spend": 4.54,
+          "spend": 9.96,
           "status": "PAUSED",
           "visits": 13,
-          "adsetId": "120250973830410682",
-          "endTime": "2026-09-19T17:18:40-0500",
-          "mediaId": "17991572051994947",
+          "adsetId": "120251192418570682",
+          "endTime": "2026-10-04T14:19:31-0500",
+          "mediaId": "17901849270581189",
           "verdict": {
-            "spend": 4.53,
-            "reason": "$0.35/visit does not beat the champion's $0.07/visit (ties keep the champion)",
+            "spend": 9.96,
+            "reason": "0.5 estimated follows on $9.96, needs 2 to be believed",
             "result": "lose",
             "visits": 13,
-            "adsetId": "120250973830410682",
-            "costPerVisit": 0.35
+            "adsetId": "120251192418570682",
+            "estFollows": 0.5,
+            "costPerVisit": 0.77,
+            "costPerFollow": 19.92
           },
-          "createdAt": "2026-09-14T17:18:42-0500",
-          "impressions": 296,
-          "costPerVisit": 0.35
+          "createdAt": "2026-09-26T17:16:26-0500",
+          "estFollows": 0,
+          "impressions": 593,
+          "costPerVisit": 0.77,
+          "costPerFollow": null
         },
         {
-          "label": "REEL | Why I skip breakfast every single day | TEST::17908740057508951",
+          "label": "IMAGE | Eat your biggest meal earlier than you think | TEST::18171647218403973",
           "media": {
-            "id": "17908740057508951",
-            "type": "VIDEO",
-            "title": "Why I skip breakfast every single day",
-            "caption": "Why I skip breakfast every single day. Not because breakfast is evil. Because ea",
-            "postedAt": "2026-09-22T22:01:23+0000",
-            "permalink": "https://www.instagram.com/reel/Ddmwl0WCUH4/"
+            "id": "18171647218403973",
+            "type": "IMAGE",
+            "title": "Eat your biggest meal earlier than you think",
+            "caption": "Eat your biggest meal earlier than you think. A huge meal right before bed means",
+            "postedAt": "2026-09-25T22:00:27+0000",
+            "permalink": "https://www.instagram.com/p/Ddue4d6oLQl/"
           },
           "phase": "done",
-          "spend": 4.55,
+          "spend": 9.15,
           "status": "PAUSED",
-          "visits": 13,
-          "adsetId": "120251122219860682",
-          "endTime": "2026-09-27T17:19:59-0500",
-          "mediaId": "17908740057508951",
+          "visits": 84,
+          "adsetId": "120251180666670682",
+          "endTime": "2026-09-30T17:18:49-0500",
+          "mediaId": "18171647218403973",
           "verdict": {
-            "spend": 4.55,
-            "reason": "$0.35/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "spend": 9.15,
+            "reason": "$3.52/follower does not beat the champion's $1.69/follower (ties keep the champion)",
             "result": "lose",
-            "visits": 13,
-            "adsetId": "120251122219860682",
-            "costPerVisit": 0.35
+            "visits": 84,
+            "adsetId": "120251180666670682",
+            "estFollows": 2.6,
+            "costPerVisit": 0.11,
+            "costPerFollow": 3.52
           },
-          "createdAt": "2026-09-22T17:20:02-0500",
-          "impressions": 281,
-          "costPerVisit": 0.35
-        },
-        {
-          "label": "REEL | Milk is not a health food if you want abs | TEST::18104387519626708",
-          "media": {
-            "id": "18104387519626708",
-            "type": "VIDEO",
-            "title": "Milk is not a health food if you want abs",
-            "caption": "Milk is not a health food if you want abs. It's not poison either. But a \"health",
-            "postedAt": "2026-09-12T22:00:42+0000",
-            "permalink": "https://www.instagram.com/reel/DdNAj64DnuW/"
-          },
-          "phase": "done",
-          "spend": 4.54,
-          "status": "PAUSED",
-          "visits": 12,
-          "adsetId": "120250945212710682",
-          "endTime": "2026-09-17T17:15:37-0500",
-          "mediaId": "18104387519626708",
-          "verdict": {
-            "spend": 4.54,
-            "reason": "$0.38/visit does not beat the champion's $0.07/visit (ties keep the champion)",
-            "result": "lose",
-            "visits": 12,
-            "adsetId": "120250945212710682",
-            "costPerVisit": 0.38
-          },
-          "createdAt": "2026-09-12T17:15:41-0500",
-          "impressions": 324,
-          "costPerVisit": 0.38
-        },
-        {
-          "label": "REEL | I lost the weight in the hour I wasn't training | TEST::17899133421377575",
-          "media": {
-            "id": "17899133421377575",
-            "type": "VIDEO",
-            "title": "I lost the weight in the hour I wasn't training",
-            "caption": "I lost the weight in the hour I wasn't training. Dinner is done, you're on the c",
-            "postedAt": "2026-09-07T22:01:03+0000",
-            "permalink": "https://www.instagram.com/reel/DdAIo4-j_RS/"
-          },
-          "phase": "done",
-          "spend": 3.26,
-          "status": "PAUSED",
-          "visits": 8,
-          "adsetId": "120250868071570682",
-          "endTime": "2026-09-13T15:59:17-0500",
-          "mediaId": "17899133421377575",
-          "verdict": {
-            "spend": 3.26,
-            "reason": "8 visits on $3.26 — needs 10 to be believed",
-            "result": "lose",
-            "visits": 8,
-            "adsetId": "120250868071570682",
-            "costPerVisit": 0.41
-          },
-          "createdAt": "2026-09-08T15:59:58-0500",
-          "impressions": 279,
-          "costPerVisit": 0.41
-        },
-        {
-          "label": "REEL | The stomach vacuum is the one ab exercise that can… | TEST::17903051604586737",
-          "media": {
-            "id": "17903051604586737",
-            "type": "VIDEO",
-            "title": "The stomach vacuum is the one ab exercise that can…",
-            "caption": "The stomach vacuum is the one ab exercise that can actually pull your waist in. ",
-            "postedAt": "2026-09-21T20:52:00+0000",
-            "permalink": "https://www.instagram.com/reel/DdkD2GvGLp4/"
-          },
-          "phase": "done",
-          "spend": 4.53,
-          "status": "PAUSED",
-          "visits": 9,
-          "adsetId": "120251100836070682",
-          "endTime": "2026-09-26T16:18:41-0500",
-          "mediaId": "17903051604586737",
-          "verdict": {
-            "spend": 4.53,
-            "reason": "9 visits on $4.53 — needs 10 to be believed",
-            "result": "lose",
-            "visits": 9,
-            "adsetId": "120251100836070682",
-            "costPerVisit": 0.5
-          },
-          "createdAt": "2026-09-21T16:18:43-0500",
-          "impressions": 308,
-          "costPerVisit": 0.5
-        },
-        {
-          "label": "REEL | Jelly beans beat soda | TEST::18092465420556985",
-          "media": {
-            "id": "18092465420556985",
-            "type": "VIDEO",
-            "title": "Jelly beans beat soda",
-            "caption": "Jelly beans beat soda. Here's the study. Same sugar. Same calories. Completely d",
-            "postedAt": "2026-09-17T22:00:43+0000",
-            "permalink": "https://www.instagram.com/reel/DdZ4iTWj9D0/"
-          },
-          "phase": "done",
-          "spend": 4.56,
-          "status": "PAUSED",
-          "visits": 7,
-          "adsetId": "120251033352920682",
-          "endTime": "2026-09-22T17:16:59-0500",
-          "mediaId": "18092465420556985",
-          "verdict": {
-            "spend": 4.54,
-            "reason": "7 visits on $4.54 — needs 10 to be believed",
-            "result": "lose",
-            "visits": 7,
-            "adsetId": "120251033352920682",
-            "costPerVisit": 0.65
-          },
-          "createdAt": "2026-09-17T17:17:01-0500",
-          "impressions": 316,
-          "costPerVisit": 0.65
+          "createdAt": "2026-09-25T17:18:52-0500",
+          "estFollows": 0,
+          "impressions": 900,
+          "costPerVisit": 0.11,
+          "costPerFollow": null
         },
         {
           "label": "REEL | Weigh yourself every single day | TEST::18432738010176499",
@@ -1274,8 +1170,750 @@
             "costPerVisit": 0.76
           },
           "createdAt": "2026-09-24T17:19:07-0500",
+          "estFollows": 0,
           "impressions": 268,
-          "costPerVisit": 0.76
+          "costPerVisit": 0.76,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Set an alarm for 11pm | TEST::18413323867084393",
+          "media": {
+            "id": "18413323867084393",
+            "type": "IMAGE",
+            "title": "Set an alarm for 11pm",
+            "caption": "Set an alarm for 11pm. Not to sleep. To tell you the kitchen is closed. The hour",
+            "postedAt": "2026-09-23T22:00:25+0000",
+            "permalink": "https://www.instagram.com/p/DdpVSrkla37/"
+          },
+          "phase": "done",
+          "spend": 4.58,
+          "status": "PAUSED",
+          "visits": 29,
+          "adsetId": "120251141142260682",
+          "endTime": "2026-09-28T17:18:07-0500",
+          "mediaId": "18413323867084393",
+          "verdict": {
+            "spend": 4.58,
+            "reason": "$0.16/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 29,
+            "adsetId": "120251141142260682",
+            "costPerVisit": 0.16
+          },
+          "createdAt": "2026-09-23T17:18:09-0500",
+          "estFollows": 0,
+          "impressions": 451,
+          "costPerVisit": 0.16,
+          "costPerFollow": null
+        },
+        {
+          "label": "POST | untitled | TEST::17928711516410181",
+          "media": {
+            "id": "17928711516410181",
+            "type": null,
+            "title": "untitled",
+            "caption": ""
+          },
+          "phase": "done",
+          "spend": 0,
+          "status": "PAUSED",
+          "visits": 0,
+          "adsetId": "120251135458810682",
+          "endTime": "2026-09-28T09:19:04-0500",
+          "mediaId": "17928711516410181",
+          "verdict": {
+            "spend": 0,
+            "reason": "0 visits on $0.00 — needs 10 to be believed",
+            "result": "lose",
+            "visits": 0,
+            "adsetId": "120251135458810682",
+            "costPerVisit": null
+          },
+          "createdAt": "2026-09-23T09:19:06-0500",
+          "estFollows": 0,
+          "impressions": 1,
+          "costPerVisit": null,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Why I skip breakfast every single day | TEST::17908740057508951",
+          "media": {
+            "id": "17908740057508951",
+            "type": "VIDEO",
+            "title": "Why I skip breakfast every single day",
+            "caption": "Why I skip breakfast every single day. Not because breakfast is evil. Because ea",
+            "postedAt": "2026-09-22T22:01:23+0000",
+            "permalink": "https://www.instagram.com/reel/Ddmwl0WCUH4/"
+          },
+          "phase": "done",
+          "spend": 4.55,
+          "status": "PAUSED",
+          "visits": 13,
+          "adsetId": "120251122219860682",
+          "endTime": "2026-09-27T17:19:59-0500",
+          "mediaId": "17908740057508951",
+          "verdict": {
+            "spend": 4.55,
+            "reason": "$0.35/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 13,
+            "adsetId": "120251122219860682",
+            "costPerVisit": 0.35
+          },
+          "createdAt": "2026-09-22T17:20:02-0500",
+          "estFollows": 0,
+          "impressions": 281,
+          "costPerVisit": 0.35,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Hundreds of crunches, and your waist never changed shape | TEST::18142961083581796",
+          "media": {
+            "id": "18142961083581796",
+            "type": "VIDEO",
+            "title": "Hundreds of crunches, and your waist never changed shape",
+            "caption": "Hundreds of crunches, and your waist never changed shape. Because a crunch train",
+            "postedAt": "2026-09-21T22:02:43+0000",
+            "permalink": "https://www.instagram.com/reel/DdkLylujl5e/"
+          },
+          "phase": "done",
+          "spend": 4.52,
+          "status": "PAUSED",
+          "visits": 24,
+          "adsetId": "120251101329720682",
+          "endTime": "2026-09-26T17:15:07-0500",
+          "mediaId": "18142961083581796",
+          "verdict": {
+            "spend": 4.52,
+            "reason": "$0.19/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 24,
+            "adsetId": "120251101329720682",
+            "costPerVisit": 0.19
+          },
+          "createdAt": "2026-09-21T17:15:09-0500",
+          "estFollows": 0,
+          "impressions": 368,
+          "costPerVisit": 0.19,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | The stomach vacuum is the one ab exercise that can… | TEST::17903051604586737",
+          "media": {
+            "id": "17903051604586737",
+            "type": "VIDEO",
+            "title": "The stomach vacuum is the one ab exercise that can…",
+            "caption": "The stomach vacuum is the one ab exercise that can actually pull your waist in. ",
+            "postedAt": "2026-09-21T20:52:00+0000",
+            "permalink": "https://www.instagram.com/reel/DdkD2GvGLp4/"
+          },
+          "phase": "done",
+          "spend": 4.53,
+          "status": "PAUSED",
+          "visits": 9,
+          "adsetId": "120251100836070682",
+          "endTime": "2026-09-26T16:18:41-0500",
+          "mediaId": "17903051604586737",
+          "verdict": {
+            "spend": 4.53,
+            "reason": "9 visits on $4.53 — needs 10 to be believed",
+            "result": "lose",
+            "visits": 9,
+            "adsetId": "120251100836070682",
+            "costPerVisit": 0.5
+          },
+          "createdAt": "2026-09-21T16:18:43-0500",
+          "estFollows": 0,
+          "impressions": 308,
+          "costPerVisit": 0.5,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Protein powder is food, not a supplement | TEST::18135403525712727",
+          "media": {
+            "id": "18135403525712727",
+            "type": "IMAGE",
+            "title": "Protein powder is food, not a supplement",
+            "caption": "Protein powder is food, not a supplement. It sits in the supplement aisle so it ",
+            "postedAt": "2026-09-20T22:00:27+0000",
+            "permalink": "https://www.instagram.com/p/Ddhm6GkoPz0/"
+          },
+          "phase": "done",
+          "spend": 4.54,
+          "status": "PAUSED",
+          "visits": 34,
+          "adsetId": "120251080532770682",
+          "endTime": "2026-09-25T17:19:28-0500",
+          "mediaId": "18135403525712727",
+          "verdict": {
+            "spend": 4.5,
+            "reason": "$0.13/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 34,
+            "adsetId": "120251080532770682",
+            "costPerVisit": 0.13
+          },
+          "createdAt": "2026-09-20T17:19:30-0500",
+          "estFollows": 0,
+          "impressions": 397,
+          "costPerVisit": 0.13,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | 3 sets of ab wheel rollouts | TEST::17999415380804402",
+          "media": {
+            "id": "17999415380804402",
+            "type": "VIDEO",
+            "title": "3 sets of ab wheel rollouts",
+            "caption": "3 sets of ab wheel rollouts. Grab a wheel and do this one with me. Kneel with th",
+            "postedAt": "2026-09-20T14:02:04+0000",
+            "permalink": "https://www.instagram.com/reel/DdgwBSXFgDJ/"
+          },
+          "phase": "done",
+          "spend": 4.59,
+          "status": "PAUSED",
+          "visits": 45,
+          "adsetId": "120251076818310682",
+          "endTime": "2026-09-25T09:16:44-0500",
+          "mediaId": "17999415380804402",
+          "verdict": {
+            "spend": 4.59,
+            "reason": "$0.10/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 45,
+            "adsetId": "120251076818310682",
+            "costPerVisit": 0.1
+          },
+          "createdAt": "2026-09-20T09:16:48-0500",
+          "estFollows": 0,
+          "impressions": 511,
+          "costPerVisit": 0.1,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Three-minute rounds at home, no equipment | TEST::18020502953723603",
+          "media": {
+            "id": "18020502953723603",
+            "type": "IMAGE",
+            "title": "Three-minute rounds at home, no equipment",
+            "caption": "Three-minute rounds at home, no equipment. Shadow boxing is free cardio that req",
+            "postedAt": "2026-09-19T22:00:26+0000",
+            "permalink": "https://www.instagram.com/p/DdfCHJIHa9q/"
+          },
+          "phase": "done",
+          "spend": 4.52,
+          "status": "PAUSED",
+          "visits": 70,
+          "adsetId": "120251067439560682",
+          "endTime": "2026-09-24T17:18:38-0500",
+          "mediaId": "18020502953723603",
+          "verdict": {
+            "spend": 4.52,
+            "reason": "$0.07/visit beats the champion's $0.09/visit (69 visits)",
+            "result": "win",
+            "visits": 69,
+            "adsetId": "120251067439560682",
+            "costPerVisit": 0.07
+          },
+          "createdAt": "2026-09-19T17:18:39-0500",
+          "estFollows": 0,
+          "impressions": 619,
+          "costPerVisit": 0.06,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Sodium is why the scale jumped 4 pounds overnight | TEST::17935154031127049",
+          "media": {
+            "id": "17935154031127049",
+            "type": "IMAGE",
+            "title": "Sodium is why the scale jumped 4 pounds overnight",
+            "caption": "Sodium is why the scale jumped 4 pounds overnight. You did not gain 4 pounds of ",
+            "postedAt": "2026-09-19T14:00:29+0000",
+            "permalink": "https://www.instagram.com/p/DdeLL1QFZUO/"
+          },
+          "phase": "done",
+          "spend": 4.62,
+          "status": "PAUSED",
+          "visits": 80,
+          "adsetId": "120251063435350682",
+          "endTime": "2026-09-24T09:18:57-0500",
+          "mediaId": "17935154031127049",
+          "verdict": {
+            "spend": 4.59,
+            "reason": "$0.06/visit beats the champion's $0.09/visit (80 visits)",
+            "result": "win",
+            "visits": 80,
+            "adsetId": "120251063435350682",
+            "costPerVisit": 0.06
+          },
+          "createdAt": "2026-09-19T09:18:59-0500",
+          "estFollows": 0,
+          "impressions": 605,
+          "costPerVisit": 0.06,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Most people jump rope with both feet — and that's why… | TEST::18089968919673234",
+          "media": {
+            "id": "18089968919673234",
+            "type": "VIDEO",
+            "title": "Most people jump rope with both feet — and that's why…",
+            "caption": "Most people jump rope with both feet — and that's why they keep tripping. Skip o",
+            "postedAt": "2026-09-18T22:00:56+0000",
+            "permalink": "https://www.instagram.com/reel/DdcdWSFkU-0/"
+          },
+          "phase": "done",
+          "spend": 4.5,
+          "status": "PAUSED",
+          "visits": 19,
+          "adsetId": "120251053598720682",
+          "endTime": "2026-09-23T17:19:57-0500",
+          "mediaId": "18089968919673234",
+          "verdict": {
+            "spend": 4.5,
+            "reason": "$0.24/visit does not beat the champion's $0.09/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 19,
+            "adsetId": "120251053598720682",
+            "costPerVisit": 0.24
+          },
+          "createdAt": "2026-09-18T17:19:59-0500",
+          "estFollows": 0,
+          "impressions": 372,
+          "costPerVisit": 0.24,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Jelly beans beat soda | TEST::18092465420556985",
+          "media": {
+            "id": "18092465420556985",
+            "type": "VIDEO",
+            "title": "Jelly beans beat soda",
+            "caption": "Jelly beans beat soda. Here's the study. Same sugar. Same calories. Completely d",
+            "postedAt": "2026-09-17T22:00:43+0000",
+            "permalink": "https://www.instagram.com/reel/DdZ4iTWj9D0/"
+          },
+          "phase": "done",
+          "spend": 4.56,
+          "status": "PAUSED",
+          "visits": 7,
+          "adsetId": "120251033352920682",
+          "endTime": "2026-09-22T17:16:59-0500",
+          "mediaId": "18092465420556985",
+          "verdict": {
+            "spend": 4.54,
+            "reason": "7 visits on $4.54 — needs 10 to be believed",
+            "result": "lose",
+            "visits": 7,
+            "adsetId": "120251033352920682",
+            "costPerVisit": 0.65
+          },
+          "createdAt": "2026-09-17T17:17:01-0500",
+          "estFollows": 0,
+          "impressions": 316,
+          "costPerVisit": 0.65,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Make AI interview you before it writes your plan | TEST::18132309220641613",
+          "media": {
+            "id": "18132309220641613",
+            "type": "IMAGE",
+            "title": "Make AI interview you before it writes your plan",
+            "caption": "Make AI interview you before it writes your plan. Ask for a workout and you get ",
+            "postedAt": "2026-09-16T22:00:24+0000",
+            "permalink": "https://www.instagram.com/p/DdXTugnlu2c/"
+          },
+          "phase": "done",
+          "spend": 4.51,
+          "status": "PAUSED",
+          "visits": 45,
+          "adsetId": "120251013823880682",
+          "endTime": "2026-09-21T17:16:13-0500",
+          "mediaId": "18132309220641613",
+          "verdict": {
+            "spend": 4.5,
+            "reason": "$0.10/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 44,
+            "adsetId": "120251013823880682",
+            "costPerVisit": 0.1
+          },
+          "createdAt": "2026-09-16T17:16:15-0500",
+          "estFollows": 0,
+          "impressions": 537,
+          "costPerVisit": 0.1,
+          "costPerFollow": null
+        },
+        {
+          "label": "POST | untitled | TEST::18410209768086969",
+          "media": {
+            "id": "18410209768086969",
+            "type": null,
+            "title": "untitled",
+            "caption": ""
+          },
+          "phase": "done",
+          "spend": 1.25,
+          "status": "PAUSED",
+          "visits": 0,
+          "adsetId": "120251008037770682",
+          "endTime": "2026-09-21T09:18:45-0500",
+          "mediaId": "18410209768086969",
+          "verdict": {
+            "spend": 1.25,
+            "reason": "0 visits on $1.25 — needs 10 to be believed",
+            "result": "lose",
+            "visits": 0,
+            "adsetId": "120251008037770682",
+            "costPerVisit": null
+          },
+          "createdAt": "2026-09-16T09:18:48-0500",
+          "estFollows": 0,
+          "impressions": 107,
+          "costPerVisit": null,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Train abs every single day | TEST::17978977431092975",
+          "media": {
+            "id": "17978977431092975",
+            "type": "VIDEO",
+            "title": "Train abs every single day",
+            "caption": "Train abs every single day. You've been told to rest them like legs. Abs aren't ",
+            "postedAt": "2026-09-15T22:00:43+0000",
+            "permalink": "https://www.instagram.com/reel/DdUu8YaFMZL/"
+          },
+          "phase": "done",
+          "spend": 4.61,
+          "status": "PAUSED",
+          "visits": 20,
+          "adsetId": "120250992837930682",
+          "endTime": "2026-09-20T17:20:00-0500",
+          "mediaId": "17978977431092975",
+          "verdict": {
+            "spend": 4.61,
+            "reason": "$0.23/visit does not beat the champion's $0.07/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 20,
+            "adsetId": "120250992837930682",
+            "costPerVisit": 0.23
+          },
+          "createdAt": "2026-09-15T17:20:03-0500",
+          "estFollows": 0,
+          "impressions": 340,
+          "costPerVisit": 0.23,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | You can have abs and still look wide | TEST::17991572051994947",
+          "media": {
+            "id": "17991572051994947",
+            "type": "VIDEO",
+            "title": "You can have abs and still look wide",
+            "caption": "You can have abs and still look wide. That is what nobody explains. Crunches bui",
+            "postedAt": "2026-09-14T22:00:48+0000",
+            "permalink": "https://www.instagram.com/reel/DdSKJ3oDzg7/"
+          },
+          "phase": "done",
+          "spend": 4.54,
+          "status": "PAUSED",
+          "visits": 13,
+          "adsetId": "120250973830410682",
+          "endTime": "2026-09-19T17:18:40-0500",
+          "mediaId": "17991572051994947",
+          "verdict": {
+            "spend": 4.53,
+            "reason": "$0.35/visit does not beat the champion's $0.07/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 13,
+            "adsetId": "120250973830410682",
+            "costPerVisit": 0.35
+          },
+          "createdAt": "2026-09-14T17:18:42-0500",
+          "estFollows": 0,
+          "impressions": 296,
+          "costPerVisit": 0.35,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Try to knee yourself in the face | TEST::17911245750466310",
+          "media": {
+            "id": "17911245750466310",
+            "type": "IMAGE",
+            "title": "Try to knee yourself in the face",
+            "caption": "Try to knee yourself in the face. That's the cue for a real sit-up. If your head",
+            "postedAt": "2026-09-13T22:00:31+0000",
+            "permalink": "https://www.instagram.com/p/DdPlWaxGG3u/"
+          },
+          "phase": "done",
+          "spend": 4.51,
+          "status": "PAUSED",
+          "visits": 53,
+          "adsetId": "120250956316700682",
+          "endTime": "2026-09-18T17:16:37-0500",
+          "mediaId": "17911245750466310",
+          "verdict": {
+            "spend": 4.51,
+            "reason": "$0.09/visit does not beat the champion's $0.07/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 52,
+            "adsetId": "120250956316700682",
+            "costPerVisit": 0.09
+          },
+          "createdAt": "2026-09-13T17:16:38-0500",
+          "estFollows": 0,
+          "impressions": 475,
+          "costPerVisit": 0.09,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | This $17 infomercial gimmick beats every crunch | TEST::17996865398991415",
+          "media": {
+            "id": "17996865398991415",
+            "type": "VIDEO",
+            "title": "This $17 infomercial gimmick beats every crunch",
+            "caption": "This $17 infomercial gimmick beats every crunch. The ab wheel keeps your abs und",
+            "postedAt": "2026-09-13T14:02:24+0000",
+            "permalink": "https://www.instagram.com/reel/DdOubn3FFWS/"
+          },
+          "phase": "done",
+          "spend": 4.5,
+          "status": "PAUSED",
+          "visits": 48,
+          "adsetId": "120250952645250682",
+          "endTime": "2026-09-18T09:17:38-0500",
+          "mediaId": "17996865398991415",
+          "verdict": {
+            "spend": 4.5,
+            "reason": "$0.09/visit does not beat the champion's $0.07/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 48,
+            "adsetId": "120250952645250682",
+            "costPerVisit": 0.09
+          },
+          "createdAt": "2026-09-13T09:17:40-0500",
+          "estFollows": 0,
+          "impressions": 460,
+          "costPerVisit": 0.09,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Milk is not a health food if you want abs | TEST::18104387519626708",
+          "media": {
+            "id": "18104387519626708",
+            "type": "VIDEO",
+            "title": "Milk is not a health food if you want abs",
+            "caption": "Milk is not a health food if you want abs. It's not poison either. But a \"health",
+            "postedAt": "2026-09-12T22:00:42+0000",
+            "permalink": "https://www.instagram.com/reel/DdNAj64DnuW/"
+          },
+          "phase": "done",
+          "spend": 4.54,
+          "status": "PAUSED",
+          "visits": 12,
+          "adsetId": "120250945212710682",
+          "endTime": "2026-09-17T17:15:37-0500",
+          "mediaId": "18104387519626708",
+          "verdict": {
+            "spend": 4.54,
+            "reason": "$0.38/visit does not beat the champion's $0.07/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 12,
+            "adsetId": "120250945212710682",
+            "costPerVisit": 0.38
+          },
+          "createdAt": "2026-09-12T17:15:41-0500",
+          "estFollows": 0,
+          "impressions": 324,
+          "costPerVisit": 0.38,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Milk is not a health food if you want abs | TEST::17909933289467493",
+          "media": {
+            "id": "17909933289467493",
+            "type": "IMAGE",
+            "title": "Milk is not a health food if you want abs",
+            "caption": "Milk is not a health food if you want abs. A glass with every meal is 400 calori",
+            "postedAt": "2026-09-11T22:00:26+0000",
+            "permalink": "https://www.instagram.com/p/DdKbwNFnXQN/"
+          },
+          "phase": "done",
+          "spend": 4.53,
+          "status": "PAUSED",
+          "visits": 74,
+          "adsetId": "120250931319700682",
+          "endTime": "2026-09-16T17:16:08-0500",
+          "mediaId": "17909933289467493",
+          "verdict": {
+            "spend": 4.53,
+            "reason": "$0.06/visit beats the champion's $0.08/visit (74 visits)",
+            "result": "win",
+            "visits": 74,
+            "adsetId": "120250931319700682",
+            "costPerVisit": 0.06
+          },
+          "createdAt": "2026-09-11T17:16:09-0500",
+          "estFollows": 0,
+          "impressions": 606,
+          "costPerVisit": 0.06,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Your protein shake might be stopping your abs | TEST::18140555551597443",
+          "media": {
+            "id": "18140555551597443",
+            "type": "VIDEO",
+            "title": "Your protein shake might be stopping your abs",
+            "caption": "Your protein shake might be stopping your abs. Not because protein is bad. Becau",
+            "postedAt": "2026-09-10T22:01:24+0000",
+            "permalink": "https://www.instagram.com/reel/DdH3EbdlWIe/"
+          },
+          "phase": "done",
+          "spend": 4.5,
+          "status": "PAUSED",
+          "visits": 21,
+          "adsetId": "120250910902520682",
+          "endTime": "2026-09-15T17:17:51-0500",
+          "mediaId": "18140555551597443",
+          "verdict": {
+            "spend": 4.5,
+            "reason": "$0.21/visit does not beat the champion's $0.08/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 21,
+            "adsetId": "120250910902520682",
+            "costPerVisit": 0.21
+          },
+          "createdAt": "2026-09-10T17:17:53-0500",
+          "estFollows": 0,
+          "impressions": 407,
+          "costPerVisit": 0.21,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Train your abs every single day | TEST::18133073164657545",
+          "media": {
+            "id": "18133073164657545",
+            "type": "IMAGE",
+            "title": "Train your abs every single day",
+            "caption": "Train your abs every single day. Abs recover fast. They're built to work all day",
+            "postedAt": "2026-09-09T22:00:31+0000",
+            "permalink": "https://www.instagram.com/p/DdFSLHplpDf/"
+          },
+          "phase": "done",
+          "spend": 4.53,
+          "status": "PAUSED",
+          "visits": 49,
+          "adsetId": "120250888181140682",
+          "endTime": "2026-09-14T17:16:20-0500",
+          "mediaId": "18133073164657545",
+          "verdict": {
+            "spend": 4.52,
+            "reason": "$0.09/visit does not beat the champion's $0.09/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 49,
+            "adsetId": "120250888181140682",
+            "costPerVisit": 0.09
+          },
+          "createdAt": "2026-09-09T17:16:22-0500",
+          "estFollows": 0,
+          "impressions": 552,
+          "costPerVisit": 0.09,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Stop doing ab exercises until you can actually see your abs | TEST::18624174223051709",
+          "media": {
+            "id": "18624174223051709",
+            "type": "VIDEO",
+            "title": "Stop doing ab exercises until you can actually see your abs",
+            "caption": "Stop doing ab exercises until you can actually see your abs. You already have a ",
+            "postedAt": "2026-09-08T22:00:42+0000",
+            "permalink": "https://www.instagram.com/reel/DdCtYQOF69_/"
+          },
+          "phase": "done",
+          "spend": 4.54,
+          "status": "PAUSED",
+          "visits": 27,
+          "adsetId": "120250868876510682",
+          "endTime": "2026-09-13T17:18:44-0500",
+          "mediaId": "18624174223051709",
+          "verdict": {
+            "spend": 4.54,
+            "reason": "$0.17/visit does not beat the champion's $0.10/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 27,
+            "adsetId": "120250868876510682",
+            "costPerVisit": 0.17
+          },
+          "createdAt": "2026-09-08T17:18:46-0500",
+          "estFollows": 0,
+          "impressions": 438,
+          "costPerVisit": 0.17,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | I lost the weight in the hour I wasn't training | TEST::17899133421377575",
+          "media": {
+            "id": "17899133421377575",
+            "type": "VIDEO",
+            "title": "I lost the weight in the hour I wasn't training",
+            "caption": "I lost the weight in the hour I wasn't training. Dinner is done, you're on the c",
+            "postedAt": "2026-09-07T22:01:03+0000",
+            "permalink": "https://www.instagram.com/reel/DdAIo4-j_RS/"
+          },
+          "phase": "done",
+          "spend": 3.26,
+          "status": "PAUSED",
+          "visits": 8,
+          "adsetId": "120250868071570682",
+          "endTime": "2026-09-13T15:59:17-0500",
+          "mediaId": "17899133421377575",
+          "verdict": {
+            "spend": 3.26,
+            "reason": "8 visits on $3.26 — needs 10 to be believed",
+            "result": "lose",
+            "visits": 8,
+            "adsetId": "120250868071570682",
+            "costPerVisit": 0.41
+          },
+          "createdAt": "2026-09-08T15:59:58-0500",
+          "estFollows": 0,
+          "impressions": 279,
+          "costPerVisit": 0.41,
+          "costPerFollow": null
+        },
+        {
+          "label": "IMAGE | Ten minutes of jump rope beats thirty on a treadmill | TEST::18144562216559806",
+          "media": {
+            "id": "18144562216559806",
+            "type": "IMAGE",
+            "title": "Ten minutes of jump rope beats thirty on a treadmill",
+            "caption": "Ten minutes of jump rope beats thirty on a treadmill. Same calorie burn in a thi",
+            "postedAt": "2026-09-06T22:00:26+0000",
+            "permalink": "https://www.instagram.com/p/Dc9jxykoGbh/"
+          },
+          "phase": "done",
+          "spend": 4.52,
+          "status": "PAUSED",
+          "visits": 66,
+          "adsetId": "120250868070210682",
+          "endTime": "2026-09-13T15:59:17-0500",
+          "mediaId": "18144562216559806",
+          "verdict": {
+            "spend": 4.52,
+            "reason": "$0.07/visit beats the champion's $0.10/visit (66 visits)",
+            "result": "win",
+            "visits": 66,
+            "adsetId": "120250868070210682",
+            "costPerVisit": 0.07
+          },
+          "createdAt": "2026-09-08T15:59:52-0500",
+          "estFollows": 0,
+          "impressions": 584,
+          "costPerVisit": 0.07,
+          "costPerFollow": null
         },
         {
           "label": "REEL | Make AI macro estimates way more accurate | TEST::17909653590464795",
@@ -1303,168 +1941,708 @@
             "costPerVisit": 0.85
           },
           "createdAt": "2026-09-08T15:59:43-0500",
+          "estFollows": 0,
           "impressions": 237,
-          "costPerVisit": 0.85
+          "costPerVisit": 0.85,
+          "costPerFollow": null
         },
         {
-          "label": "REEL | Never start your day with carbs | TEST::17901849270581189",
+          "label": "IMAGE | Your supplements are about 3% of your results | TEST::17874665394562729",
           "media": {
-            "id": "17901849270581189",
+            "id": "17874665394562729",
+            "type": "IMAGE",
+            "title": "Your supplements are about 3% of your results",
+            "caption": "Your supplements are about 3% of your results. Not zero. But if your sleep, prot",
+            "postedAt": "2026-09-04T22:00:27+0000",
+            "permalink": "https://www.instagram.com/p/Dc4aMF3iQEt/"
+          },
+          "phase": "done",
+          "spend": 4.51,
+          "status": "PAUSED",
+          "visits": 41,
+          "adsetId": "120250868068030682",
+          "endTime": "2026-09-13T15:59:17-0500",
+          "mediaId": "17874665394562729",
+          "verdict": {
+            "spend": 4.51,
+            "reason": "$0.11/visit does not beat the champion's $0.07/visit (ties keep the champion)",
+            "result": "lose",
+            "visits": 41,
+            "adsetId": "120250868068030682",
+            "costPerVisit": 0.11
+          },
+          "createdAt": "2026-09-08T15:59:37-0500",
+          "estFollows": 0,
+          "impressions": 475,
+          "costPerVisit": 0.11,
+          "costPerFollow": null
+        },
+        {
+          "label": "REEL | Hire a maid instead of a personal trainer | TEST::18122536861661975",
+          "media": {
+            "id": "18122536861661975",
             "type": "VIDEO",
-            "title": "Never start your day with carbs",
-            "caption": "Never start your day with carbs. Cereal, toast, oatmeal, a banana on the way out",
-            "postedAt": "2026-09-26T22:01:25+0000",
-            "permalink": "https://www.instagram.com/reel/DdxDyUoDQdT/"
-          },
-          "phase": "running",
-          "spend": 0,
-          "status": "WITH_ISSUES",
-          "visits": 0,
-          "adsetId": "120251192418570682",
-          "endTime": "2026-10-01T17:16:24-0500",
-          "mediaId": "17901849270581189",
-          "verdict": null,
-          "createdAt": "2026-09-26T17:16:26-0500",
-          "impressions": 0,
-          "costPerVisit": null
-        },
-        {
-          "label": "POST | untitled | TEST::17928711516410181",
-          "media": {
-            "id": "17928711516410181",
-            "type": null,
-            "title": "untitled",
-            "caption": ""
+            "title": "Hire a maid instead of a personal trainer",
+            "caption": "Hire a maid instead of a personal trainer. Sounds backwards. It isn't — not if y",
+            "postedAt": "2026-09-03T22:00:43+0000",
+            "permalink": "https://www.instagram.com/reel/Dc11aEEG5a9/"
           },
           "phase": "done",
-          "spend": 0,
+          "spend": 4.58,
           "status": "PAUSED",
-          "visits": 0,
-          "adsetId": "120251135458810682",
-          "endTime": "2026-09-28T09:19:04-0500",
-          "mediaId": "17928711516410181",
+          "visits": 21,
+          "adsetId": "120250868067070682",
+          "endTime": "2026-09-13T15:59:17-0500",
+          "mediaId": "18122536861661975",
           "verdict": {
-            "spend": 0,
-            "reason": "0 visits on $0.00 — needs 10 to be believed",
+            "spend": 4.56,
+            "reason": "$0.22/visit does not beat the champion's $0.10/visit (ties keep the champion)",
             "result": "lose",
-            "visits": 0,
-            "adsetId": "120251135458810682",
-            "costPerVisit": null
+            "visits": 21,
+            "adsetId": "120250868067070682",
+            "costPerVisit": 0.22
           },
-          "createdAt": "2026-09-23T09:19:06-0500",
-          "impressions": 1,
-          "costPerVisit": null
+          "createdAt": "2026-09-08T15:59:28-0500",
+          "estFollows": 0,
+          "impressions": 423,
+          "costPerVisit": 0.22,
+          "costPerFollow": null
         },
         {
-          "label": "POST | untitled | TEST::18410209768086969",
+          "label": "IMAGE | Pick a sport, not a cardio machine | TEST::17983238982111705",
           "media": {
-            "id": "18410209768086969",
-            "type": null,
-            "title": "untitled",
-            "caption": ""
+            "id": "17983238982111705",
+            "type": "IMAGE",
+            "title": "Pick a sport, not a cardio machine",
+            "caption": "Pick a sport, not a cardio machine. The treadmill isn't better than kickboxing. ",
+            "postedAt": "2026-09-02T22:00:26+0000",
+            "permalink": "https://www.instagram.com/p/DczQmVTmKvm/"
           },
           "phase": "done",
-          "spend": 1.25,
+          "spend": 4.51,
           "status": "PAUSED",
-          "visits": 0,
-          "adsetId": "120251008037770682",
-          "endTime": "2026-09-21T09:18:45-0500",
-          "mediaId": "18410209768086969",
+          "visits": 71,
+          "adsetId": "120250868066640682",
+          "endTime": "2026-09-13T15:59:17-0500",
+          "mediaId": "17983238982111705",
           "verdict": {
-            "spend": 1.25,
-            "reason": "0 visits on $1.25 — needs 10 to be believed",
-            "result": "lose",
-            "visits": 0,
-            "adsetId": "120251008037770682",
-            "costPerVisit": null
+            "spend": 4.51,
+            "reason": "$0.06/visit beats the champion's $0.10/visit (71 visits)",
+            "result": "win",
+            "visits": 71,
+            "adsetId": "120250868066640682",
+            "costPerVisit": 0.06
           },
-          "createdAt": "2026-09-16T09:18:48-0500",
-          "impressions": 107,
-          "costPerVisit": null
+          "createdAt": "2026-09-08T15:59:21-0500",
+          "estFollows": 0,
+          "impressions": 507,
+          "costPerVisit": 0.06,
+          "costPerFollow": null
         }
       ],
-      "dryRun": false,
-      "actions": [],
-      "created": [],
-      "enabled": true,
+      "dryRun": true,
+      "actions": [
+        "WOULD: create \"CAROUSEL | Stop curling like this | TEST::18157987864517227\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DfnnKTjI4Fa/",
+        "WOULD: create \"REEL | Here are three ways to cut your alcohol down | TEST::18647712013040551\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DfpVBCBihng/",
+        "WOULD: create \"REEL | Bill Maher asks if you've ever seen a fat 90-year-old | TEST::17999735529046572\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dfr5yE6mTAs/",
+        "WOULD: create \"CAROUSEL | Your metabolism didn't crash at 30 | TEST::17921574900456328\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DfswvDblZZd/",
+        "WOULD: create \"REEL | I used to pay about $20 for a salad bar salad every day | TEST::17968818417207239\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DfuelBGmUKa/",
+        "WOULD: create \"REEL | If you're in college and you have no time to work out,… | TEST::17991008028090105\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DfzoLFEjiwt/",
+        "WOULD: create \"REEL | Weight loss medication gets some people ripped and… | TEST::18190111423419545\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dfz816kACIB/",
+        "WOULD: create \"CAROUSEL | 3 moves | TEST::18132125450479216\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df0fR_vIdDl/",
+        "WOULD: create \"REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df2M-VgCsf7/",
+        "WOULD: create \"CAROUSEL | Stop kettlebell deadlifting like this | TEST::18337719889263741\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df5o2bTEQpv/",
+        "WOULD: create \"REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df7WsYhnJ7x/",
+        "WOULD: create \"REEL | I already have abs | TEST::18111582302246844\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df7rQKWgK35/",
+        "WOULD: create \"REEL | If you're in your 20s, stop chasing women and build your… | TEST::17974421790190811\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df97dBLjEtB/",
+        "WOULD: create \"CAROUSEL | Carbs at night make you fat | TEST::18121202813089562\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df-yTP7ltB1/",
+        "WOULD: create \"REEL | Here's why I stopped using the pen to inject Zepbound… | TEST::18122395900992343\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgAgKWLj56R/",
+        "WOULD: create \"REEL | Hamstring curls are the key to building well-balanced… | TEST::18193766797410260\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgFpujdD2xc/",
+        "WOULD: create \"REEL | Crunches and sit-ups are the most popular ab exercises… | TEST::18347729332280885\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgF-XlJgEJW/",
+        "WOULD: create \"CAROUSEL | $17 ab wheel | TEST::18104490413065923\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DgGgsO3EZbG/",
+        "WOULD: create \"REEL | Photos alone get your calorie tracking close | TEST::18147521734580674\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgIOmVDlJlr/",
+        "WOULD: create \"IMAGE | Protein per 100 calories | TEST::18146579494720980\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DgLqPPWlqo3/",
+        "WOULD: create \"REEL | Here's how to do hammer curls | TEST::18070801733621971\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgNYHBZs3NF/",
+        "WOULD: create \"REEL | You can train your legs hard without deadlifts | TEST::18123356542986918\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgOV7TyhsrB/",
+        "WOULD: create \"CAROUSEL | 2 dumbbells | TEST::18129161389926438\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DgQz28VFJ1c/",
+        "WOULD: create \"REEL | Here's how to inject Zepbound with a needle, step by step | TEST::17987917236124251\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgShwRhzBF_/",
+        "WOULD: create \"REEL | The easiest way to get started with intermittent fasting… | TEST::18118033037030739\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgTfgagJ6yk/"
+      ],
+      "created": [
+        {
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Stop curling like this | TEST::18157987864517227",
+          "mediaId": "18157987864517227",
+          "permalink": "https://www.instagram.com/p/DfnnKTjI4Fa/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Here are three ways to cut your alcohol down | TEST::18647712013040551",
+          "mediaId": "18647712013040551",
+          "permalink": "https://www.instagram.com/reel/DfpVBCBihng/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Bill Maher asks if you've ever seen a fat 90-year-old | TEST::17999735529046572",
+          "mediaId": "17999735529046572",
+          "permalink": "https://www.instagram.com/reel/Dfr5yE6mTAs/"
+        },
+        {
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Your metabolism didn't crash at 30 | TEST::17921574900456328",
+          "mediaId": "17921574900456328",
+          "permalink": "https://www.instagram.com/p/DfswvDblZZd/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | I used to pay about $20 for a salad bar salad every day | TEST::17968818417207239",
+          "mediaId": "17968818417207239",
+          "permalink": "https://www.instagram.com/reel/DfuelBGmUKa/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | If you're in college and you have no time to work out,… | TEST::17991008028090105",
+          "mediaId": "17991008028090105",
+          "permalink": "https://www.instagram.com/reel/DfzoLFEjiwt/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Weight loss medication gets some people ripped and… | TEST::18190111423419545",
+          "mediaId": "18190111423419545",
+          "permalink": "https://www.instagram.com/reel/Dfz816kACIB/"
+        },
+        {
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | 3 moves | TEST::18132125450479216",
+          "mediaId": "18132125450479216",
+          "permalink": "https://www.instagram.com/p/Df0fR_vIdDl/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938",
+          "mediaId": "18121236004789938",
+          "permalink": "https://www.instagram.com/reel/Df2M-VgCsf7/"
+        },
+        {
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Stop kettlebell deadlifting like this | TEST::18337719889263741",
+          "mediaId": "18337719889263741",
+          "permalink": "https://www.instagram.com/p/Df5o2bTEQpv/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404",
+          "mediaId": "18162875446508404",
+          "permalink": "https://www.instagram.com/reel/Df7WsYhnJ7x/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | I already have abs | TEST::18111582302246844",
+          "mediaId": "18111582302246844",
+          "permalink": "https://www.instagram.com/reel/Df7rQKWgK35/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | If you're in your 20s, stop chasing women and build your… | TEST::17974421790190811",
+          "mediaId": "17974421790190811",
+          "permalink": "https://www.instagram.com/reel/Df97dBLjEtB/"
+        },
+        {
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Carbs at night make you fat | TEST::18121202813089562",
+          "mediaId": "18121202813089562",
+          "permalink": "https://www.instagram.com/p/Df-yTP7ltB1/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Here's why I stopped using the pen to inject Zepbound… | TEST::18122395900992343",
+          "mediaId": "18122395900992343",
+          "permalink": "https://www.instagram.com/reel/DgAgKWLj56R/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Hamstring curls are the key to building well-balanced… | TEST::18193766797410260",
+          "mediaId": "18193766797410260",
+          "permalink": "https://www.instagram.com/reel/DgFpujdD2xc/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Crunches and sit-ups are the most popular ab exercises… | TEST::18347729332280885",
+          "mediaId": "18347729332280885",
+          "permalink": "https://www.instagram.com/reel/DgF-XlJgEJW/"
+        },
+        {
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | $17 ab wheel | TEST::18104490413065923",
+          "mediaId": "18104490413065923",
+          "permalink": "https://www.instagram.com/p/DgGgsO3EZbG/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Photos alone get your calorie tracking close | TEST::18147521734580674",
+          "mediaId": "18147521734580674",
+          "permalink": "https://www.instagram.com/reel/DgIOmVDlJlr/"
+        },
+        {
+          "type": "IMAGE",
+          "label": "IMAGE | Protein per 100 calories | TEST::18146579494720980",
+          "mediaId": "18146579494720980",
+          "permalink": "https://www.instagram.com/p/DgLqPPWlqo3/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Here's how to do hammer curls | TEST::18070801733621971",
+          "mediaId": "18070801733621971",
+          "permalink": "https://www.instagram.com/reel/DgNYHBZs3NF/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | You can train your legs hard without deadlifts | TEST::18123356542986918",
+          "mediaId": "18123356542986918",
+          "permalink": "https://www.instagram.com/reel/DgOV7TyhsrB/"
+        },
+        {
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | 2 dumbbells | TEST::18129161389926438",
+          "mediaId": "18129161389926438",
+          "permalink": "https://www.instagram.com/p/DgQz28VFJ1c/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Here's how to inject Zepbound with a needle, step by step | TEST::17987917236124251",
+          "mediaId": "17987917236124251",
+          "permalink": "https://www.instagram.com/reel/DgShwRhzBF_/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | The easiest way to get started with intermittent fasting… | TEST::18118033037030739",
+          "mediaId": "18118033037030739",
+          "permalink": "https://www.instagram.com/reel/DgTfgagJ6yk/"
+        }
+      ],
+      "enabled": false,
       "metrics": {
-        "followsType": null,
         "visitsField": "instagram_profile_visits",
+        "followerDays": [
+          {
+            "day": "2026-11-16",
+            "follows": 1
+          },
+          {
+            "day": "2026-11-17",
+            "follows": 2
+          },
+          {
+            "day": "2026-11-18",
+            "follows": 0
+          },
+          {
+            "day": "2026-11-19",
+            "follows": 3
+          },
+          {
+            "day": "2026-11-20",
+            "follows": 4
+          },
+          {
+            "day": "2026-11-21",
+            "follows": 0
+          },
+          {
+            "day": "2026-11-22",
+            "follows": 1
+          },
+          {
+            "day": "2026-11-23",
+            "follows": 1
+          },
+          {
+            "day": "2026-11-24",
+            "follows": 0
+          },
+          {
+            "day": "2026-11-25",
+            "follows": 4
+          },
+          {
+            "day": "2026-11-26",
+            "follows": 1
+          },
+          {
+            "day": "2026-11-27",
+            "follows": 1
+          },
+          {
+            "day": "2026-11-28",
+            "follows": 0
+          },
+          {
+            "day": "2026-11-29",
+            "follows": 0
+          }
+        ],
+        "followerError": null,
+        "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
+        "settledThrough": "2026-11-28",
         "visitsReadable": true,
-        "followsReadable": false,
+        "followsReadable": true,
         "campaignLifetime": {
-          "spend": 297.97,
-          "visits": 2999,
-          "follows": 0
+          "spend": 799.06,
+          "visits": 8397
         }
       },
       "campaign": "120250753198730682",
       "champion": {
-        "spend": 37.26,
+        "spend": 0,
         "health": {
-          "action": "unjudged",
-          "reason": "follows metric not readable yet — judged on cost/visit only, no kill rule applied",
-          "costPerVisit": 0.08,
+          "action": "ok",
+          "reason": "$0.00 in 7 settled days, under the $35.00 judging floor",
+          "costPerVisit": null,
           "costPerFollow": null,
-          "followsReadable": false
+          "followsReadable": true
         },
-        "visits": 484,
+        "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-09-23",
-          "until": "2026-09-29"
+          "since": "2026-11-22",
+          "until": "2026-11-28"
         },
         "follows": 0,
         "activeAds": [
           {
-            "adId": "120251145140170682",
-            "name": "IMAGE | Three-minute rounds at home, no equipment | CHAMPION::18020502953723603",
+            "adId": "120251367052520682",
+            "name": "REEL | This is the arm workout I do before every photo shoot | CHAMPION::18389865145161526",
             "media": {
-              "id": "18020502953723603",
-              "type": "IMAGE",
-              "title": "Three-minute rounds at home, no equipment",
-              "caption": "Three-minute rounds at home, no equipment. Shadow boxing is free cardio that req",
-              "postedAt": "2026-09-19T22:00:26+0000",
-              "permalink": "https://www.instagram.com/p/DdfCHJIHa9q/"
+              "id": "18389865145161526",
+              "type": "VIDEO",
+              "title": "This is the arm workout I do before every photo shoot",
+              "caption": "This is the arm workout I do before every photo shoot. Two to six minutes, a cou",
+              "postedAt": "2026-09-30T14:03:55+0000",
+              "permalink": "https://www.instagram.com/reel/Dd6f-bJgXNJ/"
             }
           }
         ],
-        "adsetStatus": "ACTIVE",
+        "adsetStatus": "PAUSED",
         "dailyBudget": 6.5,
-        "costPerVisit": 0.08,
+        "costPerVisit": null,
         "costPerFollow": null,
-        "followsReadable": false
+        "followsReadable": true,
+        "followsEstimated": true
       },
-      "verdicts": [],
-      "warnings": [],
-      "events24h": [
+      "verdicts": [
         {
-          "at": "2026-09-28T22:17:20.781Z",
-          "event": "created",
-          "detail": {
-            "adId": "120251223700070682",
-            "adsetId": "120251223699360682",
-            "permalink": "https://www.instagram.com/p/Dd2NRIrEZuY/",
-            "creativeId": "1066399902870144"
-          },
-          "mediaId": "18129810488578491"
+          "spend": 0.43,
+          "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+          "result": "lose",
+          "visits": 7,
+          "adsetId": "120251401134740682",
+          "mediaId": "18118379470977276",
+          "permalink": "https://www.instagram.com/reel/DePGTjggiwV/",
+          "estFollows": 0,
+          "costPerVisit": null,
+          "costPerFollow": null
         },
         {
-          "at": "2026-09-29T05:18:04.366Z",
-          "event": "verdict",
-          "detail": {
-            "spend": 4.58,
-            "reason": "6 visits on $4.58 — needs 10 to be believed",
-            "result": "lose",
-            "visits": 6,
-            "adsetId": "120251160480840682",
-            "costPerVisit": 0.76
-          },
-          "mediaId": "18432738010176499"
+          "spend": 1.79,
+          "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+          "result": "lose",
+          "visits": 23,
+          "adsetId": "120251386612280682",
+          "mediaId": "18030962000681029",
+          "permalink": "https://www.instagram.com/p/DeNYbAkibU4/",
+          "estFollows": 0,
+          "costPerVisit": null,
+          "costPerFollow": null
+        },
+        {
+          "spend": 0.05,
+          "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+          "result": "lose",
+          "visits": 0,
+          "adsetId": "120251378089090682",
+          "mediaId": "17914144113529217",
+          "estFollows": 0,
+          "costPerVisit": null,
+          "costPerFollow": null
+        },
+        {
+          "spend": 3.35,
+          "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+          "result": "lose",
+          "visits": 13,
+          "adsetId": "120251365666990682",
+          "mediaId": "18117889771984703",
+          "permalink": "https://www.instagram.com/reel/DeKzq3okb5q/",
+          "estFollows": 0,
+          "costPerVisit": null,
+          "costPerFollow": null
+        },
+        {
+          "spend": 5.24,
+          "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+          "result": "lose",
+          "visits": 34,
+          "adsetId": "120251358002640682",
+          "mediaId": "18132549169737677",
+          "permalink": "https://www.instagram.com/reel/DeJ8tPxCsxE/",
+          "estFollows": 0,
+          "costPerVisit": null,
+          "costPerFollow": null
+        },
+        {
+          "spend": 6.33,
+          "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+          "result": "lose",
+          "visits": 72,
+          "adsetId": "120251344450820682",
+          "mediaId": "18100065050543871",
+          "permalink": "https://www.instagram.com/p/DeIO1JcFKgs/",
+          "estFollows": 0,
+          "costPerVisit": null,
+          "costPerFollow": null
+        },
+        {
+          "spend": 8.22,
+          "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+          "result": "lose",
+          "visits": 65,
+          "adsetId": "120251324217430682",
+          "mediaId": "18027701594878988",
+          "permalink": "https://www.instagram.com/p/DeFqCPhmiMt/",
+          "estFollows": 0,
+          "costPerVisit": null,
+          "costPerFollow": null
+        },
+        {
+          "spend": 9.81,
+          "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+          "result": "lose",
+          "visits": 90,
+          "adsetId": "120251312248270682",
+          "mediaId": "17988787386060791",
+          "permalink": "https://www.instagram.com/p/DeDFPgBidRe/",
+          "estFollows": 0,
+          "costPerVisit": null,
+          "costPerFollow": null
+        },
+        {
+          "spend": 9.78,
+          "reason": "0 estimated follows on $0.00, needs 2 to be believed",
+          "result": "lose",
+          "visits": 48,
+          "adsetId": "120251307097910682",
+          "mediaId": "17910527622542431",
+          "permalink": "https://www.instagram.com/reel/DeCOVGPCAUL/",
+          "estFollows": 0,
+          "costPerVisit": null,
+          "costPerFollow": null
         }
       ],
-      "candidates": [],
-      "generatedAt": "2026-09-29T18:16:37.599Z",
+      "warnings": [],
+      "events24h": [],
+      "candidates": [
+        {
+          "id": "18157987864517227",
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Stop curling like this | TEST::18157987864517227",
+          "caption": "Stop curling like this. If you have to swing your body to move the weight, it's ",
+          "postedAt": "2026-11-11T23:00:53+0000",
+          "permalink": "https://www.instagram.com/p/DfnnKTjI4Fa/"
+        },
+        {
+          "id": "18647712013040551",
+          "type": "VIDEO",
+          "label": "REEL | Here are three ways to cut your alcohol down | TEST::18647712013040551",
+          "caption": "Here are three ways to cut your alcohol down. If you're serious about getting le",
+          "postedAt": "2026-11-12T15:01:24+0000",
+          "permalink": "https://www.instagram.com/reel/DfpVBCBihng/"
+        },
+        {
+          "id": "17999735529046572",
+          "type": "VIDEO",
+          "label": "REEL | Bill Maher asks if you've ever seen a fat 90-year-old | TEST::17999735529046572",
+          "caption": "Bill Maher asks if you've ever seen a fat 90-year-old. He's right. There's no he",
+          "postedAt": "2026-11-13T15:01:03+0000",
+          "permalink": "https://www.instagram.com/reel/Dfr5yE6mTAs/"
+        },
+        {
+          "id": "17921574900456328",
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Your metabolism didn't crash at 30 | TEST::17921574900456328",
+          "caption": "Your metabolism didn't crash at 30. Or at 40. 6,421 people measured. From 20 to ",
+          "postedAt": "2026-11-13T23:00:44+0000",
+          "permalink": "https://www.instagram.com/p/DfswvDblZZd/"
+        },
+        {
+          "id": "17968818417207239",
+          "type": "VIDEO",
+          "label": "REEL | I used to pay about $20 for a salad bar salad every day | TEST::17968818417207239",
+          "caption": "I used to pay about $20 for a salad bar salad every day. Now each one costs me a",
+          "postedAt": "2026-11-14T15:00:42+0000",
+          "permalink": "https://www.instagram.com/reel/DfuelBGmUKa/"
+        },
+        {
+          "id": "17991008028090105",
+          "type": "VIDEO",
+          "label": "REEL | If you're in college and you have no time to work out,… | TEST::17991008028090105",
+          "caption": "If you're in college and you have no time to work out, I'm about to solve that p",
+          "postedAt": "2026-11-16T15:01:03+0000",
+          "permalink": "https://www.instagram.com/reel/DfzoLFEjiwt/"
+        },
+        {
+          "id": "18190111423419545",
+          "type": "VIDEO",
+          "label": "REEL | Weight loss medication gets some people ripped and… | TEST::18190111423419545",
+          "caption": "Weight loss medication gets some people ripped and totally destroys other people",
+          "postedAt": "2026-11-16T18:04:04+0000",
+          "permalink": "https://www.instagram.com/reel/Dfz816kACIB/"
+        },
+        {
+          "id": "18132125450479216",
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | 3 moves | TEST::18132125450479216",
+          "caption": "3 moves. 5 minutes. No gym. 30 seconds on, 30 seconds rest, until 5 minutes are ",
+          "postedAt": "2026-11-16T23:02:09+0000",
+          "permalink": "https://www.instagram.com/p/Df0fR_vIdDl/"
+        },
+        {
+          "id": "18121236004789938",
+          "type": "VIDEO",
+          "label": "REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938",
+          "caption": "A giant open bowl turns your salads bad in a couple of days. Use glass container",
+          "postedAt": "2026-11-17T15:01:02+0000",
+          "permalink": "https://www.instagram.com/reel/Df2M-VgCsf7/"
+        },
+        {
+          "id": "18337719889263741",
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Stop kettlebell deadlifting like this | TEST::18337719889263741",
+          "caption": "Stop kettlebell deadlifting like this. Bell out in front, you end up bending ove",
+          "postedAt": "2026-11-18T23:01:58+0000",
+          "permalink": "https://www.instagram.com/p/Df5o2bTEQpv/"
+        },
+        {
+          "id": "18162875446508404",
+          "type": "VIDEO",
+          "label": "REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404",
+          "caption": "Rear delt flys work the most neglected muscle on your entire body. Your rear del",
+          "postedAt": "2026-11-19T15:01:59+0000",
+          "permalink": "https://www.instagram.com/reel/Df7WsYhnJ7x/"
+        },
+        {
+          "id": "18111582302246844",
+          "type": "VIDEO",
+          "label": "REEL | I already have abs | TEST::18111582302246844",
+          "caption": "I already have abs. What I care about now is keeping the weight off and thinking",
+          "postedAt": "2026-11-19T18:03:38+0000",
+          "permalink": "https://www.instagram.com/reel/Df7rQKWgK35/"
+        },
+        {
+          "id": "17974421790190811",
+          "type": "VIDEO",
+          "label": "REEL | If you're in your 20s, stop chasing women and build your… | TEST::17974421790190811",
+          "caption": "If you're in your 20s, stop chasing women and build your value. Build your body,",
+          "postedAt": "2026-11-20T15:01:55+0000",
+          "permalink": "https://www.instagram.com/reel/Df97dBLjEtB/"
+        },
+        {
+          "id": "18121202813089562",
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Carbs at night make you fat | TEST::18121202813089562",
+          "caption": "Carbs at night make you fat? This group lost more. Most of their carbs at dinner",
+          "postedAt": "2026-11-20T23:00:44+0000",
+          "permalink": "https://www.instagram.com/p/Df-yTP7ltB1/"
+        },
+        {
+          "id": "18122395900992343",
+          "type": "VIDEO",
+          "label": "REEL | Here's why I stopped using the pen to inject Zepbound… | TEST::18122395900992343",
+          "caption": "Here's why I stopped using the pen to inject Zepbound and use a needle and vial ",
+          "postedAt": "2026-11-21T15:01:10+0000",
+          "permalink": "https://www.instagram.com/reel/DgAgKWLj56R/"
+        },
+        {
+          "id": "18193766797410260",
+          "type": "VIDEO",
+          "label": "REEL | Hamstring curls are the key to building well-balanced… | TEST::18193766797410260",
+          "caption": "Hamstring curls are the key to building well-balanced aesthetic legs. Here's how",
+          "postedAt": "2026-11-23T15:01:05+0000",
+          "permalink": "https://www.instagram.com/reel/DgFpujdD2xc/"
+        },
+        {
+          "id": "18347729332280885",
+          "type": "VIDEO",
+          "label": "REEL | Crunches and sit-ups are the most popular ab exercises… | TEST::18347729332280885",
+          "caption": "Crunches and sit-ups are the most popular ab exercises in the world, but regular",
+          "postedAt": "2026-11-23T18:02:25+0000",
+          "permalink": "https://www.instagram.com/reel/DgF-XlJgEJW/"
+        },
+        {
+          "id": "18104490413065923",
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | $17 ab wheel | TEST::18104490413065923",
+          "caption": "$17 ab wheel. 3 levels. Pick yours. 3 sets, 1 rep left in the tank. Level 1, kne",
+          "postedAt": "2026-11-23T23:00:48+0000",
+          "permalink": "https://www.instagram.com/p/DgGgsO3EZbG/"
+        },
+        {
+          "id": "18147521734580674",
+          "type": "VIDEO",
+          "label": "REEL | Photos alone get your calorie tracking close | TEST::18147521734580674",
+          "caption": "Photos alone get your calorie tracking close. One extra line gets it accurate. T",
+          "postedAt": "2026-11-24T15:01:44+0000",
+          "permalink": "https://www.instagram.com/reel/DgIOmVDlJlr/"
+        },
+        {
+          "id": "18146579494720980",
+          "type": "IMAGE",
+          "label": "IMAGE | Protein per 100 calories | TEST::18146579494720980",
+          "caption": "Protein per 100 calories. Shrimp gives you 24 grams for every 100 calories you e",
+          "postedAt": "2026-11-25T23:00:25+0000",
+          "permalink": "https://www.instagram.com/p/DgLqPPWlqo3/"
+        },
+        {
+          "id": "18070801733621971",
+          "type": "VIDEO",
+          "label": "REEL | Here's how to do hammer curls | TEST::18070801733621971",
+          "caption": "Here's how to do hammer curls. Hammer curls work a separate muscle from your bic",
+          "postedAt": "2026-11-26T15:01:03+0000",
+          "permalink": "https://www.instagram.com/reel/DgNYHBZs3NF/"
+        },
+        {
+          "id": "18123356542986918",
+          "type": "VIDEO",
+          "label": "REEL | You can train your legs hard without deadlifts | TEST::18123356542986918",
+          "caption": "You can train your legs hard without deadlifts. I use the leg press with the saf",
+          "postedAt": "2026-11-27T00:00:42+0000",
+          "permalink": "https://www.instagram.com/reel/DgOV7TyhsrB/"
+        },
+        {
+          "id": "18129161389926438",
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | 2 dumbbells | TEST::18129161389926438",
+          "caption": "2 dumbbells. 6 minutes. Bigger arms. 30 seconds a move, 30 seconds rest. I do 3 ",
+          "postedAt": "2026-11-27T23:00:40+0000",
+          "permalink": "https://www.instagram.com/p/DgQz28VFJ1c/"
+        },
+        {
+          "id": "17987917236124251",
+          "type": "VIDEO",
+          "label": "REEL | Here's how to inject Zepbound with a needle, step by step | TEST::17987917236124251",
+          "caption": "Here's how to inject Zepbound with a needle, step by step. It takes about 10 sec",
+          "postedAt": "2026-11-28T15:01:22+0000",
+          "permalink": "https://www.instagram.com/reel/DgShwRhzBF_/"
+        },
+        {
+          "id": "18118033037030739",
+          "type": "VIDEO",
+          "label": "REEL | The easiest way to get started with intermittent fasting… | TEST::18118033037030739",
+          "caption": "The easiest way to get started with intermittent fasting is to just skip your br",
+          "postedAt": "2026-11-29T00:01:02+0000",
+          "permalink": "https://www.instagram.com/reel/DgTfgagJ6yk/"
+        }
+      ],
+      "generatedAt": "2026-11-30T12:18:37.649Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -1473,7 +2651,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 49.21,
+    "ageHours": 1530.52,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -1635,7 +2813,211 @@
       "createAd": 0
     },
     "events24h": {
-      "created": [],
+      "created": [
+        {
+          "at": "2026-11-29T15:12:08.992Z",
+          "campaign": "tier2",
+          "videoId": "zSovJJbiLhQ",
+          "adId": "833080726791",
+          "via": "instant",
+          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · tier2 · 2026-11-29",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "My Honest Oura Ring Review",
+            "Oura Ring After 1.5 Years",
+            "The Good And Bad Of The Oura Ring",
+            "Sleep Tracking With The Oura Ring",
+            "Oura Ring - Which Finger To Wear"
+          ],
+          "inFeedOnly": true,
+          "descriptions": [
+            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
+            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
+            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+          ],
+          "templateAdId": "833175585836",
+          "longHeadlines": [
+            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
+            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
+            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+          ]
+        },
+        {
+          "at": "2026-11-29T15:12:10.166Z",
+          "campaign": "tier1",
+          "videoId": "zSovJJbiLhQ",
+          "adId": "833134886341",
+          "via": "instant",
+          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · tier1 · 2026-11-29",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "My Honest Oura Ring Review",
+            "Oura Ring After 1.5 Years",
+            "The Good And Bad Of The Oura Ring",
+            "Sleep Tracking With The Oura Ring",
+            "Oura Ring - Which Finger To Wear"
+          ],
+          "inFeedOnly": true,
+          "descriptions": [
+            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
+            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
+            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+          ],
+          "templateAdId": "833135164061",
+          "longHeadlines": [
+            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
+            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
+            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+          ]
+        },
+        {
+          "at": "2026-11-29T15:12:11.544Z",
+          "campaign": "us",
+          "videoId": "zSovJJbiLhQ",
+          "adId": "833080698405",
+          "via": "instant",
+          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · us · 2026-11-29",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "My Honest Oura Ring Review",
+            "Oura Ring After 1.5 Years",
+            "The Good And Bad Of The Oura Ring",
+            "Sleep Tracking With The Oura Ring",
+            "Oura Ring - Which Finger To Wear"
+          ],
+          "inFeedOnly": true,
+          "descriptions": [
+            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
+            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
+            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+          ],
+          "templateAdId": "833175585965",
+          "longHeadlines": [
+            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
+            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
+            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+          ]
+        },
+        {
+          "at": "2026-11-29T15:12:12.852Z",
+          "campaign": "rmktg-site",
+          "videoId": "zSovJJbiLhQ",
+          "adId": "833134781212",
+          "via": "instant",
+          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · rmktg-site · 2026-11-29",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "My Honest Oura Ring Review",
+            "Oura Ring After 1.5 Years",
+            "The Good And Bad Of The Oura Ring",
+            "Sleep Tracking With The Oura Ring",
+            "Oura Ring - Which Finger To Wear"
+          ],
+          "inFeedOnly": true,
+          "descriptions": [
+            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
+            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
+            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+          ],
+          "templateAdId": "833092742047",
+          "longHeadlines": [
+            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
+            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
+            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+          ]
+        },
+        {
+          "at": "2026-11-29T15:12:14.017Z",
+          "campaign": "rmktg-yt",
+          "videoId": "zSovJJbiLhQ",
+          "adId": "833134886812",
+          "via": "instant",
+          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · rmktg-yt · 2026-11-29",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "My Honest Oura Ring Review",
+            "Oura Ring After 1.5 Years",
+            "The Good And Bad Of The Oura Ring",
+            "Sleep Tracking With The Oura Ring",
+            "Oura Ring - Which Finger To Wear"
+          ],
+          "inFeedOnly": true,
+          "descriptions": [
+            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
+            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
+            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+          ],
+          "templateAdId": "833092691725",
+          "longHeadlines": [
+            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
+            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
+            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+          ]
+        },
+        {
+          "at": "2026-11-29T15:12:15.236Z",
+          "campaign": "us-rmktg-site",
+          "videoId": "zSovJJbiLhQ",
+          "adId": "833080639344",
+          "via": "instant",
+          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · us-rmktg-site · 2026-11-29",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "My Honest Oura Ring Review",
+            "Oura Ring After 1.5 Years",
+            "The Good And Bad Of The Oura Ring",
+            "Sleep Tracking With The Oura Ring",
+            "Oura Ring - Which Finger To Wear"
+          ],
+          "inFeedOnly": true,
+          "descriptions": [
+            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
+            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
+            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+          ],
+          "templateAdId": "833135206061",
+          "longHeadlines": [
+            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
+            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
+            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+          ]
+        },
+        {
+          "at": "2026-11-29T15:12:16.365Z",
+          "campaign": "us-rmktg-yt",
+          "videoId": "zSovJJbiLhQ",
+          "adId": "833217019574",
+          "via": "instant",
+          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · us-rmktg-yt · 2026-11-29",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "My Honest Oura Ring Review",
+            "Oura Ring After 1.5 Years",
+            "The Good And Bad Of The Oura Ring",
+            "Sleep Tracking With The Oura Ring",
+            "Oura Ring - Which Finger To Wear"
+          ],
+          "inFeedOnly": true,
+          "descriptions": [
+            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
+            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
+            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+          ],
+          "templateAdId": "833135206214",
+          "longHeadlines": [
+            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
+            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
+            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+          ]
+        }
+      ],
       "verdicts": [],
       "promotes": [],
       "skips": [],

@@ -41,19 +41,13 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
 
-**CLIPLIB-V2:REVIEW:2026-11-18:Codex:M2.** 14 X1 whole frame pairs approved; 6 UNDECIDED held. 33 motion submissions produced 32 native videos and one refunded technical failure; 346 of 5,000 credits used, 0 reserved. All 38 provider files (32 native, 6 exports) archived with fresh original/M2/archive/Drive SHA verification. Fourteen exact-file candidates from thirteen selected scenes passed picture gates/fresh review and are on :9875; the old bag motion remains rejected. One simpler replacement whole frame pair is checked and ready on :9876, awaiting a new Dan pick before motion; its comparison branch failed both allowed versions. 231 raw stills preserved. M6 remains with Joint Vigor. No Dan motion approval or usable keeper IDs. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
+**CLIPLIB-V2:REVIEW:2026-11-18:Codex:M2.** 14 X1 frame pairs approved; 6 UNDECIDED held. 32 native videos archived with verified hashes (346/5,000 credits). 14 checked motion candidates from 13 scenes are on :9875 (old bag rejected). One replacement bag frame pair is on :9876 awaiting Dan's pick before motion; comparison branch failed. 231 raw stills saved. No Dan motion approval or keeper IDs yet. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
 
 **REALDEMOS-B04:REVIEW:2026-11-21:Codex01a1e613:M2.** Five checked demos/copy: http://127.0.0.1:9818/. Await Dan, including pull-up camera crop. Store after approval; no live install.
 
 
-**DS-109:SETUP:** DONE. Four schedules verified Jan14,2027 at6PM Central: YT7055960 FB7055957 IG7055958 TT7055959. Revised B approved. Receipt Docs/DS109_SETUP_RECEIPT_20261116.md. No owner action or edit slot; public release pending.
-**DS-109:SETUP:** DONE. Four schedules verified Jan14,2027 at6PM Central: YT7055960 FB7055957 IG7055958 TT7055959. Revised B approved. Receipt Docs/DS109_SETUP_RECEIPT_20261116.md. No owner action or edit slot; public release pending.
-
-
-
-
-**DS-109:SETUP:** DONE. Four schedules verified Jan14,2027 at6PM Central: YT7055960 FB7055957 IG7055958 TT7055959. Revised B approved. Receipt Docs/DS109_SETUP_RECEIPT_20261116.md. No owner action or edit slot; public release pending.
+**DS-109:SETUP:DONE:2026-11-16:Codex.** Four schedules verified Jan14,2027 at 6PM Central: YT7055960 FB7055957 IG7055958 TT7055959. Revised B approved. Receipt Docs/DS109_SETUP_RECEIPT_20261116.md. No owner action or edit slot; public release pending.
 
 **DS-30:SETUP-WAITLIST:2026-11-16:Codex01a1e611.** Make Time for Fitness with a Self-Driving Car: covers approved, setup complete, shared waitlist January23,2027 at6PM Central. No live schedule or Dan action. Docs/DS30_SETUP_RECEIPT_20261116.md.
 
@@ -72,15 +66,6 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **Metabolism Not The Reason Setup:WAITLIST:2026-11-15:Codex M2.** Jan11 9AM Central; Y2 seamless/final; four uploads/covers verified; 199/200. Next: shared top-up, then uploaded status after visibility readback. Proof: http://127.0.0.1:9804/. `Docs/DS107_SETUP_RECEIPT_20261115.md`.
 
-
-
-**FlowB4:INSTALLED-ALL18:2026-11-16:Codex.** A0272–A0289;343 usable AI clips; source archive status in its mirror receipt. [Audit](Docs/AI_CLIP_LIBRARY_AUDIT_20261116.md).
-
-
-
-
-
-
 **DS-98:QUEUED:2026-11-29:Antigravity.** Scheduled Mon Jan 25, 2027 6 PM CT on all 4 platforms (FB 7747021, IG 7747023, TT 7747024, YT 7747026); X2 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article routines; delete after release. `Docs/DS98_SETUP_RECEIPT_20261129.md`.
 
 
@@ -88,15 +73,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 **Ten Exercises LFC Setup QUEUED 2026-11-13, Codex.** Approved 2-revised installed; four schedules verified Jan29 9AM YouTube, Jan30 noon socials. RO-32 uploaded; SL-38 registered. Release checks: public YouTube before socials, covers/SRT/tags. `Docs/RO32_SETUP_RECEIPT_20261113.md`.
 
 **GreatAgainT-VSL-R8(WV-03):WITH-DAN:2026-11-21:Codex,M2.** First full film, 23:46. [Round 8 review](http://127.0.0.1:9830/). Next: Dan approves or leaves timestamped changes.
-**GATUpsell2(WV-05):R2-IN-PROGRESS:2026-11-19:Claude,M2.** Moved to the M2 at Dan's request; M2 slot held. Building cards, E02 motion, new AI frame pairs, full film. `/Volumes/Extreme/_edit_work/WV-05/round2-plan/RESUME.md`.
-**GATUpsell2(WV-05):R5-FINALIZED:2026-11-29:Codex,M2.** Dan approved the exact Round 5 master. [Setup handoff](Handoffs/handoff-20261129-wv05-upsell-2-setup.md) awaits Dan’s manual Antigravity start.
-**GATUpsell4(WV-07):R1-WITH-DAN:2026-11-19:Claude,M6.** Round 1 page http://127.0.0.1:9878/; slot released; remaining key pieces run in background. Next: Dan's reply starts the full build. `~/Projects/_edit_work/WV-07/round1/ROUND-1-NOTES.md`.
-**GATUpsell3(WV-06):PAUSED-FOR-CODEX-TRANSFER:2026-11-20:Claude,M2.** Slot released, nothing running. R1 page http://127.0.0.1:9879/ waits for Dan. Handoff `Handoffs/handoff-20261120-wv06-transfer-to-codex.md`.
-**GATUpsell3(WV-06):R1-WITH-DAN:2026-11-19:Claude,M2.** Round 1 page http://127.0.0.1:9879/ (M2+M6); slot released; last key pieces and audio recheck finish in background. Next: Dan's reply starts the full build. `/Volumes/Extreme/_edit_work/WV-06/RESUME.md`.
-**GATUpsell4(WV-07):ROUND-2-WITH-DAN:2026-11-20:Codex,M6.** Full 4:40 review at http://127.0.0.1:12807/. Independent picture pass. Audio and vertical ad checks have open flags. Slot released. Next: Dan reviews revisions and recipe photos. `~/Projects/_edit_work/WV-07/round2/ROUND-2-DELIVERY.md`.
-**GATUpsell4(WV-07):PAUSED-FOR-CODEX-TRANSFER:2026-11-20:Claude,M6.** Slot released, nothing auto-restarts. Next: Codex Sol high after Dan's ChatGPT upgrade: `Handoffs/handoff-20261120-wv07-transfer-to-codex.md`.
 **GATUpsell3(WV-06):PAUSED-BY-DAN:2026-11-20:Claude,M2.** R1 page http://127.0.0.1:9879/ waits for Dan; nothing running, no slot or priority. Resume only when Dan says. `/Volumes/Extreme/_edit_work/WV-06/RESUME.md`.
-**GATUpsell4(WV-07):PAUSED-BY-DAN:2026-11-20:Claude,M6.** R2 paused mid-build; slot released, nothing auto-restarts. Resume only when Dan asks: `~/Projects/_edit_work/WV-07/round2-plan/RESUME.md`.
 
 **GAT-ad-scripts:DAN-CONFIRMING-S13/S21:2026-11-12:Claude.**19-final-in-Doc;L18-not-set-up;quiz-must-return-plan-before-quiz-ads-run.
 
@@ -134,8 +111,6 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RO-29:QUEUED:2026-11-04:Claude.** Jan20.
 
-**SPA-shop:LIVE:2026-11-05:Claude.** shop.sixpackabs.com launched. `Docs/SIXPACKABS_SHOP_BUILD_RECEIPT_20261105.md`.
-
 **DrMikeDial:HOLD:2026-11-04:Codex.** B;Jan4-6PM-waitlist;push-pending-live-files. `Docs/DS37_SETUP_RECEIPT_20261103.md`.
 
 **LastTen:WAITLIST:2026-11-04:Codex.** Jan2-6PM;X2;`Docs/DS16_SETUP_RECEIPT_20261103.md`.
@@ -154,20 +129,13 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **DS-27:HOLD:2026-11-02:Codex01a19c79.** Cover2;Dec31-6PM-waitlist;push-pending; `Docs/DS27_SETUP_RECEIPT_20261102.md`.
 
-**RO-23:QUEUED-Nov22:2026-11-07:Claude.**
-
-
 **DS63:PUSH-PENDING:2026-11-02:Codex01a19c75.** Finalization metadata sync only; setup indexed in Handoffs/README.md.
-
-
 
 **RO-37:QUEUED:2026-11-02:Claude.** YouTube Jan 1 9AM, socials Jan 2. Then: captions, tags, cover check. Push pending. `Docs/RO37_SETUP_RECEIPT_20261102.md`
 
 **RO-38:QUEUED:2026-11-03:Claude.** YouTube Jan 8 9AM, socials Jan 9. Then: captions, tags, cover check. `Docs/RO38_SETUP_RECEIPT_20261103.md`
 
 **RO-21 HOLD 2026-11-01, Claude.** Waitlist, Dec 30. `Docs/RO21_SETUP_RECEIPT_20261101.md`
-
-**RO-24:QUEUED:2026-10-30:Claude.** YouTube Nov 15 9AM, socials Nov 16. Then: captions, public-cover check. `Docs/RO24_SETUP_RECEIPT_20261030.md`
 
 **RO-31:QUEUED-Jan24:2026-11-05:Claude.** push-pending
 
@@ -197,10 +165,6 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RO27:Deploy:WAIT:2026-10-28:Codex.** Video-scheduled;Railway2a302802-queued;check-SUCCESS;`Docs/RO27_SETUP_RECEIPT_20261028.md`.
 
-**DS-84:QUEUED:2026-11-02:Codex.** D installed;Gemini R3 all4 Nov23 9AM Central;media/backups verified. Next:shared release checks. `Docs/DS84_SETUP_RECEIPT_20261102.md`.
-
-
-
 **SL-10 HOLD 2026-11-02, Claude.** Waitlist Dec 24-25. `Docs/SL10_SETUP_RECEIPT_20261102.md`
 
 **Muhammad Shorts Batch B SFC Setup - HOLD 2026-10-27, Claude.** DS-13/06/10 waitlisted Jan 7/14/21 2027. `Docs/MUHAMMAD_SHORTS_BATCH_B_SETUP_RECEIPT_20261027.md`
@@ -216,10 +180,6 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **Love Handles HOLD 2026-10-30, Codex01a188fd.** Setup complete; approved middle thumbnail installed. Automatic waitlist, four slots needed. No Dan action. `Docs/RO30_SETUP_RECEIPT_20261030.md`.
 
-
-**Brief:2026-11-29:Codex.** Edition/new image, all15 metrics, full stored document and owner page verified. Daily local run proven today; revenue overlap counted once. Next: tomorrow’s scheduled edition. Shared collector overlap and existing board maintenance remain open.
-
-
 **DS-01 HOLD 2026-10-27, Claude.** Waitlist, Jan 28. `Docs/DS01_SETUP_RECEIPT_20261027.md`
 
 **RO-18 HOLD 2026-10-27, Claude.** Waitlist, YouTube Wed Jan 13 2027; FB/IG Jan 14 noon; TikTok direct upload Jan 14. `Docs/RO18_SETUP_RECEIPT_20261027.md`
@@ -230,19 +190,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **Calories Not Losing Weight SFL Setup - HOLD 2026-10-25, Codex.** Five C covers approved; all media/backups checked. Five shared-waitlist entries: Jan 4/5/8/9/11, 2027, 9 AM Central, after parent Dec 27. Blotato 197/200; no live Short schedules. Next: existing daily top-up queues four destinations per Short, then release checks. Receipt: `Docs/SL08_SETUP_RECEIPT_20261025.md`.
 
-**DS-40 Fat 90 Year Old - QUEUED 2026-11-01, Claude.** YouTube Fri Nov 13 9 AM. Then: captions, article check.
-
-**Morning brief recovery - MOVE WATCH 2026-10-24, Codex.** October 24 brief published and stored document verified; planning paths repaired, 30 tests pass. Codex mover running; cloud-only files decreased 3,162 to 2,432 at 13:57 Central. Hourly heartbeat `verify-codex-icloud-move` waits for Codex DONE, then verifies local files, Git and trust config. Detail: recovery handoff.
-
-
 **Arms Shoulders Workout LFC Setup - CAPACITY HOLD 2026-10-25, Codex.** Dan approved Jan 6, 2027 YouTube 9 AM Chicago; socials Jan 7 noon. Setup ready; shared waitlist eligible. Queue 197/200, needs four. Top-up preserves approved date; seven tests pass. Backups/covers/article verified. Commits saved; push blocked by live shared files. Next: existing daily top-up schedules when room opens. No Dan action. RO-04 stays finalized until verified scheduling. Receipt: `Docs/RO04_SETUP_RECEIPT_20261025.md`.
-
-
-**Codex folder iCloud move WATCHING 2026-10-24, Claude.** `rename.sh Codex` downloads 3,162 cloud-only files, then moves `~/Documents/Codex` to `~/Projects/Codex`. Next: `DONE` in `~/Projects/.icloud-move.log`; Codex verifies per `Handoffs/handoff-20261024-codex-icloud-repair-followup.md`.
-
-
-**DS-33 Ronaldo Ab Belt - QUEUED 2026-11-01, Claude.** YouTube Wed Nov 11 9 AM. Then: captions, article check.
-
 
 **ChatGPT Ads account - NEEDS DAN 2026-10-23, Codex.** Final creation prepared for Rose Digital Holdings LLC (US, USD, Chicago); awaiting action-time approval of OpenAI advertising/promo terms. Research complete: BetterMe and Fitbod observed. No campaign or spend. Evidence: `Research/ChatGPT Ads 2026-10-23/research-evidence.json`. Next: submit once approved, verify account.
 
@@ -258,10 +206,6 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 **DS-44 Hormozi QUEUED 2026-10-27, Claude.** Off-cuff R2 (DS-44B) queued Thu Dec 17, all four (6108255/59/60/62), replacing scripted. Next: release checks. `Docs/DS44_SETUP_RECEIPT_20261023.md`
 
 **SL-15 HOLD 2026-10-22.** `Docs/SL15_SETUP_RECEIPT_20261022.md`
-
-**I'm 41. I Wasted My Life. LFC Setup QUEUED 2026-10-17, Codex.** Dan approved exact R7 film and thumbnail C. Blotato readback: YouTube Sun Oct 18 9 AM, Facebook/Instagram Mon Oct 19 noon. Direct TikTok Monday after public YouTube check. To free capacity, Dan authorized removal of the last queued video, RO-13; its four schedules are backed up and RO-13 is on the waitlist for Dec 30. Receipt: Docs/RO25_SETUP_RECEIPT_20261017.md. Next: verify public release, covers, TikTok, RO-26 link.
-
-**Release calendars LIVE 2026-10-17, Claude.** Long-forms Sun+Wed, Shorts Mon-Sat minus Wed/Sun (DS Thu); 105 Blotato posts moved, re-read. Dates: `Docs/LONGFORM_RELEASE_CALENDAR.md`, `Docs/SHORTS_RELEASE_CALENDAR.md` (override older RO/SL entries). Next: RO-25 setup when file lands; top-up queues RO-19 Oct 21.
 
 **Top 1 Percent LFC Setup - RELEASE HOLD 2026-10-17, Codex.** Dan's frosted A cover installed; media/Drive backups verified, article ready, SL-17 registered. RO-26 finalized, not queued. RO-25 setup/release owner: once public, add actual watch URL and clear both holds, then existing top-up queues Oct25/26 when room opens. Receipt: `Docs/RO26_SETUP_RECEIPT_20261017.md`.
 
@@ -287,11 +231,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **Ad13 setup REVIEW 2026-10-04.** Policy 10-05: `Docs/AD13_VERTICAL_SETUP_RECEIPT_20261004.md`.
 
-**Oura review (Video 4) - QUEUED 2026-10-07, Codex.** Sun Nov 8, 9 AM CST. Then: thumbnail A/B, captions, article. `Docs/OURA_SETUP_RECEIPT_20261002.md`.
-
 **PMax `24308574894` - LIVE 2026-10-02, Claude.** Checks 10-07, 10-12: `Docs/DGEN_CONVERSION_CAMPAIGN.md`. Campaign images: package.
-
-**SL-05 shorts - QUEUED 2026-10-13, Claude.** Moved to Nov 5-14. `Docs/SL05_SETUP_RECEIPT_20261001.md`.
 
 **RO-11 - QUEUED 2026-10-09, Claude.** YouTube Sun Dec 13, socials Mon. Then: captions, article, links. `Docs/RO11_SETUP_RECEIPT_20261009.md`.
 
@@ -331,19 +271,9 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **SL-07 HOLD 2026-10-18, Claude.** Covers picked, media and configs ready; Blotato full, five shorts on the waitlist for Dec 21-29. Next: the daily top-up routine queues them as slots free. `Docs/SL07_SETUP_RECEIPT_20261018.md`
 
-**RO-12 - QUEUED 2026-10-01, Claude.** Blotato Oct 25. Then: `Docs/RO12_SETUP_RECEIPT_20261001.md`, delete.
-
-**RO-13 - QUEUED 2026-10-07, Codex.** Sun Nov 15, 9 AM CST. Then: thumbnail A/B, captions, article. `Docs/RO13_SETUP_RECEIPT_20261005.md`.
-
 **RO-10 - QUEUED 2026-10-07, Codex.** R3 YouTube 5287937: Nov 29, 9 AM CST. Original Private; socials live. Next: verify release, captions, article, SL-08. `Docs/RO10_SETUP_RECEIPT_20261002.md`.
 
-**RO-16 - QUEUED 2026-10-02, Claude.** Blotato Nov 1 9AM CST. Owes: RO-12 link in description after Oct 25; captions, article after Nov 1. `Docs/RO16_SETUP_RECEIPT_20261002.md`.
-
 **Stashed edits - NEEDS OWNER 2026-09-29, Claude.** Upstream kept: softblue.py, SOFTBLUE.md, GRAPHICS-STANDARDS.md, deliver/gate.py, coverimage SKILL.md, 00-MASTER.md, jobs.json. Edits: `stash@{0}` (5d8284a). Next: re-apply.
-
-**SL-04 shorts - QUEUED 2026-10-13, Claude.** Last: Nov 3. `Docs/SL04_SETUP_RECEIPT_20260930.md`.
-
-**RO-05 salad - QUEUED 2026-09-30, Claude.** Oct 18: fire `handoff-20260930-ro05-captions-and-article-after-release.md`.
 
 **STOP Deadlifting clip - NEEDS DAN 2026-09-20, Codex.** R3 review copy in shared Drive folder `1dXUbQajUzM-uO_Xl92telO0qsa-Ob7uV`: full head visible, bar path rises once. Next: Dan approves R3 or names corrections.
 
@@ -355,30 +285,19 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RA-01 square + headline swap - LIVE 2026-10-02, Claude.** Square ad `826755066385`. Dan's new long headline on 7 trial ads (old one CLICKBAIT). 10-03: `node scripts/ads/api/client.js policy 24316364155`; if flagged, rewrite only that line. `Docs/DGEN_CONVERSION_CAMPAIGN.md`.
 
-**Trial thumbnails - INSTALLED 2026-10-02, Claude.** 10-03: recheck policy `24316364155`. 10-09: CTR vs week before 10-02 11:17 CT. `Docs/DGEN_CONVERSION_CAMPAIGN.md`.
+**Web push storage - OPEN 2026-09-15.** Move `push-subs.json` to Postgres before enabling web push.
 
-**Trial `24316364155` LIVE, remarketing `24305381214`/`24316408288` PAUSED, 2026-10-01, Claude.** 10-04: delivery+policy. `Docs/DGEN_CONVERSION_CAMPAIGN.md`.
+**PostHog signup funnels - OPEN 2026-09-15.** Rebuild `account_signup` funnels after the web-cart changes. Next: assign a session.
 
-**Web push storage — OPEN 2026-09-15.** Move `push-subs.json` to Postgres before enabling web push.
+**Published cutdown audio - UNOWNED 2026-09-15.** 21 of 23 V2/V3/V6 cutdowns miss -14 LUFS. Next: scope remediation from `Docs/BOARD_REFERENCE.md`; preserve editor mixes under the standing audio rule.
 
-**PostHog signup funnels — OPEN 2026-09-15.** Rebuild `account_signup` funnels after the web-cart changes. Next: assign a session.
+**Google Ads policy checks - OVERDUE (baseline 2026-09-15).** `node scripts/ads/api/client.js policy 24243839443` (Ad 3 ads incl. squares 824906283483/824906283486; DGen r2 824329225648/824329225651; Ad 5 groups), then `... 24148587722` / `... 24086091285`. If r2 limited again: text-free thumbnail on `1oEcwdp21Fg`, then remove. ⚠ Ad 5 headline "Why My Diets Kept Failing" DISAPPROVED. Zeeshan Ad 1 / Ad 5 verticals only after Dan approves. `Docs/DGEN_CONVERSION_CAMPAIGN.md`
 
-**Published cutdown audio — UNOWNED 2026-09-15.** 21 of 23 V2/V3/V6 cutdowns miss −14 LUFS. Next: scope remediation from `Docs/BOARD_REFERENCE.md`; preserve editor mixes under the standing audio rule.
-
-**Google Ads policy checks - OVERDUE (baseline 2026-09-15).** `node scripts/ads/api/client.js policy 24243839443` (Ad 3 ads incl. squares 824906283483/824906283486; DGen r2 824329225648/824329225651; Ad 5 groups), then `… 24148587722` / `… 24086091285`. If r2 limited again: text-free thumbnail on `1oEcwdp21Fg`, then remove. ⚠ Ad 5 headline "Why My Diets Kept Failing" DISAPPROVED. Zeeshan Ad 1 / Ad 5 verticals only after Dan approves. `Docs/DGEN_CONVERSION_CAMPAIGN.md`
-
-**Ads 3 + 4 in Demand Gen — LIVE 09-11.** Watch the new groups; delete after days of data. Dashboard row "Add the new finished ads…" open for Ad 1 verticals only.
-
-**Scheduled posts — confirm and delete.** $17 Ab Wheel `bkzT-3ENpoU` public 09-13; its 5 shorts post Oct 27–Nov 5.
-Zeeshan Ab Wheel Workout `b_bS9NdmL-g` public 09-20: confirm the Studio thumbnail test started. `BLOTATO_QUEUE_PROGRESS.md`
-
-**Google Ads custom segments — 9 OF 12 BUILT 09-08, resume fresh.** Left: 7a/7b/7c (app picker), `website | member hub |
+**Google Ads custom segments - 9 OF 12 BUILT 09-08, resume fresh.** Left: 7a/7b/7c (app picker), `website | member hub |
 540 day` list, Phase 2 if the Demand Gen draft exists. ⚠ No pointer events or `await` in `javascript_tool` on a busy Ads
 tab; stop rather than click into spinners. `Handoffs/handoff-20260908-google-ads-custom-segments.md`
 
 **RO-03 - QUEUED 2026-10-10, Claude.** YouTube Dec 20, socials Dec 21. Then: captions, article. `Docs/RO03_SETUP_RECEIPT_20261010.md`.
-
-**RO-02 - QUEUED 2026-10-07, Codex.** Sun Nov 22, 9 AM CST. Then: captions and article. `Docs/RO02_SETUP_RECEIPT_20261005.md`.
 
 **Shorts parked behind the long-form hold. (baseline 2026-09-15; age unknown)** Zepbound (8) + Supplements (8) need the new spray-tan sound
 (`Handoffs/handoff-20260909-audio-match-muhammad.md`); nothing posts until a parent long-form is public.
@@ -403,6 +322,5 @@ Memory `google-ads-ui-automation`.
 List: `Handoffs/README.md` (OPEN section). Add new handoffs there, never here.
 
 **RO-23:SETUP-HANDOFF:2026-11-01:Codex01a1989e.** Metadata push blocked by live staged article deletion. Retry when clear; setup pointer in `Handoffs/README.md`.
-**WhatToCut-SFL-Setup:HOLD-SHARED-WAITLIST:2026-11-15:Codex.** Setup complete; 3 approved films/covers, backups/media/12 targets verified; Feb8/10/12 9AM CT plans, after RO20B;199/200,no live schedules. [Receipt](Docs/SL21_SETUP_RECEIPT_20261115.md). No Dan action.
 
 

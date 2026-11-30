@@ -11044,3 +11044,42 @@ First sweep (no prior marker). Zero entries eligible: every remaining board entr
 
 **Ads results follow-up — OPEN 2026-09-15.** Review Google Ads results after the 09-09 account fixes (`Docs/GOOGLE_ADS_API.md`). Meta $50 review: next reading 2026-09-18; last result $2.02/follow against <$3 target.
 
+
+## Weekly board cleanup - 2026-11-30
+
+Finished, approved, superseded, and duplicate entries archived from `AI_COORDINATION.md` during the Monday morning brief maintenance sweep.
+
+- **DS-109:SETUP:** (2 duplicate undated lines removed; single dated 2026-11-16 line retained on board.)
+- **WhatToCut-SFL-Setup:HOLD-SHARED-WAITLIST:2026-11-15:Codex.** (duplicate line at bottom of board removed; primary entry retained.)
+- **FlowB4:INSTALLED-ALL18:2026-11-16:Codex.** A0272-A0289; 343 usable AI clips; source archive status in its mirror receipt. [Audit](Docs/AI_CLIP_LIBRARY_AUDIT_20261116.md).
+- **GATUpsell2(WV-05):R2-IN-PROGRESS:2026-11-19:Claude,M2.** Moved to the M2 at Dan's request; M2 slot held. Building cards, E02 motion, new AI frame pairs, full film. `/Volumes/Extreme/_edit_work/WV-05/round2-plan/RESUME.md`. (Superseded; WV-05 R5 approved and unlisted YouTube upload + thumbnail verified 2026-11-29.)
+- **GATUpsell2(WV-05):R5-FINALIZED:2026-11-29:Codex,M2.** Dan approved the exact Round 5 master. [Setup handoff](Handoffs/handoff-20261129-wv05-upsell-2-setup.md) awaits Dan's manual Antigravity start. (Setup completed 2026-11-29: unlisted upload `VNnMIqJeVaU`, thumbnail verified.)
+- **GATUpsell4(WV-07):R1-WITH-DAN:2026-11-19:Claude,M6.** Round 1 page http://127.0.0.1:9878/; slot released; remaining key pieces run in background. (Superseded; WV-07 setup completed 2026-11-29.)
+- **GATUpsell4(WV-07):ROUND-2-WITH-DAN:2026-11-20:Codex,M6.** Full 4:40 review at http://127.0.0.1:12807/. (Superseded; WV-07 setup completed 2026-11-29.)
+- **GATUpsell4(WV-07):PAUSED-FOR-CODEX-TRANSFER:2026-11-20:Claude,M6.** (Superseded; WV-07 setup completed 2026-11-29.)
+- **GATUpsell4(WV-07):PAUSED-BY-DAN:2026-11-20:Claude,M6.** (Superseded; WV-07 setup completed 2026-11-29.)
+- **GATUpsell3(WV-06):PAUSED-FOR-CODEX-TRANSFER:2026-11-20:Claude,M2.** (Duplicate superseded by PAUSED-BY-DAN line.)
+- **GATUpsell3(WV-06):R1-WITH-DAN:2026-11-19:Claude,M2.** (Duplicate superseded by PAUSED-BY-DAN line.)
+- **SPA-shop:LIVE:2026-11-05:Claude.** shop.sixpackabs.com launched. `Docs/SIXPACKABS_SHOP_BUILD_RECEIPT_20261105.md`.
+- **Brief:2026-11-29:Codex.** Edition/new image, all15 metrics, full stored document and owner page verified. Daily local run proven today; revenue overlap counted once. Next: tomorrow's scheduled edition. Shared collector overlap and existing board maintenance remain open.
+- **Morning brief recovery - MOVE WATCH 2026-10-24, Codex.** October 24 brief published and stored document verified; planning paths repaired, 30 tests pass. Codex mover running; cloud-only files decreased 3,162 to 2,432 at 13:57 Central. Hourly heartbeat `verify-codex-icloud-move` waits for Codex DONE, then verifies local files, Git and trust config. Detail: recovery handoff.
+- **Codex folder iCloud move WATCHING 2026-10-24, Claude.** `rename.sh Codex` downloads 3,162 cloud-only files, then moves `~/Documents/Codex` to `~/Projects/Codex`. Next: `DONE` in `~/Projects/.icloud-move.log`; Codex verifies per `Handoffs/handoff-20261024-codex-icloud-repair-followup.md`.
+- **Release calendars LIVE 2026-10-17, Claude.** Long-forms Sun+Wed, Shorts Mon-Sat minus Wed/Sun (DS Thu); 105 Blotato posts moved, re-read. Dates: `Docs/LONGFORM_RELEASE_CALENDAR.md`, `Docs/SHORTS_RELEASE_CALENDAR.md` (override older RO/SL entries). Next: RO-25 setup when file lands; top-up queues RO-19 Oct 21.
+- **I'm 41. I Wasted My Life. LFC Setup QUEUED 2026-10-17, Codex.** Dan approved exact R7 film and thumbnail C. Blotato readback: YouTube Sun Oct 18 9 AM, Facebook/Instagram Mon Oct 19 noon. Direct TikTok Monday after public YouTube check. To free capacity, Dan authorized removal of the last queued video, RO-13; its four schedules are backed up and RO-13 is on the waitlist for Dec 30. Receipt: Docs/RO25_SETUP_RECEIPT_20261017.md. Next: verify public release, covers, TikTok, RO-26 link.
+- **RO-05 salad - QUEUED 2026-09-30, Claude.** Oct 18: fire `handoff-20260930-ro05-captions-and-article-after-release.md`.
+- **RO-12 - QUEUED 2026-10-01, Claude.** Blotato Oct 25. Then: `Docs/RO12_SETUP_RECEIPT_20261001.md`, delete.
+- **RO-16 - QUEUED 2026-10-02, Claude.** Blotato Nov 1 9AM CST. Owes: RO-12 link in description after Oct 25; captions, article after Nov 1. `Docs/RO16_SETUP_RECEIPT_20261002.md`.
+- **SL-04 shorts - QUEUED 2026-10-13, Claude.** Last: Nov 3. `Docs/SL04_SETUP_RECEIPT_20260930.md`.
+- **Oura review (Video 4) - QUEUED 2026-10-07, Codex.** Sun Nov 8, 9 AM CST. Then: thumbnail A/B, captions, article. `Docs/OURA_SETUP_RECEIPT_20261002.md`.
+- **DS-33 Ronaldo Ab Belt - QUEUED 2026-11-01, Claude.** YouTube Wed Nov 11 9 AM. Then: captions, article check.
+- **DS-40 Fat 90 Year Old - QUEUED 2026-11-01, Claude.** YouTube Fri Nov 13 9 AM. Then: captions, article check.
+- **SL-05 shorts - QUEUED 2026-10-13, Claude.** Moved to Nov 5-14. `Docs/SL05_SETUP_RECEIPT_20261001.md`.
+- **RO-13 - QUEUED 2026-10-07, Codex.** Sun Nov 15, 9 AM CST. Then: thumbnail A/B, captions, article. `Docs/RO13_SETUP_RECEIPT_20261005.md`.
+- **RO-24:QUEUED:2026-10-30:Claude.** YouTube Nov 15 9AM, socials Nov 16. Then: captions, public-cover check. `Docs/RO24_SETUP_RECEIPT_20261030.md`
+- **RO-02 - QUEUED 2026-10-07, Codex.** Sun Nov 22, 9 AM CST. Then: captions and article. `Docs/RO02_SETUP_RECEIPT_20261005.md`.
+- **RO-23:QUEUED-Nov22:2026-11-07:Claude.**
+- **DS-84:QUEUED:2026-11-02:Codex.** D installed; Gemini R3 all4 Nov23 9AM Central; media/backups verified. Next: shared release checks. `Docs/DS84_SETUP_RECEIPT_20261102.md`.
+- **Scheduled posts - confirm and delete.** $17 Ab Wheel `bkzT-3ENpoU` public 09-13; its 5 shorts post Oct 27-Nov 5. Zeeshan Ab Wheel Workout `b_bS9NdmL-g` public 09-20: confirm the Studio thumbnail test started. `BLOTATO_QUEUE_PROGRESS.md`
+- **Trial thumbnails - INSTALLED 2026-10-02, Claude.** 10-03: recheck policy `24316364155`. 10-09: CTR vs week before 10-02 11:17 CT. `Docs/DGEN_CONVERSION_CAMPAIGN.md`.
+- **Trial `24316364155` LIVE, remarketing `24305381214`/`24316408288` PAUSED, 2026-10-01, Claude.** 10-04: delivery+policy. `Docs/DGEN_CONVERSION_CAMPAIGN.md`.
+- **Ads 3 + 4 in Demand Gen - LIVE 09-11.** Watch the new groups; delete after days of data. Dashboard row "Add the new finished ads..." open for Ad 1 verticals only.
