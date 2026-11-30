@@ -65,6 +65,7 @@ the "fired my trainer" material, the Oura ring, and the busy-dad shots.
 
 **Gym (added 2026-11-09, Trainer app demo, Seated Overhead Dumbbell Triceps Extension):** Dan seated upright on the end of a flat bench, one dumbbell held overhead with both palms cupped under its top head, 4 to 6 slow full reps lowering it behind the neck, elbows high and narrow. Locked tripod, three-quarter side view (about 60 degrees off his front), whole body and bench in frame, empty background, plus one take from the side. AI could not draw the bottom of this rep in 14 tries (R4 handoff `Handoffs/handoff-20261109-exercise-demos-r4-fly-seated-triceps.md`), and Dan wants it seated. The app's real-footage demo format (`exercise-demo-real`) takes it as is.
 
+**Trainer app (added 2026-11-15, Real Exercise Demos Batch8, Kettlebell Swing):** film a real two-handed kettlebell swing with the bell driven by a hip hinge and rising toward chest height, 20–25 seconds of continuous natural-speed reps. Locked tripod, full body and complete bell path clear of every edge, front-three-quarter and side takes. B0439 is actually deadlifts; its full C0231-012 roll, C1673 and C1675–C1677 were checked and contain no swing. No correct real swing is catalogued. This unblocks `kb-swing`; do not substitute deadlift footage.
 **Gym (added 2026-11-14, Trainer app demo, Chin-Up):** a full-body chin-up on a straight bar with an UNDERHAND (palms toward you) shoulder-width grip, 4 to 5 slow reps: chin clearly over the bar at the top, a slight elbow bend at the bottom (no dead hang). Locked tripod, three-quarter front view with the whole body, bar and feet in frame and room above the head, plus one take from the side. The only 10/23 chin-up clip (B0646) is a low close-up on the angled neutral handles (palms facing each other), so it cannot teach the chin-up (Real Exercise Demos Batch 3).
 
 ## 3. Your call before filming
@@ -93,7 +94,7 @@ Nobody should film these until the script exists. Writing them is its own job.
 - **Shoot 5 long-form outlines:** Zepbound tips, Future Body, Alcohol, Not Losing Weight,
   Lockscreen Trick, What I Eat.
 
-- **Pushup Masterclass** is NOT on this list: it was filmed on 8/28 (C1680, C1681) and is queued as RO-09. Only level 1 (incline) and any on-camera talking are unconfirmed.
+- **Pushup Masterclass (`RO-09`):** Write out the full teleprompter script from the existing Shoot 5 outline (now added to `Unfilmed Content And Ads`) and make sure we film the talking portion on the next shoot. Exercise demo B-roll is already filmed on 8/28 (C1680, C1681, C1684, GoPro) plus countertop pushups on 10/15 (C1732), but no spoken talking A-roll was ever filmed; `RO-09` is blocked until scripted and filmed.
 
 ## 6. Not a shoot, but still owed by you
 
