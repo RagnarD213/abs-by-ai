@@ -1,6 +1,10 @@
 # Real exercise demos still unedited: current handoff, November 16, 2026
 
-## Start now with Batch 4 only
+## Batch 4 completed, November 30, 2026
+
+Dan approved all five demos and copy, including the original pull-up crop, and explicitly authorized installation. All five are installed live and filed. See [installation receipt](../../Docs/REALDEMOS_B04_INSTALLED_20261130.md). Do not restart Batch 4 or use its starter below. The remaining batches stay outside this chat’s scope.
+
+## Original Batch 4 starter, retained as history
 
 This is a new production handoff, not a request to reopen reviewed exercises. Build the five Batch 4 demos below, present one 1080p review page, then stop for Dan. Do not launch the other five batches at the same time from this starter prompt.
 

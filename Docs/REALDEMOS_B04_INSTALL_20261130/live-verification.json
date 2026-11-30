@@ -1,0 +1,137 @@
+{
+  "checked_at_utc": "2026-11-30T23:22:20.429Z",
+  "base": "https://absbyai.com",
+  "live_exercise_count": 102,
+  "files": {
+    "captains-chair-leg-raise.mp4": {
+      "url": "https://absbyai.com/exercise-demos/captains-chair-leg-raise.mp4",
+      "status": 200,
+      "mime": "video/mp4",
+      "sha256": "65d781b750a780cfb88f11499230b2f69119505b1b4020d67bb2aac2379b6b74",
+      "bytes": 876232,
+      "range": {
+        "status": 206,
+        "content_range": "bytes 0-1023/876232",
+        "exact_bytes": true
+      }
+    },
+    "captains-chair-leg-raise.jpg": {
+      "url": "https://absbyai.com/exercise-demos/captains-chair-leg-raise.jpg",
+      "status": 200,
+      "mime": "image/jpeg",
+      "sha256": "baece85ef56268257572434599b8de734ae82c20b9d1ee6559c15f91feb163a1",
+      "bytes": 73264
+    },
+    "machine-calf-raise.mp4": {
+      "url": "https://absbyai.com/exercise-demos/machine-calf-raise.mp4",
+      "status": 200,
+      "mime": "video/mp4",
+      "sha256": "6daf3b950f27840e158d1d141636b2eabaf64ee6f0098e2bf5eb2f339f92d26b",
+      "bytes": 803696,
+      "range": {
+        "status": 206,
+        "content_range": "bytes 0-1023/803696",
+        "exact_bytes": true
+      }
+    },
+    "machine-calf-raise.jpg": {
+      "url": "https://absbyai.com/exercise-demos/machine-calf-raise.jpg",
+      "status": 200,
+      "mime": "image/jpeg",
+      "sha256": "64bb489dfe9c86bf374178e67333951d71195fd0572672bf933916a633e60ebe",
+      "bytes": 73960
+    },
+    "machine-hip-thrust.mp4": {
+      "url": "https://absbyai.com/exercise-demos/machine-hip-thrust.mp4",
+      "status": 200,
+      "mime": "video/mp4",
+      "sha256": "a0921d62d5947dd8095402d58af02f5d1d0ee83bf7a129daa6212e93acc705a7",
+      "bytes": 1297667,
+      "range": {
+        "status": 206,
+        "content_range": "bytes 0-1023/1297667",
+        "exact_bytes": true
+      }
+    },
+    "machine-hip-thrust.jpg": {
+      "url": "https://absbyai.com/exercise-demos/machine-hip-thrust.jpg",
+      "status": 200,
+      "mime": "image/jpeg",
+      "sha256": "dd082baf0e59658a7fc20157588c6879a3ff53d9eaa4f60c09bc42c19972c968",
+      "bytes": 71128
+    },
+    "assisted-pullup.mp4": {
+      "url": "https://absbyai.com/exercise-demos/assisted-pullup.mp4",
+      "status": 200,
+      "mime": "video/mp4",
+      "sha256": "f57f9a884085b66bafb37fef08621853d455c845e7951f0fdcab5899c9d34532",
+      "bytes": 865243,
+      "range": {
+        "status": 206,
+        "content_range": "bytes 0-1023/865243",
+        "exact_bytes": true
+      }
+    },
+    "assisted-pullup.jpg": {
+      "url": "https://absbyai.com/exercise-demos/assisted-pullup.jpg",
+      "status": 200,
+      "mime": "image/jpeg",
+      "sha256": "a900e3fe9f806c785aa667e994db11b053f7ab01aa5409fe463325a7e05c97e3",
+      "bytes": 71570
+    },
+    "assisted-dip.mp4": {
+      "url": "https://absbyai.com/exercise-demos/assisted-dip.mp4",
+      "status": 200,
+      "mime": "video/mp4",
+      "sha256": "9cc7fac74e014099c78b86afdef9fd7d67acb9c64cacc774cd5afc879c927fbb",
+      "bytes": 718588,
+      "range": {
+        "status": 206,
+        "content_range": "bytes 0-1023/718588",
+        "exact_bytes": true
+      }
+    },
+    "assisted-dip.jpg": {
+      "url": "https://absbyai.com/exercise-demos/assisted-dip.jpg",
+      "status": 200,
+      "mime": "image/jpeg",
+      "sha256": "3dfa2c8005bdd3daab1d050ef53d63b276c49bbb07d677d59a0dedad1a43ebf9",
+      "bytes": 73010
+    }
+  },
+  "rendered_sheets": {
+    "captains-chair-leg-raise": {
+      "approved_copy": true,
+      "real_demo_without_ai_chip": true,
+      "native_controls": true,
+      "full_gym_selection": true
+    },
+    "machine-calf-raise": {
+      "approved_copy": true,
+      "real_demo_without_ai_chip": true,
+      "native_controls": true,
+      "full_gym_selection": true
+    },
+    "machine-hip-thrust": {
+      "approved_copy": true,
+      "real_demo_without_ai_chip": true,
+      "native_controls": true,
+      "full_gym_selection": true
+    },
+    "assisted-pullup": {
+      "approved_copy": true,
+      "real_demo_without_ai_chip": true,
+      "native_controls": true,
+      "full_gym_selection": true
+    },
+    "assisted-dip": {
+      "approved_copy": true,
+      "real_demo_without_ai_chip": true,
+      "native_controls": true,
+      "full_gym_selection": true
+    }
+  },
+  "limitations": [
+    "Signed-in workout creation and native iOS/Android playback were not exercised. No production generation or account changes. No audible listening claimed."
+  ]
+}

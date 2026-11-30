@@ -17,7 +17,7 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
   assert(lib.exercisesForEquipment('full').some(x=>x.id===e.id));assert(!lib.exercisesForEquipment('min').some(x=>x.id===e.id));assert(lib.EXERCISE_BY_ID[e.swap]);
   for(const key of Object.keys(sets))assert(sets[key].has(e.id));
   const elements={};const el=id=>elements[id]||(elements[id]={style:{},addEventListener(){}});
-  const render={EXERCISE_BY_ID:lib.EXERCISE_BY_ID,...sets,$:el,escapeHtml:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),window:{}};
+  const render={EXERCISE_BY_ID:lib.EXERCISE_BY_ID,...sets,$:el,closeExerciseSheet(){},escapeHtml:s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),window:{}};
   vm.createContext(render);const body=html.slice(html.indexOf('function openExerciseSheet('),html.indexOf('function closeExerciseSheet('));assert(body);vm.runInContext(body,render);render.openExerciseSheet(e.id);
   const sheet=elements.exSheet.innerHTML;assert(sheet.includes('/exercise-demos/'+e.id+'.mp4'));assert(sheet.includes('/exercise-demos/'+e.id+'.jpg'));assert(!sheet.includes('AI-GENERATED'));assert(sheet.includes(e.setup));assert(sheet.includes(e.execution));assert(sheet.includes('controls playsinline'));assert.equal(elements.exSheetOverlay.style.display,'flex');
   result.rendered_sheets[e.id]={approved_copy:true,real_demo_without_ai_chip:true,native_controls:true,full_gym_selection:true};

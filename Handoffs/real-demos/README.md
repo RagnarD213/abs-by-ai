@@ -2,7 +2,7 @@
 
 ## Next unedited batch
 
-Batch 4 R1 is rendered and checked, awaiting Dan’s video/copy review: [1080p review page](http://127.0.0.1:9818/) · [November 21 receipt](../../Docs/REALDEMOS_B04_R1_REVIEW_20261121.md). Five future-library demos, not installed. The assisted pull-up has a disclosed camera-original crown crop. Do not restart Batch 4 or launch other batches from its starter. The [remaining-work handoff](remaining-unedited-20261116.md) stays OPEN; its November 16 inventory below is historical.
+Batch 4 is approved and installed live, November 30, including all five exercise entries and the original pull-up crop. [Installation receipt](../../Docs/REALDEMOS_B04_INSTALLED_20261130.md) · [1080p approval record](http://127.0.0.1:9818/). Do not restart Batch 4. The remaining-work handoff stays OPEN for other batches; the November 16 inventory below is historical.
 
 ## Current progress, 2026-11-16
 
@@ -23,7 +23,7 @@ its recipe (exact-frame cuts, turnaround trackers, loop seam, line lengths, deta
 | 1 | Gym AI replacements (**EXECUTED and installed 2026-11-13**) | install | leg-curl, cable-tricep-pushdown, seated-cable-row, lat-pulldown | [batch-01-gym-ai-replacements.md](batch-01-gym-ai-replacements.md) |
 | 2 | Gym machines new coverage (**EXECUTED and installed 2026-11-14**) | install | pec-deck, machine-chest-press, machine-row, machine-rear-delt-fly | [batch-02-gym-machines-new-coverage.md](batch-02-gym-machines-new-coverage.md) |
 | 3 | Gym moving and partial moves (**EXECUTED and installed 2026-11-15**: sled push, walking lunge, chin-up) | install | sled-push, walking-lunge, chinup | [batch-03-gym-moving-and-partial-moves.md](batch-03-gym-moving-and-partial-moves.md) |
-| 4 | Gym new exercises part 1 | store | captains-chair-leg-raise, machine-calf-raise, machine-hip-thrust, assisted-pullup, assisted-dip | [batch-04-gym-new-exercises-part-1.md](batch-04-gym-new-exercises-part-1.md) |
+| 4 | Gym new exercises part 1 (**APPROVED and installed 2026-11-30**) | installed | captains-chair-leg-raise, machine-calf-raise, machine-hip-thrust, assisted-pullup, assisted-dip | [batch-04-gym-new-exercises-part-1.md](batch-04-gym-new-exercises-part-1.md) |
 | 5 | Gym new exercises part 2 | store | dip, weighted-dip, cable-curl, decline-situp, incline-db-press | [batch-05-gym-new-exercises-part-2.md](batch-05-gym-new-exercises-part-2.md) |
 | 6 | Gym new exercises part 3 | store | machine-lateral-raise, cable-overhead-tricep-extension, preacher-curl, bb-curl, rope-hammer-curl | [batch-06-gym-new-exercises-part-3.md](batch-06-gym-new-exercises-part-3.md) |
 | 7 | Gym new exercises part 4 and cardio | store | machine-shoulder-press, stair-climber, stationary-bike, stomach-vacuum | [batch-07-gym-new-exercises-part-4-and-cardio.md](batch-07-gym-new-exercises-part-4-and-cardio.md) |
