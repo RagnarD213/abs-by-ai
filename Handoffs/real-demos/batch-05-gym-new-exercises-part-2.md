@@ -1,3 +1,5 @@
+> **EXECUTED 2026-11-30:** Dan approved all five and explicitly requested installation, superseding the original store-only scope. All five entries and demos are installed, deployed, live-verified and filed. [Receipt](../../Docs/REALDEMOS_B05_INSTALLED_20261130.md). Historical brief follows.
+
 # Real Exercise Demos, Batch 5: Gym new exercises part 2
 
 **Type:** app asset (Trainer exercise demos; not content, not an ad). **Owner:** Claude Opus 5.5, high effort.

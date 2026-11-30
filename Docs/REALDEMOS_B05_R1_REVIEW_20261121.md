@@ -1,3 +1,5 @@
+> **Installed, 2026-11-30:** Dan approved all five, including the disclosed cable-curl form, and requested live installation. Videos, entries, deployment and backups are verified. [Installation receipt](REALDEMOS_B05_INSTALLED_20261130.md). The old review service is retired; original review history follows.
+
 # Real Exercise Demos Batch 5 R1 review
 
 [Managed 1080p review with proposed library copy](http://127.0.0.1:9940/)
