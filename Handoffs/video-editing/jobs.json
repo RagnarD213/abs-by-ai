@@ -2084,16 +2084,19 @@
    "claude": "Read `Handoffs/video-editing/00-RULES.md`, then execute `Handoffs/video-editing/DS-32-ai-job-short.md`: cut \"AI Job (short)\" from 9/23 roll C1720 with /shorts. Best take of every line, every gate, independent audit, deliver, send me the review copy, update the master list.",
    "codexModel": "GPT-6 Astra, high",
    "codex": "Read `Handoffs/video-editing/00-RULES.md` (Codex column + environment table), then execute `Handoffs/video-editing/DS-32-ai-job-short.md` with `$long-form-content-edit`. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "in_progress",
-   "note": "Round 1 from confirmed C1720 narration, editing on M2.",
+   "state": "draft_review",
+   "note": "Round 1, 57-second 1080p draft with colour, voice and cutaway comparisons. Exact audio check passed. Awaiting Dan.",
    "sub": "9/23 shoot",
    "order": 98,
    "updated": "2026-11-30",
    "by": "Codex",
-   "rev": 3,
+   "rev": 4,
    "syncedRev": 2,
    "editor": "Codex",
-   "needs": ""
+   "needs": "",
+   "review_ready_at": 1796050872.07156,
+   "review_question": "Review the edit and confirm or change colour C and voice A.",
+   "review_url": "http://127.0.0.1:9932/"
   },
   {
    "id": "SL-05",
