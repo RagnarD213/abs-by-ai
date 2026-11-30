@@ -307,6 +307,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## Recently retired (do not run)
 
+- [Overnight editing system stability](handoff-20261130-overnight-system-stability.md), November 30, 2026. **EXECUTED.** Installed and verified on both Macs. Unattended pilot awaits separate approval. [Receipt](../Docs/OVERNIGHT_SYSTEM_STABILITY_20261130.md).
+
 - [DS-109 approved film and revised B publishing setup](handoff-20261115-ds109-hormozi-not-hungry-bored-approved-setup.md) **DONE November16:** four verified schedules January14,2027 at6PM Central. No setup work remains; public release pending.
 - [What To Cut SFL Setup](handoff-20261113-sl21-what-to-cut-shorts-covers-and-setup.md), completed 2026-11-15. Approved, setup complete in February shared waitlist. [Receipt](../Docs/SL21_SETUP_RECEIPT_20261115.md). Do not rerun.
 

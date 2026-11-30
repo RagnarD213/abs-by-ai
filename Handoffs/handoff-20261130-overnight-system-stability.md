@@ -1,6 +1,8 @@
 # Make the overnight editing system stable
 
-**OPEN, November 30, 2026. Infrastructure repair only. Dan starts this chat himself.**
+**Executed November 30, 2026. Infrastructure stability checks passed on both Macs. Unattended video pilot not run.**
+
+[Installation and verification receipt](../Docs/OVERNIGHT_SYSTEM_STABILITY_20261130.md). The M2 background file checks passed on fresh requests. The earlier timeout could not be reproduced, and any recurrence now identifies the folder and operation. The existing production holds and approvals remain in place. The instructions below preserve the original scope.
 
 Recommended: **Codex GPT-6.2 Sol, High reasoning, Standard speed**. The local Codex model catalog was checked November 30 and lists this model and High effort. Recheck the newest available Sol when starting; follow Dan's current model rule. One implementation owner, on M6 with M2 access through `ssh m2`. Existing video editors keep their ownership.
 
