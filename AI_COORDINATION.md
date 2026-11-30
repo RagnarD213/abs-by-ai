@@ -41,8 +41,6 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **WV-03-Setup:STAGED:2026-11-30:Gemini.** R16 (1.0x) Unlisted `WRg1qdaf3UA` (HD, AI=Yes, English, 0 claims), private Drive backup `1W0GGJT7356Jm1bzTrUvUFQckeTalfYWW`, fallback poster installed, staged on unpublished Shopify theme `196663869762` with `16:23.917` reveal (phone+desktop verified). Live `#195457614146` untouched. Next: Dan/Claude authorize live rollout and audio-tone disposition. `Docs/WV03_VSL_SETUP_RECEIPT_20261130.md`.
 
-**DS-26:REVIEW:2026-11-30:Codex:M2.** Wispr Flow SFC R2 ready at http://127.0.0.1:9975/. B and Gentle Bass selected. Next: Dan checks 0:19–0:39 and approves or revises. Final delivery checks remain open.
-
 **DS-32:REVIEW:2026-11-30:Codex:M2.** AI Job SFC R2 is ready at http://127.0.0.1:9933/. Brighter Warm Vivid, approved Voice A and the 0:39 caption fix checked. Next: Dan reviews the brighter look.
 
 **RO-09:REVIEW:2026-11-29:Gemini:M2.** Pushup Masterclass LFC R2 (2:52 1080p demo-only, Pixabay 10091, independent audit SHIP) ready at http://127.0.0.1:9861/. Slot released; Edit Queue delivered rev 9 (Claude sync pending). Next: Dan reviews. `Docs/RO09_R2_DELIVERY_RECEIPT_20261129.md`.

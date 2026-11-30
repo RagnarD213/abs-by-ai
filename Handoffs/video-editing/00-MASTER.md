@@ -101,7 +101,7 @@ Deliverable: 9:16 master ≤0:59 + 16:9 from the same edit. The square comes aft
 
 | job | short | roll | status | size |
 |---|---|---|---|---|
-| [DS-26](DS-26-wispr-flow-short.md) | Wispr Flow | 9/23 C1719 | READY | S |
+| [DS-26](DS-26-wispr-flow-short.md) | Wispr Flow | 9/23 C1719 | UPLOADED | S |
 | [DS-27](DS-27-home-workouts-short.md) | Home Workouts | 9/23 C1719 | FINALIZED | S |
 | [DS-28](DS-28-meal-prep-short.md) | Meal Prep | 9/23 C1720 | UPLOADED | S |
 | [DS-29](DS-29-robot-lawn-mower-short.md) | Robot Lawn Mower | 9/23 C1720 | FINALIZED | S |

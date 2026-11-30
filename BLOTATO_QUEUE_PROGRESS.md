@@ -1,3 +1,7 @@
+## DONE: Wispr Flow (DS-26), scheduled November 30, 2026
+
+Approved Round 2 and cover **X4**, with **This App MAKES TIME To Work Out**. All four Blotato schedules verified for Tuesday, January 26, 2027 at 6:00 PM Central. Facebook 7806919, Instagram 7806922, TikTok 7806925 and YouTube 7806928. Readback matched the saved captions, targets and approved files. [Receipt](Docs/DS26_SETUP_RECEIPT_20261130.md).
+
 ## DONE: How To Do M100s (DS-25), scheduled November 29, 2026
 
 Approved 59.49s final cut (1.0763x minimum acceleration from approved R2, 12/12 Audio Gate PASS) and approved cover X5 (native 1080x1920 IG + YT layouts). All four live Blotato schedules created and read back for Tuesday, January 26, 2027 at 9:00 AM Central (`2027-01-26T15:00:00.000Z`, earliest open Phase 3 non-kitchen Short slot after DS-98 took Jan 25 6 PM): Facebook 7748213, Instagram 7748215, TikTok 7748216, YouTube 7748217 (queue 186/200). All media and cover bytes SHA-256 verified on upload and on saved-post readback; Facebook cover registered on repo, M6, and M2; TikTok frame-0 cover verified lossless with bit-identical AAC. Pinned comment saved in config (`scripts/blotato/configs/ds25-how-to-do-m100s.json`). [Receipt](Docs/DS25_SETUP_RECEIPT_20261129.md).

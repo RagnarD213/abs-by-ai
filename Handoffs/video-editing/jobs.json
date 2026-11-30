@@ -1947,15 +1947,17 @@
    "claude": "Read `Handoffs/video-editing/00-RULES.md`, then execute `Handoffs/video-editing/DS-26-wispr-flow-short.md`: cut \"Wispr Flow (short)\" from 9/23 roll C1719 with /shorts. Best take of every line, every gate, independent audit, deliver, send me the review copy, update the master list.",
    "codexModel": "GPT-6 Astra, high",
    "codex": "Read `Handoffs/video-editing/00-RULES.md` (Codex column + environment table), then execute `Handoffs/video-editing/DS-26-wispr-flow-short.md` with `$long-form-content-edit`. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "ready",
-   "note": "Unblocked 2026-11-17: Wispr Flow demo recording is clip library B0730 (iPhone, 44.6 s) with Dan's C1719 take as B0731; both used in RO-18. See handoff.",
+   "state": "uploaded",
+   "note": "Approved R2 and revised cover X4 verified on all four live Blotato schedules for January 26, 2027 at 6:00 PM Central.",
    "sub": "9/23 shoot",
    "order": 92,
-   "updated": "2026-11-17",
-   "by": "Claude",
-   "rev": 4,
+   "updated": "2026-11-30",
+   "by": "Codex",
+   "rev": 10,
    "syncedRev": 4,
-   "needs": ""
+   "needs": "",
+   "editor": "Codex",
+   "completed_at": 1796075038.0826082
   },
   {
    "id": "DS-27",

@@ -115,7 +115,7 @@ Status: **Live** = in Blotato (re-read 2026-10-28); **Waitlist** = finished, on 
 | Mon Jan 25 | 3 | 9 AM | Make Fasting Easier With Black Coffee | Waitlist |
 | Mon Jan 25 | 3 | 6 PM | The Only 5 Machines You Need At The Gym (DS-98) | Queued |
 | Tue Jan 26 | 3 | 9 AM | How To Do M100s (DS-25) | Queued |
-| Tue Jan 26 | 3 | 6 PM | OPEN | Not booked |
+| Tue Jan 26 | 3 | 6 PM | How I Use Wispr Flow To Make Time For Workouts (DS-26) | Queued |
 | Thu Jan 28 | 3 | 9 AM | Top 5 Ab Exercises For Six Pack Abs | Waitlist |
 | Thu Jan 28 | 3 | 6 PM | Eat Protein First To Keep Muscle While Losing Fat (SL-13 A) | Waitlist |
 | Sat Jan 30 | 3 | 9 AM | Eat Less Without Counting Every Calorie (SL-13 B) | Waitlist |
