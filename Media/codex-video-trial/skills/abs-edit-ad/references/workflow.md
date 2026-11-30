@@ -10,6 +10,10 @@ For a revision, begin from `WORK_PACKET.json`: the short requested-change list i
 
 Use the current Soft Blue Light family and Motivation lower thirds from the shared graphics standard, with readable Poppins, deliberate reveal motion and strong graphic scale. Historical Ad 1 graphic palettes are reference history, not the current default. Preserve approved fixed talking compositions and the separately specified transitions hiding joins. Ads use burned captions. Keep captions clear of graphic labels and physique; inspect exact render timing and complete sentence text. Do not copy the rejected first ad's redesign or the four deferred picture errors from the accepted sound/color benchmark.
 
+## Take selection (November 30, 2026)
+
+For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.
+
 ## Existing working path
 
 Read the relevant files in `Media/codex-video-trial/04-ad1/rebuild-muhammad/full-ad-approved/`: `full-edit.json`, `SOURCE_MAP.md`, `render_full.py`, `finish_full.py`, `final-recipe.json`, `dependencies.json`, `make_gate_plan.py`. `render_full.py` uses original shared components from its parent's `render_proof.py` and `patch_transitions.py`. The original files are reference implementations with fixed paths/timelines, not safe new-video commands. `RECIPE.md` describes the historical build but its old “Stage 05 waits” statement is superseded by current feedback and the registry.

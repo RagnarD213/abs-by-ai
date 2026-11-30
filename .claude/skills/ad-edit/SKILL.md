@@ -206,24 +206,11 @@ teleprompter script line by line:
 - Build `ranges.py` + the EDL exactly as longform does, one range per kept take
   span. **Never split a range to hang a graphic** (chips map by source time).
 
-## Step 2 — take selection (LEARNING MODE — currently hybrid)
+## Step 2 — the editor selects the takes
 
-Dan's protocol, set 2026-08-20:
+For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.
 
-1. **First minute: Dan picks.** Build a **take reel** — one MP4 containing every
-   usable take of every line in roughly the first minute, each take preceded by a
-   2s slate frame (`L3 T2` = line 3, take 2) and listed in chat with timestamps.
-   Send it; he replies with picks. Do not assemble the first minute before this.
-2. **Rest of the ad: Claude picks**, using the criteria below, and lists the
-   choices (line → take, one-line reason) in the delivery notes so Dan can
-   overrule cheaply.
-3. **Record every pick of Dan's that differs from what Claude would have chosen**
-   in "Take-selection lessons" below, with why (ask him if it isn't obvious).
-   When the lessons converge, propose graduating: Claude picks everything and
-   flags only genuine coin-flips. **Tell Dan when you're confident enough to take
-   it over — that's his stated plan.**
-
-Claude's starting criteria (to be corrected by his picks): complete and fluent
+Selection criteria: complete and fluent
 first; then energy/punch over smoothness, especially in the first 30 seconds; no
 mid-word teleprompter cadence (audible reading rhythm); later takes of a line
 usually beat earlier ones (he retakes because something bothered him); a take
@@ -1690,7 +1677,7 @@ on the join's frame); moving a range edge into a word's span silently dropped th
 |---|---|
 | **FRAMING STANDARD for every talking-head video: crops anchored to the measured TOP OF THE HAIR (`website-video/reference/recipe/hairdet.py`; tools and the 20 px rule: VIDEO-RULES "Head and hair clearance blocks review delivery", 2026-10-20), NEAR = hair → belly button (1.85× on the 8/28 set), FAR = hair → shorts line (1.46×), never a wide level, the hair never within 20 px of the top edge on the delivered frames (`hairgate.py`), validated by eye at native scale before rendering** | LOCKED 2026-09-08 — Dan on rev 4: "The framing and the cropping are all looking good. You nailed it with this one. Let's lock that in and crop all the videos like this going forward." |
 | Script = ground truth; spoken corrections win; flag drift | LOCKED (2026-08-20) |
-| Take selection: Dan first minute, Claude rest, learn toward full handoff | LOCKED |
+| Take selection: editor chooses throughout; only a genuinely difficult hook may go to Dan | LOCKED |
 | 16:9 primary + 9:16 secondary this batch; both must be strong | Historical: formats per VIDEO-RULES "Categorize every video before editing it" (2026-10-04), Step 8 |
 | Cut whole script, no ceiling | LOCKED |
 | No 1.2x pass, no hook variants (for now) | LOCKED |

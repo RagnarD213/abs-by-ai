@@ -1,3 +1,7 @@
+## The editor chooses takes (Dan, 2026-11-30)
+
+For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.
+
 ## Never produce a silent video when narration is missing (Dan, 2026-11-30)
 
 Dan, after rejecting Pushup Masterclass (`RO-09` LFC R2) because it had no spoken narration: *"We can't ship a video like this. You shouldn't have edited it without any narration. It doesn't even make sense. Let's make a standing rule in the future where, if you can't find the narration, don't ever produce any silent videos like this."*

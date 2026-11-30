@@ -1,3 +1,7 @@
+## The editor chooses takes (Dan, 2026-11-30)
+
+For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.
+
 ## Never produce a silent video when narration is missing (Dan, 2026-11-30)
 
 Standing rule for Claude, Codex and Antigravity. Before editing or rendering any finished video (long-form, Short, ad, website video or exercise demo), confirm spoken narration exists (filmed A-roll, recorded voiceover, or an explicitly approved narration track). If you cannot find the narration on the drives or Google Drive, **STOP**, mark the job `blocked` in the Edit Queue, and tell Dan. Never assemble a silent, music-only or text-card-only video unless Dan explicitly asks for one. Full rule: AGENTS.md and `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `no-silent-videos-without-narration`.
