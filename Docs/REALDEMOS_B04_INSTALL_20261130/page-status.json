@@ -1,0 +1,7 @@
+{
+  "url": "http://127.0.0.1:9818/",
+  "approved_and_installed": true,
+  "videos": 5,
+  "recovery_retained": true,
+  "owner_handoff": {"all_five_paused": true, "all_five_unmuted": true, "all_five_ready_state": 4, "playback_started": false, "automation_query_removed": true}
+}
