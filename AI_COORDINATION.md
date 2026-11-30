@@ -35,7 +35,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 # ACTIVE
 
-**WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 files/hashes verified; local checkout staging verified phone+desktop at http://127.0.0.1:9927/ ($0). Next: Dan authorizes Unlisted YouTube upload/Drive backup; checkout owner deploys `gat-offers.js` + fixes live `gat-pay.js` `miss()`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
+**WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 
 **DS-29:COVERS-REVIEW:2026-11-30:Antigravity.** Master + SRT hash-verified on project folder, Extreme and Drive (`1OyKUdv1wpbMstumfITXf3MFq4AC9jxwt`). Blind X1-X8 covers live: http://127.0.0.1:9985/ (nothing queued). Next: Dan's cover pick, then Blotato/waitlist setup.
 
