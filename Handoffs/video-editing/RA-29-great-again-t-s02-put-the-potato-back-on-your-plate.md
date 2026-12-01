@@ -39,7 +39,11 @@ On December 1, Dan selected the VSL wood kitchen and House voice for S02 and app
 
 [Watch the 46.68-second vertical ad](http://127.0.0.1:10131/). The native 1080 × 1920 export passed delivery checks and an independent visual review of all 11 edit boundaries. The edit holds the wider closing shot through the two-handed point, reprises the approved food art during the diet explanation, and restores the final sound of “steak” from the same lav take around 0:39. House voice was verified offline against the approved mix. The generic reference measures drier and lighter in bass.
 
-Awaiting Dan’s approval of the full ad. The master and rebuild recipe are in `Codex Ad Videos/Put The Potato Back On Your Plate - RA-29/`. The working media and original quality receipts are in `/Volumes/SSK SSD/_edit_work/RA-29/r1`.
+Dan reviewed R1 and requested the framing revision below. The master and rebuild recipe are in `Codex Ad Videos/Put The Potato Back On Your Plate - RA-29/`. The working media and original quality receipts are in `/Volumes/SSK SSD/_edit_work/RA-29/r1`.
+
+## Round 2 framing revision
+
+On December 1, Dan asked: “At 28 seconds there's a weird zoom where, within a take, I switch positions. Fix that at 28 seconds”. The crop starts moving at 0:27.094 between the study and the next line of the same take. Hold the established study crop through that line and start the next food-swap reframe from the held position. The [R1 review](http://127.0.0.1:10131/) remains available. R2 is queued on the M6.
 
 ## Deliver
 
