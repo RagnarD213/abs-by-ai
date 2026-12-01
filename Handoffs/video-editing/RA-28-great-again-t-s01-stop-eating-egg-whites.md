@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S01 AD R1`.
 
 # RA-28: Great Again T S01: Stop Eating Egg Whites
 
-**[White kitchen colour comparison](http://127.0.0.1:10072/?colours=white), November 30, 2026.** Dan approved the white kitchen, Full voice and graphics. Matched, Warm and Neutral use the same front-facing opening frame. The full render awaits his colour choice.
+**Full cut in progress.** Dan approved Matched colour on the RA-20 white kitchen, Full voice and the graphics. The [first review](http://127.0.0.1:10072/?colours=white) contains the colour comparison.
 
 ## Read first
 
