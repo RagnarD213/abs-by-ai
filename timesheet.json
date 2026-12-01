@@ -1,8 +1,12 @@
 {
-  "active": {
-    "startedAt": "2026-12-01T21:54:07.746Z"
-  },
-  "entries": [],
+  "active": null,
+  "entries": [
+    {
+      "start": "2026-12-01T21:54:07.746Z",
+      "end": "2026-12-01T23:34:31.347Z",
+      "seconds": 6024
+    }
+  ],
   "payments": [
     {
       "paidAt": "2026-09-01T21:48:43.000Z",
