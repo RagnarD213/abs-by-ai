@@ -11,7 +11,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [All American Greens VSL: Fable version](handoff-20261201-fable-all-american-greens-vsl.md), 2026-12-01. **OPEN: Dan starts a new Claude Code chat, Fable 5.2 High, fast mode off, with usage credits on and a spending limit set.** Independent draft from his original outline, in a new Google Doc. Estimate $4 to $7. Don't open the Opus draft.
 
 - [Great Again T S01 paid ad setup](handoff-20261201-ra28-gat-s01-ad-setup.md), 2026-12-01. **OPEN.** Dan approved RA-28 R1. Dan starts Gemini in Antigravity on the M6. First decision is the blind thumbnail pick.
 
