@@ -21,6 +21,7 @@
 //   GAT_ALLOWED_ORIGINS   comma list, default https://shop.sixpackabs.com
 'use strict';
 const crypto = require('crypto');
+const {createOffers, schema: offerSchema} = require('./gat-offers');
 
 const PRICE = { single: 9700, ship: 999, monthly: 6700 };
 const TRIAL_DAYS = 30;
@@ -49,7 +50,7 @@ class GatError extends Error {
   constructor(status, message, field) { super(message); this.status = status; this.field = field; }
 }
 
-function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env, fetchImpl = fetch, log = console, stripeFactory }) {
+function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env, fetchImpl = fetch, log = console, stripeFactory, grantLifetime, eligibleLifetime }) {
   const SK = env.GAT_STRIPE_SECRET_KEY || '';
   const PK = env.GAT_STRIPE_PUBLISHABLE_KEY || '';
   const WH = env.GAT_STRIPE_WEBHOOK_SECRET || '';
@@ -90,6 +91,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
           stripe_invoice_id TEXT PRIMARY KEY, order_id TEXT NOT NULL, kind TEXT NOT NULL, amount_cents INTEGER NOT NULL,
           state TEXT NOT NULL DEFAULT 'creating', shopify_order_id TEXT, shopify_order_name TEXT, email_sent_at TIMESTAMPTZ,
           last_error TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+        ${offerSchema};
         CREATE INDEX IF NOT EXISTS gat_orders_sub ON gat_orders (stripe_subscription_id);
         CREATE INDEX IF NOT EXISTS gat_orders_invoice ON gat_orders (stripe_invoice_id);
       `)).catch(e => { tablesReady = null; throw e; });
@@ -178,7 +180,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
           await db.query(`UPDATE gat_orders SET email=$2, first_name=$3, last_name=$4, phone=$5, sms_opt_in=$6, ship=$7, bill=$8,
             agreed_at = CASE WHEN $9 THEN now() ELSE agreed_at END WHERE id=$1`,
             [row.id, p.email, p.firstName, p.lastName, p.phone, p.sms, p.ship, p.bill, p.agree]);
-          return { orderId: row.id, clientSecret: pi.client_secret, amount, mode: MODE };
+          return { orderId: row.id, clientSecret: pi.client_secret, amount, mode: MODE, ...upgrades.session(row.id) };
         }
       }
     }
@@ -217,7 +219,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, CASE WHEN $11 THEN now() END, $12,$13,$14,$15,$16,$17,$18,$19,$20)`,
       [id, MODE, p.option, p.email, p.firstName, p.lastName, p.phone, p.sms, p.ship, p.bill, p.agree, p.agree ? TERMS_VERSION : null,
         clean(meta.ip, 60), clean(meta.ua, 300), p.attribution, customer.id, subId, invoice.id, pi.id, amount]);
-    return { orderId: id, clientSecret: pi.client_secret, amount, mode: MODE };
+    return { orderId: id, clientSecret: pi.client_secret, amount, mode: MODE, ...upgrades.session(id) };
   }
 
   // ------------------------------------------------------------------ Shopify
@@ -246,12 +248,12 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
   }
   const usd = cents => ({ shopMoney: { amount: (cents / 100).toFixed(2), currencyCode: 'USD' } });
 
-  async function createShopifyOrder(order, kind, invoice) {
+  async function createShopifyOrder(order, kind, invoice, upgrade) {
     const tag = 'gat-inv-' + invoice.id;
     const found = await shopify('query($q: String!) { orders(first: 1, query: $q) { nodes { id name } } }', { q: `tag:'${tag}'` });
     if (found.orders.nodes[0]) return found.orders.nodes[0];     // made on an earlier attempt whose database write failed
     const ship = order.ship, bill = order.bill;
-    const product = kind === 'first' ? 0 : kind === 'renewal' ? PRICE.monthly : PRICE.single;
+    const product = upgrade ? invoice.amount_paid : kind === 'first' ? 0 : kind === 'renewal' ? PRICE.monthly : PRICE.single;
     const shipping = kind === 'first' ? PRICE.ship : 0;
     const total = product + shipping;
     if (total !== invoice.amount_paid) throw new Error(`invoice ${invoice.id} paid ${invoice.amount_paid}, order would be ${total}`);
@@ -261,11 +263,11 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
       : { variantId: 'gid://shopify/ProductVariant/' + VARIANT, quantity: 1, priceSet: usd(product) };
     const addr = (a, first, last) => ({ firstName: first, lastName: last, address1: a.address1, address2: a.address2 || null, city: a.city,
       provinceCode: a.state, countryCode: 'US', zip: a.zip, phone: order.phone || null });
-    const label = { first: 'Free month (first order)', renewal: 'Monthly refill', single: 'One bottle, one time' }[kind];
+    const label = upgrade ? upgrade.title : { first: 'Free month (first order)', renewal: 'Monthly refill', single: 'One bottle, one time' }[kind];
     const input = {
       email: order.email,
       customer: { toUpsert: { email: order.email, firstName: order.first_name, lastName: order.last_name } },
-      lineItems: [line],
+      lineItems: upgrade ? upgrade.lines : [line],
       shippingAddress: addr(ship, order.first_name, order.last_name),
       billingAddress: bill ? addr(bill, bill.firstName || order.first_name, bill.lastName || order.last_name) : addr(ship, order.first_name, order.last_name),
       shippingLines: [{ title: shipping ? 'Standard' : 'Standard (free)', code: 'Standard', priceSet: usd(shipping) }],
@@ -273,7 +275,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
       financialStatus: 'PAID',
       currency: 'USD',
       test: testOrder,
-      tags: ['Great Again T', 'gat-one-page', 'gat-' + kind, tag].concat(testOrder ? ['gat-test'] : [], kind !== 'single' ? ['Subscription'] : []),
+      tags: ['Great Again T', 'gat-one-page', 'gat-' + kind, tag].concat(testOrder ? ['gat-test'] : [], (kind === 'first' || kind === 'renewal') ? ['Subscription'] : []),
       note: `${label}. Paid on the one-page order form through Stripe.` + (testOrder ? ' TEST MODE: no real money, do not ship.' : ''),
       customAttributes: [
         { key: 'Order form', value: label }, { key: 'Stripe invoice', value: invoice.id },
@@ -283,7 +285,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
     };
     const data = await shopify(`mutation($order: OrderCreateOrderInput!, $options: OrderCreateOptionsInput) {
       orderCreate(order: $order, options: $options) { order { id name } userErrors { field message } } }`,
-      { order: input, options: { sendReceipt: false, sendFulfillmentReceipt: false, inventoryBehaviour: 'BYPASS' } });
+      { order: input, options: { sendReceipt: !!upgrade && !testOrder, sendFulfillmentReceipt: false, inventoryBehaviour: 'BYPASS' } });
     const res = data.orderCreate;
     if (res.userErrors && res.userErrors.length) throw new Error('Shopify orderCreate: ' + JSON.stringify(res.userErrors).slice(0, 400));
     return res.order;
@@ -380,6 +382,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
 
   async function processPaidInvoice(invoice) {
     await ready();
+    if (invoice.metadata?.funnel === 'gat-upgrade') return upgrades.paid(invoice);
     const order = await orderForInvoice(invoice);
     if (!order) return { skipped: 'not a Great Again T invoice' };
     if (!(invoice.amount_paid > 0)) return { skipped: 'nothing paid' };
@@ -544,7 +547,8 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     return {
       mode: MODE, status: order.status, option: order.option, total: order.amount_cents / 100, currency: 'USD', firstName: order.first_name,
       orderName: charge && charge.shopify_order_name || null, tracked: !!order.tracked_at,
-      firstCharge: sub && sub.first_charge_at ? longDate(sub.first_charge_at) : null,
+      subscriptionCanceled: Boolean(sub && sub.canceled_at),
+      firstCharge: sub && !sub.canceled_at && sub.first_charge_at ? longDate(sub.first_charge_at) : null,
       monthly: order.option === 'trial' ? PRICE.monthly / 100 : null,
     };
   }
@@ -585,6 +589,9 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
   }
 
   // ------------------------------------------------------------------ routes
+  const upgrades = createOffers({db, stripe, env, mode:MODE, key:LINK_SECRET, ready, makeOrder:createShopifyOrder,
+    grant:grantLifetime, eligible:eligibleLifetime, GatError});
+
   function router() {
     const r = express.Router();
     const json = express.json({ limit: '20kb' });
@@ -624,6 +631,14 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       } catch (e) { fail(res, e, 'order'); }
     });
 
+    r.post('/api/gat/order/:id/offers', origin, limiter(120, 10), json, async (req,res) => {
+      res.set('Cache-Control','no-store');
+      try { res.json(await upgrades.action(req.params.id,req.body || {})); }
+      catch (e) { if (e instanceof GatError) return res.status(e.status).json({error:e.message});
+        log.error('GAT upgrade failed:',e.message);
+        res.status(503).json({error:'We could not confirm this upgrade. Retry to check its status. Your original order is safe.'});
+      }
+    });
     r.get('/api/gat/order/:id', limiter(60, 10), async (req, res) => {
       try { res.set('Cache-Control', 'no-store'); res.json(await summary(clean(req.params.id, 40), true)); }
       catch (e) { fail(res, e, 'summary'); }

@@ -1,0 +1,130 @@
+// Fixed totals and physical units from the final filmed offers. Amounts are in cents.
+'use strict';
+const crypto = require('crypto');
+const offers = {
+  1: { title: 'Great Again T prepaid pack', packages: {3:17700, 6:19900, 9:29900}, variants: ['68049477796162'] },
+  2: { title: 'Eternal Burn AM + PM', packages: {1:9700, 3:14700, 6:24700}, variants: ['68049478943042','68049478582594'] },
+  3: { title: 'Electro Creatine', packages: {1:4700, 3:9900, 6:17700}, variants: ['68049214570818'] },
+  4: { title: 'Abs By AI lifetime access', packages: {1:6700}, variants: [] }
+};
+const schema = `CREATE TABLE IF NOT EXISTS gat_offer_choices (
+  order_id TEXT NOT NULL REFERENCES gat_orders(id), step INTEGER NOT NULL, quantity INTEGER NOT NULL,
+  keep_monthly BOOLEAN NOT NULL, state TEXT NOT NULL, invoice_id TEXT UNIQUE, shop_order TEXT,
+  PRIMARY KEY(order_id,step))`;
+
+function itemsFor(step, quantity, test) {
+  const offer = offers[step], amount = offer.packages[quantity];
+  if (!amount) throw new Error('Unknown pack');
+  const bundles = {
+    1: {3:['68049481564482'],6:['68049481957698'],9:['68049481957698','68049481564482']},
+    2: {1:offer.variants,3:['68049484251458','68049483235650'],6:['68049484579138','68049483596098']},
+    3: {1:offer.variants,3:['68049215717698'],6:['68049216438594']},
+    4: {1:[null]}
+  };
+  const pack=bundles[step][quantity];
+  // A nine-bottle upgrade ships one six-pack and one three-pack. Allocate cents
+  // by bottles so a partial return values each line in proportion to its contents.
+  const amounts=step===1 && quantity===9 ? [Math.round(amount*2/3),amount-Math.round(amount*2/3)] :
+    pack.map((_,index)=>Math.floor(amount/pack.length)+(index<amount%pack.length?1:0));
+  const lines=pack.map((id,index)=>({
+    ...(id && !test ? {variantId:'gid://shopify/ProductVariant/'+id} :
+      {title:offer.title+(test?' (TEST, do not ship)':''),requiresShipping:false}),
+    quantity:1,priceSet:{shopMoney:{amount:(amounts[index]/100).toFixed(2),currencyCode:'USD'}}
+  }));
+  return lines;
+}
+
+function createOffers({db, stripe, env, mode, key, ready, makeOrder, grant, eligible, GatError}) {
+  // No supplied order number, emailed account link, or Stripe publishable key authorizes a charge.
+  const token = id => crypto.createHmac('sha256',key).update('gat-checkout-offers:' + id).digest('hex');
+  const enabled = () => Boolean(key && (mode === 'test' || (mode === 'live' && env.GAT_UPSELLS_OPEN === '1')));
+  const session = id => enabled() ? {offerToken:token(id)} : {};
+  const progress = async (c,order) => {
+    const {rows} = await c.query('SELECT step,state,quantity,keep_monthly FROM gat_offer_choices WHERE order_id=$1 ORDER BY step',[order.id]);
+    const step = [1,2,3,4].find(n=>!rows.some(r=>r.step===n && ['done','declined'].includes(r.state))) || 5;
+    return {step,monthly:order.option==='trial',history:rows.filter(r=>r.state==='done')};
+  };
+  async function locked(id, fn) {
+    await ready();
+    const c = await db.connect();
+    try {
+      await c.query('BEGIN');
+      const {rows} = await c.query('SELECT * FROM gat_orders WHERE id=$1 AND mode=$2 FOR UPDATE',[id,mode]);
+      if (!rows[0]) throw new GatError(404,'Order unavailable.');
+      const result = await fn(c,rows[0]);
+      await c.query('COMMIT');
+      return result;
+    } catch (e) { await c.query('ROLLBACK'); throw e; } finally { c.release(); }
+  }
+  async function settle(c,order,row,invoice) {
+    const offer = offers[row.step], amount = offer.packages[row.quantity];
+    if (invoice.status !== 'paid' || invoice.amount_paid !== amount || invoice.currency !== 'usd' ||
+        invoice.customer !== order.stripe_customer_id || invoice.id !== row.invoice_id) throw new Error('Paid upgrade does not match order');
+    const s = stripe();
+    if (row.step===1 && order.stripe_subscription_id && !row.keep_monthly) {
+      const sub=await s.subscriptions.retrieve(order.stripe_subscription_id);
+      if (sub.status!=='canceled') await s.subscriptions.cancel(sub.id,{invoice_now:false,prorate:false});
+    }
+    if (row.step===4 && mode==='live') await grant(order.email);
+    const shop = await makeOrder(order,'upgrade',invoice,{title:offer.title,lines:itemsFor(row.step,row.quantity,mode!=='live')});
+    await c.query("UPDATE gat_offer_choices SET state='done',shop_order=$3 WHERE order_id=$1 AND step=$2",[order.id,row.step,shop.name]);
+    return shop.name;
+  }
+  async function paid(invoice) {
+    const {gat_order:id,gat_step:step} = invoice.metadata || {};
+    if (!id || !offers[step]) throw new Error('Invalid upgrade invoice');
+    return locked(id,async(c,order)=>{
+      const {rows}=await c.query('SELECT * FROM gat_offer_choices WHERE order_id=$1 AND step=$2',[id,step]);
+      const choice=rows[0];
+      if (!choice || choice.invoice_id!==invoice.id) throw new Error('Waiting for upgrade checkout record');
+      if (choice.state==='done') return;
+      await settle(c,order,choice,invoice);
+    });
+  }
+  async function action(id,body) {
+    if (!enabled()) throw new GatError(503,'Additional offers are unavailable.');
+    if (!/^[a-f0-9]{24}$/.test(id) || typeof body.token!=='string' || !/^[a-f0-9]{64}$/.test(body.token) ||
+      !crypto.timingSafeEqual(Buffer.from(body.token),Buffer.from(token(id)))) throw new GatError(403,'Please return to your order confirmation.');
+    return locked(id,async(c,o)=>{
+      if (o.status!=='paid') throw new GatError(409,'Your original payment is still being confirmed.');
+      if (Date.now()-new Date(o.paid_at).getTime()>60*60*1000) throw new GatError(410,'Your upgrade session has ended.');
+      const state=await progress(c,o), step=state.step;
+      if (step===5 || body.action==='status' || body.step!==step) return state;
+      if (!['accept','decline'].includes(body.action)) throw new GatError(400,'Choose an offer or continue.');
+      const s=stripe(), row=(await c.query('SELECT * FROM gat_offer_choices WHERE order_id=$1 AND step=$2',[id,step])).rows[0];
+      let inv = row?.invoice_id ? await s.invoices.retrieve(row.invoice_id,{expand:['payment_intent']}) : null;
+      if (inv?.status==='paid') {
+        await settle(c,o,row,inv);
+        return progress(c,o);
+      }
+      if (body.action==='decline') {
+        if (inv && inv.status!=='void') await s.invoices.voidInvoice(inv.id);
+        await c.query(`INSERT INTO gat_offer_choices(order_id,step,quantity,keep_monthly,state) VALUES($1,$2,0,false,'declined')
+          ON CONFLICT (order_id,step) DO UPDATE SET state='declined'`,[id,step]);
+        return progress(c,o);
+      }
+      const quantity=body.quantity, amount=offers[step].packages[quantity];
+      if (!Number.isInteger(quantity) || !amount) throw new GatError(400,'Select a valid package.');
+      const keep=step===1 && o.option==='trial' && body.keepMonthly===true;
+      if (row && (row.quantity!==quantity || row.keep_monthly!==keep)) throw new GatError(409,'An upgrade is already pending for this offer. Retry the original choice or decline it.');
+      if (step===4 && mode==='live' && !(await eligible(o.email))) throw new GatError(409,'This email already has an active membership. Continue without this offer.');
+      const original=await s.paymentIntents.retrieve(o.stripe_payment_intent_id);
+      if (original.status!=='succeeded' || original.customer!==o.stripe_customer_id || !original.payment_method) throw new GatError(409,'Your payment method is unavailable.');
+      if (!inv) {
+        const idem='gat-upgrade-'+id+'-'+step;
+        const md={funnel:'gat-upgrade',gat_order:id,gat_step:String(step)};
+        inv=await s.invoices.create({customer:o.stripe_customer_id,collection_method:'charge_automatically',auto_advance:false,
+          pending_invoice_items_behavior:'exclude',default_payment_method:original.payment_method,statement_descriptor:'SIXPACKABS.COM',metadata:md},
+          {idempotencyKey:idem+'-draft'});
+        await s.invoiceItems.create({customer:o.stripe_customer_id,invoice:inv.id,currency:'usd',amount,description:offers[step].title+' × '+quantity},
+          {idempotencyKey:idem+'-item'});
+        inv=await s.invoices.finalizeInvoice(inv.id,{auto_advance:false,expand:['payment_intent']},{idempotencyKey:idem+'-final'});
+        if (inv.amount_due!==amount || !inv.payment_intent?.client_secret) throw new Error('Unexpected upgrade invoice');
+        await c.query("INSERT INTO gat_offer_choices(order_id,step,quantity,keep_monthly,state,invoice_id) VALUES($1,$2,$3,$4,'open',$5)",[id,step,quantity,keep,inv.id]);
+      }
+      return {...state,clientSecret:inv.payment_intent.client_secret,method:original.payment_method};
+    });
+  }
+  return {session,action,paid};
+}
+module.exports={createOffers,offers,itemsFor,schema};

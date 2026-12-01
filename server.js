@@ -89,7 +89,19 @@ app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), async
 // Great Again T one-page order form on shop.sixpackabs.com (gat-checkout.js). It has its own Stripe keys
 // (GAT_*), its own webhook (raw body, so it is mounted here, before the JSON parser) and its own tables.
 // Unset keys leave it off; it never touches Abs By AI members, credits or the webhook above.
-const gatCheckout = require('./gat-checkout').createGatCheckout({ db, dbReady, express, rateLimit });
+const gatCheckout = require('./gat-checkout').createGatCheckout({ db, dbReady, express, rateLimit,
+  eligibleLifetime: async email => {
+    const {rows} = await db.query("SELECT membership_status, membership_plan FROM users WHERE email=$1",[email]);
+    return !rows.some(row => ['active','trialing','past_due'].includes(row.membership_status));
+  },
+  grantLifetime: async email => {
+    const account = await resolveCartAccount(email);
+    const result = await db.query(`UPDATE users SET membership_plan='lifetime',membership_status='active',membership_period_end=NULL
+      WHERE id=$1 AND (membership_status IS NULL OR membership_status NOT IN ('active','trialing','past_due')
+        OR (membership_plan='lifetime' AND membership_status='active')) RETURNING id`,[account.userId]);
+    if (!result.rowCount) throw new Error('Conflicting active membership; paid upgrade requires reconciliation');
+  }
+});
 app.use(gatCheckout.router());
 setInterval(() => { gatCheckout.sweep().catch(e => console.error('GAT sweep error:', e.message)); }, 60 * 60 * 1000).unref?.();
 setTimeout(() => { gatCheckout.sweep().catch(e => console.error('GAT sweep error:', e.message)); }, 90 * 1000).unref?.();
