@@ -45,6 +45,8 @@ Dan reviewed R1 and requested the framing revision below. The master and rebuild
 
 On December 1, Dan asked: “At 28 seconds there's a weird zoom where, within a take, I switch positions. Fix that at 28 seconds”. The crop starts moving at 0:27.094 between the study and the next line of the same take. Hold the established study crop through that line and start the next food-swap reframe from the held position. The [R1 review](http://127.0.0.1:10131/) remains available. Dan moved R2 to the M2. The required 444 files passed checksum verification and a test render on the M2’s Extreme SSD.
 
+[Watch R2](http://127.0.0.1:10132/), especially 0:26–0:30. R2 holds the study framing as the graphic ends and through the next line. The independent review and all 39 applicable delivery checks passed. All 2,189 audio packets match R1. Awaiting Dan’s review of the correction.
+
 ## Deliver
 
 One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later as List 3 jobs. Covers and upload/setup are separate tasks after Dan approves the film (Codex owns setup).
