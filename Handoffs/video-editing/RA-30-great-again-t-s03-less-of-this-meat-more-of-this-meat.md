@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S03 AD R1`.
 
 # RA-30: Great Again T S03: Less Of This Meat, More Of This Meat
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**First review in preparation.** The C1906 narration is verified. Waiting for an edit slot to render the two kitchen openings.
 
 ## Read first
 
@@ -30,6 +30,21 @@ Orientation: **portrait (stored 3840x2160 with rotation -90; decode to 2160x3840
 ## Deliver
 
 One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later as List 3 jobs. Covers and upload/setup are separate tasks after Dan approves the film (Codex owns setup).
+
+## First-review preparation
+
+- Start with the first complete hook near 5:46. It points clearly left, then right, while staying close to camera. The second take looks higher and adds an extra “eat.” The remaining takes have weaker pointing for this comparison.
+- Reuse the approved campaign food artwork. Reveal the chicken breast on “less of this meat” at screen left and the steak on “more of this meat” at screen right. The opening preview changes only the background between the RA-20 white kitchen and the VSL wood kitchen.
+- The sidecar identifies the left lav. The provisional spoken cut runs about 41 seconds, pending exact cut checks. The clean explanation near 6:15 leads into the study pickup near 6:42. Use one “Now, here’s what most guys never figure out” read, one permission line and a complete closing pickup.
+- Identify the proof card as Prasad et al., *Nutrition* (1996), with 20 weeks of zinc restriction in four young men. The study reports the group mean moving from 39.9 to 10.6 nmol/L. Use that context for the 73% result. [Source](https://pubmed.ncbi.nlm.nih.gov/8875519/)
+
+| Beat | Provisional C1906 range | Notes |
+|---|---|---|
+| Opening | 346.20–351.44 s | The two gestures land near 349.35 and 351.13 s. |
+| Why zinc matters | 375.28–380.06 s | Keep “Here’s why” and the complete zinc line. |
+| Study and zinc comparison | 401.72–415.78 s | Use the clean study pickup and continuous sirloin comparison. |
+| Food swap | 419.00–428.66 s | Use the second “Now” and the first complete permission line. Check the retake at 429.80 s for delivery and the join. |
+| Free video and closing invitation | 458.22–465.64 s | Start with the last complete pickup. Compare its downward point with the previous pickup near 450.32 s. |
 
 ## Starter prompts
 

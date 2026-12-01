@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S02 AD R1`.
 
 # RA-29: Great Again T S02: Put The Potato Back On Your Plate
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**First review, 2026-11-30.** [Open the kitchen comparison](http://127.0.0.1:10129/) on the M6. The full vertical ad follows Dan's approval.
 
 ## Read first
 
@@ -26,6 +26,14 @@ Orientation: **portrait (stored 3840x2160 with rotation -90; decode to 2160x3840
 - Pick the best take of every line across all takes listed above. Watch the whole range; hook restarts and retakes are common on these rolls.
 - Graphics follow the Soft Blue Light HyperFrames standard. AI clip frames, if any, go to Dan as START and END pairs first.
 - First review before any full render, per `.claude/skills/_shared/PRE-RENDER-APPROVAL.md`.
+
+## Round 1 first review
+
+The opening uses the third filmed read. Dan raises both fingers for the comparison, then points toward the baked potato on screen right. The two 4.64-second previews use source frame 6371 of C1906 as their first frame. Timing, framing, presenter colour, narration, captions and food graphics are shared between the RA-20 white kitchen and the VSL wood kitchen.
+
+The selected narration runs 46.68 seconds. It follows the opening with the continuous body beginning at about 4:05 and uses the last complete closing invitation from about 5:17. The study card shows the seven participants, ten days per diet and the original 371 and 468 ng/dL results ([Anderson et al., 1987](https://pubmed.ncbi.nlm.nih.gov/3573976/)). The food graphics reuse campaign artwork.
+
+Recommended choices are White, Matched colour and House voice. Record Dan's kitchen selection for S02 before building the longer cut. The work, recipe and review checks are in `/Volumes/SSK SSD/_edit_work/RA-29/r1`.
 
 ## Deliver
 
