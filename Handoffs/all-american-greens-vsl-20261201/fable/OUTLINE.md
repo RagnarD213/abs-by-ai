@@ -1,0 +1,57 @@
+# Dan's outline (exact copy, saved before any AI draft was written)
+
+VSL OUTLINE
+
+- Hook
+  - Today I want to talk about the first step to losing your stubborn belly fat, feeling younger, and performing at your peak. And that is detoxification.
+  - If you’ve tried to get in shape but you’ve struggled to do it, not properly detoxing your body could be the reason why.
+- Talent intro & story - KEEP IT BRIEF
+  - Founder of SixPackAbs.com
+  - Got fat and toxic at 38
+  - Detoxing changed everything for me
+  - [OPUS - FLESH THIS OUT AND ADD DETAIL]
+- Relate to the prospect’s problems
+  - [OPUS - MAKE THIS SECTION LIKE TESTOGREENS BUT ADAPT TO OUR OFFERS]
+- Explain why detoxing, not aging, is the reason for their problems
+- Why you must detox
+  - You’re not eating enough fruits and veggies
+    - Our body was designed to run on 70% veggies and some fruits
+    - Rotten, undigested food in your intestines builds up when you don’t eat enough fruits and veggies
+      - Processed foods with preservatives can take 3-4 days to digest
+    - Give recommended amount here
+  - We’re exposed to huge amounts of toxins daily
+  - Everyone needs to detox, even healthy people
+  - [OPUS - FLESH THIS OUT AND ADD DETAIL]
+- Analogy
+  - It’s like a flawlessly maintained classic Corvette, vs. one where you never did any maintenance or changed the oil
+  - Detoxing is like changing your body’s oil
+  - [OPUS - WORK ON THIS ANALOGY. PROVIDE ALTERNATIVES]
+- Let’s talk about the 5 most important detox foods you should consume
+  - Spirulina
+  - Wheat grass
+  - [OPUS - PICK 3 MORE INGREDIENTS IN ROCKTOMIC WATERMELON GREENS FORMULA AND GIVE A FEW STUDIES AND QUOTES TO PICK FROM PROVING THEY DETOX AND HAVE HEALTH BENEFITS. GIVE THESE FOR SPIRULINA AND WHEAT GRASS TOO. AVOID INGREDIENTS THAT SEEM ORDINARY LIKE BLUEBERRY, BEET, OAT FLOUR, ETC]
+- Two ways to detox
+  - Eat all of these foods you see here daily
+  - OR, you can take this one daily drink
+- Product reveal
+  - [OPUS - FLESH THIS OUT AND ADD DETAIL. PITCH IT SIMILAR TO PATRIOT POWER GREENS AND ]
+- Give more details about ingredients and sell drink
+  - [OPUS - FLESH THIS OUT AND ADD DETAIL. PITCH IT SIMILAR TO PATRIOT POWER GREENS AND ]
+- Testimonials
+- Handle the taste objection
+  - [OPUS - HANDLE THIS LIKE PATRIOT POWER GREENS]
+- First CTA
+  - [OPUS - FLESH THIS OUT AND ADD DETAIL]
+- Price positioning
+  - [OPUS - FLESH THIS OUT AND ADD DETAIL. SAME PRICING AS GREAT AGAIN T]
+  - Price comparison: $97 for 1
+  - Free first month
+  - $67 a month after that
+- Guarantee
+  - [OPUS - FLESH THIS OUT AND ADD DETAIL]
+- Second CTA
+  - [OPUS - FLESH THIS OUT AND ADD DETAIL]
+- FAQs
+  - [OPUS - FLESH THIS OUT AND ADD DETAIL]
+- Final CTA
+  - [OPUS - FLESH THIS OUT AND ADD DETAIL]
