@@ -1,5 +1,7 @@
 # Clip-library batch 2: all scenes authorized for production
 
+**Dan’s subsequent instruction, November30 at7:37PM Central:** Pause30minutes, then try again at half speed. No generation before8:07:33PM Central; one retry before reassessing. Varied16–40second pauses between submissions and downloads, one item at a time, small batches and real breaks. Preserve the prior failure and reconcile any refund from actual observation. The original chat continues; no new worker or paid fallback.
+
 **Current blocker, November 30:** Flow rejected the first new V2-07 Fast four-second take with “We noticed some unusual activity.” No output file was produced. Stopped immediately without Retry, further submissions, model switching or security changes, and requested manual browser takeover. Dan must check the notice manually and return control. The provider promises a 10-credit refund, but it is unverified: conservatively count **356/5,000 spent, 4,644 remaining**. There are zero successful new motion outputs to archive. Prior 38 provider files remain archived; seven scene motions and final approval/keeper filing remain incomplete. M2’s production slot was released while waiting. All 20 selected pairs and exact upload hashes are preserved.
 
 Updated November 30, 2026. Job `CLIPLIB-V2`. [Review the checked motion clips](http://127.0.0.1:9875/). [Choose the replacement V2-18 pair](http://127.0.0.1:9876/). [Original START/END pairs](http://127.0.0.1:9871/). [Execution brief](../Handoffs/handoff-20261116-flow-clip-library-batch2-vertical-ai-dan.md).
