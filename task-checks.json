@@ -14,7 +14,8 @@
     "assistant::Make cold brew",
     "assistant::Do all dirty laundry",
     "assistant::Cook meal prep 11/29",
-    "assistant::Cook salmon 11/29"
+    "assistant::Cook salmon 11/29",
+    "assistant::Car inspection"
   ],
   "log": {
     "health::Shower": [
@@ -256,6 +257,7 @@
     "assistant::Make cold brew": "2026-11-27",
     "assistant::Do all dirty laundry": "2026-11-27",
     "assistant::Cook meal prep 11/29": "2026-11-29",
-    "assistant::Cook salmon 11/29": "2026-12-01"
+    "assistant::Cook salmon 11/29": "2026-12-01",
+    "assistant::Car inspection": "2026-12-01"
   }
 }
