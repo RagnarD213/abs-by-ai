@@ -33,7 +33,13 @@ The opening uses the third filmed read. Dan raises both fingers for the comparis
 
 The selected narration runs 46.68 seconds. It follows the opening with the continuous body beginning at about 4:05 and uses the last complete closing invitation from about 5:17. The study card shows the seven participants, ten days per diet and the original 371 and 468 ng/dL results ([Anderson et al., 1987](https://pubmed.ncbi.nlm.nih.gov/3573976/)). The food graphics reuse campaign artwork.
 
-Recommended choices are White, Matched colour and House voice. Record Dan's kitchen selection for S02 before building the longer cut. The work, recipe and review checks are in `/Volumes/SSK SSD/_edit_work/RA-29/r1`.
+On December 1, Dan selected the VSL wood kitchen and House voice for S02 and approved the remaining first-review choices, including Matched colour and the graphics.
+
+## Round 1 full ad review
+
+[Watch the 46.68-second vertical ad](http://127.0.0.1:10131/). The native 1080 × 1920 export passed delivery checks and an independent visual review of all 11 edit boundaries. The edit holds the wider closing shot through the two-handed point, reprises the approved food art during the diet explanation, and restores the final sound of “steak” from the same lav take around 0:39. House voice was verified offline against the approved mix. The generic reference measures drier and lighter in bass.
+
+Awaiting Dan’s approval of the full ad. The master and rebuild recipe are in `Codex Ad Videos/Put The Potato Back On Your Plate - RA-29/`. The working media and original quality receipts are in `/Volumes/SSK SSD/_edit_work/RA-29/r1`.
 
 ## Deliver
 
