@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S01 AD R1`.
 
 # RA-28: Great Again T S01: Stop Eating Egg Whites
 
-**Full cut in progress.** Dan approved Matched colour on the RA-20 white kitchen, Full voice and the graphics. The [first review](http://127.0.0.1:10072/?colours=white) contains the colour comparison.
+**Finalized December 1, 2026.** Dan approved [the full R1](http://127.0.0.1:10081/) and requested the [Gemini paid setup handoff](../handoff-20261201-ra28-gat-s01-ad-setup.md).
 
 ## Read first
 
@@ -29,7 +29,7 @@ Orientation: **portrait (stored 3840x2160 with rotation -90; decode to 2160x3840
 
 ## Deliver
 
-One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later as List 3 jobs. Covers and upload/setup are separate tasks after Dan approves the film (Codex owns setup).
+One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later as List 3 jobs. Covers and upload/setup are separate tasks after Dan approves the film (Gemini in Antigravity owns this setup per Dan on December 1).
 
 ## Round 1 edit decisions
 
@@ -45,6 +45,12 @@ The original C1906 sidecar identifies the left lav channel. Four selections prod
 The opening comparison uses the RA-20 white kitchen on the left and the approved R16 wood kitchen on the right. The take, timing, framing, presenter grade, captions, food artwork and voice match. Dan selected the white kitchen for S01. The house key is calibrated on C1906. The recommended voice fits the EQ to the lav and adds the house bass lift. First-round choices include three colour treatments, four level-matched voice tracks and the closing arrows. The M2 work directory is `/Volumes/Extreme/_edit_work/RA-28/r1`. Source decisions and the reproducible build are in `analysis/edl.json` and `recipe/`.
 
 The independent reviewer cleared this round. Silent playback checks on the M6 verified the review players, then left them paused with sound ready for Dan.
+
+## Full R1 review
+
+The 1080×1920 H.264 review runs for 1,371 frames. The food hook is at 0:00–0:05, the study at 0:08–0:23, the real yolk cutaway at 0:24.5–0:26.7 and the closing invitation at 0:43–0:45.7. All 37 phrase captions were checked against the final narration. The audio and full ad passed their delivery checks, and an independent reviewer inspected the final picture and all eight edit boundaries. The M6 review page was checked silently and left paused with sound ready.
+
+Delivery folder: `Codex Ad Videos/Stop Eating Egg Whites - RA-28/`. The hash-verified upload master is in the delivery folder.
 
 ## Starter prompts
 
