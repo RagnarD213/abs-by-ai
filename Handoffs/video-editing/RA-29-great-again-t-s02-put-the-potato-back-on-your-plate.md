@@ -43,7 +43,7 @@ Dan reviewed R1 and requested the framing revision below. The master and rebuild
 
 ## Round 2 framing revision
 
-On December 1, Dan asked: “At 28 seconds there's a weird zoom where, within a take, I switch positions. Fix that at 28 seconds”. The crop starts moving at 0:27.094 between the study and the next line of the same take. Hold the established study crop through that line and start the next food-swap reframe from the held position. The [R1 review](http://127.0.0.1:10131/) remains available. R2 is queued on the M6.
+On December 1, Dan asked: “At 28 seconds there's a weird zoom where, within a take, I switch positions. Fix that at 28 seconds”. The crop starts moving at 0:27.094 between the study and the next line of the same take. Hold the established study crop through that line and start the next food-swap reframe from the held position. The [R1 review](http://127.0.0.1:10131/) remains available. Dan moved R2 to the M2. The required 444 files passed checksum verification and a test render on the M2’s Extreme SSD.
 
 ## Deliver
 
