@@ -1,0 +1,25 @@
+AD · Great Again T S01 paid ad setup · RA-28
+
+# Stop Eating Egg Whites
+
+**Start now in the official Antigravity app on the M6.** Recommended model: Gemini 4 Neon, High thinking. Dan approved the complete R1 in “GAT S01 AD R1” on December 1, 2026: “Approve. Give me the Gemini handout for setup”. The white kitchen, Matched colour, Full voice, food comparison, study card, real yolk insert, burned captions and closing arrows are locked. The first setup decision for Dan is the thumbnail.
+
+## Approved file
+
+- M6 project root: `/Users/danrrose/Projects/Claude/Projects/Abs By AI`.
+- Upload master relative to that root: `Codex Ad Videos/Stop Eating Egg Whites - RA-28/Stop Eating Egg Whites | codex | 9x16 59s | RA-28.mp4`. The “59s” in the filename is the format limit. The actual runtime is **45.746 seconds**. H.264, 1080×1920, 1,371 frames, 29.97 fps, stereo AAC. Exactly 34,752,686 bytes.
+- SHA-256: `7b36cff5ea3f97997141ded59d91ad3d6f47ed1c62ad0e8ab1fc1bab958d22ab`. The M2 production copy is under `/Volumes/Extreme/_edit_work/RA-28/r1/full/` with the same filename. Check exact hashes and confirm or complete the private Drive backup.
+- Supporting materials beside the M6 master include both exact-file PASS records, `notes-r1.md`, the word transcript in `qa-r1/candidate-words.json`, and `qa-r1/captions.srt`. All 39 applicable delivery checks passed. Independent picture review covered all eight cut boundaries. Audio was verified offline against Dan’s approved Full read. Final spoken CTA: “Tap the button below to watch it now.”
+- [Approved film](http://127.0.0.1:10081/) · [Edit history](video-editing/RA-28-great-again-t-s01-stop-eating-egg-whites.md).
+
+## Carry out the paid setup
+
+1. Read the project instructions, [.claude/skills/ad-setup/SKILL.md](../.claude/skills/ad-setup/SKILL.md), and the shared setup and blind thumbnail rules. Check the setup register, YouTube Studio and Ads for an existing S01 asset before creating one. The filmed cut and the paid thumbnail have separate approvals. No S01 thumbnail pick, upload ID or campaign entry was recorded at handoff.
+2. Produce eight vertical thumbnails around the photographed food comparison and Dan’s pointing gesture. Use the five Codex designs in the house mix (two distinct Dan actions, one real-photo cutout, two informed by prior picks) and three native Antigravity designs. Use subscription generation, code-set headlines, the blind shuffler and neutral X1–X8 labels. Show the phone-size comparison on a local review page, notify Dan on the M6, wait for his pick, then log it. Use the silent-check and sound-ready handoff rules for any player.
+3. Prepare product-specific metadata from the approved speech. Suggested Studio title: **Stop Eating Egg Whites | Great Again T**. Use the actual chapter timings and topic tags, and check the source art for the correct synthetic-content setting. The footage is Dan on camera plus licensed egg-separation B-roll. The app trial’s description, before/after disclosure and keywords do not describe this film. After the pick, upload or reuse the exact master **Unlisted**, apply the chosen thumbnail using the supported vertical-video workflow, and verify channel, processing, embedding, visibility and thumbnail readback. If the platform limits thumbnail installation, record what it actually serves. Organic social publishing and public YouTube scheduling are outside this paid setup.
+4. Verify the live Great Again T traffic destination, Ads account, campaign, purchase conversion, policy status and launch authorization. The November 30 funnel check documented [the public GAT video route](https://40plus.sixpackabs.com/gat) and the approved VSL; use the current approved GAT entry route and its tracking parameters. A generic RA-prefix trial builder points to the Abs By AI app and is the wrong campaign for this supplement. The November 25 launch list recorded an open domain policy issue and a proposed pilot budget. Verify current state before applying any Ads change. Use the authorized Great Again T campaign and its existing budget; if launch authority or campaign placement is unresolved, finish the cover, backup, Unlisted upload and ad draft, then tell Dan the precise remaining decision. [Funnel verification](../Docs/GAT_FUNNEL_LAUNCH_QA_20261130.md) · [Launch checklist](../Docs/GAT_LAUNCH_CHECKLIST_20261125.md).
+5. Save one setup receipt with master and backup verification, cover pick and readback, YouTube URL, final landing URL, Ads IDs, policy verdict, budget and actual serving state. Update the ad-video register and queue under the paid workflow. Mark RA-28 uploaded when both Unlisted visibility and its paid campaign entry are verified. Return the receipt and separately report any launch dependency.
+
+## Starter prompt
+
+AD setup. Name this chat “GAT S01 AD Setup”. Execute `Handoffs/handoff-20261201-ra28-gat-s01-ad-setup.md` in the Abs By AI project. I approved the full R1 of “Stop Eating Egg Whites”. Start with the eight blind thumbnail options. After my pick, complete the Unlisted YouTube and Great Again T paid-ad setup and report the verified placement.

@@ -35,8 +35,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**[RA-28:REVIEW:2026-11-30:Codex:M2](http://127.0.0.1:10081/).**
-
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 
 **DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Sat Feb 6, 2027 9 AM CT on all 4 platforms (FB 7810681, IG 7810682, TT 7810683, YT 7810684); X5 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article checks; delete after release. `Docs/DS29_SETUP_RECEIPT_20261130.md`.

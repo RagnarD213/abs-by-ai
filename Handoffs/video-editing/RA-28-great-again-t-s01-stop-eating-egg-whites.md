@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S01 AD R1`.
 
 # RA-28: Great Again T S01: Stop Eating Egg Whites
 
-**Delivered for Dan’s review.** [Watch the full 45.7-second ad](http://127.0.0.1:10081/). Dan approved Matched colour on the RA-20 white kitchen, Full voice and graphics in the [first review](http://127.0.0.1:10072/?colours=white). The completed film awaits his decision.
+**Finalized December 1, 2026.** Dan approved [the full R1](http://127.0.0.1:10081/) and requested the [Gemini paid setup handoff](../handoff-20261201-ra28-gat-s01-ad-setup.md).
 
 ## Read first
 
@@ -29,7 +29,7 @@ Orientation: **portrait (stored 3840x2160 with rotation -90; decode to 2160x3840
 
 ## Deliver
 
-One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later as List 3 jobs. Covers and upload/setup are separate tasks after Dan approves the film (Codex owns setup).
+One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later as List 3 jobs. Covers and upload/setup are separate tasks after Dan approves the film (Gemini in Antigravity owns this setup per Dan on December 1).
 
 ## Round 1 edit decisions
 
@@ -50,7 +50,7 @@ The independent reviewer cleared this round. Silent playback checks on the M6 ve
 
 The 1080×1920 H.264 review runs for 1,371 frames. The food hook is at 0:00–0:05, the study at 0:08–0:23, the real yolk cutaway at 0:24.5–0:26.7 and the closing invitation at 0:43–0:45.7. All 37 phrase captions were checked against the final narration. The audio and full ad passed their delivery checks, and an independent reviewer inspected the final picture and all eight edit boundaries. The M6 review page was checked silently and left paused with sound ready.
 
-Delivery folder: `Codex Ad Videos/Stop Eating Egg Whites - RA-28/`. The VLC copy is `Videos to Review/GAT S01 AD R1 - Stop Eating Egg Whites.mp4`.
+Delivery folder: `Codex Ad Videos/Stop Eating Egg Whites - RA-28/`. The hash-verified upload master is in the delivery folder.
 
 ## Starter prompts
 

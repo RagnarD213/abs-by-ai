@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Great Again T S01 paid ad setup](handoff-20261201-ra28-gat-s01-ad-setup.md), 2026-12-01. **OPEN.** Dan approved RA-28 R1. Dan starts Gemini in Antigravity on the M6. First decision is the blind thumbnail pick.
+
 - [DS-29 Robot Lawn Mower Short setup](handoff-20261130-ds29-robot-lawn-mower-setup.md), 2026-11-30. **EXECUTED 2026-11-30 (Antigravity).** Approved cover X5 installed, backups verified on project/Extreme/Drive, and all four Blotato schedules read back and SHA-256 verified for Saturday, February 6, 2027 at 9:00 AM Central (FB 7810681, IG 7810682, TT 7810683, YT 7810684). Edit Queue marked uploaded. [Receipt](../Docs/DS29_SETUP_RECEIPT_20261130.md).
 
 - [Four Content Videos Setup, Codex](handoff-20261130-four-content-videos-setup-codex.md), 2026-11-30. **OPEN: Dan starts one Codex chat, GPT-6.2 Sol High, Standard.** All3 Man Boobs Shorts approved; reuse [S1/S2 cover choices](http://127.0.0.1:9982/), preserve the already-scheduled parent. Includes Protein Snack, Sleep63 and Fat Not Muscle, retaining their technical holds before publication. Six exports, no duplicate setup task.
