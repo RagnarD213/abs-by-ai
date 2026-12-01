@@ -41,7 +41,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Sat Feb 6, 2027 9 AM CT on all 4 platforms (FB 7810681, IG 7810682, TT 7810683, YT 7810684); X5 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article checks; delete after release. `Docs/DS29_SETUP_RECEIPT_20261130.md`.
 
-**RA-18:ACTIVE:2026-11-30:Codex.** First reveal approved. Finishing the scripted graphics and covered-dish teasers on M2.
+**RA-18:REVIEW:2026-11-30:Codex.** [R6 opening, graphics and covered dishes](http://127.0.0.1:10064/). Waiting for graphics approval before rendering the 2:48 ad.
 
 **RA-17:REVIEW:2026-11-30:Codex:M2.** [Moving body graphics review](http://127.0.0.1:10057/body-review.html). R4 opening approved.
 
