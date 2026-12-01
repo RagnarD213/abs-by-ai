@@ -2,7 +2,11 @@ AD (Great Again T long ad). Task name: `GAT L02 AD R1`.
 
 # RA-18: Great Again T L02: 3 "Healthy" Foods That Are Killing Your Testosterone
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**Awaiting R6 graphics approval.** Dan approved the opening, Warm Studio colour, House bass voice and [the narrated dish 1 reveal](http://127.0.0.1:10063/). The filmed script reveals one food. Dishes 2 and 3 stay covered through the final “Watch Now.” The later three green question marks introduce foods that raise testosterone. The three herbal roots stay anonymous.
+
+For the first reveal, the filmed right forearm travels toward dish 1 before the close-up shows the hand pulling off the striped cloth. The protein bar rests against the shaker and its label reads at phone width. Reuse the approved splice and timing. The complete 94-frame source is clip **A0397**, archive **G-5ace35bfd8f375c6**.
+
+[Review the opening and remaining graphics in context](http://127.0.0.1:10064/). The first 58 seconds and the narrated excerpts are ready. The full filmed narration runs 2:48. Render the complete ad after Dan approves this graphics round.
 
 ## Read first
 
