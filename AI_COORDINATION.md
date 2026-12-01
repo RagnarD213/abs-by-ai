@@ -58,7 +58,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
 
-**CLIPLIB-V2:REVIEW:2026-11-18:Codex:M2.** 14 X1 frame pairs approved; 6 UNDECIDED held. 32 native videos archived with verified hashes (346/5,000 credits). 14 checked motion candidates from 13 scenes are on :9875 (old bag rejected). One replacement bag frame pair is on :9876 awaiting Dan's pick before motion; comparison branch failed. 231 raw stills saved. No Dan motion approval or keeper IDs yet. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
+**CLIPLIB-V2:ACTIVE:2026-11-30:Codex:M2.** Dan authorized all 20 scenes and delegated remaining frame choices. All pairs selected, including the checked replacement bag pair. 13 scenes have 14 checked motion candidates; seven more scenes are in production on M2. 346/5,000 credits spent; 38 provider files archived. No further frame picks needed. Final motion approval and usable library IDs remain pending. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
 
 **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.

@@ -1,7 +1,9 @@
 # Handoff: clip-library batch 2, mostly vertical AI Dan
 
-**Status:** Phase B awaiting review on M2 after Dan’s 14 X1 whole-pair picks; 6 UNDECIDED held. 33 submissions produced 32 native videos and one refunded technical failure. All 38 provider files are source-archived with fresh original/M2/archive/Drive SHA verification. 346 of 5,000 credits used, 4,654 remaining. [Fourteen checked motion clips from thirteen selected scenes available](http://127.0.0.1:9875/); [one fully checked replacement bag-scene pair](http://127.0.0.1:9876/) needs a new whole-pair pick before motion. Its comparison branch failed both allowed versions and is withheld. All 231 native stills are preserved. No Dan motion approval or usable keeper IDs. M6 stays with Joint Vigor. See `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`. Preserve completed Phase A and existing production.
-**Recommended owner:** newest available stable GPT Sol at high effort. GPT-6.1 Sol high is supported in the local Codex model catalog, verified 2026-11-16. Recheck availability rather than adopting an older model pin.
+**November 30 continuation:** Dan authorized every scene, including all formerly undecided scenes, and delegated choices to the editor’s recommendation. Continue the original chat on M2. All 20 frame selections are recorded; seven motions remain. Preserve the 5,000-credit cumulative cap, current Flow pacing, every-take source archive and final motion review gate. No new handoff or frame-pick stop is needed. Current model recommendation: GPT-6.2 Sol High, verified in the available model catalog November 30. Older held-scene instructions below are historical and superseded.
+
+**Status:** Active on M2. All 20 frame pairs selected under Dan’s authorization and delegated choices; seven scenes require new motion. Existing 14 checked candidates from 13 scenes preserved at http://127.0.0.1:9875/. 346/5,000 credits charged, 38 provider files archived. Final motion approval and usable keeper IDs pending. See current receipt for exact provenance. M6 priority remains Joint Vigor.
+**Recommended owner:** newest available GPT Sol at high effort; GPT-6.2 Sol High verified available November 30, 2026.
 **Job key:** `CLIPLIB-V2`. This is reusable-library batch 2, not another round of the completed Flow video batch 4.
 
 ## Dan's authorization and the approval boundary
