@@ -107,17 +107,29 @@ def timed_word_pairs(caption_states, speech_words):
     import difflib
     import re
     norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s).lower())  # noqa: E731
-    caps = [(norm(s.get("word")), s) for s in caption_states if norm(s.get("word"))]
+    # Align the visible phrase in context, then score its onset. Aligning only
+    # phrase initials loses repeated words such as "and", "the" and "you".
+    caps, onsets = [], {}
+    for state in caption_states:
+        phrase = state.get("text") if state.get("state_kind") == "phrase" else None
+        words = re.split(r"[\s-]+", phrase) if phrase else [state.get("word") or ""]
+        tokens = list(filter(None, map(norm, words)))
+        if tokens:
+            onsets[len(caps)] = state
+            caps.extend(tokens)
     said = [(norm(s.get("w") or s.get("word")), s) for s in speech_words
             if norm(s.get("w") or s.get("word"))]
-    sm = difflib.SequenceMatcher(None, [x[0] for x in caps], [x[0] for x in said], autojunk=False)
+    sm = difflib.SequenceMatcher(None, caps, [x[0] for x in said], autojunk=False)
     out, used = [], set()
     for a0, b0, n in sm.get_matching_blocks():
         for j in range(n):
             used.add(b0 + j)
     for a0, b0, n in sm.get_matching_blocks():
         for j in range(n):
-            c, s = caps[a0 + j][1], said[b0 + j][1]
+            c = onsets.get(a0 + j)
+            if c is None:
+                continue
+            s = said[b0 + j][1]
             ct = float(c["beat"][0])
             st = float(s.get("t", s.get("start")))
             # ⚠ SEQUENCE ALONE CAN PAIR A WORD WITH THE WRONG REPEAT OF IT. Where captions are deliberately off
@@ -126,7 +138,7 @@ def timed_word_pairs(caption_states, speech_words):
             # caption drawn 10 ms after its word). A pair more than 0.5 s apart takes the same word spoken
             # nearest the caption's own time when that word is otherwise unpaired; the bound itself is unchanged.
             if abs(ct - st) > 0.5:
-                cands = [k for k, (w, s2) in enumerate(said) if w == caps[a0 + j][0] and k not in used
+                cands = [k for k, (w, s2) in enumerate(said) if w == caps[a0 + j] and k not in used
                          and abs(ct - float(s2.get("t", s2.get("start")))) < abs(ct - st)]
                 if cands:
                     k = min(cands, key=lambda k: abs(ct - float(said[k][1].get("t", said[k][1].get("start")))))
@@ -134,7 +146,7 @@ def timed_word_pairs(caption_states, speech_words):
                     s = said[k][1]
                     st = float(s.get("t", s.get("start")))
             out.append((ct - st, c, s))
-    return out, len(caps), len(said)
+    return out, len(onsets), len(said)
 
 
 def pixel_correlations(video, jobs, cache=None):

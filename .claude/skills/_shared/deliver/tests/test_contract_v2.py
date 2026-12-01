@@ -268,6 +268,20 @@ class ContractV2Tests(unittest.TestCase):
         pairs, _, _ = CT.timed_word_pairs(late, speech[:5])
         self.assertGreater(max(abs(d) for d, _c, _s in pairs), 1.0)
 
+    def test_phrase_onsets_align_with_the_words_inside_each_phrase(self):
+        phrases = ["And it’s not the potato", "And the worst part", "The diet you went on"]
+        states, speech = [], []
+        for i, phrase in enumerate(phrases):
+            start = float(i * 2)
+            states.append(dict(state_kind="phrase", word=phrase.split()[0],
+                               text=phrase, beat=[start, start + 1]))
+            speech.extend(dict(w=word, t=start + j * 0.2)
+                          for j, word in enumerate(phrase.split()))
+        pairs, state_count, _ = CT.timed_word_pairs(states, speech)
+        self.assertEqual(state_count, len(phrases))
+        self.assertEqual([state["text"] for _, state, _ in pairs], phrases)
+        self.assertEqual([offset for offset, _, _ in pairs], [0.0] * len(phrases))
+
     def test_label_clearance_counts_bodies_not_specks(self):
         m = np.zeros((400, 300), bool)
         m[100:380, 80:220] = True            # him
