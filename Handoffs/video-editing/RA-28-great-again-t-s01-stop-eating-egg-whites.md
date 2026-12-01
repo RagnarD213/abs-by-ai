@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S01 AD R1`.
 
 # RA-28: Great Again T S01: Stop Eating Egg Whites
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**[Round 1 ready for Dan’s review](http://127.0.0.1:10072/), November 30, 2026.** The opening, study card, yolk insert, closing arrows and full voice read are ready. Recommended choices are White kitchen, Matched colour and Full voice. Dan’s approval precedes the full render.
 
 ## Read first
 
@@ -30,6 +30,21 @@ Orientation: **portrait (stored 3840x2160 with rotation -90; decode to 2160x3840
 ## Deliver
 
 One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later as List 3 jobs. Covers and upload/setup are separate tasks after Dan approves the film (Codex owns setup).
+
+## Round 1 edit decisions
+
+The original C1906 sidecar identifies the left lav channel. Four selections produce 45.742 seconds of narration.
+
+| Section | Original C1906 seconds | Editing decision |
+|---|---|---|
+| Opening | 37.104–42.476 | Third read. He looks and points toward screen left for egg whites, then up to screen right for whole eggs. |
+| Study and yolk | 56.560–81.910 | Keep the continuous study read. Use the Bagheri study card and real egg-separation clip B0771. |
+| Food swap and free video | 137.130–149.580 | The uninterrupted pickup includes both the promise and the diet-food tease. |
+| Closing invitation | 183.300–185.870 | Last complete CTA and downward point. |
+
+The opening comparison uses the RA-20 white kitchen on the left and the approved R16 wood kitchen on the right. The take, timing, framing, presenter grade, captions, food artwork and voice match. Dan’s kitchen choice for S01 is pending. The house key is calibrated on C1906. The recommended voice fits the EQ to the lav and adds the house bass lift. First-round choices include three colour treatments, four level-matched voice tracks and the closing arrows. The M2 work directory is `/Volumes/Extreme/_edit_work/RA-28/r1`. Source decisions and the reproducible build are in `analysis/edl.json` and `recipe/`.
+
+The independent reviewer cleared this round. Silent playback checks on the M6 verified the review players, then left them paused with sound ready for Dan.
 
 ## Starter prompts
 
