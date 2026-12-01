@@ -56,7 +56,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
 
-**CLIPLIB-V2:WAIT:2026-12-01:Codex:M2.** Dan restored Chrome and authorized one slower retry within the cumulative 5,000-credit cap. Flow is accessible; live Fast 4s portrait x1 price10. Retry unsubmitted and uncharged. M2 lacks reserved working space and all3slots are occupied; first-in-line waiter armed. M6 remains with Joint Vigor. All20 frame choices saved;356credits conservatively counted, old refund unverified. Prior38files archived; seven motions and keeper filing incomplete.
+**CLIPLIB-V2:WAIT:2026-12-01:Codex:M2.** Chrome restored; Dan authorized the slower retry within 5,000 cumulative credits. Exact V2-07 frames/prompt and live Fast 4s portrait x1 price of 10 verified. Retry unsubmitted and uncharged. Normal storage check passes after clearing one empty, unused help-command reservation; 80 GB reserve intact. First in M2 queue. All 20 frame choices saved; 356 credits conservatively counted. Existing 38 sources reverified locally and in the master register; seven motions and keeper filing remain.
 
 
 **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
