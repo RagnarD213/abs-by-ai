@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-30T12:31:28.396Z",
-  "day": "2026-11-29",
+  "generatedAt": "2026-12-01T12:31:59.227Z",
+  "day": "2026-11-30",
   "window": {
-    "from": "2026-11-22",
-    "to": "2026-11-29",
+    "from": "2026-11-23",
+    "to": "2026-11-30",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 80.55,
-    "spend7dMean": 127.43,
-    "deltaPct": -0.37,
+    "spendYesterday": 99.63,
+    "spend7dMean": 129.75,
+    "deltaPct": -0.23,
     "platformsLive": [
       "meta",
       "google"
@@ -53,7 +53,7 @@
       "scope": "campaign",
       "kind": "zero_results",
       "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $38.63 for zero conversions",
+      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $33.33 for zero conversions",
       "detail": "Across the last 8 days.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
     },
@@ -64,7 +64,7 @@
       "kind": "spend_stopped",
       "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
       "headline": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA stopped spending",
-      "detail": "$0.00 yesterday against a 7-day average of $41.84/day — status reads PAUSED.",
+      "detail": "$0.00 yesterday against a 7-day average of $44.10/day — status reads PAUSED.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155"
     },
     {
@@ -72,10 +72,10 @@
       "platform": "google",
       "scope": "campaign",
       "kind": "cpa_degraded",
-      "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-      "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.09",
-      "detail": "Its own 7-day average is $1.69 (+201%).",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
+      "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+      "headline": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT cost per conversion rose to $1.14",
+      "detail": "Its own 7-day average is $0.71 (+61%).",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023"
     }
   ],
   "winners": [],
@@ -149,110 +149,110 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 80.55,
-      "spend7dMean": 127.43,
-      "deltaPct": -0.37,
+      "spend": 99.63,
+      "spend7dMean": 129.75,
+      "deltaPct": -0.23,
       "yesterday": {
-        "from": "2026-11-29",
-        "to": "2026-11-29",
-        "spend": 80.55,
-        "clicks": 328,
-        "conversions": 272,
-        "estSubscribers": 138.78,
+        "from": "2026-11-30",
+        "to": "2026-11-30",
+        "spend": 99.62,
+        "clicks": 428,
+        "conversions": 334,
+        "estSubscribers": 170.41,
         "estCostPerSubscriber": 0.58
       },
       "last7d": {
-        "from": "2026-11-23",
-        "to": "2026-11-29",
-        "spend": 731.89,
-        "clicks": 2265,
-        "conversions": 1675,
-        "estSubscribers": 854.59,
-        "estCostPerSubscriber": 0.86
+        "from": "2026-11-24",
+        "to": "2026-11-30",
+        "spend": 718.04,
+        "clicks": 2513,
+        "conversions": 1883,
+        "estSubscribers": 960.71,
+        "estCostPerSubscriber": 0.75
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
       "campaigns": [
-        {
-          "id": "24422704023",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 31.19,
-          "results": 43,
-          "impressions": 4721,
-          "clicks": 52,
-          "costPerResult": 0.73,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 27.19,
-            "totalSpend": 190.35,
-            "clicks": 358,
-            "results": 283,
-            "costPerResult": 0.67
-          },
-          "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 31.19,
-            "clicks": 52,
-            "conversions": 43,
-            "estSubscribers": 21.94,
-            "estCostPerSubscriber": 1.42
-          },
-          "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 200.24,
-            "clicks": 356,
-            "conversions": 284,
-            "estSubscribers": 144.9,
-            "estCostPerSubscriber": 1.38
-          },
-          "estSubscribers": 144.9,
-          "estCostPerSubscriber": 1.38,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
         {
           "id": "24163535721",
           "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 28.88,
-          "results": 43,
-          "impressions": 8907,
-          "clicks": 60,
-          "costPerResult": 0.67,
+          "spend": 52.02,
+          "results": 86,
+          "impressions": 17486,
+          "clicks": 98,
+          "costPerResult": 0.6,
           "baseline": {
             "days": 7,
-            "meanSpend": 29.99,
-            "totalSpend": 209.91,
-            "clicks": 566,
-            "results": 413,
-            "costPerResult": 0.51
+            "meanSpend": 30.37,
+            "totalSpend": 212.58,
+            "clicks": 543,
+            "results": 396,
+            "costPerResult": 0.54
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 28.88,
-            "clicks": 60,
-            "conversions": 43,
-            "estSubscribers": 21.94,
-            "estCostPerSubscriber": 1.32
+            "from": "2026-11-30",
+            "to": "2026-11-30",
+            "spend": 52.02,
+            "clicks": 98,
+            "conversions": 86,
+            "estSubscribers": 43.88,
+            "estCostPerSubscriber": 1.19
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 212.59,
-            "clicks": 543,
-            "conversions": 396,
-            "estSubscribers": 202.04,
-            "estCostPerSubscriber": 1.05
+            "from": "2026-11-24",
+            "to": "2026-11-30",
+            "spend": 238.8,
+            "clicks": 548,
+            "conversions": 409,
+            "estSubscribers": 208.67,
+            "estCostPerSubscriber": 1.14
           },
-          "estSubscribers": 202.04,
-          "estCostPerSubscriber": 1.05,
+          "estSubscribers": 208.67,
+          "estCostPerSubscriber": 1.14,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24422704023",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
+          "spend": 29.6,
+          "results": 26,
+          "impressions": 5137,
+          "clicks": 35,
+          "costPerResult": 1.14,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 28.61,
+            "totalSpend": 200.24,
+            "clicks": 356,
+            "results": 283,
+            "costPerResult": 0.71
+          },
+          "yesterday": {
+            "from": "2026-11-30",
+            "to": "2026-11-30",
+            "spend": 29.6,
+            "clicks": 35,
+            "conversions": 26,
+            "estSubscribers": 13.27,
+            "estCostPerSubscriber": 2.23
+          },
+          "last7d": {
+            "from": "2026-11-24",
+            "to": "2026-11-30",
+            "spend": 209.33,
+            "clicks": 344,
+            "conversions": 269,
+            "estSubscribers": 137.24,
+            "estCostPerSubscriber": 1.53
+          },
+          "estSubscribers": 137.24,
+          "estCostPerSubscriber": 1.53,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -261,80 +261,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 9.96,
-          "results": 184,
-          "impressions": 26962,
-          "clicks": 208,
-          "costPerResult": 0.05,
+          "spend": 7.35,
+          "results": 215,
+          "impressions": 33757,
+          "clicks": 281,
+          "costPerResult": 0.03,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.72,
-            "totalSpend": 40.02,
-            "clicks": 972,
-            "results": 765,
+            "meanSpend": 7.14,
+            "totalSpend": 49.98,
+            "clicks": 1180,
+            "results": 947,
             "costPerResult": 0.05
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 9.96,
-            "clicks": 208,
-            "conversions": 184,
-            "estSubscribers": 93.88,
-            "estCostPerSubscriber": 0.11
+            "from": "2026-11-30",
+            "to": "2026-11-30",
+            "spend": 7.35,
+            "clicks": 281,
+            "conversions": 215,
+            "estSubscribers": 109.69,
+            "estCostPerSubscriber": 0.07
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 49.98,
-            "clicks": 1180,
-            "conversions": 949,
-            "estSubscribers": 484.18,
+            "from": "2026-11-24",
+            "to": "2026-11-30",
+            "spend": 57.33,
+            "clicks": 1460,
+            "conversions": 1162,
+            "estSubscribers": 592.86,
             "estCostPerSubscriber": 0.1
           },
-          "estSubscribers": 484.18,
+          "estSubscribers": 592.86,
           "estCostPerSubscriber": 0.1,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
-        {
-          "id": "24316408288",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
-          "spend": 5.09,
-          "results": 1,
-          "impressions": 387,
-          "clicks": 6,
-          "costPerResult": 5.09,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 7.95,
-            "totalSpend": 55.67,
-            "clicks": 90,
-            "results": 33,
-            "costPerResult": 1.69
-          },
-          "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 5.09,
-            "clicks": 6,
-            "conversions": 1,
-            "estSubscribers": 0.51,
-            "estCostPerSubscriber": null
-          },
-          "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 53.78,
-            "clicks": 87,
-            "conversions": 30,
-            "estSubscribers": 15.31,
-            "estCostPerSubscriber": 3.51
-          },
-          "estSubscribers": 15.31,
-          "estCostPerSubscriber": 3.51,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -343,39 +302,80 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
-          "spend": 4.06,
-          "results": 1,
-          "impressions": 248,
-          "clicks": 2,
-          "costPerResult": 4.06,
+          "spend": 6.3,
+          "results": 4,
+          "impressions": 330,
+          "clicks": 8,
+          "costPerResult": 1.57,
           "baseline": {
             "days": 7,
-            "meanSpend": 9.42,
-            "totalSpend": 65.96,
-            "clicks": 55,
-            "results": 22,
-            "costPerResult": 3
+            "meanSpend": 7.23,
+            "totalSpend": 50.64,
+            "clicks": 49,
+            "results": 16,
+            "costPerResult": 3.17
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 4.06,
-            "clicks": 2,
-            "conversions": 1,
-            "estSubscribers": 0.51,
-            "estCostPerSubscriber": null
+            "from": "2026-11-30",
+            "to": "2026-11-30",
+            "spend": 6.3,
+            "clicks": 8,
+            "conversions": 4,
+            "estSubscribers": 2.04,
+            "estCostPerSubscriber": 3.09
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 50.64,
-            "clicks": 49,
-            "conversions": 16,
-            "estSubscribers": 8.16,
-            "estCostPerSubscriber": 6.2
+            "from": "2026-11-24",
+            "to": "2026-11-30",
+            "spend": 41.96,
+            "clicks": 47,
+            "conversions": 17,
+            "estSubscribers": 8.67,
+            "estCostPerSubscriber": 4.84
           },
-          "estSubscribers": 8.16,
-          "estCostPerSubscriber": 6.2,
+          "estSubscribers": 8.67,
+          "estCostPerSubscriber": 4.84,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24316408288",
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
+          "spend": 3.4,
+          "results": 3,
+          "impressions": 243,
+          "clicks": 6,
+          "costPerResult": 1.13,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 7.68,
+            "totalSpend": 53.78,
+            "clicks": 87,
+            "results": 30,
+            "costPerResult": 1.79
+          },
+          "yesterday": {
+            "from": "2026-11-30",
+            "to": "2026-11-30",
+            "spend": 3.4,
+            "clicks": 6,
+            "conversions": 3,
+            "estSubscribers": 1.53,
+            "estCostPerSubscriber": 2.22
+          },
+          "last7d": {
+            "from": "2026-11-24",
+            "to": "2026-11-30",
+            "spend": 48.14,
+            "clicks": 79,
+            "conversions": 26,
+            "estSubscribers": 13.27,
+            "estCostPerSubscriber": 3.63
+          },
+          "estSubscribers": 13.27,
+          "estCostPerSubscriber": 3.63,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -384,33 +384,33 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
-          "spend": 1.37,
+          "spend": 0.96,
           "results": 0,
-          "impressions": 79,
+          "impressions": 66,
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.32,
-            "totalSpend": 37.26,
-            "clicks": 25,
+            "meanSpend": 4.62,
+            "totalSpend": 32.37,
+            "clicks": 21,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 1.37,
+            "from": "2026-11-30",
+            "to": "2026-11-30",
+            "spend": 0.96,
             "clicks": 0,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 32.37,
-            "clicks": 21,
+            "from": "2026-11-24",
+            "to": "2026-11-30",
+            "spend": 25.84,
+            "clicks": 17,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -439,8 +439,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
+            "from": "2026-11-30",
+            "to": "2026-11-30",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -448,8 +448,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
+            "from": "2026-11-24",
+            "to": "2026-11-30",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -472,16 +472,16 @@
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 4,
-            "meanSpend": 41.84,
-            "totalSpend": 167.36,
-            "clicks": 38,
+            "days": 3,
+            "meanSpend": 44.1,
+            "totalSpend": 132.29,
+            "clicks": 29,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
+            "from": "2026-11-30",
+            "to": "2026-11-30",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -489,10 +489,10 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 132.29,
-            "clicks": 29,
+            "from": "2026-11-24",
+            "to": "2026-11-30",
+            "spend": 96.64,
+            "clicks": 18,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -508,10 +508,10 @@
           "platform": "google",
           "scope": "campaign",
           "kind": "cpa_degraded",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-          "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.09",
-          "detail": "Its own 7-day average is $1.69 (+201%).",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
+          "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+          "headline": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT cost per conversion rose to $1.14",
+          "detail": "Its own 7-day average is $0.71 (+61%).",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023"
         },
         {
           "severity": "high",
@@ -519,7 +519,7 @@
           "scope": "campaign",
           "kind": "zero_results",
           "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $38.63 for zero conversions",
+          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $33.33 for zero conversions",
           "detail": "Across the last 8 days.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
         },
@@ -530,7 +530,7 @@
           "kind": "spend_stopped",
           "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
           "headline": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA stopped spending",
-          "detail": "$0.00 yesterday against a 7-day average of $41.84/day — status reads PAUSED.",
+          "detail": "$0.00 yesterday against a 7-day average of $44.10/day — status reads PAUSED.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155"
         }
       ],
@@ -539,7 +539,7 @@
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-11-30T12:18:53.474Z",
+    "lastRunAt": "2026-12-01T12:19:35.321Z",
     "ageHours": 0.21,
     "stale": false,
     "dryRun": true,
@@ -550,10 +550,10 @@
         "testsCap": 300,
         "testsMtd": 0,
         "totalCap": 500,
-        "totalMtd": 24.6,
+        "totalMtd": 0,
         "capReached": false,
         "testsCommitted": 0,
-        "totalCommitted": 24.6
+        "totalCommitted": 0
       },
       "pair": {
         "ads": [
@@ -2042,9 +2042,6 @@
       ],
       "dryRun": true,
       "actions": [
-        "WOULD: create \"CAROUSEL | Stop curling like this | TEST::18157987864517227\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DfnnKTjI4Fa/",
-        "WOULD: create \"REEL | Here are three ways to cut your alcohol down | TEST::18647712013040551\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DfpVBCBihng/",
-        "WOULD: create \"REEL | Bill Maher asks if you've ever seen a fat 90-year-old | TEST::17999735529046572\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dfr5yE6mTAs/",
         "WOULD: create \"CAROUSEL | Your metabolism didn't crash at 30 | TEST::17921574900456328\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DfswvDblZZd/",
         "WOULD: create \"REEL | I used to pay about $20 for a salad bar salad every day | TEST::17968818417207239\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DfuelBGmUKa/",
         "WOULD: create \"REEL | If you're in college and you have no time to work out,… | TEST::17991008028090105\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DfzoLFEjiwt/",
@@ -2066,27 +2063,12 @@
         "WOULD: create \"REEL | You can train your legs hard without deadlifts | TEST::18123356542986918\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgOV7TyhsrB/",
         "WOULD: create \"CAROUSEL | 2 dumbbells | TEST::18129161389926438\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DgQz28VFJ1c/",
         "WOULD: create \"REEL | Here's how to inject Zepbound with a needle, step by step | TEST::17987917236124251\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgShwRhzBF_/",
-        "WOULD: create \"REEL | The easiest way to get started with intermittent fasting… | TEST::18118033037030739\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgTfgagJ6yk/"
+        "WOULD: create \"REEL | The easiest way to get started with intermittent fasting… | TEST::18118033037030739\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgTfgagJ6yk/",
+        "WOULD: create \"REEL | I strongly believe that every man should train in some… | TEST::18129453610906869\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgXrTC_uePX/",
+        "WOULD: create \"CAROUSEL | Lower abs won't show | TEST::17981336424138506\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DgYiPL5lArK/",
+        "WOULD: create \"REEL | After a bad night of sleep, your Oura Ring tells you to… | TEST::18050076746827020\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgYpGIFgEoA/"
       ],
       "created": [
-        {
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | Stop curling like this | TEST::18157987864517227",
-          "mediaId": "18157987864517227",
-          "permalink": "https://www.instagram.com/p/DfnnKTjI4Fa/"
-        },
-        {
-          "type": "VIDEO",
-          "label": "REEL | Here are three ways to cut your alcohol down | TEST::18647712013040551",
-          "mediaId": "18647712013040551",
-          "permalink": "https://www.instagram.com/reel/DfpVBCBihng/"
-        },
-        {
-          "type": "VIDEO",
-          "label": "REEL | Bill Maher asks if you've ever seen a fat 90-year-old | TEST::17999735529046572",
-          "mediaId": "17999735529046572",
-          "permalink": "https://www.instagram.com/reel/Dfr5yE6mTAs/"
-        },
         {
           "type": "CAROUSEL_ALBUM",
           "label": "CAROUSEL | Your metabolism didn't crash at 30 | TEST::17921574900456328",
@@ -2218,16 +2200,30 @@
           "label": "REEL | The easiest way to get started with intermittent fasting… | TEST::18118033037030739",
           "mediaId": "18118033037030739",
           "permalink": "https://www.instagram.com/reel/DgTfgagJ6yk/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | I strongly believe that every man should train in some… | TEST::18129453610906869",
+          "mediaId": "18129453610906869",
+          "permalink": "https://www.instagram.com/reel/DgXrTC_uePX/"
+        },
+        {
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Lower abs won't show | TEST::17981336424138506",
+          "mediaId": "17981336424138506",
+          "permalink": "https://www.instagram.com/p/DgYiPL5lArK/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | After a bad night of sleep, your Oura Ring tells you to… | TEST::18050076746827020",
+          "mediaId": "18050076746827020",
+          "permalink": "https://www.instagram.com/reel/DgYpGIFgEoA/"
         }
       ],
       "enabled": false,
       "metrics": {
         "visitsField": "instagram_profile_visits",
         "followerDays": [
-          {
-            "day": "2026-11-16",
-            "follows": 1
-          },
           {
             "day": "2026-11-17",
             "follows": 2
@@ -2274,16 +2270,20 @@
           },
           {
             "day": "2026-11-28",
-            "follows": 0
+            "follows": 3
           },
           {
             "day": "2026-11-29",
+            "follows": 0
+          },
+          {
+            "day": "2026-11-30",
             "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-11-28",
+        "settledThrough": "2026-11-29",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2304,8 +2304,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-11-22",
-          "until": "2026-11-28"
+          "since": "2026-11-23",
+          "until": "2026-11-29"
         },
         "follows": 0,
         "activeAds": [
@@ -2441,30 +2441,6 @@
       "warnings": [],
       "events24h": [],
       "candidates": [
-        {
-          "id": "18157987864517227",
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | Stop curling like this | TEST::18157987864517227",
-          "caption": "Stop curling like this. If you have to swing your body to move the weight, it's ",
-          "postedAt": "2026-11-11T23:00:53+0000",
-          "permalink": "https://www.instagram.com/p/DfnnKTjI4Fa/"
-        },
-        {
-          "id": "18647712013040551",
-          "type": "VIDEO",
-          "label": "REEL | Here are three ways to cut your alcohol down | TEST::18647712013040551",
-          "caption": "Here are three ways to cut your alcohol down. If you're serious about getting le",
-          "postedAt": "2026-11-12T15:01:24+0000",
-          "permalink": "https://www.instagram.com/reel/DfpVBCBihng/"
-        },
-        {
-          "id": "17999735529046572",
-          "type": "VIDEO",
-          "label": "REEL | Bill Maher asks if you've ever seen a fat 90-year-old | TEST::17999735529046572",
-          "caption": "Bill Maher asks if you've ever seen a fat 90-year-old. He's right. There's no he",
-          "postedAt": "2026-11-13T15:01:03+0000",
-          "permalink": "https://www.instagram.com/reel/Dfr5yE6mTAs/"
-        },
         {
           "id": "17921574900456328",
           "type": "CAROUSEL_ALBUM",
@@ -2640,9 +2616,33 @@
           "caption": "The easiest way to get started with intermittent fasting is to just skip your br",
           "postedAt": "2026-11-29T00:01:02+0000",
           "permalink": "https://www.instagram.com/reel/DgTfgagJ6yk/"
+        },
+        {
+          "id": "18129453610906869",
+          "type": "VIDEO",
+          "label": "REEL | I strongly believe that every man should train in some… | TEST::18129453610906869",
+          "caption": "I strongly believe that every man should train in some kind of martial art. Ever",
+          "postedAt": "2026-11-30T15:01:03+0000",
+          "permalink": "https://www.instagram.com/reel/DgXrTC_uePX/"
+        },
+        {
+          "id": "17981336424138506",
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Lower abs won't show | TEST::17981336424138506",
+          "caption": "Lower abs won't show? Do these 2, every day, at the end of your workout. Reverse",
+          "postedAt": "2026-11-30T23:00:38+0000",
+          "permalink": "https://www.instagram.com/p/DgYiPL5lArK/"
+        },
+        {
+          "id": "18050076746827020",
+          "type": "VIDEO",
+          "label": "REEL | After a bad night of sleep, your Oura Ring tells you to… | TEST::18050076746827020",
+          "caption": "After a bad night of sleep, your Oura Ring tells you to take it easy. Don't list",
+          "postedAt": "2026-12-01T00:01:02+0000",
+          "permalink": "https://www.instagram.com/reel/DgYpGIFgEoA/"
         }
       ],
-      "generatedAt": "2026-11-30T12:18:37.649Z",
+      "generatedAt": "2026-12-01T12:19:18.142Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2651,7 +2651,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1530.52,
+    "ageHours": 1554.53,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -2815,206 +2815,409 @@
     "events24h": {
       "created": [
         {
-          "at": "2026-11-29T15:12:08.992Z",
+          "at": "2026-11-30T15:21:57.284Z",
           "campaign": "tier2",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833080726791",
+          "videoId": "JmV98Mg7nrE",
+          "adId": "833324291945",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · tier2 · 2026-11-29",
+          "name": "AT · Every Man Should Train A Martial Art · yt:JmV98Mg7nrE · tier2 · 2026-11-30",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "Every Man Should Train A Martial Art",
+            "Why I Train Brazilian Jiu-Jitsu",
+            "20 Years Of Martial Arts Training",
+            "Martial Arts For Men - Why I Train",
+            "How I Earned My Black Belt"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose explains why he trains martial arts and what 20 years of it taught him.",
+            "Men: here's the case for training a martial art, from 20 years on the mats.",
+            "Daniel Rose shares why he picked Brazilian Jiu-Jitsu and other styles to consider."
           ],
           "templateAdId": "833175585836",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's why I think every man should train a martial art, and how I picked mine.",
+            "I spent 20 years training Brazilian Jiu-Jitsu. Here's what it changed for me.",
+            "This video shows why I train martial arts at 41, and the styles worth trying."
           ]
         },
         {
-          "at": "2026-11-29T15:12:10.166Z",
+          "at": "2026-11-30T15:21:58.597Z",
           "campaign": "tier1",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833134886341",
+          "videoId": "JmV98Mg7nrE",
+          "adId": "833324160449",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · tier1 · 2026-11-29",
+          "name": "AT · Every Man Should Train A Martial Art · yt:JmV98Mg7nrE · tier1 · 2026-11-30",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "Every Man Should Train A Martial Art",
+            "Why I Train Brazilian Jiu-Jitsu",
+            "20 Years Of Martial Arts Training",
+            "Martial Arts For Men - Why I Train",
+            "How I Earned My Black Belt"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose explains why he trains martial arts and what 20 years of it taught him.",
+            "Men: here's the case for training a martial art, from 20 years on the mats.",
+            "Daniel Rose shares why he picked Brazilian Jiu-Jitsu and other styles to consider."
           ],
-          "templateAdId": "833135164061",
+          "templateAdId": "833154769147",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's why I think every man should train a martial art, and how I picked mine.",
+            "I spent 20 years training Brazilian Jiu-Jitsu. Here's what it changed for me.",
+            "This video shows why I train martial arts at 41, and the styles worth trying."
           ]
         },
         {
-          "at": "2026-11-29T15:12:11.544Z",
+          "at": "2026-11-30T15:21:59.849Z",
           "campaign": "us",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833080698405",
+          "videoId": "JmV98Mg7nrE",
+          "adId": "833189251110",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · us · 2026-11-29",
+          "name": "AT · Every Man Should Train A Martial Art · yt:JmV98Mg7nrE · us · 2026-11-30",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "Every Man Should Train A Martial Art",
+            "Why I Train Brazilian Jiu-Jitsu",
+            "20 Years Of Martial Arts Training",
+            "Martial Arts For Men - Why I Train",
+            "How I Earned My Black Belt"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose explains why he trains martial arts and what 20 years of it taught him.",
+            "Men: here's the case for training a martial art, from 20 years on the mats.",
+            "Daniel Rose shares why he picked Brazilian Jiu-Jitsu and other styles to consider."
           ],
-          "templateAdId": "833175585965",
+          "templateAdId": "833237809433",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's why I think every man should train a martial art, and how I picked mine.",
+            "I spent 20 years training Brazilian Jiu-Jitsu. Here's what it changed for me.",
+            "This video shows why I train martial arts at 41, and the styles worth trying."
           ]
         },
         {
-          "at": "2026-11-29T15:12:12.852Z",
+          "at": "2026-11-30T15:22:01.353Z",
           "campaign": "rmktg-site",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833134781212",
+          "videoId": "JmV98Mg7nrE",
+          "adId": "833243129035",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · rmktg-site · 2026-11-29",
+          "name": "AT · Every Man Should Train A Martial Art · yt:JmV98Mg7nrE · rmktg-site · 2026-11-30",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "Every Man Should Train A Martial Art",
+            "Why I Train Brazilian Jiu-Jitsu",
+            "20 Years Of Martial Arts Training",
+            "Martial Arts For Men - Why I Train",
+            "How I Earned My Black Belt"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose explains why he trains martial arts and what 20 years of it taught him.",
+            "Men: here's the case for training a martial art, from 20 years on the mats.",
+            "Daniel Rose shares why he picked Brazilian Jiu-Jitsu and other styles to consider."
           ],
-          "templateAdId": "833092742047",
+          "templateAdId": "833134781212",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's why I think every man should train a martial art, and how I picked mine.",
+            "I spent 20 years training Brazilian Jiu-Jitsu. Here's what it changed for me.",
+            "This video shows why I train martial arts at 41, and the styles worth trying."
           ]
         },
         {
-          "at": "2026-11-29T15:12:14.017Z",
+          "at": "2026-11-30T15:22:02.712Z",
           "campaign": "rmktg-yt",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833134886812",
+          "videoId": "JmV98Mg7nrE",
+          "adId": "833243136619",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · rmktg-yt · 2026-11-29",
+          "name": "AT · Every Man Should Train A Martial Art · yt:JmV98Mg7nrE · rmktg-yt · 2026-11-30",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "Every Man Should Train A Martial Art",
+            "Why I Train Brazilian Jiu-Jitsu",
+            "20 Years Of Martial Arts Training",
+            "Martial Arts For Men - Why I Train",
+            "How I Earned My Black Belt"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose explains why he trains martial arts and what 20 years of it taught him.",
+            "Men: here's the case for training a martial art, from 20 years on the mats.",
+            "Daniel Rose shares why he picked Brazilian Jiu-Jitsu and other styles to consider."
           ],
-          "templateAdId": "833092691725",
+          "templateAdId": "833134886812",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's why I think every man should train a martial art, and how I picked mine.",
+            "I spent 20 years training Brazilian Jiu-Jitsu. Here's what it changed for me.",
+            "This video shows why I train martial arts at 41, and the styles worth trying."
           ]
         },
         {
-          "at": "2026-11-29T15:12:15.236Z",
+          "at": "2026-11-30T15:22:03.982Z",
           "campaign": "us-rmktg-site",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833080639344",
+          "videoId": "JmV98Mg7nrE",
+          "adId": "833324292227",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · us-rmktg-site · 2026-11-29",
+          "name": "AT · Every Man Should Train A Martial Art · yt:JmV98Mg7nrE · us-rmktg-site · 2026-11-30",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "Every Man Should Train A Martial Art",
+            "Why I Train Brazilian Jiu-Jitsu",
+            "20 Years Of Martial Arts Training",
+            "Martial Arts For Men - Why I Train",
+            "How I Earned My Black Belt"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose explains why he trains martial arts and what 20 years of it taught him.",
+            "Men: here's the case for training a martial art, from 20 years on the mats.",
+            "Daniel Rose shares why he picked Brazilian Jiu-Jitsu and other styles to consider."
           ],
           "templateAdId": "833135206061",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's why I think every man should train a martial art, and how I picked mine.",
+            "I spent 20 years training Brazilian Jiu-Jitsu. Here's what it changed for me.",
+            "This video shows why I train martial arts at 41, and the styles worth trying."
           ]
         },
         {
-          "at": "2026-11-29T15:12:16.365Z",
+          "at": "2026-11-30T15:22:05.221Z",
           "campaign": "us-rmktg-yt",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833217019574",
+          "videoId": "JmV98Mg7nrE",
+          "adId": "833189268414",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · us-rmktg-yt · 2026-11-29",
+          "name": "AT · Every Man Should Train A Martial Art · yt:JmV98Mg7nrE · us-rmktg-yt · 2026-11-30",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "Every Man Should Train A Martial Art",
+            "Why I Train Brazilian Jiu-Jitsu",
+            "20 Years Of Martial Arts Training",
+            "Martial Arts For Men - Why I Train",
+            "How I Earned My Black Belt"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose explains why he trains martial arts and what 20 years of it taught him.",
+            "Men: here's the case for training a martial art, from 20 years on the mats.",
+            "Daniel Rose shares why he picked Brazilian Jiu-Jitsu and other styles to consider."
           ],
-          "templateAdId": "833135206214",
+          "templateAdId": "833217019574",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's why I think every man should train a martial art, and how I picked mine.",
+            "I spent 20 years training Brazilian Jiu-Jitsu. Here's what it changed for me.",
+            "This video shows why I train martial arts at 41, and the styles worth trying."
+          ]
+        },
+        {
+          "at": "2026-12-01T00:04:10.561Z",
+          "campaign": "tier2",
+          "videoId": "r4D1k4Z3X3w",
+          "adId": "833227368426",
+          "via": "instant",
+          "name": "AT · Train Harder After A Bad Night's Sleep · yt:r4D1k4Z3X3w · tier2 · 2026-12-01",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Training After A Bad Night's Sleep",
+            "Why I Ignore My Oura Readiness Score",
+            "Oura Ring Says Rest - I Train",
+            "My Oura Ring Review After 1.5 Years",
+            "Workouts On No Sleep - What I Do"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why a low readiness score does not change his workout.",
+            "Which lifts he skips on no sleep, and which ones are fine. Daniel Rose shows both.",
+            "Daniel Rose shares his honest Oura Ring review after 1.5 years of daily wear."
+          ],
+          "templateAdId": "833324291945",
+          "longHeadlines": [
+            "Here's why I still train when my Oura Ring tells me to take it easy that day.",
+            "This video shows the low-risk workout I do when I am short on sleep.",
+            "My honest take on the Oura readiness score after 1.5 years of wearing the ring."
+          ]
+        },
+        {
+          "at": "2026-12-01T00:04:12.050Z",
+          "campaign": "tier1",
+          "videoId": "r4D1k4Z3X3w",
+          "adId": "833281060999",
+          "via": "instant",
+          "name": "AT · Train Harder After A Bad Night's Sleep · yt:r4D1k4Z3X3w · tier1 · 2026-12-01",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Training After A Bad Night's Sleep",
+            "Why I Ignore My Oura Readiness Score",
+            "Oura Ring Says Rest - I Train",
+            "My Oura Ring Review After 1.5 Years",
+            "Workouts On No Sleep - What I Do"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why a low readiness score does not change his workout.",
+            "Which lifts he skips on no sleep, and which ones are fine. Daniel Rose shows both.",
+            "Daniel Rose shares his honest Oura Ring review after 1.5 years of daily wear."
+          ],
+          "templateAdId": "833324160449",
+          "longHeadlines": [
+            "Here's why I still train when my Oura Ring tells me to take it easy that day.",
+            "This video shows the low-risk workout I do when I am short on sleep.",
+            "My honest take on the Oura readiness score after 1.5 years of wearing the ring."
+          ]
+        },
+        {
+          "at": "2026-12-01T00:04:13.705Z",
+          "campaign": "us",
+          "videoId": "r4D1k4Z3X3w",
+          "adId": "833281056901",
+          "via": "instant",
+          "name": "AT · Train Harder After A Bad Night's Sleep · yt:r4D1k4Z3X3w · us · 2026-12-01",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Training After A Bad Night's Sleep",
+            "Why I Ignore My Oura Readiness Score",
+            "Oura Ring Says Rest - I Train",
+            "My Oura Ring Review After 1.5 Years",
+            "Workouts On No Sleep - What I Do"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why a low readiness score does not change his workout.",
+            "Which lifts he skips on no sleep, and which ones are fine. Daniel Rose shows both.",
+            "Daniel Rose shares his honest Oura Ring review after 1.5 years of daily wear."
+          ],
+          "templateAdId": "833237809433",
+          "longHeadlines": [
+            "Here's why I still train when my Oura Ring tells me to take it easy that day.",
+            "This video shows the low-risk workout I do when I am short on sleep.",
+            "My honest take on the Oura readiness score after 1.5 years of wearing the ring."
+          ]
+        },
+        {
+          "at": "2026-12-01T00:04:14.998Z",
+          "campaign": "rmktg-site",
+          "videoId": "r4D1k4Z3X3w",
+          "adId": "833227368891",
+          "via": "instant",
+          "name": "AT · Train Harder After A Bad Night's Sleep · yt:r4D1k4Z3X3w · rmktg-site · 2026-12-01",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Training After A Bad Night's Sleep",
+            "Why I Ignore My Oura Readiness Score",
+            "Oura Ring Says Rest - I Train",
+            "My Oura Ring Review After 1.5 Years",
+            "Workouts On No Sleep - What I Do"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why a low readiness score does not change his workout.",
+            "Which lifts he skips on no sleep, and which ones are fine. Daniel Rose shows both.",
+            "Daniel Rose shares his honest Oura Ring review after 1.5 years of daily wear."
+          ],
+          "templateAdId": "833243129035",
+          "longHeadlines": [
+            "Here's why I still train when my Oura Ring tells me to take it easy that day.",
+            "This video shows the low-risk workout I do when I am short on sleep.",
+            "My honest take on the Oura readiness score after 1.5 years of wearing the ring."
+          ]
+        },
+        {
+          "at": "2026-12-01T00:04:16.404Z",
+          "campaign": "rmktg-yt",
+          "videoId": "r4D1k4Z3X3w",
+          "adId": "833362136789",
+          "via": "instant",
+          "name": "AT · Train Harder After A Bad Night's Sleep · yt:r4D1k4Z3X3w · rmktg-yt · 2026-12-01",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Training After A Bad Night's Sleep",
+            "Why I Ignore My Oura Readiness Score",
+            "Oura Ring Says Rest - I Train",
+            "My Oura Ring Review After 1.5 Years",
+            "Workouts On No Sleep - What I Do"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why a low readiness score does not change his workout.",
+            "Which lifts he skips on no sleep, and which ones are fine. Daniel Rose shows both.",
+            "Daniel Rose shares his honest Oura Ring review after 1.5 years of daily wear."
+          ],
+          "templateAdId": "833243136619",
+          "longHeadlines": [
+            "Here's why I still train when my Oura Ring tells me to take it easy that day.",
+            "This video shows the low-risk workout I do when I am short on sleep.",
+            "My honest take on the Oura readiness score after 1.5 years of wearing the ring."
+          ]
+        },
+        {
+          "at": "2026-12-01T00:04:17.712Z",
+          "campaign": "us-rmktg-site",
+          "videoId": "r4D1k4Z3X3w",
+          "adId": "833281062682",
+          "via": "instant",
+          "name": "AT · Train Harder After A Bad Night's Sleep · yt:r4D1k4Z3X3w · us-rmktg-site · 2026-12-01",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Training After A Bad Night's Sleep",
+            "Why I Ignore My Oura Readiness Score",
+            "Oura Ring Says Rest - I Train",
+            "My Oura Ring Review After 1.5 Years",
+            "Workouts On No Sleep - What I Do"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why a low readiness score does not change his workout.",
+            "Which lifts he skips on no sleep, and which ones are fine. Daniel Rose shows both.",
+            "Daniel Rose shares his honest Oura Ring review after 1.5 years of daily wear."
+          ],
+          "templateAdId": "833324292227",
+          "longHeadlines": [
+            "Here's why I still train when my Oura Ring tells me to take it easy that day.",
+            "This video shows the low-risk workout I do when I am short on sleep.",
+            "My honest take on the Oura readiness score after 1.5 years of wearing the ring."
+          ]
+        },
+        {
+          "at": "2026-12-01T00:04:18.940Z",
+          "campaign": "us-rmktg-yt",
+          "videoId": "r4D1k4Z3X3w",
+          "adId": "833281015432",
+          "via": "instant",
+          "name": "AT · Train Harder After A Bad Night's Sleep · yt:r4D1k4Z3X3w · us-rmktg-yt · 2026-12-01",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Training After A Bad Night's Sleep",
+            "Why I Ignore My Oura Readiness Score",
+            "Oura Ring Says Rest - I Train",
+            "My Oura Ring Review After 1.5 Years",
+            "Workouts On No Sleep - What I Do"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why a low readiness score does not change his workout.",
+            "Which lifts he skips on no sleep, and which ones are fine. Daniel Rose shows both.",
+            "Daniel Rose shares his honest Oura Ring review after 1.5 years of daily wear."
+          ],
+          "templateAdId": "833217019574",
+          "longHeadlines": [
+            "Here's why I still train when my Oura Ring tells me to take it easy that day.",
+            "This video shows the low-risk workout I do when I am short on sleep.",
+            "My honest take on the Oura readiness score after 1.5 years of wearing the ring."
           ]
         }
       ],
