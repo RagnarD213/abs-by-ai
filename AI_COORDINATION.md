@@ -58,7 +58,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
 
-**CLIPLIB-V2:WAIT:2026-11-30:Codex:M2.** Dan’s30minute cooldown completed; one half-speed retry prepared, not submitted. Normal M2 waiter armed, second in line behindRO-39 while all3slots are occupied. Varied16–40second submission/download pauses, one item at a time. All20 frame selections recorded. 356/5,000 credits conservatively counted,10-credit refund unverified. No new output; prior38files archived. Seven motions and final keeper filing remain. Original chat monitors admission.
+**CLIPLIB-V2:BLOCKED:2026-11-30:Codex:M2.** Dan’s30minute cooldown completed; half-speed16–40second pacing saved. Normal M2 slot opened, but Chrome control is unavailable: existingFlowtab cannot bind; nativeChrome window cannot be read. Retry remains unsubmitted and uncharged; M2slot released. Dan must openChrome onM6, bring existingFlowproject front and returncontrol. All20pairchoices recorded;356/5,000 conservatively counted, refund unverified. Prior38files archived; sevenmotions and keeperfiling incomplete.
 
 
 **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
