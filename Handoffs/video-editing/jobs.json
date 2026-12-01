@@ -5385,17 +5385,17 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L01 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-17-great-again-t-l01-eat-more-of-this-less-of-this.md`: cut \"Great Again T L01: Eat More Of This, Less Of This\" from the 11/13 green-screen shoot, rolls C1913 + C1911 + C1905. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
    "state": "draft_review",
-   "note": "Dan approved the picture. Revised six H3 turns for voice level and tone, checked the exact audio and preserved the approved picture and follow-through.",
+   "note": "Dan approved the leveled H3 opening. Complete 4:39 narration and checked 1:41 body graphics review on the review page.",
    "order": 237,
    "updated": "2026-11-30",
    "by": "Codex",
-   "rev": 11,
+   "rev": 13,
    "syncedRev": 2,
    "editor": "Codex",
    "needs": "",
-   "review_ready_at": 1796082870.131351,
-   "review_question": "Listen to the food comparisons at 0:03–0:16 and approve the revised intro audio or give a timestamp.",
-   "review_url": "http://127.0.0.1:10057/h3-audio.html"
+   "review_ready_at": 1796088283.758411,
+   "review_question": "Approve the graphics for the rest of the ad, or send the time of a change.",
+   "review_url": "http://127.0.0.1:10057/body-review.html"
   },
   {
    "id": "RA-18",

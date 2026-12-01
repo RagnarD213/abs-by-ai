@@ -2,7 +2,11 @@ AD (Great Again T long ad). Task name: `GAT L01 AD R1`.
 
 # RA-17: Great Again T L01: Eat More Of This, Less Of This
 
-**Intro audio revision, November 30.** Dan approved the H3 picture and larger food graphics. The [revised audio cut](http://127.0.0.1:10057/h3-audio.html) balances the voice during the six side turns. The opening sentence, all 1,939 picture frames and the approved audio from the hook cut onward are preserved. Awaiting Dan’s audio review.
+**Body graphics review, November 30.** Dan approved the complete R4 opening. The [body review](http://127.0.0.1:10057/body-review.html) contains the proposed layouts, the moving original channel footage and the complete 4:39 spoken edit. The review MP4 is in Videos to Review. Dan can approve the body layouts together or identify a change by preview time. The complete film still needs the remaining graphic treatment and final picture review.
+
+The working edit is on the M2 in `~/Projects/_edit_work/RA-17/body5`. Use `picture-plan.json` for exact picture ranges and original-media proof hashes, `timeline.json` for the real source cuts, and `radio.wav` for the complete voice. The first 1,939 frames are the approved R4 master. The two archival recordings show 4.47M subscribers / 2.6M views and 4.46M subscribers / 1.1M views. All six original transformation photos are used. Review evidence is in `video-check.json`, `benchmark.json`, the audio reports, and `independent-review.md`.
+
+**Intro audio revision, November 30.** Dan approved the H3 picture and larger food graphics. The [revised audio cut](http://127.0.0.1:10057/h3-audio.html) balances the voice during the six side turns. The opening sentence, all 1,939 picture frames and the approved audio from the hook cut onward are preserved. Dan approved this opening and authorized the rest of the edit. Locked opening SHA-256: 437494539b036515d5668b01015b4e8c51397db2930a8b6fc0298e33ed959c5e.
 
 **Revised opening, November 30.** Dan chose H3 and the larger food graphics shown in the [approved size examples](http://127.0.0.1:10057/food-size.html). The [previous 1:05 opening](http://127.0.0.1:10057/h3-opening.html) uses H3 from C1913 at filmed speed with Warm color and the house bass lift. At 0:16.62 it returns to the previously approved opening. All 1,441 pictures after that cut match frame for frame, and the original encoded soundtrack and timing carry through. Dan approved the opening picture and requested the voice revision above.
 
