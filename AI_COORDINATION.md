@@ -35,11 +35,15 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 # ACTIVE
 
-**WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
+**RA-30:WAITING:2026-11-30:Codex.** C1906 narration verified. Waiting for an edit slot to build the two-kitchen opening.
+
+**RA-29:IN-PROGRESS:2026-11-30:Codex:M6.** C1906 narration verified. Building the matching Great Again T S02 kitchen opening previews.
+
+**[RA-28:REVIEW:2026-11-30:Codex:M2](http://127.0.0.1:10072/).**
 
 **DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Sat Feb 6, 2027 9 AM CT on all 4 platforms (FB 7810681, IG 7810682, TT 7810683, YT 7810684); X5 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article checks; delete after release. `Docs/DS29_SETUP_RECEIPT_20261130.md`.
 
-**RA-18:REVIEW:2026-11-30:Codex.** [Right-hand reveal](http://127.0.0.1:10062/).
+**RA-18:ACTIVE:2026-11-30:Codex.** First reveal approved. Finishing the scripted graphics and covered-dish teasers on M2.
 
 **RA-17:REVIEW:2026-11-30:Codex:M2.** [Body graphics](http://127.0.0.1:10057/body-review.html). Opening approved, full narration cut.
 
@@ -56,7 +60,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
 
-**CLIPLIB-V2:REVIEW:2026-11-18:Codex:M2.** 14 X1 frame pairs approved; 6 UNDECIDED held. 32 native videos archived with verified hashes (346/5,000 credits). 14 checked motion candidates from 13 scenes are on :9875 (old bag rejected). One replacement bag frame pair is on :9876 awaiting Dan's pick before motion; comparison branch failed. 231 raw stills saved. No Dan motion approval or keeper IDs yet. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
+**CLIPLIB-V2:BLOCKED:2026-11-30:Codex:M2.** All 20 frame selections recorded under Dan’s delegation. First new V2-07 take failed with Flow unusual-activity security notice; stopped without retry and requested manual browser takeover. No new video output. 356/5,000 credits conservatively counted; 10-credit refund promised, unverified. Prior 38 files archived; 13 scenes have 14 checked candidates. Seven motions and final keeper filing remain. Dan must check Flow manually and return control.
 
 
 **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
@@ -86,9 +90,6 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 
 **Ten Exercises LFC Setup QUEUED 2026-11-13, Codex.** Approved 2-revised installed; four schedules verified Jan29 9AM YouTube, Jan30 noon socials. RO-32 uploaded; SL-38 registered. Release checks: public YouTube before socials, covers/SRT/tags. `Docs/RO32_SETUP_RECEIPT_20261113.md`.
-
-**GreatAgainT-VSL-R8(WV-03):WITH-DAN:2026-11-21:Codex,M2.** First full film, 23:46. [Round 8 review](http://127.0.0.1:9830/). Next: Dan approves or leaves timestamped changes.
-**GATUpsell3(WV-06):PAUSED-BY-DAN:2026-11-20:Claude,M2.** R1 page http://127.0.0.1:9879/ waits for Dan; nothing running, no slot or priority. Resume only when Dan says. `/Volumes/Extreme/_edit_work/WV-06/RESUME.md`.
 
 **GAT-ad-scripts:DAN-CONFIRMING-S13/S21:2026-11-12:Claude.**19-final-in-Doc;L18-not-set-up;quiz-must-return-plan-before-quiz-ads-run.
 
