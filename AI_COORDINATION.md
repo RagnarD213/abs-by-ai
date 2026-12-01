@@ -10,7 +10,7 @@
 
 # Abs By AI — Coordination / Status Board
 
-Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Docs/BOARD_REFERENCE.md`. Dan's open decisions: `Docs/DAN_DECISIONS.md`.
+History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Docs/BOARD_REFERENCE.md`. Dan's open decisions: `Docs/DAN_DECISIONS.md`.
 
 | what | where it belongs |
 |---|---|
@@ -35,15 +35,19 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 # ACTIVE
 
-**RA-30:WAITING:2026-11-30:Codex.** C1906 narration verified. Waiting for an edit slot to build the two-kitchen opening.
+**SL-22:IN-PROGRESS:2026-12-01:Antigravity:M2.**
 
-**RA-29:IN-PROGRESS:2026-11-30:Codex:M6.** C1906 narration verified. Building the matching Great Again T S02 kitchen opening previews.
+**SL-23:PAUSED:2026-12-01:Antigravity:M6.**
 
-**[RA-28:REVIEW:2026-11-30:Codex:M2](http://127.0.0.1:10072/).**
+**[DS-45:REVIEW:2026-12-01:Antigravity:M2](http://127.0.0.1:9987/).** R1 scripted (54.9 s) + off-the-cuff (73.4 s) delivered, SHIP-verified; pick pending.
+
+**[RA-30:REVIEW:2026-12-01:Codex:M2](http://127.0.0.1:10140/).** Kitchen choice pending.
+
+**RA-29:REVIEW:2026-12-01:Codex:M2.**
 
 **DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Sat Feb 6, 2027 9 AM CT on all 4 platforms (FB 7810681, IG 7810682, TT 7810683, YT 7810684); X5 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article checks; delete after release. `Docs/DS29_SETUP_RECEIPT_20261130.md`.
 
-**RA-18:ACTIVE:2026-11-30:Codex.** First reveal approved. Finishing the scripted graphics and covered-dish teasers on M2.
+**RA-18:REVIEW:2026-12-01:Codex.** [Review corrected hand layering and five narrated cutaway choices](http://127.0.0.1:10066/). M2 owns the edit. Dan approved all other graphics.
 
 **RA-17:REVIEW:2026-12-01:Codex:M2.** [Full 4:39 landscape review](http://127.0.0.1:10057/full-review.html). Independent visual review complete. Dan has approved the component cuts and received the full assembly.
 
@@ -60,7 +64,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
 
-**CLIPLIB-V2:BLOCKED:2026-11-30:Codex:M2.** All 20 frame selections recorded under Dan’s delegation. First new V2-07 take failed with Flow unusual-activity security notice; stopped without retry and requested manual browser takeover. No new video output. 356/5,000 credits conservatively counted; 10-credit refund promised, unverified. Prior 38 files archived; 13 scenes have 14 checked candidates. Seven motions and final keeper filing remain. Dan must check Flow manually and return control.
+**CLIPLIB-V2:BLOCKED:2026-12-01:Codex:M2.** M2 admitted the batch; Chrome access became unavailable again. Manual takeover requested. Retry unsubmitted and uncharged; slot released. Dan must bring Flow forward on M6 and return control. All 20 frame choices saved; slower 16–40 second pauses and 5,000-credit cap retained. 356 credits conservatively counted. All 38 existing sources verified locally/master register; seven motions and keeper filing remain. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
 
 **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
@@ -99,7 +103,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **GAT-upsells:DAN-EDITING-WINNERS:2026-11-11:Claude:Doc-1lOl-CdLLIkvMQmECAmHz2WmrHfbpDOzxMuKlTMtXRcc;copy-edit-after;factcheck:Docs/GAT_UPSELL_SCRIPTS_FACTCHECK_20261111.md.**
 
-**SPA-Ads:SYNC-24H:2026-11-30:Gemini.** `Unreliable Claims` cleared + `sixpackabs.com` confirmed clean by support (`1a22bcc03597d998`); Ad `831186217897` edited/saved on Ads page; reply `1a22d1e547b49fd6` sent; `24453238073` PAUSED; `7cb936ac` push-pending. Recheck Dec 1: `Docs/SIXPACKABS_ADS_REMEDIATION_20261129.md`.
+**SPA-Ads:ESCALATE:2026-12-01:Gemini.** Post-24h resubmit on `831186217897` (`13:52 CST`) still hits `Compromised Site` (`Google Investigation` / closed appeal `62313222`; `Unreliable Claims` + `parklogic.com/` gone). Opus reply to Sujit ready for Dan's approval: `Docs/SIXPACKABS_ADS_REMEDIATION_20261129.md`.
 
 
 
