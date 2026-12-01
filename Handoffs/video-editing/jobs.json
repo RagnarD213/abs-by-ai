@@ -5411,17 +5411,17 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L02 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-18-great-again-t-l02-3-healthy-foods-that-are-killing-your-test.md`: cut \"Great Again T L02: 3 \"Healthy\" Foods That Are Killing Your Testosterone\" from the 11/13 green-screen shoot, rolls C1913 + C1905. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
    "state": "draft_review",
-   "note": "R6 opening and graphics ready. The filmed hands indicate covered dishes 2 and 3 through the final Watch Now. Full narration is 2:48. Waiting for graphics approval before the full render.",
+   "note": "R7 corrected. Dan is centered behind plate 2 throughout the numbered-counter teaser. The other graphics have been accepted.",
    "order": 238,
-   "updated": "2026-11-30",
+   "updated": "2026-12-01",
    "by": "Codex",
-   "rev": 14,
+   "rev": 16,
    "syncedRev": 2,
    "editor": "Codex",
    "needs": "",
-   "review_ready_at": 1796097158.569911,
-   "review_question": "Approve the graphics in context for the full 2:48 edit?",
-   "review_url": "http://127.0.0.1:10064/"
+   "review_ready_at": 1796148145.246328,
+   "review_question": "Does the revised teaser keep you behind plate 2 throughout?",
+   "review_url": "http://127.0.0.1:10065/"
   },
   {
    "id": "RA-19",
