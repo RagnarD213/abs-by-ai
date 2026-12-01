@@ -5411,17 +5411,17 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L02 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-18-great-again-t-l02-3-healthy-foods-that-are-killing-your-test.md`: cut \"Great Again T L02: 3 \"Healthy\" Foods That Are Killing Your Testosterone\" from the 11/13 green-screen shoot, rolls C1913 + C1905. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
    "state": "draft_review",
-   "note": "R4. Right hand reaches left to dish 1. PROTEIN faces the camera on a wrapped bar leaning against the shaker, checked at 320 and 390 pixels wide. Frame and independent reviews passed. Awaiting Dan before motion.",
+   "note": "R5 review: 11.8 seconds of narrated footage. The filmed right-hand reach leads into the continuous lift from dish 1. PROTEIN reads on the bar against the shaker. Full 2:50 ad awaits motion approval.",
    "order": 238,
    "updated": "2026-11-30",
    "by": "Codex",
-   "rev": 10,
+   "rev": 12,
    "syncedRev": 2,
    "editor": "Codex",
    "needs": "",
-   "review_ready_at": 1796083002.327869,
-   "review_question": "Approve the revised grip and phone-readable bar for the continuous lift?",
-   "review_url": "http://127.0.0.1:10062/"
+   "review_ready_at": 1796087921.670389,
+   "review_question": "Approve the reach and cloth lift at 0:02–0:08 for the full ad?",
+   "review_url": "http://127.0.0.1:10063/"
   },
   {
    "id": "RA-19",

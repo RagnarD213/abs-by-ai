@@ -41,7 +41,7 @@ Board. History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Fact
 
 **DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Sat Feb 6, 2027 9 AM CT on all 4 platforms (FB 7810681, IG 7810682, TT 7810683, YT 7810684); X5 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article checks; delete after release. `Docs/DS29_SETUP_RECEIPT_20261130.md`.
 
-**RA-18:REVIEW:2026-11-30:Codex.** [Right-hand reveal](http://127.0.0.1:10062/).
+**RA-18:REVIEW:2026-11-30:Codex.** [Narrated cloth lift](http://127.0.0.1:10063/).
 
 **RA-17:REVIEW:2026-11-30:Codex:M2.** [Audio](http://127.0.0.1:10057/h3-audio.html)
 
