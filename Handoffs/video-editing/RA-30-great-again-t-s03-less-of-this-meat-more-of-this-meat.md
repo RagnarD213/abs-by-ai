@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S03 AD R1`.
 
 # RA-30: Great Again T S03: Less Of This Meat, More Of This Meat
 
-**First review in preparation.** The C1906 narration is verified. Waiting for an edit slot to render the two kitchen openings.
+**[Opening comparison ready for review](http://127.0.0.1:10140/), December 1, 2026.** White kitchen on the left, wood kitchen on the right. The longer cut awaits Dan’s first-review picks.
 
 ## Read first
 
@@ -45,6 +45,12 @@ One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later 
 | Study and zinc comparison | 401.72–415.78 s | Use the clean study pickup and continuous sirloin comparison. |
 | Food swap | 419.00–428.66 s | Use the second “Now” and the first complete permission line. Check the retake at 429.80 s for delivery and the join. |
 | Free video and closing invitation | 458.22–465.64 s | Start with the last complete pickup. Compare its downward point with the previous pickup near 450.32 s. |
+
+## Opening review receipt
+
+The two 1080×1920 views use 157 matching camera frames starting at C1906 frame 10376. They share the approved house key, grade, captions, food overlay and encoded narration. The food reveals land at 2.20 and 4.22 seconds. The overlay clears the presenter’s face and hair throughout. The page includes three colour treatments and four level-matched voice options. White, Matched and Full are recommended.
+
+Benchmarked against the approved S01 master from the same roll. The independent audit cleared the preview. All served files match the checked versions, and the M6 browser verified muted playback and seeking before leaving the page paused with sound ready. Voice was checked by decoding and measurement. The M2 has the recipe and receipts under `/Users/danielrose/Projects/_edit_work/RA-30/r1`.
 
 ## Starter prompts
 
