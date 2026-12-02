@@ -5677,17 +5677,17 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T short ad). Name this chat \"GAT S03 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-30-great-again-t-s03-less-of-this-meat-more-of-this-meat.md`: cut \"Great Again T S03: Less Of This Meat, More Of This Meat\" from the 11/13 green-screen shoot, rolls C1906. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
    "state": "draft_review",
-   "note": "Checked 5.24-second, side-by-side kitchen opening on the M2. White, Matched colour and Full voice recommended. Awaiting first-review picks before the longer cut.",
+   "note": "Opening approved. 41.3-second Full voice dialogue and the three body graphics are verified and awaiting approval before the full video render.",
    "order": 250,
    "updated": "2026-12-01",
    "by": "Codex",
-   "rev": 4,
+   "rev": 6,
    "syncedRev": 2,
    "editor": "Codex",
    "needs": "",
-   "review_ready_at": 1796143543.912719,
-   "review_question": "Choose White or Wood. Matched colour and Full voice are recommended. Flag any opening graphic changes.",
-   "review_url": "http://127.0.0.1:10140/"
+   "review_ready_at": 1796172458.62868,
+   "review_question": "Approve the zinc study card, steak-versus-chicken comparison and closing arrows, or send changes.",
+   "review_url": "http://127.0.0.1:10141/"
   },
   {
    "id": "RA-31",
