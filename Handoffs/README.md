@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Great Again T L02 paid ad setup](handoff-20261202-ra18-gat-l02-ad-setup.md), 2026-12-02. **OPEN.** Dan approved R13 and assigned setup to Codex Sol High. First decision is the blind thumbnail pick.
+
 - [All American Greens Upsell 1: Blind Copy Contest (Neon vs. Claude Opus CLI)](handoff-20261202-aag-upsell-1-copy-contest.md), 2026-12-02. **OPEN: Dan starts a new Antigravity session on Gemini 4 Neon (High).** Runs a 2-writer blind section-by-section `/copy-contest` from the locked 11-section outline ($177/$199/$299 pricing, inclusive 30-60 / 5-10% female wording): Neon writes natively first, then calls `/Users/danrrose/.local/bin/claude` (Opus High on Dan's Claude subscription) blind; serves side-by-side blind review page; stitches winners into one Google Doc and reveals attribution before copy polish.
 
 - [I Crashed My Tesla LFC Setup](handoff-20261202-ro39-tesla-lfc-setup.md), 2026-12-02. **SCHEDULED (post-release checks only).** Dan approved R2 thumbnail X1; all 4 organic Blotato schedules verified (YouTube `7919637` Fri Dec 18 9 AM CT; FB `7919631` / IG `7919634` / TikTok `7919635` Sat Dec 19 noon CT; queue 197/200). Receipt: `Docs/RO39_SETUP_RECEIPT_20261202.md`. Remaining after Dec 18 release: verify YouTube public before Dec 19 socials, public cover tiles, English SRT, native tags, pinned comment, and article auto-publish.

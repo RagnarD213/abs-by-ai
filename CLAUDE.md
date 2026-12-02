@@ -1,3 +1,7 @@
+## Past-channel credibility
+
+When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
+
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 
 Standing rule for Claude, Codex and Antigravity across all video editing skills (dedicated Shorts, Shorts from long-form, short ad cutdowns, long-form, ads, website videos, and VSLs). Whenever proposing spoken-line cuts or trims, always paste the **full continuous word-for-word transcript** with **strikethrough** (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages) directly on the exact words/sentences proposed for removal, never just timestamp lists or isolated bullets. Include concise runtime math right below the transcript. Full rule: AGENTS.md and `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `proposed-cuts-full-transcript-strikethrough`.

@@ -1,3 +1,16 @@
+## SixPackAbs.com channel credibility
+
+When the script establishes Dan’s history with Six Pack Abs, Six Pack Shortcuts or SixPackAbs.com, use two real desktop recordings of the original YouTube watch pages. Dan approved this treatment in Great Again T L02 R13 on December 2, 2026.
+
+1. Open on a talking video. Choose a continuous moment where Dan is speaking and his face and gestures hold attention. Use the solo interview angle with Mike Chang out of frame.
+2. Cut to an exercise video. Choose a moving shot where Dan is shirtless, his abs are clearly visible and he is the focus throughout. The approved example shows him doing the three-minute ab workout.
+
+In both shots, keep the actual video playing with its title, channel name, subscriber count and that video’s own view count legible beneath it. Keep these elements together in their original page layout. Use the numbers YouTube displays in the recording. Reconstructed pages, retyped counters and isolated badges undermine the proof. A restrained screen-recording zoom is fine. Check the opening, movement and landing at phone size: Dan, the action and both counts must stay visible, clear of the ad captions.
+
+The two-shot sequence is the default for a channel-credibility beat across ads, VSLs, long-form and shorter edits. If a specific script or format gives a strong reason to depart, choose the source that supports that line and record the reason in the edit notes. A reference to one particular workout can use that workout.
+
+Approved reference: **Great Again T L02 R13, 0:16.38–0:23.36**, in the final RA-18 delivery folder. The M2 capture manifests and native frames are in `/Volumes/Extreme/_edit_work/RA-18/r13/sources/{diet-readable,workout-readable}/`. R13 uses the interview around source 0:42 and the workout around 1:02. Reuse the clean captures for new edits and add their own captions. [Diet interview](https://www.youtube.com/watch?v=FLszsAvvg7c&t=42s) · [Three-minute ab workout](https://www.youtube.com/watch?v=GJHDRlepMTM&t=62s)
+
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 
 Dan, reviewing proposed cuts to trim an off-the-cuff Short under 66 s / 60 s (`DS-45` R1 to R2): *"This is hard for me to understand: what you're cutting. What I want is a transcript of the full off-cut video and then strike-through font on the parts you want to cut. Let's modify our video editing skills, the short form from long form, to always make this the approach and also modify this across all AIs, across Claude and Codex as well."*
@@ -1219,7 +1232,7 @@ no content-style edits of ads ("such as making 5 shorts out of an ad").
 ## Approved workout-app format, M100 excerpt and future clip placeholders (Dan, 2026-09-28)
 
 - **Workout-functionality demonstrations:** WV-01 round8's upright phone, exercise list, visible tap, then natural-speed landscape exercise video above its description is the approved impressive presentation format. Reference: `/Volumes/Extreme/_edit_work/wv01-edit/round8/graphics/early-app-flow.mp4`, reviewed at about0:30. Preserve phone shell, side presenter, readable UI and intact exercise action. Its documented review composition is not a live interaction recording. For WV-01, replace leg press with an at-home, minimal-equipment exercise, preferably toe touches or another ab exercise; bodyweight squat is the fallback.
-- **Old-channel exercise proof:** Dan approved the exact M100 original4:48-4:55 excerpt in WV-01 round8 for future exercise / Six Pack Shortcuts references outside diet context. Reuse `/Volumes/Extreme/_edit_work/wv01-edit/round8/graphics/m100-288-295.mp4`; full source `/Volumes/Extreme/_edit_work/wv01-edit/round7/assets/m100-complete.mp4`, original source288-295seconds, full YouTube-page treatment. This specific selection supersedes the older solo-Dan-only selection rule for this excerpt. Keep diet footage for diet references.
+- The approved WV-01 M100 excerpt (source 4:48–4:55) remains available when the script specifically references M100s. For general channel history, use [the two-shot credibility standard](#sixpackabscom-channel-credibility).
 - **Future contextual previews:** When planned AI motion is not ready, show labelled START/END-frame placeholders at its intended location within the opening/context review so Dan can judge the scene with surrounding speech. This is a preview convention, not a finished clip or authorization for a complete placeholder film. Dan explicitly exempts WV-01 and its next round: do not retrofit placeholders into this video. Approved actual motion can still be inserted normally.
 
 ## Lock the graphic style before editing; AI clip frames first; AI openers (Dan, 2026-09-27)
@@ -1388,7 +1401,7 @@ something that we can publish."* Every point below is a standing rule for every 
 
 ## Reusing Dan's previously produced videos (Dan, 2026-09-17)
 
-- **Old-channel proof: Dan is the main speaker, inside the full YouTube page.** Always select a native close-up of Dan talking, not a two-person shot where Mike Chang speaks and Dan looks like a sidekick. Keep the video playing inside the full screen capture with channel name, subscribers and views legible; never crop away the page. Use the diet clip for diet references and the M100s clip for exercise/SixPackAbs.com references. Dan reaffirmed this after rejecting Ad14 R3 at 0:24 (2026-09-17).
+- For past-channel proof, follow [SixPackAbs.com channel credibility](#sixpackabscom-channel-credibility).
 - **Use the finished edited export, never the raw camera source.** When an edit borrows footage from any of Dan's previously produced videos, source it from the final edited/color-corrected master. Never use raw, ungraded or unfinished footage merely because it is higher resolution or easier to locate. If the finished export cannot be found, keep the scene unresolved while searching rather than silently substituting raw footage.
 
 

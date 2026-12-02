@@ -62,7 +62,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Feb6 9AM CT (all4, X5, uploaded). `Docs/DS29_SETUP_RECEIPT_20261130.md`.
 
-**RA-18:REVIEW:2026-12-01:Codex.** [Full 2:48 ad rendered on M2, ready for Dan’s review](http://127.0.0.1:10067/). Includes the approved scoop, waist measurement and standing curl.
 
 **RA-17:REVIEW:2026-12-01:Codex:M2.** [Full 4:39 landscape review](http://127.0.0.1:10057/full-review.html). Independent visual review complete. Dan has approved the component cuts and received the full assembly.
 

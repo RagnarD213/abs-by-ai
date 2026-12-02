@@ -1,3 +1,7 @@
+## Past-channel credibility
+
+When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
+
 # Antigravity Persistent Memory & Improvement Loop (Abs By AI)
 
 This file wires Google Antigravity into the **single shared brain** already used by Claude Code and Codex for the Abs By AI workspace. Do not create separate memory silos (no separate Obsidian vault or disconnected notes).

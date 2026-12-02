@@ -9,6 +9,8 @@ description: >
   "/make-ad". Also use when reviewing or revising a previously produced ad.
 ---
 
+When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
+
 ## Edit slot first (Dan, 2026-10-21)
 
 At most 5 edits do production at once. Before this edit's first production step (render-queue job, AI generation,

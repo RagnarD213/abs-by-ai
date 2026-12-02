@@ -1,3 +1,7 @@
+## Past-channel credibility
+
+When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
+
 ## Copy edit: minimal tracked diffs across all AIs (Dan, 2026-12-02)
 
 Standing rule for Claude, Codex and Antigravity whenever putting Track Changes (Suggesting mode) edits into any Google Doc (`/copy-edit`). Always trim every tracked suggestion to the **minimal differing word span** (plus only the shortest anchor needed to match `1 of 1`). Never strike out two or three whole sentences when only one or two words inside changed; split distant small edits in one paragraph into separate minimal suggestions so Dan can spot the exact change at a glance. On VSLs, never slip a hedge (`"you can"` instead of `"you'll"`), keep section-closing trust anchors (e.g., USA/GMP), and use minimal edits on multi-sentence empathy/story blocks Dan typed himself. Full v6 calibration: `.claude/skills/copy-edit/SKILL.md`. Memory: `copy-polish-direct-edits`.

@@ -1,5 +1,7 @@
 AD (Great Again T long ad). Task name: `GAT L02 AD R1`.
 
+**Finalized December 2, 2026.** Dan approved R13. [Approved master](<../../Codex Ad Videos/Great Again T L02 - 3 Healthy Foods - RA-18/Great Again T L02 - 3 Healthy Foods - R13.mp4>) · [Codex Sol setup handoff](../handoff-20261202-ra18-gat-l02-ad-setup.md).
+
 # RA-18: Great Again T L02: 3 "Healthy" Foods That Are Killing Your Testosterone
 
 **Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
