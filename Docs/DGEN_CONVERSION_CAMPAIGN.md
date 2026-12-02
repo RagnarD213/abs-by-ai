@@ -916,3 +916,7 @@ Ad group `202084443740` "RA-12 The First Step To Getting Abs", ENABLED, $40 targ
 ## 2026-10-22: RA-09 Do You Think AI Is Changing The World added to trial campaign
 
 Ad group `200913806626` "RA-09 Do You Think AI Is Changing The World", ENABLED, $40 target CPA (checked live against RA-14 `199824307366`), Audience `359952376` (from `206348100928`), US + CA, English. Video asset `432303543749` (YouTube `RToVv-Xgfj8`). Ad `829196685786` "RA-09 Do You Think AI Is Changing The World | Claude R1 9:16 | vsl", ENABLED, REVIEW_IN_PROGRESS, final URL `https://absbyai.com/start?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-trial-ra09&utm_content=claude-9x16-vsl` (HTTP 200, same domain and page as every ad in the campaign). Headlines: AI Is Changing The World; Use AI As Your Abs Coach; How AI Got Me Abs; How I Got Abs At 40; AI Coaching For Your Workouts. Long headlines and descriptions in `scripts/ads/api/dgen-ads/ra09.json`. validateOnly passed before apply. Budget `15911255930` $30/day before and after, now shared by one more ad group; campaign status untouched. Policy 10-22: nothing in the campaign disapproved or limited; RA-09 in review. Recheck 10-23.
+
+## 2026-12-02 · Great Again T L01 awaiting campaign placement
+
+[RA-17 landscape ad](https://youtu.be/Au-OZ0cgJrw) is uploaded Unlisted. Google Ads validated the proposed placement without creating a campaign or submitting the ad for policy review. Account and budget are pending for the separate Great Again T acquisition campaign. [Ad draft](../scripts/ads/api/dgen-ads/ra17-gat-l01.json)

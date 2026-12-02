@@ -23,6 +23,7 @@ Replaces `Handoffs/handoff-20260913-ad-variants-master-queue.md` (jobs J1–J18)
 
 | job | the decision |
 |---|---|
+| RA-17 GAT L01 | [Unlisted HD upload with approved revised X2](https://youtu.be/Au-OZ0cgJrw). Choose the Great Again T campaign account and daily budget for paid placement. |
 | AS-01 | A square for **Zeeshan's** Ad 1, when Muhammad's Ad 1 square is already live. Still wanted? |
 
 ---

@@ -2,6 +2,11 @@ AD (Great Again T long ad). Task name: `GAT L01 AD R1`.
 
 # RA-17: Great Again T L01: Eat More Of This, Less Of This
 
+## Paid ad setup
+
+Dan approved R13 and revised X2. The [4:39 unlisted YouTube upload](https://youtu.be/Au-OZ0cgJrw) is processed in HD and serves the approved thumbnail. Paid placement awaits the Great Again T campaign account and budget. [Setup receipt](../../Docs/RA17_GAT_L01_AD_SETUP_RECEIPT_20261202.md).
+
+
 **Full 4:39 cut delivered for review, December 1.** [Watch the complete landscape ad](http://127.0.0.1:10057/full-review.html). Dan approved the H3 opening, its corrected audio, and the body graphics. R7 uses those decisions throughout the full film. Two camera crops cover three source-take changes in the study and quiz. The actual review panel showed moving pictures in the hook and original archival footage, and the closing call to action after seeking. It was returned to 0:00 paused with sound ready.
 
 The voice matches the approved full narration exactly. All 8,360 frames were decoded. The independent reviewer checked all 38 boundaries and 88 review images with zero open visual defects. The automated checks still flag the approved wide framing, the scripted cooking comparison and five caption changes that independent word timing puts within 0.02 seconds of the voice. The original scores and written review are saved with the cut. The M2 working folder is `~/Projects/_edit_work/RA-17/full7`. The Mac review copy is `Videos to Review/GAT L01 AD R7 - Full Cut.mp4`. The full assembly awaits Dan’s own review.

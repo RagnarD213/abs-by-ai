@@ -188,3 +188,11 @@ The exact approved R16 9:16 master (`1,216,518,441` bytes, SHA-256 `e058f3f2158b
 | WV-03 Great Again T \| Daniel Rose | Codex R16 (1.0×) | 9:16 | 23:44 | https://youtu.be/WRg1qdaf3UA | yes, R16 approved 11-30 (inherited audio tone finding carried forward) | Clean 9:16 fallback poster (`WV-03 \| 9x16 \| Fallback Poster FINAL.jpg`, `EAT MORE OF THESE / LESS OF THOSE / TO NATURALLY BOOST YOUR T`, installed and served maxres read back 11-30) |
 
 Receipt: `Docs/WV03_VSL_SETUP_RECEIPT_20261130.md`. No organic publishing.
+
+## 2026-12-02 · RA-17 Great Again T L01
+
+| Ad | Version | Aspect | Length | YouTube | Thumbnail |
+|---|---|---|---|---|---|
+| Eat More of This, Less of This | Approved R13 | 16:9 | 4:39 | [Unlisted HD](https://youtu.be/Au-OZ0cgJrw) | Approved revised X2, installed and verified |
+
+[Setup receipt](RA17_GAT_L01_AD_SETUP_RECEIPT_20261202.md)
