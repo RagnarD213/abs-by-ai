@@ -5680,18 +5680,16 @@
    "claude": "AD (Great Again T short ad). Name this chat \"GAT S03 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-30-great-again-t-s03-less-of-this-meat-more-of-this-meat.md`: cut \"Great Again T S03: Less Of This Meat, More Of This Meat\" from the 11/13 green-screen shoot, rolls C1906. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T short ad). Name this chat \"GAT S03 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-30-great-again-t-s03-less-of-this-meat-more-of-this-meat.md`: cut \"Great Again T S03: Less Of This Meat, More Of This Meat\" from the 11/13 green-screen shoot, rolls C1906. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "delivered",
-   "note": "Full 41.31-second 1080x1920 R1 delivered for Dan's approval. White kitchen, Matched colour, Full voice and all approved graphics. Exact export independently audited and passed delivery checks. Review page verified paused and sound-ready.",
+   "state": "finalized",
+   "note": "Dan approved the exact R1 on December 2, 2026: Looks good. Finalize the S03 cut and mark it approved in the Edit Queue. Exact 41.31-second 1080x1920 master filed. Paid-ad setup continuing in this chat.",
    "order": 250,
    "updated": "2026-12-02",
    "by": "Codex",
-   "rev": 8,
+   "rev": 9,
    "syncedRev": 2,
    "editor": "Codex",
    "needs": "",
-   "review_ready_at": 1796241915.667797,
-   "review_question": "Approve the full 41-second S03 cut or send timestamped changes. Check the zinc comparison and final pointing gesture.",
-   "review_url": "http://127.0.0.1:10142/"
+   "completed_at": 1796242224.6298869
   },
   {
    "id": "RA-31",

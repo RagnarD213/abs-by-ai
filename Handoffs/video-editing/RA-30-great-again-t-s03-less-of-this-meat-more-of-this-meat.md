@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S03 AD R1`.
 
 # RA-30: Great Again T S03: Less Of This Meat, More Of This Meat
 
-**[Full R1 review](http://127.0.0.1:10142/), December 2, 2026.** The 41.31-second, 1080×1920 cut is delivered for Dan’s approval. The white kitchen, Matched colour, Full voice and approved food, study, comparison and closing arrow graphics are in the review copy. [Opening comparison](http://127.0.0.1:10140/), [body graphics review](http://127.0.0.1:10141/).
+**[Full R1 review](http://127.0.0.1:10142/), December 2, 2026.** Dan approved the 41.31-second, 1080×1920 cut on December 2, 2026. The exact master is finalized in the Edit Queue. The white kitchen, Matched colour, Full voice and approved food, study, comparison and closing arrow graphics are in the review copy. [Opening comparison](http://127.0.0.1:10140/), [body graphics review](http://127.0.0.1:10141/).
 
 ## Read first
 
@@ -67,6 +67,12 @@ Dan approved the body graphics on December 2. The final cut uses five C1906 segm
 - The exact film passed the delivery checks and an independent picture audit. The review covered 24 watch images, all 11 boundaries and 30 compliance frames. The 24 caption phrases cleared the graphics by at least 36 pixels and the audio checks detected no click at any of the four joins.
 - The selected Full voice matches the audition mix sample for sample. It measured −14.3 LUFS and −1.9 dBTP. The generic comparison kept two flags for room decay (88 ms against an 80 ms target) and spectral variation (0.080 against approximately 0.079). The exact-mix check passed. Audio checks were silent. The review page includes the voice comparison.
 - The exact review file SHA-256 is `85211ebc5b8144487bcb8603c730438f935279548016c4bd91e9100d7e2812ed`. The mirrored review was checked on Dan’s Mac. Both players were left paused with sound ready. The build and verification files are on the M2 under `/Volumes/Extreme/_edit_work/RA-30/r1/full`.
+
+## Paid ad setup
+
+Dan asked Codex to set up S03 in this chat. The approved master and captions were filed under `Codex Ad Videos/Less Of This Meat, More Of This Meat - RA-30` and verified byte for byte against the private Drive backup. [Private approved master](https://drive.google.com/file/d/1E8uMCVu1CC3nQL-FD_9m7XYpdyZPhxMg/view)
+
+The YouTube description and ad copy are drafted. The tracked Great Again T destination loads over HTTPS and preserves its ad tracking values. The live account has no Great Again T Demand Gen campaign. The blind thumbnail choices come before the unlisted YouTube upload.
 
 ## Starter prompts
 
