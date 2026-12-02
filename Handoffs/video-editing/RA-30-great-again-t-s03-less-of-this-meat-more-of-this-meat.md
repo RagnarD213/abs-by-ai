@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S03 AD R1`.
 
 # RA-30: Great Again T S03: Less Of This Meat, More Of This Meat
 
-**[Body graphics review](http://127.0.0.1:10141/), December 1, 2026.** Dan approved the white kitchen, Matched colour, Full voice and the existing opening food graphics. The 41.3-second dialogue and remaining graphic proofs are ready for the next approval. [Opening comparison](http://127.0.0.1:10140/)
+**Graphics approved December 2, 2026.** Dan approved all body graphics and asked to proceed with the full edit. Keep the previously approved white kitchen, Matched colour, Full voice and opening food graphics. The full cut is queued for the next M2 edit slot. [Body graphics review](http://127.0.0.1:10141/), [opening comparison](http://127.0.0.1:10140/).
 
 ## Read first
 
