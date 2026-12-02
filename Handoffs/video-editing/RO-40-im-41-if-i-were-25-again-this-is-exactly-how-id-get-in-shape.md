@@ -59,6 +59,14 @@ I checked the archived excerpts and sampled 13 videos in the early-channel speak
 
 I compared 38 current catalog clips, including presses, curls, lat spread, posing, vacuums and outdoor workouts. Use B0449, the real seated poolside dumbbell press from C1675, for the current half. The front-facing press keeps his abs and shoulders visible during the rep. B0429, hands on hips, and B0450, lateral raises, are alternatives. For the two teaching cards use separate real stock sources B0087 (slight definition) and B0089 (deep definition). Crop to the individual torsos, match their scale and keep the labels visible on a phone.
 
+## Round 2 delivered for approval
+
+[Revised opening and four chapter previews](http://127.0.0.1:10241/). Dan approved Balanced color and Voice C fitted with bass lift in R1. R2 awaits Dan’s review. The 62.03-second opening uses the shirtless three-minute Six Pack Shortcuts workout and B0449, the real seated shoulder press. The five-habit board returns at each section. At 0:27 the two torso cards sit behind Dan. The before and after stills each read “Real Photo of Me” and are separated by 3.57 seconds of moving presenter.
+
+The proposed food scene spans 0:43.28–0:51.25. Start and end frames were made with a young-Dan reference in Flow and reframed using the Codex subscription. The preview holds them under the actual narration. Dan must approve them before animation, then review the motion before the full render. No AI video was generated this round. No full-length master was rendered or published.
+
+The opening and four 1080p chapter clips passed independent inspection. The opening WATCH logged 37 images, 17 boundaries and zero open defects. Voice matched C. The scale, toes and readout remain clear of the disclosure in the fifth preview. Browser playback and seeking were checked silently on the M6, both players were left paused and sound-ready, and the owner notification was sent. Opening SHA-256 is `e1d65afc59505245f428002bfb6e1f91b5d69176fe22214c7c8311edb6e6f8c1`. The matching MP4 and SRT were placed in Videos to Review. M2 work and QA are in `/Volumes/Extreme/_edit_work/RO-40/r2`.
+
 ## Starter prompts
 
 **Claude: Opus 5.5, high effort.**

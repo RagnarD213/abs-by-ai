@@ -35,7 +35,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**RO-40:ACTIVE:2026-12-02:Codex:M2.** Dan chose Balanced and Voice C. Opening revisions queued on M2 after [R1](http://127.0.0.1:10240/). New eating-scene frames await production and Dan’s approval before motion.
+**RO-40:REVIEW:2026-12-02:Codex:M2.** [Round 2](http://127.0.0.1:10241/). 62-second opening and four narrated habit reveals checked. Balanced and Voice C approved. Awaiting revised graphics and start/end frames before animation and full render.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 
