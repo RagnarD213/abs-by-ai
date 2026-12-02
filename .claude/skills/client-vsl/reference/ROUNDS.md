@@ -144,6 +144,17 @@ for timestamped revisions from the captioned version, the number of included rev
   builder asserts it).
 
 ## Client messages
+
+Read [client-message](../../client-message/SKILL.md) before drafting. Lead with verified completed scope, identify remaining corrections and explain why sharing this draft now keeps client review moving. The dedicated skill owns message wording and timing; the date guidance below applies when a delivery commitment is appropriate and authorized, not to every access-only reply.
+
+## Mandatory client file-access check (Dan, 2026-12-02)
+
+Before finalizing ANY client/prospect message containing Drive links, or a review page/document that links to Drive files, ALWAYS verify BOTH: (1) the intended recipient's verified email has access, and (2) every client-facing file and delivery folder is set to **Anyone with the link, Viewer**. Public means link access; search indexing is not required. Check every linked video, document, subtitle, attachment and nested delivery file, including links reached through the review page. A shared folder alone, an upload success, an old receipt or access while signed in as the owner is not proof.
+
+Read current Drive permissions, fix missing access within the user's authorization, then read permissions back for the exact folder and every delivered file. Open the exact links without authentication and verify the expected file/page is accessible, with no sign-in or request-access barrier; use a bounded unauthenticated file request when preview processing prevents playback. Save a dated receipt in the private client job folder with file IDs/URLs, recipient, both permission checks and the logged-out result. Keep client addresses and file IDs out of public skills and memory.
+
+Repeat immediately before sending or handing Dan a paste-ready delivery message, and after any upload, replacement, move or new file. Never say access is fixed, files are shared or a message is ready until verification passes. If blocked, name the exact inaccessible item and required action. Do not broaden sharing to internal notes, unrelated client data or archives. This check does not authorize sending a message; Dan's existing send-approval rule still applies. If sharing has not already been authorized, prepare the exact file list and obtain that authorization before changing permissions.
+
 Learned from Dan's edits to a feedback reply (2026-11-27):
 - Answer the client's own greeting by name ("Thanks <name>! Hope you had a great Thanksgiving too."). Thanking them
   for a greeting is fine. Never invent a fact about Dan's day or holiday to fill the line.
