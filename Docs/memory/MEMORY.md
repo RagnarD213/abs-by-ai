@@ -111,6 +111,8 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Headlines](ad-copy-headline-voice.md): person + outcome
 - [Ad claims](ad-copy-no-unbelievable-claims.md): believable only
 - [VSL scripts from Dan's outline](vsl-scripts-from-dans-outline.md): 11-09: Dan rejected AI-outlined VSL scripts as awful; script only from his outline, his/V Shred voice; intro = proven idea + original attention idea
+- [Copy contest VSL workflow](copy-contest-vsl-workflow.md): 12-01: `/copy-contest` new VSL method; Dan writes outline + ~1m intro verbatim; Fable/Opus/Neon/Astra compete blind per section on review page; auto-stitch into unified VSL
+- [All American Greens VSL lessons](all-american-greens-vsl-contest-lessons.md): 12-01: Neon won ~70% of AI words; Fable won mid-script punch (1,000% BPA, zero jargon, specific kitchen hassle, 58w taste open); Opus won fast reveal + chlorella
 - [Model proven funnels exactly](model-proven-funnels-exactly.md): 11-08: copy what winners actually do (check transcript); no 'improvements' from general judgment
 ## More by topic (open the hub, then the entry)
 - [Workflow](hub-workflow.md): Standing process rules, many also in AGENTS.md: batch approval, downloads, handoffs, dashboard pause, task chips, planning
@@ -133,6 +135,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Notify when video ready for review](notify-when-video-ready-for-review.md): 11-29: always notify Dan in chat + M6 desktop alert (`notify_review.py`, auto-fired by `queue.py` and `editcap.py`) whenever a video is ready for review
 - [Benchmark vs Claude/Codex before review](benchmark-against-claude-codex-before-review.md): 11-29: benchmark every video (colour, voice, B-roll, framing, graphics) against approved Claude/Codex masters and fix any gap before showing Dan
 - [Claude schedules stopped](claude-scheduled-tasks-stopped.md): 11-29: all moved to Gemini/Antigravity; queue top-up and other routines don't run in Claude; don't recreate
+- [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert
 - [Exercise demo length](exercise-demo-length-15s.md): 11-15: every demo targets 15 s, minimum 10 s; 1-2 reps too brief, add cues like rep pace
 - [Major decisions with Claude](claude-codex-major-decisions.md): 10-28: independent proposals, evidence-based comparison, openly revise, merge once, one implementation owner; reusable template in Docs

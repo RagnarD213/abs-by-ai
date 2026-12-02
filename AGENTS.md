@@ -1,3 +1,19 @@
+## VSL copy contests (/copy-contest) (Dan, 2026-12-01)
+
+Standing VSL workflow for Claude, Codex and Antigravity (updating the 2026-11-10 VSL script contest approach after Dan stitched All American Greens from Neon, Fable and Opus drafts). For new VSLs, use `/copy-contest`: after reviewing the research brief, Dan writes the outline and writes the opening section (roughly the first minute) verbatim. Every section after Dan's intro is broken out and written independently by four blind contestants: **Fable, Opus, Neon and Astra**. Present all four blind per section in an interactive review page (`.claude/skills/copy-contest/scripts/build_review.py` + `_shared/review_server.py`) where Dan selects the winning section or marks `"None of these - revise all"` with modification notes, then run `stitch.py` to stitch Dan's intro plus the winning sections into one unified VSL Google Doc (and generate a Round 2 brief only for unpicked sections). Obey the 2026-11-29 Google subscription rule: Claude and Codex never call `agy` or `gemini` CLI; they write Fable, Opus and Astra entries and hand Dan the self-contained Neon packet to run natively in Antigravity. Skill: `.claude/skills/copy-contest/SKILL.md`. Memories: `copy-contest-vsl-workflow`, `all-american-greens-vsl-contest-lessons`.
+
+## Product naming
+
+For product naming, use the prior contest decisions and the first-round comparison in `Docs/memory/product-naming.md`. Recommend a name from the buyer’s language and the reason to buy. Record whether the winner reached the shortlist before Dan supplied it.
+
+## Keep private plans off the personal dashboard (Dan, 2026-11-30)
+
+The Abs By AI board at `/dash` can be seen by others. Keep workouts, dates, private outings, personal companions and women's names off its cards, calendar and notes. Use private calendar information only to check availability. Leave the time open on the board or use “Unavailable” when an explicit hold is needed. See `workboard/PLANNING.md`.
+
+## First review for every new Great Again T ad (Dan, 2026-11-30)
+
+Before building the longer cut, show Dan the first few seconds of the ad side by side in the RA-20 white kitchen and the Great Again T VSL wood kitchen. Use the same opening take, timing, framing, presenter color, voice, captions and graphics in both samples so Dan can judge the background. Record his choice for that ad. Dan preferred the white kitchen for RA-20.
+
 ## The editor chooses takes (Dan, 2026-11-30)
 
 For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.
@@ -110,6 +126,10 @@ For Claude and Codex: in an empty gym, no unused weight stack, machine, cable, b
 ## Sales videos: outline first (Dan, 2026-11-06)
 
 For every new original sales video or VSL, Claude and Codex first develop a persuasive outline with Dan: the audience, hook, sales argument, proof, objections, offer and close. Show the outline and incorporate his direction before writing a full script. Build the script from the agreed outline in collaboration with Dan, using his voice and approved source material. Do not independently write a complete original sales video script first. An explicit request for a script does not waive this order unless Dan explicitly asks to skip the outline. Apply this to Great Again T and future sales videos; existing approved scripts are unaffected.
+
+## December 1, 2026 update: section contests
+
+Dan adopted `$copy-contest` after the All American Greens drafts substantially improved, especially Neon. Use `.claude/skills/copy-contest/SKILL.md` for new VSL contests: Dan writes the outline and verbatim opening after reading the research brief; Fable, Opus, Neon and Astra compete on the remaining sections; Dan picks, mixes or requests revisions; the chosen sections are assembled without a silent rewrite. This supersedes the older blanket exclusion of Codex from sales copy and the requirement that Dan write every transition/offer/close. The historical feedback below remains useful. Read the new skill's `references/contestant-learning.md` before writing an Astra entry.
 
 ## VSL scripts: from Dan's outline, in the winners' voice (Dan, 2026-11-09)
 
@@ -477,6 +497,8 @@ Full rule: read `.claude/skills/_shared/VIDEO-RULES.md`.
 - Whenever you mention a video to Dan (chat, wrap-up boxes, recommendations, handoff summaries, review pages), give its recognizable title, e.g. "Calories: The Reason You're Not Losing Weight (RO-10)". A code like RO-10, SL-15 or RA-07 may follow the title, never stand alone. Why: Dan cannot tell which video a code means.
 
 ## Video task names in the sidebar (Dan, 2026-10-16)
+
+- On creation or resume, replace any code-based sidebar title or suggested handoff title with the recognizable video title. This includes offer and script shorthand such as `GAT L04`.
 
 - Every video editing task uses `<Recognizable Video Title> <Type> R<round>`: a few words that identify the video, then its type, then `R1`, `R2`, etc. Examples: `Top 1% LFC R2`, `I'm 41 Wasted Life LFC R2`, `Stop Deadlifting SFC R1`, `Top 1% SFL R1`.
 - `LFC` means long-form content; `SFC` means dedicated short-form content; `SFL` means shorts extracted from long-form. Existing paid-ad labels remain `AD` (with existing V/S/Sh format markers where applicable). This is a sidebar naming rule, not a change to job IDs or internal content schemas.

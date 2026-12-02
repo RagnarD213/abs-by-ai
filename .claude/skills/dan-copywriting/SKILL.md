@@ -11,6 +11,10 @@ description: >
 
 # Dan Copywriting
 
+## December 1, 2026 update: section contests
+
+Dan adopted `$copy-contest` after the All American Greens drafts substantially improved, especially Neon. Use `.claude/skills/copy-contest/SKILL.md` for new VSL contests: Dan writes the outline and verbatim opening after reading the research brief; Fable, Opus, Neon and Astra compete on the remaining sections; Dan picks, mixes or requests revisions; the chosen sections are assembled without a silent rewrite. This supersedes the older blanket exclusion of Codex from sales copy and the requirement that Dan write every transition/offer/close. The historical feedback below remains useful. Read the new skill's `references/contestant-learning.md` before writing an Astra entry.
+
 Built 2026-11-10 after Dan rejected every AI-written Great Again T VSL ("AI slop ... it would lose all my money") and
 then wrote the VSL himself. His verdict on the models: "you are substantially better at editing than you are at
 original writing." This skill writes by copying HIS moves, section by section, from copy he wrote. It is the first of
@@ -245,10 +249,24 @@ Never the old "He founded SixPackAbs.com..." handoff or a bare "Dan?". In the Do
    hand-off to Dan, and Dan's pitch. An AI character is never presented as a real customer; Dan's own photos carry
    the proof. He marks up the outline, then the three-style test runs on it.
 
+## VSL copy contests (/copy-contest) and All American Greens lessons (Dan, 2026-12-01)
+
+After Dan stitched his All American Greens VSL from independent Neon, Fable, and Opus drafts (Neon won ~70% of AI-written words, Fable won key mid-script compression beats, Opus won the fast reveal and chlorella), he adopted `/copy-contest` as the new VSL production workflow:
+- Dan reviews the research brief, writes the outline, and writes the opening section (roughly the first minute) verbatim.
+- Every remaining section is broken out and written independently by **four contestants**: **Fable, Opus, Neon, and Astra**.
+- Dan reviews all four blind per section on an interactive HTML review page (`build_review.py` + `review_server.py`), selects the winning entry per section (or marks `"None of these - revise all"` with exact changes), and `stitch.py` builds the unified VSL draft and Google Doc.
+- **Concrete VSL writing improvements learned from Dan's All American Greens stitch (apply to every future contestant turn):**
+  1. **Broad vitality pains beat tiny micro-scenes in Empathy:** Keep the core middle-age pains big and universal (belly fat, poor sleep, fading drive, getting sick/injured more often, no energy for long workdays or hard workouts, remembering being naturally athletic) instead of spending a paragraph on tiny scenes like a 2 p.m. desk coffee or tight jeans after dinner.
+  2. **Translate lab units into visceral everyday numbers and drop chemical jargon:** Say `"urinary BPA went up more than 1,000% from one bowl of soup a day"` instead of `"1.1 to 20.8 micrograms per liter"`, say `"car exhaust and cigarette smoke"` instead of `"glucoraphanin and sulforaphane"`, and round awkward decimals in speech (`"almost 90%"` instead of `"89.6%"`).
+  3. **Use specific concrete nouns and funny visual hassle:** `"Two 1967 Corvettes"` beat generic `"two classic Corvettes"`. On the "two ways" bridge, picture the actual absurd kitchen chore for each specific ingredient (`"growing broccoli sprouts in a jar next to your sink, boiling artichoke leaves on the stove, choking down spoonfuls of spirulina"`) instead of generic shopping and chopping.
+  4. **Keep the Product Reveal fast:** Name the product, say who it is for, show the taught ingredients going into the tub, and show the simple daily mix right away. Do NOT stall with a 150-word future-pacing block before explaining what is in the bottle; save future pacing for the First CTA.
+  5. **Keep the Taste Objection short and punchy (~50-60 words to clear the doubt):** One vivid image (`"tubs in the back of a kitchen cabinet with three scoops missing"`) plus `"a greens drink you don't drink does nothing for you"`, then straight into the flavor payoff.
+  6. **Price Positioning discipline:** Do not re-open taste doubts or pile on extra competitor price attacks right inside the price reveal. Say `"just cover the shipping costs"` rather than reading a specific shipping dollar figure in the VSL when checkout handles shipping, and keep Dan's phrasing (`"spending money out of my own wallet"`).
+  7. **Transparent label-flip proof wins the Ingredients pitch:** Exposing proprietary blends (`"flip the tub around"`) and showing real printed doses side by side with a clean 3-bucket ingredient grouping won verbatim.
+
 ## Model
 
-Fable 5.2 (it ranked first in the 2026-11-09 blind test and did the edits Dan rated excellent); Opus 5.5 when his
-allowance is tight. Codex does not write sales copy.
+For VSLs, run `/copy-contest` with **Fable, Opus, Neon, and Astra** (respecting the 2026-11-29 rule: Claude/Codex never invoke Gemini/Antigravity CLI; Dan launches Neon natively in Antigravity from the handoff packet). For single-model fenced section jobs and copy edits, Fable 5.2 and Neon (in Antigravity) are top performers, with Opus 5.5 next.
 
 ## Blind testing and more training
 
