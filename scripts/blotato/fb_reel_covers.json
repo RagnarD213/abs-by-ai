@@ -1821,5 +1821,23 @@
     "h": 1920,
     "approval": "Dan approved X5 on 2026-11-30",
     "cover": "scripts/blotato/fb_covers/ds29-X5-approved.jpg"
+  },
+  {
+    "job": "SL-36-3",
+    "when": "2027-02-09T15:00:00.000Z",
+    "match": "First, you need to know there are two kinds of man boobs: chest fat, and true gynecomastia, which is a firm, rubbery disc of gland tissue right under your nipple.",
+    "cover": "scripts/blotato/fb_covers/sl36-s3-X6-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved Round 2 X6 on 2026-12-02 (supersedes Dec 1 X7)"
+  },
+  {
+    "job": "DS-51",
+    "when": "2027-02-11T15:00:00.000Z",
+    "match": "Most guys who diet lose a quarter of the weight as muscle. Here are three ways to make sure yours comes off as fat.",
+    "cover": "scripts/blotato/fb_covers/ds51-X5-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X5 on 2026-12-01; approved film R2 on 2026-12-02"
   }
 ]

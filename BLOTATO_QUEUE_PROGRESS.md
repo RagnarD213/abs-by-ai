@@ -1,3 +1,15 @@
+## DONE: 3 Ways To Lose Fat Without Losing Muscle (DS-51), scheduled December 2, 2026
+
+Approved R2 film (59.86 s, SHA-256 `c847ad2d91af67fcd287035bc68903653e0266dcd694c3ea1cfa8c9b9fb6b3b4`) and approved cover `X5` installed across all four platforms. Scheduled and full-download SHA-256 verified for Thursday, February 11, 2027 at 9:00 AM Central (`2027-02-11T15:00:00.000Z`, queue 189/200, ad_guard CLEAN, cover_audit 0 issues, Edit Queue DS-51 marked uploaded): Facebook `7919077`, Instagram `@danrosefit` `7919079`, TikTok `@absbyai` `7919080`, YouTube `7919082`. Facebook cover registered on M6 and M2 (`ds51-X5-approved.jpg`); TikTok cover-first copy verified lossless with bit-identical AAC and frame-0 check. [Receipt](Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md).
+
+## DONE: Man Boobs Shorts (SL-36), all 3 scheduled December 1, 2026
+
+All three approved Shorts from parent RO-31 (scheduled Jan 24/25, 2027) are scheduled and full-download SHA-256 verified across Facebook, Instagram @danrosefit, TikTok @absbyai, and YouTube (queue 186/200, ad_guard CLEAN, Edit Queue SL-36 marked uploaded):
+- Short 1 (`Man Boobs Or Chest Fat? Do This Check`, cover `X7`): Tue Feb 2, 2027 9:00 AM CT (FB `7810008`, IG `7810009`, TT `7810011`, YT `7810013`).
+- Short 2 (`You Can't Spot Reduce Chest Fat`, cover `X3`): Thu Feb 4, 2027 9:00 AM CT (FB `7809992`, IG `7809993`, TT `7809994`, YT `7809996`).
+- Short 3 (`Why Diet Won't Fix True Gynecomastia`, cover Round 2 `X6`, updated 2026-12-02): Tue Feb 9, 2027 9:00 AM CT (FB `7875265`, IG `7919214`, TT `7919219`, YT `7919222`).
+[Receipt](Docs/SL36_SETUP_RECEIPT_20261130.md).
+
 ## DONE: Wispr Flow (DS-26), scheduled November 30, 2026
 
 Approved Round 2 and cover **X4**, with **This App MAKES TIME To Work Out**. All four Blotato schedules verified for Tuesday, January 26, 2027 at 6:00 PM Central. Facebook 7806919, Instagram 7806922, TikTok 7806925 and YouTube 7806928. Readback matched the saved captions, targets and approved files. [Receipt](Docs/DS26_SETUP_RECEIPT_20261130.md).
