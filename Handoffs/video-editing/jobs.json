@@ -5833,13 +5833,15 @@
    "claude": "CONTENT (LFC). Name this chat \"I'm 41. If I LFC R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md`: cut \"I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape.\" from the 11/13 green-screen shoot, rolls C1914 + C1915. Use /longform-edit (long-form green-screen standard: `.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`). Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "CONTENT (LFC). Name this chat \"I'm 41. If I LFC R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md`: cut \"I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape.\" from the 11/13 green-screen shoot, rolls C1914 + C1915. Use `$long-form-content-edit` with the long-form green-screen standard (`.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`). Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "ready",
-   "note": "11/13 shoot, C1914 7:10-12:28; C1915 0:19-3:55",
+   "state": "in_progress",
+   "note": "M2 admitted. First-minute review in production. Narration and all five handoff clips located.",
    "order": 257,
-   "updated": "2026-11-14",
-   "by": "Claude",
-   "rev": 1,
-   "syncedRev": 1
+   "updated": "2026-12-02",
+   "by": "Codex",
+   "rev": 3,
+   "syncedRev": 1,
+   "editor": "Codex",
+   "needs": ""
   },
   {
    "id": "RO-41",
