@@ -35,9 +35,9 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**SL-29:IN-PROGRESS:2026-12-01:Antigravity:M2.** Editing Celebrity Ozempic SFL R1 (A, B, C).
+**[SL-29:REVIEW:2026-12-01:Antigravity:M2](http://127.0.0.1:9829/).** Celebrity Ozempic SFL R1 (A, B, C) delivered; awaiting Dan's review.
 
-**SL-23:PAUSED:2026-12-01:Antigravity:M6.**
+**[SL-23:REVIEW:2026-12-01:Antigravity:M6](http://127.0.0.1:9820/).**
 
 **[DS-45:REVIEW:2026-12-01:Antigravity:M2](http://127.0.0.1:9987/).** R1 scripted (54.9 s) + off-the-cuff (73.4 s) delivered, SHIP-verified; pick pending.
 
