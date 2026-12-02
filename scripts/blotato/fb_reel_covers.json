@@ -1821,5 +1821,14 @@
     "h": 1920,
     "approval": "Dan approved X5 on 2026-11-30",
     "cover": "scripts/blotato/fb_covers/ds29-X5-approved.jpg"
+  },
+  {
+    "job": "SL-36-3",
+    "when": "2027-02-09T15:00:00.000Z",
+    "match": "First, you need to know there are two kinds of man boobs: chest fat, and true gynecomastia, which is a firm, rubbery disc of gland tissue right under your nipple.",
+    "cover": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/sl36-s3-X7-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X7 on 2026-12-01"
   }
 ]

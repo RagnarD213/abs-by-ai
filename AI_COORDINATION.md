@@ -35,11 +35,13 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**RO-40:EDITING:2026-12-02:Codex:M2.** I'm 41. If I Were 25 Again. Both rolls verified. Preparing first-minute review.
+
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 
 **DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Sat Feb 6, 2027 9 AM CT on all 4 platforms (FB 7810681, IG 7810682, TT 7810683, YT 7810684); X5 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article checks; delete after release. `Docs/DS29_SETUP_RECEIPT_20261130.md`.
 
-**RA-18:REVIEW:2026-11-30:Codex.** [R6 opening, graphics and covered dishes](http://127.0.0.1:10064/). Waiting for graphics approval before rendering the 2:48 ad.
+**RA-18:REVIEW:2026-12-01:Codex.** [Full 2:48 ad rendered on M2, ready for Dan’s review](http://127.0.0.1:10067/). Includes the approved scoop, waist measurement and standing curl.
 
 **RA-17:REVIEW:2026-12-01:Codex:M2.** [Full 4:39 landscape review](http://127.0.0.1:10057/full-review.html). Independent visual review complete. Dan has approved the component cuts and received the full assembly.
 

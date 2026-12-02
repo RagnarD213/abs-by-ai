@@ -439,6 +439,13 @@
       "recurring": false,
       "addedAt": "2026-11-29",
       "addedBy": "assistant"
+    },
+    {
+      "text": "Car inspection",
+      "priority": "unassigned",
+      "recurring": false,
+      "addedAt": "2026-12-01",
+      "addedBy": "assistant"
     }
   ],
   "handoffs": [

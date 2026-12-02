@@ -2,11 +2,21 @@ AD (Great Again T long ad). Task name: `GAT L02 AD R1`.
 
 # RA-18: Great Again T L02: 3 "Healthy" Foods That Are Killing Your Testosterone
 
-**Awaiting R6 graphics approval.** Dan approved the opening, Warm Studio colour, House bass voice and [the narrated dish 1 reveal](http://127.0.0.1:10063/). The filmed script reveals one food. Dishes 2 and 3 stay covered through the final “Watch Now.” The later three green question marks introduce foods that raise testosterone. The three herbal roots stay anonymous.
+**R9 is the complete 2:48 ad, rendered on the M2 and awaiting Dan’s full-cut review.** Dan approved the opening, Warm Studio colour, House bass voice and [the narrated dish 1 reveal](http://127.0.0.1:10063/). The filmed script reveals one food. Dishes 2 and 3 stay covered through the final “Watch Now.” The later three green question marks introduce foods that raise testosterone. The three herbal roots stay anonymous.
 
 For the first reveal, the filmed right forearm travels toward dish 1 before the close-up shows the hand pulling off the striped cloth. The protein bar rests against the shaker and its label reads at phone width. Reuse the approved splice and timing. The complete 94-frame source is clip **A0397**, archive **G-5ace35bfd8f375c6**.
 
-[Review the opening and remaining graphics in context](http://127.0.0.1:10064/). The first 58 seconds and the narrated excerpts are ready. The full filmed narration runs 2:48. Render the complete ad after Dan approves this graphics round.
+[Review the opening and remaining graphics in context](http://127.0.0.1:10064/). The first 58 seconds and the narrated excerpts are ready. The full filmed narration runs 2:48. Dan accepted the other graphics and requested one position correction for the numbered-counter teaser.
+
+[Review the revised numbered-counter shot](http://127.0.0.1:10065/). Dan stays behind plate 2 in the wide, tighter read and gesture insert. R8 supersedes this teaser picture for the full assembly. The R7 working checkpoint was on the M6 at `/Volumes/SSK SSD/_edit_work/RA-18/r7`; `decisions.json` records the framing, and the earlier sources and review links remain on the M2.
+
+Dan approved the graphics and requested one hand-layer correction. Keep the hands behind the covered plates and the shaker for the full teaser. The current edit is on the M2 at `/Volumes/Extreme/_edit_work/RA-18/r8`. Use the R6 speech edit and the R7 centering on plate 2.
+
+[Watch the revised hands and five narrated cutaway options](http://127.0.0.1:10066/). The current teaser is `r8/review/assets/red.mp4`. R8 puts the original hands behind every cloth and the shaker on every shot. Consider the powder scoop at 0:38, a waist measurement or gym-bag hesitation at 1:20, and a standing or seated curl at 2:04. Storyblocks footage is watermarked for selection. Dan can keep the existing picture at any of the three spots. Dan approved the hand treatment and all three recommended cutaways for R9.
+
+## Full ad review
+
+[Watch the complete R9 ad or download the 1080p MP4](http://127.0.0.1:10067/). R9 uses the licensed protein scoop at 0:38, the licensed waist measurement at 1:20, and AI library clip A0037 at 2:04. Dan stays behind plate 2 during the covered-food teaser. The full-length review is filed in Videos to Review as `Great Again T L02 AD R9 - Full Ad.mp4`. The source edit and checkpoint live under `/Volumes/Extreme/_edit_work/RA-18/r9` on the M2. Final approval is pending.
 
 ## Read first
 

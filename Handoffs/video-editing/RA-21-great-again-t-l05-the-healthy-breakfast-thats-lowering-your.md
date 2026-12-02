@@ -2,7 +2,7 @@ AD (Great Again T long ad). Task name: `GAT L05 AD R1`.
 
 # RA-21: Great Again T L05: The "Healthy" Breakfast That's Lowering Your Testosterone
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**Opening comparison ready for Dan, December 2, 2026.** [Watch White and Wood](http://127.0.0.1:10221/). The five-second opening is checked. The longer cut awaits the kitchen choice and subsequent approvals.
 
 ## Read first
 
