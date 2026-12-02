@@ -58,7 +58,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
 
-**CLIPLIB-V2:WAIT:2026-12-02:Codex.** Chrome connected; waiting for GAT L01 AD R1 to finish before claiming Flow. Full copy/hash verification and normal-queue local readback passed; owner/workdir now M6 SSK, M2 originals/review links preserved. Joint Vigor keeps priority. All20 frame choices saved; seven motions remain. Varied16–40second pauses. Credits356/5000 conservatively counted, reserved0. Source register and credit master remain M2. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
+**CLIPLIB-V2:ACTIVE:2026-12-02:Codex.** Exclusive Flow use on M6 in this chat after GAT L01 AD R1 completed. Five paced calls, four originals archived and fifth pending collection; 410/5,000 counted, zero reserved. V2-07 Fast failed independent review and is withheld. Other checks use normal M6 queue; Joint Vigor keeps priority. Verified SSK work copy; M2 credit/source masters. Final motion approval and keeper filing remain. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
 
 **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
