@@ -58,7 +58,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
 
-**CLIPLIB-V2:BLOCKED:2026-12-02:Codex:M2.** Dan returned browser control and confirmed M6 awake, but this chat’s browser-control tool is now unavailable. No retry, charge, download or new slot. Restore Chrome capability in this chat via Computer Use / @Chrome. All 20 frame choices and slower 16–40 second pacing saved. Ledger: 356/5,000 conservatively counted, zero reserved, 4,644 remaining; old refund unverified. Existing 38 files archived; seven motions and keeper filing remain. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
+**CLIPLIB-V2:WAIT:2026-12-02:Codex.** Supported Chrome plugin connected in this chat; no user browser fix needed. Waiting for GAT L01 AD R1 to finish Flow, including a bike retake. No Flow tab claimed or generation charged. Preparing a verified SSK fallback copy because M2 is below its space reserve. All 20 frame choices saved; slower 16–40 second pauses retained. Credits: 356/5,000 conservatively counted, zero reserved; seven motions and keeper filing remain. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
 
 **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
