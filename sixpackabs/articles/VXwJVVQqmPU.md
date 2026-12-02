@@ -1,7 +1,7 @@
 ---
-id: TBD
-post_id: TBD
-slug: TBD
+id: VXwJVVQqmPU
+post_id: 1300
+slug: why-you-must-work-out-every-day-5-minute-beginner-workout
 title: Why You MUST Work Out Every Day (5 Minute Beginner Workout)
 excerpt: Yes. For beginners, a 5 minute workout every day beats a 1 hour workout twice a week, and it is not overtraining. Here is the workout to start with.
 ---
