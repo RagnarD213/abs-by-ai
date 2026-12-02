@@ -1,3 +1,17 @@
+## Copy edit: minimal tracked diffs across all AIs (Dan, 2026-12-02)
+
+Standing rule for Claude, Codex and Antigravity whenever putting Track Changes (Suggesting mode) edits into any Google Doc (`/copy-edit`). Always trim every tracked suggestion to the **minimal differing word span** (plus only the shortest anchor needed to match `1 of 1`). Never strike out two or three whole sentences when only one or two words inside changed; split distant small edits in one paragraph into separate minimal suggestions so Dan can spot the exact change at a glance. On VSLs, never slip a hedge (`"you can"` instead of `"you'll"`), keep section-closing trust anchors (e.g., USA/GMP), and use minimal edits on multi-sentence empathy/story blocks Dan typed himself. Full v6 calibration: `.claude/skills/copy-edit/SKILL.md`. Memory: `copy-polish-direct-edits`.
+
+## Transformation photos in every video edit (Dan, December 2, 2026)
+
+Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
+
+Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
+
+## AI-generated scene disclosures
+
+For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 
 Standing rule for Claude, Codex and Antigravity across every video editing workflow (dedicated Shorts, Shorts from long-form, short ad cutdowns, long-form content, filmed ads, website videos, and VSLs). Whenever proposing spoken-line cuts, trims, or cutdowns (such as trimming a Short under 66 s / 60 s, tightening a Short extracted from long-form, or cutting down an ad or VSL), **always show the full continuous word-for-word transcript with strikethrough (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages) directly on the exact parts proposed for removal**, never only timestamp bullets or isolated snippets. Put the concise runtime math (current length, seconds removed, `1.0x` length, and accelerated length if speeding up) right below the transcript so Dan can read straight through in one pass and judge the exact flow. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `proposed-cuts-full-transcript-strikethrough`.

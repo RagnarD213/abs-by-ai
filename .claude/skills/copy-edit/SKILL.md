@@ -88,6 +88,11 @@ historically I've accepted. That way, there's less for me to review in the futur
 - My reading: this covers content scripts and sales copy alike, with claims edits in sales copy still tracked. If he
   changes a direct edit back, that kind returns to tracked (the rule under "Moving a category between the lists").
 
+**v6, 2026-12-02: MINIMAL TRACKED DIFFS + VSL LESSONS (All American Greens VSL, Gemini 4 Neon High).** After ruling on 31 direct edits (all 31 stood) and 49 tracked suggestions (33 accepted as written, 5 accepted with his own tweaks, 11 rejected, 77.6% adoption), Dan: *"Overall excellent job with this edit... I accepted most of them... You made a lot more human-sounding language and removed a lot of the AI tells. You did a good job with the shortening. The only change I would make is that sometimes you could have just made a tighter edit where you struck out two or three sentences but there were only one or two words changed. I just want you to keep it minimal in terms of your track changes. If it's just one or two words changed and a two-sentence edit, it can sometimes be difficult for me to identify what was changed."* Applies to **Claude, Codex, and Antigravity**:
+- **Minimal tracked diffs (MANDATORY in both Docs API and Chrome/browser Find & Replace):** Before applying any tracked suggestion, strip every unchanged word at the start and end so only the exact differing words (plus the shortest unique anchor needed to match `1 of 1`) are struck out and replaced. Never strike out 2 or 3 full sentences when only 1 to 3 words inside changed. If two small edits sit far apart in one paragraph, make them **two tiny separate tracked suggestions** instead of replacing the whole paragraph. Only strike out a full sentence or paragraph when the entire sentence is genuinely rewritten or deleted.
+- **What won 100% on VSL polish:** Stripping clinical/PubMed jargon into plain English (`phycocyanin`, `everyday oxidative stress`, `ApoB`, `blood lipids`, `chlorophyll compounds`, `symptom relief and a better quality of life`: 6 of 6 accepted), claims and label-accuracy fixes at full selling strength (2 of 2), math/logic/unanswered-FAQ catches (3 of 3), and back-half emotional/sensory punch upgrades (11 of 11).
+- **What Dan rejected or rewrote (new DON'T 14 to 16 below):** Never slip a hedge like `"you can start feeling"` into VSL copy (he changed `"can"` straight back to `"you'll"`); don't cut a closing quality/trust reassurance (USA/GMP at the end of the ingredient pitch) just because it appeared earlier; on multi-sentence empathy or personal-story paragraphs he typed himself (curly apostrophes), use minimal surgical fixes instead of rewriting the whole paragraph into slangier copywriter phrasing or cutting his personal decision/payoff beats (`"After I turned 40, I decided..."`, `"eating a bit of these five detox foods each day"`). Don't replace plain everyday words (`"a sneaky trick"` in an on-page VSL, `"never does any maintenance"`) with "cleverer" alternatives (`"loophole"`, `"flushes the system"`): the `"no trick"` ban is for Google Ads, not spoken on-page VSLs.
+
 ## What this skill is, and is not
 
 - **It is** the last pass before copy ships: spelling, grammar, consistency, tightening,
@@ -397,6 +402,19 @@ DON'T, from his 6 rejections and 3 rewrites (numbering continues the list above)
     back", said in the opening and again under "So why does this work?", cut rejected; the two back-to-back repeats in
     the same beat (5 Muscles abs, Posture stretch) were accepted. He restates the mechanism on purpose when he sums
     up. Cut a repeat that sits next to its twin; leave one that opens a recap.
+14. **Never slip a hedge ("can" instead of "will") into VSL copy (2026-12-02).** Suggesting "you can start feeling
+    smoother digestion" in place of "most people start noticing" was accepted for the "you / feeling" shift, and Dan
+    immediately changed "you can" to "you'll". Sell with certainty.
+15. **Don't cut a section-closing trust/quality reinforcement just because it appeared earlier (2026-12-02).** Even
+    after accepting an upgraded USA/FDA-registered/GMP paragraph in the product reveal, Dan rejected cutting the
+    closing USA/GMP reassurance at the end of the 31-ingredient breakdown. Same family as DON'T 13: closing trust
+    anchors stay.
+16. **Don't rewrite multi-sentence Dan-typed empathy/story blocks into copywriter slang or cut his concrete decision
+    and payoff beats (2026-12-02).** On his All American Greens draft, he accepted tight single-beat upgrades and
+    cutting redundant story setup, but rejected rewriting his 70-word symptom paragraph ("catch every bug going
+    around... don't have the gas") and kept his personal decision ("After I turned 40, I decided...") and concrete
+    payoff ("eating a bit of these five detox foods each day" over vague "what you're about to learn"). Keep edits
+    on his typed paragraphs minimal and surgical.
 
 ## Cutting a script to length (first run 2026-10-13: 22 of 29 cuts accepted)
 
@@ -435,11 +453,14 @@ Use this only when the Docs connector is not connected.
 
 - **Suggesting mode:** click the mode control at the top right of the toolbar ("Editing"),
   choose "Suggesting", zoom on the control and read the word before any edit.
-- **Every edit goes through Find and replace.** In Suggesting mode each Replace becomes a
-  suggestion with its own accept/reject card, and "Replace all" makes one grouped card.
-  Per edit: click the Find field, cmd+a, type the find string, wait a second, zoom on the
-  counter and confirm "1 of 1" (or the expected count), click the Replace field, cmd+a,
-  type the replacement, click Replace. Six to eight edits per browser batch is stable.
+- **Every edit goes through Find and replace, with MINIMAL diff spans (Dan, 2026-12-02).** In Suggesting mode each
+  Replace becomes a suggestion with its own accept/reject card, and "Replace all" makes one grouped card. **Always trim
+  `FIND` and `REPLACE` down to only the exact words that differ** (plus the shortest unique anchor needed for `1 of 1`)
+  before running Find and replace. NEVER pass two or three full sentences when only a few words inside changed (split
+  distant tweaks in one paragraph into separate minimal replacements). Per edit: click the Find field, cmd+a, type the
+  minimal find string, wait a second, zoom on the counter and confirm "1 of 1" (or the expected count), click the
+  Replace field, cmd+a, type the minimal replacement, click Replace. Six to fourteen edits per browser batch is stable
+  (stage larger batches in a JSON file so prompts never truncate).
 - **Open the dialog from the Edit menu, then confirm it is open before typing.** The
   cmd+shift+h shortcut fails silently when focus is not in the document body. On the first
   run it failed once, so the next "click Find field, cmd+a, type" landed in the doc:
@@ -491,6 +512,7 @@ Dan does not see the tool calls. The report is what he reads before opening the 
 | 2026-11-12 | Great Again T ad outlines, 19 final ad scripts that won the blind tests (`1i_8S6ZkMDMdh17jSYe7K4JJmPNaXwnR-tGXhXhkZYU0`), bolder pass with more typed straight in at Dan's request (Fable 5.2) | 29 direct (fragments joined, doubled words, repeated openers, unclear referents, a tense slip, two hedges, the L05 left and right plate cue made screen-side, VSL and S21 wording), 24 tracked (deadline added to three last CTAs, misfit style markers cut, L23's hedged answer replaced with his S21 answer, L20 disease names cut, L17 credential matched to his standard one, flat lines sharpened) | 22 of 24 tracked accepted, all 29 direct stood (read the same day) | 2: the L20 cut of the disease names (his VSL sentence "low T can increase your risk of cardiovascular disease, your risk of diabetes, and your risk of passing away at an early age" stays in ads; do not suggest cutting it again), and L07 "But just trying to eat fewer calories or less fat doesn't work" (his wording, tightening rejected) | v4 rule above held: no direct rewording was changed back. He then set the talent intro standard (in `/dan-copywriting`). `Docs/COPYEDIT_GAT_AD_OUTLINES_AS_DELIVERED_20261112.md` |
 | 2026-11-12 | Next Shoot Filming Scripts, 29 content scripts written by Claude from Dan's edited outlines (`1y9hR6wV0Sj7PEVZbfL6bsV_WTD48W8N8RjUfW6bwcI4`), deadline run with eight parallel planning passes (Fable 5.2); six long reactions left for later | 56 direct ("every single" and "really" out, fragments joined, colon reveals after "Rule number" made periods, hyphens), 67 tracked ("here's the thing" style lead-ins cut, repeat sentences cut, flat lines tightened) | 62 of 67 tracked accepted (61 as written, 1 reworded by him: the retatrutide line in C02), all 56 direct stood (read the same evening) | 5: three lead-ins that set up a real reveal, one merge of a short punch sentence, one cut of an emphasis line (quoted in v5) | A direct edit was kept direct only when it added no new word beyond and/or/because/but/so; anything else was tracked. `Docs/COPYEDIT_NEXT_SHOOT_SCRIPTS_AS_DELIVERED_20261112.md`. v5 rule above came from this run |
 | 2026-11-12 | Same doc, the six long reactions (D04, D05, D07, D09, D10, D15), "ship it" run: Dan had no time to review (Fable 5.2) | 48 direct, 0 tracked; 26 of 74 planned edits dropped as doubtful; 8 clip codes that a writer had typed in capitals put back to their real case | not reviewed by him (his instruction) | n/a | v5 "ship it" rule. `Docs/COPYEDIT_NEXT_SHOOT_SCRIPTS_AS_DELIVERED_20261112.md` |
+| 2026-12-02 | All American Greens VSL Script (`1ou_totUDpxO4OIijJZfjtDGxpiEIfpHvxBQuSdpexNg`), aggressive VSL polish + story shortening (Gemini 4 Neon High in Antigravity) | 31 direct (typos, grammar, leftover `[NOTE 6/7/8]` & `[CLAUDE...]` tag, `about a minute` -> `seven seconds`, `All-American` -> `All American`, `wheat grass` -> `wheatgrass`, `Testimonials` -> `[TESTIMONIALS]`, broken `is...NO` link cleared, 7 `"every single"` -> `"every"`), 49 tracked (story shortening, 2 claims fixes, $150/$140 math fix, unanswered "calories" FAQ fix, duplicate USA/GMP cut, 6 PubMed-jargon translations, emotional/persuasion punch) | all 31 direct stood (100%); 33 tracked accepted as written + 5 accepted with Dan's tweaks (77.6% adoption). Dan: "Overall excellent job with this edit... made a lot more human-sounding language and removed a lot of the AI tells" | 11 rejected (4 story pivot/promise cuts, 3 Dan-typed empathy rewrites, Corvette "flushes the system", "Forget choking down", "loophole" for "trick", duplicate USA/GMP cut); 5 tweaked (e.g. `"you can start feeling"` -> `"you'll start feeling"`, kept `"We found"` with `"crisp, refreshing"`) | v6 MINIMAL TRACKED DIFFS rule (never strike out 2-3 full sentences when only 1-3 words change) + DON'T 14-16. `Docs/COPYEDIT_ALL_AMERICAN_GREENS_VSL_AS_DELIVERED_20261202.md`; finalized VSL saved to `.claude/skills/dan-copywriting/examples/all-american-greens-vsl-final-20261202.txt` |
 
 After every run: add a row, and if a rejection reveals a new category, add it to DON'T with
 the before and after text. Three rejections of the same kind become a rule; one is a note.

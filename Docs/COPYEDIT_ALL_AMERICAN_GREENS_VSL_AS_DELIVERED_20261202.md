@@ -1,16 +1,16 @@
 # Copy edit as delivered: All American Greens VSL Script (2026-12-02)
 
-Doc: https://docs.google.com/document/d/1ou_totUDpxO4OIijJZfjtDGxpiEIfpHvxBQuSdpexNg/edit ().
+Doc: https://docs.google.com/document/d/1ou_totUDpxO4OIijJZfjtDGxpiEIfpHvxBQuSdpexNg/edit (`ALL AMERICAN GREENS VSL SCRIPT - DRAFT`).
 
-Model: Gemini 4 Neon (High) in Antigravity. Dan requested an aggressive  pass matching the Claude/Codex standard: high-confidence fixes straight in, judgment calls and bold persuasive swings in Google Docs Track Changes (Suggesting mode).
+Model: Gemini 4 Neon (High) in Antigravity. Dan requested an aggressive `/copy-edit` pass matching the Claude/Codex standard: high-confidence fixes straight in, judgment calls and bold persuasive swings in Google Docs Track Changes (Suggesting mode).
 
-Verification: after the 31 direct edits, a whole-doc diff confirmed every changed line was planned and the bogus  hyperlink was removed. After the 49 tracked suggestions (applied in Suggesting mode across 4 batches), API readback confirmed 49 pending suggestions (44 replacements, 5 deletions),  (),  present in accept-all view, and 0 em or en dashes. Word count: 5,307 before -> 5,111 if all accepted (-196 words; personal story tightened from 267 to 188 words).
+Verification: after the 31 direct edits, a whole-doc diff confirmed every changed line was planned and the bogus `http://is...NO` hyperlink was removed. After the 49 tracked suggestions (applied in Suggesting mode across 4 batches), API readback confirmed 49 pending suggestions (44 replacements, 5 deletions), `reject-all view == post-direct doc` (`True`), `49/49` present in accept-all view, and 0 em or en dashes. Word count: 5,307 before -> 5,111 if all accepted (-196 words; personal story tightened from 267 to 188 words).
 
 ## Direct edits (31, typed straight in)
 
 | # | Section | Before | After | Reason |
 |---|---|---|---|---|
-| 1 | P007 |  | *(deleted with trailing blank line)* | Executed Dan's story-shortening instruction via tracked suggestions below |
+| 1 | P007 | `[CLAUDE - SHORTEN THIS AS MUCH AS POSSIBLE WHILE RETAINING MARKETING MESSAGE AND CORE STORY. ESTABLISH MY CREDIBILITY WITHOUT DRAGGING FROM THE PROSPECT’S POINT OF VIEW]` | *(deleted with trailing blank line)* | Executed Dan's story-shortening instruction via tracked suggestions below |
 | 2 | P020 | are the reason why staying healthy | are the reason staying healthy | Doubled 'why' |
 | 3 | P030 | get a body better than you did in your twenties | get a better body than you had in your twenties | Grammar: 'did' doesn't match 'body' |
 | 4 | P032 | when it comes down to losing weight | when it comes to losing weight | Idiom fix |
@@ -99,11 +99,22 @@ Verification: after the 31 direct edits, a whole-doc diff confirmed every change
 ## Facts left alone for Dan to confirm before filming
 
 1. **USA sourcing, US manufacturing, FDA-registered, and GMP certification:** Kept at full strength in the script; confirm with Rocktomic before filming.
-2. **"Worked for years... hundreds of reformulations" & "I personally take All American Greens every day":** Kept as written; confirm both are accurate when you film.
-3. **Promised customer stories () &  ():** Still needs real testimonials before launch.
-4. **Offer terms ( regular, free first tub +  shipping,  recurring, 1-year guarantee on unopened tubs):** Confirm these exact terms apply to All American Greens (the  shipping tag was replaced in spoken copy by a tracked suggestion for "just cover shipping" so the filmed VSL stays flexible).
+2. **"Worked for years... hundreds of reformulations" and "I personally take All American Greens every day":** Kept as written; confirm both are accurate when you film.
+3. **Promised customer stories (P029) and `[INSERT 3 TESTIMONIALS HERE ONCE WE HAVE THEM]` (P140):** Still needs real testimonials before launch.
+4. **Offer terms ($97 regular, free first tub + $9.99 shipping, $67/mo recurring, 1-year guarantee on unopened tubs):** Confirm these exact terms apply to All American Greens (the `$9.99` shipping tag was replaced in spoken copy by a tracked suggestion for "just cover shipping" so the filmed VSL stays flexible).
 5. **Calorie count (FAQ #2):** Removed unanswered "calories" from the FAQ question via tracked suggestion; if Rocktomic supplies an exact calorie count, you can add it back.
 
-## Next session
+## Dan's rulings (read 2026-12-02, same day)
 
-After Dan rules on the 49 suggestions, diff the doc against this log, tally accepted/rejected/rewritten counts, update the calibration log in , and save the finalized VSL into .
+- **Direct edits:** 31 of 31 stood (100%, zero reverted).
+- **Tracked edits:** 33 accepted as written + 5 accepted with Dan's tweaks + 11 rejected = 38 of 49 adopted (77.6%). Final word count: 5,222 words.
+- **Dan's verdict:** "Overall excellent job with this edit... I accepted most of them... You made a lot more human-sounding language and removed a lot of the AI tells. You did a good job with the shortening. The only change I would make is that sometimes you could have just made a tighter edit where you struck out two or three sentences but there were only one or two words changed. I just want you to keep it minimal in terms of your track changes."
+- **Accepted as written (33):** T01, T02, T03, T04, T07, T08, T12, T13, T17, T19, T20, T21, T22, T23, T24, T26, T27, T29, T31, T33, T34, T35, T36, T38, T39, T40, T41, T42, T45, T46, T47, T48, T49.
+- **Accepted with Dan's tweaks (5):**
+  - `T11`: Kept our `"So stay with me all the way to the end of this video, and take notes,"` opener and restored his concrete payoff: `"because eating a bit of these five detox foods each day can change your life."`
+  - `T32`: Accepted `"crisp, refreshing"` and kept his own sentence frame: `"We found a crisp, refreshing watermelon flavor that tastes absolutely amazing. You'll actually look forward to drinking it every morning."`
+  - `T37`: Accepted `"an unbeatable deal"` and kept `"give you"`: `"I want to give you an unbeatable deal."`
+  - `T43`: Kept his question sentence and changed `"Let me answer"` to `"I'll answer the most common questions right now."`
+  - `T44`: Accepted `"Within the first couple of weeks of daily use"` + direct `"you"` + `"feeling"` and removed our hedge `"can"`: `"you'll start feeling smoother digestion, less bloating, and steadier energy all afternoon."`
+- **Rejected (11):** `T05`, `T06`, `T09`, `T10` (story decision beat & excitement/promise bridge), `T14`, `T15`, `T16` (Dan-typed empathy/symptom blocks), `T18` (Corvette `"flushes the system"`), `T25` (`"Forget choking down"`), `T28` (`"loophole"` for `"trick"`), `T30` (cutting closing USA/GMP block).
+- **Lessons propagated to Claude, Codex, and Antigravity:** Updated `.claude/skills/copy-edit/SKILL.md` (v6 + DON'T 14-16 + Chrome minimal-diff mechanics + Calibration Log), mirrored to `~/.gemini/config/plugins/migrated-settings/skills/copy-edit/SKILL.md`, symlinked `~/.codex/skills/copy-edit`, updated `AGENTS.md`, updated shared memory (`copy-polish-direct-edits.md` + `hub-scripts.md` synced to `Docs/memory/`), and saved finalized VSL to `.claude/skills/dan-copywriting/examples/all-american-greens-vsl-final-20261202.txt` + `LOG.md`.
