@@ -290,7 +290,7 @@ RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840
 | [RA-18](RA-18-great-again-t-l02-3-healthy-foods-that-are-killing-your-test.md) | Great Again T L02: 3 "Healthy" Foods That Are Killing Your Testosterone | C1913 + C1905 | DELIVERED: awaiting Dan | M |
 | [RA-19](RA-19-great-again-t-l03-the-1-diet-food-killing-your-testosterone.md) | Great Again T L03: The 1 "Diet" Food Killing Your Testosterone | C1910 | BLOCKED | M |
 | [RA-20](RA-20-great-again-t-l04-stop-throwing-out-the-yolk.md) | Great Again T L04: Stop Throwing Out The Yolk | C1911 | IN PROGRESS | M |
-| [RA-21](RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md) | Great Again T L05: The "Healthy" Breakfast That's Lowering Your Testosterone | C1911 | READY | M |
+| [RA-21](RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md) | Great Again T L05: The "Healthy" Breakfast That's Lowering Your Testosterone | C1911 | [Opening review: choose White or Wood kitchen](http://127.0.0.1:10221/) | M |
 | [RA-22](RA-22-great-again-t-l07-your-low-fat-diet-is-lowering-your-testost.md) | Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone | C1911 | READY | M |
 | [RA-23](RA-23-great-again-t-l17-fix-this-hormone-that-helps-you-attract-wo.md) | Great Again T L17: Fix This Hormone (That Helps You Attract Women) | C1911 | READY | M |
 | [RA-24](RA-24-great-again-t-l20-men-over-40-fight-aging-and-lose-your-bell.md) | Great Again T L20: Men Over 40: Fight Aging And Lose Your Belly Fat | C1911 | READY | M |

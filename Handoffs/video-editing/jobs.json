@@ -5481,13 +5481,17 @@
    "claude": "AD (Great Again T long ad). Name this chat \"GAT L05 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md`: cut \"Great Again T L05: The \"Healthy\" Breakfast That's Lowering Your Testosterone\" from the 11/13 green-screen shoot, rolls C1911. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L05 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md`: cut \"Great Again T L05: The \"Healthy\" Breakfast That's Lowering Your Testosterone\" from the 11/13 green-screen shoot, rolls C1911. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "ready",
-   "note": "11/13 shoot, C1911 9:08-14:47",
+   "state": "draft_review",
+   "note": "The checked five-second opening comparison is ready. Awaiting Dan’s kitchen choice before the longer cut.",
    "order": 241,
-   "updated": "2026-11-14",
-   "by": "Claude",
-   "rev": 2,
-   "syncedRev": 2
+   "updated": "2026-12-02",
+   "by": "Codex",
+   "rev": 4,
+   "syncedRev": 2,
+   "editor": "Codex",
+   "needs": "",
+   "review_question": "Which kitchen for L05, White or Wood?",
+   "review_url": "http://127.0.0.1:10221/"
   },
   {
    "id": "RA-22",
