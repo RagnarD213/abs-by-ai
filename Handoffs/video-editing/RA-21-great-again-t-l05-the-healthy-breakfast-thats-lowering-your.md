@@ -2,7 +2,7 @@ AD (Great Again T long ad). Task name: `GAT L05 AD R1`.
 
 # RA-21: Great Again T L05: The "Healthy" Breakfast That's Lowering Your Testosterone
 
-**Opening comparison ready for Dan, December 2, 2026.** [Watch White and Wood](http://127.0.0.1:10221/). The five-second opening is checked. The longer cut awaits the kitchen choice and subsequent approvals.
+**Dan selected the VSL wood kitchen for L05 on December 2, 2026.** The [original comparison](http://127.0.0.1:10221/) is preserved. The next review covers the opening in this kitchen, presenter colour, framing and level-matched voice.
 
 ## Read first
 
