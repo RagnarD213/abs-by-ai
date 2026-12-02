@@ -24,9 +24,12 @@ Only text Dan wrote, or Claude edits he accepted, goes in `examples/`. Never an 
 
 1. `examples/great-again-t-vsl-final-20261110.txt`: **the reference VSL** (5,211 words), Dan's own draft plus the 53
    Fable copy edits he accepted. Read the section you are writing in full before writing it.
-2. `.claude/skills/_shared/voice/passages-conversion.md`: his earlier sales letters and launch videos, verbatim
+2. `examples/all-american-greens-vsl-draft-20261201.txt`: his stitched All American Greens draft (2026-12-01),
+   picked passage by passage from three AI entries plus his own lines. Its section lengths show how long he lets a
+   price, guarantee and FAQ run. It is not yet fact-checked.
+3. `.claude/skills/_shared/voice/passages-conversion.md`: his earlier sales letters and launch videos, verbatim
    (the "AI Got Me Abs at 40" letter is the same audience).
-3. `.claude/skills/_shared/voice/sales.md`: notes on his sales voice.
+4. `.claude/skills/_shared/voice/sales.md`: notes on his sales voice.
 
 ## The method
 
@@ -95,6 +98,41 @@ Only text Dan wrote, or Claude edits he accepted, goes in `examples/`. Never an 
   Keep eating...". Join them into full sentences ("They're marketed as the clean, lean choice with no fat"). This
   cuts hardest against the V Shred style, which leans on fragments; keep V Shred's structure, not its chop. A single
   short line he writes himself ("That's right. A potato.", "Same amount of protein.") is fine.
+
+## Writing a VSL contest entry (Dan, 2026-12-01)
+
+VSLs now run as `/copy-contest`: Dan writes the outline and the opening, and Fable, Opus, Neon and Astra each write
+every other section. He picks section by section and stitches the winners. First result, All American Greens
+(`Docs/ALL_AMERICAN_GREENS_VSL_CONTEST_RESULT_20261201.md`): Dan said "the Neon entry was especially good". Neon
+supplied about half of his draft, including the whole back half from the ingredients to the close. Fable won the
+teaching sections (why you must detox, the kitchen friction of the two ways, broccoli sprouts, the taste opener).
+Opus won the reveal and chlorella. The stitched draft is in `examples/all-american-greens-vsl-draft-20261201.txt`.
+To win more sections:
+
+- **Put the strongest true comparison in the spoken copy, with numbers.** Neon's "Some of the biggest fruit-flavored
+  tubs on the market only pack 500 to 1,300 milligrams of total greens", its 7,000 mg callout and its "$150 a month"
+  juice-bar math all went in. Fable kept the competitor numbers in its notes, and they lost.
+- **Write an unconfirmed product fact into the copy at full strength, with an inline tag**, such as
+  `[KEEP ONLY AFTER ROCKTOMIC CONFIRMS]`. Neon's USA/GMP line went in, and Dan wrote more of the same himself.
+  Leaving the line out and asking about it in a note lost. This applies to product facts Dan can check (made in USA,
+  GMP, "I take it every day"). It never covers a number the label contradicts, which gets a true line at full strength.
+- **Sell the experience in sensory, concrete words:** "ice-cold sip", "seven seconds", "swamp water", "the two o'clock
+  wall", "back of a kitchen cabinet with three scoops missing". Put outcome promises in the FAQ and the price section
+  ("most people start noticing smoother digestion, less bloating, and steadier energy") at the claim strength of his
+  Great Again T VSL.
+- **The back half sells hard and runs long.** Neon's price, guarantee and FAQ ran longer than Fable's and won whole.
+  Each objection gets a scene, a number and a callback (the Corvette in the discount reason).
+- **An analogy needs physical detail and a line that ties back to the argument:** "same V8, filters, carbon, gunk...
+  Was the second Corvette too old? No." The short version lost, and none of the three alternatives was used.
+- **A heading with no outline points gets one or two lines, not a proof section.** All three entrants wrote a study
+  section for "Explain why detoxing, not aging, is the reason". Dan replaced it with one bridge line.
+- **Write the founder story as a full arc:** credential, before photo, what he felt, the turning point, the after
+  photo and life now. Leave blanks only for facts nobody has. Dan rewrote every entrant's story because all three
+  held back the after photo and the transformation. He wrote "Here's what I look like today, at 41."
+- **Write to men when his audience is men** ("you're a guy who used to feel lean"), and list the symptoms he lists
+  in his own copy: sleep, drive, love life, getting sick, getting injured, energy for work.
+- **Keep the notes short.** He didn't use any of the replacement lines for his flagged outline claims. Flag each
+  claim once, in a line, and spend the words on the copy.
 
 ## Upsell scripts: act as the winner (Dan, 2026-11-10 and 11-11)
 

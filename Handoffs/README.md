@@ -11,6 +11,10 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens VSL: Fable copy polish](handoff-20261201-fable-all-american-greens-polish.md), 2026-12-01. **OPEN: Dan starts a new Claude Code chat, Fable 5.2 High, fast mode off.** /copy-edit on its own copy of Dan's stitched draft; shorten the story; flag the unconfirmed claims.
+
+- [All American Greens VSL: Neon copy polish](handoff-20261201-neon-all-american-greens-polish.md), 2026-12-01. **OPEN: Dan starts Gemini 4 Neon High in Antigravity.** Same polish job in its own copy, for comparison with Fable's.
+
 
 - [Great Again T S01 paid ad setup](handoff-20261201-ra28-gat-s01-ad-setup.md), 2026-12-01. **OPEN.** Dan approved RA-28 R1. Dan starts Gemini in Antigravity on the M6. First decision is the blind thumbnail pick.
 
