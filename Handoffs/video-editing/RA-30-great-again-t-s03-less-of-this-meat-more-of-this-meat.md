@@ -72,7 +72,7 @@ Dan approved the body graphics on December 2. The final cut uses five C1906 segm
 
 Dan asked Codex to set up S03 in this chat. The approved master and captions were filed under `Codex Ad Videos/Less Of This Meat, More Of This Meat - RA-30` and verified byte for byte against the private Drive backup. [Private approved master](https://drive.google.com/file/d/1E8uMCVu1CC3nQL-FD_9m7XYpdyZPhxMg/view)
 
-The YouTube description and ad copy are drafted. The tracked Great Again T destination loads over HTTPS and preserves its ad tracking values. The live account has no Great Again T Demand Gen campaign. The blind thumbnail choices come before the unlisted YouTube upload.
+The YouTube description and ad copy are drafted. The tracked Great Again T destination loads over HTTPS and preserves its ad tracking values. The live account has no Great Again T Demand Gen campaign. Eight thumbnail choices are ready for Dan’s pick. The unlisted YouTube upload follows that pick. [Thumbnail review](http://127.0.0.1:10143/)
 
 ## Starter prompts
 
