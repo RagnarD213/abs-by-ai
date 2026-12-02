@@ -1,0 +1,44 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "draftReason": "No Great Again T paid campaign exists in Google Ads yet (account 342-717-0837 only has Abs by AI app/engagement campaigns and one Brand Search campaign for sixpackabs.com; no separate SixPackAbs Google Ads account exists under MCC 324-458-6445). Preserved all existing budgets untouched.",
+  "accountId": "3427170837",
+  "campaignId": null,
+  "proposedCampaignName": "[GAT] [DGEN] Sales Page | MU 40+ | US",
+  "proposedDailyBudgetUsd": 30,
+  "conversionActionId": "7907328453",
+  "conversionActionName": "Great Again T Purchase",
+  "conversionPrimaryForGoalAtDraft": false,
+  "label": "RA-28 GAT S01 Stop Eating Egg Whites",
+  "key": "ra28-gat-s01",
+  "businessName": "SixPackAbs.com",
+  "entryRoute": "https://40plus.sixpackabs.com/gat",
+  "canonicalDestination": "https://shop.sixpackabs.com/pages/great-again-t",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t?utm_source=google&utm_medium=video_ad&utm_campaign=gat-s01-egg-whites&utm_content=9x16-59s",
+  "videos": [
+    {
+      "youtubeId": "7KqdFwVJLtI",
+      "version": "Codex 9:16 59s (45.75s)",
+      "utm": "9x16-59s"
+    }
+  ],
+  "copy": {
+    "headlines": [
+      "Stop Eating Egg Whites",
+      "Whole Eggs vs Egg Whites",
+      "Men Over 40 Food Swap",
+      "Why Keep The Egg Yolk",
+      "Watch This Free Food Video"
+    ],
+    "longHeadlines": [
+      "Daniel Rose explains the 12-week study comparing whole eggs against egg whites.",
+      "Why throwing away the yolk may be the wrong move for men over 40.",
+      "Watch the free video covering simple food swaps for men over 40."
+    ],
+    "descriptions": [
+      "Daniel Rose breaks down the whole eggs vs egg whites study for men over 40.",
+      "See the food swaps Daniel Rose covers in this free presentation for men over 40.",
+      "Simple food swaps explained plainly in a short free video by Daniel Rose."
+    ]
+  },
+  "thumbnail": "Blind pick X2 (Dan approved 2026-12-02), social media graphics/youtube/thumbnails/Great Again T S01 - Stop Eating Egg Whites/RA-28 | 9x16 | X2 FINAL.jpg"
+}
