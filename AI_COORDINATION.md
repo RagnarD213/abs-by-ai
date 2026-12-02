@@ -37,11 +37,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-28:ADS-DRAFT:2026-12-02:Antigravity.** YT `7KqdFwVJLtI`+X2 done; needs GAT campaign call. `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`.
 
-**[RO-39:SETUP:2026-12-02:Antigravity:M6](http://127.0.0.1:10136/).** Backups verified; R2 thumbnails awaiting pick.
+**RO-39:QUEUED:2026-12-02:Antigravity.** YT Dec 18 9AM (`7919637`); socials Dec 19 noon (`7919631`/`7919634`/`7919635`); R2 X1; `SL-39` ready. `Docs/RO39_SETUP_RECEIPT_20261202.md`.
 
 **[DS48-SETUP:REVIEW:2026-12-02:Codex](http://127.0.0.1:10249/).**
 
-**[RA-22:REVIEW:2026-12-02:Codex:M2](http://127.0.0.1:10222/table-v2/).** Revised food table; scene/kitchen choice pending.
+**RA-22:EDITING:2026-12-02:Codex:M2.** Wood/table locked; varied packaging and opening/look/voice review.
 
 **[RA-29:SETUP:2026-12-02:Antigravity:M6](http://127.0.0.1:10134/).** R2 backup verified; 5 R2 thumbnails awaiting pick.
 
@@ -69,7 +69,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **SL-36:QUEUED:2026-12-02:Antigravity.** S1 Feb2 (X7), S2 Feb4 (X3), S3 Feb9 (R2 X6: 7875265/7919214/7919219/7919222) 9AM CT all verified (189/200; Edit Queue uploaded). `Docs/SL36_SETUP_RECEIPT_20261130.md`.
 
-**DS-50/106/51:SETUP:2026-12-02:Antigravity.** DS-51 queued Feb11 (X5). DS-50 R2 covers: http://127.0.0.1:9988/. DS-106 (X7) audio hold (:9814). `Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md`.
+**DS-50/106/51:SETUP:2026-12-02:Antigravity.** DS-51 (Feb11, X5) & DS-50 (Feb13, Y5) scheduled/uploaded. DS-106 (X7) held on audio (:9814) + background ideas. `Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md`.
 
 **DS-32:HOLD:2026-11-30:Codex.** AI Job R2 as-is with X1. Shared waitlist Feb 6, 9 AM CT. Next: existing release routine. `Docs/DS32_SETUP_RECEIPT_20261130.md`.
 

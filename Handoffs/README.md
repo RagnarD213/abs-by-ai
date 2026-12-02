@@ -11,6 +11,10 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [I Crashed My Tesla LFC Setup](handoff-20261202-ro39-tesla-lfc-setup.md), 2026-12-02. **SCHEDULED (post-release checks only).** Dan approved R2 thumbnail X1; all 4 organic Blotato schedules verified (YouTube `7919637` Fri Dec 18 9 AM CT; FB `7919631` / IG `7919634` / TikTok `7919635` Sat Dec 19 noon CT; queue 197/200). Receipt: `Docs/RO39_SETUP_RECEIPT_20261202.md`. Remaining after Dec 18 release: verify YouTube public before Dec 19 socials, public cover tiles, English SRT, native tags, pinned comment, and article auto-publish.
+
+- [Great Again T S02 paid ad setup](handoff-20261201-ra29-gat-s02-ad-setup.md), 2026-12-01. **OPEN.** Dan approved RA-29 R2. Dan starts Gemini in Antigravity on the M6. First decision is the blind thumbnail pick.
+
 - [All American Greens VSL: Fable copy polish](handoff-20261201-fable-all-american-greens-polish.md), 2026-12-01. **OPEN: Dan starts a new Claude Code chat, Fable 5.2 High, fast mode off.** /copy-edit on its own copy of Dan's stitched draft; shorten the story; flag the unconfirmed claims.
 
 - [All American Greens VSL: Neon copy polish](handoff-20261201-neon-all-american-greens-polish.md), 2026-12-01. **OPEN: Dan starts Gemini 4 Neon High in Antigravity.** Same polish job in its own copy, for comparison with Fable's.
@@ -24,7 +28,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [Make the overnight editing system stable](handoff-20261130-overnight-system-stability.md), 2026-11-30. **OPEN: Dan starts a new Codex chat, GPT-6.2 Sol High, Standard.** Install a verified runtime separate from shared project edits, fix the current release mismatch, diagnose the M2 background file-access timeout, and prove both Macs pass stability checks. No production batch or overnight pilot is authorized.
 
-- [I Crashed My Tesla LFC R2](video-editing/RO-39-round-2-revisions.md), 2026-11-29. **OPEN: Dan starts a new Codex chat, GPT-6.2 Sol High, Standard, on the M2.** Impact-first opening, two new AI frame pairs, FSD driving B-roll, later real-damage reveal, no plate blurs and repeated-line repair. R1 preserved; R2 not started.
 - [Claude's scheduled tasks moved to Gemini / Antigravity](gemini-scheduled-tasks-20261129/README.md), 2026-11-29. **OPEN: Dan starts it in Antigravity on the M6 (newest Gemini Pro, High).** All Claude schedules are stopped; nothing queues videos, writes articles or pins comments until set up.
 - [Clear space on the M6, M2 and Extreme](handoff-20261129-m6-m2-extreme-space-cleanup.md), 2026-11-29. **OPEN: Dan starts in Plan drive space cleanup. Codex GPT-6.2 Sol Medium, Standard.** Recover M6 headroom first, then Extreme and M2 internal. Protect active reviews and renders. Use this brief for a fresh three-drive pass.
 - Joint Vigor VSL AD R27 (client feedback round), 2026-11-27. **OPEN: start now. Claude Opus 5.5 high. Hard deadline Sat 11-28 9 AM ET (save and unplug).** Handoff is private: SRM job folder, `HANDOFF-20261127-FEEDBACK-3-R27.md`.

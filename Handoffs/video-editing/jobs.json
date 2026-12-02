@@ -2964,13 +2964,15 @@
    "claude": "Read `Handoffs/video-editing/00-RULES.md`, then execute `Handoffs/video-editing/DS-50-why-i-sleep-at-63-degrees.md`: cut \"Why I Sleep At 63 Degrees\" from 10/15 roll C1759 with /shorts. Best take of every line, every gate, independent audit, deliver, send me the review copy, update the master list.",
    "codexModel": "GPT-6 Sol, high",
    "codex": "Read `Handoffs/video-editing/00-RULES.md` (Codex column + environment table), then execute `Handoffs/video-editing/DS-50-why-i-sleep-at-63-degrees.md` with `$long-form-content-edit` for take selection/audio/colour and `.claude/skills/shorts/SKILL.md` for vertical finishing. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "ready",
-   "note": "",
+   "state": "uploaded",
+   "note": "Scheduled Sat Feb 13, 2027 9 AM CT across all 4 platforms (FB 7919620, IG 7919622, TT 7919623, YT 7919624; cover Y5; 3-copy backups and saved posts SHA-256 verified).",
    "needs": "",
    "order": 130,
-   "updated": "2026-10-16",
-   "rev": 1,
-   "syncedRev": 1
+   "updated": "2026-12-02",
+   "rev": 2,
+   "syncedRev": 1,
+   "completed_at": 1796239473.435127,
+   "by": ""
   },
   {
    "id": "DS-51",
@@ -2985,15 +2987,15 @@
    "claude": "Read `Handoffs/video-editing/00-RULES.md`, then execute `Handoffs/video-editing/DS-51-3-ways-to-lose-fat-without-losing-muscle.md`: cut \"3 Ways To Lose Fat Without Losing Muscle\" from 10/15 roll C1759 with /shorts. Best take of every line, every gate, independent audit, deliver, send me the review copy, update the master list.",
    "codexModel": "GPT-6 Sol, high",
    "codex": "Read `Handoffs/video-editing/00-RULES.md` (Codex column + environment table), then execute `Handoffs/video-editing/DS-51-3-ways-to-lose-fat-without-losing-muscle.md` with `$long-form-content-edit` for take selection/audio/colour and `.claude/skills/shorts/SKILL.md` for vertical finishing. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "draft_review",
-   "note": "",
+   "state": "uploaded",
+   "note": "Scheduled Thu Feb 11, 2027 9 AM CT across all 4 platforms (FB 7919077, IG 7919079, TT 7919080, YT 7919082; cover X5; 3-copy backups and saved posts SHA-256 verified).",
    "needs": "",
    "order": 131,
-   "updated": "2026-11-18",
-   "rev": 2,
+   "updated": "2026-12-02",
+   "rev": 3,
    "syncedRev": 2,
-   "review_ready_at": 1795030135.673791,
-   "by": "claude"
+   "by": "",
+   "completed_at": 1796239075.718574
   },
   {
    "id": "DS-52",
@@ -5529,18 +5531,15 @@
    "claude": "AD (Great Again T long ad). Name this chat \"GAT L07 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-22-great-again-t-l07-your-low-fat-diet-is-lowering-your-testost.md`: cut \"Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone\" from the 11/13 green-screen shoot, rolls C1911. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L07 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-22-great-again-t-l07-your-low-fat-diet-is-lowering-your-testost.md`: cut \"Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone\" from the 11/13 green-screen shoot, rolls C1911. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "draft_review",
-   "note": "Revised opening: realistic low-fat groceries on a foreground table, identical in White and Wood. Checked; awaiting scene/kitchen choice. Full ad pending.",
+   "state": "in_progress",
+   "note": "Dan approved Wood kitchen and table layout. Refining varied realistic grocery packaging and preparing opening, colour and voice review.",
    "order": 242,
    "updated": "2026-12-02",
    "by": "Codex",
-   "rev": 6,
+   "rev": 7,
    "syncedRev": 2,
    "editor": "Codex",
-   "needs": "",
-   "review_ready_at": 1796238004.950443,
-   "review_question": "Does the table-and-food layout work, and which kitchen: White or Wood?",
-   "review_url": "http://127.0.0.1:10222/table-v2/"
+   "needs": ""
   },
   {
    "id": "RA-23",
@@ -5836,16 +5835,16 @@
    "claude": "CONTENT (LFC). Name this chat \"I Crashed My Tesla LFC R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md`: cut \"I Crashed My Tesla Because I Didn't Trust FSD\" from the 11/13 green-screen shoot, rolls C1914. Use /longform-edit (long-form green-screen standard: `.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`). Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.2 Sol, high",
    "codex": "CONTENT (LFC). Name this chat \"I Crashed My Tesla LFC R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md`: cut \"I Crashed My Tesla Because I Didn't Trust FSD\" from the 11/13 green-screen shoot, rolls C1914. Use `$long-form-content-edit` with the long-form green-screen standard (`.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`). Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "finalized",
-   "note": "Dan approved the exact 1080p R2 visual pass on Dec 2. Gemini setup handoff is open for Dan to start. Setup and publication remain pending.",
+   "state": "uploaded",
+   "note": "Setup complete Dec 2: approved R2 visual pass + R2 thumbnail X1 scheduled across all 4 organic platforms (YT 7919637 Fri Dec 18 9 AM CT; FB 7919631 / IG 7919634 / TT 7919635 Sat Dec 19 noon CT; queue 197/200). Receipt: Docs/RO39_SETUP_RECEIPT_20261202.md.",
    "order": 256,
    "updated": "2026-12-02",
-   "by": "Codex",
-   "rev": 29,
+   "by": "Antigravity",
+   "rev": 30,
    "syncedRev": 3,
    "editor": "Codex",
    "needs": "",
-   "completed_at": 1796232648.243105
+   "completed_at": 1796239621.9062872
   },
   {
    "id": "RO-40",
@@ -6031,6 +6030,23 @@
    "editor": "Codex",
    "needs": "",
    "completed_at": 1794872080.2065852
+  },
+  {
+   "id": "SL-39",
+   "list": "2",
+   "group": "Shorts from long-form",
+   "title": "I Crashed My Tesla Because I Didn't Trust FSD (RO-39; 3 Shorts; parent Dec 18 9AM Central, scheduled)",
+   "roll": "RO-39",
+   "size": "S",
+   "file": "SL-39-i-crashed-my-tesla-shorts.md",
+   "state": "ready",
+   "note": "Registered at RO-39 setup Dec 2. Propose 3 standalone vertical Shorts after parent RO-39 releases public Dec 18.",
+   "by": "Antigravity",
+   "order": 265,
+   "sub": "",
+   "updated": "2026-12-02",
+   "rev": 1,
+   "syncedRev": 0
   }
  ]
 }

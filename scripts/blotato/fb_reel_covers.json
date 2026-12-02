@@ -50,7 +50,7 @@
   {
     "schedule": "3563151",
     "when": "2026-10-17T22:00:00.000Z",
-    "match": "You have 4 ab muscles \u2014 not just a six-pack.",
+    "match": "You have 4 ab muscles — not just a six-pack.",
     "cover": "/Users/danielrose/Documents/Claude/Projects/Abs By AI/Short-form video content/covers/review/queue-bakeoff-20260924/round3-platform-layouts-20260925-fbd1/covers/07-A-youtube.jpg",
     "w": 1080,
     "h": 1920
@@ -58,7 +58,7 @@
   {
     "schedule": "3563159",
     "when": "2026-10-20T22:00:00.000Z",
-    "match": "The toe touch \u2014 a killer six-pack move you can do at home.",
+    "match": "The toe touch — a killer six-pack move you can do at home.",
     "cover": "/Users/danielrose/Documents/Claude/Projects/Abs By AI/Short-form video content/covers/review/queue-bakeoff-20260924/round3-platform-layouts-20260925-fbd1/covers/08-A-youtube.jpg",
     "w": 1080,
     "h": 1920
@@ -390,7 +390,7 @@
     "h": 1920
   },
   {
-    "match": "Most people jump rope with both feet \u2014 and that's why they keep tripping.",
+    "match": "Most people jump rope with both feet — and that's why they keep tripping.",
     "cover": "/Users/danielrose/Documents/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ds-17-approved.jpg",
     "w": 1080,
     "h": 1920
@@ -938,7 +938,7 @@
   {
     "job": "SL-08 short 5",
     "when": "2027-01-11T15:00:00.000Z",
-    "match": "Drink black coffee while you\u2019re fasting.",
+    "match": "Drink black coffee while you’re fasting.",
     "cover": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/sl08-short5-approved.png",
     "w": 1080,
     "h": 1920,
@@ -1839,5 +1839,23 @@
     "w": 1080,
     "h": 1920,
     "approval": "Dan approved X5 on 2026-12-01; approved film R2 on 2026-12-02"
+  },
+  {
+    "job": "RO-39",
+    "when": "2026-12-19T18:00:00.000Z",
+    "match": "I crashed my Tesla on the highway because I didn't trust Full Self-Driving.",
+    "w": 1280,
+    "h": 720,
+    "approval": "Dan approved R2 X1 on 2026-12-02",
+    "cover": "scripts/blotato/fb_covers/ro39-tesla-fsd-X1-FINAL.jpg"
+  },
+  {
+    "job": "DS-50",
+    "when": "2027-02-13T15:00:00.000Z",
+    "match": "Crank your AC down to 63 degrees every night. Don't care about what the AC haters say. Making your bedroom super cold is proven to make you sleep better.",
+    "cover": "scripts/blotato/fb_covers/ds50-Y5-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved Round 2 cover Y5 on 2026-12-02"
   }
 ]
