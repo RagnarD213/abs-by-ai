@@ -39,7 +39,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Sat Feb 6, 2027 9 AM CT on all 4 platforms (FB 7810681, IG 7810682, TT 7810683, YT 7810684); X5 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article checks; delete after release. `Docs/DS29_SETUP_RECEIPT_20261130.md`.
 
-**RA-18:REVIEW:2026-12-01:Codex.** [Review corrected hand layering and five narrated cutaway choices](http://127.0.0.1:10066/). M2 owns the edit. Dan approved all other graphics.
+**RA-18:REVIEW:2026-12-01:Codex.** [Full 2:48 ad rendered on M2, ready for Dan’s review](http://127.0.0.1:10067/). Includes the approved scoop, waist measurement and standing curl.
 
 **RA-17:REVIEW:2026-12-01:Codex:M2.** [Full 4:39 landscape review](http://127.0.0.1:10057/full-review.html). Independent visual review complete. Dan has approved the component cuts and received the full assembly.
 
