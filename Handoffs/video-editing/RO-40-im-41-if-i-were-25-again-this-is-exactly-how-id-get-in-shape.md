@@ -43,6 +43,22 @@ One 16:9 long-form. Shorts are cut from it later (List 2), nothing else. Covers 
 - **A0273** (Learning To Love It): plays under "After a few months I actually started to ENJOY eating like this.". Forcing down a huge plate turns into enjoying it. (7.8 s, 16:9, silent; full usable length, trim in context). `clip_library.py show A0273`. Label it AI-generated on the picture.
 - **A0274** (Can't Look): plays under "Trying to get abs without weighing yourself daily is like trying to get rich while never looking at your bank account.". He can't bring himself to look at the scale, then peeks. (5.3 s, 16:9, silent; full usable length, trim in context). `clip_library.py show A0274`. Label it AI-generated on the picture.
 
+## December 2 first-review decisions
+
+Dan reviewed the first opening and chose Balanced picture and Voice C (reference-fitted lav with the bass lift). Keep those settings through the revisions. R1 remains available at http://127.0.0.1:10240/.
+
+- Open with moving shirtless footage side by side. Label the older footage “Six Pack Shortcuts” and the current footage “Age 41.” Compare the 2011 three-minute home abs workout, the original M-100s, and the 2010 deadlift against the real poolside shoulder press and other shirtless takes.
+- At 0:04.19 put “The five things I do differently” on the left third. Blur the actual five rows. Reveal them as the corresponding sections begin, with all five readable at step five. The filmed points are get lean first, start with machines and cables, train 15 minutes every morning, fix your drinks and snacks, and weigh yourself every morning.
+- At 0:27.2 put two illustrated examples behind the presenter through the four-pack and ripped-six-pack lines. At left use a slightly defined torso, red X and “Don't Bulk.” At right use a clearly ripped torso, green check and “Bulk.”
+- At 0:44 show a moderately overweight younger Dan, shirtless, digging into a mountain of bulking food, including ground beef and mashed potatoes. The next review needs the start and end frames for approval before motion. Label generated motion “Dramatization - AI Generated Animation” throughout.
+- Separate the existing before and after stills by at least three full seconds of live presenter and label each “Real Photo of Me.” The opening comparison uses two real moving clips.
+
+### Source comparison
+
+I checked the archived excerpts and sampled 13 videos in the early-channel speaking inventory. The best matched front view is the [2011 three-minute home abs workout](https://www.youtube.com/watch?v=GJHDRlepMTM). Dan is shirtless on the left. Use the relaxed, hands-on-hips passage with his head and waist together. The [M-100s video](https://www.youtube.com/watch?v=bkD9LwDBWW0) has stronger ab separation, especially its smiling finish. The [2010 deadlift](https://www.youtube.com/watch?v=-UJHNZHbhiw&t=275s) has a usable shirtless Dan but more foreshortening and a spotter crossing the shot. The 2011 outdoor response is framed too close to compare torsos in the sampled images. The other interview excerpts generally showed clothing.
+
+I compared 38 current catalog clips, including presses, curls, lat spread, posing, vacuums and outdoor workouts. Use B0449, the real seated poolside dumbbell press from C1675, for the current half. The front-facing press keeps his abs and shoulders visible during the rep. B0429, hands on hips, and B0450, lateral raises, are alternatives. For the two teaching cards use separate real stock sources B0087 (slight definition) and B0089 (deep definition). Crop to the individual torsos, match their scale and keep the labels visible on a phone.
+
 ## Starter prompts
 
 **Claude: Opus 5.5, high effort.**

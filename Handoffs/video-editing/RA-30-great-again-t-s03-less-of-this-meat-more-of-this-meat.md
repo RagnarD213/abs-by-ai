@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S03 AD R1`.
 
 # RA-30: Great Again T S03: Less Of This Meat, More Of This Meat
 
-**Graphics approved December 2, 2026.** Dan approved all body graphics and asked to proceed with the full edit. Keep the previously approved white kitchen, Matched colour, Full voice and opening food graphics. The full cut is queued for the next M2 edit slot. [Body graphics review](http://127.0.0.1:10141/), [opening comparison](http://127.0.0.1:10140/).
+**[Full R1 review](http://127.0.0.1:10142/), December 2, 2026.** Dan approved the 41.31-second, 1080×1920 cut on December 2, 2026. The exact master is finalized in the Edit Queue. The white kitchen, Matched colour, Full voice and approved food, study, comparison and closing arrow graphics are in the review copy. [Opening comparison](http://127.0.0.1:10140/), [body graphics review](http://127.0.0.1:10141/).
 
 ## Read first
 
@@ -58,6 +58,21 @@ Benchmarked against the approved S01 master from the same roll. The independent 
 - The study graphic runs at 0:10–0:19.1, the equal-weight zinc comparison at 0:19.1–0:24.2, and the closing arrows at 0:38.9–0:41.3. The page pairs each proof with that part of the narration.
 - The four 1080×1920 proofs were checked against finalized S01 from the same roll. The independent audit cleared them for graphics approval. The 41.3-second audio measured −14.3 LUFS and −1.9 dBTP. Two numerical background-level flags remain at 0:10 and 0:24.2, with no interrupted words or measurable edit click. No audible listening was performed.
 - The working edit moved to `/Volumes/Extreme/_edit_work/RA-30` on the same M2. The old copy and original review link remain available. The destination was verified by hashes and a local test render. The current plan, approval record and checks live under `r1/body/`.
+
+## Full R1 review receipt
+
+Dan approved the body graphics on December 2. The final cut uses five C1906 segments and all 1,238 source-timed output frames. The white kitchen and Matched colour are carried through with the house key. The captions were aligned to the decoded speech, including two onset adjustments in the approved opening.
+
+- The study starts at 0:09.78 and leads into the sirloin comparison through 0:26.96. The approved opening steak graphic returns at 0:31.63–0:34.63, over the cut into the invitation. The closing crop widens slightly before the downward point to keep both forearms visible.
+- The exact film passed the delivery checks and an independent picture audit. The review covered 24 watch images, all 11 boundaries and 30 compliance frames. The 24 caption phrases cleared the graphics by at least 36 pixels and the audio checks detected no click at any of the four joins.
+- The selected Full voice matches the audition mix sample for sample. It measured −14.3 LUFS and −1.9 dBTP. The generic comparison kept two flags for room decay (88 ms against an 80 ms target) and spectral variation (0.080 against approximately 0.079). The exact-mix check passed. Audio checks were silent. The review page includes the voice comparison.
+- The exact review file SHA-256 is `85211ebc5b8144487bcb8603c730438f935279548016c4bd91e9100d7e2812ed`. The mirrored review was checked on Dan’s Mac. Both players were left paused with sound ready. The build and verification files are on the M2 under `/Volumes/Extreme/_edit_work/RA-30/r1/full`.
+
+## Paid ad setup
+
+Dan asked Codex to set up S03 in this chat. The approved master and captions were filed under `Codex Ad Videos/Less Of This Meat, More Of This Meat - RA-30` and verified byte for byte against the private Drive backup. [Private approved master](https://drive.google.com/file/d/1E8uMCVu1CC3nQL-FD_9m7XYpdyZPhxMg/view)
+
+The YouTube description and ad copy are drafted. The tracked Great Again T destination loads over HTTPS and preserves its ad tracking values. The live account has no Great Again T Demand Gen campaign. Eight thumbnail choices are ready for Dan’s pick. The unlisted YouTube upload follows that pick. [Thumbnail review](http://127.0.0.1:10143/)
 
 ## Starter prompts
 
