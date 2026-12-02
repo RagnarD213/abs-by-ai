@@ -10,6 +10,13 @@ description: >
   use /youtube-packaging. For a fully AI-generated video ad use /make-ad.
 ---
 
+Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit.
+
+
+## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
+
+Whenever proposing spoken-line cuts, trims, or cutdowns (to fit a Short under 66 s / 60 s, tighten a Short from long-form, or trim an ad, long-form video, or VSL), **always paste the full continuous word-for-word transcript and mark every proposed deletion inline with strikethrough** (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages), never just timestamp bullets or isolated snippets. Put the concise runtime math (current length, seconds cut, `1.0x` length, and accelerated speed/length if speeding up) directly below the transcript. Applies across Claude, Codex and Antigravity (`AGENTS.md`, `_shared/VIDEO-RULES.md`, memory `proposed-cuts-full-transcript-strikethrough`).
+
 ## Shorts from long-form: review vertical drafts first (Dan, 2026-11-16)
 
 No separate horizontal selection previews for Shorts cut from long-form. The first review goes directly to actual 1080x1920 vertical drafts with colour-correction options, playable level-matched voice choices, normal captions/graphics/clip treatment, and each title with its full word-for-word transcript. The approved parent's look and voice may be the recommended baseline, but do not hide the alternatives. This supersedes the October 20 exemption from new look/voice choices. Segment selection can happen on the vertical review; the old Step 2 wording is not a mandatory stop before proposed vertical drafts.
@@ -31,9 +38,10 @@ For a green-screen reaction, read [the Codex R5 reference](reference/ds40-codex-
 before planning: early full-screen clip with 0.40 lower-left Dan/laptop → titled horizontal clip still speaking →
 Dan's response with the clip silently moving behind his hair → moving Soft Blue Light field. Preserve R5's
 handover, title ABOVE the panel, and colour reference on Dan and the clip. No AI owns green-screen editing (Dan,
-2026-10-27: "let's not have any rule for which one"): a video stays with the AI it started on, and for a new
-reaction Short his lean is Codex (newest Sol, high). Other video categories and setup keep their routing. See VIDEO-RULES,
-"Reaction videos: the locked format, start to finish". Use the existing round/sole-owner transfer for an actual
+2026-10-27: "let's not have any rule for which one"): a video stays with the AI it started on.
+Use Codex GPT-6.2 Astra High for the first cut of the next new, unowned reaction Short. Record the result against R5
+and Dan's revision feedback before recommending any wider editing change. After the trial, the normal lean for new
+reaction Shorts is Codex Sol High pending Dan's decision. See the shared VIDEO-RULES, "Reaction videos: the locked format, start to finish". Use the existing round/sole-owner transfer for an actual
 continuation; this format lock itself starts no production. The DS-33/DS-44 layout notes below are historical.
 
 ## Edit slot first (Dan, 2026-10-21)
@@ -1563,3 +1571,9 @@ For a talking Short from a green-screen roll (11/13 shoot B-series and similar),
 moving field in W/T windows sized to the gate's 27 % head floor and centred on his body midline, transparent study-card overlay,
 library cutaways with real cadence checks. Its README lists the traps (Whisper timing on these rolls, the flicker harness and a
 white tank, stale graphics timing in the build).
+
+## Dedicated-short lessons: DS-48 Jump Rope (2026-12-02)
+
+- A full-pass transcript can hide an entire repeated sentence opening inside one stretched word. On C1758, the first “Researchers keep a list” and the complete restarted sentence became one long “of.” Removing only the silence preserved the abandoned phrase. Isolated `medium.en` on the original source revealed the complete second read. Remove the abandoned phrase in full, then re-time captions on the exact cut and re-run the shared junk check.
+- Pause running captions on full-screen comparison cards that carry their own text; retain the complete SRT. Quantize resumed ASS cue starts upward and ends downward at card boundaries so centisecond rounding cannot leave a one-frame collision.
+- Check every caption chunk against the source wording and high-confidence acoustic cue onsets. DS-48 small-ASR wrote “triple out less” for “trip a lot less” and placed “Skip” about 630 ms early across a breath. A separate WAV2VEC2 alignment exposed the onset errors; keep raw ASR, correction receipts and unchanged-audio hashes. Confidence alone does not clear clip-edge or function-word alignments.

@@ -1,3 +1,19 @@
+## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
+
+Dan, reviewing proposed cuts to trim an off-the-cuff Short under 66 s / 60 s (`DS-45` R1 to R2): *"This is hard for me to understand: what you're cutting. What I want is a transcript of the full off-cut video and then strike-through font on the parts you want to cut. Let's modify our video editing skills, the short form from long form, to always make this the approach and also modify this across all AIs, across Claude and Codex as well."*
+
+- **Mandatory format across Claude, Codex and Antigravity:** Whenever proposing spoken-line cuts, trims, or cutdowns in any video editing workflow (dedicated Shorts, Shorts extracted from long-form, short ad cutdowns, long-form content, filmed ads, website videos, or VSLs), paste the **entire continuous word-for-word transcript** of the video (or candidate segment) and format every proposed deletion inline with **strikethrough** (`~~cut text~~` in Markdown chat/docs, `<del>...</del>` on HTML review pages).
+- **Never** present proposed cuts only as timestamp ranges or disconnected bullet summaries of removed lines. Dan needs to read straight through from start to finish and hear how the kept lines flow together.
+- Put concise runtime math directly underneath (current runtime, total seconds cut, resulting `1.0x` runtime, and accelerated speed/runtime if speeding up). If presenting an alternative cut plan, show its full strikethrough transcript cleanly too rather than asking Dan to splice timestamps in his head. Full rule: `AGENTS.md`. Memory: `proposed-cuts-full-transcript-strikethrough`.
+
+## Review timing for video edits (Dan, December 1, 2026)
+
+Use [daytime and overnight review pacing](PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing) when choosing how much to cut before asking Dan. This governs review timing across formats.
+
+## First review for every new Great Again T ad (Dan, 2026-11-30)
+
+Before building the longer cut, show Dan the first few seconds of the ad side by side in the RA-20 white kitchen and the Great Again T VSL wood kitchen. Use the same opening take, timing, framing, presenter color, voice, captions and graphics in both samples so Dan can judge the background. Record his choice for that ad. Dan preferred the white kitchen for RA-20.
+
 ## The editor chooses takes (Dan, 2026-11-30)
 
 For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.

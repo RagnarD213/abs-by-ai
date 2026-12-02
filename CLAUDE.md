@@ -1,3 +1,15 @@
+## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
+
+Standing rule for Claude, Codex and Antigravity across all video editing skills (dedicated Shorts, Shorts from long-form, short ad cutdowns, long-form, ads, website videos, and VSLs). Whenever proposing spoken-line cuts or trims, always paste the **full continuous word-for-word transcript** with **strikethrough** (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages) directly on the exact words/sentences proposed for removal, never just timestamp lists or isolated bullets. Include concise runtime math right below the transcript. Full rule: AGENTS.md and `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `proposed-cuts-full-transcript-strikethrough`.
+
+## Product naming
+
+For product naming, use the prior contest decisions and the first-round comparison in `Docs/memory/product-naming.md`. Recommend a name from the buyer’s language and the reason to buy. Record whether the winner reached the shortlist before Dan supplied it.
+
+## Keep private plans off the personal dashboard (Dan, 2026-11-30)
+
+The Abs By AI board at `/dash` can be seen by others. Keep workouts, dates, private outings, personal companions and women's names off its cards, calendar and notes. Use private calendar information only to check availability. Leave the time open on the board or use “Unavailable” when an explicit hold is needed. See `workboard/PLANNING.md`.
+
 ## The editor chooses takes (Dan, 2026-11-30)
 
 For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.
