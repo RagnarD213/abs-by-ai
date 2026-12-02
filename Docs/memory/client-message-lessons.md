@@ -15,7 +15,3 @@ Dan edited a client feedback reply before sending it (2026-11-27) and asked me t
 **Why:** clients get a clear recommendation and a date, and the message sounds like him.
 
 **How to apply:** every client message draft (Upwork, email) for any client job. Put a proposed delivery day in the draft and flag it for him to change. Rule also in `client-vsl/reference/ROUNDS.md`, "Client messages". Related: [[client-ledger-gates-client-work]].
-
-## December 2, 2026: dedicated client-message skill
-
-Use `.claude/skills/client-message/SKILL.md` (Codex: `$client-message`) for client replies. Dan's sent edit leads with substantial verified progress, points to the revision table, transparently names remaining fixes and explains why sharing now lets the client review while work proceeds. End with the actual next action, a timely feedback request and accountability for access. Preserve meaning while cleaning grammar; never invent page counts, current work or deadlines. ALWAYS verify named recipient access AND Anyone with the link, Viewer on all delivered Drive folders/files, read permissions back and test logged out before handover/send. A user-pasted sent message is user-reported correspondence, not a verified tool send.

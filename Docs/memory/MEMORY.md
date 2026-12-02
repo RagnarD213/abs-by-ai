@@ -112,7 +112,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Ad claims](ad-copy-no-unbelievable-claims.md): believable only
 - [VSL scripts from Dan's outline](vsl-scripts-from-dans-outline.md): 11-09: Dan rejected AI-outlined VSL scripts as awful; script only from his outline, his/V Shred voice; intro = proven idea + original attention idea
 - [Copy contest VSL workflow](copy-contest-vsl-workflow.md): 12-01: `/copy-contest` new VSL method; Dan writes outline + ~1m intro verbatim; Fable/Opus/Neon/Astra compete blind per section on review page; auto-stitch into unified VSL
-- [Compromised Site legacy subdomains + Investigation lock](google-ads-compromised-site-legacy-subdomains-and-investigation-lock.md): 12-02: check crt.sh for NXDOMAIN parked subdomains (301 + SSL to root); `Decision type: Google Investigation` needs gTech specialist manual override, not Policy Manager appeals
+- [Google Ads compliance (/ads-compliance)](google-ads-compromised-site-legacy-subdomains-and-investigation-lock.md): 12-02: `/ads-compliance` two-gear workflow (fast API triage -> Carbon+Opus+Astra read-only diagnosis, unified Carbon fix, Opus single-line-break gTech emails); check crt.sh NXDOMAIN subdomains + `Google Investigation` manual override
 - [All American Greens VSL lessons](all-american-greens-vsl-contest-lessons.md): 12-01: Neon won ~70% of AI words; Fable won mid-script punch (1,000% BPA, zero jargon, specific kitchen hassle, 58w taste open); Opus won fast reveal + chlorella
 - [Model proven funnels exactly](model-proven-funnels-exactly.md): 11-08: copy what winners actually do (check transcript); no 'improvements' from general judgment
 ## More by topic (open the hub, then the entry)
