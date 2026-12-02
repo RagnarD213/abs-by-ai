@@ -76,6 +76,8 @@ The YouTube description and ad copy are drafted. The tracked Great Again T desti
 
 Dan chose Round 2 X4 as the base and requested five variations with new backgrounds, a shirtless upper-body portrait, subtle late-40s aging, salt-and-pepper hair, and no glasses. Round 3 keeps the X4 pointing pose, foods and wording. The thumbnail awaits Dan’s pick before the unlisted upload. [Round 3 thumbnail review](http://127.0.0.1:10145/)
 
+Dan chose Round 3 X2 as the base. Round 4 has two versions with slightly more open eyes, a lightly browned chicken breast placed lower right, and the chicken caption lower left so the abs stay visible. X1 is glasses-free and X2 has glasses. The unlisted upload awaits Dan’s choice. [Round 4 thumbnail review](http://127.0.0.1:10146/)
+
 ## Starter prompts
 
 **Claude: Opus 5.5, high effort.**
