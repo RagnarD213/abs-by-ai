@@ -1,4 +1,4 @@
-# All American Greens Upsell 4: Abs By AI, CONTEST-READY OUTLINE (2026-12-03, awaiting Dan's approval)
+# All American Greens Upsell 4: Abs By AI, CONTEST-READY OUTLINE (2026-12-03, approved by Dan 2026-12-03)
 
 **Google Doc for Dan:** https://docs.google.com/document/d/18i5Rdejg8ucdlxY2SgiqnzyirozyTxEx3xhFxt0dg3k/edit
 
@@ -223,10 +223,6 @@ Whole script: 950 to 1,300 spoken words (the model is about 990; section ranges 
 - No open section contains a line meant to be spoken. The only speakable text is the fixed price and guarantee passages.
 - No style instructions. `/copy-contest` assigns each writer a style.
 
-## Contest (ready to set up, not started)
+## Contest (set up 2026-12-03, not started)
 
-`Contest/copy-contest-aag-upsell-4-20261203/` holds `sections.json`, `banned.json` and the model transcript. Nothing has been sent to any writer. After Dan approves this outline:
-
-```bash
-python3 .claude/skills/copy-contest/scripts/init_contest.py --dir "Contest/copy-contest-aag-upsell-4-20261203" --title "All American Greens Upsell 4 - Abs By AI" --kind new --sections-file "Contest/copy-contest-aag-upsell-4-20261203/sections.json" --word-range 950,1300 --banned-file "Contest/copy-contest-aag-upsell-4-20261203/banned.json" --reading "Contest/copy-contest-aag-upsell-4-20261203/packets/model-reference.txt" --reading "Docs/memory/all-american-greens-audience-framing.md"
-```
+`Contest/copy-contest-aag-upsell-4-20261203/` was initialized with `init_contest.py` (writers Fable and Neon, styles reversed from Upsell 3 and kept private). Handoffs: `Handoffs/handoff-20261203-aag-upsell-4-copy-contest-coordinator.md` and `Handoffs/handoff-20261203-aag-upsell-4-copy-contest-neon.md`. Dan starts both.

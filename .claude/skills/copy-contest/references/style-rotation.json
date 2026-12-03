@@ -17,6 +17,14 @@
         "neon": "testogreens"
       },
       "note": "First styled contest; pairing drawn at random. Styles added by supplement after the brief was built."
+    },
+    {
+      "contest": "copy-contest-aag-upsell-4-20261203",
+      "date": "2026-12-03",
+      "assignments": {
+        "fable": "testogreens",
+        "neon": "vshred"
+      }
     }
   ]
 }
