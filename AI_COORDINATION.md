@@ -37,12 +37,12 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-24:REVIEW:2026-12-03:Codex:M2.** [L20 first minute](http://127.0.0.1:11524/).
 
-**RA-23:REVIEW:2026-12-03:Codex.** [Pool reveal music revision](http://127.0.0.1:10424/#pool-opening). All pool and presenter frames approved for motion. Sax and bass enter at 10.90s. No motion or full master delivered.
+**RA-23:REVIEW:2026-12-03:Codex.** [Blues-rock opening and wah-wah reveal](http://127.0.0.1:10424/#pool-opening). All picture frames approved for motion. Both music cues revised; change on first exit step at 10.90s.
 
 **RO-40:REVIEW:2026-12-03:Codex:M2.** [Round 5](http://127.0.0.1:10245/). Checked smile and single bite at 0:43–0:47. Dan reviews this motion before the full render.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
-**RA-23:REVIEW:2026-12-03:Codex.** [Pool reveal music revision](http://127.0.0.1:10424/#pool-opening). All pool and presenter frames approved for motion. Sax and bass enter at 10.90s. No motion or full master delivered.
+**RA-23:REVIEW:2026-12-03:Codex.** [Blues-rock opening and wah-wah reveal](http://127.0.0.1:10424/#pool-opening). All picture frames approved for motion. Both music cues revised; change on first exit step at 10.90s.
 
 **RA-28:ADS-DRAFT:2026-12-02:Antigravity.** YT `7KqdFwVJLtI`+X2 done; needs GAT campaign call. `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`.
 
