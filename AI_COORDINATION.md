@@ -35,7 +35,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**RA-24:REVIEW:2026-12-03:Codex.** [L20 kitchens](http://127.0.0.1:11424/). M2.
+**RA-24:ACTIVE:2026-12-03:Codex:M2:wood-approved.**
 
 **RA-23:REVIEW:2026-12-03:Codex.** [New male cast in both pool looks](http://127.0.0.1:10424/#man-r3). Both women and wood kitchen approved.
 
