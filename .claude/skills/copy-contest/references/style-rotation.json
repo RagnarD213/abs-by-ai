@@ -1,1 +1,22 @@
-{"history": [{"contest": "copy-contest-aag-upsell-2-20261203", "date": "2026-12-03", "assignments": {"fable": "none", "neon": "none"}, "note": "Pre-style contest (same brief for both)."}]}
+{
+  "history": [
+    {
+      "contest": "copy-contest-aag-upsell-2-20261203",
+      "date": "2026-12-03",
+      "assignments": {
+        "fable": "none",
+        "neon": "none"
+      },
+      "note": "Pre-style contest (same brief for both)."
+    },
+    {
+      "contest": "copy-contest-aag-upsell-3-20261203",
+      "date": "2026-12-03",
+      "assignments": {
+        "fable": "vshred",
+        "neon": "testogreens"
+      },
+      "note": "First styled contest; pairing drawn at random. Styles added by supplement after the brief was built."
+    }
+  ]
+}
