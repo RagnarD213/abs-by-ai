@@ -1,3 +1,5 @@
+For sales-video work, follow the [direct-response editing rule](../../.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
+
 Read `_shared/VIDEO-RULES.md` first.
 
 # Video editing handoffs — rules every job shares

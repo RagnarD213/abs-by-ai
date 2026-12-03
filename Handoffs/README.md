@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Great Again T L02 paid ad setup receipt](../Docs/RA18_GAT_L02_AD_SETUP_RECEIPT_20261202.md), 2026-12-02. **YOUTUBE READY.** Unlisted HD upload and tighter X4 thumbnail verified. Google Ads placement awaits campaign account and daily budget.
+
 - [Great Again T S02 paid ad setup](handoff-20261201-ra29-gat-s02-ad-setup.md), 2026-12-01. **OPEN.** Dan approved RA-29 R2. Dan starts Gemini in Antigravity on the M6. First decision is the blind thumbnail pick.
 
 - [Great Again T S01 paid ad setup](handoff-20261201-ra28-gat-s01-ad-setup.md), 2026-12-01. **OPEN.** Dan approved RA-28 R1. Dan starts Gemini in Antigravity on the M6. First decision is the blind thumbnail pick.

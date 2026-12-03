@@ -1,0 +1,46 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "draftReason": "Awaiting campaign account and daily budget authorization. Verify purchase attribution across the quiz redirect before serving.",
+  "label": "RA-20 GAT L04 Stop Throwing Out the Yolk",
+  "key": "ra20-gat-l04",
+  "accountId": null,
+  "checkedAccountId": "3427170837",
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "conversionActionId": "7907328453",
+  "conversionPrimaryForGoalAtDraft": false,
+  "businessName": "SixPackAbs.com",
+  "entryRoute": "https://shop.sixpackabs.com/pages/great-again-t-quiz",
+  "canonicalDestination": "https://shop.sixpackabs.com/pages/great-again-t",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t-quiz?utm_source=google&utm_medium=video_ad&utm_campaign=gat-l04-stop-throwing-out-the-yolk&utm_content=16x9-full",
+  "callToAction": "Watch Now",
+  "videos": [
+    {
+      "youtubeId": "qewBJqRxyXY",
+      "version": "Approved Round 4 16:9",
+      "utm": "16x9-full"
+    }
+  ],
+  "copy": {
+    "headlines": [
+      "Stop Throwing Out the Yolk",
+      "Whole Eggs vs Egg Whites",
+      "Why I Keep the Yolk",
+      "Food Swaps with Daniel Rose",
+      "Watch the Free Food Video"
+    ],
+    "longHeadlines": [
+      "Daniel Rose explains a study comparing whole eggs and egg whites after training.",
+      "See why Daniel Rose started keeping the yolk in his morning eggs.",
+      "Answer four quick questions to watch Daniel Rose’s free video on food swaps."
+    ],
+    "descriptions": [
+      "See how researchers compared whole eggs and egg whites over 12 weeks.",
+      "Daniel Rose explains what the egg study measured and why he changed his breakfast.",
+      "Start with four quick questions, then watch the free video on food swaps."
+    ]
+  },
+  "callToActionEnum": "WATCH_NOW",
+  "thumbnail": "Round 2 X3, approved December 2, 2026"
+}

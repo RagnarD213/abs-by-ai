@@ -59,6 +59,14 @@ I checked the archived excerpts and sampled 13 videos in the early-channel speak
 
 I compared 38 current catalog clips, including presses, curls, lat spread, posing, vacuums and outdoor workouts. Use B0449, the real seated poolside dumbbell press from C1675, for the current half. The front-facing press keeps his abs and shoulders visible during the rep. B0429, hands on hips, and B0450, lateral raises, are alternatives. For the two teaching cards use separate real stock sources B0087 (slight definition) and B0089 (deep definition). Crop to the individual torsos, match their scale and keep the labels visible on a phone.
 
+## Round 2 delivered for approval
+
+[Revised opening and four chapter previews](http://127.0.0.1:10241/). Dan approved Balanced color and Voice C fitted with bass lift in R1. R2 awaits Dan’s review. The 62.03-second opening uses the shirtless three-minute Six Pack Shortcuts workout and B0449, the real seated shoulder press. The five-habit board returns at each section. At 0:27 the two torso cards sit behind Dan. The before and after stills each read “Real Photo of Me” and are separated by 3.57 seconds of moving presenter.
+
+The proposed food scene spans 0:43.28–0:51.25. Start and end frames were made with a young-Dan reference in Flow and reframed using the Codex subscription. The preview holds them under the actual narration. Dan must approve them before animation, then review the motion before the full render. No AI video was generated this round. No full-length master was rendered or published.
+
+The opening and four 1080p chapter clips passed independent inspection. The opening WATCH logged 37 images, 17 boundaries and zero open defects. Voice matched C. The scale, toes and readout remain clear of the disclosure in the fifth preview. Browser playback and seeking were checked silently on the M6, both players were left paused and sound-ready, and the owner notification was sent. Opening SHA-256 is `e1d65afc59505245f428002bfb6e1f91b5d69176fe22214c7c8311edb6e6f8c1`. The matching MP4 and SRT were placed in Videos to Review. M2 work and QA are in `/Volumes/Extreme/_edit_work/RO-40/r2`.
+
 ## Starter prompts
 
 **Claude: Opus 5.5, high effort.**
@@ -66,3 +74,27 @@ I compared 38 current catalog clips, including presses, curls, lat spread, posin
 
 **Codex: GPT-6.1 Sol, high effort.**
 > CONTENT (LFC). Name this chat "I'm 41. If I LFC R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md`: cut "I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape." from the 11/13 green-screen shoot, rolls C1914 + C1915. Use `$long-form-content-edit` with the long-form green-screen standard (`.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`). Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.
+
+## Round 3 opening review, December 2
+
+[Play the 62-second opening and four later list reveals](http://127.0.0.1:10242/). Balanced color and Voice C fitted with bass lift carry forward. Dan’s opening, graphics and eating-scene decisions are pending.
+
+| Film time | Revised picture |
+|---|---|
+| 0:00–0:04 | Full-screen comparison labeled “me in my 20s” and “Me at 41”. Younger Dan stands relaxed 17.50–21.70 seconds into the full original M-100s upload, before the workout. The right side is the real seated dumbbell press, B0449. |
+| 0:04–0:09 | “The five things I would have done differently” with all five habits blurred and one moving highlight. The same title and accent return on all five reveals. |
+| 0:11–0:22 | Two separate house three-photo cards from RO-32. The real before trio and studio after trio each carry “Real Photos of Me”. 3.57 seconds of live presenter separate them. |
+| 0:27–0:35 | The red example is retained. The green card uses the flexed competitor at 0:44 in B0189. Dan’s arm passes in front of the photo. |
+| 0:43–0:51 | Two proposed frames show younger Dan wearing his dark rectangular glasses and smiling as he scoops and takes a bite. Dan reviews these endpoints before animation and the motion before a full render. |
+
+The exact 1080p opening and four narrated contexts passed independent visual inspection. The locked opening is `b9ce00db150ee6ade94ad12e27bd809bce0c62c4bce9d9a10d930e14f7601773`. This round generated still images only. No paid generation or full-film export.
+
+## Round 4 meal motion review
+
+December 3. Dan approved the R3 opening shots, graphics, and both meal frames. The [62-second narrated opening](http://127.0.0.1:10243/) uses “Me In My 20s” and “Me At 41” over the approved moving shots at 0:00–0:04. The single new decision is the eating motion at 0:43.28–0:51.25. The full-film render follows Dan’s motion approval.
+
+Two Veo 3.1 Fast takes were generated in Flow using 20 subscription credits total and $0 in paid API charges. Both full originals were archived on M2 and Drive with matching SHA-256 values under G-6fbbc1f25bb50d66 and G-60b6b5ca9dc9ff13. The edit uses the second take from native frames 0 through 166 at 87.26% playback speed, ending on the approved smiling bite. The late repeated motion is excluded. Permanent keeper registration awaits Dan’s approval. The original R3 Voice C fitted with bass lift and subtitle sidecar match byte for byte.
+
+The two graphics and meal cut were verified on the actual 1920×1080 export. The independent check covered all 17 transitions and all 239 rendered meal frames. The disclosure stays visible throughout. Exact edit SHA-256 is `1bd37be973d0b49fc004b7d45637aeb997441f2ffad913b170442b707872f1b8`. The review MP4 and SRT are also in Videos to Review on Expansion. The independent report and the frame, voice, archive and browser receipts are in the R4 edit folder.
+
+The delivery check passed 38 rows and flagged five lower-third samples as possible burned captions. All 36 sampled bands were visually checked on the outgoing copy. The scene contains the required disclosures and food highlights, and the spoken captions are in the SRT. The automatic flag and the visual finding are retained in the R4 QA folder.

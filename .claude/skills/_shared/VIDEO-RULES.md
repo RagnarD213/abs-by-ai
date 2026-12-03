@@ -1,3 +1,19 @@
+## Transformation photos in every video edit (Dan, December 2, 2026)
+
+Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
+
+Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
+
+Frame each before and after photo separately from the uncropped original. Use a previously approved card in the same format as a visual reference. For landscape, see the [approved Great Again T L01 three-photo card at 3:37](../../../Handoffs/video-editing/RA-17-great-again-t-l01-eat-more-of-this-less-of-this.md). Center the person within each panel by eye, allowing for the pose. Leave room for the head, arms and elbows. On shirtless shots, show enough actual shorts, jeans or swimwear to read clearly as clothing. Keep captions and disclosures clear of that clothing. If the pose cannot fit, widen the crop or choose a wider original. Inspect every panel in the rendered video at the start and tightest point of any zoom, at full size and at phone size.
+
+## Direct-response video editing
+
+Dan, December 2, 2026. Edit ads, VSLs, upsells and sales cutdowns as a direct-response marketer. Start with the buyer. What makes them stop, how quickly can they see the benefit, what makes the promise believable, and why should they click now? Spend editing and review time on those moments. Preserve Dan’s approved filmed wording and voice.
+
+Across every video format, the editor owns routine proof details. In organic content, use the viewer’s reason for watching to judge what deserves screen time. Use the existing script, source pack and footage to make the point clear. Put a supported number on screen when it helps the sale. If an optional detail is uncertain, simplify the graphic or leave that detail out and keep cutting. Put citations in the edit notes. A study mention does not commission a research or compliance audit. Do not ask Dan to find a paper, recall which study he used, adjudicate study design, or approve a citation. Never invent proof.
+
+For example, when a diet study supports a breakfast-swap passage, show the viewer the two breakfasts, label the diet comparison accurately and land the swap on Dan’s gesture. The editor makes that call. Show Dan the selling sequence in motion. Bring him a specific recommendation when his choice changes the hook, demonstration, offer or call to action, or when a concrete conflict such as two different offer prices genuinely needs his decision. Continue the rest of the edit. These instructions apply to planning, editing, independent review and revision notes.
+
 ## The editor chooses takes (Dan, 2026-11-30)
 
 For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.

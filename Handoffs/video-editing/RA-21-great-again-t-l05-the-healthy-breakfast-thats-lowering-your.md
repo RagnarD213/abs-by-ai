@@ -2,7 +2,7 @@ AD (Great Again T long ad). Task name: `GAT L05 AD R1`.
 
 # RA-21: Great Again T L05: The "Healthy" Breakfast That's Lowering Your Testosterone
 
-**Dan selected the VSL wood kitchen for L05.** [Review the foreground breakfast table against the prior cards](http://127.0.0.1:10421/). The 12-second comparison is checked and awaits his staging choice. The [colour, framing and voice options](http://127.0.0.1:10321/) remain available.
+**Dan selected the wood kitchen, breakfast cards, House colour, original framing and House bass, and approved all four R4 excerpts.** [Review the transformation and closing invitation](http://127.0.0.1:10621/). The complete ad is mapped to 2:47. See the [approved R4 excerpts](http://127.0.0.1:10521/).
 
 ## Read first
 

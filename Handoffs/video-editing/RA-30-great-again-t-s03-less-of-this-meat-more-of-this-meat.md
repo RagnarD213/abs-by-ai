@@ -72,7 +72,13 @@ Dan approved the body graphics on December 2. The final cut uses five C1906 segm
 
 Dan asked Codex to set up S03 in this chat. The approved master and captions were filed under `Codex Ad Videos/Less Of This Meat, More Of This Meat - RA-30` and verified byte for byte against the private Drive backup. [Private approved master](https://drive.google.com/file/d/1E8uMCVu1CC3nQL-FD_9m7XYpdyZPhxMg/view)
 
-The YouTube description and ad copy are drafted. The tracked Great Again T destination loads over HTTPS and preserves its ad tracking values. The live account has no Great Again T Demand Gen campaign. Eight thumbnail choices are ready for Dan’s pick. The unlisted YouTube upload follows that pick. [Thumbnail review](http://127.0.0.1:10143/)
+The YouTube description and ad copy are drafted. The tracked Great Again T destination loads over HTTPS and preserves its ad tracking values. The live account has no Great Again T Demand Gen campaign. Dan declined the eight first-round thumbnails and requested five with the same pointing pose. Round 2 shows his right hand on the viewer’s left pointing up at an appetizing steak and his left hand on the viewer’s right pointing down at dry chicken breast. Both labels use Dan’s exact wording. The unlisted YouTube upload follows his pick. [Round 2 thumbnail review](http://127.0.0.1:10144/) · [Previous thumbnail review](http://127.0.0.1:10143/)
+
+Dan chose Round 2 X4 as the base and requested five variations with new backgrounds, a shirtless upper-body portrait, subtle late-40s aging, salt-and-pepper hair, and no glasses. Round 3 keeps the X4 pointing pose, foods and wording. The thumbnail awaits Dan’s pick before the unlisted upload. [Round 3 thumbnail review](http://127.0.0.1:10145/)
+
+Dan chose Round 3 X2 as the base. Round 4 has two versions with slightly more open eyes, a lightly browned chicken breast placed lower right, and the chicken caption lower left so the abs stay visible. X1 is glasses-free and X2 has glasses. The unlisted upload awaits Dan’s choice. [Round 4 thumbnail review](http://127.0.0.1:10146/)
+
+Dan picked Round 4 X2 with glasses. The final lettering uses “Eat this meat!” larger at upper right and “Don't eat that meat!” larger at lower left, with arrows to the meats. The exact 41.31-second approved cut is uploaded unlisted. The revised thumbnail was set and checked on YouTube. The Google Ads draft is ready. Placement awaits account and budget approval for a Great Again T campaign. [Unlisted S03](https://youtu.be/vyCCjwZgyB4) · [Setup receipt](../../Docs/RA30_GAT_S03_AD_SETUP_RECEIPT_20261202.md)
 
 ## Starter prompts
 

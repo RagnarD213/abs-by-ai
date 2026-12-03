@@ -1,0 +1,41 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "accountId": "3427170837",
+  "campaignId": null,
+  "conversionActionId": "7907328453",
+  "conversionPrimaryForGoalAtDraft": false,
+  "key": "ra17-gat-l01",
+  "businessName": "SixPackAbs.com",
+  "label": "RA-17 GAT L01 Eat More of This, Less of This",
+  "entryRoute": "https://40plus.sixpackabs.com/gat",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t?utm_source=google&utm_medium=video_ad&utm_campaign=gat-l01-eat-more-of-this&utm_content=16x9-full",
+  "videos": [
+    {
+      "youtubeId": "Au-OZ0cgJrw",
+      "version": "R13 approved 16:9",
+      "utm": "16x9-full"
+    }
+  ],
+  "copy": {
+    "headlines": [
+      "Eat More of This, Less of This",
+      "Whole Eggs vs Egg Whites",
+      "Three Food Swaps After 40",
+      "Cooking Oils and Food Swaps",
+      "Watch the Free Food Video"
+    ],
+    "longHeadlines": [
+      "Daniel Rose compares whole eggs and egg whites in a 12-week study of men who lift.",
+      "Three everyday food swaps, starting with what goes in the breakfast skillet.",
+      "Watch Daniel Rose explain the swaps he made in his own kitchen after 40."
+    ],
+    "descriptions": [
+      "Compare three food swaps and see what a 12-week whole egg study found.",
+      "Daniel Rose shares his own photos and the changes he made after turning 40.",
+      "Watch the free presentation on whole eggs, cooking oils and everyday food choices."
+    ],
+    "callToAction": "Watch now"
+  },
+  "thumbnail": "RA-17 R13 - revised X2 FINAL.jpg",
+  "draftReason": "Awaiting the new Great Again T campaign account and daily budget decision."
+}

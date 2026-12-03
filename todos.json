@@ -385,38 +385,10 @@
       "addedBy": "assistant"
     },
     {
-      "text": "Check on pool Wed/Thurs",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-11-25",
-      "addedBy": "assistant"
-    },
-    {
-      "text": "Take out trash",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-11-25",
-      "addedBy": "assistant"
-    },
-    {
-      "text": "Take bulk trash and recycling and put them back",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-11-25",
-      "addedBy": "assistant"
-    },
-    {
       "text": "Clean cold brew dispenser",
       "priority": "unassigned",
       "recurring": false,
       "addedAt": "2026-11-25",
-      "addedBy": "assistant"
-    },
-    {
-      "text": "Take in mail and amazon packages",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-11-26",
       "addedBy": "assistant"
     },
     {
