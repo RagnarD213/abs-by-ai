@@ -84,3 +84,16 @@ First contest with assigned styles. 12 sections modeled on Great Again T Upsell 
 - **What won for Neon / TestoGreens:** the open and the product-to-close stretch. Empathy framing ("you've been led to believe... is just normal"), a one-sentence reveal, a payoff on a product fact ("what's on the label is what's in the bottle"), the routine explained, and a close with the VSL's Corvette callback plus a price reason to stock up.
 - **Round 2 (`sec-06`), a brief error:** the brief had Dan drinking liquid vinegar and not taking the gummies. Dan: "Why would they buy the gummies if I'm not even taking the gummies myself?" He has taken apple cider vinegar gummies for years. **Before any contest, confirm Dan's own-use story for the product form being sold; never brief a story where he uses the alternative.**
 - **Process finding:** assigned styles plus one rule ("unquoted outline bullets are jobs, write them fresh") made 11 of 12 sections clearly different (46% to 70% alike), against 9 of 12 near-identical on Upsell 2, even though the brief was the old near-finished-copy format. Only the word-for-word offer section was near-identical (96%). Next contest swaps the pairing: Fable TestoGreens, Neon V Shred.
+
+---
+
+## December 3, 2026: All American Greens Upsell 4 (Abs By AI app) - Blind Fable (TestoGreens style) vs. Neon (V Shred style)
+
+Second styled contest, pairing reversed from Upsell 3. 10 sections in 4 blocks, first outline written as jobs (`/vsl-outline` 5b format). Stitched Doc: `1-78q0xkU9P8_YoCtrebQbSq5eeUInoAUld5sfomYono` (1,246 spoken words). Per-section feedback: `Contest/copy-contest-aag-upsell-4-20261203/FEEDBACK-r1.md` (local).
+
+- **Score (all 10 decided by Dan, no ties, nothing identical):** Neon / V Shred **6** (`sec-01`, `02`, `04` mixed, `05`, `06`, `09`), Fable / TestoGreens **4** (`sec-03`, `07`, `08`, `10`). Final words: Neon 66%, Fable 34%. Dan gave no reasons.
+- **Running test after two styled contests (22 sections):** Neon 12, Fable 10; V Shred style 12, TestoGreens 10. Neither model nor style is pulling away; both models won the mechanism/proof/feature stretch when writing V Shred, and both won scene and close beats in TestoGreens.
+- **What won for Neon:** one-picture comparisons (parking brake, "driver behind the wheel"), fuller study detail ("no change on the scale, while stretching did neither"), meals and photo tracking first in the feature list.
+- **What won for Fable:** direct turns ("The solution? Finish the routine you started today."), concrete "Imagine" moments (pants you gave up on, a friend looking you up and down), "still planning to start on Monday".
+- **Dan's mix:** he marked `sec-04` "revise all" but his note was a mix ("go with entry B, but make the first sentence ..."), so the coordinator applied it as a `replace` coordinator edit instead of a Round 2. `stitch.py` now supports `{"replace", "with"}`.
+- **Process findings:** the job-style outline worked: contested sections ran 13% to 45% alike (only the fixed-text price and guarantee were 82% to 85%). New trap: a callback across blocks breaks when Dan picks blocks from different writers (Fable's close called back its own open, which lost). **Brief rule for next time: no callback to a section in another block; callbacks stay inside one block or point at the sales video.**

@@ -71,7 +71,9 @@ The outline describes **jobs, not sentences**. Each section in `sections.json`:
 | `model_ref` | The winner's matching passage and time, for pacing |
 | `locked_text` / `model_text` | For locked and slots sections: the final text, and the model passage it came from |
 
-Rules: unquoted outline text must not be speakable copy (that is what made Upsell 2's entries identical). Product
+Rules: no section may call back a story or image from a section in another block (Dan picks blocks from different
+writers, so the callback breaks; Upsell 4's close lost its payoff this way). Callbacks stay inside a block or point at
+the sales video the buyer already saw. Unquoted outline text must not be speakable copy (that is what made Upsell 2's entries identical). Product
 copy that must stay word for word is `locked` or `slots`, never an open section with "keep it word for word".
 
 ## Near-identical gate (before Dan sees the page)
@@ -104,7 +106,9 @@ ports are taken; check with `lsof` first).
 - `no_preference` sections are resolved automatically (alternating writers); identical text is credited to neither.
 - Dan's mixes ("use B but add A's sentence") go in the decisions file as
   `"coordinator_edits": [{"section": "sec-03", "after": "<exact anchor line>", "insert": "<text>"}]`, then a
-  `picked` status for the base entry. Do this only when Dan asks for it; otherwise run a revision round.
+  `picked` status for the base entry. To swap a line use `{"section": "sec-04", "replace": "<exact old text>", "with": "<new text>"}`.
+  Do this only when Dan asks for it; otherwise run a revision round. If Dan marks "revise all" but his note is a mix
+  ("go with B, but change the first sentence to ..."), treat it as a mix, not a Round 2.
 - `revise_all` sections produce `round-2-revision-brief.md` with Dan's notes word for word and the locked lines on
   each side; run them with both writers, same blindness, then `build_review.py --round 2`.
 - `stitched/joins.md` lists every seam between different writers (identical text is not a seam). Read each aloud;

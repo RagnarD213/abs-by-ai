@@ -254,10 +254,14 @@ def main():
             sec_obj = entries[winner]["sections"][sid]
             spoken = str(sec_obj.get("spoken", "")).strip()
             for e in edits.get(sid, []):
-                anchor = e["after"]
+                # {"after": anchor, "insert": text} adds a line; {"replace": old, "with": new} swaps exact text.
+                anchor = e["replace"] if "replace" in e else e["after"]
                 if spoken.count(anchor) != 1:
                     raise SystemExit(f"{sid}: coordinator edit anchor not found exactly once: {anchor[:60]}")
-                spoken = spoken.replace(anchor, anchor + "\n\n" + e["insert"])
+                if "replace" in e:
+                    spoken = spoken.replace(anchor, e["with"])
+                else:
+                    spoken = spoken.replace(anchor, anchor + "\n\n" + e["insert"])
             notes = sec_obj.get("notes", [])
             if isinstance(notes, str):
                 notes = [notes] if notes.strip() else []
