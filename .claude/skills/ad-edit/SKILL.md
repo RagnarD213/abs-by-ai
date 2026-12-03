@@ -10,6 +10,8 @@ description: >
   /longform-edit; for writing the script itself use /scriptwriting.
 ---
 
+For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
+
 ## Edit slot first (Dan, 2026-10-21)
 
 At most 5 edits do production at once. Before this edit's first production step (render-queue job, AI generation,

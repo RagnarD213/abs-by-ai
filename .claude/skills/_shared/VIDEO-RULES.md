@@ -1,3 +1,11 @@
+## Direct-response video editing
+
+Dan, December 2, 2026. Edit ads, VSLs, upsells and sales cutdowns as a direct-response marketer. Start with the buyer. What makes them stop, how quickly can they see the benefit, what makes the promise believable, and why should they click now? Spend editing and review time on those moments. Preserve Dan’s approved filmed wording and voice.
+
+The editor owns routine proof details. Use the existing script, source pack and footage to make the point clear. Put a supported number on screen when it helps the sale. If an optional detail is uncertain, simplify the graphic or leave that detail out and keep cutting. Put citations in the edit notes. A study mention does not commission a research or compliance audit. Do not ask Dan to find a paper, recall which study he used, adjudicate study design, or approve a citation. Never invent proof.
+
+For example, when a diet study supports a breakfast-swap passage, show the viewer the two breakfasts, label the diet comparison accurately and land the swap on Dan’s gesture. The editor makes that call. Show Dan the selling sequence in motion. Bring him a specific recommendation when his choice changes the hook, demonstration, offer or call to action, or when a concrete conflict such as two different offer prices genuinely needs his decision. Continue the rest of the edit. These instructions apply to planning, editing, independent review and revision notes.
+
 ## The editor chooses takes (Dan, 2026-11-30)
 
 For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.
