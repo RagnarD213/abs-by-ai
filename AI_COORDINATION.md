@@ -35,7 +35,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**RA-24:M2-RENDERING:2026-12-03:Codex.** Full cut rendering with revised prospect shots.
+**RA-24:M2-DELIVERED:2026-12-03:Codex.** Full 3:21 cut delivered for Dan’s review. [Review](http://127.0.0.1:11624/)
 
 **RA-23:ACTIVE:2026-12-03:Codex.** Pool animation and continuing the edit authorized. Frames and final music transition approved. M2 capacity wait armed; signed-in Flow available.
 
