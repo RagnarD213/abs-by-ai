@@ -5480,17 +5480,15 @@
    "claude": "AD (Great Again T long ad). Name this chat \"GAT L05 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md`: cut \"Great Again T L05: The \"Healthy\" Breakfast That's Lowering Your Testosterone\" from the 11/13 green-screen shoot, rolls C1911. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L05 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md`: cut \"Great Again T L05: The \"Healthy\" Breakfast That's Lowering Your Testosterone\" from the 11/13 green-screen shoot, rolls C1911. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "draft_review",
-   "note": "R6 rendered and checked on M2. All three after portraits reframed from the originals. Revised final white headline. R5 before photos and closing design approved.",
+   "state": "in_progress",
+   "note": "Both R6 clips approved by Dan. Full 2:47 landscape ad queued on original M2; approved opening, proof and close locked.",
    "order": 241,
    "updated": "2026-12-03",
    "by": "Codex",
-   "rev": 16,
+   "rev": 17,
    "syncedRev": 2,
    "editor": "Codex",
-   "needs": "",
-   "review_question": "Approve the after framing from 0:09.5 and the revised white headline in the final invitation?",
-   "review_url": "http://127.0.0.1:10721/"
+   "needs": ""
   },
   {
    "id": "RA-22",
