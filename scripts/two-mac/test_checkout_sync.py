@@ -226,6 +226,12 @@ class Sandbox(unittest.TestCase):
         # two different additions at one spot: kept in .md, refused in code
         self.assertEqual(m(head, head + "mine\n", head + "theirs\n").decode(), head + "mine\ntheirs\n")
         self.assertIsNone(m(head, head + "mine\n", head + "theirs\n", "tool.py"))
+        # a run of rows: both sides set some rows alike, one side also changed the rows between them (2026-12-03, the
+        # master edit list after a hand merge): every row is settled on its own; a row set two ways is still refused
+        rows = lambda *v: head + "".join("| {} | {} |\n".format(k, x) for k, x in zip("ABCDE", v))
+        got = m(rows(*["open"] * 5), rows("new", "mine", "new", "new", "mine"), rows("new", "open", "new", "new", "open"))
+        self.assertEqual(got.decode(), rows("new", "mine", "new", "new", "mine"))
+        self.assertIsNone(m(rows(*["open"] * 5), rows("new", "mine", "new", "new", "mine"), rows("new", "theirs", "new", "new", "open")))
 
     def test_union_merge_does_not_double_an_entry_both_sides_hold(self):
         same = "**Shared entry both Macs hold, long enough to count as an entry line.**\n"

@@ -29,7 +29,13 @@ def _separate_lines(o, b, t):
     one side touches a base line the other side edited (an insertion beside a changed line is fine)."""
     if not b: return None
     def edits(new):
-        return [(i1, i2, new[j1:j2]) for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, b, new, autojunk=False).get_opcodes() if tag != "equal"]
+        out = []
+        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, b, new, autojunk=False).get_opcodes():
+            if tag == "equal": continue
+            if tag == "replace" and i2 - i1 == j2 - j1:               # a run of rows rewritten one for one: row by row, so a
+                out += [(i1 + k, i1 + k + 1, new[j1 + k:j1 + k + 1]) for k in range(i2 - i1)]   # row both sides set alike is no clash
+            else: out.append((i1, i2, new[j1:j2]))
+        return out
     eo, et = edits(o), edits(t)
     for a1, a2, la in eo:
         for c1, c2, lc in et:
