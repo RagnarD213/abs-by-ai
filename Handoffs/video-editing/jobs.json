@@ -5480,15 +5480,17 @@
    "claude": "AD (Great Again T long ad). Name this chat \"GAT L05 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md`: cut \"Great Again T L05: The \"Healthy\" Breakfast That's Lowering Your Testosterone\" from the 11/13 green-screen shoot, rolls C1911. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L05 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md`: cut \"Great Again T L05: The \"Healthy\" Breakfast That's Lowering Your Testosterone\" from the 11/13 green-screen shoot, rolls C1911. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "in_progress",
-   "note": "Dan approved all four R4 excerpts and the opening. Continue on the M2 with the transformation sequence, then finish the ad.",
+   "state": "draft_review",
+   "note": "Opening and all four R4 excerpts approved. Transformation and closing invitation rendered, independently checked and ready for Dan. Complete dialogue and picture plan 2:47.",
    "order": 241,
    "updated": "2026-12-03",
    "by": "Codex",
-   "rev": 12,
+   "rev": 13,
    "syncedRev": 2,
    "editor": "Codex",
-   "needs": ""
+   "needs": "",
+   "review_question": "Use the transformation sequence and ending in the full ad?",
+   "review_url": "http://127.0.0.1:10621/"
   },
   {
    "id": "RA-22",
