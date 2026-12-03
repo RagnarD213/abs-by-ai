@@ -88,3 +88,13 @@ The opening and four 1080p chapter clips passed independent inspection. The open
 | 0:43–0:51 | Two proposed frames show younger Dan wearing his dark rectangular glasses and smiling as he scoops and takes a bite. Dan reviews these endpoints before animation and the motion before a full render. |
 
 The exact 1080p opening and four narrated contexts passed independent visual inspection. The locked opening is `b9ce00db150ee6ade94ad12e27bd809bce0c62c4bce9d9a10d930e14f7601773`. This round generated still images only. No paid generation or full-film export.
+
+## Round 4 meal motion review
+
+December 3. Dan approved the R3 opening shots, graphics, and both meal frames. The [62-second narrated opening](http://127.0.0.1:10243/) uses “Me In My 20s” and “Me At 41” over the approved moving shots at 0:00–0:04. The single new decision is the eating motion at 0:43.28–0:51.25. The full-film render follows Dan’s motion approval.
+
+Two Veo 3.1 Fast takes were generated in Flow using 20 subscription credits total and $0 in paid API charges. Both full originals were archived on M2 and Drive with matching SHA-256 values under G-6fbbc1f25bb50d66 and G-60b6b5ca9dc9ff13. The edit uses the second take from native frames 0 through 166 at 87.26% playback speed, ending on the approved smiling bite. The late repeated motion is excluded. Permanent keeper registration awaits Dan’s approval. The original R3 Voice C fitted with bass lift and subtitle sidecar match byte for byte.
+
+The two graphics and meal cut were verified on the actual 1920×1080 export. The independent check covered all 17 transitions and all 239 rendered meal frames. The disclosure stays visible throughout. Exact edit SHA-256 is `1bd37be973d0b49fc004b7d45637aeb997441f2ffad913b170442b707872f1b8`. The review MP4 and SRT are also in Videos to Review on Expansion. The independent report and the frame, voice, archive and browser receipts are in the R4 edit folder.
+
+The delivery check passed 38 rows and flagged five lower-third samples as possible burned captions. All 36 sampled bands were visually checked on the outgoing copy. The scene contains the required disclosures and food highlights, and the spoken captions are in the SRT. The automatic flag and the visual finding are retained in the R4 QA folder.
