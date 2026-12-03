@@ -1,0 +1,42 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "draftReason": "The connected Ads account has no matching Great Again T Demand Gen campaign. Account and daily budget choice are pending.",
+  "accountId": "3427170837",
+  "campaignId": null,
+  "proposedCampaignName": "[GAT] [DGEN] Sales Page | MU 40+ | US",
+  "conversionActionId": "7907328453",
+  "conversionActionName": "Great Again T Purchase",
+  "label": "RA-30 GAT S03 Less Of This Meat, More Of This Meat",
+  "key": "ra30-gat-s03",
+  "businessName": "SixPackAbs.com",
+  "entryRoute": "https://40plus.sixpackabs.com/gat",
+  "canonicalDestination": "https://shop.sixpackabs.com/pages/great-again-t",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t?utm_source=google&utm_medium=video_ad&utm_campaign=gat-s03-meat-swap&utm_content=9x16",
+  "videos": [
+    {
+      "youtubeId": "vyCCjwZgyB4",
+      "version": "Codex R1 9:16 (41.31s)",
+      "utm": "9x16"
+    }
+  ],
+  "copy": {
+    "headlines": [
+      "Sirloin Steak Vs Chicken Breast",
+      "A Steak And Chicken Food Swap",
+      "Compare Zinc In Steak And Chicken",
+      "Great Again T Food Swaps",
+      "Watch The Free Food Swap Video"
+    ],
+    "longHeadlines": [
+      "Daniel Rose compares the zinc content of sirloin steak and chicken breast.",
+      "See Daniel Rose explain a zinc study and show a simple steak and chicken swap.",
+      "Watch a free presentation on food swaps with Daniel Rose."
+    ],
+    "descriptions": [
+      "See how sirloin and chicken breast compare at the same cooked weight.",
+      "Watch Daniel Rose explain the study behind his steak and chicken comparison.",
+      "Learn about the food swaps Daniel Rose covers in his free presentation."
+    ]
+  },
+  "thumbnail": "Round 4 X2 with Dan's final typography and arrows. RA-30 | 9x16 | R4 X2 FINAL.jpg"
+}

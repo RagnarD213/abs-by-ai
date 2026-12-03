@@ -78,6 +78,8 @@ Dan chose Round 2 X4 as the base and requested five variations with new backgrou
 
 Dan chose Round 3 X2 as the base. Round 4 has two versions with slightly more open eyes, a lightly browned chicken breast placed lower right, and the chicken caption lower left so the abs stay visible. X1 is glasses-free and X2 has glasses. The unlisted upload awaits Dan’s choice. [Round 4 thumbnail review](http://127.0.0.1:10146/)
 
+Dan picked Round 4 X2 with glasses. The final lettering uses “Eat this meat!” larger at upper right and “Don't eat that meat!” larger at lower left, with arrows to the meats. The exact 41.31-second approved cut is uploaded unlisted. The revised thumbnail was set and checked on YouTube. The Google Ads draft is ready. Placement awaits account and budget approval for a Great Again T campaign. [Unlisted S03](https://youtu.be/vyCCjwZgyB4) · [Setup receipt](../../Docs/RA30_GAT_S03_AD_SETUP_RECEIPT_20261202.md)
+
 ## Starter prompts
 
 **Claude: Opus 5.5, high effort.**

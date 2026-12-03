@@ -196,3 +196,11 @@ Receipt: `Docs/WV03_VSL_SETUP_RECEIPT_20261130.md`. No organic publishing.
 | Eat More of This, Less of This | Approved R13 | 16:9 | 4:39 | [Unlisted HD](https://youtu.be/Au-OZ0cgJrw) | Approved revised X2, installed and verified |
 
 [Setup receipt](RA17_GAT_L01_AD_SETUP_RECEIPT_20261202.md)
+
+## 2026-12-02 · RA-30 Great Again T S03
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| RA-30 Less Of This Meat, More Of This Meat | Codex R1 | 9:16 | 0:41.31 | [Unlisted HD](https://youtu.be/vyCCjwZgyB4) | Dan approved the exact cut 12-02 | Round 4 X2 with glasses and final lettering and arrows. Installed and verified on YouTube. |
+
+Google Ads placement is pending a Great Again T Demand Gen campaign. Exclude from organic scheduling. [Setup receipt](RA30_GAT_S03_AD_SETUP_RECEIPT_20261202.md)
