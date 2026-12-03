@@ -1,176 +1,193 @@
 ---
 name: copy-contest
 description: >
-  Run a four-AI blind section-by-section VSL copy contest (Fable, Opus, Neon, Astra) from Dan's outline and verbatim
-  intro, deliver an interactive review page where Dan picks the winning section or requests a revision across all four
-  entrants, automatically stitch the winning sections into one unified VSL Google Doc, and log the diff lessons back
-  into the shared copywriting brain. Use whenever Dan invokes /copy-contest, asks to run a VSL copy contest, wants to
-  pit Fable, Opus, Neon and Astra against each other on a VSL, or wants to stitch section winners into one unified VSL.
-  For ad scripts (3 styles) or post-purchase upsells use /dan-copywriting; for final polish use /copy-edit; for VSL
-  competitor research use /vsl-outline.
+  Run a blind section-by-section sales-copy contest (VSLs, upsell videos, sales letters): two writers on two
+  different models, each assigned a different proven winner's style (TestoGreens, V Shred), writing only the open
+  parts of Dan's contest-ready outline while locked text stays fixed. Builds the dark side-by-side review page where
+  Dan picks per block or per section, stitches the winners into one Google Doc, checks every join between writers,
+  reveals who wrote what and logs the lessons. Use whenever Dan invokes /copy-contest, asks for a copy contest, wants
+  writers or models to compete on a VSL or upsell script, or wants contest winners stitched. For the outline itself
+  use /vsl-outline (or the upsell outline step in /dan-copywriting); for final polish use /copy-edit.
 ---
 
 # Copy Contest (/copy-contest)
 
-Created 2026-12-01 after Dan stitched the All American Greens VSL from independent Fable, Opus, and Neon drafts ("This was a substantial improvement, and the Neon entry was especially good. I think with Neon, that, and what we have here, we can change our process for VSL.").
+Created 2026-12-01 (All American Greens VSL, Dan: "a substantial improvement"). **Rebuilt 2026-12-03** after Dan saw
+4 of 12 sections come back word for word identical and 5 more nearly identical on All American Greens Upsell 2: "I
+want to get your advice on how we can improve these copy contests so that we have two more substantially different
+entries." The cause: the outline was already finished copy and the brief locked the product text, so both writers
+transcribed it. Dan approved the fix the same day: job-style outlines, locked text taken out of the contest, two
+models in two different styles swapped every contest, block picking and a join check.
 
-## Mixed passages and current writing lessons
+## The process at a glance
 
-Read `references/contestant-learning.md` before briefing or writing any entry, especially Astra. This contains December 1 evidence from Dan's actual combined draft, distinguishing explicit feedback from observed retention. Dan's new four-contestant workflow supersedes the November blanket ban on Astra writing sales copy; keep the historical lessons about weak language and wandering from his outline.
+0. **Port or new?** A *port* moves a proven script to a new product (Upsell 2 was Great Again T's Eternal Burn upsell
+   moved to the greens funnel): most text is locked, the contest is only on the gaps. A *new* script contests nearly
+   everything. Decide first; it sets how much is locked.
+1. **Contest-ready outline** from `/vsl-outline` (VSLs) or the upsell outline step in `/dan-copywriting`, written to
+   the format in "Outline format" below. Dan approves it.
+2. **Set up** with `init_contest.py`: writers, styles (swapped automatically from the last contest), locked text,
+   blocks, word range, banned patterns. It writes the shared brief, one STYLE file and one starter prompt per writer.
+3. **Writers work blind:** Claude writers as subagents (Agent tool, `model` set, never a fork); Neon in Antigravity,
+   launched by Dan with its starter prompt; Astra through the Codex CLI. Each runs `contest_check.py entry`.
+4. **Coordinator checks** every entry with the same `contest_check.py entry` command, then
+   `contest_check.py diffs`. Near-identical gate below.
+5. **Build and serve** the review page (`build_review.py`, then `review_server.py`), write blind diff notes,
+   rebuild, test in the browser pane at 800 and 1150 px, confirm a pick saves, give Dan the link and stop.
+6. **Stitch** Dan's export with `stitch.py`, apply any mix he asked for as `coordinator_edits`, read every join in
+   `stitched/joins.md`, create the Google Doc, read it back.
+7. **Reveal and learn:** per-section table (section, winner, writer, style, words), the tally, the share of the final
+   script; feedback file to both writers; log in `references/contestant-learning.md` and memory.
 
-Dan can choose entire sections OR combine passages from several entrants and edit them himself. For mixed selection, use `scripts/build_packet_review.py` with `assets/review.html`; see `references/review-packet.md`. This version supports whole-entry picks, appending exact highlighted excerpts, an editable assembly, reject-all feedback, browser autosave, version-bound backup/import, and partial/complete export with a source map. Use neutral labels and omit identifying metadata in a blind packet; the historical worked example uses known names. The packet helper and the blind helper below have different JSON/decision schemas: do not pass one helper's backup directly into the other's stitcher. Use the packet page's assembled export and source map for mixed selections, then the coordinator prepares Google Docs output.
+## Writers and styles (Dan, 2026-12-03)
 
-Keep packets immutable. Carry accepted wording and provenance into a new round explicitly; never carry an old approval onto revised text. Retain previous rounds and stable labels once Dan starts reading. Locked intro and selected wording remain exact; show proposed transition changes separately. Do not infer that unselected copy was explicitly rejected, fabricate section rankings, or treat retained medical/product claims as verified facts. A draft is not approval for filming or publication.
+- **Two writers on two different models**, default **Fable 5.2 High** (Claude subagent) and **Gemini 4 Neon High**
+  (Antigravity, Dan starts it). Different models give different word choice and rhythm; neither model has won
+  everything (Neon ~70% of the greens VSL, Opus 6 to 3 on Upsell 1, Fable 5 to 3 on Upsell 2).
+- **Each writer gets a different style** from `references/styles/` (TestoGreens, V Shred; Healthy Back as a third
+  option). A style changes the selling moves, never Dan's voice: his voice rules apply to every style.
+- **Swap the pairing every contest** (`init_contest.py` does it from `references/style-rotation.json`) so the
+  scorecard separates "which writer" from "which style". After three or four contests, if one model wins more than
+  about 70% of the sections Dan actually decided, drop the other model and run that model in both styles.
+- **Fallback when Dan is short on time or does not want to launch Neon:** one Claude model writing both styles
+  (two subagents, one style each).
+- **Not four entries per section.** Two strong, clearly different entries is the right size for Dan's review time.
+- Writers never learn each other's style or text. Dan sees only Entry A / Entry B; styles and writers are revealed
+  after his picks.
 
-Implementation scope: the stitch helper creates local draft/batch files; the coordinator separately writes a Google Doc through an available authorized route and verifies it. Neither helper dispatches contestants or syncs browser decisions into project files automatically. Ingest the decisions backup at review pauses. Verify actual available models at run time instead of relying on the version examples below. Creation of this skill alone does not start a contest or authorize new handoffs.
+## Outline format (contest-ready)
 
-## The core model
+The outline describes **jobs, not sentences**. Each section in `sections.json`:
 
-1. **Research brief first** (`/vsl-outline` research + verified product facts/Supplement Facts + competitor VSL transcripts).
-2. **Dan writes the spine and the intro verbatim:** After reading the research brief, Dan writes the VSL outline and writes the opening section (roughly the first minute: hook + opening promise/transition) word for word.
-3. **Break everything after Dan's intro into numbered sections** matching his outline in exact order.
-4. **Four contestants compete blind on every section:** **Fable**, **Opus**, **Neon**, and **Astra**.
-   - Every contestant gets the exact same packet: the common research brief, real product facts/label, matched competitor VSL passages for pacing, Dan's verbatim intro (locked, never rewritten), and the ordered section list.
-   - Contestants work independently and never read each other's drafts.
-   - Each contestant outputs a structured JSON file (`entries/<contestant>.json`) containing spoken copy, filming cues, and any study links or fact flags kept cleanly outside the spoken copy in `notes`.
-5. **Interactive blind review artifact (`review_server.py`):**
-   - Sections appear in exact outline order with neutral labels (`Entry A`, `Entry B`, `Entry C`, `Entry D`), freshly shuffled per section so there is zero halo bias across sections. Model names never appear in the review HTML, JS, filenames, or chat until Dan asks.
-   - On every section, Dan either:
-     - **Selects the winning entry** (with optional quick tweak notes), OR
-     - Clicks **"None of these - revise all"** and writes the exact modifications he wants all four contestants to make.
-   - A live **Preview Stitched VSL** button lets Dan read his verbatim intro plus all picked sections together before exporting his `decisions.json`.
-6. **Automated stitching & partial Round-2 loop:**
-   - Winning sections stay locked.
-   - If any section is marked `revise_all`, `stitch.py` generates a tight Round-2 revision brief containing ONLY the unpicked sections, Dan's exact modification notes, and the locked neighboring lines so transitions join cleanly.
-   - Once every section has a winner, `stitch.py` stitches Dan's verbatim intro + every winning section into one unified VSL markdown file, checks it with `scripts/voice/voice_check.py`, builds a clean Google Docs batch JSON for a separate coordinator write, and saves the hidden blind scorecard locally (revealed only when Dan asks).
-7. **Continuous learning loop:** After Dan finishes his final hand edits on the stitched VSL, diff his final against the stitched draft and log what won, what lost, and every hand edit in `.claude/skills/dan-copywriting/examples/LOG.md` and shared memory so all four contestants improve on the next VSL.
+| Field | What it holds |
+|---|---|
+| `block` | Story and problem / Mechanism and proof / Product / Offer and close (or the outline's own groups) |
+| `mode` | `open` (writers write it), `slots` (fixed text with `[[OPEN: slot-id \| job]]` gaps), `locked` (coordinator text, not contested) |
+| `job` | What the viewer must feel or believe by the end of the section |
+| `facts` | The facts, studies, prices and product details allowed |
+| `quoted` | Dan's exact lines, kept word for word (machine-checked) |
+| `handoff_in` / `handoff_out` | What it picks up from and sets up |
+| `length` | Spoken word range (about 0.8x to 1.4x the model passage for open sections) |
+| `model_ref` | The winner's matching passage and time, for pacing |
+| `locked_text` / `model_text` | For locked and slots sections: the final text, and the model passage it came from |
 
-## Standing safety & orchestration rules (NON-NEGOTIABLE)
+Rules: unquoted outline text must not be speakable copy (that is what made Upsell 2's entries identical). Product
+copy that must stay word for word is `locked` or `slots`, never an open section with "keep it word for word".
 
-- **Never call Gemini or Antigravity from Claude or Codex (`no-google-subscription-from-third-party-apps`, 2026-11-29):**
-  - When coordinating from **Claude Code** or **Codex**, NEVER invoke `agy`, `gemini` CLI, or any Google consumer OAuth bridge to produce the Neon entry.
-  - Generate **Fable** (Claude Fable 5.2, high effort), **Opus** (Claude Opus 5.5, high effort), and **Astra** (Codex newest Astra, currently `gpt-6.2-astra` at high effort via Codex CLI) directly inside the authorized session, and assemble the self-contained **Neon Handoff Packet** (`packets/NEON-START-HERE.md` + common research) with a ready-to-paste starter prompt so Dan launches **Neon** natively in the official Antigravity app.
-- **Never start handoffs yourself (`never-start-handoffs-yourself`, 2026-11-29):** Write the handoff and starter prompt and wait for Dan to launch it unless he explicitly authorized launching in the same request.
-- **Contest sidebar task naming (Dan, 2026-12-03):** Every contest handoff and starter prompt must tell the session to name its sidebar chat `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS (for example: `Name this chat "VSL COPY - NEON".` or `Name this chat "UPSELL COPY - OPUS".`; use `<BRIEF DESCRIPTION> - COORDINATOR` for a separate coordinator tab). Each AI renames its sidebar conversation immediately at task start (`ConversationService/UpdateConversation` in Antigravity, `set_session_title("self", ...)` in Claude). Use this format for explicit contests only, and never leak model names into blind review files, HTML, URLs, or chat summaries.
-- **When running inside Antigravity (Neon):** Write `entries/neon.json` directly (blind to any other entries in `entries/`), then provide the ready-to-paste starter prompt for the Claude/Codex side if the other three entries have not been generated yet. Once all four JSON files exist in `entries/`, any AI can run `build_review.py` and serve the blind review page.
-- **Voice & compliance guardrails for every contestant:**
-  - Follow `.claude/skills/dan-copywriting/SKILL.md` and `Docs/VSL_SCRIPT_CONTEST_RESULT_20261110.md`: no em or en dashes anywhere, no staccato fragment runs, no insulting the prospect without context, no hedging/essay voice, no invented customer testimonials/sales history/offer terms, no claims for ingredients not in the bottle.
-  - Put all study links, verbatim quotes, label-dose gaps, and open confirmations in the section's `notes` array (outside `spoken`), never inside the spoken script.
-  - Keep pacing tight: translate lab numbers into plain everyday percentages ("up more than 1,000% from one bowl of soup" beats "1.1 to 20.8 ug/L"), paint concrete physical hassle for each ingredient on the counter, keep the Product Reveal fast (what it is + what's inside, saving future pacing for the First CTA), and keep the Taste Objection short and punchy.
+## Near-identical gate (before Dan sees the page)
 
-## Contest folder layout
+- Word for word identical sections are settled automatically and collapsed on the page.
+- A contested section is near-identical at 85% alike or 8 or fewer differing words. If **three or more** contested
+  sections are near-identical, send those sections back before building: a Claude writer gets a new subagent with
+  its style restated and "write this section fresh in your style, do not follow the outline's sentence order"; Neon
+  gets a one-line note for Dan to paste. Otherwise build and let the badge mark them.
+- Never fix or merge a writer's copy yourself to create a difference.
 
-Every contest lives in `Contest/copy-contest-<slug>-YYYYMMDD/` (keep private business financials, unreleased formulas, or customer data out of the public repo):
+## Review page (Dan's standard, 2026-12-02 and 12-03)
+
+`build_review.py` renders `assets/blind-review-dark.html`: white text on black; Entry A and Entry B side by side
+(stacked under 760 px); inline word-difference highlights with an on/off toggle; similarity and differing-word
+badges; a blind "What's Different (what to look for)" box per section from `diff-notes-rN.json`; Select, "No
+preference" and "None of these, revise all" with a notes box per section; **block headers with "Pick Entry A for this
+whole block"** (labels are shuffled once per block, so a label is one writer for the whole block); locked and
+identical sections collapsed; live stitched preview; Copy/Download decisions JSON. Writer notes, model names, style
+names and per-writer totals never reach the HTML (the builder refuses to write the page if a writer name appears).
+
+The blind key is reused on rebuilds so diff notes stay correct; `--reshuffle` draws a new one (then rewrite the
+notes). Write diff notes only after the first build, from `contest_check.py diffs`, using Entry A / Entry B.
+
+Serve with `python3 .claude/skills/_shared/review_server.py <FREE_PORT> "<contest>/review-r1"` (many 98xx to 104xx
+ports are taken; check with `lsof` first).
+
+## Stitching and joins
+
+- `no_preference` sections are resolved automatically (alternating writers); identical text is credited to neither.
+- Dan's mixes ("use B but add A's sentence") go in the decisions file as
+  `"coordinator_edits": [{"section": "sec-03", "after": "<exact anchor line>", "insert": "<text>"}]`, then a
+  `picked` status for the base entry. Do this only when Dan asks for it; otherwise run a revision round.
+- `revise_all` sections produce `round-2-revision-brief.md` with Dan's notes word for word and the locked lines on
+  each side; run them with both writers, same blindness, then `build_review.py --round 2`.
+- `stitched/joins.md` lists every seam between different writers (identical text is not a seam). Read each aloud;
+  show Dan any join that needs a word changed as a suggestion, never change it silently. Style changes should fall
+  at block boundaries; a style jump inside a block is worth flagging.
+- Re-run the voice check and banned-pattern search on `stitched/vsl-spoken-only.txt`.
+- **Google Doc:** in Claude there is no `gdocs` CLI. Build clean HTML (title, offer line at the top, section headings,
+  cues in bold gray, study links and "Facts to confirm before filming" at the bottom), upload with the Drive
+  connector's `create_file` (`contentMimeType: text/html`, base64 file reference), `share_file` anyone with the link
+  as reader, and read it back with `read_file_content`.
+
+## Reveal and learning loop
+
+- Reveal only after Dan's picks: a table of section, winner, writer, style, words; the tally (ties and identical
+  sections are not wins); the share of the final script by writer.
+- Write `FEEDBACK-rN.md` in the contest folder: what won each section and why, what each writer should do next time.
+  Send it to the Claude writer (SendMessage to its agent, ask for a 3-line reply) and give Dan a one-paragraph prompt
+  to paste into the Neon chat.
+- Add a dated entry to `references/contestant-learning.md` and a memory entry; run `scripts/sync-memory-to-repo.sh`;
+  push shared files with `scripts/git/safe-push.sh`. Mark the contest handoffs executed in `Handoffs/README.md`.
+- `/copy-edit` comes after Dan has read the stitched Doc, never in the same turn as the reveal.
+
+## Standing safety and orchestration rules (non-negotiable)
+
+- **Never call Gemini or Antigravity from Claude or Codex** (memory `no-google-subscription-from-third-party-apps`):
+  no `agy`, `gemini` CLI or Google OAuth bridge for the Neon entry. Dan launches Neon in the official Antigravity app.
+- **Never start handoffs yourself** (memory `never-start-handoffs-yourself`) unless Dan authorized it in the request.
+  Calling a Claude writer subagent from inside the coordinator chat is part of the contest, not a handoff.
+- **Contest chat names** (Dan, 2026-12-03): every contest chat is named `<BRIEF DESCRIPTION> - <MODEL>` in caps
+  (`VSL COPY - NEON`, `GREENS UPSELL 2 - COORDINATOR`); every starter prompt says so. Never put model or style names
+  in blind files, HTML, URLs or chat before the reveal.
+- **Voice and claims guardrails for every writer:** `.claude/skills/dan-copywriting/SKILL.md`; no em or en dashes,
+  no staccato runs, no insulting the prospect, no hedging, no invented testimonials, sales numbers or offer terms, no
+  claims for ingredients not in the product. Study links and fact flags in `notes`, never in `spoken`.
+- Keep the `Contest/` folder out of git (private copy, prices, research).
+
+## Folder layout
 
 ```text
 Contest/copy-contest-<slug>-YYYYMMDD/
-  contest.json                 # Product, slug, verbatim intro, ordered sections
-  entries/
-    fable.json                 # Contestant 1 output
-    opus.json                  # Contestant 2 output
-    neon.json                  # Contestant 3 output
-    astra.json                 # Contestant 4 output
-  packets/
-    CONTESTANT-BRIEF.md        # Identical shared brief for all 4 contestants
-    NEON-START-HERE.md         # Self-contained Neon prompt for Antigravity
-  blind-key-r1.json            # Hidden per-section label -> contestant map (never shown in UI)
-  review-r1/
-    index.html                 # Standalone blind review artifact (served via review_server.py)
-  decisions-r1.json            # Dan's exported picks & revision notes
-  stitched/
-    vsl-unified-draft.md       # Unified VSL draft + Study & Notes Appendix
-    vsl-spoken-only.txt        # Spoken words only (checked by voice_check.py)
-    batch.json                 # Styled Google Docs batch operations
-    scorecard-hidden.md        # Hidden win/word tally per contestant (reveal only when asked)
+  contest.json              kind, contestants, styles (private), word_range, banned_patterns, sections
+  entries/<writer>.json     one per writer (+ _template.json); entries-r2/ for revision rounds
+  packets/CONTESTANT-BRIEF.md   shared brief
+  packets/STYLE-<writer>.md     one per writer, never shown to the other writer
+  packets/START-<writer>.md     ready-to-paste starter prompt per writer
+  checks/                   spoken-only text from contest_check.py
+  blind-key-rN.json         label -> writer per block (hidden)
+  diff-notes-rN.json        coordinator's blind "What's Different" notes
+  review-rN/index.html      the review page
+  decisions-rN.json         Dan's export (+ coordinator_edits when he asks for a mix)
+  stitched/                 vsl-unified-draft.md, vsl-spoken-only.txt, joins.md, batch.json, scorecard-hidden.md
+  FEEDBACK-rN.md            per-section feedback for both writers
 ```
 
-## Entry JSON schema (`entries/<contestant>.json`)
+Entry JSON: `{"contestant": "neon", "round": 1, "sections": {"sec-01": {"spoken": "...", "notes": ["..."]}}}`,
+contested sections only. Cues in caps in square brackets on their own lines inside `spoken`.
 
-Every contestant writes UTF-8 JSON matching this exact structure (no model name inside `spoken` or `notes`):
-
-```json
-{
-  "contestant": "neon",
-  "round": 1,
-  "sections": {
-    "sec-01": {
-      "spoken": "Plain spoken copy with [FILMING CUES] on their own lines. No em dashes.",
-      "notes": [
-        "Study link or dose-vs-label note outside the spoken copy.",
-        "Any fact Dan needs to confirm before filming."
-      ]
-    }
-  }
-}
-```
-
-## Step-by-step workflow
-
-### Step 1: Initialize the contest from Dan's outline + verbatim intro
+## Commands
 
 ```bash
-python3 .claude/skills/copy-contest/scripts/init_contest.py \
-  --dir "Contest/copy-contest-<slug>-YYYYMMDD" \
-  --title "<Product Name> VSL" \
-  --intro-file path/to/dan-intro.txt \
-  --sections-file path/to/sections.json
+# 2. set up (styles swap automatically; --styles fable=vshred,neon=testogreens to choose)
+python3 .claude/skills/copy-contest/scripts/init_contest.py --dir "Contest/copy-contest-<slug>-YYYYMMDD" \
+  --title "<Product> Upsell 2" --kind port --sections-file sections.json --word-range 1850,2150 \
+  --banned-file banned.json --reading "Contest/.../packets/model-reference.txt"
+# 4. check an entry, then see the differences
+python3 .claude/skills/copy-contest/scripts/contest_check.py entry --dir "<contest>" --file "<contest>/entries/fable.json"
+python3 .claude/skills/copy-contest/scripts/contest_check.py diffs --dir "<contest>" --round 1
+# 5. build (run again after writing diff-notes-r1.json; the blind key is reused)
+python3 .claude/skills/copy-contest/scripts/build_review.py --dir "<contest>" --round 1
+# 6. stitch
+python3 .claude/skills/copy-contest/scripts/stitch.py --dir "<contest>" --round 1 --decisions "<contest>/decisions-r1.json"
 ```
 
-`sections.json` is an ordered JSON list of sections after Dan's intro:
-```json
-[
-  {
-    "id": "empathy",
-    "title": "Relate to the Prospect's Problems",
-    "outline": "Dan's exact outline bullets and bracket notes for this section",
-    "model_ref": "TestoGreens Max 0:00-2:00 & ~9:00"
-  }
-]
-```
+## Mixed-passage packets (optional)
 
-### Step 2: Generate all 4 entries independently
+When Dan wants to combine passages inside a section rather than pick whole sections, use
+`scripts/build_packet_review.py` with `assets/review.html` (see `references/review-packet.md`): whole-entry picks,
+appended highlighted excerpts, an editable assembly, autosave and export with a source map. Its JSON schema differs
+from the blind page's; do not pass one helper's export to the other's stitcher.
 
-- **Fable, Opus, Astra** (run in isolated prompts that receive ONLY `packets/CONTESTANT-BRIEF.md`, `contest.json`, and the shared research folder, never another contestant's JSON).
-- **Neon** (Dan launches natively in Antigravity using `packets/NEON-START-HERE.md`; Neon writes `entries/neon.json` without reading `fable.json`, `opus.json`, or `astra.json`).
-- Validate every entry's spoken copy with `python3 scripts/voice/voice_check.py --hard` before building the review page (fix any em/en dashes or banned phrases in that contestant's own turn).
+## References
 
-### Step 3: Build and serve the blind section-by-section review artifact
-
-```bash
-python3 .claude/skills/copy-contest/scripts/build_review.py \
-  --dir "Contest/copy-contest-<slug>-YYYYMMDD" \
-  --round 1
-```
-
-Then serve `review-r1/` on a local port using the shared review server (so Dan can inspect it in his browser or side pane):
-
-```bash
-python3 .claude/skills/_shared/review_server.py <PORT> "Contest/copy-contest-<slug>-YYYYMMDD/review-r1"
-```
-
-Send Dan the review link and stop. Do not reveal which entry is which model.
-
-### Step 4: Stitch Dan's picks (or generate a targeted Round-2 revision brief)
-
-Once Dan saves or pastes `decisions-r1.json` into the contest directory:
-
-```bash
-python3 .claude/skills/copy-contest/scripts/stitch.py \
-  --dir "Contest/copy-contest-<slug>-YYYYMMDD" \
-  --round 1 \
-  --decisions "Contest/copy-contest-<slug>-YYYYMMDD/decisions-r1.json"
-```
-
-- **If any section is marked `revise_all`:** `stitch.py` outputs `round-2-revision-brief.md` with ONLY those sections, Dan's exact modification instructions, and the locked neighboring lines. Run only those sections across the 4 contestants, build `review-r2/index.html` (showing locked winners collapsed and revised sections open for selection), and repeat.
-- **When every section has a winner:** `stitch.py` produces:
-  - `stitched/vsl-unified-draft.md`
-  - `stitched/vsl-spoken-only.txt` (auto-checked with `voice_check.py`)
-  - `stitched/batch.json` (ready to write cleanly into a Google Doc via `gdocs mutate batch <DOC_ID> --replace-all -f stitched/batch.json`, followed by `delete-bullets` if updating an existing bulleted doc)
-  - `stitched/scorecard-hidden.md` (reveal only if Dan asks)
-
-### Step 5: Capture the learning loop
-
-After Dan finishes polishing the stitched Google Doc:
-1. Run a paragraph-level attribution diff between Dan's final VSL and the 4 contestant entries.
-2. Record what won each section, why the runner-ups lost, and every hand edit Dan made in `.claude/skills/dan-copywriting/examples/LOG.md` (and update `dan-copywriting/SKILL.md` + shared memory if a pattern repeats).
-3. Keep learning in the project and skill. Publish or push only when separately authorized; contest creation does not authorize publishing private copy or research.
+- `references/contestant-learning.md`: every contest's result and lessons (read before writing or briefing).
+- `references/styles/`: the style guides and `style-rotation.json`.
+- Worked examples: `Contest/copy-contest-aag-upsell-1-20261202/`, `Contest/copy-contest-aag-upsell-2-20261203/`
+  (local only).

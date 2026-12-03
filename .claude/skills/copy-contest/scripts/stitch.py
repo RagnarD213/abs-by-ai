@@ -10,12 +10,12 @@ from pathlib import Path
 EXPECTED_CONTESTANTS = ["fable", "opus", "neon", "astra"]
 
 
-def load_entries(root, round_num):
+def load_entries(root, round_num, writers=None):
     entries_dir = root / ("entries" if round_num == 1 else f"entries-r{round_num}")
     if not entries_dir.exists() and round_num > 1:
         entries_dir = root / "entries"
     loaded = {}
-    for name in EXPECTED_CONTESTANTS:
+    for name in (writers or EXPECTED_CONTESTANTS):
         p = entries_dir / f"{name}.json"
         if p.exists():
             loaded[name] = json.loads(p.read_text(encoding="utf-8"))
@@ -187,7 +187,13 @@ def main():
     contest = json.loads(contest_path.read_text(encoding="utf-8"))
     key = json.loads((root / f"blind-key-r{args.round}.json").read_text(encoding="utf-8"))
     decisions = json.loads(Path(args.decisions).read_text(encoding="utf-8"))
-    entries = load_entries(root, args.round)
+    writers = contest.get("contestants") or EXPECTED_CONTESTANTS
+    styles = contest.get("styles", {})
+    entries = load_entries(root, args.round, writers)
+    edits = {}
+    for e in decisions.get("coordinator_edits", []):
+        edits.setdefault(e["section"], []).append(e)
+    tie_turn = [0]
 
     locked = contest.setdefault("locked_winners", {})
     revisions_needed = []
@@ -195,12 +201,34 @@ def main():
     stitched_sections = []
     appendix_notes = []
     score_rows = []
-    win_counts = {c: 0 for c in EXPECTED_CONTESTANTS}
-    word_counts = {c: 0 for c in EXPECTED_CONTESTANTS}
+    win_counts = {c: 0 for c in list(writers) + ["locked", "identical", "tie"]}
+    word_counts = {c: 0 for c in list(writers) + ["locked", "identical", "tie"]}
+    sources = []  # (section id, source writer or "locked") for the join report
 
     for sec in contest["sections"]:
         sid = sec["id"]
         d = decisions.get("sections", {}).get(sid, {"status": "open"})
+
+        if sec.get("mode") == "locked":
+            spoken = sec["locked_text"]
+            stitched_sections.append({"id": sid, "title": sec["title"], "spoken": spoken, "dan_note": ""})
+            wc = len(strip_cues(spoken).split())
+            win_counts["locked"] += 1
+            word_counts["locked"] += wc
+            score_rows.append((sec["order"], sec["title"], "Locked text", "locked", wc))
+            sources.append((sid, "locked"))
+            continue
+
+        st0 = d.get("status", "open")
+        if st0 in ("auto_identical", "no_preference") and sid not in locked:
+            mapping = key["sections"][sid]
+            labels = sorted(mapping)
+            if st0 == "no_preference":
+                label = labels[tie_turn[0] % len(labels)]
+                tie_turn[0] += 1
+            else:
+                label = labels[0]
+            d = {"status": "picked", "picked_label": label, "notes": d.get("notes", ""), "_tie": st0}
 
         if sid in locked:
             lw = locked[sid]
@@ -214,6 +242,7 @@ def main():
             win_counts[winner] = win_counts.get(winner, 0) + 1
             word_counts[winner] = word_counts.get(winner, 0) + wc
             score_rows.append((sec["order"], sec["title"], f"Locked (R{lw.get('round', 1)})", winner, wc))
+            sources.append((sid, winner))
             continue
 
         st = d.get("status", "open")
@@ -224,6 +253,11 @@ def main():
                 raise SystemExit(f"Invalid picked label '{label}' for section '{sid}'.")
             sec_obj = entries[winner]["sections"][sid]
             spoken = str(sec_obj.get("spoken", "")).strip()
+            for e in edits.get(sid, []):
+                anchor = e["after"]
+                if spoken.count(anchor) != 1:
+                    raise SystemExit(f"{sid}: coordinator edit anchor not found exactly once: {anchor[:60]}")
+                spoken = spoken.replace(anchor, anchor + "\n\n" + e["insert"])
             notes = sec_obj.get("notes", [])
             if isinstance(notes, str):
                 notes = [notes] if notes.strip() else []
@@ -240,9 +274,12 @@ def main():
             if notes:
                 appendix_notes.append((f"{sec['order']}. {sec['title']}", notes))
             wc = len(strip_cues(spoken).split())
-            win_counts[winner] = win_counts.get(winner, 0) + 1
-            word_counts[winner] = word_counts.get(winner, 0) + wc
-            score_rows.append((sec["order"], sec["title"], label, winner, wc))
+            same_text = len({str(entries[w]["sections"].get(sid, {}).get("spoken", "")).strip() for w in entries}) == 1
+            credit = "identical" if same_text else {"auto_identical": "identical", "no_preference": "tie"}.get(d.get("_tie"), winner)
+            win_counts[credit] = win_counts.get(credit, 0) + 1
+            word_counts[credit] = word_counts.get(credit, 0) + wc
+            score_rows.append((sec["order"], sec["title"], label + (f" ({credit})" if credit != winner else ""), winner, wc))
+            sources.append((sid, "identical" if credit == "identical" else winner))
         elif st == "revise_all":
             revisions_needed.append((sec, str(d.get("notes", "")).strip()))
             stitched_sections.append({
@@ -348,9 +385,29 @@ def main():
     ]
     for order, title, lbl, winner, wc in score_rows:
         sc_lines.append(f"| {order} | {title} | {lbl} | {winner} | {wc} |")
-    sc_lines += ["", "## Totals by Contestant", ""]
-    for c in EXPECTED_CONTESTANTS:
-        sc_lines.append(f"- **{c}**: {win_counts.get(c, 0)} section(s), {word_counts.get(c, 0)} spoken words")
+    sc_lines += ["", "## Totals", ""]
+    total_words = sum(word_counts.values()) or 1
+    for c in win_counts:
+        if not win_counts[c]:
+            continue
+        style = f" (style: {styles[c]})" if c in styles else ""
+        sc_lines.append(f"- **{c}**{style}: {win_counts[c]} section(s), {word_counts[c]} spoken words, "
+                        f"{round(100 * word_counts[c] / total_words)}% of the final script")
+    sc_lines += ["", "Ties and identical sections are not wins. Win share = wins / (sections Dan actually decided)."]
+    # 5. Join report: every place the source writer changes (read these joins; propose fixes to Dan, never silently)
+    by_id = {s["id"]: s for s in stitched_sections}
+    jl = [f"# Joins to read - {contest['title']}", "",
+          "Each join below sits between text from different sources. Read it aloud. If it needs a word changed,",
+          "show Dan the change as a suggestion; never change it silently.", ""]
+    for (a, wa), (b, wb) in zip(sources, sources[1:]):
+        if wa == wb or "identical" in (wa, wb):  # identical text belongs to every writer: no real seam
+            continue
+        end = [l for l in by_id[a]["spoken"].splitlines() if l.strip()][-2:]
+        start = [l for l in by_id[b]["spoken"].splitlines() if l.strip()][:2]
+        jl += [f"## {a} ({styles.get(wa, wa)}) -> {b} ({styles.get(wb, wb)})", "", *[f"> {l}" for l in end], ">",
+               "> ---", ">", *[f"> {l}" for l in start], ""]
+    (stitched_dir / "joins.md").write_text("\n".join(jl) + "\n", encoding="utf-8")
+
     sc_path = stitched_dir / "scorecard-hidden.md"
     sc_path.write_text("\n".join(sc_lines) + "\n", encoding="utf-8")
 

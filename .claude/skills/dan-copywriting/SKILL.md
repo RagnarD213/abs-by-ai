@@ -13,7 +13,7 @@ description: >
 
 ## December 1, 2026 update: section contests
 
-Dan adopted `$copy-contest` after the All American Greens drafts substantially improved, especially Neon. Use `.claude/skills/copy-contest/SKILL.md` for new VSL contests: Dan writes the outline and verbatim opening after reading the research brief; Fable, Opus, Neon and Astra compete on the remaining sections; Dan picks, mixes or requests revisions; the chosen sections are assembled without a silent rewrite. This supersedes the older blanket exclusion of Codex from sales copy and the requirement that Dan write every transition/offer/close. The historical feedback below remains useful. Read the new skill's `references/contestant-learning.md` before writing an Astra entry.
+**Updated 2026-12-03: contests now run with two writers on two models, each in a different winner's style (see `.claude/skills/copy-contest/SKILL.md`). The four-writer setup below is history.** Dan adopted `$copy-contest` after the All American Greens drafts substantially improved, especially Neon. Use `.claude/skills/copy-contest/SKILL.md` for new VSL contests: Dan writes the outline and verbatim opening after reading the research brief; Fable, Opus, Neon and Astra compete on the remaining sections; Dan picks, mixes or requests revisions; the chosen sections are assembled without a silent rewrite. This supersedes the older blanket exclusion of Codex from sales copy and the requirement that Dan write every transition/offer/close. The historical feedback below remains useful. Read the new skill's `references/contestant-learning.md` before writing an Astra entry.
 
 Built 2026-11-10 after Dan rejected every AI-written Great Again T VSL ("AI slop ... it would lose all my money") and
 then wrote the VSL himself. His verdict on the models: "you are substantially better at editing than you are at
@@ -146,8 +146,12 @@ video, not Dan's VSL and not Claude's own idea of a pitch.
 
 1. **Get the winner's video in the same funnel slot and transcribe it.** TestoGreens and V Shred post-purchase
    transcripts (12 videos): `Docs/testosterone-upsells-20261110/transcripts/` (local only, git-ignored).
-2. **Outline first.** Their beats in their order, their timestamp on every section, their lines with our product
-   swapped in, and a NOTE on each forced difference. Dan approves the outlines before any script.
+2. **Outline first.** Their beats in their order, their timestamp on every section, and a NOTE on each forced
+   difference. Dan approves the outlines before any script. **When the script goes to `/copy-contest` (the default
+   since 2026-12-03), write the outline contest-ready** (`.claude/skills/vsl-outline/SKILL.md`, step 5b): the
+   winner's product copy, prices and guarantee become `locked` text with our product swapped in, and every other beat
+   is a job with facts and hand-offs, not the winner's lines with our product swapped in. Pasting their lines into
+   open beats is what made both Upsell 2 entries identical.
 3. **Two scripts per upsell, one per winner, shown blind** as Script 1 and Script 2 (order drawn at random, key in a
    local file). After his picks: one WINNERS doc and one REJECTED doc (he stitches parts across), then `/copy-edit`.
 4. **Sell at the winners' strength.** Dan wants to be deleting lines for going too far. Calibration from the blind

@@ -11,6 +11,15 @@ description: >
 
 # /vsl-outline
 
+## Outlines are written for copy contests (Dan, 2026-12-03)
+
+VSL and upsell scripts are now written through `/copy-contest`: two writers on two models, each in a different proven
+winner's style, compete section by section and Dan picks. **Every outline this skill produces must be
+contest-ready**, in the format in "Contest-ready outline format" below (step 5b). Why: on All American Greens Upsell 2
+the outline was already near-finished copy (about 1,740 words for a 2,100-word script), so both writers transcribed it
+and 9 of 12 sections came back 93% to 100% identical. Dan: he wants "two more substantially different entries and not
+so many things that are identical or nearly identical." The research steps below are unchanged.
+
 Built 2026-11-08 from the Great Again T work (`Handoffs/great-again-t-20261105/vsl-outlines-AB-20261108.md` is the
 worked example; the research is in `Docs/testosterone-funnels-20261105/`).
 
@@ -124,6 +133,36 @@ untested bet, never presented as the recommendation.
 - Deliver as a Google Doc (`scripts/md2html.py` then Drive create_file as text/html, set anyone-with-link) plus the
   repo markdown, and list it in `Handoffs/README.md` OPEN.
 
+### 5b. Contest-ready outline format (Dan, 2026-12-03)
+
+Write the outline as **jobs, not sentences**, so the contest writers have to write the copy themselves.
+
+1. **Port or new.** A port moves a proven script to a new product (most text locked, contest only the gaps). A new
+   script contests nearly everything. Say which at the top.
+2. **Group sections into 3 to 5 blocks** (for example Story and problem, Mechanism and proof, Product, Offer and
+   close). Dan picks per block, and writers' styles can change only at block boundaries.
+3. **Give every section a mode:**
+   - `open`: the writers write it.
+   - `slots`: fixed text with gaps, `[[OPEN: slot-id | job]]` (for example Eternal Burn AM's product copy with an open
+     "why zero stimulants matters for greens buyers" beat).
+   - `locked`: text that must stay word for word (product facts from the model, prices, the guarantee, the
+     disclaimer). Write it once, with the forced changes from the model (product name, audience words) shown in bold
+     in the review Doc so Dan approves only the changes.
+4. **For each open section or slot write:** the Job (what the viewer must feel or believe by the end), the Facts
+   allowed (studies, numbers, product details), Dan's exact lines in quotes, what it picks up from and hands off to,
+   a length range (about 0.8x to 1.4x the model passage) and the model passage reference.
+5. **Do not write speakable copy for open beats.** Only Dan's own lines go in quotes. Bad (Upsell 2, copied by both
+   writers): "Deep sleep is when your body does its repair work. If you don't sleep like you used to, the night shift
+   never clocks in." Good: "Job: show that bad sleep makes the problem worse at night. Facts: deep sleep is when the
+   body repairs itself and burns the most fat. Hands off to: the greens clear what comes in while the belly leaks the
+   old stuff back."
+6. **No style instructions in the outline.** `/copy-contest` assigns each writer a style; the outline stays neutral.
+7. **Self-check before Dan sees it:** the open sections' outline text is well under a third of their target spoken
+   words, and no open bullet reads as a finished line. If it does, turn it back into a job.
+8. **Deliver two things:** the Google Doc for Dan (each section with its block, mode, job, facts, quoted lines and
+   locked text) and `sections.json` in the copy-contest format (`.claude/skills/copy-contest/SKILL.md`, "Outline
+   format"), ready for `init_contest.py`.
+
 ### 6. Audit before Dan sees it
 Go through the outline element by element against the transcripts: proven (say where) or a deviation (say which of the
 four allowed reasons). Fix everything else. This audit is what Dan asked for on 2026-11-08 and it found 15 items.
@@ -175,11 +214,9 @@ four allowed reasons). Fix everything else. This audit is what Dan asked for on 
   `/dan-voice`. Swap blocks for sale versions (`[JANUARY VERSION: ...]`). Every bracketed note is for the edit, not read.
 - Close each script with a section map table: our section, time, model section, deviation and reason.
 
-### 9. Contest option
-When Dan wants a contest: one blind brief per AI. Codex reads the repo (point it at the outline and transcripts, tell
-it never to open Claude's folder). Gemini and Grokbot can't read the Mac, so build one self-contained package (brief +
-outline + transcripts) as a shared Google Doc. Starter prompts in chat with model and effort. Example:
-`Handoffs/great-again-t-20261105/contest/`.
+### 9. Contest
+Run contests with `/copy-contest` (two writers, two models, two styles, swapped every contest) from the step 5b
+outline. The older one-brief-per-AI contest (`Handoffs/great-again-t-20261105/contest/`) is history.
 
 ## Files
 - `scripts/transcribe.py`: Whisper transcription (render-queue aware), with the audio download commands in its header.
