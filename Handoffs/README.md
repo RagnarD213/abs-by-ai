@@ -11,6 +11,10 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens Upsell 2 (Eternal Burn AM + PM) copy contest: coordinator](handoff-20261203-aag-upsell-2-copy-contest-coordinator.md), 2026-12-03. **OPEN: Dan starts a new Claude Code chat, Opus 5.5 High.** Two-writer blind contest from the approved 12-section outline. Opus calls a Fable subagent (High) for one entry, checks both, builds the blind review page, stitches Dan's picks into one Google Doc and reveals who wrote what. Contest folder and shared brief already built.
+- [All American Greens Upsell 2 (Eternal Burn AM + PM) copy contest: Neon entry](handoff-20261203-aag-upsell-2-copy-contest-neon.md), 2026-12-03. **OPEN: Dan starts Gemini 4 Neon High in Antigravity.** Writes `entries/neon.json` blind from the shared brief and stops. Pairs with the coordinator handoff above.
+
+- [Great Again T L02 paid ad setup](handoff-20261202-ra18-gat-l02-ad-setup.md), 2026-12-02. **YOUTUBE READY.** Dan approved the tighter crop of X4. Unlisted HD upload and thumbnail verified. Google Ads placement awaits campaign account and daily budget. [Setup receipt](../Docs/RA18_GAT_L02_AD_SETUP_RECEIPT_20261202.md)
 - [Great Again T L02 paid ad setup receipt](../Docs/RA18_GAT_L02_AD_SETUP_RECEIPT_20261202.md), 2026-12-02. **YOUTUBE READY.** Unlisted HD upload and tighter X4 thumbnail verified. Google Ads placement awaits campaign account and daily budget.
 
 - [Great Again T S02 paid ad setup](handoff-20261201-ra29-gat-s02-ad-setup.md), 2026-12-01. **OPEN.** Dan approved RA-29 R2. Dan starts Gemini in Antigravity on the M6. First decision is the blind thumbnail pick.

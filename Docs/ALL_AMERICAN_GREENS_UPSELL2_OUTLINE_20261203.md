@@ -1,4 +1,4 @@
-# All American Greens Upsell 2: Eternal Burn AM + PM, OUTLINE (2026-12-03, awaiting Dan's approval)
+# All American Greens Upsell 2: Eternal Burn AM + PM, OUTLINE (2026-12-03, approved by Dan 2026-12-03)
 
 **Model:** Great Again T Upsell 2 (Eternal Burn AM + PM, TestoGreens style), final text in Doc `1lOl-CdLLIkvMQmECAmHz2WmrHfbpDOzxMuKlTMtXRcc`. Same beats, same order, same language wherever it fits. The product sections (what is in each bottle, the studies, the prices) stay word for word. What changes is the reason to add it: it now completes All American Greens instead of Great Again T. Greens facts come from the VSL, Doc `1ou_totUDpxO4OIijJZfjtDGxpiEIfpHvxBQuSdpexNg`.
 
