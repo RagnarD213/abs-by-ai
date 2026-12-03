@@ -16,6 +16,18 @@ updates its status at the moments below.** The record lives in three places, and
 report steps with `eta.py`, not `queue.py`. **Page Drive id:** the status file is `1eCS26zmSuh5weNasVTrAVpHO7xfg8rAU`
 since 2026-11-15 (the old `1RX-...` copy was trashed; the page read it until 2026-11-18).
 
+## Three editors, On Hold and SRM Portfolio (Dan, 2026-12-03)
+
+* **Gemini is a permanent editor.** Every job carries `gemini` + `geminiModel` (Gemini 4 Neon High in the Antigravity app;
+  Dan starts it himself, Claude and Codex never launch it). `queue.py add` fills it from `gemini_prompt()`; the page also
+  builds one if a record lacks it. Each row has three copy buttons, **Codex, Claude, Gemini**; every copied prompt names
+  the handoff doc (the page prepends the path if a stored prompt lacks it).
+* **`hold`**: `""` normal, `"hold"` On Hold, `"srm"` SRM Portfolio (shown under both On Hold and SRM Portfolio). Held jobs
+  appear only under those two buttons, never in All/Ready/any status filter, tallies or "Waiting on you"; the dispatcher
+  and `queue.py claim` refuse them. Move with `python3 scripts/edit-queue/queue.py hold <ID...> --to hold|srm|off --by Claude`.
+* Held on 2026-12-03: SP-01 to SP-08 (srm); RA-02, RA-03, RA-08, RA-10, RA-11, WV-02 (cancelled 11-17, restored to
+  `jobs.json` so they stay saved; raw footage is on the Seagate and Drive); every open AV/AS job.
+
 ## When to set which status (Dan, 2026-09-16)
 
 | moment | state | who sets it |

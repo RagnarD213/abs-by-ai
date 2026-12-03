@@ -50,7 +50,36 @@ RCLONE = os.path.expanduser("~/bin/rclone")
 DRIVE_REMOTE = os.environ.get("EDIT_QUEUE_DRIVE_REMOTE", "gdrive_backup:").rstrip(":") + ":"
 DRIVE_PATH = DRIVE_REMOTE + "Abs By AI automation/edit-queue-status.json"   # Drive file id 1eCS26zmSuh5weNasVTrAVpHO7xfg8rAU (since 2026-11-15)
 DB_FIELDS = ("id", "list", "group", "sub", "title", "roll", "size", "file", "claudeModel", "claude",
-             "codexModel", "codex", "state", "note", "order", "updated", "by", "rev", "editor", "needs")
+             "codexModel", "codex", "geminiModel", "gemini", "state", "note", "order", "updated", "by", "rev",
+             "editor", "needs", "hold")
+# hold (Dan, 2026-12-03): "" = normal queue; "hold" = On Hold (kept, not planned); "srm" = SRM Portfolio (also On Hold).
+# The page hides held jobs from every status filter; the dispatcher and `claim` never launch them.
+HOLDS = ("hold", "srm")
+GEMINI_MODEL = "Gemini 4 Neon, High (Antigravity app)"
+GEMINI_METHOD = {
+    "Short-form ads": "`.claude/skills/ad-edit/SKILL.md`",
+    "Website VSLs": "`.claude/skills/website-video/SKILL.md`",
+    "Dedicated shorts": "`.claude/skills/longform-edit/SKILL.md` for take selection, audio and colour, and `.claude/skills/shorts/SKILL.md` for vertical finishing",
+    "Organic long-form": "`.claude/skills/longform-edit/SKILL.md`",
+    "Shorts from long-forms": "`.claude/skills/shorts/SKILL.md`",
+    "Shorts from long-form": "`.claude/skills/shorts/SKILL.md`",
+    "Ad verticals": "`.claude/skills/shortad-from-longform/SKILL.md`",
+    "Ad squares": "`.claude/skills/shortad-from-longform/SKILL.md`",
+}
+
+
+def gemini_prompt(j):
+    """Starter prompt for Gemini in the Antigravity app (Dan starts it himself; never launched by Claude or Codex)."""
+    doc = "Handoffs/video-editing/" + j["file"]
+    method = GEMINI_METHOD.get(j.get("group", ""))
+    how = f" Use {method} as the method, plus any skill the handoff names." if method else ""
+    return (f"Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and "
+            f"`Handoffs/video-editing/00-RULES.md`, then execute the handoff `{doc}` for {j['id']} "
+            f"\"{j['title']}\".{how} Before any render, pick the Mac with `editroute.py pick` and take a slot with "
+            f"`editcap.py acquire {j['id']}`. Follow every standing video rule in "
+            f"`.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a "
+            f"review page, set `queue.py set {j['id']} delivered --by Gemini` and stop for my review. "
+            f"Never upload, schedule or publish.")
 EDITORS = {"claude": "Claude", "codex": "Codex", "muhammad": "Muhammad", "zeeshan": "Zeeshan", "waleed": "Waleed"}
 
 
@@ -108,6 +137,8 @@ def claim_job(data, jid, by, pid, states=LAUNCHABLE):
         return False, f"{jid} already has a claim by {j['claim'].get('by')} (pid {j['claim'].get('pid')})"
     if j["state"] not in states:
         return False, f"{jid} is {j['state']}, not one of {list(states)}"
+    if j.get("hold"):
+        return False, f"{jid} is On Hold ({j['hold']}); Dan moves it back with `queue.py hold {jid} off`"
     t = now_iso()
     j["claim"] = {"by": by, "pid": int(pid), "started": t, "heartbeat": t}
     return True, "claimed"
@@ -187,6 +218,9 @@ def main():
     sub.add_parser("heartbeat").add_argument("id")
     sub.add_parser("release").add_argument("id")
     st = sub.add_parser("stall"); st.add_argument("id"); st.add_argument("--note", default="")
+    h = sub.add_parser("hold", help="move jobs to On Hold / SRM Portfolio, or back to the normal queue")
+    h.add_argument("ids", nargs="+"); h.add_argument("--to", choices=HOLDS + ("off",), default="hold")
+    h.add_argument("--by", default="")
     args = ap.parse_args()
     if args.cmd in ("show", "pending", "export", "push"):
         return run(args)
@@ -317,6 +351,9 @@ def run(args):
             n.setdefault("order", top); n.setdefault("state", "ready"); n.setdefault("note", "")
             n.setdefault("sub", ""); n["updated"] = datetime.date.today().isoformat()
             n["rev"] = 1; n["syncedRev"] = 0
+            n.setdefault("hold", ""); n.setdefault("geminiModel", GEMINI_MODEL)
+            if not n.get("gemini"):
+                n["gemini"] = gemini_prompt(n)
             data["jobs"].append(n)
         save(data)
         push_drive(data)
@@ -352,6 +389,16 @@ def run(args):
         find(data, args.id).pop("claim", None)
         save(data)
         print(f"{args.id}: claim released")
+    elif args.cmd == "hold":
+        for jid in args.ids:
+            j = find(data, jid)
+            j["hold"] = "" if args.to == "off" else args.to
+            j["updated"] = datetime.date.today().isoformat()
+            j["by"] = args.by or j.get("by", "")
+            j["rev"] = j.get("rev", 0) + 1
+            print(f"{jid} -> {'normal queue' if args.to == 'off' else args.to} (rev {j['rev']})")
+        save(data)
+        push_drive(data)
     elif args.cmd == "stall":
         j = set_state(data, args.id, "stalled", "edit-queue dispatcher", args.note or None)
         save(data)
