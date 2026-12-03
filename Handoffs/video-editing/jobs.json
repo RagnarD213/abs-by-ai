@@ -5482,16 +5482,16 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L05 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md`: cut \"Great Again T L05: The \"Healthy\" Breakfast That's Lowering Your Testosterone\" from the 11/13 green-screen shoot, rolls C1911. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
    "state": "draft_review",
-   "note": "Wood remains locked. Checked 12-second foreground table versus existing cards. Awaiting Dan’s staging choice.",
+   "note": "Dan approved the breakfast cards in the wood kitchen for L05. The table did not look real enough. Colour, framing and voice await Dan.",
    "order": 241,
    "updated": "2026-12-02",
    "by": "Codex",
-   "rev": 8,
+   "rev": 9,
    "syncedRev": 2,
    "editor": "Codex",
    "needs": "",
-   "review_question": "Use the foreground breakfast table or keep the breakfast cards for L05?",
-   "review_url": "http://127.0.0.1:10421/"
+   "review_question": "Use House colour, original framing and House bass, or change any of those three?",
+   "review_url": "http://127.0.0.1:10321/"
   },
   {
    "id": "RA-22",
