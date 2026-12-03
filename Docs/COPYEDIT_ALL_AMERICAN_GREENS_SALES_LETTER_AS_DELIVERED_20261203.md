@@ -50,7 +50,9 @@ deletion). The plain-text export does not show pending suggestions.
 change your life", "you'll start feeling smoother digestion, less bloating, and steadier energy", the spirulina
 appetite study line, the arsenic and benzene study lines, his headline and hooks.
 
-## Next session
+## Dan's rulings (read from the Doc the same day)
 
-Read his rulings on T1 to T6 (export the Doc as Word to see what is still pending, plain text to see the accepted
-wording) and fill the calibration row in `.claude/skills/copy-edit/SKILL.md`.
+All 5 direct edits stood. Of the 6 tracked: T1, T3, T4, T5 accepted as written. T2 reworded by him: "247 adults with
+bloating and digestive problems" (he kept who the study was on, in plain words, instead of cutting it). T6 rejected:
+the "Why Doctors And Scientists Believe That..." subhead stays. No other changes to the letter. Dan: "Overall, I'm
+really happy with how you did this. I think you did a good job adapting the script into a sales letter."
