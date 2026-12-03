@@ -154,6 +154,8 @@ def ineligible_reason(job, cfg, facts, calls, active):
     ex = eq.executor_for(jid, cfg)
     if job["state"] not in un["launch_states"]:
         return f"state is {job['state']}"
+    if job.get("hold"):
+        return f"On Hold ({job['hold']}): Dan parked it (2026-12-03 rule); never launched until moved back"
     if ex is None:
         return "group is not routed to the queue"
     if eq.group_of(jid) not in un["groups"]:

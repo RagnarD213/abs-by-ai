@@ -1,3 +1,33 @@
+## Contest task names in the sidebar (Dan, 2026-12-03)
+
+Standing rule for Antigravity, Claude and Codex. For **contests only** (whenever a task or handoff explicitly says it is a contest of any kind: funnel design, copywriting, label design, packaging, VSL copy, etc.), name the sidebar conversation `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS (e.g. `FUNNEL DESIGN - OPUS`, `FUNNEL DESIGN - NEON`, `FUNNEL DESIGN - CARBON`, `LABEL DESIGN - CARBON`, `VSL COPY - NEON`; `<BRIEF DESCRIPTION> - COORDINATOR` for a separate coordinator tab). Rename at the start of the session (`ConversationService/UpdateConversation` in Antigravity, `set_session_title("self", ...)` in Claude) and include `Name this chat "<BRIEF DESCRIPTION> - <MODEL>".` in every contest handoff starter prompt. Do not use this format for regular non-contest tasks, and keep blind review outputs free of model names. Full rule: AGENTS.md. Memory: `contest-task-sidebar-naming`.
+
+## Past-channel credibility
+
+When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
+
+## Transformation photos in every video edit (Dan, December 2, 2026)
+
+Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
+
+Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
+
+## AI-generated scene disclosures
+
+For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
+## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
+
+Standing rule for Claude, Codex and Antigravity across all video editing skills (dedicated Shorts, Shorts from long-form, short ad cutdowns, long-form, ads, website videos, and VSLs). Whenever proposing spoken-line cuts or trims, always paste the **full continuous word-for-word transcript** with **strikethrough** (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages) directly on the exact words/sentences proposed for removal, never just timestamp lists or isolated bullets. Include concise runtime math right below the transcript. Full rule: AGENTS.md and `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `proposed-cuts-full-transcript-strikethrough`.
+
+## Product naming
+
+For product naming, use the prior contest decisions and the first-round comparison in `Docs/memory/product-naming.md`. Recommend a name from the buyer’s language and the reason to buy. Record whether the winner reached the shortlist before Dan supplied it.
+
+## Keep private plans off the personal dashboard (Dan, 2026-11-30)
+
+The Abs By AI board at `/dash` can be seen by others. Keep workouts, dates, private outings, personal companions and women's names off its cards, calendar and notes. Use private calendar information only to check availability. Leave the time open on the board or use “Unavailable” when an explicit hold is needed. See `workboard/PLANNING.md`.
+
 ## The editor chooses takes (Dan, 2026-11-30)
 
 For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.

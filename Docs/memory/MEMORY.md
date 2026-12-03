@@ -26,6 +26,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Personal facts](dan-personal-facts-for-scripts.md): glycine, Oura
 - [Never start handoffs yourself](never-start-handoffs-yourself.md): 11-29: write it, give the starter prompt, wait for Dan's word to start
 - [Gmail single line breaks](gmail-single-line-breaks-no-double-spacing.md): 11-29: no double blank lines or spaced list/detail lines in Gmail; visually check compose screenshot before Send
+- [Contest task names](contest-task-sidebar-naming.md): 12-03: contests only (funnel/label/copy/etc.) rename sidebar chat to `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS (e.g. `FUNNEL DESIGN - NEON`); include in every contest handoff starter prompt
 ## Machine, repo and models
 - [Work drive order](work-drive-order.md): 11-06: internal first, then Extreme, Seagate last; Seagate corrupts copies, checksum always
 - [Auto push](auto-commit-push.md): safe-push.sh only, no rebase
@@ -39,6 +40,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Claude + Codex decisions](claude-codex-major-decision-template.md): 10-28 template: two independent plans, verify disputes, compare table, merge into one handoff
 - [Blind Claude vs Codex idea picks](blind-claude-vs-codex-idea-picks.md): 11-12: both AIs' ideas go on ONE shuffled pick page, authors hidden, scorecard only when asked; next-shoot page + key location
 ## Editing
+- [Proposed cuts: full transcript with strikethrough](proposed-cuts-full-transcript-strikethrough.md): 12-02: always show full word-for-word transcript with ~~strikethrough~~ on proposed spoken-line cuts across Claude, Codex and Antigravity
 - [Never produce silent videos without narration](no-silent-videos-without-narration.md): 11-30: if spoken narration/A-roll cannot be found, STOP and mark blocked; never edit a silent/music-only video unless Dan explicitly asks for one
 - [Cut-out traps](cutout-frame-and-gap-traps.md): 10-30: one-frame decode lag + closed arm gaps; audit every shot
 - [Audio joins smooth](audio-joins-smooth-before-ship.md): 10-20: seamscan every join, listen twice, fix; never carry a failing audio row
@@ -111,6 +113,12 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Headlines](ad-copy-headline-voice.md): person + outcome
 - [Ad claims](ad-copy-no-unbelievable-claims.md): believable only
 - [VSL scripts from Dan's outline](vsl-scripts-from-dans-outline.md): 11-09: Dan rejected AI-outlined VSL scripts as awful; script only from his outline, his/V Shred voice; intro = proven idea + original attention idea
+- [Copy contest VSL workflow](copy-contest-vsl-workflow.md): 12-01: `/copy-contest` new VSL method; Dan writes outline + ~1m intro verbatim; Fable/Opus/Neon/Astra compete blind per section on review page; auto-stitch into unified VSL
+- [Google Ads compliance (/ads-compliance)](google-ads-compromised-site-legacy-subdomains-and-investigation-lock.md): 12-02: `/ads-compliance` two-gear workflow (fast API triage -> Carbon+Opus+Astra read-only diagnosis, unified Carbon fix, Opus single-line-break gTech emails); check crt.sh NXDOMAIN subdomains + `Google Investigation` manual override
+- [All American Greens VSL lessons](all-american-greens-vsl-contest-lessons.md): 12-01: Neon won ~70% of AI words; Fable won mid-script punch (1,000% BPA, zero jargon, specific kitchen hassle, 58w taste open); Opus won fast reveal + chlorella
+- [All American Greens Upsell 1 contest lessons](aag-upsell-1-copy-contest-lessons.md): 12-02: Opus 6, Neon 3, 2 ties; one-breath spoken cadence and signposts beat compressed sentences; direct openers, kept reference anchors, and "$97 a tub" price anchors won
+- [Copy contest blind review UI](copy-contest-blind-review-ui.md): 12-02: white text on black background, inline word-diff highlights, blind "What's Different" notes, identical/nearly identical badges, "No preference" option, zero writer labels in steps/chat
+- [All American Greens audience framing](all-american-greens-audience-framing.md): 12-02: mostly men but 5-10% female, ages 30-60; avoid "guys like us", "men our age", or male/over-40-only framing; Upsell 1 keeps GAT pricing ($177/$199/$299)
 - [Model proven funnels exactly](model-proven-funnels-exactly.md): 11-08: copy what winners actually do (check transcript); no 'improvements' from general judgment
 ## More by topic (open the hub, then the entry)
 - [Workflow](hub-workflow.md): Standing process rules, many also in AGENTS.md: batch approval, downloads, handoffs, dashboard pause, task chips, planning
@@ -133,6 +141,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Notify when video ready for review](notify-when-video-ready-for-review.md): 11-29: always notify Dan in chat + M6 desktop alert (`notify_review.py`, auto-fired by `queue.py` and `editcap.py`) whenever a video is ready for review
 - [Benchmark vs Claude/Codex before review](benchmark-against-claude-codex-before-review.md): 11-29: benchmark every video (colour, voice, B-roll, framing, graphics) against approved Claude/Codex masters and fix any gap before showing Dan
 - [Claude schedules stopped](claude-scheduled-tasks-stopped.md): 11-29: all moved to Gemini/Antigravity; queue top-up and other routines don't run in Claude; don't recreate
+- [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert
 - [Exercise demo length](exercise-demo-length-15s.md): 11-15: every demo targets 15 s, minimum 10 s; 1-2 reps too brief, add cues like rep pace
 - [Major decisions with Claude](claude-codex-major-decisions.md): 10-28: independent proposals, evidence-based comparison, openly revise, merge once, one implementation owner; reusable template in Docs

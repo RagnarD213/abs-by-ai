@@ -42,17 +42,44 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RO-40:REVIEW:2026-12-03:Codex:M2.** [Round 5](http://127.0.0.1:10245/). Checked smile and single bite at 0:43–0:47. Dan reviews this motion before the full render.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
+**RA-23:WAIT:2026-12-02:Codex.** Wood approved. Presenter queued; Flow awaits manual clearance.
 
-**DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Sat Feb 6, 2027 9 AM CT on all 4 platforms (FB 7810681, IG 7810682, TT 7810683, YT 7810684); X5 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article checks; delete after release. `Docs/DS29_SETUP_RECEIPT_20261130.md`.
+**RA-28:ADS-DRAFT:2026-12-02:Antigravity.** YT `7KqdFwVJLtI`+X2 done; needs GAT campaign call. `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`.
 
 **RA-18:REVIEW:2026-12-01:Codex.** [Full 2:48 ad rendered on M2, ready for Dan’s review](http://127.0.0.1:10067/). Includes the approved scoop, waist measurement and standing curl.
 
 **RA-17:REVIEW:2026-12-01:Codex:M2.** [Full 4:39 landscape review](http://127.0.0.1:10057/full-review.html). Independent visual review complete. Dan has approved the component cuts and received the full assembly.
+**RO-39:QUEUED:2026-12-02:Antigravity.** YT Dec 18 9AM (`7919637`); socials Dec 19 noon (`7919631`/`7919634`/`7919635`); R2 X1; `SL-39` ready. `Docs/RO39_SETUP_RECEIPT_20261202.md`.
+
+**DS48:HOLD:2026-12-02:Codex.** X2; Feb17-9AM-Central waiting-list plan; `Docs/DS48_SETUP_RECEIPT_20261202.md`.
+
+**RA-22:REVIEW:2026-12-02:Codex:M2.** [R4 graphics recut](http://127.0.0.1:10222/round4/). Nine narrated1080p previews checked, fresh independent inspection and sound-ready handoff complete. Awaiting graphics direction and oil17/70; fullad not rendered. Locked choices preserved.
+
+**[RA-29:SETUP:2026-12-02:Antigravity:M6](http://127.0.0.1:10201/).** R2 backup verified; X2 revised awaiting final OK.
+
+**RA-21:REVIEW:2026-12-02:Codex.** GAT L05. Wood, breakfast cards, House colour, original framing and House bass locked. [Four narrated excerpts](http://127.0.0.1:10521/), starting with the potato reveal and invitation. Awaiting Dan.
+
+**RO-40:REVIEW:2026-12-02:Codex:M2.** [Round 3](http://127.0.0.1:10242/). Revised opening and four list reveals checked. Waiting for Dan on the opening and the smiling, glasses-on meal frames before animation.
 
 
-**SL-36:S1-S2-QUEUED:2026-11-30:Antigravity.** S1 Feb2 (7810008/09/11/13, X7) & S2 Feb4 (7809992/93/94/96, X3) 9AM CT all 4 verified (191/200). S3 covers live: http://127.0.0.1:9983/. `Docs/SL36_SETUP_RECEIPT_20261130.md`.
+**[DS-46:REVIEW:2026-12-02:Codex:M2](http://127.0.0.1:10150/?round=4).** R4 crunch source.
 
-**DS-50/106/51:COVERS-REVIEW:2026-11-30:Antigravity.** DS-50 cleared + 3-copy backed up; DS-106/DS-51 audio holds audited. Blind X1-X8 covers live: http://127.0.0.1:9986/ (SL-36 S3 at :9983). Next: Dan's cover picks + DS-106/DS-51 audio calls. `Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md`.
+**[SL-29:REVIEW:2026-12-02:Antigravity:M2](http://127.0.0.1:9832/).** Celebrity Ozempic SFL R2 (A, B, C) delivered: vertical intro crops + Amy upward reaction test; awaiting Dan's review.
+
+**[SL-23:REVIEW:2026-12-01:Antigravity:M6](http://127.0.0.1:9820/).**
+
+**[DS-45:REVIEW:2026-12-01:Antigravity:M2](http://127.0.0.1:9987/).** R1 scripted (54.9 s) + off-the-cuff (73.4 s) delivered, SHIP-verified; pick pending.
+
+**[RA-30:SETUP:2026-12-02:Codex:M6](https://youtu.be/vyCCjwZgyB4).** Exact cut unlisted in HD with the revised X2 thumbnail verified. Google Ads draft awaits a Great Again T campaign.
+
+**DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Feb6 9AM CT (all4, X5, uploaded). `Docs/DS29_SETUP_RECEIPT_20261130.md`.
+
+
+
+
+**SL-36:QUEUED:2026-12-02:Antigravity.** S1 Feb2 (X7), S2 Feb4 (X3), S3 Feb9 (R2 X6: 7875265/7919214/7919219/7919222) 9AM CT all verified (189/200; Edit Queue uploaded). `Docs/SL36_SETUP_RECEIPT_20261130.md`.
+
+**DS-50/106/51:SETUP:2026-12-02:Antigravity.** DS-51/DS-50 queued. DS-106 cut/audio/X7 approved; bg previews: http://127.0.0.1:9989/. `Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md`.
 
 **DS-32:HOLD:2026-11-30:Codex.** AI Job R2 as-is with X1. Shared waitlist Feb 6, 9 AM CT. Next: existing release routine. `Docs/DS32_SETUP_RECEIPT_20261130.md`.
 
@@ -60,9 +87,9 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **GAT-funnel:LIVE-NOT-LAUNCHED:2026-11-18:Claude.** Round 8 live. Next: Grokbot test orders; one-page checkout handoff in README. `Docs/GAT_SALES_PAGE_BUILD_RECEIPT_20261117.md`.
 
-**RO-39:HANDOFF-READY:2026-11-29:Codex:M2.** Dan requested R2: impact first, two AI scenes, FSD B-roll, delayed photos and repeated-line fix. [Manual R2 handoff](Handoffs/video-editing/RO-39-round-2-revisions.md). Dan starts the new chat; no worker or slot held. R1 stays at http://127.0.0.1:9840/.
 
 **CLIPLIB-V2:WAIT:2026-12-03:Codex.** Chrome restored; Dan allowed Flow-only work outside M6 reservation. Submitted ONE unchanged39Fastr3-t2 retry at10credits; Flow refused under prominent-people policy, no output. STOPPED; no second retry/model switch/further generation.486/5000 counted,reserved0; refund unverified.47files freshly reconciled local/M2/register/archive, prior Drive proofs retained. Pending Dan choice: hold39 and continue5calls for18/28/30 (est56credits), or pause. Local checks stay behind Joint Vigor; final motion approval/keeperIDs pending. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
+**CLIPLIB-V2:WAIT:2026-12-02:Codex.** Cooldown completed and M6slot obtained20:23:04UTC; fresh own Flow state then exposed reCAPTCHA-service connection error. No challenge visible, no Retry clicked. Manual reload/verification and browser return required; one retry still unused.476/5000 counted,reserved0; no new output.47providerfiles/all9newreview outcomes archived,3newfullqualityPASSs. M6slot released, Joint Vigor priority unchanged. Final motion approval/keeperIDs pending. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
 
 **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
@@ -87,14 +114,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **Metabolism Not The Reason Setup:WAITLIST:2026-11-15:Codex M2.** Jan11 9AM Central; Y2 seamless/final; four uploads/covers verified; 199/200. Next: shared top-up, then uploaded status after visibility readback. Proof: http://127.0.0.1:9804/. `Docs/DS107_SETUP_RECEIPT_20261115.md`.
 
-**DS-98:QUEUED:2026-11-29:Antigravity.** Scheduled Mon Jan 25, 2027 6 PM CT on all 4 platforms (FB 7747021, IG 7747023, TT 7747024, YT 7747026); X2 cover installed; backups and saved media hash-verified; Edit Queue uploaded. Next: post-release cover/pin/article routines; delete after release. `Docs/DS98_SETUP_RECEIPT_20261129.md`.
+**DS-98:QUEUED:2026-11-29:Antigravity.** Scheduled Jan25 6PM CT (all4, X2, uploaded). `Docs/DS98_SETUP_RECEIPT_20261129.md`.
 
 
 
 **Ten Exercises LFC Setup QUEUED 2026-11-13, Codex.** Approved 2-revised installed; four schedules verified Jan29 9AM YouTube, Jan30 noon socials. RO-32 uploaded; SL-38 registered. Release checks: public YouTube before socials, covers/SRT/tags. `Docs/RO32_SETUP_RECEIPT_20261113.md`.
-
-**GreatAgainT-VSL-R8(WV-03):WITH-DAN:2026-11-21:Codex,M2.** First full film, 23:46. [Round 8 review](http://127.0.0.1:9830/). Next: Dan approves or leaves timestamped changes.
-**GATUpsell3(WV-06):PAUSED-BY-DAN:2026-11-20:Claude,M2.** R1 page http://127.0.0.1:9879/ waits for Dan; nothing running, no slot or priority. Resume only when Dan says. `/Volumes/Extreme/_edit_work/WV-06/RESUME.md`.
 
 **GAT-ad-scripts:DAN-CONFIRMING-S13/S21:2026-11-12:Claude.**19-final-in-Doc;L18-not-set-up;quiz-must-return-plan-before-quiz-ads-run.
 
@@ -104,7 +128,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **GAT-upsells:DAN-EDITING-WINNERS:2026-11-11:Claude:Doc-1lOl-CdLLIkvMQmECAmHz2WmrHfbpDOzxMuKlTMtXRcc;copy-edit-after;factcheck:Docs/GAT_UPSELL_SCRIPTS_FACTCHECK_20261111.md.**
 
-**SPA-Ads:SYNC-24H:2026-11-30:Gemini.** `Unreliable Claims` cleared + `sixpackabs.com` confirmed clean by support (`1a22bcc03597d998`); Ad `831186217897` edited/saved on Ads page; reply `1a22d1e547b49fd6` sent; `24453238073` PAUSED; `7cb936ac` push-pending. Recheck Dec 1: `Docs/SIXPACKABS_ADS_REMEDIATION_20261129.md`.
 
 
 

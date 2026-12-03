@@ -161,11 +161,11 @@ Receipt: `Docs/WV04_YOUTUBE_SETUP_RECEIPT_20261129.md`. No organic publishing.
 
 ## 2026-11-29: WV-05 Great Again T Upsell 2 (Eternal Burn AM/PM) R5
 
-The exact approved R5 9:16 master (`528,286,955` bytes, SHA-256 `099ff36ff79ea1f890d936798dab36871f10e5703543035f3cfbc573825cbbb8`, `1080×1920`, `10:02.869`) uploaded unchanged to `Daniel Rose` (`@danrosefit`, `UC236gjadarHAhEhOMYNGJ9g`), verified Unlisted, HD processed, embeddable, English, not made for kids, AI use = No (zero AI video clips; Storyblocks stock inserts and non-person botanical/product stills documented in receipt), no claims or restrictions. Private Drive backup verified. N10 quantitative bar comparison hold (7:31–7:39) preserved before live funnel placement; separate checkout rollout remains pending.
+The exact approved R5 9:16 master (`528,286,955` bytes, SHA-256 `099ff36ff79ea1f890d936798dab36871f10e5703543035f3cfbc573825cbbb8`, `1080×1920`, `10:02.869`) uploaded unchanged to `Daniel Rose` (`@danrosefit`, `UC236gjadarHAhEhOMYNGJ9g`), verified Unlisted, HD processed, embeddable, English, not made for kids, AI use = No (zero AI video clips; Storyblocks stock inserts and non-person botanical/product stills documented in receipt), no claims or restrictions. Private Drive backup verified. Dan cleared the N10 graphic (7:31–7:39) for live use on November 30; separate checkout rollout remains pending.
 
 | Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
 |---|---|---|---|---|---|---|
-| WV-05 Great Again T \| Eternal Burn AM/PM | Codex R5 | 9:16 | 10:03 | https://youtu.be/VNnMIqJeVaU | yes, R5 approved 11-29 (N10 7:31–7:39 live-funnel hold preserved) | Studio auto-generated frame 2 (Dan on camera; all 3 Studio frames show Dan on camera) |
+| WV-05 Great Again T \| Eternal Burn AM/PM | Codex R5 | 9:16 | 10:03 | https://youtu.be/VNnMIqJeVaU | yes, R5 approved 11-29 (N10 cleared for live use 11-30) | Studio auto-generated frame 2 (Dan on camera; all 3 Studio frames show Dan on camera) |
 
 Receipt: `Docs/WV05_YOUTUBE_SETUP_RECEIPT_20261129.md`. No organic publishing.
 
@@ -220,3 +220,20 @@ The English captions are serving and Studio confirms the AI disclosure. Paid pla
 | Stop Throwing Out the Yolk | Approved R4 | 16:9 | 2:38 | [Unlisted HD](https://youtu.be/qewBJqRxyXY) | Round 2 X3, “Why Men Must Eat Egg Yolks,” installed and [verified](https://i.ytimg.com/vi/qewBJqRxyXY/maxresdefault.jpg) |
 
 English captions are serving. Paid placement awaits the Great Again T campaign account and daily budget. Exclude from organic scheduling. [Setup receipt](RA20_GAT_L04_AD_SETUP_RECEIPT_20261202.md)
+## 2026-11-30: WV-06 Great Again T Upsell 3 (Electro Creatine)
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| WV-06 Great Again T \| Electro Creatine | Codex R5 | 9:16 | 7:21 | https://youtu.be/vMtfgFDqyQU | yes, exact R5 | Funnel autoplay |
+
+Unlisted on Daniel Rose. The hosted video played on the staged third offer. Exclude from organic scheduling.
+
+## 2026-12-02: RA-28 Great Again T S01 (Stop Eating Egg Whites) R1
+
+The exact approved R1 9:16 master (`34,752,686` bytes, SHA-256 `7b36cff5ea3f97997141ded59d91ad3d6f47ed1c62ad0e8ab1fc1bab958d22ab`, `1080×1920`, `0:45.746`) uploaded unchanged to `Daniel Rose` (`@danrosefit`, `UC236gjadarHAhEhOMYNGJ9g`), verified Unlisted, HD processed (`processingStatus: succeeded`, `definition: hd`), embeddable, not made for kids, AI use = No (real camera C1906, licensed egg-separation B-roll `B0771`, non-AI food graphics `ai: false`). Private Drive backup verified (`1u4nySvOr-vYHYeStoR4CBN96W5qR3TC0`, owner-only). Paid ad draft saved at `scripts/ads/api/dgen-ads/ra28-gat-s01.json` (not submitted to Google Ads yet because no Great Again T campaign exists; all existing campaign budgets preserved).
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| RA-28 Stop Eating Egg Whites \| Great Again T | Codex R1 9x16 59s | 9:16 | 0:46 | https://youtu.be/7KqdFwVJLtI | yes, full R1 approved 12-01 | Approved blind pick X2 (`RA-28 \| 9x16 \| X2 FINAL.jpg`, `Stop Eating / Egg Whites / Eat Whole Eggs Instead`, installed and both `maxresdefault` + `sardefault` read back 12-02) |
+
+Receipt: `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`. Paid ad only; exclude from organic scheduling.

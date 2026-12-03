@@ -1,6 +1,53 @@
+## Contest task names in the sidebar (Dan, 2026-12-03)
+
+Standing rule for Antigravity, Claude and Codex. Whenever a task or handoff explicitly says it is a **contest of any kind** (funnel design contest, copywriting contest, label design contest, packaging/branding/page design contest, VSL copy contest, etc.), name the sidebar conversation `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS: a brief 2 to 4 word recognizable description of the contest followed by ` - ` and the short model name being used (for example: `FUNNEL DESIGN - OPUS`, `FUNNEL DESIGN - NEON`, `FUNNEL DESIGN - CARBON`, `LABEL DESIGN - CARBON`, `VSL COPY - NEON`). Keep the description short so both the contest and model stay visible in the sidebar.
+
+- **Contests only:** Apply this format ONLY to explicit contests. Do not use it for regular non-contest tasks; keep existing naming conventions for video edits/setups (`<Title> <LFC|SFC|SFL|AD> R<n>` / `Setup`), editor revisions (`<Editor> revisions`), prioritization (`PRIORITIES - MON D YYYY`), and normal tasks.
+- **Rename immediately at task start:** In Antigravity, call `ConversationService/UpdateConversation` (see the `conversations` skill) to set `annotations.title` on `$ANTIGRAVITY_CONVERSATION_ID`. In Claude, call `set_session_title("self", ...)`. In Codex, rename the thread if supported. For a separate coordinator chat, use `<BRIEF DESCRIPTION> - COORDINATOR`.
+- **Include in every contest handoff:** Every contest handoff and ready-to-paste starter prompt (`/design-contest`, `/copy-contest`, and any other contest handoff) must explicitly state the exact title to set (e.g. `Name this chat "FUNNEL DESIGN - NEON".`).
+- **Keep blind reviews blind:** This title is only for Dan's local sidebar so he can tell parallel model chats apart; never leak model names into blind review pages, filenames, URLs, metadata, or blind summaries. Memory: `contest-task-sidebar-naming`.
+
 ## Sales-video editing priorities
 
 For sales-video work, follow the [direct-response editing rule](.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
+
+## Past-channel credibility
+
+When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
+
+## Copy edit: minimal tracked diffs across all AIs (Dan, 2026-12-02)
+
+Standing rule for Claude, Codex and Antigravity whenever putting Track Changes (Suggesting mode) edits into any Google Doc (`/copy-edit`). Always trim every tracked suggestion to the **minimal differing word span** (plus only the shortest anchor needed to match `1 of 1`). Never strike out two or three whole sentences when only one or two words inside changed; split distant small edits in one paragraph into separate minimal suggestions so Dan can spot the exact change at a glance. On VSLs, never slip a hedge (`"you can"` instead of `"you'll"`), keep section-closing trust anchors (e.g., USA/GMP), and use minimal edits on multi-sentence empathy/story blocks Dan typed himself. Full v6 calibration: `.claude/skills/copy-edit/SKILL.md`. Memory: `copy-polish-direct-edits`.
+
+## Transformation photos in every video edit (Dan, December 2, 2026)
+
+Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
+
+Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
+
+## AI-generated scene disclosures
+
+For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
+## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
+
+Standing rule for Claude, Codex and Antigravity across every video editing workflow (dedicated Shorts, Shorts from long-form, short ad cutdowns, long-form content, filmed ads, website videos, and VSLs). Whenever proposing spoken-line cuts, trims, or cutdowns (such as trimming a Short under 66 s / 60 s, tightening a Short extracted from long-form, or cutting down an ad or VSL), **always show the full continuous word-for-word transcript with strikethrough (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages) directly on the exact parts proposed for removal**, never only timestamp bullets or isolated snippets. Put the concise runtime math (current length, seconds removed, `1.0x` length, and accelerated length if speeding up) right below the transcript so Dan can read straight through in one pass and judge the exact flow. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `proposed-cuts-full-transcript-strikethrough`.
+
+## VSL copy contests (/copy-contest) (Dan, 2026-12-01)
+
+Standing VSL workflow for Claude, Codex and Antigravity (updating the 2026-11-10 VSL script contest approach after Dan stitched All American Greens from Neon, Fable and Opus drafts). For new VSLs, use `/copy-contest`: after reviewing the research brief, Dan writes the outline and writes the opening section (roughly the first minute) verbatim. Every section after Dan's intro is broken out and written independently by four blind contestants: **Fable, Opus, Neon and Astra**. Present all four blind per section in an interactive review page (`.claude/skills/copy-contest/scripts/build_review.py` + `_shared/review_server.py`) where Dan selects the winning section or marks `"None of these - revise all"` with modification notes, then run `stitch.py` to stitch Dan's intro plus the winning sections into one unified VSL Google Doc (and generate a Round 2 brief only for unpicked sections). Obey the 2026-11-29 Google subscription rule: Claude and Codex never call `agy` or `gemini` CLI; they write Fable, Opus and Astra entries and hand Dan the self-contained Neon packet to run natively in Antigravity. Skill: `.claude/skills/copy-contest/SKILL.md`. Memories: `copy-contest-vsl-workflow`, `all-american-greens-vsl-contest-lessons`.
+
+## Product naming
+
+For product naming, use the prior contest decisions and the first-round comparison in `Docs/memory/product-naming.md`. Recommend a name from the buyer’s language and the reason to buy. Record whether the winner reached the shortlist before Dan supplied it.
+
+## Keep private plans off the personal dashboard (Dan, 2026-11-30)
+
+The Abs By AI board at `/dash` can be seen by others. Keep workouts, dates, private outings, personal companions and women's names off its cards, calendar and notes. Use private calendar information only to check availability. Leave the time open on the board or use “Unavailable” when an explicit hold is needed. See `workboard/PLANNING.md`.
+
+## First review for every new Great Again T ad (Dan, 2026-11-30)
+
+Before building the longer cut, show Dan the first few seconds of the ad side by side in the RA-20 white kitchen and the Great Again T VSL wood kitchen. Use the same opening take, timing, framing, presenter color, voice, captions and graphics in both samples so Dan can judge the background. Record his choice for that ad. Dan preferred the white kitchen for RA-20.
 
 ## The editor chooses takes (Dan, 2026-11-30)
 
@@ -60,6 +107,8 @@ Standing rule for Claude, Codex and Antigravity. Whenever any video edit, cut or
 
 Dan: "Never start handoffs yourself by default going forward." "Only if I authorize." Write the handoff, give the ready-to-paste starter prompt and recommended model, and wait. Start it only when Dan says to, or asked for it in the same request. This covers new sessions, background CLI launches, scheduled auto-starts and automatic fresh-task video rounds, and overrides older auto-start wording. Continuing your own task in the same chat is not a handoff. Memory: `never-start-handoffs-yourself`.
 
+**Codex edit queue exception (Dan, 2026-12-03):** When an explicitly requested Codex video edit is waiting for an edit slot, Dan authorizes the existing edit queue to open a separate Codex session for that job. Register the requested round without asking again, respect any Mac Dan names, and verify that the queue accepted it. This permission applies to video edits waiting for capacity. The standing rule above still applies to other handoffs.
+
 ## A video made private comes off sixpackabs.com the same day (Dan, 2026-11-18)
 
 Standing rule for Claude and Codex. Whenever any video is made private (also unlisted or deleted) on YouTube, whoever does it, or whoever notices it, takes its page off sixpackabs.com in the same step: set its `spa_video` post (and any article post for it) to **draft**, never delete, then check sixpackabs.com's home page and /videos/ for the title and confirm the page returns 404 or is gone. A private video shows a broken player to every visitor but Dan. The hourly sync drafts pages whose video leaves the public feed (`Docs/SIXPACKABS_SITE.md`), but do not wait for it: do it by hand immediately. A page drafted by hand stays draft; restore it (publish) only when the video is public again. Verify the video's real YouTube privacy first (`curl` the oEmbed URL: 200 = public or unlisted, 401 = private). Memory: `private-video-comes-off-the-site`.
@@ -114,6 +163,10 @@ For Claude and Codex: in an empty gym, no unused weight stack, machine, cable, b
 ## Sales videos: outline first (Dan, 2026-11-06)
 
 For every new original sales video or VSL, Claude and Codex first develop a persuasive outline with Dan: the audience, hook, sales argument, proof, objections, offer and close. Show the outline and incorporate his direction before writing a full script. Build the script from the agreed outline in collaboration with Dan, using his voice and approved source material. Do not independently write a complete original sales video script first. An explicit request for a script does not waive this order unless Dan explicitly asks to skip the outline. Apply this to Great Again T and future sales videos; existing approved scripts are unaffected.
+
+## December 1, 2026 update: section contests
+
+Dan adopted `$copy-contest` after the All American Greens drafts substantially improved, especially Neon. Use `.claude/skills/copy-contest/SKILL.md` for new VSL contests: Dan writes the outline and verbatim opening after reading the research brief; Fable, Opus, Neon and Astra compete on the remaining sections; Dan picks, mixes or requests revisions; the chosen sections are assembled without a silent rewrite. This supersedes the older blanket exclusion of Codex from sales copy and the requirement that Dan write every transition/offer/close. The historical feedback below remains useful. Read the new skill's `references/contestant-learning.md` before writing an Astra entry.
 
 ## VSL scripts: from Dan's outline, in the winners' voice (Dan, 2026-11-09)
 
@@ -481,6 +534,8 @@ Full rule: read `.claude/skills/_shared/VIDEO-RULES.md`.
 - Whenever you mention a video to Dan (chat, wrap-up boxes, recommendations, handoff summaries, review pages), give its recognizable title, e.g. "Calories: The Reason You're Not Losing Weight (RO-10)". A code like RO-10, SL-15 or RA-07 may follow the title, never stand alone. Why: Dan cannot tell which video a code means.
 
 ## Video task names in the sidebar (Dan, 2026-10-16)
+
+- On creation or resume, replace any code-based sidebar title or suggested handoff title with the recognizable video title. This includes offer and script shorthand such as `GAT L04`.
 
 - Every video editing task uses `<Recognizable Video Title> <Type> R<round>`: a few words that identify the video, then its type, then `R1`, `R2`, etc. Examples: `Top 1% LFC R2`, `I'm 41 Wasted Life LFC R2`, `Stop Deadlifting SFC R1`, `Top 1% SFL R1`.
 - `LFC` means long-form content; `SFC` means dedicated short-form content; `SFL` means shorts extracted from long-form. Existing paid-ad labels remain `AD` (with existing V/S/Sh format markers where applicable). This is a sidebar naming rule, not a change to job IDs or internal content schemas.

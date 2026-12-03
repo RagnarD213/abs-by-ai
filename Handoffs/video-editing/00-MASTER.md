@@ -7,6 +7,9 @@
 Pinnable page with copy buttons (a 2026-09-16 snapshot; this file is the live status): https://claude.ai/artifact/1r1T8Znf96XH24zHZhybHs
 Every job has its own handoff doc in this folder with **two starter prompts, one for Claude and one for Codex.** You choose the order.
 
+**Gemini is a permanent editor (Dan, 2026-12-03).** Every job also carries a Gemini starter prompt (`gemini` in `jobs.json`, Gemini 4 Neon High in the Antigravity app; Dan starts it himself). The page has three copy buttons per job: Codex, Claude, Gemini.
+**On Hold (Dan, 2026-12-03):** jobs Dan is keeping but not planning to edit carry `hold` in `jobs.json` (`hold` or `srm`) and show only under the page's **On Hold** and **SRM Portfolio** buttons. The overnight queue never launches them. Held: the SRM portfolio re-edits (SP-01 to SP-08), the cancelled 8/28 Abs By AI ads (RA-02, RA-03, RA-08, RA-10, RA-11) and VSL 2 (WV-02), and every open ad vertical and square (AV/AS). Move one back with `python3 scripts/edit-queue/queue.py hold <ID> --to off`.
+
 **Firing a job:** open its doc, copy the Claude or Codex starter prompt into a fresh session. **Max two video builds on the
 machine at once.** The session claims the row and moves it along; the pinned page updates live.
 Every doc starts by reading `00-RULES.md`.
@@ -157,16 +160,16 @@ RO-25's exact R7 film was approved by Dan on 2026-10-17. YouTube is scheduled fo
 | [DS-42](DS-42-post-malone-lost-55-pounds-by-cutting-out-one-drink-hes-righ.md) | Post Malone Lost 55 Pounds By Cutting Out One Drink. He's Right. | 10/15 C1730 | UPLOADED | S |
 | [DS-43](DS-43-terry-crews-doesnt-eat-until-2-pm-hes-right.md) | Terry Crews Doesn't Eat Until 2 PM. He's Right. | 10/15 C1730 | FINALIZED | S |
 | [DS-44](DS-44-alex-hormozi-asks-a-fat-guy-why-he-isnt-200-pounds-heavier-h.md) | Alex Hormozi Asks A Fat Guy Why He Isn't 200 Pounds Heavier. He's Right. | 10/15 C1730 | UPLOADED | S |
-| [DS-45](DS-45-mr-olympia-shows-the-vacuum-heres-how-to-do-it-at-home.md) | Mr. Olympia Shows The Vacuum. Here's How To Do It At Home. | 10/15 C1730 | READY | S |
-| [DS-46](DS-46-the-only-2-exercises-you-need-for-lower-abs.md) | The Only 2 Exercises You Need For Lower Abs | 10/15 C1755-C1756 | READY | S |
+| [DS-45](DS-45-mr-olympia-shows-the-vacuum-heres-how-to-do-it-at-home.md) | Mr. Olympia Shows The Vacuum. Here's How To Do It At Home. | 10/15 C1730 | DELIVERED: awaiting Dan | S |
+| [DS-46](DS-46-the-only-2-exercises-you-need-for-lower-abs.md) | The Only 2 Exercises You Need For Lower Abs | 10/15 C1755-C1756 | FINALIZED | S |
 | [DS-47](DS-47-the-only-2-exercises-you-need-for-a-v-taper.md) | The Only 2 Exercises You Need For A V-Taper | 10/15 C1756 | FINALIZED | S |
-| [DS-48](DS-48-why-jump-rope-beats-the-treadmill-for-fat-loss.md) | Why Jump Rope Beats The Treadmill For Fat Loss | 10/15 C1758 | READY | S |
+| [DS-48](DS-48-why-jump-rope-beats-the-treadmill-for-fat-loss.md) | Why Jump Rope Beats The Treadmill For Fat Loss | 10/15 C1758 | FINALIZED | S |
 | [DS-49](DS-49-why-i-stopped-drinking-coconut-water.md) | Why I Stopped Drinking Coconut Water | 10/15 C1758-C1759 | FINALIZED | S |
-| [DS-50](DS-50-why-i-sleep-at-63-degrees.md) | Why I Sleep At 63 Degrees | 10/15 C1759 | READY | S |
-| [DS-51](DS-51-3-ways-to-lose-fat-without-losing-muscle.md) | 3 Ways To Lose Fat Without Losing Muscle | 10/15 C1759 | DRAFT: asset choices waiting for Dan | S |
+| [DS-50](DS-50-why-i-sleep-at-63-degrees.md) | Why I Sleep At 63 Degrees | 10/15 C1759 | UPLOADED | S |
+| [DS-51](DS-51-3-ways-to-lose-fat-without-losing-muscle.md) | 3 Ways To Lose Fat Without Losing Muscle | 10/15 C1759 | UPLOADED | S |
 | [DS-52](DS-52-why-zepbound-is-actually-free.md) | Why Zepbound Is Actually Free | 10/15 C1760-C1761 | FINALIZED | S |
 | [DS-53](DS-53-the-only-2-exercises-you-need-for-bigger-arms.md) | The Only 2 Exercises You Need For Bigger Arms | 10/15 C1761 | BLOCKED: cable curl and cable tricep pushdown B-roll (next gym shoot) | S |
-| [DS-54](DS-54-the-only-2-kettlebell-exercises-you-need.md) | The Only 2 Kettlebell Exercises You Need | 10/15 C1761-C1765 | READY | S |
+| [DS-54](DS-54-the-only-2-kettlebell-exercises-you-need.md) | The Only 2 Kettlebell Exercises You Need | 10/15 C1761-C1765 | READY: queued for the M2 | S |
 | [DS-55](DS-55-the-3-exercises-id-do-if-i-only-had-5-minutes.md) | The 3 Exercises I'd Do If I Only Had 5 Minutes | 10/15 C1765 | UPLOADED | S |
 | [DS-56](DS-56-the-only-ab-exercise-that-hits-all-4-ab-muscles.md) | The Only Ab Exercise That Hits All 4 Ab Muscles | 10/15 C1765-C1766 | READY | S |
 | [DS-57](DS-57-why-i-train-with-a-timer-instead-of-counting-reps.md) | Why I Train With A Timer Instead Of Counting Reps | 10/15 C1777 | READY | S |
@@ -278,21 +281,21 @@ Dan, 2026-11-02: re-edit the 8 top ads on the SRM site so SRM holds its own copi
 ### 1C5 · 11/13 shoot, green screen (added 2026-11-14)
 Roll map and formats: `Docs/SHOOT_1113_FOOTAGE_REPORT.md`. Great Again T ads and sales videos are ADs; the rest is CONTENT.
 
-RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840/) for the 61.5-second opening, colour/voice choices, all narrated assets and four optional AI pairs. Awaiting Dan; no full film or new motion. The M2 render/edit slot is released. [Delivery and resume record](../../Docs/RO39_RESUME_20261128.md). R2 revisions are saved in the [manual R2 handoff](RO-39-round-2-revisions.md); Dan starts the new chat. No R2 production has started.
+Dan approved the RO-39 R2 visual pass and Round 2 thumbnail X1 on December 2, 2026. Setup complete and scheduled in Blotato (YouTube Fri Dec 18 9 AM CT `7919637`; FB/IG/TikTok Sat Dec 19 noon CT `7919631`/`7919634`/`7919635`). [Setup receipt](../../Docs/RO39_SETUP_RECEIPT_20261202.md) · [Approved R2 review](http://127.0.0.1:9858/) · [R2 Thumbnail review](http://127.0.0.1:10136/).
 
 | job | video | rolls | status | size |
 |---|---|---|---|---|
 | [WV-03](WV-03-great-again-t-vsl.md) | Great Again T VSL | C1903 | FINALIZED | L |
 | [WV-04](WV-04-great-again-t-upsell-1-prepaid-packs.md) | Great Again T Upsell 1: Prepaid Packs | C1904 | FINALIZED | M |
 | [WV-05](WV-05-great-again-t-upsell-2-eternal-burn-am-pm.md) | Great Again T Upsell 2: Eternal Burn AM/PM | C1904 | FINALIZED | M |
-| [WV-06](WV-06-great-again-t-upsell-3-electro-creatine.md) | Great Again T Upsell 3: Electro-Creatine | C1904 | FINALIZED | M |
+| [WV-06](WV-06-great-again-t-upsell-3-electro-creatine.md) | Great Again T Upsell 3: Electro-Creatine | C1904 | UPLOADED | M |
 | [WV-07](WV-07-great-again-t-upsell-4-abs-by-ai.md) | Great Again T Upsell 4: Abs By AI | C1904 | DELIVERED: awaiting Dan | M |
-| [RA-17](RA-17-great-again-t-l01-eat-more-of-this-less-of-this.md) | Great Again T L01: Eat More Of This, Less Of This | C1913 + C1911 + C1905 | DELIVERED: [full 4:39 cut, awaiting Dan](http://127.0.0.1:10057/full-review.html) | M |
+| [RA-17](RA-17-great-again-t-l01-eat-more-of-this-less-of-this.md) | Great Again T L01: Eat More Of This, Less Of This | C1913 + C1911 + C1905 | FINALIZED | M |
 | [RA-18](RA-18-great-again-t-l02-3-healthy-foods-that-are-killing-your-test.md) | Great Again T L02: 3 "Healthy" Foods That Are Killing Your Testosterone | C1913 + C1905 | FINALIZED | M |
 | [RA-19](RA-19-great-again-t-l03-the-1-diet-food-killing-your-testosterone.md) | Great Again T L03: The 1 "Diet" Food Killing Your Testosterone | C1910 | BLOCKED | M |
 | [RA-20](RA-20-great-again-t-l04-stop-throwing-out-the-yolk.md) | Great Again T L04: Stop Throwing Out The Yolk | C1911 | FINALIZED | M |
 | [RA-21](RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md) | Great Again T L05: The "Healthy" Breakfast That's Lowering Your Testosterone | C1911 | Wood kitchen, breakfast cards, all proof excerpts and R6 close approved. Full landscape cut in production on M2 | M |
-| [RA-22](RA-22-great-again-t-l07-your-low-fat-diet-is-lowering-your-testost.md) | Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone | C1911 | READY | M |
+| [RA-22](RA-22-great-again-t-l07-your-low-fat-diet-is-lowering-your-testost.md) | Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone | C1911 | IN PROGRESS | M |
 | [RA-23](RA-23-great-again-t-l17-fix-this-hormone-that-helps-you-attract-wo.md) | Great Again T L17: Fix This Hormone (That Helps You Attract Women) | C1911 | Cast and wood approved. [17-second pool storyboard and presenter frames for motion approval](http://127.0.0.1:10424/#pool-opening) | M |
 | [RA-24](RA-24-great-again-t-l20-men-over-40-fight-aging-and-lose-your-bell.md) | Great Again T L20: Men Over 40: Fight Aging And Lose Your Belly Fat | C1911 | [First minute and proof scenes for review](http://127.0.0.1:11524/). Wood kitchen and original deck-chair framing approved. | M |
 | [RA-25](RA-25-great-again-t-l22-the-scene-the-rewind-the-explanation.md) | Great Again T L22: The Scene, The Rewind, The Explanation | C1911 + C1912 | READY | M |
@@ -301,12 +304,12 @@ RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840
 | [RA-28](RA-28-great-again-t-s01-stop-eating-egg-whites.md) | Great Again T S01: Stop Eating Egg Whites | C1906 | FINALIZED | S |
 | [RA-29](RA-29-great-again-t-s02-put-the-potato-back-on-your-plate.md) | Great Again T S02: Put The Potato Back On Your Plate | C1906 | FINALIZED | S |
 | [RA-30](RA-30-great-again-t-s03-less-of-this-meat-more-of-this-meat.md) | Great Again T S03: Less Of This Meat, More Of This Meat | C1906 | FINALIZED | S |
-| [RA-31](RA-31-great-again-t-s04-stop-cooking-with-this.md) | Great Again T S04: Stop Cooking With This | C1906 | READY | S |
-| [RA-32](RA-32-great-again-t-s05-3-swaps-10-seconds.md) | Great Again T S05: 3 Swaps, 10 Seconds | C1906 | READY | S |
+| [RA-31](RA-31-great-again-t-s04-stop-cooking-with-this.md) | Great Again T S04: Stop Cooking With This | C1906 | FINALIZED | S |
+| [RA-32](RA-32-great-again-t-s05-3-swaps-10-seconds.md) | Great Again T S05: 3 Swaps, 10 Seconds | C1906 | IN PROGRESS | S |
 | [RA-33](RA-33-great-again-t-s11-3-signs-your-testosterone-is-dropping.md) | Great Again T S11: 3 Signs Your Testosterone Is Dropping | C1906 | READY | S |
 | [RA-34](RA-34-great-again-t-s13-how-to-keep-your-gut-after-40.md) | Great Again T S13: How To Keep Your Gut After 40 | C1906 | READY | S |
 | [RA-35](RA-35-great-again-t-s21-the-frog-study-in-45-seconds.md) | Great Again T S21: The Frog Study In 45 Seconds | C1906 | READY | S |
-| [RO-39](RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md) | I Crashed My Tesla Because I Didn't Trust FSD | C1914 | DRAFT: asset choices waiting for Dan | L |
+| [RO-39](RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md) | I Crashed My Tesla Because I Didn't Trust FSD | C1914 | UPLOADED | L |
 | [RO-40](RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. | C1914 + C1915 | [R5 review](http://127.0.0.1:10245/) · smile and bite with Dan | L |
 | [RO-41](RO-41-i-ranked-15-healthy-foods-from-actually-healthy-to-basically.md) | I Ranked 15 "Healthy" Foods From Actually Healthy To Basically Candy | C1915 | BLOCKED | L |
 | [RO-42](RO-42-why-bulking-is-a-scam.md) | Why Bulking Is a Scam | C1915 | READY | L |
@@ -344,8 +347,8 @@ RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840
 | [SL-19](SL-19-3-healthy-foods-shorts.md) | 3 Healthy Foods That Made Me Fat (RO-17, YouTube Sun Dec 13; 3 Shorts Dec 14, 15, 19) | UPLOADED | S |
 | [SL-20](SL-20-invest-in-your-health-shorts.md) | Why You Should Invest More In Your Health (RO-20, YouTube Wed Dec 9; kitchen, so these 3 Shorts wait for February, no editing now) | FINALIZED | S |
 | [SL-21](SL-21-what-to-cut-shorts.md) | What To Cut To Afford Getting In Shape (RO-20B Dec 11; 3 Shorts setup complete, February 8/10/12 shared waitlist) | FINALIZED | S |
-| [SL-22](SL-22-what-to-buy-shorts.md) | What To Buy For Your Health At Every Income Level (RO-20C, YouTube Wed Dec 16; kitchen, so these 3 Shorts wait for February, no editing now) | HOLD for February: kitchen; not scheduled for editing (Dan, 2026-10-28) | S |
-| [SL-23](SL-23-not-losing-weight-shorts.md) | Why You're Not Losing Weight (RO-14, YouTube Sun Jan 3 2027; 3 Shorts, Short 1 airs Mon Jan 4) | READY: approved parent filed; due Jan 3 | S |
+| [SL-22](SL-22-what-to-buy-shorts.md) | What To Buy For Your Health At Every Income Level (RO-20C, YouTube Wed Dec 16; kitchen, so these 3 Shorts wait for February, no editing now) | FINALIZED | S |
+| [SL-23](SL-23-not-losing-weight-shorts.md) | Why You're Not Losing Weight (RO-14, YouTube Sun Jan 3 2027; 3 Shorts, Short 1 airs Mon Jan 4) | DRAFT: asset choices waiting for Dan | S |
 | [SL-24](SL-24-arms-shoulders-follow-along-shorts.md) | Arms & Shoulders Workout Only (3 music-led follow-along Shorts; parent YouTube Jan 6, 2027) | READY | S |
 | [SL-25](SL-25-make-time-for-exercise-shorts.md) | How To Make Time For Exercise & Nutrition (RO-18, YouTube Wed Jan 13, 2027; 3 Shorts, Short 1 next free slot after Jan 13) | READY: approved parent filed | S |
 | [SL-26](SL-26-boring-abs-at-40-shorts.md) | Boring Abs At 40 (RO-27; 3 Shorts; parent Wed Nov 4 target under the 2026-10-28 plan, not booked) | READY | S |
@@ -353,7 +356,7 @@ RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840
 | [SL-27](SL-27-zepbound-even-if-ripped-shorts.md) | Why Zepbound Improves Your Health Even If You're Ripped (RO-28; 3 Shorts; parent Nov18 9AM Central, scheduled) | READY | S |
 
 | [SL-28](SL-28-love-handles-shorts.md) | Love Handles (RO-30; 3 Shorts; parent Jan10,2027 planned, not booked) | READY: propose segments before rendering | S |
-| [SL-29](SL-29-celebrity-ozempic-shorts.md) | Reacting To Celebrity Ozempic Transformations (RO-24; 3 Shorts; parent Nov15 9AM Central, scheduled) | READY: propose segments before rendering | S |
+| [SL-29](SL-29-celebrity-ozempic-shorts.md) | Reacting To Celebrity Ozempic Transformations (RO-24; 3 Shorts; parent Nov15 9AM Central, scheduled) | DELIVERED: awaiting Dan | S |
 | [SL-30](SL-30-body-fat-percentage-shorts.md) | What Every Body Fat Percentage Looks Like (On Me) (RO-21; 3 Shorts; parent Dec 30 9AM Central planned, waitlist) | READY: propose segments before rendering | S |
 | [SL-31](SL-31-ab-exercise-ranking-shorts.md) | Ab Exercise Ranking (RO-23; 3 Shorts; parent Nov22 9AM Central planned, waitlist) | READY: propose segments before rendering | S |
 | [SL-32](SL-32-first-time-at-the-gym-shorts.md) | I'm 41. Here's What I'd Do If I Walked Into A Gym For The First Time (RO-37; 3 Shorts; parent Jan 1 9AM Central planned) | READY: propose segments before rendering | S |
@@ -361,9 +364,10 @@ RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840
 | [SL-33](SL-33-losing-fat-face-shorts.md) | How Losing Fat Changed My Face (RO-22; 3 Shorts; parent Nov25 planned, not booked) | REGISTERED: parent technical QA open, no production launched | S |
 | [SL-34](SL-34-five-muscles-women-notice-shorts.md) | The 5 Muscles Women Notice First, And The Machine That Builds Each One (RO-38; 3 Shorts; parent Jan 8 9AM Central planned) | READY: propose segments before rendering | S |
 | [SL-35](SL-35-cortisol-belly-shorts.md) | Cortisol Belly Is Real, But TikTok Has It Wrong (RO-29; 3 Shorts; parent Jan 20 9AM Central planned) | READY: propose segments before rendering | S |
-| [SL-36](SL-36-man-boobs-shorts.md) | How To Get Rid Of Man Boobs (RO-31; 3 Shorts; parent Jan24 9AM Central planned) | DRAFT: asset choices waiting for Dan | S |
+| [SL-36](SL-36-man-boobs-shorts.md) | How To Get Rid Of Man Boobs (RO-31; 3 Shorts; parent Jan24 9AM Central planned) | UPLOADED | S |
 | [SL-37](SL-37-glycine-shorts.md) | Sleep Better With Glycine (RO-15; 3 Shorts; parent Dec 23 9AM Central planned) | READY: propose segments before rendering | S |
 | [SL-38](SL-38-ten-exercises-shorts.md) | I'm 41. Here Are The 10 Exercises I Do Every Week (RO-32; 3 Shorts; parent Jan29 9AM Central) | READY: propose segments before rendering | S |
+| [SL-39](SL-39-i-crashed-my-tesla-shorts.md) | I Crashed My Tesla Because I Didn't Trust FSD (RO-39; 3 Shorts; parent Dec 18 9AM Central, scheduled) | READY: propose segments before rendering | S |
 
 **Will need shorts once final (no handoff yet; add one when the long-form is approved):**
 * Your Belly Fat Is An Emergency (Codex, revision in progress)

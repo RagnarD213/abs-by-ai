@@ -29,6 +29,7 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Push rejects](github-push-false-failure.md): fetch before retry
 - [Session cleanup](claude-session-cleanup-job.md): never by age
 - [Video task names](video-task-sidebar-naming.md): edits, setup, V/S/Sh ads, "<Editor> revisions"; title first, never a code alone
+- [Contest task names](contest-task-sidebar-naming.md): 12-03: contests only (funnel/label/copy/etc.) rename sidebar chat to `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS (e.g. `FUNNEL DESIGN - NEON`); include in every contest handoff starter prompt
 - [iPhone Mirroring](iphone-mirroring-control.md): Claude can drive his phone; always authorized, never ask
 - [Opus 5.5](opus-5-5-release.md): default; Fable escalates
 - [Reviews](reviews-on-opus-5-5.md): on Opus 5.5

@@ -1,5 +1,7 @@
 AD (Great Again T long ad). Task name: `GAT L02 AD R1`.
 
+**Finalized December 2, 2026.** Dan approved R13. [Approved master](<../../Codex Ad Videos/Great Again T L02 - 3 Healthy Foods - RA-18/Great Again T L02 - 3 Healthy Foods - R13.mp4>) · [Codex Sol setup handoff](../handoff-20261202-ra18-gat-l02-ad-setup.md).
+
 # RA-18: Great Again T L02: 3 "Healthy" Foods That Are Killing Your Testosterone
 
 **R9 is the complete 2:48 ad, rendered on the M2 and awaiting Dan’s full-cut review.** Dan approved the opening, Warm Studio colour, House bass voice and [the narrated dish 1 reveal](http://127.0.0.1:10063/). The filmed script reveals one food. Dishes 2 and 3 stay covered through the final “Watch Now.” The later three green question marks introduce foods that raise testosterone. The three herbal roots stay anonymous.

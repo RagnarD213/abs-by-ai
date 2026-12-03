@@ -1,8 +1,26 @@
+## Contest task names in the sidebar (Dan, 2026-12-03)
+
+For **contests only** (whenever a task or handoff explicitly says it is a contest of any kind: funnel design, copywriting, label design, packaging, VSL copy, etc.), immediately rename the current Antigravity conversation at the start of the task to `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS (e.g., `FUNNEL DESIGN - NEON`, `FUNNEL DESIGN - CARBON`, `LABEL DESIGN - NEON`, `VSL COPY - NEON`; or `<BRIEF DESCRIPTION> - COORDINATOR` for a separate coordinator tab) using `ConversationService/UpdateConversation` (per the `conversations` skill) on `$ANTIGRAVITY_CONVERSATION_ID`. Also include `Name this chat "<BRIEF DESCRIPTION> - <MODEL>".` in every contest handoff starter prompt. Do not use this format for regular non-contest tasks, and keep blind review outputs free of model names. Full rule: `AGENTS.md`. Memory: `contest-task-sidebar-naming`.
+
+## Past-channel credibility
+
+When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
+
+## Transformation photos in every video edit (Dan, December 2, 2026)
+
+Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
+
+Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
+
 # Antigravity Persistent Memory & Improvement Loop (Abs By AI)
 
 This file wires Google Antigravity into the **single shared brain** already used by Claude Code and Codex for the Abs By AI workspace. Do not create separate memory silos (no separate Obsidian vault or disconnected notes).
 
 ---
+
+## AI-generated scene disclosures
+
+For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
 
 ## 1. Full Rules Coverage (Bypassing the 24 KB Per-File Cap)
 

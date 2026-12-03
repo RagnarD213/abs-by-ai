@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-30T12:31:28.396Z",
-  "day": "2026-11-29",
+  "generatedAt": "2026-12-03T12:31:43.491Z",
+  "day": "2026-12-02",
   "window": {
-    "from": "2026-11-22",
-    "to": "2026-11-29",
+    "from": "2026-11-25",
+    "to": "2026-12-02",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 80.55,
-    "spend7dMean": 127.43,
-    "deltaPct": -0.37,
+    "spendYesterday": 67.85,
+    "spend7dMean": 117.3,
+    "deltaPct": -0.42,
     "platformsLive": [
       "meta",
       "google"
@@ -53,7 +53,7 @@
       "scope": "campaign",
       "kind": "zero_results",
       "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $38.63 for zero conversions",
+      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $23.54 for zero conversions",
       "detail": "Across the last 8 days.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
     },
@@ -64,18 +64,8 @@
       "kind": "spend_stopped",
       "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
       "headline": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA stopped spending",
-      "detail": "$0.00 yesterday against a 7-day average of $41.84/day — status reads PAUSED.",
+      "detail": "$0.00 yesterday against a 7-day average of $26.71/day — status reads PAUSED.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155"
-    },
-    {
-      "severity": "medium",
-      "platform": "google",
-      "scope": "campaign",
-      "kind": "cpa_degraded",
-      "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-      "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.09",
-      "detail": "Its own 7-day average is $1.69 (+201%).",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
     }
   ],
   "winners": [],
@@ -149,192 +139,110 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 80.55,
-      "spend7dMean": 127.43,
-      "deltaPct": -0.37,
+      "spend": 67.85,
+      "spend7dMean": 117.3,
+      "deltaPct": -0.42,
       "yesterday": {
-        "from": "2026-11-29",
-        "to": "2026-11-29",
-        "spend": 80.55,
-        "clicks": 328,
-        "conversions": 272,
-        "estSubscribers": 138.78,
-        "estCostPerSubscriber": 0.58
+        "from": "2026-12-02",
+        "to": "2026-12-02",
+        "spend": 67.85,
+        "clicks": 370,
+        "conversions": 260,
+        "estSubscribers": 132.65,
+        "estCostPerSubscriber": 0.51
       },
       "last7d": {
-        "from": "2026-11-23",
-        "to": "2026-11-29",
-        "spend": 731.89,
-        "clicks": 2265,
-        "conversions": 1675,
-        "estSubscribers": 854.59,
-        "estCostPerSubscriber": 0.86
+        "from": "2026-11-26",
+        "to": "2026-12-02",
+        "spend": 612.21,
+        "clicks": 2770,
+        "conversions": 2080,
+        "estSubscribers": 1061.22,
+        "estCostPerSubscriber": 0.58
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
       "campaigns": [
-        {
-          "id": "24422704023",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 31.19,
-          "results": 43,
-          "impressions": 4721,
-          "clicks": 52,
-          "costPerResult": 0.73,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 27.19,
-            "totalSpend": 190.35,
-            "clicks": 358,
-            "results": 283,
-            "costPerResult": 0.67
-          },
-          "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 31.19,
-            "clicks": 52,
-            "conversions": 43,
-            "estSubscribers": 21.94,
-            "estCostPerSubscriber": 1.42
-          },
-          "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 200.24,
-            "clicks": 356,
-            "conversions": 284,
-            "estSubscribers": 144.9,
-            "estCostPerSubscriber": 1.38
-          },
-          "estSubscribers": 144.9,
-          "estCostPerSubscriber": 1.38,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
         {
           "id": "24163535721",
           "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 28.88,
-          "results": 43,
-          "impressions": 8907,
-          "clicks": 60,
-          "costPerResult": 0.67,
+          "spend": 24.68,
+          "results": 45,
+          "impressions": 13201,
+          "clicks": 64,
+          "costPerResult": 0.55,
           "baseline": {
             "days": 7,
-            "meanSpend": 29.99,
-            "totalSpend": 209.91,
-            "clicks": 566,
-            "results": 413,
-            "costPerResult": 0.51
+            "meanSpend": 34.62,
+            "totalSpend": 242.34,
+            "clicks": 598,
+            "results": 443,
+            "costPerResult": 0.55
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 28.88,
-            "clicks": 60,
-            "conversions": 43,
-            "estSubscribers": 21.94,
-            "estCostPerSubscriber": 1.32
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 24.68,
+            "clicks": 64,
+            "conversions": 45,
+            "estSubscribers": 22.96,
+            "estCostPerSubscriber": 1.08
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 212.59,
-            "clicks": 543,
-            "conversions": 396,
-            "estSubscribers": 202.04,
-            "estCostPerSubscriber": 1.05
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 237.31,
+            "clicks": 597,
+            "conversions": 439,
+            "estSubscribers": 223.98,
+            "estCostPerSubscriber": 1.06
           },
-          "estSubscribers": 202.04,
-          "estCostPerSubscriber": 1.05,
+          "estSubscribers": 223.98,
+          "estCostPerSubscriber": 1.06,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
-          "id": "24122099676",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
+          "id": "24422704023",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
           "status": "ENABLED",
           "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 9.96,
-          "results": 184,
-          "impressions": 26962,
-          "clicks": 208,
-          "costPerResult": 0.05,
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
+          "spend": 24.15,
+          "results": 48,
+          "impressions": 4130,
+          "clicks": 68,
+          "costPerResult": 0.5,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.72,
-            "totalSpend": 40.02,
-            "clicks": 972,
-            "results": 765,
-            "costPerResult": 0.05
+            "meanSpend": 31.08,
+            "totalSpend": 217.58,
+            "clicks": 354,
+            "results": 279,
+            "costPerResult": 0.78
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 9.96,
-            "clicks": 208,
-            "conversions": 184,
-            "estSubscribers": 93.88,
-            "estCostPerSubscriber": 0.11
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 24.15,
+            "clicks": 68,
+            "conversions": 48,
+            "estSubscribers": 24.49,
+            "estCostPerSubscriber": 0.99
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 49.98,
-            "clicks": 1180,
-            "conversions": 949,
-            "estSubscribers": 484.18,
-            "estCostPerSubscriber": 0.1
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 211.43,
+            "clicks": 385,
+            "conversions": 294,
+            "estSubscribers": 150,
+            "estCostPerSubscriber": 1.41
           },
-          "estSubscribers": 484.18,
-          "estCostPerSubscriber": 0.1,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
-        {
-          "id": "24316408288",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
-          "spend": 5.09,
-          "results": 1,
-          "impressions": 387,
-          "clicks": 6,
-          "costPerResult": 5.09,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 7.95,
-            "totalSpend": 55.67,
-            "clicks": 90,
-            "results": 33,
-            "costPerResult": 1.69
-          },
-          "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 5.09,
-            "clicks": 6,
-            "conversions": 1,
-            "estSubscribers": 0.51,
-            "estCostPerSubscriber": null
-          },
-          "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 53.78,
-            "clicks": 87,
-            "conversions": 30,
-            "estSubscribers": 15.31,
-            "estCostPerSubscriber": 3.51
-          },
-          "estSubscribers": 15.31,
-          "estCostPerSubscriber": 3.51,
+          "estSubscribers": 150,
+          "estCostPerSubscriber": 1.41,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -343,39 +251,121 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
-          "spend": 4.06,
-          "results": 1,
-          "impressions": 248,
-          "clicks": 2,
-          "costPerResult": 4.06,
+          "spend": 5.69,
+          "results": 0,
+          "impressions": 397,
+          "clicks": 4,
+          "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 9.42,
-            "totalSpend": 65.96,
-            "clicks": 55,
-            "results": 22,
-            "costPerResult": 3
+            "meanSpend": 6.43,
+            "totalSpend": 45.02,
+            "clicks": 39,
+            "results": 21,
+            "costPerResult": 2.14
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 4.06,
-            "clicks": 2,
-            "conversions": 1,
-            "estSubscribers": 0.51,
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 5.69,
+            "clicks": 4,
+            "conversions": 0,
+            "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 50.64,
-            "clicks": 49,
-            "conversions": 16,
-            "estSubscribers": 8.16,
-            "estCostPerSubscriber": 6.2
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 44.66,
+            "clicks": 39,
+            "conversions": 21,
+            "estSubscribers": 10.71,
+            "estCostPerSubscriber": 4.17
           },
-          "estSubscribers": 8.16,
-          "estCostPerSubscriber": 6.2,
+          "estSubscribers": 10.71,
+          "estCostPerSubscriber": 4.17,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24122099676",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
+          "spend": 5.49,
+          "results": 165,
+          "impressions": 25483,
+          "clicks": 226,
+          "costPerResult": 0.03,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 9.03,
+            "totalSpend": 63.21,
+            "clicks": 1727,
+            "results": 1329,
+            "costPerResult": 0.05
+          },
+          "yesterday": {
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 5.49,
+            "clicks": 226,
+            "conversions": 165,
+            "estSubscribers": 84.18,
+            "estCostPerSubscriber": 0.07
+          },
+          "last7d": {
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 58.71,
+            "clicks": 1674,
+            "conversions": 1307,
+            "estSubscribers": 666.84,
+            "estCostPerSubscriber": 0.09
+          },
+          "estSubscribers": 666.84,
+          "estCostPerSubscriber": 0.09,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24316408288",
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
+          "spend": 5.07,
+          "results": 2,
+          "impressions": 238,
+          "clicks": 7,
+          "costPerResult": 2.53,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 6.46,
+            "totalSpend": 45.22,
+            "clicks": 75,
+            "results": 25,
+            "costPerResult": 1.81
+          },
+          "yesterday": {
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 5.07,
+            "clicks": 7,
+            "conversions": 2,
+            "estSubscribers": 1.02,
+            "estCostPerSubscriber": 4.97
+          },
+          "last7d": {
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 41.36,
+            "clicks": 64,
+            "conversions": 19,
+            "estSubscribers": 9.69,
+            "estCostPerSubscriber": 4.27
+          },
+          "estSubscribers": 9.69,
+          "estCostPerSubscriber": 4.27,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -384,33 +374,33 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
-          "spend": 1.37,
+          "spend": 2.77,
           "results": 0,
-          "impressions": 79,
-          "clicks": 0,
+          "impressions": 146,
+          "clicks": 1,
           "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.32,
-            "totalSpend": 37.26,
-            "clicks": 25,
+            "meanSpend": 2.97,
+            "totalSpend": 20.77,
+            "clicks": 13,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
-            "spend": 1.37,
-            "clicks": 0,
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 2.77,
+            "clicks": 1,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 32.37,
-            "clicks": 21,
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 18.73,
+            "clicks": 11,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -431,7 +421,7 @@
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 1,
+            "days": 2,
             "meanSpend": 0,
             "totalSpend": 0,
             "clicks": 0,
@@ -439,8 +429,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
+            "from": "2026-12-02",
+            "to": "2026-12-02",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -448,8 +438,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
+            "from": "2026-11-26",
+            "to": "2026-12-02",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -472,16 +462,16 @@
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 4,
-            "meanSpend": 41.84,
-            "totalSpend": 167.36,
-            "clicks": 38,
+            "days": 1,
+            "meanSpend": 26.71,
+            "totalSpend": 26.71,
+            "clicks": 3,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-11-29",
-            "to": "2026-11-29",
+            "from": "2026-12-02",
+            "to": "2026-12-02",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -489,10 +479,10 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-23",
-            "to": "2026-11-29",
-            "spend": 132.29,
-            "clicks": 29,
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 0,
+            "clicks": 0,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -504,22 +494,12 @@
       ],
       "anomalies": [
         {
-          "severity": "medium",
-          "platform": "google",
-          "scope": "campaign",
-          "kind": "cpa_degraded",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-          "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.09",
-          "detail": "Its own 7-day average is $1.69 (+201%).",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
-        },
-        {
           "severity": "high",
           "platform": "google",
           "scope": "campaign",
           "kind": "zero_results",
           "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $38.63 for zero conversions",
+          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $23.54 for zero conversions",
           "detail": "Across the last 8 days.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
         },
@@ -530,7 +510,7 @@
           "kind": "spend_stopped",
           "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
           "headline": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA stopped spending",
-          "detail": "$0.00 yesterday against a 7-day average of $41.84/day — status reads PAUSED.",
+          "detail": "$0.00 yesterday against a 7-day average of $26.71/day — status reads PAUSED.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155"
         }
       ],
@@ -539,8 +519,8 @@
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-11-30T12:18:53.474Z",
-    "ageHours": 0.21,
+    "lastRunAt": "2026-12-03T12:19:59.833Z",
+    "ageHours": 0.2,
     "stale": false,
     "dryRun": true,
     "enabled": false,
@@ -550,10 +530,10 @@
         "testsCap": 300,
         "testsMtd": 0,
         "totalCap": 500,
-        "totalMtd": 24.6,
+        "totalMtd": 0,
         "capReached": false,
         "testsCommitted": 0,
-        "totalCommitted": 24.6
+        "totalCommitted": 0
       },
       "pair": {
         "ads": [
@@ -2042,11 +2022,6 @@
       ],
       "dryRun": true,
       "actions": [
-        "WOULD: create \"CAROUSEL | Stop curling like this | TEST::18157987864517227\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DfnnKTjI4Fa/",
-        "WOULD: create \"REEL | Here are three ways to cut your alcohol down | TEST::18647712013040551\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DfpVBCBihng/",
-        "WOULD: create \"REEL | Bill Maher asks if you've ever seen a fat 90-year-old | TEST::17999735529046572\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dfr5yE6mTAs/",
-        "WOULD: create \"CAROUSEL | Your metabolism didn't crash at 30 | TEST::17921574900456328\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DfswvDblZZd/",
-        "WOULD: create \"REEL | I used to pay about $20 for a salad bar salad every day | TEST::17968818417207239\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DfuelBGmUKa/",
         "WOULD: create \"REEL | If you're in college and you have no time to work out,… | TEST::17991008028090105\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DfzoLFEjiwt/",
         "WOULD: create \"REEL | Weight loss medication gets some people ripped and… | TEST::18190111423419545\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dfz816kACIB/",
         "WOULD: create \"CAROUSEL | 3 moves | TEST::18132125450479216\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df0fR_vIdDl/",
@@ -2066,39 +2041,14 @@
         "WOULD: create \"REEL | You can train your legs hard without deadlifts | TEST::18123356542986918\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgOV7TyhsrB/",
         "WOULD: create \"CAROUSEL | 2 dumbbells | TEST::18129161389926438\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DgQz28VFJ1c/",
         "WOULD: create \"REEL | Here's how to inject Zepbound with a needle, step by step | TEST::17987917236124251\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgShwRhzBF_/",
-        "WOULD: create \"REEL | The easiest way to get started with intermittent fasting… | TEST::18118033037030739\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgTfgagJ6yk/"
+        "WOULD: create \"REEL | The easiest way to get started with intermittent fasting… | TEST::18118033037030739\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgTfgagJ6yk/",
+        "WOULD: create \"REEL | I strongly believe that every man should train in some… | TEST::18129453610906869\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgXrTC_uePX/",
+        "WOULD: create \"CAROUSEL | Lower abs won't show | TEST::17981336424138506\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DgYiPL5lArK/",
+        "WOULD: create \"REEL | After a bad night of sleep, your Oura Ring tells you to… | TEST::18050076746827020\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgYpGIFgEoA/",
+        "WOULD: create \"REEL | Here's why Thursday evening is the best time to inject… | TEST::17961159846270834\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgaQQwztkv_/",
+        "WOULD: create \"REEL | A ton of carbs for breakfast or lunch will lower your… | TEST::17916389184481529\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgbN5EhBBVh/"
       ],
       "created": [
-        {
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | Stop curling like this | TEST::18157987864517227",
-          "mediaId": "18157987864517227",
-          "permalink": "https://www.instagram.com/p/DfnnKTjI4Fa/"
-        },
-        {
-          "type": "VIDEO",
-          "label": "REEL | Here are three ways to cut your alcohol down | TEST::18647712013040551",
-          "mediaId": "18647712013040551",
-          "permalink": "https://www.instagram.com/reel/DfpVBCBihng/"
-        },
-        {
-          "type": "VIDEO",
-          "label": "REEL | Bill Maher asks if you've ever seen a fat 90-year-old | TEST::17999735529046572",
-          "mediaId": "17999735529046572",
-          "permalink": "https://www.instagram.com/reel/Dfr5yE6mTAs/"
-        },
-        {
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | Your metabolism didn't crash at 30 | TEST::17921574900456328",
-          "mediaId": "17921574900456328",
-          "permalink": "https://www.instagram.com/p/DfswvDblZZd/"
-        },
-        {
-          "type": "VIDEO",
-          "label": "REEL | I used to pay about $20 for a salad bar salad every day | TEST::17968818417207239",
-          "mediaId": "17968818417207239",
-          "permalink": "https://www.instagram.com/reel/DfuelBGmUKa/"
-        },
         {
           "type": "VIDEO",
           "label": "REEL | If you're in college and you have no time to work out,… | TEST::17991008028090105",
@@ -2218,24 +2168,42 @@
           "label": "REEL | The easiest way to get started with intermittent fasting… | TEST::18118033037030739",
           "mediaId": "18118033037030739",
           "permalink": "https://www.instagram.com/reel/DgTfgagJ6yk/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | I strongly believe that every man should train in some… | TEST::18129453610906869",
+          "mediaId": "18129453610906869",
+          "permalink": "https://www.instagram.com/reel/DgXrTC_uePX/"
+        },
+        {
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Lower abs won't show | TEST::17981336424138506",
+          "mediaId": "17981336424138506",
+          "permalink": "https://www.instagram.com/p/DgYiPL5lArK/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | After a bad night of sleep, your Oura Ring tells you to… | TEST::18050076746827020",
+          "mediaId": "18050076746827020",
+          "permalink": "https://www.instagram.com/reel/DgYpGIFgEoA/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Here's why Thursday evening is the best time to inject… | TEST::17961159846270834",
+          "mediaId": "17961159846270834",
+          "permalink": "https://www.instagram.com/reel/DgaQQwztkv_/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | A ton of carbs for breakfast or lunch will lower your… | TEST::17916389184481529",
+          "mediaId": "17916389184481529",
+          "permalink": "https://www.instagram.com/reel/DgbN5EhBBVh/"
         }
       ],
       "enabled": false,
       "metrics": {
         "visitsField": "instagram_profile_visits",
         "followerDays": [
-          {
-            "day": "2026-11-16",
-            "follows": 1
-          },
-          {
-            "day": "2026-11-17",
-            "follows": 2
-          },
-          {
-            "day": "2026-11-18",
-            "follows": 0
-          },
           {
             "day": "2026-11-19",
             "follows": 3
@@ -2274,16 +2242,28 @@
           },
           {
             "day": "2026-11-28",
-            "follows": 0
+            "follows": 3
           },
           {
             "day": "2026-11-29",
+            "follows": 1
+          },
+          {
+            "day": "2026-11-30",
+            "follows": 4
+          },
+          {
+            "day": "2026-12-01",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-02",
             "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-11-28",
+        "settledThrough": "2026-12-01",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2304,8 +2284,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-11-22",
-          "until": "2026-11-28"
+          "since": "2026-11-25",
+          "until": "2026-12-01"
         },
         "follows": 0,
         "activeAds": [
@@ -2441,46 +2421,6 @@
       "warnings": [],
       "events24h": [],
       "candidates": [
-        {
-          "id": "18157987864517227",
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | Stop curling like this | TEST::18157987864517227",
-          "caption": "Stop curling like this. If you have to swing your body to move the weight, it's ",
-          "postedAt": "2026-11-11T23:00:53+0000",
-          "permalink": "https://www.instagram.com/p/DfnnKTjI4Fa/"
-        },
-        {
-          "id": "18647712013040551",
-          "type": "VIDEO",
-          "label": "REEL | Here are three ways to cut your alcohol down | TEST::18647712013040551",
-          "caption": "Here are three ways to cut your alcohol down. If you're serious about getting le",
-          "postedAt": "2026-11-12T15:01:24+0000",
-          "permalink": "https://www.instagram.com/reel/DfpVBCBihng/"
-        },
-        {
-          "id": "17999735529046572",
-          "type": "VIDEO",
-          "label": "REEL | Bill Maher asks if you've ever seen a fat 90-year-old | TEST::17999735529046572",
-          "caption": "Bill Maher asks if you've ever seen a fat 90-year-old. He's right. There's no he",
-          "postedAt": "2026-11-13T15:01:03+0000",
-          "permalink": "https://www.instagram.com/reel/Dfr5yE6mTAs/"
-        },
-        {
-          "id": "17921574900456328",
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | Your metabolism didn't crash at 30 | TEST::17921574900456328",
-          "caption": "Your metabolism didn't crash at 30. Or at 40. 6,421 people measured. From 20 to ",
-          "postedAt": "2026-11-13T23:00:44+0000",
-          "permalink": "https://www.instagram.com/p/DfswvDblZZd/"
-        },
-        {
-          "id": "17968818417207239",
-          "type": "VIDEO",
-          "label": "REEL | I used to pay about $20 for a salad bar salad every day | TEST::17968818417207239",
-          "caption": "I used to pay about $20 for a salad bar salad every day. Now each one costs me a",
-          "postedAt": "2026-11-14T15:00:42+0000",
-          "permalink": "https://www.instagram.com/reel/DfuelBGmUKa/"
-        },
         {
           "id": "17991008028090105",
           "type": "VIDEO",
@@ -2640,9 +2580,49 @@
           "caption": "The easiest way to get started with intermittent fasting is to just skip your br",
           "postedAt": "2026-11-29T00:01:02+0000",
           "permalink": "https://www.instagram.com/reel/DgTfgagJ6yk/"
+        },
+        {
+          "id": "18129453610906869",
+          "type": "VIDEO",
+          "label": "REEL | I strongly believe that every man should train in some… | TEST::18129453610906869",
+          "caption": "I strongly believe that every man should train in some kind of martial art. Ever",
+          "postedAt": "2026-11-30T15:01:03+0000",
+          "permalink": "https://www.instagram.com/reel/DgXrTC_uePX/"
+        },
+        {
+          "id": "17981336424138506",
+          "type": "CAROUSEL_ALBUM",
+          "label": "CAROUSEL | Lower abs won't show | TEST::17981336424138506",
+          "caption": "Lower abs won't show? Do these 2, every day, at the end of your workout. Reverse",
+          "postedAt": "2026-11-30T23:00:38+0000",
+          "permalink": "https://www.instagram.com/p/DgYiPL5lArK/"
+        },
+        {
+          "id": "18050076746827020",
+          "type": "VIDEO",
+          "label": "REEL | After a bad night of sleep, your Oura Ring tells you to… | TEST::18050076746827020",
+          "caption": "After a bad night of sleep, your Oura Ring tells you to take it easy. Don't list",
+          "postedAt": "2026-12-01T00:01:02+0000",
+          "permalink": "https://www.instagram.com/reel/DgYpGIFgEoA/"
+        },
+        {
+          "id": "17961159846270834",
+          "type": "VIDEO",
+          "label": "REEL | Here's why Thursday evening is the best time to inject… | TEST::17961159846270834",
+          "caption": "Here's why Thursday evening is the best time to inject Zepbound. The medication ",
+          "postedAt": "2026-12-01T15:02:24+0000",
+          "permalink": "https://www.instagram.com/reel/DgaQQwztkv_/"
+        },
+        {
+          "id": "17916389184481529",
+          "type": "VIDEO",
+          "label": "REEL | A ton of carbs for breakfast or lunch will lower your… | TEST::17916389184481529",
+          "caption": "A ton of carbs for breakfast or lunch will lower your productivity. A heavy brea",
+          "postedAt": "2026-12-02T00:01:03+0000",
+          "permalink": "https://www.instagram.com/reel/DgbN5EhBBVh/"
         }
       ],
-      "generatedAt": "2026-11-30T12:18:37.649Z",
+      "generatedAt": "2026-12-03T12:19:45.766Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2651,7 +2631,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1530.52,
+    "ageHours": 1602.53,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -2815,206 +2795,206 @@
     "events24h": {
       "created": [
         {
-          "at": "2026-11-29T15:12:08.992Z",
+          "at": "2026-12-02T15:08:25.398Z",
           "campaign": "tier2",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833080726791",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833487961147",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · tier2 · 2026-11-29",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · tier2 · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
           "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833175585836",
+          "templateAdId": "833495089361",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-11-29T15:12:10.166Z",
+          "at": "2026-12-02T15:08:26.920Z",
           "campaign": "tier1",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833134886341",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833568424205",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · tier1 · 2026-11-29",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · tier1 · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
           "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833135164061",
+          "templateAdId": "833359484598",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-11-29T15:12:11.544Z",
+          "at": "2026-12-02T15:08:28.588Z",
           "campaign": "us",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833080698405",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833487935494",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · us · 2026-11-29",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · us · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
           "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833175585965",
+          "templateAdId": "833495070698",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-11-29T15:12:12.852Z",
+          "at": "2026-12-02T15:08:30.184Z",
           "campaign": "rmktg-site",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833134781212",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833568424262",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · rmktg-site · 2026-11-29",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · rmktg-site · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
           "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833092742047",
+          "templateAdId": "833446150301",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-11-29T15:12:14.017Z",
+          "at": "2026-12-02T15:08:31.877Z",
           "campaign": "rmktg-yt",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833134886812",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833568468143",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · rmktg-yt · 2026-11-29",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · rmktg-yt · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
           "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833092691725",
+          "templateAdId": "833446150949",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-11-29T15:12:15.236Z",
+          "at": "2026-12-02T15:08:33.145Z",
           "campaign": "us-rmktg-site",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833080639344",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833432854776",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · us-rmktg-site · 2026-11-29",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · us-rmktg-site · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
           "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833135206061",
+          "templateAdId": "833446054940",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-11-29T15:12:16.365Z",
+          "at": "2026-12-02T15:08:34.426Z",
           "campaign": "us-rmktg-yt",
-          "videoId": "zSovJJbiLhQ",
-          "adId": "833217019574",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833568431165",
           "via": "instant",
-          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · us-rmktg-yt · 2026-11-29",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · us-rmktg-yt · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My Honest Oura Ring Review",
-            "Oura Ring After 1.5 Years",
-            "The Good And Bad Of The Oura Ring",
-            "Sleep Tracking With The Oura Ring",
-            "Oura Ring - Which Finger To Wear"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
           "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose reviews the Oura Ring he has worn for 1.5 years. Not sponsored.",
-            "Daniel Rose explains what his sleep data showed him and what the ring costs.",
-            "A sleep tracker review: the good, the bad, and which finger Daniel Rose wears it on."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833135206214",
+          "templateAdId": "833359485273",
           "longHeadlines": [
-            "Here's my honest Oura Ring review after 1.5 years, the good and the bad.",
-            "I bought the Oura Ring myself, and this video shows what the sleep data told me.",
-            "Here's what the Oura Ring tracks, what it costs, and how I use the sleep app."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         }
       ],

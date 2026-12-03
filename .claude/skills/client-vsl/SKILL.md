@@ -1,13 +1,21 @@
 ---
 name: client-vsl
-description: Edit a CLIENT's long-form direct-response VSL (front-end or upsell/OTO) for the Social Response Marketing agency from the client's spokesperson footage, voice-over and master script, to the Joint Vigor standard Dan approved 2026-11-18. Covers the whole job: $5 trial lead, style-options page, key-visuals and script-cuts page, full uncut build with parallel block agents, recommended-cut split-test render, upsells and the mobile vertical, plus the review gates that took Joint Vigor to SHIP and the numbers for quoting. Use it whenever anyone mentions a client VSL, an agency, Upwork or SRM video edit, a sales video for a client's product, a trial edit of a lead, a style-options or key-visuals page for a client, a client upsell or OTO video, or any Goldenroots / Joint Vigor round, even without "/client-vsl". Not for Dan-on-camera Abs By AI work (/ad-edit, /website-video, /longform-edit); sales copy is /dan-copywriting.
+description: "Edit a CLIENT's long-form direct-response VSL (front-end or upsell/OTO) for the Social Response Marketing agency from the client's spokesperson footage, voice-over and master script, to the Joint Vigor standard Dan approved 2026-11-18. Covers the whole job: $5 trial lead, style-options page, key-visuals and script-cuts page, full uncut build with parallel block agents, recommended-cut split-test render, upsells and the mobile vertical, plus the review gates that took Joint Vigor to SHIP and the numbers for quoting. Use it whenever anyone mentions a client VSL, an agency, Upwork or SRM video edit, a sales video for a client's product, a trial edit of a lead, a style-options or key-visuals page for a client, a client upsell or OTO video, or any Goldenroots / Joint Vigor round, even without \"/client-vsl\". Not for Dan-on-camera Abs By AI work (/ad-edit, /website-video, /longform-edit); sales copy is /dan-copywriting."
 ---
 
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
+Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit.
+
+
+## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
+
+Whenever proposing spoken-line cuts, trims, or cutdowns (to fit a Short under 66 s / 60 s, tighten a Short from long-form, or trim an ad, long-form video, or VSL), **always paste the full continuous word-for-word transcript and mark every proposed deletion inline with strikethrough** (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages), never just timestamp bullets or isolated snippets. Put the concise runtime math (current length, seconds cut, `1.0x` length, and accelerated speed/length if speeding up) directly below the transcript. Applies across Claude, Codex and Antigravity (`AGENTS.md`, `_shared/VIDEO-RULES.md`, memory `proposed-cuts-full-transcript-strikethrough`).
 
 # Client VSL edit (Social Response Marketing)
+
+For any client-facing reply, delivery note or follow-up, read [client-message](../client-message/SKILL.md). It owns Dan's messaging voice, progress framing and mandatory Drive-access checks; this skill still owns production and release gates.
 
 The method that produced the Joint Vigor VSL (Goldenroots Naturals, client Eric, Upwork): 59:35 at 1.1x, uncut master
 script, Fable review F = SHIP, Dan approved 2026-11-18. That film is the TECHNICAL bar
@@ -31,6 +39,7 @@ publishing.
    queue, edit cap, two Macs. `_shared/PRE-RENDER-APPROVAL.md` for the round method.
 
 ## Hard rules for every client VSL
+- **ALWAYS verify client Drive access before finalizing a message and again before send (2026-12-02).** Confirm the recipient's verified email AND Anyone with the link, Viewer on the delivery folder and every delivered file, read permissions back and test exact links logged out. Save a private dated receipt; uploads, old checks and owner access do not count. Follow [the mandatory client file-access check](reference/ROUNDS.md#mandatory-client-file-access-check-dan-2026-12-02).
 - **Delivery gate (2026-11-20): nothing reaches Dan's page or the client without delivery_gate.py passing on the exact file. Never skip a gate to save usage; run reviews on Codex or Gemini instead.**
   See [delivery gate inputs and commands](tools/DELIVERY-GATE.md).
 - **Nothing goes to the client without Dan's approval in his own words.** Draft every client message in
@@ -40,6 +49,7 @@ publishing.
 - **The client's script is the copy.** Every figure, price, date, study and quote on screen comes from the master
   script (prices checked against the client's live order page). Never reword, never add a claim. Cuts are verbatim
   deletions on sentence boundaries. Flag spoken differences; do not fix them with captions that disagree with the audio.
+- **Source-credit research runs alongside production** (Dan, 2026-11-30). Use the client's supplied script and figures for an editing job. A missing paper or optional on-screen citation does not stop editing, rendering, routine reviews or draft delivery. Keep working and finish the job if the source is unavailable. Flag concrete differences between the client's materials and the edit, and add short source credits where a matching reference is available. The original brief, exact-file gates and client-send approvals still apply.
 - **The client's casting rule is a gate**, written into `STYLE-LOCK.md` and audited over the whole film before every
   review (Joint Vigor: Caucasian seniors everywhere, Japanese people and settings only where the script mentions Japan
   or Okinawa).
@@ -131,6 +141,10 @@ found its defect class:
 - **Dramatization chip sweep** at native size on the first and last frame of every AI shot of people;
 - doctor colour across the whole film (camera white-balance steps) and one-frame pose jumps at cuts;
 - story-scene read: one location and one cast per narrative scene, beats in script order;
+- check the rendered AI story shots in motion at native size, through the surrounding cuts. Follow hands, faces,
+  furniture, and handled objects through each action. Replace visible distortions, disappearing objects and abrupt
+  continuity breaks before final review. If Dan explicitly calls a delivery cutoff for an unfinished draft, list
+  any remaining serious defect with its exact time and proposed next-round fix in his paste-ready message;
 - every B-roll insert colour corrected and checked as a frame pulled from the final master.
 
 **Reviewer:** a fresh Claude Fable 5.2 high-effort agent (`Agent`, `model: "fable"`) on the WHOLE film every round

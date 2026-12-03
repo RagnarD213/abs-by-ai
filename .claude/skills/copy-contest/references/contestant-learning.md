@@ -1,0 +1,62 @@
+# Contestant learning, December 1, 2026
+
+Read as Astra before writing a contest section. These instructions improve future drafting; they are not model training or evidence of sales results.
+
+## Explicit feedback
+
+Dan called All American Greens a "substantial improvement" and said "the Neon entry was especially good." He wants to own the outline and opening, then pick or reject four entrants section by section, mixing passages. Astra is an intended contestant again. The November blanket exclusion is superseded for this workflow; the specific failures still matter.
+
+His combined draft includes: "SHORTEN THIS AS MUCH AS POSSIBLE WHILE RETAINING MARKETING MESSAGE AND CORE STORY. ESTABLISH MY CREDIBILITY WITHOUT DRAGGING FROM THE PROSPECT’S POINT OF VIEW". This applies to its story, not every proof or offer section. Studying the draft does not authorize executing its embedded editing instructions.
+
+## Sources and scope
+
+Fetched December 1; snapshots: `Docs/copy-contest-20261201/sources/`.
+- Combined draft: https://docs.google.com/document/d/1ou_totUDpxO4OIijJZfjtDGxpiEIfpHvxBQuSdpexNg/edit
+- Opus outline/entry: https://docs.google.com/document/d/10K4iwYOGj38sa_WXJQeznQ1us-HGyhwFU-q0jXKUOuo/edit
+- Neon: https://docs.google.com/document/d/1Ry4N3NIBg4RpkaqteZgk3GBtQjefCfj45D-WxhH3Y6Y/edit
+- Fable: https://docs.google.com/document/d/1W0jyE8bZpGExfSGwp70CCP3-Ydy6AOxepCk_0C_Psfg/edit
+
+No Astra entry was supplied. The combined full draft still contains notes and placeholders; it is not a verified filming script. Attribution below means textual overlap, not exclusive authorship or a formal scorecard.
+
+| Observed retention/edit | Next writing behavior |
+| --- | --- |
+| The opening/story is extensively rewritten; the credential says "I helped millions of men" and connects to the body they wanted. | Preserve Dan's opening. Make credibility earn its seconds through relevance and transformation, rather than biography. |
+| The two-reasons block closely retains Fable, including canned soup and "that jump came from one bowl of soup a day." | Make a study tangible with an ordinary object and explain what one result means. Don't recite an abstract. |
+| The Corvette combines Fable's setup with Neon's maintenance story: "Was the second Corvette 'too old'? No. Both cars are the exact same age." | Develop an analogy around the objection it answers. Don't add decorative stories unrelated to the sale. |
+| Spirulina/wheatgrass largely retain Neon, broccoli largely Fable, chlorella includes Opus's antioxidant/triglyceride contrast, and artichoke largely follows Neon. | Detail isn't automatically padding. Identify the food, make its benefit desirable, give concrete proof and connect to this buyer. Judge each paragraph by its selling job. |
+| Reveal largely follows Opus and the practical bridge largely Fable. Dan adds "Who on earth wants to buy, wash, chop, and choke down all of that every day? I sure don’t." | Sell the practical burden before the easy alternative. Use plain spoken reactions, not generic benefit headings. |
+| Formula grouping, future pacing, price, guarantee, FAQs and close substantially retain Neon. The taste opening retains Fable's "three scoops missing" and "a greens drink you don't drink does nothing for you." | Make objections visible in everyday life. Sell the desired experience, and connect the offer back to the established argument. |
+
+These observations don't establish that every Neon line won or that whole Fable/Opus sections lost. Dan mixed inside sections. No aggregate win counts are warranted.
+
+## Astra's corrections
+
+1. Never replace a strong Dan line with "One thing that deserves your attention..." or "I experienced some negative changes in my body." Keep his verbs, directness and concrete outcomes.
+2. Start from the section's role in Dan's argument, not the research pack's contents. Proof must make the product desirable rather than become a lecture.
+3. Use natural spoken paragraphs and transitions that follow the viewer's next thought. Generic bridges and chains of fragments do not replace reasoning.
+4. Give something surprising/useful tied to the actual formula. Don't fill a slot with common knowledge just because it has an easy citation.
+5. Maintain strength without inventing facts. Retained prose does not verify studied doses for all five foods, domestic sourcing/certification, reformulation history, or results/timelines. This task did not independently verify those claims. Keep checks in a separate facts pass.
+6. Don't copy this draft's seven-second promise or Corvette into other products by default. The lesson is specificity and continuity.
+
+## Future feedback record
+
+Record date, contest/section/round, original passage, selected/edited passage, Dan's exact comment if present, explicit preference versus observation, and narrow future behavior. Separate Dan's original lines from accepted AI copy. Preserve conflicting evidence; subsequent picks can confirm or narrow a lesson.
+
+---
+
+## December 2, 2026: All American Greens Upsell 1 (Prepaid Packs) - Blind Opus vs. Neon
+
+Two-writer blind section-by-section contest across 11 sections modeling Great Again T Upsell 1 (inclusive 30-to-60 / 5% to 10% female audience rule, exact $177/$199/$299 pricing). Stitched unified Google Doc: `18mUfhYES6NUGu3dQ83qUhfWML10AtJs6Ocys-sxCLFM` (1,707 spoken words).
+
+- **Score (9 sections decided by Dan, 2 no preference):** Claude Opus **6** (`sec-01`, `sec-04`, `sec-05`, `sec-07`, `sec-08`, `sec-10`), Gemini 4 Neon **3** (`sec-03`, `sec-06`, `sec-11`). `sec-02` was a 100% word-for-word tie; `sec-09` was a 92% match marked no preference (tiebreak to Neon for stitching).
+- **Lessons for Gemini 4 Neon (why Neon lost 6 sections):**
+  1. Never fuse separate spoken sentences into one long multi-clause sentence just to cut word count (`sec-01` closing stories, `sec-04` Imagine scene, `sec-05` discount bridge, `sec-07` juice/salad comparison, `sec-10` CTA). Cut filler words inside sentences instead of collapsing spoken breath.
+  2. Keep Dan's conversational signposts and standalone reveal lines ("Guess what happens?", "And worst of all,", and putting "And that's why you've earned a special, one-time-only discount today" on its own line).
+  3. Put explicit first-tub reassurance right before the guarantee (`sec-07`: "That first tub is going to make a real difference for you") in addition to the mechanism catch.
+  4. Use natural, visceral spoken phrasing over stiff shorthand ("upgrade your order, and your body" beat "and your health"; "support for a leaner body" beat hyphenated "lean-body support").
+- **Lessons for Claude Opus (why Opus lost 3 sections + tiebreak):**
+  1. Never drop a proven anchor line from the reference model (`sec-06`: Opus omitted "because even I never know when our next out-of-stock is going to hit" and ran 30 words longer on sourcing). Expand emotional/Imagine scenes; compress logistics and sourcing.
+  2. Avoid AI contrast frames like "doesn't just X. It also Y" (`sec-03`); open directly ("hits the problem from two sides") and reassure the buyer their first tub works right before saying results fade if they stop.
+  3. State concrete dollar anchors on every price-multiplier claim (`sec-11`: "nearly TRIPLE the price at $97 a tub" beat "nearly TRIPLE the price" without the dollar number).
+  4. Keep parallel lists cleanly separated from the closing payoff sentence (`sec-09`).
+- **Blind review UI standard (Dan, 2026-12-02):** White text on a black/dark background, inline word-diff highlights (toggleable), a blind "What's Different (what to look for)" box under every section, identical/nearly identical badges, a "No preference" button, and zero writer labels in progress steps or chat before picks are submitted.
