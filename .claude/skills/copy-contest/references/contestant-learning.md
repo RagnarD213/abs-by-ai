@@ -41,3 +41,22 @@ These observations don't establish that every Neon line won or that whole Fable/
 ## Future feedback record
 
 Record date, contest/section/round, original passage, selected/edited passage, Dan's exact comment if present, explicit preference versus observation, and narrow future behavior. Separate Dan's original lines from accepted AI copy. Preserve conflicting evidence; subsequent picks can confirm or narrow a lesson.
+
+---
+
+## December 2, 2026: All American Greens Upsell 1 (Prepaid Packs) - Blind Opus vs. Neon
+
+Two-writer blind section-by-section contest across 11 sections modeling Great Again T Upsell 1 (inclusive 30-to-60 / 5% to 10% female audience rule, exact $177/$199/$299 pricing). Stitched unified Google Doc: `18mUfhYES6NUGu3dQ83qUhfWML10AtJs6Ocys-sxCLFM` (1,707 spoken words).
+
+- **Score (9 sections decided by Dan, 2 no preference):** Claude Opus **6** (`sec-01`, `sec-04`, `sec-05`, `sec-07`, `sec-08`, `sec-10`), Gemini 4 Neon **3** (`sec-03`, `sec-06`, `sec-11`). `sec-02` was a 100% word-for-word tie; `sec-09` was a 92% match marked no preference (tiebreak to Neon for stitching).
+- **Lessons for Gemini 4 Neon (why Neon lost 6 sections):**
+  1. Never fuse separate spoken sentences into one long multi-clause sentence just to cut word count (`sec-01` closing stories, `sec-04` Imagine scene, `sec-05` discount bridge, `sec-07` juice/salad comparison, `sec-10` CTA). Cut filler words inside sentences instead of collapsing spoken breath.
+  2. Keep Dan's conversational signposts and standalone reveal lines ("Guess what happens?", "And worst of all,", and putting "And that's why you've earned a special, one-time-only discount today" on its own line).
+  3. Put explicit first-tub reassurance right before the guarantee (`sec-07`: "That first tub is going to make a real difference for you") in addition to the mechanism catch.
+  4. Use natural, visceral spoken phrasing over stiff shorthand ("upgrade your order, and your body" beat "and your health"; "support for a leaner body" beat hyphenated "lean-body support").
+- **Lessons for Claude Opus (why Opus lost 3 sections + tiebreak):**
+  1. Never drop a proven anchor line from the reference model (`sec-06`: Opus omitted "because even I never know when our next out-of-stock is going to hit" and ran 30 words longer on sourcing). Expand emotional/Imagine scenes; compress logistics and sourcing.
+  2. Avoid AI contrast frames like "doesn't just X. It also Y" (`sec-03`); open directly ("hits the problem from two sides") and reassure the buyer their first tub works right before saying results fade if they stop.
+  3. State concrete dollar anchors on every price-multiplier claim (`sec-11`: "nearly TRIPLE the price at $97 a tub" beat "nearly TRIPLE the price" without the dollar number).
+  4. Keep parallel lists cleanly separated from the closing payoff sentence (`sec-09`).
+- **Blind review UI standard (Dan, 2026-12-02):** White text on a black/dark background, inline word-diff highlights (toggleable), a blind "What's Different (what to look for)" box under every section, identical/nearly identical badges, a "No preference" button, and zero writer labels in progress steps or chat before picks are submitted.

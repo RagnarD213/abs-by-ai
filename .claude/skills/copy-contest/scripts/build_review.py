@@ -506,17 +506,17 @@ function escapeHtml(s) {{
 }}
 
 function linkify(s) {{
-  return escapeHtml(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  return escapeHtml(s).replace(/(https?:\\/\\/[^\\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
 }}
 
 function formatSpoken(text) {{
-  return String(text || "").split(/\n\s*\n/).map(p => {{
+  return String(text || "").split(/\\n\\s*\\n/).map(p => {{
     const trimmed = p.trim();
     if (!trimmed) return "";
     if (trimmed.startsWith("[") && trimmed.endsWith("]")) {{
       return '<div class="cue">' + escapeHtml(trimmed) + '</div>';
     }}
-    return "<p>" + escapeHtml(trimmed).replace(/\n/g, "<br>") + "</p>";
+    return "<p>" + escapeHtml(trimmed).replace(/\\n/g, "<br>") + "</p>";
   }}).join("");
 }}
 
@@ -639,7 +639,7 @@ function renderAll() {{
     inner += '</div>';
 
     if (sec.outline) {{
-      inner += '<div class="outline-box"><strong>Dan\'s outline:</strong>\\n' + escapeHtml(sec.outline) + '</div>';
+      inner += '<div class="outline-box"><strong>Dan&#39;s outline:</strong>\\n' + escapeHtml(sec.outline) + '</div>';
     }}
 
     if (sec.locked) {{
