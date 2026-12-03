@@ -35,7 +35,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**RA-23:REVIEW:2026-12-02:Codex.** [L17 kitchen choice](http://127.0.0.1:10423/). Wood recommended. Full ad pending.
+**RA-23:WAIT:2026-12-02:Codex.** Wood approved. Presenter queued; Flow awaits manual clearance.
 
 **RO-40:REVIEW:2026-12-02:Codex:M2.** [Round 2](http://127.0.0.1:10241/). 62-second opening and four narrated habit reveals checked. Balanced and Voice C approved. Awaiting revised graphics and start/end frames before animation and full render.
 
