@@ -74,3 +74,17 @@ The opening and four 1080p chapter clips passed independent inspection. The open
 
 **Codex: GPT-6.1 Sol, high effort.**
 > CONTENT (LFC). Name this chat "I'm 41. If I LFC R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md`: cut "I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape." from the 11/13 green-screen shoot, rolls C1914 + C1915. Use `$long-form-content-edit` with the long-form green-screen standard (`.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`). Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.
+
+## Round 3 opening review, December 2
+
+[Play the 62-second opening and four later list reveals](http://127.0.0.1:10242/). Balanced color and Voice C fitted with bass lift carry forward. Dan’s opening, graphics and eating-scene decisions are pending.
+
+| Film time | Revised picture |
+|---|---|
+| 0:00–0:04 | Full-screen comparison labeled “me in my 20s” and “Me at 41”. Younger Dan stands relaxed 17.50–21.70 seconds into the full original M-100s upload, before the workout. The right side is the real seated dumbbell press, B0449. |
+| 0:04–0:09 | “The five things I would have done differently” with all five habits blurred and one moving highlight. The same title and accent return on all five reveals. |
+| 0:11–0:22 | Two separate house three-photo cards from RO-32. The real before trio and studio after trio each carry “Real Photos of Me”. 3.57 seconds of live presenter separate them. |
+| 0:27–0:35 | The red example is retained. The green card uses the flexed competitor at 0:44 in B0189. Dan’s arm passes in front of the photo. |
+| 0:43–0:51 | Two proposed frames show younger Dan wearing his dark rectangular glasses and smiling as he scoops and takes a bite. Dan reviews these endpoints before animation and the motion before a full render. |
+
+The exact 1080p opening and four narrated contexts passed independent visual inspection. The locked opening is `b9ce00db150ee6ade94ad12e27bd809bce0c62c4bce9d9a10d930e14f7601773`. This round generated still images only. No paid generation or full-film export.

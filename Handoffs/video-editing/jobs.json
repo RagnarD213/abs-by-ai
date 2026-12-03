@@ -5835,17 +5835,17 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "CONTENT (LFC). Name this chat \"I'm 41. If I LFC R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md`: cut \"I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape.\" from the 11/13 green-screen shoot, rolls C1914 + C1915. Use `$long-form-content-edit` with the long-form green-screen standard (`.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`). Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
    "state": "draft_review",
-   "note": "R2 delivered. Balanced and Voice C locked. Checked 62-second opening, four narrated chapter previews and proposed AI eating-scene frames. Dan's approval is needed before motion and the full render.",
+   "note": "R3 checked. Relaxed pre-workout M-100s at 0:18, standard photo trios, corrected list reveals and stronger Bulk abs. Smiling meal frames await approval before motion. Balanced and Voice C locked.",
    "order": 257,
    "updated": "2026-12-02",
    "by": "Codex",
-   "rev": 6,
+   "rev": 7,
    "syncedRev": 1,
    "editor": "Codex",
    "needs": "",
    "review_ready_at": 1796243417.110927,
-   "review_question": "Approve the revised opening and habit reveals, and approve the eating-scene start/end pair for motion or name changes.",
-   "review_url": "http://127.0.0.1:10241/"
+   "review_question": "Approve the revised opening and glasses-on smiling meal frames, or give timestamps for changes.",
+   "review_url": "http://127.0.0.1:10242/"
   },
   {
    "id": "RO-41",
