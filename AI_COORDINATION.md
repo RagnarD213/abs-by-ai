@@ -39,7 +39,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-23:REVIEW:2026-12-03:Codex.** [Pool opening frame pairs and dialogue cut](http://127.0.0.1:10424/#pool-opening). Cast and wood approved. Timed 17s boards and 97.69s C1911 dialogue checked. Awaiting motion approval.
 
-**RO-40:REVIEW:2026-12-03:Codex:M2.** [Round 4](http://127.0.0.1:10243/). Revised titles and narrated eating scene checked. Dan approved R3 and both meal frames. Awaiting only his motion decision at 0:43–0:51 before full render.
+**RO-40:REVIEW:2026-12-03:Codex:M2.** [Round 5](http://127.0.0.1:10245/). Checked smile and single bite at 0:43–0:47. Dan reviews this motion before the full render.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 

@@ -98,3 +98,11 @@ Two Veo 3.1 Fast takes were generated in Flow using 20 subscription credits tota
 The two graphics and meal cut were verified on the actual 1920×1080 export. The independent check covered all 17 transitions and all 239 rendered meal frames. The disclosure stays visible throughout. Exact edit SHA-256 is `1bd37be973d0b49fc004b7d45637aeb997441f2ffad913b170442b707872f1b8`. The review MP4 and SRT are also in Videos to Review on Expansion. The independent report and the frame, voice, archive and browser receipts are in the R4 edit folder.
 
 The delivery check passed 38 rows and flagged five lower-third samples as possible burned captions. All 36 sampled bands were visually checked on the outgoing copy. The scene contains the required disclosures and food highlights, and the spoken captions are in the SRT. The automatic flag and the visual finding are retained in the R4 QA folder.
+
+## Round 5 smile and bite review
+
+December 3. [Review the narrated opening](http://127.0.0.1:10245/). Watch **0:43–0:47**. Younger Dan smiles over the food, scoops and opens his mouth once for the bite. At 0:46.28 the live presenter returns on “And that habit.” Dan’s decision on this revised motion is the remaining approval before the full-film render.
+
+The cut uses archived Flow take G-60b6b5ca9dc9ff13, native frames 0–49 for the wide smile and 152–166 for the tighter bite. A first internal pass still contained a brief mouth movement. The final pass starts the close-up with his lips settled. All 90 frames were matched to the source and checked for the required disclosure. The original Voice C narration and 19-cue SRT are identical to R4. This revision used no new generations or paid services.
+
+The independent review checked 17 transitions, the return to camera and all four source-sync windows. The 39 delivery checks passed. The review copy and matching subtitle file are in Videos to Review on Expansion. Opening SHA-256 is `13d23c311500ff01db10e2bc52828b653d74671558999fedebd75b759f5161c9`. The independent review, delivery check and owner playback receipts are in the r5b QA folder.
