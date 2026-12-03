@@ -290,7 +290,7 @@ RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840
 | [RA-17](RA-17-great-again-t-l01-eat-more-of-this-less-of-this.md) | Great Again T L01: Eat More Of This, Less Of This | C1913 + C1911 + C1905 | DELIVERED: [full 4:39 cut, awaiting Dan](http://127.0.0.1:10057/full-review.html) | M |
 | [RA-18](RA-18-great-again-t-l02-3-healthy-foods-that-are-killing-your-test.md) | Great Again T L02: 3 "Healthy" Foods That Are Killing Your Testosterone | C1913 + C1905 | FINALIZED | M |
 | [RA-19](RA-19-great-again-t-l03-the-1-diet-food-killing-your-testosterone.md) | Great Again T L03: The 1 "Diet" Food Killing Your Testosterone | C1910 | BLOCKED | M |
-| [RA-20](RA-20-great-again-t-l04-stop-throwing-out-the-yolk.md) | Great Again T L04: Stop Throwing Out The Yolk | C1911 | IN PROGRESS | M |
+| [RA-20](RA-20-great-again-t-l04-stop-throwing-out-the-yolk.md) | Great Again T L04: Stop Throwing Out The Yolk | C1911 | FINALIZED | M |
 | [RA-21](RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md) | Great Again T L05: The "Healthy" Breakfast That's Lowering Your Testosterone | C1911 | [Wood kitchen, breakfast cards, House colour, original framing and House bass approved](http://127.0.0.1:10321/). M2 body review in progress. | M |
 | [RA-22](RA-22-great-again-t-l07-your-low-fat-diet-is-lowering-your-testost.md) | Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone | C1911 | READY | M |
 | [RA-23](RA-23-great-again-t-l17-fix-this-hormone-that-helps-you-attract-wo.md) | Great Again T L17: Fix This Hormone (That Helps You Attract Women) | C1911 | [Wood kitchen approved](http://127.0.0.1:10423/). Presenter edit queued | M |

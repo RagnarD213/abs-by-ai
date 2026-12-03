@@ -5456,15 +5456,16 @@
    "claude": "AD (Great Again T long ad). Name this chat \"GAT L04 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-20-great-again-t-l04-stop-throwing-out-the-yolk.md`: cut \"Great Again T L04: Stop Throwing Out The Yolk\" from the 11/13 green-screen shoot, rolls C1911. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L04 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-20-great-again-t-l04-stop-throwing-out-the-yolk.md`: cut \"Great Again T L04: Stop Throwing Out The Yolk\" from the 11/13 green-screen shoot, rolls C1911. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "in_progress",
-   "note": "SSK write and readback verified. M2 ownership checked, M6 slot acquired. Resumed the L04 dialogue edit on the SSK.",
+   "state": "finalized",
+   "note": "Dan approved Round 4 and thumbnail Round 2 X3. Unlisted HD upload qewBJqRxyXY, served X3 and English captions verified. Paid placement awaits the Great Again T campaign and budget decision.",
    "order": 240,
-   "updated": "2026-11-30",
+   "updated": "2026-12-02",
    "by": "Codex",
-   "rev": 5,
+   "rev": 12,
    "syncedRev": 2,
    "editor": "Codex",
-   "needs": ""
+   "needs": "",
+   "completed_at": 1796258067.2764318
   },
   {
    "id": "RA-21",

@@ -212,3 +212,11 @@ Google Ads placement is pending a Great Again T Demand Gen campaign. Exclude fro
 | 3 Foods Men Should Never Eat | Approved R13 | 16:9 | 2:48 | [Unlisted HD](https://youtu.be/NE8p4Um0BD4) | Approved tighter X4 crop, installed and verified |
 
 The English captions are serving and Studio confirms the AI disclosure. Paid placement awaits the Great Again T campaign account and daily budget. [Setup receipt](RA18_GAT_L02_AD_SETUP_RECEIPT_20261202.md)
+
+## 2026-12-02 · RA-20 Great Again T L04
+
+| Ad | Version | Aspect | Length | YouTube | Thumbnail |
+|---|---|---|---|---|---|
+| Stop Throwing Out the Yolk | Approved R4 | 16:9 | 2:38 | [Unlisted HD](https://youtu.be/qewBJqRxyXY) | Round 2 X3, “Why Men Must Eat Egg Yolks,” installed and [verified](https://i.ytimg.com/vi/qewBJqRxyXY/maxresdefault.jpg) |
+
+English captions are serving. Paid placement awaits the Great Again T campaign account and daily budget. Exclude from organic scheduling. [Setup receipt](RA20_GAT_L04_AD_SETUP_RECEIPT_20261202.md)
