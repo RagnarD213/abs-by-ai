@@ -3,7 +3,20 @@ name: long-form-content-edit
 description: Edit or revise organic Abs By AI long-form instructional and story videos from raw footage, with teaching demonstrations, graphics and subtitle sidecars. Use for original long-form content editing; website VSLs, paid ads, extracting Shorts and reframing approved masters use their own workflows.
 ---
 
+Keep the viewer’s reason for watching in focus. Handle routine study details within the edit, following the [shared rule for proof and owner questions](../../../../.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing).
+
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../../../../.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
+
+For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
+
+For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](../../../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
+Choose the next review milestone using [daytime and overnight review pacing](../../../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit.
+
+
+## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
+
+Whenever proposing spoken-line cuts, trims, or cutdowns (to fit a Short under 66 s / 60 s, tighten a Short from long-form, or trim an ad, long-form video, or VSL), **always paste the full continuous word-for-word transcript and mark every proposed deletion inline with strikethrough** (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages), never just timestamp bullets or isolated snippets. Put the concise runtime math (current length, seconds cut, `1.0x` length, and accelerated speed/length if speeding up) directly below the transcript. Applies across Claude, Codex and Antigravity (`AGENTS.md`, `_shared/VIDEO-RULES.md`, memory `proposed-cuts-full-transcript-strikethrough`).
 
 ## Video editing task names (Dan, 2026-10-16)
 
@@ -30,11 +43,15 @@ Every new long-form first round, including studio footage, includes a playable d
 
 Show every proposed graphic and existing clip in its intended edit with actual narration and about 3–5 seconds before and after, including entrances/exits. A silent four-second animation, isolated B-roll or still is not enough. Use the shared review-page pattern: first minute at top, one floating scrubbable context player, timeline-ordered cards with “Play in context”, and selectable colour/audio comparisons on the same source passage. Test playback, seeking and audible narration. Read the maintained shared review-page instructions, not an old simplified Codex page.
 
-Real-photo label rule (Dan, 2026-10-17): use “Real photo(s) of me, not AI-generated” for verified real photographs, including retouched/touched-up photos; do not substitute “Retouched photo(s) of me.” Fundamentally AI-generated images keep the AI label. Preserve existing thumbnail and moving-footage exceptions.
+Real-photo label rule (Dan, 2026-10-17): use “Real photo(s) of me, not AI-generated” for verified real photographs, including retouched/touched-up photos; do not substitute “Retouched photo(s) of me.” Apply the shared November 15, 2026 deception-risk disclosure rule to AI imagery: people almost always need a label; harmless food, landscapes and other non-person illustrations usually do not. Preserve existing thumbnail and moving-footage exceptions.
 
-Real-photo label rule (Dan, 2026-10-17): use “Real photo(s) of me, not AI-generated” for verified real photographs, including retouched/touched-up photos; do not substitute “Retouched photo(s) of me.” Fundamentally AI-generated images keep the AI label. Preserve existing thumbnail and moving-footage exceptions.
+Real-photo label rule (Dan, 2026-10-17): use “Real photo(s) of me, not AI-generated” for verified real photographs, including retouched/touched-up photos; do not substitute “Retouched photo(s) of me.” Apply the shared November 15, 2026 deception-risk disclosure rule to AI imagery: people almost always need a label; harmless food, landscapes and other non-person illustrations usually do not. Preserve existing thumbnail and moving-footage exceptions.
 
 Verify photo provenance before applying a real-picture disclosure. Read `Docs/memory/ro26-ai-pool-photo-correction.md`; Dan explicitly identified RO-26 O01 as AI-generated. Never infer authenticity from a photo folder, realistic appearance or old label.
+
+## Locked tier-list format (Dan, 2026-11-01)
+
+For tier-list/ranking instructional films, read the project `.claude/skills/longform-edit/reference/tier-list-standard/README.md`. RO-23 R3 locks the whole format and B-roll treatment, with mandatory correct-form ab-wheel and unobstructed vacuum source corrections. Audit every reused panel and background; preserve other approvals.
 
 ## Shared HyperFrames graphics (2026-10-03; motion rule updated 2026-10-17)
 
