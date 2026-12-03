@@ -3,6 +3,8 @@ name: client-vsl
 description: Edit a CLIENT's long-form direct-response VSL (front-end or upsell/OTO) for the Social Response Marketing agency from the client's spokesperson footage, voice-over and master script, to the Joint Vigor standard Dan approved 2026-11-18. Covers the whole job: $5 trial lead, style-options page, key-visuals and script-cuts page, full uncut build with parallel block agents, recommended-cut split-test render, upsells and the mobile vertical, plus the review gates that took Joint Vigor to SHIP and the numbers for quoting. Use it whenever anyone mentions a client VSL, an agency, Upwork or SRM video edit, a sales video for a client's product, a trial edit of a lead, a style-options or key-visuals page for a client, a client upsell or OTO video, or any Goldenroots / Joint Vigor round, even without "/client-vsl". Not for Dan-on-camera Abs By AI work (/ad-edit, /website-video, /longform-edit); sales copy is /dan-copywriting.
 ---
 
+For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
+
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
 
 # Client VSL edit (Social Response Marketing)

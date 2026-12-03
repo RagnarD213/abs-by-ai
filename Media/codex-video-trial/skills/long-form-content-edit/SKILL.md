@@ -3,6 +3,8 @@ name: long-form-content-edit
 description: Edit or revise organic Abs By AI long-form instructional and story videos from raw footage, with teaching demonstrations, graphics and subtitle sidecars. Use for original long-form content editing; website VSLs, paid ads, extracting Shorts and reframing approved masters use their own workflows.
 ---
 
+For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
+
 Keep the viewer’s reason for watching in focus. Handle routine study details within the edit, following the [shared rule for proof and owner questions](../../../../.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing).
 
 ## Video editing task names (Dan, 2026-10-16)

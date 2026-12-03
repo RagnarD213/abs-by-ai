@@ -10,6 +10,8 @@ description: >
   use /youtube-packaging. For a fully AI-generated video ad use /make-ad.
 ---
 
+For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
+
 Keep the viewer’s reason for watching in focus. Handle routine study details within the edit, following the [shared rule for proof and owner questions](../_shared/VIDEO-RULES.md#direct-response-video-editing).
 
 ## Shorts from long-form: review vertical drafts first (Dan, 2026-11-16)

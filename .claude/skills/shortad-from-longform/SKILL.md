@@ -3,6 +3,8 @@ name: shortad-from-longform
 description: ADS ONLY. Rebuild a FINISHED, approved AD as its vertical 9:16, its 1:1 square and its ≤0:59 cutdown, reproducing the finished ad's style: first verify the editor's HD export is the draft Dan approved with no new errors (so Dan never has to watch the export), then recover its edit, measure its grade and graphics, and re-lay them out for a phone or a square feed. Use whenever Dan asks for a vertical, 9:16, square, 1:1 or 1-minute version of a finished ad, to "make a short ad from" an ad cut, or for a square and its ≤0:59 cutdown for Google Ads Demand Gen / Meta feed, even if he doesn't say "/shortad-from-longform". Never for content videos (LFC, SFC, SFL): their Shorts come from /shorts. For editing an ad from raw shoot footage use /ad-edit.
 ---
 
+For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
+
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
 
 ## Edit slot first (Dan, 2026-10-21)
