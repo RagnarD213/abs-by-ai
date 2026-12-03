@@ -31,9 +31,12 @@ Only text Dan wrote, or Claude edits he accepted, goes in `examples/`. Never an 
 2. `examples/all-american-greens-vsl-draft-20261201.txt`: his stitched All American Greens draft (2026-12-01),
    picked passage by passage from three AI entries plus his own lines. Its section lengths show how long he lets a
    price, guarantee and FAQ run. It is not yet fact-checked.
-3. `.claude/skills/_shared/voice/passages-conversion.md`: his earlier sales letters and launch videos, verbatim
+3. `examples/all-american-greens-upsells-1-4-final-20261203.txt`: the four All American Greens upsell scripts
+   (prepaid packs, a stacking product, a second product, the app), final after his 2026-12-03 review. The model for
+   any upsell video: congratulate, name the gap, the reveal, the offer with its reason why, guarantee, two choices.
+4. `.claude/skills/_shared/voice/passages-conversion.md`: his earlier sales letters and launch videos, verbatim
    (the "AI Got Me Abs at 40" letter is the same audience).
-4. `.claude/skills/_shared/voice/sales.md`: notes on his sales voice.
+5. `.claude/skills/_shared/voice/sales.md`: notes on his sales voice.
 
 ## The method
 

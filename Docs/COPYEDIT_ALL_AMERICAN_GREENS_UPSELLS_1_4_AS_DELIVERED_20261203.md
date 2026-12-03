@@ -104,4 +104,20 @@ ported Great Again T line).
 
 ## Dan's rulings
 
-Pending.
+Read from the Doc on 2026-12-03 after Dan's review, by diffing the read taken after the last send against the read
+after his rulings, line by line and then word by word (11 changed passages, every one a pending card resolving to
+its suggested text; he made no changes of his own).
+
+Dan: "I reviewed the suggestions, log my rulings. Learn from this. Excellent job again. I think I accepted every
+suggestion." The Doc agrees with him this time.
+
+- **Direct edits: 31 of 31 stood.** None changed back (Pass A 11, Pass B 20).
+- **Tracked: 12 of 12 cards accepted as written (10 of 10 changes), 0 tweaked, 0 rejected.**
+- **By kind:** jargon to plain English 5 of 5 (the Upsell 1 detox line, "a bread meal", "overnight repair resets your
+  system", "sedentary", "low-intensity"; 13 of 13 with the two VSL passes); a line that said the wrong thing 2 of 2
+  (toxins in "busy schedules", an "FDA-registered batch"; 4 of 4 with the VSL second pass); his filmed Great Again T
+  line put back where the contest entry had drifted 1 of 1; a new run of fragments joined 1 of 1; a per-bottle price
+  tied to the bundle it is true for 1 of 1 (two linked cards).
+- Both linked pairs (the Upsell 1 detox line, the Upsell 3 price lines) were accepted together.
+
+Final text saved as `.claude/skills/dan-copywriting/examples/all-american-greens-upsells-1-4-final-20261203.txt`.
