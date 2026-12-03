@@ -37,7 +37,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-24:REVIEW:2026-12-03:Codex.** [L20 kitchens](http://127.0.0.1:11424/). M2.
 
-**RA-23:REVIEW:2026-12-03:Codex.** [Pool cast and presenter](http://127.0.0.1:10424/). Wood approved.
+**RA-23:REVIEW:2026-12-03:Codex.** [Revised man for the pool reveal](http://127.0.0.1:10424/#man-r2). Both women and the wood kitchen approved.
 
 **RO-40:REVIEW:2026-12-02:Codex:M2.** [Round 3](http://127.0.0.1:10242/). Revised opening and four list reveals checked. Waiting for Dan on the opening and the smiling, glasses-on meal frames before animation.
 
