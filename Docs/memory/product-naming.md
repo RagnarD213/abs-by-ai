@@ -8,6 +8,8 @@ Dan wants names he would choose before having to invent the winner himself. Use 
 - In December, Tall Glass Greens named how the drink is served. Old Glory Greens captured patriotism. Gridiron Greens captured an athlete but narrowed the sport to football. Dan’s All American Greens combines a familiar athletic distinction with American pride and says what the buyer is purchasing. It works with Apple Pie later. The name can carry that meaning independently of where ingredients are grown.
 - Gemini Neon actually listed All-American Greens but recommended Great Again Detox and left the winner outside its top three. Dan proposed the winning name himself. Generating the phrase somewhere in a long list did little for his decision. [Neon’s submission](../../Contest/greens-brand-20261201/gemini-4-neon-naming-round2.md) · [Decision](../../Contest/greens-brand-20261201/APPROVED.md)
 
+- On December 3, for the apple cider vinegar gummies (All American Greens Upsell 3), Claude gave 20 names and led with Gut Check Gummies, then Bloat Buster and Apple Cider Chews. Dan chose ACV Detox Gummies, his own name. It was not in the 20 (closest: Apple Detox Chews, ranked last). Dan gave no reason. Claude's read: it says the ingredient, the form, and the benefit the greens buyer already bought (detox), with no wordplay. [Outline](../ALL_AMERICAN_GREENS_UPSELL3_OUTLINE_20261203.md)
+
 ## Use on the next product
 
 1. Start with three lines from the product brief and existing customer language: who would buy it and how they see themselves, why they would buy it, and what the product is called in ordinary speech. Identify any important future flavor or variant. When the audience motive is genuinely unknown, ask about that motive instead of asking Dan for name ideas.
