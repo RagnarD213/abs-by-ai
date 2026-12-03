@@ -1,0 +1,42 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "draftReason": "The connected Ads account has no matching Great Again T Demand Gen campaign. The campaign account and daily budget are pending.",
+  "accountId": "3427170837",
+  "campaignId": null,
+  "proposedCampaignName": "[GAT] [DGEN] Sales Page | MU 40+ | US",
+  "conversionActionId": "7907328453",
+  "conversionActionName": "Great Again T Purchase",
+  "label": "RA-31 GAT S04 Stop Cooking With This",
+  "key": "ra31-gat-s04",
+  "businessName": "SixPackAbs.com",
+  "entryRoute": "https://40plus.sixpackabs.com/gat",
+  "canonicalDestination": "https://shop.sixpackabs.com/pages/great-again-t",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t?utm_source=google&utm_medium=video_ad&utm_campaign=gat-s04-cooking-oil&utm_content=9x16",
+  "videos": [
+    {
+      "youtubeId": "yaDjDlwcYlI",
+      "version": "Codex R1 9:16 (36.27s)",
+      "utm": "9x16"
+    }
+  ],
+  "copy": {
+    "headlines": [
+      "Butter Vs Extra Virgin Olive Oil",
+      "A Simple Cooking Oil Swap",
+      "Cooking With Extra Virgin Olive Oil",
+      "Great Again T Food Swaps",
+      "Watch The Free Food Swap Video"
+    ],
+    "longHeadlines": [
+      "Daniel Rose compares butter and extra virgin olive oil for cooking.",
+      "Watch Daniel Rose explain the study behind this cooking oil swap.",
+      "Watch a free presentation on food swaps with Daniel Rose."
+    ],
+    "descriptions": [
+      "See the everyday cooking swap Daniel Rose discusses in this video.",
+      "Watch Daniel Rose explain what an olive oil and argan oil study found.",
+      "Learn about the food swaps Daniel Rose covers in his free presentation."
+    ]
+  },
+  "thumbnail": "Dan-approved pointing revision. RA-31 | 9x16 | Pointing FINAL.jpg"
+}
