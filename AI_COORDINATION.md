@@ -35,7 +35,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**RA-24:REVIEW:2026-12-03:Codex:M2.** [L20 first minute](http://127.0.0.1:11524/).
+**RA-24:M2-QUEUED:2026-12-03:Codex.** Full cut authorized.
 
 **RA-23:REVIEW:2026-12-03:Codex.** [Blues-rock opening and wah-wah reveal](http://127.0.0.1:10424/#pool-opening). All picture frames approved for motion. Both music cues revised; change on first exit step at 10.90s.
 
