@@ -204,3 +204,11 @@ Receipt: `Docs/WV03_VSL_SETUP_RECEIPT_20261130.md`. No organic publishing.
 | RA-30 Less Of This Meat, More Of This Meat | Codex R1 | 9:16 | 0:41.31 | [Unlisted HD](https://youtu.be/vyCCjwZgyB4) | Dan approved the exact cut 12-02 | Round 4 X2 with glasses and final lettering and arrows. Installed and verified on YouTube. |
 
 Google Ads placement is pending a Great Again T Demand Gen campaign. Exclude from organic scheduling. [Setup receipt](RA30_GAT_S03_AD_SETUP_RECEIPT_20261202.md)
+
+## 2026-12-02 · RA-18 Great Again T L02
+
+| Ad | Version | Aspect | Length | YouTube | Thumbnail |
+|---|---|---|---|---|---|
+| 3 Foods Men Should Never Eat | Approved R13 | 16:9 | 2:48 | [Unlisted HD](https://youtu.be/NE8p4Um0BD4) | Approved tighter X4 crop, installed and verified |
+
+The English captions are serving and Studio confirms the AI disclosure. Paid placement awaits the Great Again T campaign account and daily budget. [Setup receipt](RA18_GAT_L02_AD_SETUP_RECEIPT_20261202.md)

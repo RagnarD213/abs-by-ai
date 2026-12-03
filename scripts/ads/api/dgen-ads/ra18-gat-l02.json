@@ -1,0 +1,44 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "draftReason": "No Great Again T acquisition campaign in the connected Ads account. Account and daily budget decision pending.",
+  "accountId": "3427170837",
+  "campaignId": null,
+  "proposedCampaignName": "[GAT] [DGEN] Sales Page | MU 40+ | US",
+  "conversionActionId": "7907328453",
+  "conversionActionName": "Great Again T Purchase",
+  "conversionPrimaryForGoalAtDraft": false,
+  "key": "ra18-gat-l02",
+  "businessName": "SixPackAbs.com",
+  "label": "RA-18 GAT L02 3 Foods Men Should Never Eat",
+  "entryRoute": "https://40plus.sixpackabs.com/gat",
+  "canonicalDestination": "https://shop.sixpackabs.com/pages/great-again-t",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t?utm_source=google&utm_medium=video_ad&utm_campaign=gat-l02-3-healthy-foods&utm_content=16x9-full",
+  "videos": [
+    {
+      "youtubeId": "NE8p4Um0BD4",
+      "version": "R13 approved 16:9",
+      "utm": "16x9-full"
+    }
+  ],
+  "copy": {
+    "headlines": [
+      "Rethink Everyday Foods",
+      "Protein Bars and Shakes",
+      "Compare Protein and Carbs",
+      "Food Choices After 40",
+      "Watch the Free Food Video"
+    ],
+    "longHeadlines": [
+      "Daniel Rose takes a closer look at protein bars, shakes and everyday food choices.",
+      "Compare higher-protein and higher-carb diets with Daniel Rose.",
+      "Watch the free presentation on the food choices Daniel Rose revisited after 40."
+    ],
+    "descriptions": [
+      "Start with protein bars and shakes, then see the diet studies Daniel Rose discusses.",
+      "Watch Daniel Rose explain the research behind his everyday food choices.",
+      "See the free presentation and explore the other food choices Daniel Rose covers."
+    ],
+    "callToAction": "Watch now"
+  },
+  "thumbnail": "RA-18 R13 - X4 tighter crop FINAL.jpg"
+}

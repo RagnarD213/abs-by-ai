@@ -920,3 +920,7 @@ Ad group `200913806626` "RA-09 Do You Think AI Is Changing The World", ENABLED, 
 ## 2026-12-02 · Great Again T L01 awaiting campaign placement
 
 [RA-17 landscape ad](https://youtu.be/Au-OZ0cgJrw) is uploaded Unlisted. Google Ads validated the proposed placement without creating a campaign or submitting the ad for policy review. Account and budget are pending for the separate Great Again T acquisition campaign. [Ad draft](../scripts/ads/api/dgen-ads/ra17-gat-l01.json)
+
+## 2026-12-02 · Great Again T L02 awaiting campaign placement
+
+[RA-18 landscape ad](https://youtu.be/NE8p4Um0BD4) is Unlisted with the approved tighter X4 thumbnail. Google Ads validated the proposed setup. The connected account has no Great Again T acquisition campaign. Campaign and daily budget are pending, and there is no L02 paid placement or spend. [Ad draft](../scripts/ads/api/dgen-ads/ra18-gat-l02.json) · [Setup receipt](RA18_GAT_L02_AD_SETUP_RECEIPT_20261202.md)
