@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens Upsell 3 (ACV Detox Gummies) copy contest: coordinator](handoff-20261203-aag-upsell-3-copy-contest-coordinator.md), 2026-12-03. **OPEN: fire only after Dan approves the outline. Dan starts a new Claude Code chat, Opus 5.5 High.** Two-writer blind contest (Fable subagent and Neon) from the 12-section outline modeled on the Electro Creatine upsell. Contest folder, shared brief and entry checker already built.
+- [All American Greens Upsell 3 (ACV Detox Gummies) copy contest: Neon entry](handoff-20261203-aag-upsell-3-copy-contest-neon.md), 2026-12-03. **OPEN: fire only after Dan approves the outline. Dan starts Gemini 4 Neon High in Antigravity.** Writes `entries/neon.json` blind from the shared brief and stops.
 - [All American Greens Upsell 2 (Eternal Burn AM + PM) copy contest: coordinator](handoff-20261203-aag-upsell-2-copy-contest-coordinator.md), 2026-12-03. **EXECUTED 2026-12-03:** Fable 5, Neon 3, 4 identical ties; stitched Doc `1r54cm_DVss7ShSkcvbUA1PwREVNB3YJZHxoOhO0KQ8k`. Two-writer blind contest from the approved 12-section outline. Opus calls a Fable subagent (High) for one entry, checks both, builds the blind review page, stitches Dan's picks into one Google Doc and reveals who wrote what. Contest folder and shared brief already built.
 - [All American Greens Upsell 2 (Eternal Burn AM + PM) copy contest: Neon entry](handoff-20261203-aag-upsell-2-copy-contest-neon.md), 2026-12-03. **EXECUTED 2026-12-03:** entry delivered. Writes `entries/neon.json` blind from the shared brief and stops. Pairs with the coordinator handoff above.
 

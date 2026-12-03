@@ -6,7 +6,7 @@
 
 **Name:** ACV Detox Gummies (Dan, 2026-12-03).
 
-**Offer on the page (proposed, not yet confirmed by Dan):** one bottle $39, three bottles $89, six bottles $149. Regular price $49 a bottle. Six bottles is about $25 each, 83 cents a day.
+**Offer on the page (Claude's default; Dan was asked and has not objected or confirmed):** one bottle $39, three bottles $89, six bottles $149. Regular price $49 a bottle. Six bottles is about $25 each, 83 cents a day.
 
 ## The product (from the label on Dan's bottle and Rocktomic's page, SKU ROC930)
 
@@ -125,7 +125,10 @@
 - The Hippocrates line (widely repeated; check a source before it goes on screen).
 
 ## Length
-Within about 10% of Great Again T Upsell 3. No new sections.
+Within about 10% of Great Again T Upsell 3 (about 1,450 spoken words, so 1,300 to 1,600). No new sections.
+
+## Contest (ready, not started)
+Folder `Contest/copy-contest-aag-upsell-3-20261203/`. Handoffs: `Handoffs/handoff-20261203-aag-upsell-3-copy-contest-coordinator.md` and `Handoffs/handoff-20261203-aag-upsell-3-copy-contest-neon.md`. Fire both only after Dan approves this outline.
 
 ## Sources
 - Ostman et al., 2005, European Journal of Clinical Nutrition (12 healthy adults; vinegar with a bread meal lowered blood sugar and insulin and raised fullness, dose by dose): https://pubmed.ncbi.nlm.nih.gov/16015276/
