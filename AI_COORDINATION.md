@@ -39,7 +39,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-23:REVIEW:2026-12-03:Codex.** [Smoothed reveal transition](http://127.0.0.1:10424/#pool-opening). Frames and both music cues approved. Transition only revised at exit.
 
-**RO-40:REVIEW:2026-12-03:Codex:M2.** [Round 5](http://127.0.0.1:10245/). Checked smile and single bite at 0:43–0:47. Dan reviews this motion before the full render.
+**RO-40:QUEUED:2026-12-03:Codex:M2.** Dan approved the [R5 opening](http://127.0.0.1:10245/). Both Macs acknowledged the full-film round in the named M2 queue, chat-RO-40-R6.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 **RA-23:REVIEW:2026-12-03:Codex.** [Smoothed reveal transition](http://127.0.0.1:10424/#pool-opening). Frames and both music cues approved. Transition only revised at exit.
