@@ -37,7 +37,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-24:M2-DELIVERED:2026-12-03:Codex.** Full 3:21 cut delivered for Dan’s review. [Review](http://127.0.0.1:11624/)
 
-**RA-23:ACTIVE:2026-12-03:Codex.** Pool animation and continuing the edit authorized. Frames and final music transition approved. M2 capacity wait armed; signed-in Flow available.
+**RA-23:REVIEW:2026-12-03:Codex.** [Pool comparison A/B](http://127.0.0.1:10424/pool-compare-r2/index.html). Four animated shots and eight proposed frame pairs. Wood quiz passage checked. Remaining filmed footage is in production.
 
 **RO-40:QUEUED:2026-12-03:Codex:M2.** Dan approved the [R5 opening](http://127.0.0.1:10245/). Both Macs acknowledged the full-film round in the named M2 queue, chat-RO-40-R6.
 
