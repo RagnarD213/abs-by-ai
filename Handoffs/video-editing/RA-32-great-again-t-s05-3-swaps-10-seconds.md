@@ -2,7 +2,19 @@ AD (Great Again T short ad). Task name: `GAT S05 AD R1`.
 
 # RA-32: Great Again T S05: 3 Swaps, 10 Seconds
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**December 3, Codex. [Opening review](http://127.0.0.1:10435/).** The M2 rendered and checked the 5.47-second white and wood kitchen comparison from the fourth C1906 opening take. Both versions share the same framing, captions, food reveal timing and encoded narration. Whole eggs appear on the leftward point and egg whites on the rightward point. Recommend the wood kitchen for clearer contrast around the egg graphics. Matched colour and Full voice are the starting picks.
+
+The sample was benchmarked against the approved S01 master and cleared by an independent reviewer. The keyed edges are steadier than the camera picture, and the largest transparency readings come from the portions of the glasses that extend past the face. Both sample copies are 1080×1920. The M6 review page passed silent playback and seeking checks, with every player paused and ready for sound on Play. The samples and checks are in `/Volumes/Extreme/_edit_work/RA-32/r1`.
+
+**Approved by Dan, December 3.** “Wood. Keep the matched color and full voice, and go ahead with the rest of the ad on the M2.” Carry these choices into the 9:16 full-ad review. The rest of the edit stays on the M2.
+
+The opening transcript and source frames confirm the remaining food cues. Butter and chicken breast appear on the left, and olive oil and steak on the right. The frame and word cues are in `r1/hook-cues.json` on the M2. Body dialogue alignment is staged for the next available M2 edit slot.
+
+**M2 restart, December 3.** At 1:28 p.m. Central the earlier runner acquired a slot and released it after the Extreme drive failed the space check. Reclaimed 5.21 GB of opening-key intermediates, verified every archived file, and reserved 5 GB for bounded picture batches. The opening preview and approval remain in place. The archive receipt is `r1/key/archive-20261203.json`. The M2 admitted RA-32 and accepted the dialogue alignment, wood-kitchen hook continuation, and food graphics jobs into the render queue.
+
+The M2 assembled the first full export at 3:44 p.m. Central. The editor resumed quality checks at 5:06 p.m. After the checks flagged early captions and exposed picture edits, the M2 retimed the captions, widened the air quotes and close, and used food and study cutaways. Two pauses are shorter and every spoken line remains in the cut.
+
+**Full ad delivered for review, December 3.** [Watch the 53.72-second cut](http://127.0.0.1:10440/). The 1080 × 1920 master uses the approved wood kitchen, Matched color and Full voice. The published review page includes the 540p copy, full captions and the voice comparison. The exact master passed the delivery and audio checks. An independent reviewer judged all 14 edit boundaries and 31 watch images with no open defects. The review page was checked silently on the M6 and is sound-ready on Play. Dan's full-film approval is pending.
 
 ## Read first
 
@@ -26,6 +38,10 @@ Orientation: **portrait (stored 3840x2160 with rotation -90; decode to 2160x3840
 - Pick the best take of every line across all takes listed above. Watch the whole range; hook restarts and retakes are common on these rolls.
 - Graphics follow the Soft Blue Light HyperFrames standard. AI clip frames, if any, go to Dan as START and END pairs first.
 - First review before any full render, per `.claude/skills/_shared/PRE-RENDER-APPROVAL.md`.
+
+For the proof section, the existing egg and olive-oil campaign cards have directly relevant study results. Bagheri compared whole eggs with whites during 12 weeks of resistance training in 30 trained young men. Derouiche reported a 17.4% increase in testosterone in the olive-oil group after three weeks. [Egg study](https://pubmed.ncbi.nlm.nih.gov/33306586/) · [Olive-oil study](https://pubmed.ncbi.nlm.nih.gov/23472458/).
+
+The 73% figure comes from 20 weeks of zinc restriction in four men. Use that result under the spoken mineral line. Use the chicken and steak art to illustrate the swap. [Zinc study](https://pubmed.ncbi.nlm.nih.gov/8875519/).
 
 ## Deliver
 
