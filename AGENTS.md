@@ -1,3 +1,16 @@
+## Contest task names in the sidebar (Dan, 2026-12-03)
+
+Standing rule for Antigravity, Claude and Codex. Whenever a task or handoff explicitly says it is a **contest of any kind** (funnel design contest, copywriting contest, label design contest, packaging/branding/page design contest, VSL copy contest, etc.), name the sidebar conversation `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS: a brief 2 to 4 word recognizable description of the contest followed by ` - ` and the short model name being used (for example: `FUNNEL DESIGN - OPUS`, `FUNNEL DESIGN - NEON`, `FUNNEL DESIGN - CARBON`, `LABEL DESIGN - CARBON`, `VSL COPY - NEON`). Keep the description short so both the contest and model stay visible in the sidebar.
+
+- **Contests only:** Apply this format ONLY to explicit contests. Do not use it for regular non-contest tasks; keep existing naming conventions for video edits/setups (`<Title> <LFC|SFC|SFL|AD> R<n>` / `Setup`), editor revisions (`<Editor> revisions`), prioritization (`PRIORITIES - MON D YYYY`), and normal tasks.
+- **Rename immediately at task start:** In Antigravity, call `ConversationService/UpdateConversation` (see the `conversations` skill) to set `annotations.title` on `$ANTIGRAVITY_CONVERSATION_ID`. In Claude, call `set_session_title("self", ...)`. In Codex, rename the thread if supported. For a separate coordinator chat, use `<BRIEF DESCRIPTION> - COORDINATOR`.
+- **Include in every contest handoff:** Every contest handoff and ready-to-paste starter prompt (`/design-contest`, `/copy-contest`, and any other contest handoff) must explicitly state the exact title to set (e.g. `Name this chat "FUNNEL DESIGN - NEON".`).
+- **Keep blind reviews blind:** This title is only for Dan's local sidebar so he can tell parallel model chats apart; never leak model names into blind review pages, filenames, URLs, metadata, or blind summaries. Memory: `contest-task-sidebar-naming`.
+
+## Sales-video editing priorities
+
+For sales-video work, follow the [direct-response editing rule](.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
+
 ## Past-channel credibility
 
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
@@ -93,6 +106,8 @@ Standing rule for Claude, Codex and Antigravity. Whenever any video edit, cut or
 ## Never start a handoff yourself (Dan, 2026-11-29)
 
 Dan: "Never start handoffs yourself by default going forward." "Only if I authorize." Write the handoff, give the ready-to-paste starter prompt and recommended model, and wait. Start it only when Dan says to, or asked for it in the same request. This covers new sessions, background CLI launches, scheduled auto-starts and automatic fresh-task video rounds, and overrides older auto-start wording. Continuing your own task in the same chat is not a handoff. Memory: `never-start-handoffs-yourself`.
+
+**Codex edit queue exception (Dan, 2026-12-03):** When an explicitly requested Codex video edit is waiting for an edit slot, Dan authorizes the existing edit queue to open a separate Codex session for that job. Register the requested round without asking again, respect any Mac Dan names, and verify that the queue accepted it. This permission applies to video edits waiting for capacity. The standing rule above still applies to other handoffs.
 
 ## A video made private comes off sixpackabs.com the same day (Dan, 2026-11-18)
 

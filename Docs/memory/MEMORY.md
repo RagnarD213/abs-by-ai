@@ -26,6 +26,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Personal facts](dan-personal-facts-for-scripts.md): glycine, Oura
 - [Never start handoffs yourself](never-start-handoffs-yourself.md): 11-29: write it, give the starter prompt, wait for Dan's word to start
 - [Gmail single line breaks](gmail-single-line-breaks-no-double-spacing.md): 11-29: no double blank lines or spaced list/detail lines in Gmail; visually check compose screenshot before Send
+- [Contest task names](contest-task-sidebar-naming.md): 12-03: contests only (funnel/label/copy/etc.) rename sidebar chat to `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS (e.g. `FUNNEL DESIGN - NEON`); include in every contest handoff starter prompt
 ## Machine, repo and models
 - [Work drive order](work-drive-order.md): 11-06: internal first, then Extreme, Seagate last; Seagate corrupts copies, checksum always
 - [Auto push](auto-commit-push.md): safe-push.sh only, no rebase
