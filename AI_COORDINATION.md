@@ -35,7 +35,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**RA-24:ACTIVE:2026-12-03:Codex:M2:wood-approved.**
+**RA-24:REVIEW:2026-12-03:Codex:M2.** [L20 first minute](http://127.0.0.1:11524/).
 
 **RA-23:REVIEW:2026-12-03:Codex.** [Pool opening frame pairs and dialogue cut](http://127.0.0.1:10424/#pool-opening). Cast and wood approved. Timed 17s boards and 97.69s C1911 dialogue checked. Awaiting motion approval.
 
