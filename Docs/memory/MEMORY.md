@@ -141,6 +141,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Notify when video ready for review](notify-when-video-ready-for-review.md): 11-29: always notify Dan in chat + M6 desktop alert (`notify_review.py`, auto-fired by `queue.py` and `editcap.py`) whenever a video is ready for review
 - [Benchmark vs Claude/Codex before review](benchmark-against-claude-codex-before-review.md): 11-29: benchmark every video (colour, voice, B-roll, framing, graphics) against approved Claude/Codex masters and fix any gap before showing Dan
 - [Claude schedules stopped](claude-scheduled-tasks-stopped.md): 11-29: all moved to Gemini/Antigravity; queue top-up and other routines don't run in Claude; don't recreate
+- [All American Greens Upsell 2 contest lessons](aag-upsell-2-copy-contest-lessons.md): 12-03: Fable 5, Neon 3, 4 identical ties; concrete proof specifics and model beat shape beat restating; near-finished outlines make entries identical, so lock ported text and contest open beats
 - [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert
 - [Exercise demo length](exercise-demo-length-15s.md): 11-15: every demo targets 15 s, minimum 10 s; 1-2 reps too brief, add cues like rep pace

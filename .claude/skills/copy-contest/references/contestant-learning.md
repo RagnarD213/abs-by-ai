@@ -60,3 +60,15 @@ Two-writer blind section-by-section contest across 11 sections modeling Great Ag
   3. State concrete dollar anchors on every price-multiplier claim (`sec-11`: "nearly TRIPLE the price at $97 a tub" beat "nearly TRIPLE the price" without the dollar number).
   4. Keep parallel lists cleanly separated from the closing payoff sentence (`sec-09`).
 - **Blind review UI standard (Dan, 2026-12-02):** White text on a black/dark background, inline word-diff highlights (toggleable), a blind "What's Different (what to look for)" box under every section, identical/nearly identical badges, a "No preference" button, and zero writer labels in progress steps or chat before picks are submitted.
+
+---
+
+## December 3, 2026: All American Greens Upsell 2 (Eternal Burn AM + PM) - Blind Fable vs. Neon
+
+Two-writer blind contest, 12 sections, porting Great Again T Upsell 2 to the greens funnel. Stitched Doc: `1r54cm_DVss7ShSkcvbUA1PwREVNB3YJZHxoOhO0KQ8k` (2,150 spoken words). Full per-section feedback: `Contest/copy-contest-aag-upsell-2-20261203/FEEDBACK-r1.md` (local).
+
+- **Score:** Fable **5** (`sec-02`, `sec-03`, `sec-06`, `sec-08`, `sec-09`), Neon **3** (`sec-10`, `sec-11`, `sec-12`), **4 word-for-word ties** (`sec-01`, `04`, `05`, `07`). Final words: Fable 45%, Neon 30%, identical 25%. `sec-03` = Fable plus Neon's sentence "You'll still get good results with All American Greens alone..." (Dan's mix, inserted by the coordinator).
+- **What won for Fable:** concrete specifics in proof beats (named source "the CDC found in...", named object "lining of a soup can", a spoken line explaining each study card); diagnosis-then-payoff shape copied from the model at the same spot (`sec-08`); showing why people notice instead of listing who (`sec-09`); separate stresses on the big payoff line ("Leaner. Sharper. Years younger.").
+- **What won for Neon:** naming the actual enemy ("old toxins" over "old junk"); offer copy closest to the model with no filler lead-ins ("And the routine couldn't be simpler." lost); the close spoken as sentences to "you" instead of the outline's fragment list.
+- **Rule of thumb from both:** use a punchy list for results the viewer wants (`sec-02`), spoken "you" sentences for pain in the close (`sec-12`). Put the "good results alone, far more together" reassurance where the copy hits the first product hardest.
+- **Process finding:** 9 of 12 sections were 93% to 100% alike because the outline was already near-finished copy and the brief locked product sections word for word. Only the newly written beats (`sec-03`, `08`, `09`) gave Dan a real choice. See the advice in the Dec 3 coordinator report before the next contest.
