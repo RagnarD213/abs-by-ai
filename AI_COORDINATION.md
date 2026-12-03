@@ -37,12 +37,12 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-24:M2-RENDERING:2026-12-03:Codex.** Full cut rendering with revised prospect shots.
 
-**RA-23:REVIEW:2026-12-03:Codex.** [Smoothed reveal transition](http://127.0.0.1:10424/#pool-opening). Frames and both music cues approved. Transition only revised at exit.
+**RA-23:ACTIVE:2026-12-03:Codex.** Pool animation and continuing the edit authorized. Frames and final music transition approved. M2 capacity wait armed; signed-in Flow available.
 
 **RO-40:QUEUED:2026-12-03:Codex:M2.** Dan approved the [R5 opening](http://127.0.0.1:10245/). Both Macs acknowledged the full-film round in the named M2 queue, chat-RO-40-R6.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
-**RA-23:REVIEW:2026-12-03:Codex.** [Smoothed reveal transition](http://127.0.0.1:10424/#pool-opening). Frames and both music cues approved. Transition only revised at exit.
+**RA-23:ACTIVE:2026-12-03:Codex.** Pool animation and continuing the edit authorized. Frames and final music transition approved. M2 capacity wait armed; signed-in Flow available.
 
 **RA-28:ADS-DRAFT:2026-12-02:Antigravity.** YT `7KqdFwVJLtI`+X2 done; needs GAT campaign call. `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`.
 
