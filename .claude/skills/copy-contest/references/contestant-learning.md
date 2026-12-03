@@ -72,3 +72,15 @@ Two-writer blind contest, 12 sections, porting Great Again T Upsell 2 to the gre
 - **What won for Neon:** naming the actual enemy ("old toxins" over "old junk"); offer copy closest to the model with no filler lead-ins ("And the routine couldn't be simpler." lost); the close spoken as sentences to "you" instead of the outline's fragment list.
 - **Rule of thumb from both:** use a punchy list for results the viewer wants (`sec-02`), spoken "you" sentences for pain in the close (`sec-12`). Put the "good results alone, far more together" reassurance where the copy hits the first product hardest.
 - **Process finding:** 9 of 12 sections were 93% to 100% alike because the outline was already near-finished copy and the brief locked product sections word for word. Only the newly written beats (`sec-03`, `08`, `09`) gave Dan a real choice. See the advice in the Dec 3 coordinator report before the next contest.
+
+---
+
+## December 3, 2026: All American Greens Upsell 3 (ACV Detox Gummies) - Blind Fable (V Shred style) vs. Neon (TestoGreens style)
+
+First contest with assigned styles. 12 sections modeled on Great Again T Upsell 3 (Electro Creatine). Stitched Doc: `1mZMPFwzT72h47HfBItd5qj4PFfTKgw35G5WMmKpsLQg` (1,586 spoken words). Per-section feedback: `Contest/copy-contest-aag-upsell-3-20261203/FEEDBACK-r1.md` (local).
+
+- **Score (all 12 decided by Dan, no ties):** Fable / V Shred **6** (`sec-02`, `03`, `04`, `06` in Round 2, `10`, `11`), Neon / TestoGreens **6** (`sec-01`, `05`, `07`, `08`, `09`, `12`). Final words: Fable 58%, Neon 42%. Dan gave no reasons; the points below are the coordinator's reading.
+- **What won for Fable / V Shred:** the mechanism and proof stretch. Benefit before the study ("For starters, it fills you up. Here's how I know."), study results as short separate lines, the model's strongest claim shape kept in the tease, doubt handled in Dan's voice ("sounds like a folk remedy... Then I read the actual studies"), and one added value line in the offer ("about half price").
+- **What won for Neon / TestoGreens:** the open and the product-to-close stretch. Empathy framing ("you've been led to believe... is just normal"), a one-sentence reveal, a payoff on a product fact ("what's on the label is what's in the bottle"), the routine explained, and a close with the VSL's Corvette callback plus a price reason to stock up.
+- **Round 2 (`sec-06`), a brief error:** the brief had Dan drinking liquid vinegar and not taking the gummies. Dan: "Why would they buy the gummies if I'm not even taking the gummies myself?" He has taken apple cider vinegar gummies for years. **Before any contest, confirm Dan's own-use story for the product form being sold; never brief a story where he uses the alternative.**
+- **Process finding:** assigned styles plus one rule ("unquoted outline bullets are jobs, write them fresh") made 11 of 12 sections clearly different (46% to 70% alike), against 9 of 12 near-identical on Upsell 2, even though the brief was the old near-finished-copy format. Only the word-for-word offer section was near-identical (96%). Next contest swaps the pairing: Fable TestoGreens, Neon V Shred.

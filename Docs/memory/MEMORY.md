@@ -143,6 +143,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Claude schedules stopped](claude-scheduled-tasks-stopped.md): 11-29: all moved to Gemini/Antigravity; queue top-up and other routines don't run in Claude; don't recreate
 - [All American Greens Upsell 2 contest lessons](aag-upsell-2-copy-contest-lessons.md): 12-03: Fable 5, Neon 3, 4 identical ties; concrete proof specifics and model beat shape beat restating; near-finished outlines make entries identical, so lock ported text and contest open beats
 - [Copy contest: two styles process](copy-contest-two-styles-process.md): 12-03 approved: job-style outlines, locked text out, two models in two winner styles swapped each contest, block picks, join check
+- [All American Greens Upsell 3 contest lessons](aag-upsell-3-copy-contest-lessons.md): 12-03: Fable/V Shred 6, Neon/TestoGreens 6; styles made 11 of 12 sections clearly different; never brief a story where Dan uses the rival form instead of the product
 - [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert
 - [Exercise demo length](exercise-demo-length-15s.md): 11-15: every demo targets 15 s, minimum 10 s; 1-2 reps too brief, add cues like rep pace
