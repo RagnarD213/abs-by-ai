@@ -35,30 +35,32 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**RA-23:WAIT:2026-12-02:Codex.** Wood approved. Presenter queued; Flow awaits manual clearance.
+
 **RA-28:ADS-DRAFT:2026-12-02:Antigravity.** YT `7KqdFwVJLtI`+X2 done; needs GAT campaign call. `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`.
 
 **RO-39:QUEUED:2026-12-02:Antigravity.** YT Dec 18 9AM (`7919637`); socials Dec 19 noon (`7919631`/`7919634`/`7919635`); R2 X1; `SL-39` ready. `Docs/RO39_SETUP_RECEIPT_20261202.md`.
 
-**[DS48-SETUP:REVIEW:2026-12-02:Codex](http://127.0.0.1:10249/).**
+**DS48:HOLD:2026-12-02:Codex.** X2; Feb17-9AM-Central waiting-list plan; `Docs/DS48_SETUP_RECEIPT_20261202.md`.
 
-**RA-22:EDITING:2026-12-02:Codex:M2.** Wood/table locked; varied packaging and opening/look/voice review.
+**RA-22:REVIEW:2026-12-02:Codex:M2.** [R4 graphics recut](http://127.0.0.1:10222/round4/). Nine narrated1080p previews checked, fresh independent inspection and sound-ready handoff complete. Awaiting graphics direction and oil17/70; fullad not rendered. Locked choices preserved.
 
-**[RA-29:SETUP:2026-12-02:Antigravity:M6](http://127.0.0.1:10134/).** R2 backup verified; 5 R2 thumbnails awaiting pick.
+**[RA-29:SETUP:2026-12-02:Antigravity:M6](http://127.0.0.1:10201/).** R2 backup verified; X2 revised awaiting final OK.
 
-**RA-21:REVIEW:2026-12-02:Codex.** GAT L05. Wood locked. [Opening, colour, framing and voice for Dan](http://127.0.0.1:10321/).
+**RA-21:REVIEW:2026-12-02:Codex.** GAT L05. Wood, breakfast cards, House colour, original framing and House bass locked. [Four narrated excerpts](http://127.0.0.1:10521/), starting with the potato reveal and invitation. Awaiting Dan.
 
-**RO-40:REVIEW:2026-12-02:Codex:M2.** [First review](http://127.0.0.1:10240/). Opening and 24 narrated previews checked. Awaiting Dan’s picture, voice and edit choices before the full render.
+**RO-40:REVIEW:2026-12-02:Codex:M2.** [Round 3](http://127.0.0.1:10242/). Revised opening and four list reveals checked. Waiting for Dan on the opening and the smiling, glasses-on meal frames before animation.
 
 
-**[DS-46:REVIEW:2026-12-02:Codex:M2](http://127.0.0.1:10150/).**
+**[DS-46:REVIEW:2026-12-02:Codex:M2](http://127.0.0.1:10150/?round=4).** R4 crunch source.
 
-**[SL-29:REVIEW:2026-12-01:Antigravity:M2](http://127.0.0.1:9829/).** Celebrity Ozempic SFL R1 (A, B, C) delivered; awaiting Dan's review.
+**[SL-29:REVIEW:2026-12-02:Antigravity:M2](http://127.0.0.1:9832/).** Celebrity Ozempic SFL R2 (A, B, C) delivered: vertical intro crops + Amy upward reaction test; awaiting Dan's review.
 
 **[SL-23:REVIEW:2026-12-01:Antigravity:M6](http://127.0.0.1:9820/).**
 
 **[DS-45:REVIEW:2026-12-01:Antigravity:M2](http://127.0.0.1:9987/).** R1 scripted (54.9 s) + off-the-cuff (73.4 s) delivered, SHIP-verified; pick pending.
 
-**RA-30:EDITING:2026-12-02:Codex:M2.** Dan approved all graphics. The house key and approved body animations for the full 9:16 cut are rendering.
+**[RA-30:SETUP:2026-12-02:Codex:M6](https://youtu.be/vyCCjwZgyB4).** Exact cut unlisted in HD with the revised X2 thumbnail verified. Google Ads draft awaits a Great Again T campaign.
 
 **DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Feb6 9AM CT (all4, X5, uploaded). `Docs/DS29_SETUP_RECEIPT_20261130.md`.
 
@@ -68,7 +70,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **SL-36:QUEUED:2026-12-02:Antigravity.** S1 Feb2 (X7), S2 Feb4 (X3), S3 Feb9 (R2 X6: 7875265/7919214/7919219/7919222) 9AM CT all verified (189/200; Edit Queue uploaded). `Docs/SL36_SETUP_RECEIPT_20261130.md`.
 
-**DS-50/106/51:SETUP:2026-12-02:Antigravity.** DS-51 (Feb11, X5) & DS-50 (Feb13, Y5) scheduled/uploaded. DS-106 (X7) held on audio (:9814) + background ideas. `Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md`.
+**DS-50/106/51:SETUP:2026-12-02:Antigravity.** DS-51/DS-50 queued. DS-106 cut/audio/X7 approved; bg previews: http://127.0.0.1:9989/. `Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md`.
 
 **DS-32:HOLD:2026-11-30:Codex.** AI Job R2 as-is with X1. Shared waitlist Feb 6, 9 AM CT. Next: existing release routine. `Docs/DS32_SETUP_RECEIPT_20261130.md`.
 
@@ -77,7 +79,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **GAT-funnel:LIVE-NOT-LAUNCHED:2026-11-18:Claude.** Round 8 live. Next: Grokbot test orders; one-page checkout handoff in README. `Docs/GAT_SALES_PAGE_BUILD_RECEIPT_20261117.md`.
 
 
-**CLIPLIB-V2:ACTIVE:2026-12-02:Codex.** Exclusive Flow on M6; second break until19:18:03UTC. Ten paced calls: nine originals archived, one policy refusal without output.47 provider files total;466/5,000 conservatively counted, reserved0.07/23 full motion versions quality-passed;28 corrective twins prepared, estimated22 more credits. Original Flow tab disappeared; same project recovered in947 with no generation/charge. Normal M6 queue, JointVigor priority, M2 credit/source masters. Final motion approval and keeper filing remain. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
+**CLIPLIB-V2:WAIT:2026-12-02:Codex.** Cooldown completed and M6slot obtained20:23:04UTC; fresh own Flow state then exposed reCAPTCHA-service connection error. No challenge visible, no Retry clicked. Manual reload/verification and browser return required; one retry still unused.476/5000 counted,reserved0; no new output.47providerfiles/all9newreview outcomes archived,3newfullqualityPASSs. M6slot released, Joint Vigor priority unchanged. Final motion approval/keeperIDs pending. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
 
 **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
