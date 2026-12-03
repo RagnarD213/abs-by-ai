@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-02T12:31:43.971Z",
-  "day": "2026-12-01",
+  "generatedAt": "2026-12-03T12:31:43.491Z",
+  "day": "2026-12-02",
   "window": {
-    "from": "2026-11-24",
-    "to": "2026-12-01",
+    "from": "2026-11-25",
+    "to": "2026-12-02",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 79.6,
-    "spend7dMean": 137.08,
+    "spendYesterday": 67.85,
+    "spend7dMean": 117.3,
     "deltaPct": -0.42,
     "platformsLive": [
       "meta",
@@ -53,7 +53,7 @@
       "scope": "campaign",
       "kind": "zero_results",
       "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $27.14 for zero conversions",
+      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $23.54 for zero conversions",
       "detail": "Across the last 8 days.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
     },
@@ -64,18 +64,8 @@
       "kind": "spend_stopped",
       "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
       "headline": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA stopped spending",
-      "detail": "$0.00 yesterday against a 7-day average of $48.32/day — status reads PAUSED.",
+      "detail": "$0.00 yesterday against a 7-day average of $26.71/day — status reads PAUSED.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155"
-    },
-    {
-      "severity": "medium",
-      "platform": "google",
-      "scope": "campaign",
-      "kind": "cpa_degraded",
-      "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-      "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.32",
-      "detail": "Its own 7-day average is $1.85 (+188%).",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
     }
   ],
   "winners": [],
@@ -149,110 +139,110 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 79.6,
-      "spend7dMean": 137.08,
+      "spend": 67.85,
+      "spend7dMean": 117.3,
       "deltaPct": -0.42,
       "yesterday": {
-        "from": "2026-12-01",
-        "to": "2026-12-01",
-        "spend": 79.6,
-        "clicks": 455,
-        "conversions": 306,
-        "estSubscribers": 156.12,
+        "from": "2026-12-02",
+        "to": "2026-12-02",
+        "spend": 67.85,
+        "clicks": 370,
+        "conversions": 260,
+        "estSubscribers": 132.65,
         "estCostPerSubscriber": 0.51
       },
       "last7d": {
-        "from": "2026-11-25",
-        "to": "2026-12-01",
-        "spend": 660.87,
-        "clicks": 2812,
-        "conversions": 2099,
-        "estSubscribers": 1070.92,
-        "estCostPerSubscriber": 0.62
+        "from": "2026-11-26",
+        "to": "2026-12-02",
+        "spend": 612.21,
+        "clicks": 2770,
+        "conversions": 2080,
+        "estSubscribers": 1061.22,
+        "estCostPerSubscriber": 0.58
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
       "campaigns": [
-        {
-          "id": "24422704023",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 29.64,
-          "results": 43,
-          "impressions": 5012,
-          "clicks": 55,
-          "costPerResult": 0.69,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 29.9,
-            "totalSpend": 209.33,
-            "clicks": 344,
-            "results": 269,
-            "costPerResult": 0.78
-          },
-          "yesterday": {
-            "from": "2026-12-01",
-            "to": "2026-12-01",
-            "spend": 29.64,
-            "clicks": 55,
-            "conversions": 43,
-            "estSubscribers": 21.94,
-            "estCostPerSubscriber": 1.35
-          },
-          "last7d": {
-            "from": "2026-11-25",
-            "to": "2026-12-01",
-            "spend": 217.6,
-            "clicks": 355,
-            "conversions": 279,
-            "estSubscribers": 142.35,
-            "estCostPerSubscriber": 1.53
-          },
-          "estSubscribers": 142.35,
-          "estCostPerSubscriber": 1.53,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
         {
           "id": "24163535721",
           "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 29.43,
-          "results": 86,
-          "impressions": 13447,
-          "clicks": 111,
-          "costPerResult": 0.34,
+          "spend": 24.68,
+          "results": 45,
+          "impressions": 13201,
+          "clicks": 64,
+          "costPerResult": 0.55,
           "baseline": {
             "days": 7,
-            "meanSpend": 34.11,
-            "totalSpend": 238.8,
-            "clicks": 548,
-            "results": 409,
-            "costPerResult": 0.58
+            "meanSpend": 34.62,
+            "totalSpend": 242.34,
+            "clicks": 598,
+            "results": 443,
+            "costPerResult": 0.55
           },
           "yesterday": {
-            "from": "2026-12-01",
-            "to": "2026-12-01",
-            "spend": 29.43,
-            "clicks": 111,
-            "conversions": 86,
-            "estSubscribers": 43.88,
-            "estCostPerSubscriber": 0.67
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 24.68,
+            "clicks": 64,
+            "conversions": 45,
+            "estSubscribers": 22.96,
+            "estCostPerSubscriber": 1.08
           },
           "last7d": {
-            "from": "2026-11-25",
-            "to": "2026-12-01",
-            "spend": 242.34,
-            "clicks": 598,
-            "conversions": 443,
-            "estSubscribers": 226.02,
-            "estCostPerSubscriber": 1.07
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 237.31,
+            "clicks": 597,
+            "conversions": 439,
+            "estSubscribers": 223.98,
+            "estCostPerSubscriber": 1.06
           },
-          "estSubscribers": 226.02,
-          "estCostPerSubscriber": 1.07,
+          "estSubscribers": 223.98,
+          "estCostPerSubscriber": 1.06,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24422704023",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
+          "spend": 24.15,
+          "results": 48,
+          "impressions": 4130,
+          "clicks": 68,
+          "costPerResult": 0.5,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 31.08,
+            "totalSpend": 217.58,
+            "clicks": 354,
+            "results": 279,
+            "costPerResult": 0.78
+          },
+          "yesterday": {
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 24.15,
+            "clicks": 68,
+            "conversions": 48,
+            "estSubscribers": 24.49,
+            "estCostPerSubscriber": 0.99
+          },
+          "last7d": {
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 211.43,
+            "clicks": 385,
+            "conversions": 294,
+            "estSubscribers": 150,
+            "estCostPerSubscriber": 1.41
+          },
+          "estSubscribers": 150,
+          "estCostPerSubscriber": 1.41,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -261,39 +251,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
-          "spend": 8,
-          "results": 5,
-          "impressions": 495,
-          "clicks": 6,
-          "costPerResult": 1.6,
+          "spend": 5.69,
+          "results": 0,
+          "impressions": 397,
+          "clicks": 4,
+          "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.99,
-            "totalSpend": 41.96,
-            "clicks": 47,
-            "results": 18,
-            "costPerResult": 2.33
+            "meanSpend": 6.43,
+            "totalSpend": 45.02,
+            "clicks": 39,
+            "results": 21,
+            "costPerResult": 2.14
           },
           "yesterday": {
-            "from": "2026-12-01",
-            "to": "2026-12-01",
-            "spend": 8,
-            "clicks": 6,
-            "conversions": 5,
-            "estSubscribers": 2.55,
-            "estCostPerSubscriber": 3.14
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 5.69,
+            "clicks": 4,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-25",
-            "to": "2026-12-01",
-            "spend": 45.02,
-            "clicks": 40,
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 44.66,
+            "clicks": 39,
             "conversions": 21,
             "estSubscribers": 10.71,
-            "estCostPerSubscriber": 4.2
+            "estCostPerSubscriber": 4.17
           },
           "estSubscribers": 10.71,
-          "estCostPerSubscriber": 4.2,
+          "estCostPerSubscriber": 4.17,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -302,38 +292,38 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 5.91,
-          "results": 171,
-          "impressions": 25114,
-          "clicks": 275,
+          "spend": 5.49,
+          "results": 165,
+          "impressions": 25483,
+          "clicks": 226,
           "costPerResult": 0.03,
           "baseline": {
             "days": 7,
-            "meanSpend": 8.19,
-            "totalSpend": 57.33,
-            "clicks": 1460,
-            "results": 1161,
+            "meanSpend": 9.03,
+            "totalSpend": 63.21,
+            "clicks": 1727,
+            "results": 1329,
             "costPerResult": 0.05
           },
           "yesterday": {
-            "from": "2026-12-01",
-            "to": "2026-12-01",
-            "spend": 5.91,
-            "clicks": 275,
-            "conversions": 171,
-            "estSubscribers": 87.24,
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 5.49,
+            "clicks": 226,
+            "conversions": 165,
+            "estSubscribers": 84.18,
             "estCostPerSubscriber": 0.07
           },
           "last7d": {
-            "from": "2026-11-25",
-            "to": "2026-12-01",
-            "spend": 63.21,
-            "clicks": 1728,
-            "conversions": 1331,
-            "estSubscribers": 679.08,
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 58.71,
+            "clicks": 1674,
+            "conversions": 1307,
+            "estSubscribers": 666.84,
             "estCostPerSubscriber": 0.09
           },
-          "estSubscribers": 679.08,
+          "estSubscribers": 666.84,
           "estCostPerSubscriber": 0.09,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
@@ -343,39 +333,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
-          "spend": 5.32,
-          "results": 1,
-          "impressions": 345,
+          "spend": 5.07,
+          "results": 2,
+          "impressions": 238,
           "clicks": 7,
-          "costPerResult": 5.32,
+          "costPerResult": 2.53,
           "baseline": {
             "days": 7,
-            "meanSpend": 6.88,
-            "totalSpend": 48.14,
-            "clicks": 79,
-            "results": 26,
-            "costPerResult": 1.85
+            "meanSpend": 6.46,
+            "totalSpend": 45.22,
+            "clicks": 75,
+            "results": 25,
+            "costPerResult": 1.81
           },
           "yesterday": {
-            "from": "2026-12-01",
-            "to": "2026-12-01",
-            "spend": 5.32,
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 5.07,
             "clicks": 7,
-            "conversions": 1,
-            "estSubscribers": 0.51,
-            "estCostPerSubscriber": null
+            "conversions": 2,
+            "estSubscribers": 1.02,
+            "estCostPerSubscriber": 4.97
           },
           "last7d": {
-            "from": "2026-11-25",
-            "to": "2026-12-01",
-            "spend": 45.22,
-            "clicks": 75,
-            "conversions": 25,
-            "estSubscribers": 12.76,
-            "estCostPerSubscriber": 3.55
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 41.36,
+            "clicks": 64,
+            "conversions": 19,
+            "estSubscribers": 9.69,
+            "estCostPerSubscriber": 4.27
           },
-          "estSubscribers": 12.76,
-          "estCostPerSubscriber": 3.55,
+          "estSubscribers": 9.69,
+          "estCostPerSubscriber": 4.27,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -384,33 +374,33 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
-          "spend": 1.3,
+          "spend": 2.77,
           "results": 0,
-          "impressions": 103,
+          "impressions": 146,
           "clicks": 1,
           "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 3.69,
-            "totalSpend": 25.84,
-            "clicks": 17,
+            "meanSpend": 2.97,
+            "totalSpend": 20.77,
+            "clicks": 13,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-01",
-            "to": "2026-12-01",
-            "spend": 1.3,
+            "from": "2026-12-02",
+            "to": "2026-12-02",
+            "spend": 2.77,
             "clicks": 1,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-25",
-            "to": "2026-12-01",
-            "spend": 20.77,
-            "clicks": 13,
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 18.73,
+            "clicks": 11,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -427,11 +417,11 @@
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24086091285",
           "spend": 0,
           "results": 0,
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 1,
+            "days": 2,
             "meanSpend": 0,
             "totalSpend": 0,
             "clicks": 0,
@@ -439,8 +429,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-01",
-            "to": "2026-12-01",
+            "from": "2026-12-02",
+            "to": "2026-12-02",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -448,8 +438,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-25",
-            "to": "2026-12-01",
+            "from": "2026-11-26",
+            "to": "2026-12-02",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -472,16 +462,16 @@
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 2,
-            "meanSpend": 48.32,
-            "totalSpend": 96.64,
-            "clicks": 18,
+            "days": 1,
+            "meanSpend": 26.71,
+            "totalSpend": 26.71,
+            "clicks": 3,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-01",
-            "to": "2026-12-01",
+            "from": "2026-12-02",
+            "to": "2026-12-02",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -489,10 +479,10 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-25",
-            "to": "2026-12-01",
-            "spend": 26.71,
-            "clicks": 3,
+            "from": "2026-11-26",
+            "to": "2026-12-02",
+            "spend": 0,
+            "clicks": 0,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -504,22 +494,12 @@
       ],
       "anomalies": [
         {
-          "severity": "medium",
-          "platform": "google",
-          "scope": "campaign",
-          "kind": "cpa_degraded",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-          "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.32",
-          "detail": "Its own 7-day average is $1.85 (+188%).",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
-        },
-        {
           "severity": "high",
           "platform": "google",
           "scope": "campaign",
           "kind": "zero_results",
           "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $27.14 for zero conversions",
+          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $23.54 for zero conversions",
           "detail": "Across the last 8 days.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
         },
@@ -530,7 +510,7 @@
           "kind": "spend_stopped",
           "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
           "headline": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA stopped spending",
-          "detail": "$0.00 yesterday against a 7-day average of $48.32/day — status reads PAUSED.",
+          "detail": "$0.00 yesterday against a 7-day average of $26.71/day — status reads PAUSED.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155"
         }
       ],
@@ -539,8 +519,8 @@
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-12-02T12:17:21.525Z",
-    "ageHours": 0.24,
+    "lastRunAt": "2026-12-03T12:19:59.833Z",
+    "ageHours": 0.2,
     "stale": false,
     "dryRun": true,
     "enabled": false,
@@ -2225,10 +2205,6 @@
         "visitsField": "instagram_profile_visits",
         "followerDays": [
           {
-            "day": "2026-11-18",
-            "follows": 0
-          },
-          {
             "day": "2026-11-19",
             "follows": 3
           },
@@ -2274,16 +2250,20 @@
           },
           {
             "day": "2026-11-30",
-            "follows": 0
+            "follows": 4
           },
           {
             "day": "2026-12-01",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-02",
             "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-11-30",
+        "settledThrough": "2026-12-01",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2304,8 +2284,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-11-24",
-          "until": "2026-11-30"
+          "since": "2026-11-25",
+          "until": "2026-12-01"
         },
         "follows": 0,
         "activeAds": [
@@ -2642,7 +2622,7 @@
           "permalink": "https://www.instagram.com/reel/DgbN5EhBBVh/"
         }
       ],
-      "generatedAt": "2026-12-02T12:17:04.970Z",
+      "generatedAt": "2026-12-03T12:19:45.766Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2651,7 +2631,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1578.53,
+    "ageHours": 1602.53,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -2815,409 +2795,206 @@
     "events24h": {
       "created": [
         {
-          "at": "2026-12-01T15:15:18.477Z",
+          "at": "2026-12-02T15:08:25.398Z",
           "campaign": "tier2",
-          "videoId": "eUAgS-8dy40",
-          "adId": "833310359700",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833487961147",
           "via": "instant",
-          "name": "AT · Take Weight Loss Meds Thursday Evening · yt:eUAgS-8dy40 · tier2 · 2026-12-01",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · tier2 · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Thursday Evening Timing Explained",
-            "Why Weekends Wreck Most Diets",
-            "My Weekly Timing For Weekend Eating",
-            "Weekend Eating - Why Thursday Matters",
-            "How I Plan My Week Of Eating"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why he picks Thursday evening and what the weekend has to do with it.",
-            "Weekends are where most eating plans fall apart. Here's how Daniel Rose times his week.",
-            "Daniel Rose shows the weekly timing he uses at 40 years old and the reason behind it."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833324291945",
+          "templateAdId": "833495089361",
           "longHeadlines": [
-            "Here's why Thursday evening timing lines up with the weekend, when eating is hardest.",
-            "This video shows how I plan the week so the weekend is the easiest part of it.",
-            "Here's my weekly timing, and why Friday to Sunday is the part that needs the help."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-12-01T15:15:19.833Z",
+          "at": "2026-12-02T15:08:26.920Z",
           "campaign": "tier1",
-          "videoId": "eUAgS-8dy40",
-          "adId": "833310359712",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833568424205",
           "via": "instant",
-          "name": "AT · Take Weight Loss Meds Thursday Evening · yt:eUAgS-8dy40 · tier1 · 2026-12-01",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · tier1 · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Thursday Evening Timing Explained",
-            "Why Weekends Wreck Most Diets",
-            "My Weekly Timing For Weekend Eating",
-            "Weekend Eating - Why Thursday Matters",
-            "How I Plan My Week Of Eating"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why he picks Thursday evening and what the weekend has to do with it.",
-            "Weekends are where most eating plans fall apart. Here's how Daniel Rose times his week.",
-            "Daniel Rose shows the weekly timing he uses at 40 years old and the reason behind it."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833324160449",
+          "templateAdId": "833359484598",
           "longHeadlines": [
-            "Here's why Thursday evening timing lines up with the weekend, when eating is hardest.",
-            "This video shows how I plan the week so the weekend is the easiest part of it.",
-            "Here's my weekly timing, and why Friday to Sunday is the part that needs the help."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-12-01T15:15:21.516Z",
+          "at": "2026-12-02T15:08:28.588Z",
           "campaign": "us",
-          "videoId": "eUAgS-8dy40",
-          "adId": "833310349884",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833487935494",
           "via": "instant",
-          "name": "AT · Take Weight Loss Meds Thursday Evening · yt:eUAgS-8dy40 · us · 2026-12-01",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · us · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Thursday Evening Timing Explained",
-            "Why Weekends Wreck Most Diets",
-            "My Weekly Timing For Weekend Eating",
-            "Weekend Eating - Why Thursday Matters",
-            "How I Plan My Week Of Eating"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why he picks Thursday evening and what the weekend has to do with it.",
-            "Weekends are where most eating plans fall apart. Here's how Daniel Rose times his week.",
-            "Daniel Rose shows the weekly timing he uses at 40 years old and the reason behind it."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833281056901",
+          "templateAdId": "833495070698",
           "longHeadlines": [
-            "Here's why Thursday evening timing lines up with the weekend, when eating is hardest.",
-            "This video shows how I plan the week so the weekend is the easiest part of it.",
-            "Here's my weekly timing, and why Friday to Sunday is the part that needs the help."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-12-01T15:15:22.880Z",
+          "at": "2026-12-02T15:08:30.184Z",
           "campaign": "rmktg-site",
-          "videoId": "eUAgS-8dy40",
-          "adId": "833446150301",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833568424262",
           "via": "instant",
-          "name": "AT · Take Weight Loss Meds Thursday Evening · yt:eUAgS-8dy40 · rmktg-site · 2026-12-01",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · rmktg-site · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Thursday Evening Timing Explained",
-            "Why Weekends Wreck Most Diets",
-            "My Weekly Timing For Weekend Eating",
-            "Weekend Eating - Why Thursday Matters",
-            "How I Plan My Week Of Eating"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why he picks Thursday evening and what the weekend has to do with it.",
-            "Weekends are where most eating plans fall apart. Here's how Daniel Rose times his week.",
-            "Daniel Rose shows the weekly timing he uses at 40 years old and the reason behind it."
-          ],
-          "templateAdId": "833243129035",
-          "longHeadlines": [
-            "Here's why Thursday evening timing lines up with the weekend, when eating is hardest.",
-            "This video shows how I plan the week so the weekend is the easiest part of it.",
-            "Here's my weekly timing, and why Friday to Sunday is the part that needs the help."
-          ]
-        },
-        {
-          "at": "2026-12-01T15:15:24.215Z",
-          "campaign": "rmktg-yt",
-          "videoId": "eUAgS-8dy40",
-          "adId": "833446150949",
-          "via": "instant",
-          "name": "AT · Take Weight Loss Meds Thursday Evening · yt:eUAgS-8dy40 · rmktg-yt · 2026-12-01",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Thursday Evening Timing Explained",
-            "Why Weekends Wreck Most Diets",
-            "My Weekly Timing For Weekend Eating",
-            "Weekend Eating - Why Thursday Matters",
-            "How I Plan My Week Of Eating"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why he picks Thursday evening and what the weekend has to do with it.",
-            "Weekends are where most eating plans fall apart. Here's how Daniel Rose times his week.",
-            "Daniel Rose shows the weekly timing he uses at 40 years old and the reason behind it."
-          ],
-          "templateAdId": "833362136789",
-          "longHeadlines": [
-            "Here's why Thursday evening timing lines up with the weekend, when eating is hardest.",
-            "This video shows how I plan the week so the weekend is the easiest part of it.",
-            "Here's my weekly timing, and why Friday to Sunday is the part that needs the help."
-          ]
-        },
-        {
-          "at": "2026-12-01T15:15:25.725Z",
-          "campaign": "us-rmktg-site",
-          "videoId": "eUAgS-8dy40",
-          "adId": "833446054940",
-          "via": "instant",
-          "name": "AT · Take Weight Loss Meds Thursday Evening · yt:eUAgS-8dy40 · us-rmktg-site · 2026-12-01",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Thursday Evening Timing Explained",
-            "Why Weekends Wreck Most Diets",
-            "My Weekly Timing For Weekend Eating",
-            "Weekend Eating - Why Thursday Matters",
-            "How I Plan My Week Of Eating"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why he picks Thursday evening and what the weekend has to do with it.",
-            "Weekends are where most eating plans fall apart. Here's how Daniel Rose times his week.",
-            "Daniel Rose shows the weekly timing he uses at 40 years old and the reason behind it."
-          ],
-          "templateAdId": "833324292227",
-          "longHeadlines": [
-            "Here's why Thursday evening timing lines up with the weekend, when eating is hardest.",
-            "This video shows how I plan the week so the weekend is the easiest part of it.",
-            "Here's my weekly timing, and why Friday to Sunday is the part that needs the help."
-          ]
-        },
-        {
-          "at": "2026-12-01T15:15:26.987Z",
-          "campaign": "us-rmktg-yt",
-          "videoId": "eUAgS-8dy40",
-          "adId": "833310357567",
-          "via": "instant",
-          "name": "AT · Take Weight Loss Meds Thursday Evening · yt:eUAgS-8dy40 · us-rmktg-yt · 2026-12-01",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Thursday Evening Timing Explained",
-            "Why Weekends Wreck Most Diets",
-            "My Weekly Timing For Weekend Eating",
-            "Weekend Eating - Why Thursday Matters",
-            "How I Plan My Week Of Eating"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why he picks Thursday evening and what the weekend has to do with it.",
-            "Weekends are where most eating plans fall apart. Here's how Daniel Rose times his week.",
-            "Daniel Rose shows the weekly timing he uses at 40 years old and the reason behind it."
-          ],
-          "templateAdId": "833281015432",
-          "longHeadlines": [
-            "Here's why Thursday evening timing lines up with the weekend, when eating is hardest.",
-            "This video shows how I plan the week so the weekend is the easiest part of it.",
-            "Here's my weekly timing, and why Friday to Sunday is the part that needs the help."
-          ]
-        },
-        {
-          "at": "2026-12-02T00:12:19.183Z",
-          "campaign": "tier2",
-          "videoId": "wNtexdMWLhQ",
-          "adId": "833495089361",
-          "via": "instant",
-          "name": "AT · Why Carbs Destroy Your Productivity · yt:wNtexdMWLhQ · tier2 · 2026-12-02",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Carbs Slow Your Afternoon",
-            "My Low Carb Lunch - Here's Why",
-            "The Food Coma After Lunch",
-            "Black Coffee Breakfast - Why I Do It",
-            "What I Eat Instead Of Carbs"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why a heavy carb breakfast leaves you lethargic by mid morning.",
-            "A big carb lunch costs you energy. Here's the low carb meal Daniel Rose eats instead.",
-            "Men: see why black coffee and a salad keep Daniel Rose productive through the day."
-          ],
-          "templateAdId": "833324291945",
-          "longHeadlines": [
-            "Here's why a high carb lunch leaves you in a food coma, and what I eat instead.",
-            "This video shows the breakfast and lunch I eat to keep my energy steady all day.",
-            "Daniel Rose explains how carbs at breakfast and lunch affect his afternoon energy."
-          ]
-        },
-        {
-          "at": "2026-12-02T00:12:20.427Z",
-          "campaign": "tier1",
-          "videoId": "wNtexdMWLhQ",
-          "adId": "833359484598",
-          "via": "instant",
-          "name": "AT · Why Carbs Destroy Your Productivity · yt:wNtexdMWLhQ · tier1 · 2026-12-02",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Carbs Slow Your Afternoon",
-            "My Low Carb Lunch - Here's Why",
-            "The Food Coma After Lunch",
-            "Black Coffee Breakfast - Why I Do It",
-            "What I Eat Instead Of Carbs"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why a heavy carb breakfast leaves you lethargic by mid morning.",
-            "A big carb lunch costs you energy. Here's the low carb meal Daniel Rose eats instead.",
-            "Men: see why black coffee and a salad keep Daniel Rose productive through the day."
-          ],
-          "templateAdId": "833324160449",
-          "longHeadlines": [
-            "Here's why a high carb lunch leaves you in a food coma, and what I eat instead.",
-            "This video shows the breakfast and lunch I eat to keep my energy steady all day.",
-            "Daniel Rose explains how carbs at breakfast and lunch affect his afternoon energy."
-          ]
-        },
-        {
-          "at": "2026-12-02T00:12:21.761Z",
-          "campaign": "us",
-          "videoId": "wNtexdMWLhQ",
-          "adId": "833495070698",
-          "via": "instant",
-          "name": "AT · Why Carbs Destroy Your Productivity · yt:wNtexdMWLhQ · us · 2026-12-02",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Carbs Slow Your Afternoon",
-            "My Low Carb Lunch - Here's Why",
-            "The Food Coma After Lunch",
-            "Black Coffee Breakfast - Why I Do It",
-            "What I Eat Instead Of Carbs"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why a heavy carb breakfast leaves you lethargic by mid morning.",
-            "A big carb lunch costs you energy. Here's the low carb meal Daniel Rose eats instead.",
-            "Men: see why black coffee and a salad keep Daniel Rose productive through the day."
-          ],
-          "templateAdId": "833310349884",
-          "longHeadlines": [
-            "Here's why a high carb lunch leaves you in a food coma, and what I eat instead.",
-            "This video shows the breakfast and lunch I eat to keep my energy steady all day.",
-            "Daniel Rose explains how carbs at breakfast and lunch affect his afternoon energy."
-          ]
-        },
-        {
-          "at": "2026-12-02T00:12:23.508Z",
-          "campaign": "rmktg-site",
-          "videoId": "wNtexdMWLhQ",
-          "adId": "833359475895",
-          "via": "instant",
-          "name": "AT · Why Carbs Destroy Your Productivity · yt:wNtexdMWLhQ · rmktg-site · 2026-12-02",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Carbs Slow Your Afternoon",
-            "My Low Carb Lunch - Here's Why",
-            "The Food Coma After Lunch",
-            "Black Coffee Breakfast - Why I Do It",
-            "What I Eat Instead Of Carbs"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why a heavy carb breakfast leaves you lethargic by mid morning.",
-            "A big carb lunch costs you energy. Here's the low carb meal Daniel Rose eats instead.",
-            "Men: see why black coffee and a salad keep Daniel Rose productive through the day."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
           "templateAdId": "833446150301",
           "longHeadlines": [
-            "Here's why a high carb lunch leaves you in a food coma, and what I eat instead.",
-            "This video shows the breakfast and lunch I eat to keep my energy steady all day.",
-            "Daniel Rose explains how carbs at breakfast and lunch affect his afternoon energy."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-12-02T00:12:24.729Z",
+          "at": "2026-12-02T15:08:31.877Z",
           "campaign": "rmktg-yt",
-          "videoId": "wNtexdMWLhQ",
-          "adId": "833359485102",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833568468143",
           "via": "instant",
-          "name": "AT · Why Carbs Destroy Your Productivity · yt:wNtexdMWLhQ · rmktg-yt · 2026-12-02",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · rmktg-yt · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why Carbs Slow Your Afternoon",
-            "My Low Carb Lunch - Here's Why",
-            "The Food Coma After Lunch",
-            "Black Coffee Breakfast - Why I Do It",
-            "What I Eat Instead Of Carbs"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why a heavy carb breakfast leaves you lethargic by mid morning.",
-            "A big carb lunch costs you energy. Here's the low carb meal Daniel Rose eats instead.",
-            "Men: see why black coffee and a salad keep Daniel Rose productive through the day."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
           "templateAdId": "833446150949",
           "longHeadlines": [
-            "Here's why a high carb lunch leaves you in a food coma, and what I eat instead.",
-            "This video shows the breakfast and lunch I eat to keep my energy steady all day.",
-            "Daniel Rose explains how carbs at breakfast and lunch affect his afternoon energy."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-12-02T00:12:26.349Z",
+          "at": "2026-12-02T15:08:33.145Z",
           "campaign": "us-rmktg-site",
-          "videoId": "wNtexdMWLhQ",
-          "adId": "833359487511",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833432854776",
           "via": "instant",
-          "name": "AT · Why Carbs Destroy Your Productivity · yt:wNtexdMWLhQ · us-rmktg-site · 2026-12-02",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · us-rmktg-site · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why Carbs Slow Your Afternoon",
-            "My Low Carb Lunch - Here's Why",
-            "The Food Coma After Lunch",
-            "Black Coffee Breakfast - Why I Do It",
-            "What I Eat Instead Of Carbs"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why a heavy carb breakfast leaves you lethargic by mid morning.",
-            "A big carb lunch costs you energy. Here's the low carb meal Daniel Rose eats instead.",
-            "Men: see why black coffee and a salad keep Daniel Rose productive through the day."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
           "templateAdId": "833446054940",
           "longHeadlines": [
-            "Here's why a high carb lunch leaves you in a food coma, and what I eat instead.",
-            "This video shows the breakfast and lunch I eat to keep my energy steady all day.",
-            "Daniel Rose explains how carbs at breakfast and lunch affect his afternoon energy."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         },
         {
-          "at": "2026-12-02T00:12:28.484Z",
+          "at": "2026-12-02T15:08:34.426Z",
           "campaign": "us-rmktg-yt",
-          "videoId": "wNtexdMWLhQ",
-          "adId": "833359485273",
+          "videoId": "VXwJVVQqmPU",
+          "adId": "833568431165",
           "via": "instant",
-          "name": "AT · Why Carbs Destroy Your Productivity · yt:wNtexdMWLhQ · us-rmktg-yt · 2026-12-02",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · us-rmktg-yt · 2026-12-02",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why Carbs Slow Your Afternoon",
-            "My Low Carb Lunch - Here's Why",
-            "The Food Coma After Lunch",
-            "Black Coffee Breakfast - Why I Do It",
-            "What I Eat Instead Of Carbs"
+            "5 Minute Beginner Home Workout",
+            "Why I Work Out Every Day",
+            "4 Reasons To Train Daily",
+            "5 Exercises, 30 Seconds Each",
+            "Daily Workout Vs Twice A Week"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why a heavy carb breakfast leaves you lethargic by mid morning.",
-            "A big carb lunch costs you energy. Here's the low carb meal Daniel Rose eats instead.",
-            "Men: see why black coffee and a salad keep Daniel Rose productive through the day."
+            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
+            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
+            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
           ],
-          "templateAdId": "833310357567",
+          "templateAdId": "833359485273",
           "longHeadlines": [
-            "Here's why a high carb lunch leaves you in a food coma, and what I eat instead.",
-            "This video shows the breakfast and lunch I eat to keep my energy steady all day.",
-            "Daniel Rose explains how carbs at breakfast and lunch affect his afternoon energy."
+            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
+            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
+            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
           ]
         }
       ],
