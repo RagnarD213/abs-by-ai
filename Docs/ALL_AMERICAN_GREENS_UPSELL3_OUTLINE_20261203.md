@@ -69,7 +69,7 @@
 
 ### 6. But before you run out to the store (GAT: "not all creatine is the same" to "cheap junk creatine to begin with")
 - "But before you run out to the store to grab some, there are a few things you need to know." (Word for word.)
-- Dan's story: I've been taking apple cider vinegar myself, and I've gotten these benefits. So I can tell you two things. It works. And drinking it is miserable.
+- Dan's story (changed by Dan 2026-12-03): I've been taking apple cider vinegar gummies for years, and I've gotten these benefits. He never says he drinks the liquid; the liquid's problems are told as what happens to people who buy it.
 - It tastes like salad dressing gone bad. It burns your throat on the way down. And dentists will tell you that sipping straight vinegar every day is rough on your teeth.
 - So here's what really happens. People buy a bottle, choke it down for a week, and then it sits in the cabinet for two years.
 - "And something you don't take can't do anything for you."
@@ -118,7 +118,7 @@
 
 ## Facts to confirm before filming
 - The prices (Dan has not confirmed $39 / $89 / $149).
-- How long Dan has been taking apple cider vinegar, so the script can say it ("for years", "every morning").
+- Answered by Dan 2026-12-03: he has taken apple cider vinegar gummies for years, so the script says so.
 - "GMP certified" versus Rocktomic's "GMP-compliant".
 - The label prints B12 as "2mg". That is almost certainly 2 mcg; the script only says "vitamin B12".
 - The button wording on the greens upsell page.
