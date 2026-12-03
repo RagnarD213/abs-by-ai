@@ -76,4 +76,22 @@ Verification: every `occurrencesChanged` matched the plan (direct: 1,1,1,1,3,1,1
 
 ## Dan's rulings
 
-Pending. Next session: read the doc, count, fill this section and the calibration log row in `/copy-edit`.
+Read from the doc on 2026-12-03 after Dan's review, by diffing the doc as it stood before this pass against the doc
+after his rulings (21 changed passages, every one a planned edit; he made no changes of his own).
+
+Dan: "Excellent job overall. I think I accepted every edit. You're getting real good at these copy polishes."
+
+- **Direct edits: 12 of 12 stood.** None changed back.
+- **Tracked: 17 of 19 accepted as written, 0 tweaked, 2 rejected (89.5%).**
+- **Rejected T1** ("This was me back then." to "This is what I looked like."): the line he typed beside his own before
+  photo stays, even though "back then" shifts meaning two lines apart. Same family as DON'T 16.
+- **Rejected T15** (the added line "That's over 70% more wheatgrass than the people in that study were taking."): a
+  new spoken line carrying a new comparison number he did not write. The math was right; he still did not want it.
+- **Accepted, by kind:** audience wording "guys" to "people"/"someone" 4 of 4 (T2 to T5); a line that said the wrong
+  thing 2 of 2 (T9 acrolein "went up", T10 "Remember" with nothing to remember); jargon to plain English 2 of 2 (T12,
+  T19; 8 of 8 with the 12-02 pass); a repeated word or phrase inside two neighbouring sentences 4 of 4 (T8, T11, T17,
+  T18); hedge out of a claim 1 of 1 (T7); reorders and clunky tails 3 of 3 (T6, T13, T14); the price-drop bridge
+  "But you won't pay anywhere near that." 1 of 1 (T16, a new line that adds no fact).
+
+Final text saved over `.claude/skills/dan-copywriting/examples/all-american-greens-vsl-final-20261202.txt` (header
+updated).
