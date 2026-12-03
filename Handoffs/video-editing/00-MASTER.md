@@ -294,7 +294,7 @@ RO-39 R1 first review delivered November 29: [Open review](http://127.0.0.1:9840
 | [RA-21](RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md) | Great Again T L05: The "Healthy" Breakfast That's Lowering Your Testosterone | C1911 | Wood opening and [all four R4 excerpts approved](http://127.0.0.1:10521/). M2 transformation edit in progress. | M |
 | [RA-22](RA-22-great-again-t-l07-your-low-fat-diet-is-lowering-your-testost.md) | Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone | C1911 | READY | M |
 | [RA-23](RA-23-great-again-t-l17-fix-this-hormone-that-helps-you-attract-wo.md) | Great Again T L17: Fix This Hormone (That Helps You Attract Women) | C1911 | Wood approved. [Pool cast and presenter samples for review](http://127.0.0.1:10424/) | M |
-| [RA-24](RA-24-great-again-t-l20-men-over-40-fight-aging-and-lose-your-bell.md) | Great Again T L20: Men Over 40: Fight Aging And Lose Your Belly Fat | C1911 | READY | M |
+| [RA-24](RA-24-great-again-t-l20-men-over-40-fight-aging-and-lose-your-bell.md) | Great Again T L20: Men Over 40: Fight Aging And Lose Your Belly Fat | C1911 | [Opening kitchen comparison awaiting Dan](http://127.0.0.1:11424/). M2 dialogue cut 3:21. | M |
 | [RA-25](RA-25-great-again-t-l22-the-scene-the-rewind-the-explanation.md) | Great Again T L22: The Scene, The Rewind, The Explanation | C1911 + C1912 | READY | M |
 | [RA-26](RA-26-great-again-t-l23-the-frog-study.md) | Great Again T L23: The Frog Study | C1912 | READY | M |
 | [RA-27](RA-27-great-again-t-l30-3-roots-men-have-used-for-centuries.md) | Great Again T L30: 3 Roots Men Have Used For Centuries | C1913 | READY | M |
