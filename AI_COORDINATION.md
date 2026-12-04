@@ -45,7 +45,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:REVIEW:2026-12-03:Codex.** [Pool A/B](http://127.0.0.1:10424/pool-compare-r2/index.html) (4 animated shots, 8 frame pairs) + [reveal transition](http://127.0.0.1:10424/#pool-opening); wood quiz checked, frames/music approved, remaining footage in production.
+**RA-23:REVIEW:2026-12-04:Codex.** [Sheer sarongs and closer pool framing](http://127.0.0.1:10424/pool-sarong-r3/index.html). Previous A/B rejected. New composition and wardrobe await Dan. Four prior motion takes and approved music; wood quiz passage checked.
 
 **RO-40:QUEUED:2026-12-03:Codex:M2.** Dan approved the [R5 opening](http://127.0.0.1:10245/). Both Macs acknowledged the full-film round in the named M2 queue, chat-RO-40-R6.
 
