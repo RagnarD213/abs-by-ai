@@ -6357,11 +6357,11 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L23 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-26-great-again-t-l23-the-frog-study.md`: cut \"Great Again T L23: The Frog Study\" from the 11/13 green-screen shoot, rolls C1912. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
    "state": "draft_review",
-   "note": "R1 kitchen comparison, 5.64 seconds, checked on the M2 and mirrored on the M6. Both versions share the take, framing, color, captions, frog graphic and voice. White recommended. Kitchen approval pending.",
+   "note": "R1 news-studio comparison, 5.64 seconds. Three matched 1080p options and a synchronized preview verified on both Macs. Investigation Desk recommended. Background choice pending.",
    "order": 246,
    "updated": "2026-12-04",
    "by": "Codex",
-   "rev": 7,
+   "rev": 8,
    "syncedRev": 3,
    "hold": "",
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
@@ -6369,8 +6369,8 @@
    "needs": "",
    "editor": "Codex",
    "review_ready_at": 1796397131.503847,
-   "review_question": "Choose the white or wood kitchen for the L23 opening. I recommend white.",
-   "review_url": "http://127.0.0.1:10530/"
+   "review_question": "Choose Investigation Desk, Late-Night Radio, or Breaking News for L23. Investigation Desk recommended.",
+   "review_url": "http://127.0.0.1:10532/"
   },
   {
    "id": "RA-27",

@@ -2,7 +2,11 @@ AD (Great Again T long ad). Task name: `GAT L23 AD R1`.
 
 # RA-26: Great Again T L23: The Frog Study
 
-**December 4, 2026. [Review the white and wood kitchen openings](http://127.0.0.1:10530/).** The checked 5.64-second comparison is ready for Dan’s kitchen choice. White is the recommendation because Dan’s outline and the frog card are easier to read. The full ad follows the kitchen and asset approvals.
+**December 4, 2026. [Review the three news-studio openings](http://127.0.0.1:10532/).** Dan asked to see an independent news atmosphere. Choose between **Investigation Desk** (midnight-blue map wall, recommended), **Late-Night Radio** (amber acoustic studio), and **Breaking News** (burgundy-lit video wall). All three are empty, original virtual sets. They use the same 5.64-second C1912 take, house key, crop, grade, captions, frog card, and exact stereo audio as the kitchen round. Each is available at 1080p, alongside the synchronized comparison. Dan’s background choice is pending.
+
+The M2 studio recipe, original landscape plates and checks are in `/Volumes/Extreme/_edit_work/RA-26/r1/studios/`. The M6 managed review mirror serves matching media hashes and supports scrubbing. The side-by-side player played through silently and scrubbed to its midpoint. All four players were returned to the beginning, paused and sound-ready.
+
+The [earlier white and wood kitchen comparison](http://127.0.0.1:10530/) is still available for reference.
 
 The M2 rendered the paired 1080p versions from C1912 frames 13966–14134 at 29.97 fps. Both exports share the same complete third hook, presenter crop and grade, captions, frog graphic and stereo voice. A source timing check identified and corrected a clipped last word before delivery. The final graphic leaves clear space between the illustration and its heading.
 
@@ -14,7 +18,7 @@ The key’s motion-compensated flicker was 0.399 overall and 0.255 at the hair r
 - The sidecar marks the L23 slate at 391.06 seconds, with opening reads around 428.16, 442.40, and 465.58 seconds. Start by checking the third opening, which flows into the full read. Check the hook gestures, exact frame boundaries, and closing pickups after 11:45 against the source.
 - The current L23 script opens with Dan on the left, a frog on a lily pad on the right, and a male-to-female symbol change. Use the same frog artwork and timed graphic in both kitchen previews. The script's personalized quiz requirement applies when the ad is set up.
 - The preceding same-roll job has the 16:9 house-key recipe and original kitchen plates on the M2 under `/Volumes/Extreme/_edit_work/RA-25/r1/`. The white plate is `assets/kitchen_photo.jpg`, and the VSL wood plate is `assets/vsl-wood-original.jpg`. Its clean C1912 frames at 400 and 405 seconds are calibration candidates. Check them against the chosen L23 take before keying. Compare the rendered previews with the approved RA-20 opening.
-- Record Dan’s kitchen choice before building the longer opening. Use the source map in `r1/edit/source-map.md` for the dialogue assembly. Finish the later asset approvals before the full 16:9 render.
+- Record Dan’s background choice before building the longer opening. Use the source map in `r1/edit/source-map.md` for the dialogue assembly. Finish the later asset approvals before the full 16:9 render.
 
 ## Read first
 
