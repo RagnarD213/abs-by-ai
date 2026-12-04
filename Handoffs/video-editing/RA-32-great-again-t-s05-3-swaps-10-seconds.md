@@ -16,6 +16,10 @@ The M2 assembled the first full export at 3:44 p.m. Central. The editor resumed 
 
 **Full ad delivered for review, December 3.** [Watch the 53.72-second cut](http://127.0.0.1:10440/). The 1080 × 1920 master uses the approved wood kitchen, Matched color and Full voice. The published review page includes the 540p copy, full captions and the voice comparison. The exact master passed the delivery and audio checks. An independent reviewer judged all 14 edit boundaries and 31 watch images with no open defects. The review page was checked silently on the M6 and is sound-ready on Play. Dan's full-film approval is pending.
 
+**Round 2 quiz draft, December 4.** [Watch the 58.725-second M2 cut](http://127.0.0.1:10442/). Dan asked to smooth the graphics and append a five-second provisional quiz card. The opening food images, tags and names now stay still after their eased reveals. The study and food cutaways hold steady, the zinc result fades in on its original cue, and the closing arrows stay in place. The original edit and voice are retained. The exact draft passed picture, caption, timing and silent playback checks. Independent review checked all 33 watch images, 15 boundaries and 18 intentional artwork holds, with zero open defects.
+
+The new card runs from 0:53.720 to 0:58.725. It says “Click Take Quiz to start the free testosterone quiz.” Its two sample question screens have no visible question count or progress indicator. The final quiz design is pending from Dan. Replace the provisional panel, then return the updated cut for final approval.
+
 ## Read first
 
 `00-RULES.md`, `.claude/skills/_shared/VIDEO-RULES.md`, and the shoot report `Docs/SHOOT_1113_FOOTAGE_REPORT.md` (format, orientation, camera clock, full roll map).
