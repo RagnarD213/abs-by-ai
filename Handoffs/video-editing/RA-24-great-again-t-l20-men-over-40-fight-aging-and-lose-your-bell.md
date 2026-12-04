@@ -2,7 +2,7 @@ AD (Great Again T long ad). Task name: `GAT L20 AD R1`.
 
 # RA-24: Great Again T L20: Men Over 40: Fight Aging And Lose Your Belly Fat
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**Finalized December 4, 2026.** Dan approved the full 3:21 landscape master. [Approved master](https://drive.google.com/file/d/124KAA5wdkTRwQpzkt4SLpGxBU-NStFhN/view) · [Sol setup handoff](../handoff-20261204-ra24-gat-l20-ad-setup.md).
 
 ## Read first
 
