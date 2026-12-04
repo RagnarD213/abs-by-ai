@@ -44,7 +44,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:ACTIVE:2026-12-04:Codex.** Sarong frames approved. Original chat claims one Flow tab for 8 pool shots following RA-22 thumbnail delivery. Entrance fallback Runway, then Replicate up to $15 total on subscription failure. M2 queued.
+**RA-23:REVIEW:2026-12-04:Codex.** [17-second pool motion review](http://127.0.0.1:10424/pool-sarong-motion/index.html). All 12 shots moving, approved rock-to-wah switch at 10.90s. Wood kitchen and filmed proof prepared. Waiting for Dan’s motion approval. Flow released.
 
 **RO-40:REVIEW:2026-12-04:Codex:M2.** [Full R6 film](http://127.0.0.1:10246/). Rendered and editor-checked. Independent review pending the voice, label and framing disposition. Verified M6 delivery.
 
