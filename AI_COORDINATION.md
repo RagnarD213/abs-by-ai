@@ -37,7 +37,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
-**RA-25:REVIEW:2026-12-04:Codex:M2.** [R8 countdown preview](http://127.0.0.1:10541/) of the opening and rewind. Upper-left “reduces T” counts down 3–2–1 to the 4.34 s walk-in. Playback checked and ready for Dan. Full render awaits review.
+**RA-25:REVIEW:2026-12-04:Codex:M2.** [R9 countdown and music preview](http://127.0.0.1:10542/) of the opening and rewind. Two bold countdowns and four music options. Dan’s 4.34 s entrance is locked. Playback checked and ready for Dan’s picks before the full render.
 **RA-25:REVIEW:2026-12-03:Codex:M2.** [Opening and rewind storyboard](http://127.0.0.1:10525/), 22 seconds, 1080p, checked on the M6. Slate blue approved. All four matching frame pairs checked independently. With Dan for frame selection. The moving opening and rewind need review before the full ad.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
