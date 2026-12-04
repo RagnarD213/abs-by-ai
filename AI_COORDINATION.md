@@ -46,7 +46,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-23:ACTIVE:2026-12-04:Codex.** Sarong frames approved. Original chat claims one Flow tab for 8 pool shots following RA-22 thumbnail delivery. Entrance fallback Runway, then Replicate up to $15 total on subscription failure. M2 queued.
 
-**RO-40:QUEUED:2026-12-03:Codex:M2.** Dan approved the [R5 opening](http://127.0.0.1:10245/). Both Macs acknowledged the full-film round in the named M2 queue, chat-RO-40-R6.
+**RO-40:REVIEW:2026-12-04:Codex:M2.** [Full R6 film](http://127.0.0.1:10246/). Rendered and editor-checked. Independent review pending the voice, label and framing disposition. Verified M6 delivery.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 
