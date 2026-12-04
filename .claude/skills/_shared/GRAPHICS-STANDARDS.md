@@ -1,3 +1,5 @@
+For before-and-after cards, follow VIDEO-RULES.md “Verify the original photo, not an inherited crop.” Source-image identity alone cannot clear centering or cut-off arms; inspect each original beside its rendered panel and the approved reference, including the tightest zoom.
+
 # Approved video graphics, updated 2026-09-26
 
 Dan locked these treatments while reviewing WV-01 round 3. On 2026-09-26 he expanded Soft Blue Light from website videos to all videos. Apply this family prospectively to website VSLs, paid ads, organic long-form, dedicated Shorts, extracted Shorts and square/vertical adaptations when creating or revising graphics. These specific approvals supersede older conflicting graphic examples. Do not reopen an approved film or treat approval of a style as approval of every source or layout in its demonstration.

@@ -10,6 +10,8 @@ description: >
   /longform-edit; for writing the script itself use /scriptwriting.
 ---
 
+Before delivering before-and-after cards, apply the shared “Verify the original photo, not an inherited crop” check. Record original/crop/reference data and inspect every panel for centering and intact arms in the final film; inherited derivative crops do not count as approved framing.
+
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.

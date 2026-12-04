@@ -495,8 +495,19 @@
    "filed_on": "2026-11-04",
    "sha256": "6d9b56d89d70f5cf7e1c035079ec8e5e426a74bb580ad1daa2698ef946994c5d",
    "note": "V3 HD directly delivered by Muhammad; Dan approved HQ in Upwork. Matches V3 timeline."
-  }
- ],
+  },
+ {
+ "drive_id": "13Z_7DYUtk4jUBDZQFqGZM5ToS5iWvz06",
+ "editor": "Codex",
+ "title": "Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone",
+ "kind": "ad",
+ "number": "RA-22",
+ "path": "Codex Ad Videos/Great Again T L07 - RA-22/Great Again T L07 - Low-Fat Diet | codex | 16x9 | RA-22.mp4",
+ "size": 76756701,
+ "filed_on": "2026-12-04",
+ "sha256": "d6d367bde6946fa680900e5bc0f67039d49680e75dccb5fac67f1912f36091a5"
+}
+],
  "not_final_seen": [
   {
    "drive_id": "1o96syme-vP549sjtgfdtezvFXtwz-_n2",

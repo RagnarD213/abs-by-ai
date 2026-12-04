@@ -237,3 +237,11 @@ The exact approved R1 9:16 master (`34,752,686` bytes, SHA-256 `7b36cff5ea3f9799
 | RA-28 Stop Eating Egg Whites \| Great Again T | Codex R1 9x16 59s | 9:16 | 0:46 | https://youtu.be/7KqdFwVJLtI | yes, full R1 approved 12-01 | Approved blind pick X2 (`RA-28 \| 9x16 \| X2 FINAL.jpg`, `Stop Eating / Egg Whites / Eat Whole Eggs Instead`, installed and both `maxresdefault` + `sardefault` read back 12-02) |
 
 Receipt: `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`. Paid ad only; exclude from organic scheduling.
+
+## 2026-12-04 · RA-22 Great Again T L07
+
+| Ad | Format | Length | Video | Approved cover |
+|---|---|---|---|---|
+| RA-22 GAT L07 |16:9|3:16|[Unlisted](https://youtu.be/L9cTsS4Pw8Y)|Round2X1, Why Men Must Eat Fat;shirtless,no necklace|
+
+English captions are serving;HD,Unlisted,embedding and selected cover verified. Private master/caption/cover backups are hash and permission checked. Paid placement remains a draft,awaiting Great Again T campaign settings and quiz eating-plan output. Exclude from organic scheduling. [Setup receipt](RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md)

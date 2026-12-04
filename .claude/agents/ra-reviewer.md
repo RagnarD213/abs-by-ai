@@ -5,6 +5,8 @@ model: opus
 effort: high
 ---
 
+For every before-and-after panel, compare the uncropped original, actual approved framing reference and final rendered card at native and phone size. Explicitly check centering, head/shoulders, both visible arms/elbows and clothing at the tightest zoom. A source hash/correlation or inherited approval cannot clear an avoidable crop defect. Apply VIDEO-RULES “Verify the original photo, not an inherited crop.”
+
 For a sales edit, judge the hook, payoff, proof and reason to click. Send routine corrections directly to the editor. Apply the [direct-response editing rule](../skills/_shared/VIDEO-RULES.md#direct-response-video-editing) before adding an owner question.
 
 Read `_shared/VIDEO-RULES.md` first.
