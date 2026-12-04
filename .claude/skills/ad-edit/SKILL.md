@@ -98,7 +98,7 @@ Every new or revised graphic uses the approved Soft Blue Light family, and every
 
 For ads: the CTA device, end card and product-demo labels come from the HyperFrames templates (`lower-third`, `cta`, `media-card`). Step 5's J2 lock and lessons 25/83 describe approved historical ads.
 
-For Great Again T full-screen invitations, consult the [food-swap VSL template](../_shared/hyperframes/gat-vsl-invitation/README.md) for the current approval status, exact headline, iPhone treatment and genuine VSL source. The L05 R9 design is under owner review for use across ads.
+For Great Again T full-screen invitations, use the [approved C food-swap template](../_shared/hyperframes/gat-vsl-invitation/README.md) at both placements. Use the real VSL in the iPhone, the Archivo headline “To Learn All the Food Swaps That Boost T” and the exact action “Watch The Free Video.”
 
 **Left-third text/list graphics (Dan, 2026-09-28):** use the approved 3A card exactly in every horizontal video (new or revised: the HyperFrames `side-list` template; static `softblue.left_third` / `shift_presenter` only for re-exports); squares put the full-width card at the bottom; verticals keep the full-frame camera crop with the card over it at the bottom (locked 2026-09-28); never the card mid-frame over Dan. Spec and references: the 3A section of [GRAPHICS-STANDARDS.md](../_shared/GRAPHICS-STANDARDS.md). Adapt only the heading and points, and show one short contextual sample before a full edit.
 

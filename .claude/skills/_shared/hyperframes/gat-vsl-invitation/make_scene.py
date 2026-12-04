@@ -19,15 +19,14 @@ def main():
     parser.add_argument("--first-frame", type=int, required=True)
     parser.add_argument("--frames", type=int, required=True)
     parser.add_argument("--gsap", type=Path, required=True, help="Local gsap.min.js from the house HyperFrames assets")
-    parser.add_argument("--fonts", type=Path, default=FONTS, help="Folder containing the three template fonts")
+    parser.add_argument("--fonts", type=Path, default=FONTS, help="Folder containing Archivo.ttf")
     args = parser.parse_args()
     if args.first_frame < 0 or args.frames < 1:
         parser.error("Choose a nonnegative starting frame and a positive frame count.")
     out = args.scene.resolve()
     assets = out / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    for name in ("InstrumentSerif.ttf", "InstrumentSerif-Italic.ttf", "Manrope.ttf"):
-        shutil.copyfile(args.fonts / name, assets / name)
+    shutil.copyfile(args.fonts / "Archivo.ttf", assets / "Archivo.ttf")
     shutil.copyfile(args.gsap, assets / "gsap.min.js")
     probe = FFMPEG.with_name("ffprobe")
     def stream(path):
