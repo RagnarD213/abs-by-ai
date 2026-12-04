@@ -7,6 +7,7 @@ Research and decision: `Docs/HYPERFRAMES_RESEARCH.md`. Style lock: [../SOFTBLUE.
 
 | Template | Status | Use for |
 |---|---|---|
+| [Great Again T full-screen invitation](gat-vsl-invitation/) | L05 R9 candidate, awaiting Dan’s template approval | Exact food-swap title, VSL playing in a portrait iPhone and a reserved lower caption area. |
 | [`cycle/`](cycle/) | **Approved by Dan 2026-09-30** (C1652 pilot) | a 4-step loop / vicious or virtuous cycle, and its reversal |
 | [`lower-third/`](lower-third/) | **Approved by Dan 2026-09-30** (RO-16 G04 sample) | Motivation lower third; parts land on words; optional counter bar (long way vs short way). Part spacing fixed 2026-10-10: see "Rules that bit" |
 | [`before-card/`](before-card/) | **Approved by Dan 2026-09-30** (RO-16 G02 sample) | full-screen photo + glass fact card on the live field; number count-up |

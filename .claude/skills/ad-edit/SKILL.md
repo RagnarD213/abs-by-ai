@@ -96,6 +96,8 @@ Every new or revised graphic uses the approved Soft Blue Light family, and every
 
 For ads: the CTA device, end card and product-demo labels come from the HyperFrames templates (`lower-third`, `cta`, `media-card`). Step 5's J2 lock and lessons 25/83 describe approved historical ads.
 
+For Great Again T full-screen invitations, consult the [food-swap VSL template](../_shared/hyperframes/gat-vsl-invitation/README.md) for the current approval status, exact headline, iPhone treatment and genuine VSL source. The L05 R9 design is under owner review for use across ads.
+
 **Left-third text/list graphics (Dan, 2026-09-28):** use the approved 3A card exactly in every horizontal video (new or revised: the HyperFrames `side-list` template; static `softblue.left_third` / `shift_presenter` only for re-exports); squares put the full-width card at the bottom; verticals keep the full-frame camera crop with the card over it at the bottom (locked 2026-09-28); never the card mid-frame over Dan. Spec and references: the 3A section of [GRAPHICS-STANDARDS.md](../_shared/GRAPHICS-STANDARDS.md). Adapt only the heading and points, and show one short contextual sample before a full edit.
 
 > **READ FIRST: [`_shared/EDITOR-CARD.md`](../_shared/EDITOR-CARD.md)** — what Codex's approved C1652 R4 long-form and DS-17 short did that Claude's cuts did not (2026-09-17). Hold them for the whole build; start from the last approved recipe, not a blank directory.
