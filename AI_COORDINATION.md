@@ -46,7 +46,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:REVIEW:2026-12-04:Codex.** [17-second pool motion review](http://127.0.0.1:10424/pool-sarong-motion/index.html). All 12 shots moving, approved rock-to-wah switch at 10.90s. Wood kitchen and filmed proof prepared. Waiting for Dan’s motion approval. Flow released.
+**RA-23:REVISION:2026-12-04:Codex.** Pool realism test queued on M2. Dan rejected the women sitting and the older man’s final pool performance. Keep the middle and 10.90s music cue. No new paid runs.
 
 **RO-40:REVIEW:2026-12-04:Codex:M2.** [Full R6 film](http://127.0.0.1:10246/). Rendered and editor-checked. Independent review pending the voice, label and framing disposition. Verified M6 delivery.
 
