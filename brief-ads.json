@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-03T12:31:43.491Z",
-  "day": "2026-12-02",
+  "generatedAt": "2026-12-04T12:31:31.062Z",
+  "day": "2026-12-03",
   "window": {
-    "from": "2026-11-25",
-    "to": "2026-12-02",
+    "from": "2026-11-26",
+    "to": "2026-12-03",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 67.85,
-    "spend7dMean": 117.3,
-    "deltaPct": -0.42,
+    "spendYesterday": 62.4,
+    "spend7dMean": 87.46,
+    "deltaPct": -0.29,
     "platformsLive": [
       "meta",
       "google"
@@ -53,7 +53,7 @@
       "scope": "campaign",
       "kind": "zero_results",
       "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $23.54 for zero conversions",
+      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $20.98 for zero conversions",
       "detail": "Across the last 8 days.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
     },
@@ -62,10 +62,20 @@
       "platform": "google",
       "scope": "campaign",
       "kind": "spend_stopped",
-      "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
-      "headline": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA stopped spending",
-      "detail": "$0.00 yesterday against a 7-day average of $26.71/day — status reads PAUSED.",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155"
+      "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
+      "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT stopped spending",
+      "detail": "$0.03 yesterday against a 7-day average of $8.39/day — status reads ENABLED.",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
+    },
+    {
+      "severity": "medium",
+      "platform": "google",
+      "scope": "campaign",
+      "kind": "cpa_degraded",
+      "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
+      "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.09",
+      "detail": "Its own 7-day average is $2.18 (+133%).",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
     }
   ],
   "winners": [],
@@ -139,110 +149,110 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 67.85,
-      "spend7dMean": 117.3,
-      "deltaPct": -0.42,
+      "spend": 62.4,
+      "spend7dMean": 87.46,
+      "deltaPct": -0.29,
       "yesterday": {
-        "from": "2026-12-02",
-        "to": "2026-12-02",
-        "spend": 67.85,
-        "clicks": 370,
-        "conversions": 260,
-        "estSubscribers": 132.65,
-        "estCostPerSubscriber": 0.51
+        "from": "2026-12-03",
+        "to": "2026-12-03",
+        "spend": 62.39,
+        "clicks": 168,
+        "conversions": 129,
+        "estSubscribers": 65.82,
+        "estCostPerSubscriber": 0.95
       },
       "last7d": {
-        "from": "2026-11-26",
-        "to": "2026-12-02",
-        "spend": 612.21,
-        "clicks": 2770,
-        "conversions": 2080,
-        "estSubscribers": 1061.22,
-        "estCostPerSubscriber": 0.58
+        "from": "2026-11-27",
+        "to": "2026-12-03",
+        "spend": 574.62,
+        "clicks": 2517,
+        "conversions": 1909,
+        "estSubscribers": 973.98,
+        "estCostPerSubscriber": 0.59
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
       "campaigns": [
-        {
-          "id": "24163535721",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 24.68,
-          "results": 45,
-          "impressions": 13201,
-          "clicks": 64,
-          "costPerResult": 0.55,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 34.62,
-            "totalSpend": 242.34,
-            "clicks": 598,
-            "results": 443,
-            "costPerResult": 0.55
-          },
-          "yesterday": {
-            "from": "2026-12-02",
-            "to": "2026-12-02",
-            "spend": 24.68,
-            "clicks": 64,
-            "conversions": 45,
-            "estSubscribers": 22.96,
-            "estCostPerSubscriber": 1.08
-          },
-          "last7d": {
-            "from": "2026-11-26",
-            "to": "2026-12-02",
-            "spend": 237.31,
-            "clicks": 597,
-            "conversions": 439,
-            "estSubscribers": 223.98,
-            "estCostPerSubscriber": 1.06
-          },
-          "estSubscribers": 223.98,
-          "estCostPerSubscriber": 1.06,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
         {
           "id": "24422704023",
           "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 24.15,
-          "results": 48,
-          "impressions": 4130,
-          "clicks": 68,
-          "costPerResult": 0.5,
+          "spend": 27.72,
+          "results": 68,
+          "impressions": 2133,
+          "clicks": 84,
+          "costPerResult": 0.41,
           "baseline": {
             "days": 7,
-            "meanSpend": 31.08,
-            "totalSpend": 217.58,
-            "clicks": 354,
-            "results": 279,
-            "costPerResult": 0.78
+            "meanSpend": 30.2,
+            "totalSpend": 211.43,
+            "clicks": 384,
+            "results": 295,
+            "costPerResult": 0.72
           },
           "yesterday": {
-            "from": "2026-12-02",
-            "to": "2026-12-02",
-            "spend": 24.15,
-            "clicks": 68,
-            "conversions": 48,
-            "estSubscribers": 24.49,
-            "estCostPerSubscriber": 0.99
+            "from": "2026-12-03",
+            "to": "2026-12-03",
+            "spend": 27.72,
+            "clicks": 84,
+            "conversions": 68,
+            "estSubscribers": 34.69,
+            "estCostPerSubscriber": 0.8
           },
           "last7d": {
-            "from": "2026-11-26",
-            "to": "2026-12-02",
-            "spend": 211.43,
-            "clicks": 385,
-            "conversions": 294,
-            "estSubscribers": 150,
-            "estCostPerSubscriber": 1.41
+            "from": "2026-11-27",
+            "to": "2026-12-03",
+            "spend": 206.32,
+            "clicks": 424,
+            "conversions": 332,
+            "estSubscribers": 169.39,
+            "estCostPerSubscriber": 1.22
           },
-          "estSubscribers": 150,
-          "estCostPerSubscriber": 1.41,
+          "estSubscribers": 169.39,
+          "estCostPerSubscriber": 1.22,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24163535721",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
+          "spend": 21.84,
+          "results": 60,
+          "impressions": 12364,
+          "clicks": 71,
+          "costPerResult": 0.36,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 33.9,
+            "totalSpend": 237.31,
+            "clicks": 597,
+            "results": 439,
+            "costPerResult": 0.54
+          },
+          "yesterday": {
+            "from": "2026-12-03",
+            "to": "2026-12-03",
+            "spend": 21.84,
+            "clicks": 71,
+            "conversions": 60,
+            "estSubscribers": 30.61,
+            "estCostPerSubscriber": 0.71
+          },
+          "last7d": {
+            "from": "2026-11-27",
+            "to": "2026-12-03",
+            "spend": 223.51,
+            "clicks": 588,
+            "conversions": 443,
+            "estSubscribers": 226.02,
+            "estCostPerSubscriber": 0.99
+          },
+          "estSubscribers": 226.02,
+          "estCostPerSubscriber": 0.99,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -251,80 +261,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
-          "spend": 5.69,
+          "spend": 5.47,
           "results": 0,
-          "impressions": 397,
-          "clicks": 4,
+          "impressions": 200,
+          "clicks": 2,
           "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 6.43,
-            "totalSpend": 45.02,
+            "meanSpend": 6.38,
+            "totalSpend": 44.66,
             "clicks": 39,
-            "results": 21,
-            "costPerResult": 2.14
+            "results": 20,
+            "costPerResult": 2.23
           },
           "yesterday": {
-            "from": "2026-12-02",
-            "to": "2026-12-02",
-            "spend": 5.69,
-            "clicks": 4,
+            "from": "2026-12-03",
+            "to": "2026-12-03",
+            "spend": 5.47,
+            "clicks": 2,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-26",
-            "to": "2026-12-02",
-            "spend": 44.66,
-            "clicks": 39,
-            "conversions": 21,
-            "estSubscribers": 10.71,
-            "estCostPerSubscriber": 4.17
+            "from": "2026-11-27",
+            "to": "2026-12-03",
+            "spend": 43.54,
+            "clicks": 36,
+            "conversions": 16,
+            "estSubscribers": 8.16,
+            "estCostPerSubscriber": 5.33
           },
-          "estSubscribers": 10.71,
-          "estCostPerSubscriber": 4.17,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
-        {
-          "id": "24122099676",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 5.49,
-          "results": 165,
-          "impressions": 25483,
-          "clicks": 226,
-          "costPerResult": 0.03,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 9.03,
-            "totalSpend": 63.21,
-            "clicks": 1727,
-            "results": 1329,
-            "costPerResult": 0.05
-          },
-          "yesterday": {
-            "from": "2026-12-02",
-            "to": "2026-12-02",
-            "spend": 5.49,
-            "clicks": 226,
-            "conversions": 165,
-            "estSubscribers": 84.18,
-            "estCostPerSubscriber": 0.07
-          },
-          "last7d": {
-            "from": "2026-11-26",
-            "to": "2026-12-02",
-            "spend": 58.71,
-            "clicks": 1674,
-            "conversions": 1307,
-            "estSubscribers": 666.84,
-            "estCostPerSubscriber": 0.09
-          },
-          "estSubscribers": 666.84,
-          "estCostPerSubscriber": 0.09,
+          "estSubscribers": 8.16,
+          "estCostPerSubscriber": 5.33,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -333,39 +302,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
-          "spend": 5.07,
-          "results": 2,
-          "impressions": 238,
+          "spend": 5.09,
+          "results": 1,
+          "impressions": 307,
           "clicks": 7,
-          "costPerResult": 2.53,
+          "costPerResult": 5.09,
           "baseline": {
             "days": 7,
-            "meanSpend": 6.46,
-            "totalSpend": 45.22,
-            "clicks": 75,
-            "results": 25,
-            "costPerResult": 1.81
+            "meanSpend": 5.91,
+            "totalSpend": 41.36,
+            "clicks": 64,
+            "results": 19,
+            "costPerResult": 2.18
           },
           "yesterday": {
-            "from": "2026-12-02",
-            "to": "2026-12-02",
-            "spend": 5.07,
+            "from": "2026-12-03",
+            "to": "2026-12-03",
+            "spend": 5.09,
             "clicks": 7,
-            "conversions": 2,
-            "estSubscribers": 1.02,
-            "estCostPerSubscriber": 4.97
+            "conversions": 1,
+            "estSubscribers": 0.51,
+            "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-26",
-            "to": "2026-12-02",
-            "spend": 41.36,
-            "clicks": 64,
-            "conversions": 19,
-            "estSubscribers": 9.69,
-            "estCostPerSubscriber": 4.27
+            "from": "2026-11-27",
+            "to": "2026-12-03",
+            "spend": 37.28,
+            "clicks": 54,
+            "conversions": 15,
+            "estSubscribers": 7.65,
+            "estCostPerSubscriber": 4.87
           },
-          "estSubscribers": 9.69,
-          "estCostPerSubscriber": 4.27,
+          "estSubscribers": 7.65,
+          "estCostPerSubscriber": 4.87,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -374,39 +343,80 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
-          "spend": 2.77,
+          "spend": 2.25,
           "results": 0,
-          "impressions": 146,
-          "clicks": 1,
+          "impressions": 213,
+          "clicks": 2,
           "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 2.97,
-            "totalSpend": 20.77,
-            "clicks": 13,
+            "meanSpend": 2.68,
+            "totalSpend": 18.73,
+            "clicks": 11,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-02",
-            "to": "2026-12-02",
-            "spend": 2.77,
-            "clicks": 1,
+            "from": "2026-12-03",
+            "to": "2026-12-03",
+            "spend": 2.25,
+            "clicks": 2,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-26",
-            "to": "2026-12-02",
-            "spend": 18.73,
-            "clicks": 11,
+            "from": "2026-11-27",
+            "to": "2026-12-03",
+            "spend": 15.23,
+            "clicks": 7,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "estSubscribers": 0,
           "estCostPerSubscriber": null,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24122099676",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
+          "spend": 0.03,
+          "results": 0,
+          "impressions": 107,
+          "clicks": 2,
+          "costPerResult": null,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 8.39,
+            "totalSpend": 58.71,
+            "clicks": 1674,
+            "results": 1305,
+            "costPerResult": 0.04
+          },
+          "yesterday": {
+            "from": "2026-12-03",
+            "to": "2026-12-03",
+            "spend": 0.03,
+            "clicks": 2,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
+          },
+          "last7d": {
+            "from": "2026-11-27",
+            "to": "2026-12-03",
+            "spend": 48.74,
+            "clicks": 1408,
+            "conversions": 1103,
+            "estSubscribers": 562.76,
+            "estCostPerSubscriber": 0.09
+          },
+          "estSubscribers": 562.76,
+          "estCostPerSubscriber": 0.09,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -421,7 +431,7 @@
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 2,
+            "days": 1,
             "meanSpend": 0,
             "totalSpend": 0,
             "clicks": 0,
@@ -429,8 +439,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-02",
-            "to": "2026-12-02",
+            "from": "2026-12-03",
+            "to": "2026-12-03",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -438,49 +448,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-26",
-            "to": "2026-12-02",
-            "spend": 0,
-            "clicks": 0,
-            "conversions": 0,
-            "estSubscribers": 0,
-            "estCostPerSubscriber": null
-          },
-          "estSubscribers": 0,
-          "estCostPerSubscriber": null,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
-        {
-          "id": "24316364155",
-          "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
-          "status": "PAUSED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155",
-          "spend": 0,
-          "results": 0,
-          "impressions": 0,
-          "clicks": 0,
-          "costPerResult": null,
-          "baseline": {
-            "days": 1,
-            "meanSpend": 26.71,
-            "totalSpend": 26.71,
-            "clicks": 3,
-            "results": 0,
-            "costPerResult": null
-          },
-          "yesterday": {
-            "from": "2026-12-02",
-            "to": "2026-12-02",
-            "spend": 0,
-            "clicks": 0,
-            "conversions": 0,
-            "estSubscribers": 0,
-            "estCostPerSubscriber": null
-          },
-          "last7d": {
-            "from": "2026-11-26",
-            "to": "2026-12-02",
+            "from": "2026-11-27",
+            "to": "2026-12-03",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -494,12 +463,22 @@
       ],
       "anomalies": [
         {
+          "severity": "medium",
+          "platform": "google",
+          "scope": "campaign",
+          "kind": "cpa_degraded",
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
+          "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.09",
+          "detail": "Its own 7-day average is $2.18 (+133%).",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
+        },
+        {
           "severity": "high",
           "platform": "google",
           "scope": "campaign",
           "kind": "zero_results",
           "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $23.54 for zero conversions",
+          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $20.98 for zero conversions",
           "detail": "Across the last 8 days.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
         },
@@ -508,10 +487,10 @@
           "platform": "google",
           "scope": "campaign",
           "kind": "spend_stopped",
-          "name": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA",
-          "headline": "[TRIAL] [DGEN] VSL page | 6 ads | MU 25-54 | US+CA stopped spending",
-          "detail": "$0.00 yesterday against a 7-day average of $26.71/day — status reads PAUSED.",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316364155"
+          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
+          "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT stopped spending",
+          "detail": "$0.03 yesterday against a 7-day average of $8.39/day — status reads ENABLED.",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
         }
       ],
       "winners": []
@@ -519,8 +498,8 @@
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-12-03T12:19:59.833Z",
-    "ageHours": 0.2,
+    "lastRunAt": "2026-12-04T12:18:25.474Z",
+    "ageHours": 0.22,
     "stale": false,
     "dryRun": true,
     "enabled": false,
@@ -2022,7 +2001,6 @@
       ],
       "dryRun": true,
       "actions": [
-        "WOULD: create \"REEL | If you're in college and you have no time to work out,… | TEST::17991008028090105\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DfzoLFEjiwt/",
         "WOULD: create \"REEL | Weight loss medication gets some people ripped and… | TEST::18190111423419545\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dfz816kACIB/",
         "WOULD: create \"CAROUSEL | 3 moves | TEST::18132125450479216\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df0fR_vIdDl/",
         "WOULD: create \"REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df2M-VgCsf7/",
@@ -2046,15 +2024,10 @@
         "WOULD: create \"CAROUSEL | Lower abs won't show | TEST::17981336424138506\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DgYiPL5lArK/",
         "WOULD: create \"REEL | After a bad night of sleep, your Oura Ring tells you to… | TEST::18050076746827020\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgYpGIFgEoA/",
         "WOULD: create \"REEL | Here's why Thursday evening is the best time to inject… | TEST::17961159846270834\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgaQQwztkv_/",
-        "WOULD: create \"REEL | A ton of carbs for breakfast or lunch will lower your… | TEST::17916389184481529\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgbN5EhBBVh/"
+        "WOULD: create \"REEL | A ton of carbs for breakfast or lunch will lower your… | TEST::17916389184481529\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgbN5EhBBVh/",
+        "WOULD: create \"REEL | Want an aesthetic body | TEST::18156395605547062\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DggXiQ8NPoO/"
       ],
       "created": [
-        {
-          "type": "VIDEO",
-          "label": "REEL | If you're in college and you have no time to work out,… | TEST::17991008028090105",
-          "mediaId": "17991008028090105",
-          "permalink": "https://www.instagram.com/reel/DfzoLFEjiwt/"
-        },
         {
           "type": "VIDEO",
           "label": "REEL | Weight loss medication gets some people ripped and… | TEST::18190111423419545",
@@ -2198,16 +2171,18 @@
           "label": "REEL | A ton of carbs for breakfast or lunch will lower your… | TEST::17916389184481529",
           "mediaId": "17916389184481529",
           "permalink": "https://www.instagram.com/reel/DgbN5EhBBVh/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Want an aesthetic body | TEST::18156395605547062",
+          "mediaId": "18156395605547062",
+          "permalink": "https://www.instagram.com/reel/DggXiQ8NPoO/"
         }
       ],
       "enabled": false,
       "metrics": {
         "visitsField": "instagram_profile_visits",
         "followerDays": [
-          {
-            "day": "2026-11-19",
-            "follows": 3
-          },
           {
             "day": "2026-11-20",
             "follows": 4
@@ -2259,11 +2234,15 @@
           {
             "day": "2026-12-02",
             "follows": 0
+          },
+          {
+            "day": "2026-12-03",
+            "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-12-01",
+        "settledThrough": "2026-12-02",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2284,8 +2263,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-11-25",
-          "until": "2026-12-01"
+          "since": "2026-11-26",
+          "until": "2026-12-02"
         },
         "follows": 0,
         "activeAds": [
@@ -2421,14 +2400,6 @@
       "warnings": [],
       "events24h": [],
       "candidates": [
-        {
-          "id": "17991008028090105",
-          "type": "VIDEO",
-          "label": "REEL | If you're in college and you have no time to work out,… | TEST::17991008028090105",
-          "caption": "If you're in college and you have no time to work out, I'm about to solve that p",
-          "postedAt": "2026-11-16T15:01:03+0000",
-          "permalink": "https://www.instagram.com/reel/DfzoLFEjiwt/"
-        },
         {
           "id": "18190111423419545",
           "type": "VIDEO",
@@ -2620,9 +2591,17 @@
           "caption": "A ton of carbs for breakfast or lunch will lower your productivity. A heavy brea",
           "postedAt": "2026-12-02T00:01:03+0000",
           "permalink": "https://www.instagram.com/reel/DgbN5EhBBVh/"
+        },
+        {
+          "id": "18156395605547062",
+          "type": "VIDEO",
+          "label": "REEL | Want an aesthetic body | TEST::18156395605547062",
+          "caption": "Want an aesthetic body? Deadlifts build a powerlifter body. Heavy deadlifts buil",
+          "postedAt": "2026-12-04T00:01:03+0000",
+          "permalink": "https://www.instagram.com/reel/DggXiQ8NPoO/"
         }
       ],
-      "generatedAt": "2026-12-03T12:19:45.766Z",
+      "generatedAt": "2026-12-04T12:18:14.566Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2631,7 +2610,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1602.53,
+    "ageHours": 1626.52,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -2795,206 +2774,409 @@
     "events24h": {
       "created": [
         {
-          "at": "2026-12-02T15:08:25.398Z",
+          "at": "2026-12-03T15:06:38.755Z",
           "campaign": "tier2",
-          "videoId": "VXwJVVQqmPU",
-          "adId": "833487961147",
+          "videoId": "GNCckwEXLms",
+          "adId": "833605965967",
           "via": "instant",
-          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · tier2 · 2026-12-02",
+          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · tier2 · 2026-12-03",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "5 Minute Beginner Home Workout",
-            "Why I Work Out Every Day",
-            "4 Reasons To Train Daily",
-            "5 Exercises, 30 Seconds Each",
-            "Daily Workout Vs Twice A Week"
+            "What My Sleep Score Showed Me",
+            "My Oura Ring Sleep Score Review",
+            "Sleep Tracking - What I Learned",
+            "How Stress Hit My Sleep Score",
+            "1.5 Years Of Sleep Score Data"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
-            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
-            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
+            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
+            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
+            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
           ],
           "templateAdId": "833495089361",
           "longHeadlines": [
-            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
-            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
-            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
+            "Here's what my sleep score showed me about the stress in my life. See the data.",
+            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
+            "Sleep tracking showed me which stress was costing me sleep. See the full story."
           ]
         },
         {
-          "at": "2026-12-02T15:08:26.920Z",
+          "at": "2026-12-03T15:06:40.235Z",
           "campaign": "tier1",
-          "videoId": "VXwJVVQqmPU",
-          "adId": "833568424205",
+          "videoId": "GNCckwEXLms",
+          "adId": "833606061508",
           "via": "instant",
-          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · tier1 · 2026-12-02",
+          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · tier1 · 2026-12-03",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "5 Minute Beginner Home Workout",
-            "Why I Work Out Every Day",
-            "4 Reasons To Train Daily",
-            "5 Exercises, 30 Seconds Each",
-            "Daily Workout Vs Twice A Week"
+            "What My Sleep Score Showed Me",
+            "My Oura Ring Sleep Score Review",
+            "Sleep Tracking - What I Learned",
+            "How Stress Hit My Sleep Score",
+            "1.5 Years Of Sleep Score Data"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
-            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
-            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
+            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
+            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
+            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
           ],
-          "templateAdId": "833359484598",
+          "templateAdId": "833568424205",
           "longHeadlines": [
-            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
-            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
-            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
+            "Here's what my sleep score showed me about the stress in my life. See the data.",
+            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
+            "Sleep tracking showed me which stress was costing me sleep. See the full story."
           ]
         },
         {
-          "at": "2026-12-02T15:08:28.588Z",
+          "at": "2026-12-03T15:06:41.733Z",
           "campaign": "us",
-          "videoId": "VXwJVVQqmPU",
-          "adId": "833487935494",
+          "videoId": "GNCckwEXLms",
+          "adId": "833685714473",
           "via": "instant",
-          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · us · 2026-12-02",
+          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · us · 2026-12-03",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "5 Minute Beginner Home Workout",
-            "Why I Work Out Every Day",
-            "4 Reasons To Train Daily",
-            "5 Exercises, 30 Seconds Each",
-            "Daily Workout Vs Twice A Week"
+            "What My Sleep Score Showed Me",
+            "My Oura Ring Sleep Score Review",
+            "Sleep Tracking - What I Learned",
+            "How Stress Hit My Sleep Score",
+            "1.5 Years Of Sleep Score Data"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
-            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
-            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
+            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
+            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
+            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
           ],
           "templateAdId": "833495070698",
           "longHeadlines": [
-            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
-            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
-            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
+            "Here's what my sleep score showed me about the stress in my life. See the data.",
+            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
+            "Sleep tracking showed me which stress was costing me sleep. See the full story."
           ]
         },
         {
-          "at": "2026-12-02T15:08:30.184Z",
+          "at": "2026-12-03T15:06:43.391Z",
           "campaign": "rmktg-site",
-          "videoId": "VXwJVVQqmPU",
-          "adId": "833568424262",
+          "videoId": "GNCckwEXLms",
+          "adId": "833605895503",
           "via": "instant",
-          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · rmktg-site · 2026-12-02",
+          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · rmktg-site · 2026-12-03",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "5 Minute Beginner Home Workout",
-            "Why I Work Out Every Day",
-            "4 Reasons To Train Daily",
-            "5 Exercises, 30 Seconds Each",
-            "Daily Workout Vs Twice A Week"
+            "What My Sleep Score Showed Me",
+            "My Oura Ring Sleep Score Review",
+            "Sleep Tracking - What I Learned",
+            "How Stress Hit My Sleep Score",
+            "1.5 Years Of Sleep Score Data"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
-            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
-            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
+            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
+            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
+            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
           ],
-          "templateAdId": "833446150301",
+          "templateAdId": "833568424262",
           "longHeadlines": [
-            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
-            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
-            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
+            "Here's what my sleep score showed me about the stress in my life. See the data.",
+            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
+            "Sleep tracking showed me which stress was costing me sleep. See the full story."
           ]
         },
         {
-          "at": "2026-12-02T15:08:31.877Z",
+          "at": "2026-12-03T15:06:44.779Z",
           "campaign": "rmktg-yt",
-          "videoId": "VXwJVVQqmPU",
-          "adId": "833568468143",
+          "videoId": "GNCckwEXLms",
+          "adId": "833550644310",
           "via": "instant",
-          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · rmktg-yt · 2026-12-02",
+          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · rmktg-yt · 2026-12-03",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "5 Minute Beginner Home Workout",
-            "Why I Work Out Every Day",
-            "4 Reasons To Train Daily",
-            "5 Exercises, 30 Seconds Each",
-            "Daily Workout Vs Twice A Week"
+            "What My Sleep Score Showed Me",
+            "My Oura Ring Sleep Score Review",
+            "Sleep Tracking - What I Learned",
+            "How Stress Hit My Sleep Score",
+            "1.5 Years Of Sleep Score Data"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
-            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
-            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
+            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
+            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
+            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
           ],
-          "templateAdId": "833446150949",
+          "templateAdId": "833568468143",
           "longHeadlines": [
-            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
-            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
-            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
+            "Here's what my sleep score showed me about the stress in my life. See the data.",
+            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
+            "Sleep tracking showed me which stress was costing me sleep. See the full story."
           ]
         },
         {
-          "at": "2026-12-02T15:08:33.145Z",
+          "at": "2026-12-03T15:06:46.278Z",
           "campaign": "us-rmktg-site",
-          "videoId": "VXwJVVQqmPU",
-          "adId": "833432854776",
+          "videoId": "GNCckwEXLms",
+          "adId": "833550572595",
           "via": "instant",
-          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · us-rmktg-site · 2026-12-02",
+          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · us-rmktg-site · 2026-12-03",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "5 Minute Beginner Home Workout",
-            "Why I Work Out Every Day",
-            "4 Reasons To Train Daily",
-            "5 Exercises, 30 Seconds Each",
-            "Daily Workout Vs Twice A Week"
+            "What My Sleep Score Showed Me",
+            "My Oura Ring Sleep Score Review",
+            "Sleep Tracking - What I Learned",
+            "How Stress Hit My Sleep Score",
+            "1.5 Years Of Sleep Score Data"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
-            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
-            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
+            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
+            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
+            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
           ],
           "templateAdId": "833446054940",
           "longHeadlines": [
-            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
-            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
-            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
+            "Here's what my sleep score showed me about the stress in my life. See the data.",
+            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
+            "Sleep tracking showed me which stress was costing me sleep. See the full story."
           ]
         },
         {
-          "at": "2026-12-02T15:08:34.426Z",
+          "at": "2026-12-03T15:06:47.728Z",
           "campaign": "us-rmktg-yt",
-          "videoId": "VXwJVVQqmPU",
-          "adId": "833568431165",
+          "videoId": "GNCckwEXLms",
+          "adId": "833606080288",
           "via": "instant",
-          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · us-rmktg-yt · 2026-12-02",
+          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · us-rmktg-yt · 2026-12-03",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "5 Minute Beginner Home Workout",
-            "Why I Work Out Every Day",
-            "4 Reasons To Train Daily",
-            "5 Exercises, 30 Seconds Each",
-            "Daily Workout Vs Twice A Week"
+            "What My Sleep Score Showed Me",
+            "My Oura Ring Sleep Score Review",
+            "Sleep Tracking - What I Learned",
+            "How Stress Hit My Sleep Score",
+            "1.5 Years Of Sleep Score Data"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose shows the 5 minute daily circuit he recommends for beginners at home.",
-            "Five exercises, 30 seconds each, no equipment. See the full circuit in the video.",
-            "Most beginners train too long, too rarely. See the 4 reasons Daniel Rose trains daily."
+            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
+            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
+            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
           ],
-          "templateAdId": "833359485273",
+          "templateAdId": "833568431165",
           "longHeadlines": [
-            "Here's my 5 minute beginner workout, five exercises at 30 seconds each, no equipment.",
-            "Why I train 5 minutes every day instead of an hour twice a week. Here are the 4 reasons.",
-            "Watch the full 5 minute beginner circuit and the 4 reasons I do it daily at 40 years old."
+            "Here's what my sleep score showed me about the stress in my life. See the data.",
+            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
+            "Sleep tracking showed me which stress was costing me sleep. See the full story."
+          ]
+        },
+        {
+          "at": "2026-12-04T00:08:37.904Z",
+          "campaign": "tier2",
+          "videoId": "AvuD2qMK-HQ",
+          "adId": "833594718657",
+          "via": "instant",
+          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · tier2 · 2026-12-04",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Stopped Deadlifting At 40",
+            "Deadlifts And The Powerlifter Look",
+            "4 Exercises I Do Over Deadlifts",
+            "Deadlift Grip - Go Wider",
+            "Deadlifts - Why I Skip Them"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
+            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
+            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+          ],
+          "templateAdId": "833605965967",
+          "longHeadlines": [
+            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
+            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
+            "I deadlifted for years and stopped at 40. This video shows you why."
+          ]
+        },
+        {
+          "at": "2026-12-04T00:08:39.653Z",
+          "campaign": "tier1",
+          "videoId": "AvuD2qMK-HQ",
+          "adId": "833650912498",
+          "via": "instant",
+          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · tier1 · 2026-12-04",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Stopped Deadlifting At 40",
+            "Deadlifts And The Powerlifter Look",
+            "4 Exercises I Do Over Deadlifts",
+            "Deadlift Grip - Go Wider",
+            "Deadlifts - Why I Skip Them"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
+            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
+            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+          ],
+          "templateAdId": "833606061508",
+          "longHeadlines": [
+            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
+            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
+            "I deadlifted for years and stopped at 40. This video shows you why."
+          ]
+        },
+        {
+          "at": "2026-12-04T00:08:40.867Z",
+          "campaign": "us",
+          "videoId": "AvuD2qMK-HQ",
+          "adId": "833594818272",
+          "via": "instant",
+          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · us · 2026-12-04",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Stopped Deadlifting At 40",
+            "Deadlifts And The Powerlifter Look",
+            "4 Exercises I Do Over Deadlifts",
+            "Deadlift Grip - Go Wider",
+            "Deadlifts - Why I Skip Them"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
+            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
+            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+          ],
+          "templateAdId": "833685714473",
+          "longHeadlines": [
+            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
+            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
+            "I deadlifted for years and stopped at 40. This video shows you why."
+          ]
+        },
+        {
+          "at": "2026-12-04T00:08:42.539Z",
+          "campaign": "rmktg-site",
+          "videoId": "AvuD2qMK-HQ",
+          "adId": "833650939882",
+          "via": "instant",
+          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · rmktg-site · 2026-12-04",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Stopped Deadlifting At 40",
+            "Deadlifts And The Powerlifter Look",
+            "4 Exercises I Do Over Deadlifts",
+            "Deadlift Grip - Go Wider",
+            "Deadlifts - Why I Skip Them"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
+            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
+            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+          ],
+          "templateAdId": "833605895503",
+          "longHeadlines": [
+            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
+            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
+            "I deadlifted for years and stopped at 40. This video shows you why."
+          ]
+        },
+        {
+          "at": "2026-12-04T00:08:43.772Z",
+          "campaign": "rmktg-yt",
+          "videoId": "AvuD2qMK-HQ",
+          "adId": "833650912510",
+          "via": "instant",
+          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · rmktg-yt · 2026-12-04",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Stopped Deadlifting At 40",
+            "Deadlifts And The Powerlifter Look",
+            "4 Exercises I Do Over Deadlifts",
+            "Deadlift Grip - Go Wider",
+            "Deadlifts - Why I Skip Them"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
+            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
+            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+          ],
+          "templateAdId": "833568468143",
+          "longHeadlines": [
+            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
+            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
+            "I deadlifted for years and stopped at 40. This video shows you why."
+          ]
+        },
+        {
+          "at": "2026-12-04T00:08:44.945Z",
+          "campaign": "us-rmktg-site",
+          "videoId": "AvuD2qMK-HQ",
+          "adId": "833594810343",
+          "via": "instant",
+          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · us-rmktg-site · 2026-12-04",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Stopped Deadlifting At 40",
+            "Deadlifts And The Powerlifter Look",
+            "4 Exercises I Do Over Deadlifts",
+            "Deadlift Grip - Go Wider",
+            "Deadlifts - Why I Skip Them"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
+            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
+            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+          ],
+          "templateAdId": "833550572595",
+          "longHeadlines": [
+            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
+            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
+            "I deadlifted for years and stopped at 40. This video shows you why."
+          ]
+        },
+        {
+          "at": "2026-12-04T00:08:46.457Z",
+          "campaign": "us-rmktg-yt",
+          "videoId": "AvuD2qMK-HQ",
+          "adId": "833594832171",
+          "via": "instant",
+          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · us-rmktg-yt · 2026-12-04",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Stopped Deadlifting At 40",
+            "Deadlifts And The Powerlifter Look",
+            "4 Exercises I Do Over Deadlifts",
+            "Deadlift Grip - Go Wider",
+            "Deadlifts - Why I Skip Them"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
+            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
+            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+          ],
+          "templateAdId": "833606080288",
+          "longHeadlines": [
+            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
+            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
+            "I deadlifted for years and stopped at 40. This video shows you why."
           ]
         }
       ],

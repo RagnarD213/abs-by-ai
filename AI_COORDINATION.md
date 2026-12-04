@@ -35,14 +35,21 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**RA-25:REVIEW:2026-12-03:Codex:M2.** [Opening and rewind storyboard](http://127.0.0.1:10525/), 22 seconds, 1080p, checked on the M6. Slate blue approved. All four matching frame pairs checked independently. With Dan for frame selection. The moving opening and rewind need review before the full ad.
 **RA-24:M2-DELIVERED:2026-12-03:Codex.** Full 3:21 cut delivered for Dan’s review. [Review](http://127.0.0.1:11624/)
 
-**RA-23:REVIEW:2026-12-03:Codex.** [Pool comparison A/B](http://127.0.0.1:10424/pool-compare-r2/index.html). Four animated shots and eight proposed frame pairs. Wood quiz passage checked. Remaining filmed footage is in production.
+**[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
+
+**RA-32:REVIEW:2026-12-03:Codex.**
+
+
+
+
+**RA-23:REVIEW:2026-12-03:Codex.** [Pool A/B](http://127.0.0.1:10424/pool-compare-r2/index.html) (4 animated shots, 8 frame pairs) + [reveal transition](http://127.0.0.1:10424/#pool-opening); wood quiz checked, frames/music approved, remaining footage in production.
 
 **RO-40:QUEUED:2026-12-03:Codex:M2.** Dan approved the [R5 opening](http://127.0.0.1:10245/). Both Macs acknowledged the full-film round in the named M2 queue, chat-RO-40-R6.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
-**RA-23:ACTIVE:2026-12-03:Codex.** Pool animation and continuing the edit authorized. Frames and final music transition approved. M2 capacity wait armed; signed-in Flow available.
 
 **RA-28:ADS-DRAFT:2026-12-02:Antigravity.** YT `7KqdFwVJLtI`+X2 done; needs GAT campaign call. `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`.
 
@@ -53,16 +60,13 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **DS48:HOLD:2026-12-02:Codex.** X2; Feb17-9AM-Central waiting-list plan; `Docs/DS48_SETUP_RECEIPT_20261202.md`.
 
-**RA-22:REVIEW:2026-12-02:Codex:M2.** [R4 graphics recut](http://127.0.0.1:10222/round4/). Nine narrated1080p previews checked, fresh independent inspection and sound-ready handoff complete. Awaiting graphics direction and oil17/70; fullad not rendered. Locked choices preserved.
 
 **[RA-29:SETUP:2026-12-02:Antigravity:M6](http://127.0.0.1:10201/).** R2 backup verified; X2 revised awaiting final OK.
 
-**RA-21:REVIEW:2026-12-02:Codex.** GAT L05. Wood, breakfast cards, House colour, original framing and House bass locked. [Four narrated excerpts](http://127.0.0.1:10521/), starting with the potato reveal and invitation. Awaiting Dan.
-
-**RO-40:REVIEW:2026-12-02:Codex:M2.** [Round 3](http://127.0.0.1:10242/). Revised opening and four list reveals checked. Waiting for Dan on the opening and the smiling, glasses-on meal frames before animation.
+**RA-21:REVIEW:2026-12-03:Codex.** [Full landscape cut](http://127.0.0.1:10921/) delivered for Dan’s review.
 
 
-**[DS-46:REVIEW:2026-12-02:Codex:M2](http://127.0.0.1:10150/?round=4).** R4 crunch source.
+
 
 **[SL-29:REVIEW:2026-12-02:Antigravity:M2](http://127.0.0.1:9832/).** Celebrity Ozempic SFL R2 (A, B, C) delivered: vertical intro crops + Amy upward reaction test; awaiting Dan's review.
 
@@ -88,8 +92,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **GAT-funnel:LIVE-NOT-LAUNCHED:2026-11-18:Claude.** Round 8 live. Next: Grokbot test orders; one-page checkout handoff in README. `Docs/GAT_SALES_PAGE_BUILD_RECEIPT_20261117.md`.
 
 
-**CLIPLIB-V2:WAIT:2026-12-03:Codex.** Chrome restored; Dan allowed Flow-only work outside M6 reservation. Submitted ONE unchanged39Fastr3-t2 retry at10credits; Flow refused under prominent-people policy, no output. STOPPED; no second retry/model switch/further generation.486/5000 counted,reserved0; refund unverified.47files freshly reconciled local/M2/register/archive, prior Drive proofs retained. Pending Dan choice: hold39 and continue5calls for18/28/30 (est56credits), or pause. Local checks stay behind Joint Vigor; final motion approval/keeperIDs pending. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
-**CLIPLIB-V2:WAIT:2026-12-02:Codex.** Cooldown completed and M6slot obtained20:23:04UTC; fresh own Flow state then exposed reCAPTCHA-service connection error. No challenge visible, no Retry clicked. Manual reload/verification and browser return required; one retry still unused.476/5000 counted,reserved0; no new output.47providerfiles/all9newreview outcomes archived,3newfullqualityPASSs. M6slot released, Joint Vigor priority unchanged. Final motion approval/keeperIDs pending. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
+**CLIPLIB-V2:WAIT:2026-12-03:Codex.** Flow retry for 39Fastr3-t2 refused (prominent-people policy); stopped, 486/5000 credits, 47 files archived. Next: Dan chooses hold 39 + continue 18/28/30 (56 cr) or pause. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
 
 **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
@@ -229,12 +232,12 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RO-18 HOLD 2026-10-27, Claude.** Waitlist, YouTube Wed Jan 13 2027; FB/IG Jan 14 noon; TikTok direct upload Jan 14. `Docs/RO18_SETUP_RECEIPT_20261027.md`
 
 
-**Footage records sync - BLOCKED 2026-10-25, Codex.** August3 offload, October23 copy/routing and initial finished B-roll backups verified. Processing owner backs up later clips. Next: safe-push owned records after live shared edits clear. Receipts: `Docs/SHOOT_20260803_OFFLOAD_RECEIPT_20261025.md`, `Media/footage-index/shoot-20261023/finished-broll-backup-20261025/result.json`.
-**Wallpaper favorites - MAC APPROVAL PENDING 2026-10-25, Codex task-7.** Web save/remove/restore verified on 49b86329, correct October 21 original, private access preserved. Source recovery hashes match. Reader remains uninstalled; disable/restore safeguards tested. Next: Dan approves separate Keychain key, favorites-only server grant and LaunchAgent, then real three-screen rotation verification. `scripts/brief/wallpaper/README.md`.
+**Footage records sync - BLOCKED 2026-10-25, Codex.** Aug3/Oct23/B-roll backups verified. Next: safe-push after shared edits clear. `Docs/SHOOT_20260803_OFFLOAD_RECEIPT_20261025.md`.
+**Wallpaper favorites - MAC APPROVAL PENDING 2026-10-25, Codex.** Web save/restore verified; reader uninstalled. Next: Dan approves Keychain key + LaunchAgent for 3-screen rotation. `scripts/brief/wallpaper/README.md`.
 
-**Calories Not Losing Weight SFL Setup - HOLD 2026-10-25, Codex.** Five C covers approved; all media/backups checked. Five shared-waitlist entries: Jan 4/5/8/9/11, 2027, 9 AM Central, after parent Dec 27. Blotato 197/200; no live Short schedules. Next: existing daily top-up queues four destinations per Short, then release checks. Receipt: `Docs/SL08_SETUP_RECEIPT_20261025.md`.
+**Calories Not Losing Weight SFL Setup - HOLD 2026-10-25, Codex.** 5 C covers approved; waitlisted Jan 4-11, 2027 (after parent Dec 27). Next: daily top-up. `Docs/SL08_SETUP_RECEIPT_20261025.md`.
 
-**Arms Shoulders Workout LFC Setup - CAPACITY HOLD 2026-10-25, Codex.** Dan approved Jan 6, 2027 YouTube 9 AM Chicago; socials Jan 7 noon. Setup ready; shared waitlist eligible. Queue 197/200, needs four. Top-up preserves approved date; seven tests pass. Backups/covers/article verified. Commits saved; push blocked by live shared files. Next: existing daily top-up schedules when room opens. No Dan action. RO-04 stays finalized until verified scheduling. Receipt: `Docs/RO04_SETUP_RECEIPT_20261025.md`.
+**Arms Shoulders Workout LFC Setup - CAPACITY HOLD 2026-10-25, Codex.** Approved Jan 6/7, 2027; waitlisted (197/200). Backups/covers/article verified. Next: daily top-up. `Docs/RO04_SETUP_RECEIPT_20261025.md`.
 
 **ChatGPT Ads account - NEEDS DAN 2026-10-23, Codex.** Final creation prepared for Rose Digital Holdings LLC (US, USD, Chicago); awaiting action-time approval of OpenAI advertising/promo terms. Research complete: BetterMe and Fitbod observed. No campaign or spend. Evidence: `Research/ChatGPT Ads 2026-10-23/research-evidence.json`. Next: submit once approved, verify account.
 
