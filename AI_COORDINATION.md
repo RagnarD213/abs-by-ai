@@ -44,7 +44,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:REVIEW:2026-12-04:Codex.** [Sheer sarongs and closer pool framing](http://127.0.0.1:10424/pool-sarong-r3/index.html). Previous A/B rejected. New composition and wardrobe await Dan. Four prior motion takes and approved music; wood quiz passage checked.
+**RA-23:ACTIVE:2026-12-04:Codex.** Sarong frames approved. Original chat claims one Flow tab for 8 pool shots following RA-22 thumbnail delivery. Entrance fallback Runway, then Replicate up to $15 total on subscription failure. M2 queued.
 
 **RO-40:QUEUED:2026-12-03:Codex:M2.** Dan approved the [R5 opening](http://127.0.0.1:10245/). Both Macs acknowledged the full-film round in the named M2 queue, chat-RO-40-R6.
 
