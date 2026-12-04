@@ -2,11 +2,17 @@ AD (Great Again T long ad). Task name: `GAT L23 AD R1`.
 
 # RA-26: Great Again T L23: The Frog Study
 
+## December 4 full cut review
+
+**December 4, 2026. [Review the full Breaking News ad](http://127.0.0.1:10540/).** The 3:31 landscape cut awaits Dan's review. The first 1,681 pictures match the approved 56-second opening frame for frame. The study comparisons and quiz stay on the video wall, with real desktop channel proof at 2:33 and separate original photo panels at 2:45 and 2:59. The panels have 3.904 seconds of live presenter footage between them. The recorded close says, “Click the button below right now and start the quiz.” The matching VLC copy is in `Videos to Review`.
+
+The final 1920×1080 render is 6,334 native frames with SHA-256 `d039991194a03d68b27028381cd0dae534bd3480597686781d7a91e3a372dc46`. The voice check passed at −14.2 LUFS and −1.5 dBTP. The exact-file watch judged all 59 artifacts, with 0 open defects and a separate 62-frame scan. The M6 mirror served matching bytes and sought to the photo section and final quiz. The player was handed back paused at the beginning with sound ready. Build, edit sheet, and check receipts are on the M2 in `/Volumes/Extreme/_edit_work/RA-26/r1/full-ad/`.
+
+The generic off-set pacing measurements recorded 9% off the main scene, a 69.2-second palette hold and 7.7 detected picture changes per minute. The approved studio keeps the background fixed while proof graphics change on its video wall. The review stays on Dan’s requested treatment. The fixed-set exception is documented in `qa/locked-studio-style.json`. The current phrase-caption check matched 156 of 157 starts and found all caption artwork present. It flagged timing differences on 20 cues, including cues in the approved opening. This file is the creative review copy.
+
 ## December 4 approval to build the full ad
 
-Dan approved the 56-second opening and directed the full edit. “I approve the longer opening. Keep the Breaking News set and the graphics on the video wall and go ahead with the full ad.” Lock the reviewed 1,681 pictures and stereo voice from the [56-second cut](http://127.0.0.1:10537/) with SHA-256 \`69dbe404388512054358c4ea3fc20d8838cec06d9c7cd1b3f05d369525602a22\`.
-
-The full landscape edit is rendering on its existing M2 work location at 3:35. It uses the verified original transformation photos, genuine desktop counts, and the real first quiz question from the approved L20 cut. Finish with the recorded take that directs viewers to the quiz. The full ad goes to Dan for review.
+Dan approved the 56-second opening and directed the full edit. “I approve the longer opening. Keep the Breaking News set and the graphics on the video wall and go ahead with the full ad.” Lock the reviewed 1,681 pictures and stereo voice from the [56-second cut](http://127.0.0.1:10537/) with SHA-256 `69dbe404388512054358c4ea3fc20d8838cec06d9c7cd1b3f05d369525602a22`.
 
 **December 4, 2026. [Review the 56-second Breaking News opening](http://127.0.0.1:10537/).** The approved opening is intact. The video wall carries the atrazine setup, comparison maps, study findings and the pivot to men over 40. Dan approved this opening and directed the full edit.
 
