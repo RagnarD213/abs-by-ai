@@ -6222,19 +6222,19 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T long ad). Name this chat \"GAT L05 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md`: cut \"Great Again T L05: The \"Healthy\" Breakfast That's Lowering Your Testosterone\" from the 11/13 green-screen shoot, rolls C1911. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
    "state": "draft_review",
-   "note": "R9 both full-screen VSL invitations checked, ready for a template decision.",
+   "note": "Three checked CTA typography samples, awaiting A, B or C.",
    "order": 241,
    "updated": "2026-12-04",
    "by": "Codex",
-   "rev": 21,
+   "rev": 22,
    "syncedRev": 2,
    "editor": "Codex",
    "needs": "",
    "hold": "",
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md` for RA-21 \"Great Again T L05: The \"Healthy\" Breakfast That's Lowering Your Testosterone\". Use `.claude/skills/ad-edit/SKILL.md` as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire RA-21`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set RA-21 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
-   "review_question": "Approve the invitation design for both L05 placements and as the Great Again T full-screen CTA standard?",
-   "review_url": "http://127.0.0.1:11021/",
+   "review_question": "Which lettering should appear in both invitations: A, B or C?",
+   "review_url": "http://127.0.0.1:11121/",
    "review_ready_at": 1796397855.509415
   },
   {
@@ -7031,7 +7031,7 @@
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/WV-02-vsl-2-start-landing-page-video.md` for WV-02 \"VSL 2: /start landing-page video\". Use `.claude/skills/website-video/SKILL.md` as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire WV-02`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set WV-02 delivered --by Gemini` and stop for my review. Never upload, schedule or publish."
   },
- {
+  {
    "id": "AV-14",
    "parent_id": "RA-22",
    "list": "3",
@@ -7055,7 +7055,7 @@
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/AV-14-gat-l07-vertical.md` for AV-14 \"Great Again T L07: Low-Fat Diet (9:16)\". Use `.claude/skills/shortad-from-longform/SKILL.md` as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire AV-14`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set AV-14 delivered --by Gemini` and stop for my review. Never upload, schedule or publish."
   },
- {
+  {
    "id": "AS-14",
    "parent_id": "RA-22",
    "list": "3",
@@ -7079,5 +7079,5 @@
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/AS-14-gat-l07-square.md` for AS-14 \"Great Again T L07: Low-Fat Diet (1:1)\". Use `.claude/skills/shortad-from-longform/SKILL.md` as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire AS-14`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set AS-14 delivered --by Gemini` and stop for my review. Never upload, schedule or publish."
   }
-]
+ ]
 }
