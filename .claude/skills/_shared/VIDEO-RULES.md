@@ -14,6 +14,16 @@ Record each photo's original path/hash, original dimensions, crop box, display r
 
 RA-22 regression: three studio portraits copied into the after card at about2:43 matched their derivative JPEGs but lost too much arm room and were not centered like the approved example. Trace the originals, restore the approved framing, and inspect all panels in the actual film. Do not clear them by hash preservation alone.
 
+## Realistic human performance in complex AI scenes
+
+Watch the entire take at normal speed, then watch the selected frames between the preceding shot and the reaction, with the intended crop, grade and cue. Check the beginning, the hardest movement and the last visible frame. Look for skin that keeps its age, texture and natural variation as wet highlights or shadows move. Watch the face, hands and unclothed skin during the reveal and any end-card replay.
+
+Follow the action through a complete transfer of weight. For a step, watch the supporting leg load, the body rise over it and the trailing leg release. Check grip and rail contact, displaced water, the direction of the gaze and whether people in the background behave naturally. A closer angle can hide a footfall when the knee, hip and shoulder still communicate the transfer. Ground the judgment in the shot as a viewer will see it.
+
+Regenerate a key shot when skin looks waxy or painted, the subject glides or poses through the action, or someone freezes in the background. Change what caused the failure: use a real movement reference for timing, simplify the blocking or try an angle that makes the action readable. Compare the replacement in the same edit. Use a shorter selection only if it still tells the whole intended beat. Preserve the approved character, physique, wardrobe and music cue through retries.
+
+Dan’s reference is the Great Again T L17 front pool exit, approved December 4, 2026. In the [approved opening](http://127.0.0.1:10424/pool-exit-r2/pool-exit-t3.mp4), watch 10.90–13.00 seconds. The man checks his footing, loads the knee and rises before the women react. Source archive `G-997e6b498f586e6f`, take `L17-r3-09-t3`, native frames 20–69 at 24 fps. Use this as a performance benchmark across formats. Camera angle and shot length are editorial choices for each scene.
+
 ## Direct-response video editing
 
 Dan, December 2, 2026. Edit ads, VSLs, upsells and sales cutdowns as a direct-response marketer. Start with the buyer. What makes them stop, how quickly can they see the benefit, what makes the promise believable, and why should they click now? Spend editing and review time on those moments. Preserve Dan’s approved filmed wording and voice.

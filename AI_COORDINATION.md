@@ -47,7 +47,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:REVIEW:2026-12-04:Codex.** [Compare the front and side exits at 10.90s](http://127.0.0.1:10424/pool-exit-r2/index.html). Both rendered and checked. Waiting for Dan to choose the moving shot before the full cut.
+**RA-23:QUEUED:2026-12-04:Codex.** Dan approved the front pool exit, 09-t3 native frames 20–69. M2 continuation armed. Next is the orange-dress presenter in motion, then the full 16:9 cut.
 
 **RO-40:ACTIVE:2026-12-04:Codex:M6.** R7 full-film revision began at 12:44 p.m. Central on M6, using the verified SSK checkpoint and chat-RO-40-R7. [R6 full film](http://127.0.0.1:10246/).
 

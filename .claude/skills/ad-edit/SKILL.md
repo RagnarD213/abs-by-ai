@@ -20,6 +20,8 @@ When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, 
 Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit.
 
 
+For complex generated scenes, apply the [human performance check](../_shared/VIDEO-RULES.md#realistic-human-performance-in-complex-ai-scenes) to the moving shot in the edit. Regenerate visible failures in skin, weight transfer, contact or background behavior before presenting the shot.
+
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 
 Whenever proposing spoken-line cuts, trims, or cutdowns (to fit a Short under 66 s / 60 s, tighten a Short from long-form, or trim an ad, long-form video, or VSL), **always paste the full continuous word-for-word transcript and mark every proposed deletion inline with strikethrough** (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages), never just timestamp bullets or isolated snippets. Put the concise runtime math (current length, seconds cut, `1.0x` length, and accelerated speed/length if speeding up) directly below the transcript. Applies across Claude, Codex and Antigravity (`AGENTS.md`, `_shared/VIDEO-RULES.md`, memory `proposed-cuts-full-transcript-strikethrough`).
