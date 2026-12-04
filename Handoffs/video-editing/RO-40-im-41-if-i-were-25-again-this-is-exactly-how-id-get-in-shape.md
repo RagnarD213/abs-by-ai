@@ -120,3 +120,9 @@ Both Macs acknowledged the full-film request under `chat-RO-40-R6` with Codex as
 ## Round 6 full-film review copy
 
 December 4. [Play the full 6:19 film](http://127.0.0.1:10246/). The M2 session started December 3 at 5:29 p.m. Central and finished the full MP4 at 8:49 p.m. The original review address conflicted with an older cached page. The replacement on M6 serves the verified 1080p MP4 and matching SRT. Its SHA-256 is `058d54bc2509dafd718ad4276879c549461c6612981367eb9171e56e44f42aa4`. The editor checked the film. Independent review is pending the recorded quality disposition for Voice C, the meal disclosure at 0:45.65–0:46.28 and eight wider presenter holds. Visual inspection identified the 13 subtitle-detector flags as picture elements.
+
+## Round 7 full-film revisions on M6
+
+December 4. Dan requested the edit move to M6. The M6 started the Round 7 editor at 12:44 p.m. Central. The verified local working folder is `/Volumes/SSK SSD/_edit_work/RO-40`. The file manifest, source readback and transfer smoke test are in `r7/checkpoint.json`. The M6 and its render queue both resolve to this folder. The [previous full-film review](http://127.0.0.1:10246/) stays available.
+
+The immutable job `chat-RO-40-R7` carries the full revision brief. It calls for matching squat/deadlift X marks, new machine and cable sequences and distinct poolside workouts, cuts to the two spoken restarts, Dan eating well, believable electrolyte powder, the left/right food comparison, improved backgrounds and an overall visual pass. Check the complete revised export and matching subtitles before review.

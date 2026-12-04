@@ -49,7 +49,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-23:REVIEW:2026-12-04:Codex.** [14.57-second pool realism test](http://127.0.0.1:10424/pool-realism/index.html). Revised entrance checked. Dan to decide whether the 10.90–12.07s exit needs a filmed pickup before the full render.
 
-**RO-40:REVIEW:2026-12-04:Codex:M2.** [Full R6 film](http://127.0.0.1:10246/). Rendered and editor-checked. Independent review pending the voice, label and framing disposition. Verified M6 delivery.
+**RO-40:ACTIVE:2026-12-04:Codex:M6.** R7 full-film revision began at 12:44 p.m. Central on M6, using the verified SSK checkpoint and chat-RO-40-R7. [R6 full film](http://127.0.0.1:10246/).
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 
