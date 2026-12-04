@@ -2,7 +2,13 @@ AD (Great Again T long ad). Task name: `GAT L23 AD R1`.
 
 # RA-26: Great Again T L23: The Frog Study
 
-**December 4, 2026. [Review the 56-second Breaking News opening](http://127.0.0.1:10537/).** The approved opening is intact. The video wall carries the atrazine setup, comparison maps, study findings and the pivot to men over 40. The first review is awaiting Dan. Continue the remaining asset approvals before the full ad render.
+## December 4 approval to build the full ad
+
+Dan approved the 56-second opening and directed the full edit. “I approve the longer opening. Keep the Breaking News set and the graphics on the video wall and go ahead with the full ad.” Lock the reviewed 1,681 pictures and stereo voice from the [56-second cut](http://127.0.0.1:10537/) with SHA-256 \`69dbe404388512054358c4ea3fc20d8838cec06d9c7cd1b3f05d369525602a22\`.
+
+The full landscape edit is queued on its existing M2 work location. Use verified first-party photos, authentic channel proof, and the already approved real quiz capture where appropriate. Finish with the recorded take that directs viewers to the quiz. The full ad goes to Dan for review.
+
+**December 4, 2026. [Review the 56-second Breaking News opening](http://127.0.0.1:10537/).** The approved opening is intact. The video wall carries the atrazine setup, comparison maps, study findings and the pivot to men over 40. Dan approved this opening and directed the full edit.
 
 The checked 1080p file uses the original 169 opening pictures, followed by C1912 source frames [14135, 15426) and [15537, 15758). It uses the complete generations pickup. The voice measures −14.2 LUFS and −1.6 dBTP. The M6 review and VLC copies match the independently checked file, and the review player is paused at the beginning with sound ready. Recipes and receipts are under \`/Volumes/Extreme/_edit_work/RA-26/r1/longer-opening/\` on the M2.
 
