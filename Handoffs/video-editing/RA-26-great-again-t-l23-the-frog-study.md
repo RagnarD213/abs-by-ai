@@ -2,7 +2,11 @@ AD (Great Again T long ad). Task name: `GAT L23 AD R1`.
 
 # RA-26: Great Again T L23: The Frog Study
 
-**December 4, 2026. [Review the three news-studio openings](http://127.0.0.1:10532/).** Dan asked to see an independent news atmosphere. Choose between **Investigation Desk** (midnight-blue map wall, recommended), **Late-Night Radio** (amber acoustic studio), and **Breaking News** (burgundy-lit video wall). All three are empty, original virtual sets. They use the same 5.64-second C1912 take, house key, crop, grade, captions, frog card, and exact stereo audio as the kitchen round. Each is available at 1080p, alongside the synchronized comparison. Dan’s background choice is pending.
+**December 4, 2026. [Review the revised Breaking News opening](http://127.0.0.1:10536/).** Dan chose the Breaking News set. “The Frog Study,” the frog illustration, and the Male-to-Female change now sit inside the studio’s video wall, tracking its perspective and visible panel seams. The revised 5.64-second opening uses the original take, house key, framing, color, captions, timing, and bit-identical stereo audio. The graphic is awaiting Dan’s approval.
+
+The M2’s final review file, wall-graphic recipe, and independent check are in `/Volumes/Extreme/_edit_work/RA-26/r1/news-wall/`. The exact 1080p file decoded to 169 frames, matched the prior opening’s audio, and scrubbed in the M6 review player. The player was checked muted and left paused, sound-ready, and at the beginning.
+
+The [earlier three-studio comparison](http://127.0.0.1:10532/) remains available for reference.
 
 The M2 studio recipe, original landscape plates and checks are in `/Volumes/Extreme/_edit_work/RA-26/r1/studios/`. The M6 managed review mirror serves matching media hashes and supports scrubbing. The side-by-side player played through silently and scrubbed to its midpoint. All four players were returned to the beginning, paused and sound-ready.
 
@@ -11,6 +15,10 @@ The [earlier white and wood kitchen comparison](http://127.0.0.1:10530/) is stil
 The M2 rendered the paired 1080p versions from C1912 frames 13966–14134 at 29.97 fps. Both exports share the same complete third hook, presenter crop and grade, captions, frog graphic and stereo voice. A source timing check identified and corrected a clipped last word before delivery. The final graphic leaves clear space between the illustration and its heading.
 
 The key’s motion-compensated flicker was 0.399 overall and 0.255 at the hair relative to the camera footage. The skin-edge dark-rim fraction was 0.85% versus 5.58% in the source. Independent exact-file review confirmed at least 82 pixels of hair clearance, frame synchronization, identical audio payloads, and −14.1 LUFS / −1.7 dBTP. The managed M6 player was tested silently at desktop and 390-pixel widths. All three players were left paused and sound-ready. Work and receipts are on the M2 at `/Volumes/Extreme/_edit_work/RA-26/r1/`.
+
+## December 4 background decision
+
+Dan chose the **Breaking News** set and asked for the frog graphic to feel like part of the news studio. Use the wall treatment in the next draft once he approves this opening.
 
 ## R1 preparation
 
