@@ -47,7 +47,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:REVISION:2026-12-04:Codex.** Pool realism test queued on M2. Dan rejected the women sitting and the older man’s final pool performance. Keep the middle and 10.90s music cue. No new paid runs.
+**RA-23:REVIEW:2026-12-04:Codex.** [14.57-second pool realism test](http://127.0.0.1:10424/pool-realism/index.html). Revised entrance checked. Dan to decide whether the 10.90–12.07s exit needs a filmed pickup before the full render.
 
 **RO-40:REVIEW:2026-12-04:Codex:M2.** [Full R6 film](http://127.0.0.1:10246/). Rendered and editor-checked. Independent review pending the voice, label and framing disposition. Verified M6 delivery.
 
