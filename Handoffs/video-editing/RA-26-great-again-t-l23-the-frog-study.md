@@ -2,7 +2,7 @@ AD (Great Again T long ad). Task name: `GAT L23 AD R1`.
 
 # RA-26: Great Again T L23: The Frog Study
 
-**December 4, 2026. [Review the revised Breaking News opening](http://127.0.0.1:10536/).** Dan chose the Breaking News set. “The Frog Study,” the frog illustration, and the Male-to-Female change now sit inside the studio’s video wall, tracking its perspective and visible panel seams. The revised 5.64-second opening uses the original take, house key, framing, color, captions, timing, and bit-identical stereo audio. The graphic is awaiting Dan’s approval.
+**December 4, 2026. [Review the revised Breaking News opening](http://127.0.0.1:10536/).** Dan chose the Breaking News set. “The Frog Study,” the frog illustration, and the Male-to-Female change now sit inside the studio’s video wall, tracking its perspective and visible panel seams. The revised 5.64-second opening uses the original take, house key, framing, color, captions, timing, and bit-identical stereo audio. Dan approved this graphic and requested the longer cut.
 
 The M2’s final review file, wall-graphic recipe, and independent check are in `/Volumes/Extreme/_edit_work/RA-26/r1/news-wall/`. The exact 1080p file decoded to 169 frames, matched the prior opening’s audio, and scrubbed in the M6 review player. The player was checked muted and left paused, sound-ready, and at the beginning.
 
@@ -18,7 +18,7 @@ The key’s motion-compensated flicker was 0.399 overall and 0.255 at the hair r
 
 ## December 4 background decision
 
-Dan chose the **Breaking News** set and asked for the frog graphic to feel like part of the news studio. Use the wall treatment in the next draft once he approves this opening.
+Dan approved the **Breaking News** set and built-in video-wall graphic on December 4, 2026: “Okay, that looks good. Keep the Breaking News set and the graphic on the video wall. Go ahead with the longer cut.” Lock the approved 169-frame opening. Carry the wall treatment into the longer first review through the study and its payoff.
 
 ## R1 preparation
 
