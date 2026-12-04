@@ -10,9 +10,6 @@
     "assistant::Take out trash",
     "assistant::Take bulk trash and recycling and put them back",
     "assistant::Take in mail and amazon packages",
-    "assistant::Clean cold brew dispenser",
-    "assistant::Make cold brew",
-    "assistant::Do all dirty laundry",
     "assistant::Cook meal prep 11/29",
     "assistant::Cook salmon 11/29",
     "assistant::Car inspection"
@@ -253,9 +250,6 @@
     "assistant::Take out trash": "2026-11-26",
     "assistant::Take bulk trash and recycling and put them back": "2026-11-26",
     "assistant::Take in mail and amazon packages": "2026-11-26",
-    "assistant::Clean cold brew dispenser": "2026-11-27",
-    "assistant::Make cold brew": "2026-11-27",
-    "assistant::Do all dirty laundry": "2026-11-27",
     "assistant::Cook meal prep 11/29": "2026-11-29",
     "assistant::Cook salmon 11/29": "2026-12-01",
     "assistant::Car inspection": "2026-12-01"
