@@ -37,7 +37,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
-**RA-25:REVIEW:2026-12-04:Codex:M2.** [R6 counter wipe and brief glance](http://127.0.0.1:10538/). Checked START and END stills await Dan. Keep R5 foreground, slate blue and 4.34 s walk-in. Motion and full render pending.
+**RA-25:REVIEW:2026-12-04:Codex:M2.** [R7 opening and rewind in motion](http://127.0.0.1:10539/). Wife wipes then glances. Original fork lift and 4.34 s walk-in verified; rewind 6.87 s. M6 playback checked; waiting on Dan before the full render.
 **RA-25:REVIEW:2026-12-03:Codex:M2.** [Opening and rewind storyboard](http://127.0.0.1:10525/), 22 seconds, 1080p, checked on the M6. Slate blue approved. All four matching frame pairs checked independently. With Dan for frame selection. The moving opening and rewind need review before the full ad.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
