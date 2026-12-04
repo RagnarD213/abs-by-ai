@@ -6,7 +6,7 @@ AD (Great Again T long ad). Task name: `GAT L23 AD R1`.
 
 Dan approved the 56-second opening and directed the full edit. “I approve the longer opening. Keep the Breaking News set and the graphics on the video wall and go ahead with the full ad.” Lock the reviewed 1,681 pictures and stereo voice from the [56-second cut](http://127.0.0.1:10537/) with SHA-256 \`69dbe404388512054358c4ea3fc20d8838cec06d9c7cd1b3f05d369525602a22\`.
 
-The full landscape edit is queued on its existing M2 work location. Use verified first-party photos, authentic channel proof, and the already approved real quiz capture where appropriate. Finish with the recorded take that directs viewers to the quiz. The full ad goes to Dan for review.
+The full landscape edit is rendering on its existing M2 work location at 3:35. It uses the verified original transformation photos, genuine desktop counts, and the real first quiz question from the approved L20 cut. Finish with the recorded take that directs viewers to the quiz. The full ad goes to Dan for review.
 
 **December 4, 2026. [Review the 56-second Breaking News opening](http://127.0.0.1:10537/).** The approved opening is intact. The video wall carries the atrazine setup, comparison maps, study findings and the pivot to men over 40. Dan approved this opening and directed the full edit.
 
