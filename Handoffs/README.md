@@ -11,7 +11,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [Great Again T L23 paid ad setup](handoff-20261205-ra26-gat-l23-ad-setup.md), 2026-12-05. **IN REVIEW.** [Five revised chemical thumbnails](http://127.0.0.1:10583/) await Dan’s pick in the existing Codex chat.
+- [Great Again T L23 paid ad setup](handoff-20261205-ra26-gat-l23-ad-setup.md), 2026-12-05. **IN REVIEW.** [Revised Y1](http://127.0.0.1:10584/) awaits approval in the existing Codex chat.
 
 - [Great Again T L07 paid ad setup](handoff-20261204-ra22-gat-l07-ad-setup.md), 2026-12-04. **YOUTUBE READY.** [Unlisted HD ad](https://youtu.be/L9cTsS4Pw8Y), approved R2 X1, captions and private backups verified. Paid draft awaits GAT campaign settings and quiz eating-plan result. [Receipt](../Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md). Setup executed in original Codex chat; do not launch the old handoff.
 
