@@ -49,7 +49,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-23:ACTIVE:2026-12-05:Codex.** M2 editor started 08:41 Central. Preparing the orange-dress presenter walk-in and two-hand stop frames for the next review. The edit desk now has the active step.
 
-**RO-40:ACTIVE:2026-12-04:Codex:M6.** R7 full-film revision began at 12:44 p.m. Central on M6, using the verified SSK checkpoint and chat-RO-40-R7. [R6 full film](http://127.0.0.1:10246/).
+**RO-40:QUEUED:2026-12-05:Codex:M2.** Dan approved the meal reframe and fitted Voice C adjustment with bass lift. The M2 queue accepted the complete R7 revision. The previous full film is R6.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 
