@@ -1,0 +1,51 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "requestedStatusWhenPlaced": "PAUSED",
+  "draftReason": "No dedicated Great Again T acquisition campaign or authorized budget was available in the connected accounts. Paid serving is blocked until the live quiz returns an individualized plan and click attribution is verified.",
+  "label": "RA-24 GAT L20 Men Over 40",
+  "key": "ra24-gat-l20",
+  "accountId": null,
+  "checkedAccountId": "3427170837",
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "conversionActionId": "7907328453",
+  "conversionPrimaryForGoalAtDraft": false,
+  "businessName": "SixPackAbs.com",
+  "entryRoute": "https://shop.sixpackabs.com/pages/great-again-t-quiz",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t-quiz?utm_source=google&utm_medium=video_ad&utm_campaign=gat-l20-men-over-40&utm_content=16x9-full",
+  "preferredCallToAction": "Take Quiz",
+  "callToAction": "Start Now",
+  "callToActionEnum": "START_NOW",
+  "videos": [
+    {
+      "youtubeId": "_pd1V3eEwc8",
+      "version": "Dan-approved full 3:21 landscape master",
+      "utm": "16x9-full"
+    }
+  ],
+  "copy": {
+    "headlines": [
+      "Take the Free Quiz",
+      "Fitness After 40",
+      "What I Changed After 40",
+      "Food and Fitness After 40",
+      "Daniel Rose on Fitness"
+    ],
+    "longHeadlines": [
+      "Take Daniel Rose’s free quiz about food, activity, and fitness after 40.",
+      "Daniel Rose shares what he changed after 40 and why he made a free quiz.",
+      "See how Daniel Rose approached food and workouts after 40."
+    ],
+    "descriptions": [
+      "Answer a few quick questions and get an individualized plan.",
+      "Take the free fitness quiz from Daniel Rose.",
+      "See what Daniel Rose changed about how he ate and trained after 40."
+    ]
+  },
+  "thumbnail": "Round 4 A, Dan approved December 5, 2026. How Men 40+ Get Abs, with the I'm 41 arrow.",
+  "thumbnailApprovedSha256": "59b5895173cf40e999ecdd07fcdb436d0cf2da21b1d3893f979278356caf92c1",
+  "masterSha256": "742efa89e297a0d3cb68bbdd5e745b262de6080c423277268c6d81439af4cbc3",
+  "actualServing": false,
+  "paidSpendChanged": false
+}

@@ -245,3 +245,11 @@ Receipt: `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`. Paid ad only; exclude
 | RA-22 GAT L07 |16:9|3:16|[Unlisted](https://youtu.be/L9cTsS4Pw8Y)|Round2X1, Why Men Must Eat Fat;shirtless,no necklace|
 
 English captions are serving;HD,Unlisted,embedding and selected cover verified. Private master/caption/cover backups are hash and permission checked. Paid placement remains a draft,awaiting Great Again T campaign settings and quiz eating-plan output. Exclude from organic scheduling. [Setup receipt](RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md)
+
+## 2026-12-05 · RA-24 Great Again T L20
+
+| Ad | Format | Length | Video | Approved cover |
+|---|---|---|---|---|
+| Men Over 40: Fight Aging And Lose Your Belly Fat | 16:9 | 3:21 | [Unlisted HD](https://youtu.be/_pd1V3eEwc8) | [Round 4 A, How Men 40+ Get Abs](https://i.ytimg.com/vi/_pd1V3eEwc8/maxresdefault.jpg) |
+
+English captions, embedding, and the altered-content disclosure are verified. Paid placement is a local draft and serving is off. [Setup receipt](RA24_GAT_L20_AD_SETUP_RECEIPT_20261205.md)

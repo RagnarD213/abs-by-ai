@@ -928,3 +928,7 @@ Ad group `200913806626` "RA-09 Do You Think AI Is Changing The World", ENABLED, 
 ## 2026-12-04 · Great Again T L07 awaiting campaign placement
 
 [RA-22 landscape ad](https://youtu.be/L9cTsS4Pw8Y) isUnlistedHD with Dan-approvedRound2X1. [Draft](../scripts/ads/api/dgen-ads/ra22-gat-l07.json) has11checked copy fields and the tracked quiz route. Google validated standalone video/WatchNow assets only;no campaign/ad was submitted or created. The connected account has no dedicated GAT acquisition campaign;campaign account/dailybudget arepending. Quiz still redirects to the sales video without the promised personalized eating-plan result. Budget values are unchanged;no spend or activation. [Receipt](RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md)
+
+## 2026-12-05 · Great Again T L20 paid placement held
+
+[RA-24 landscape ad](https://youtu.be/_pd1V3eEwc8) is Unlisted HD with Dan-approved cover A. The [local Demand Gen draft](../scripts/ads/api/dgen-ads/ra24-gat-l20.json) has the verified video, L20 quiz URL and 11 checked copy fields. Google Ads validated the video and Start Now button assets in validation-only mode. The connected accounts have no Great Again T acquisition campaign; campaign and budget are pending. The live quiz gives every tested visitor the same sales presentation without the individualized plan. Purchase attribution is unverified. No campaign or ad was created, budgets are unchanged, and L20 has no paid serving. [Setup receipt](RA24_GAT_L20_AD_SETUP_RECEIPT_20261205.md)
