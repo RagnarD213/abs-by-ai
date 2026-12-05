@@ -40,6 +40,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Claude + Codex decisions](claude-codex-major-decision-template.md): 10-28 template: two independent plans, verify disputes, compare table, merge into one handoff
 - [Blind Claude vs Codex idea picks](blind-claude-vs-codex-idea-picks.md): 11-12: both AIs' ideas go on ONE shuffled pick page, authors hidden, scorecard only when asked; next-shoot page + key location
 ## Editing
+- [Breaking News studio for fear-based hooks](gat-breaking-news-fear-hooks.md): 12-05: Dan approved the Great Again T L23 newsroom and wants the perspective-matched video-wall graphics used again for future fear-based hooks.
 - [Proposed cuts: full transcript with strikethrough](proposed-cuts-full-transcript-strikethrough.md): 12-02: always show full word-for-word transcript with ~~strikethrough~~ on proposed spoken-line cuts across Claude, Codex and Antigravity
 - [Never produce silent videos without narration](no-silent-videos-without-narration.md): 11-30: if spoken narration/A-roll cannot be found, STOP and mark blocked; never edit a silent/music-only video unless Dan explicitly asks for one
 - [Cut-out traps](cutout-frame-and-gap-traps.md): 10-30: one-frame decode lag + closed arm gaps; audit every shot

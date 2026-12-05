@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Great Again T L23 paid ad setup](handoff-20261205-ra26-gat-l23-ad-setup.md), 2026-12-05. **OPEN.** Dan finalized the Breaking News cut and starts Gemini in the official Antigravity app. The exact M6 master is filed. First decision is the blind thumbnail pick.
+
 - [Great Again T L07 paid ad setup](handoff-20261204-ra22-gat-l07-ad-setup.md), 2026-12-04. **YOUTUBE READY.** [Unlisted HD ad](https://youtu.be/L9cTsS4Pw8Y), approved R2 X1, captions and private backups verified. Paid draft awaits GAT campaign settings and quiz eating-plan result. [Receipt](../Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md). Setup executed in original Codex chat; do not launch the old handoff.
 
 - [All American Greens Upsell 4 (Abs By AI) copy contest: coordinator](handoff-20261203-aag-upsell-4-copy-contest-coordinator.md), 2026-12-03. **EXECUTED 2026-12-03:** Neon (V Shred) 6, Fable (TestoGreens) 4, no ties; stitched Doc `1-78q0xkU9P8_YoCtrebQbSq5eeUInoAUld5sfomYono`. /copy-edit pending after Dan reads it. Outline approved by Dan 2026-12-03 ([outline](../Docs/ALL_AMERICAN_GREENS_UPSELL4_OUTLINE_20261203.md), Doc `18i5Rdejg8ucdlxY2SgiqnzyirozyTxEx3xhFxt0dg3k`). Two-writer blind contest, 10 sections in 4 blocks: calls a Fable subagent (High), checks both entries, builds the blind review page, stitches Dan's picks and reveals writer and style. Contest folder, brief and style files already built; styles reversed from Upsell 3 and kept private.

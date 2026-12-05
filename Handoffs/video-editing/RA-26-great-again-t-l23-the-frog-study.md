@@ -2,6 +2,10 @@ AD (Great Again T long ad). Task name: `GAT L23 AD R1`.
 
 # RA-26: Great Again T L23: The Frog Study
 
+## December 5 final approval
+
+Dan approved and finalized the exact 3:31 Breaking News cut. The M6 master matches the approved review by SHA-256. [Paid setup handoff](../handoff-20261205-ra26-gat-l23-ad-setup.md). Dan wants this studio and its integrated video-wall graphics reused for [future fear-based hooks](../../Docs/memory/gat-breaking-news-fear-hooks.md).
+
 ## December 4 full cut review
 
 **December 4, 2026. [Review the full Breaking News ad](http://127.0.0.1:10540/).** The 3:31 landscape cut awaits Dan's review. The first 1,681 pictures match the approved 56-second opening frame for frame. The study comparisons and quiz stay on the video wall, with real desktop channel proof at 2:33 and separate original photo panels at 2:45 and 2:59. The panels have 3.904 seconds of live presenter footage between them. The recorded close says, “Click the button below right now and start the quiz.” The matching VLC copy is in `Videos to Review`.

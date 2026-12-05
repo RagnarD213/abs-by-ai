@@ -60,6 +60,10 @@ Use [daytime and overnight review pacing](PRE-RENDER-APPROVAL.md#daytime-and-ove
 
 Before building the longer cut, show Dan the first few seconds of the ad side by side in the RA-20 white kitchen and the Great Again T VSL wood kitchen. Use the same opening take, timing, framing, presenter color, voice, captions and graphics in both samples so Dan can judge the background. Record his choice for that ad. Dan preferred the white kitchen for RA-20.
 
+## Breaking News studio for fear-based hooks (Dan, 2026-12-05)
+
+Use the Great Again T L23 newsroom as a reference for future fear-based hooks. Put the headline and proof on the studio video wall and match its perspective, seams and lighting. Use the [approved examples and saved references](../../../Docs/memory/gat-breaking-news-fear-hooks.md) when building the opening. Follow the usual background review for the new ad.
+
 ## The editor chooses takes (Dan, 2026-11-30)
 
 For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.
