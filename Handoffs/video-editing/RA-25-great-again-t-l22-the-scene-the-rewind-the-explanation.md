@@ -12,6 +12,8 @@ Use the approved 321-frame opening and rewind in the 16:9 full edit on the M2. T
 
 R10 is queued on the M2. Its active working checkpoint is `/Users/danielrose/Projects/_edit_work/RA-25`. The internal copy matched the approved preview hash, 41 checkpoint file hashes and the C1912 backup hash. The M2 decoded a source witness frame from that copy. The previous review link remains live. The same chat resumes from `r10/qa/calibration.log` and `r10/recipe/start-calibration.sh` after slot admission.
 
+The first R10 start stopped at a copied recipe’s import path. The M2 slot was reclaimed, the paths were corrected, the full narration mix was written, and house-key calibration restarted. The M2 preflight now checks the source decode, file paths, imports, mic, and approved opening. Use `r10/recipe/run-stage.sh` for subsequent production steps. It records each result, frees the slot on failure, and tells the edit queue which stage stopped. Keep the full cut in progress until its own review is ready.
+
 ## Read first
 
 `00-RULES.md`, `.claude/skills/_shared/VIDEO-RULES.md`, and the shoot report `Docs/SHOOT_1113_FOOTAGE_REPORT.md` (format, orientation, camera clock, full roll map).
