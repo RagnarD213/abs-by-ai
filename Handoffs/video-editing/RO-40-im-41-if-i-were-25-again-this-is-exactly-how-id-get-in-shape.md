@@ -130,3 +130,5 @@ The immutable job `chat-RO-40-R7` carries the full revision brief. It calls for 
 ## Round 7 approved completion on M2
 
 December 5. Dan approved reframing the smiling meal shot and adjusting fitted Voice C while retaining the bass lift. He moved R7 to M2 for completion. All 127 checkpoint files matched by SHA-256 and a test render decoded on the M2. Both the licensed barbell back squat and existing deadlift footage are staged. The M2 queue accepted the complete revision, including an illustrated red X on each lift, both spoken corrections and all other timestamped changes. The production brief is at `/Volumes/Extreme/_edit_work/RO-40/r7/R7-M2-approved-continuation.md` on the M2. The queue receipt is `chat-RO-40-R8`. The film and review page are R7. The earlier decision page plays the R6 reference. Deliver only after checking the new export.
+
+M2 editing started at 9:03 a.m. Central on December 5.
