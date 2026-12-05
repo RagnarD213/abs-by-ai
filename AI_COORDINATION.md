@@ -47,7 +47,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:QUEUED:2026-12-04:Codex.** Dan approved the front pool exit, 09-t3 native frames 20–69. M2 continuation armed. Next is the orange-dress presenter in motion, then the full 16:9 cut.
+**RA-23:BLOCKED:2026-12-05:Codex.** Front pool opening approved. New direction: orange-dress presenter walks in, waves both hands with the stop line, stays visible through the closing quiz. M2 removable-drive access timed out. Prior presenter review superseded.
 
 **RO-40:ACTIVE:2026-12-04:Codex:M6.** R7 full-film revision began at 12:44 p.m. Central on M6, using the verified SSK checkpoint and chat-RO-40-R7. [R6 full film](http://127.0.0.1:10246/).
 
