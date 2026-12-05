@@ -4,6 +4,14 @@ AD (Great Again T long ad). Task name: `GAT L22 AD R1`.
 
 **Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
 
+## December 5 opening approval
+
+Dan approved the [R9 opening](http://127.0.0.1:10542/) with **Gold and black** and **Scary heartbeat**. “Let's go with a scary heartbeat for the music black for the graphic. This looks and sounds real good. You nailed it here”
+
+Use the approved 321-frame opening and rewind in the 16:9 full edit on the M2. The picture switches to Dan on frame 130 (0:04.34). Carry forward the slate-blue presenter backdrop and the existing narration. The chosen review export is `r9/review/gold-heartbeat.mp4`, SHA-256 `9ca35c4dae218a47d9b36beaab1705b8ba956da9d791671d05d89cef5e53ae91`. Opening approved. Full ad still needs its own review.
+
+R10 is queued on the M2. Its active working checkpoint is `/Users/danielrose/Projects/_edit_work/RA-25`. The internal copy matched the approved preview hash, 41 checkpoint file hashes and the C1912 backup hash. The M2 decoded a source witness frame from that copy. The previous review link remains live. The same chat resumes from `r10/qa/calibration.log` and `r10/recipe/start-calibration.sh` after slot admission.
+
 ## Read first
 
 `00-RULES.md`, `.claude/skills/_shared/VIDEO-RULES.md`, and the shoot report `Docs/SHOOT_1113_FOOTAGE_REPORT.md` (format, orientation, camera clock, full roll map).
