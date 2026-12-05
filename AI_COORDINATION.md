@@ -47,7 +47,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:QUEUED:2026-12-05:Codex.** Presenter side entrance and continuous presence. Front opening and source reads verified on M2. Normal-slot continuation armed with staged materials. Next review: new entrance frames before animation.
+**RA-23:ACTIVE:2026-12-05:Codex.** M2 editor started 08:41 Central. Preparing the orange-dress presenter walk-in and two-hand stop frames for the next review. The edit desk now has the active step.
 
 **RO-40:ACTIVE:2026-12-04:Codex:M6.** R7 full-film revision began at 12:44 p.m. Central on M6, using the verified SSK checkpoint and chat-RO-40-R7. [R6 full film](http://127.0.0.1:10246/).
 
