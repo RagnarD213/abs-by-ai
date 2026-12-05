@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-04T12:31:31.062Z",
-  "day": "2026-12-03",
+  "generatedAt": "2026-12-05T12:31:25.303Z",
+  "day": "2026-12-04",
   "window": {
-    "from": "2026-11-26",
-    "to": "2026-12-03",
+    "from": "2026-11-27",
+    "to": "2026-12-04",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 62.4,
-    "spend7dMean": 87.46,
-    "deltaPct": -0.29,
+    "spendYesterday": 61.24,
+    "spend7dMean": 82.08,
+    "deltaPct": -0.25,
     "platformsLive": [
       "meta",
       "google"
@@ -53,7 +53,7 @@
       "scope": "campaign",
       "kind": "zero_results",
       "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $20.98 for zero conversions",
+      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $16.98 for zero conversions",
       "detail": "Across the last 8 days.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
     },
@@ -64,7 +64,7 @@
       "kind": "spend_stopped",
       "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
       "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT stopped spending",
-      "detail": "$0.03 yesterday against a 7-day average of $8.39/day — status reads ENABLED.",
+      "detail": "$0.12 yesterday against a 7-day average of $6.96/day — status reads ENABLED.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
     },
     {
@@ -72,10 +72,10 @@
       "platform": "google",
       "scope": "campaign",
       "kind": "cpa_degraded",
-      "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-      "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.09",
-      "detail": "Its own 7-day average is $2.18 (+133%).",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
+      "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
+      "headline": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.89",
+      "detail": "Its own 7-day average is $2.72 (+117%).",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255"
     }
   ],
   "winners": [],
@@ -149,26 +149,26 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 62.4,
-      "spend7dMean": 87.46,
-      "deltaPct": -0.29,
+      "spend": 61.24,
+      "spend7dMean": 82.08,
+      "deltaPct": -0.25,
       "yesterday": {
-        "from": "2026-12-03",
-        "to": "2026-12-03",
-        "spend": 62.39,
-        "clicks": 168,
+        "from": "2026-12-04",
+        "to": "2026-12-04",
+        "spend": 61.23,
+        "clicks": 162,
         "conversions": 129,
         "estSubscribers": 65.82,
-        "estCostPerSubscriber": 0.95
+        "estCostPerSubscriber": 0.93
       },
       "last7d": {
-        "from": "2026-11-27",
-        "to": "2026-12-03",
-        "spend": 574.62,
-        "clicks": 2517,
-        "conversions": 1909,
-        "estSubscribers": 973.98,
-        "estCostPerSubscriber": 0.59
+        "from": "2026-11-28",
+        "to": "2026-12-04",
+        "spend": 539.28,
+        "clicks": 2267,
+        "conversions": 1720,
+        "estSubscribers": 877.55,
+        "estCostPerSubscriber": 0.61
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
@@ -179,39 +179,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 27.72,
-          "results": 68,
-          "impressions": 2133,
-          "clicks": 84,
-          "costPerResult": 0.41,
+          "spend": 27.08,
+          "results": 58,
+          "impressions": 1628,
+          "clicks": 67,
+          "costPerResult": 0.47,
           "baseline": {
             "days": 7,
-            "meanSpend": 30.2,
-            "totalSpend": 211.43,
-            "clicks": 384,
-            "results": 295,
-            "costPerResult": 0.72
+            "meanSpend": 29.46,
+            "totalSpend": 206.22,
+            "clicks": 424,
+            "results": 332,
+            "costPerResult": 0.62
           },
           "yesterday": {
-            "from": "2026-12-03",
-            "to": "2026-12-03",
-            "spend": 27.72,
-            "clicks": 84,
-            "conversions": 68,
-            "estSubscribers": 34.69,
-            "estCostPerSubscriber": 0.8
+            "from": "2026-12-04",
+            "to": "2026-12-04",
+            "spend": 27.08,
+            "clicks": 67,
+            "conversions": 58,
+            "estSubscribers": 29.59,
+            "estCostPerSubscriber": 0.91
           },
           "last7d": {
-            "from": "2026-11-27",
-            "to": "2026-12-03",
-            "spend": 206.32,
+            "from": "2026-11-28",
+            "to": "2026-12-04",
+            "spend": 200.16,
             "clicks": 424,
-            "conversions": 332,
-            "estSubscribers": 169.39,
-            "estCostPerSubscriber": 1.22
+            "conversions": 345,
+            "estSubscribers": 176.02,
+            "estCostPerSubscriber": 1.14
           },
-          "estSubscribers": 169.39,
-          "estCostPerSubscriber": 1.22,
+          "estSubscribers": 176.02,
+          "estCostPerSubscriber": 1.14,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -220,39 +220,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 21.84,
-          "results": 60,
-          "impressions": 12364,
-          "clicks": 71,
-          "costPerResult": 0.36,
+          "spend": 21.47,
+          "results": 64,
+          "impressions": 12066,
+          "clicks": 72,
+          "costPerResult": 0.34,
           "baseline": {
             "days": 7,
-            "meanSpend": 33.9,
-            "totalSpend": 237.31,
-            "clicks": 597,
-            "results": 439,
-            "costPerResult": 0.54
+            "meanSpend": 31.93,
+            "totalSpend": 223.51,
+            "clicks": 587,
+            "results": 443,
+            "costPerResult": 0.5
           },
           "yesterday": {
-            "from": "2026-12-03",
-            "to": "2026-12-03",
-            "spend": 21.84,
-            "clicks": 71,
-            "conversions": 60,
-            "estSubscribers": 30.61,
-            "estCostPerSubscriber": 0.71
+            "from": "2026-12-04",
+            "to": "2026-12-04",
+            "spend": 21.47,
+            "clicks": 72,
+            "conversions": 64,
+            "estSubscribers": 32.65,
+            "estCostPerSubscriber": 0.66
           },
           "last7d": {
-            "from": "2026-11-27",
-            "to": "2026-12-03",
-            "spend": 223.51,
-            "clicks": 588,
-            "conversions": 443,
-            "estSubscribers": 226.02,
-            "estCostPerSubscriber": 0.99
+            "from": "2026-11-28",
+            "to": "2026-12-04",
+            "spend": 211.58,
+            "clicks": 558,
+            "conversions": 439,
+            "estSubscribers": 223.98,
+            "estCostPerSubscriber": 0.94
           },
-          "estSubscribers": 226.02,
-          "estCostPerSubscriber": 0.99,
+          "estSubscribers": 223.98,
+          "estCostPerSubscriber": 0.94,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -261,39 +261,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
-          "spend": 5.47,
-          "results": 0,
-          "impressions": 200,
-          "clicks": 2,
-          "costPerResult": null,
+          "spend": 5.89,
+          "results": 1,
+          "impressions": 143,
+          "clicks": 5,
+          "costPerResult": 5.89,
           "baseline": {
             "days": 7,
-            "meanSpend": 6.38,
-            "totalSpend": 44.66,
-            "clicks": 39,
-            "results": 20,
-            "costPerResult": 2.23
+            "meanSpend": 6.22,
+            "totalSpend": 43.54,
+            "clicks": 36,
+            "results": 16,
+            "costPerResult": 2.72
           },
           "yesterday": {
-            "from": "2026-12-03",
-            "to": "2026-12-03",
-            "spend": 5.47,
-            "clicks": 2,
-            "conversions": 0,
-            "estSubscribers": 0,
+            "from": "2026-12-04",
+            "to": "2026-12-04",
+            "spend": 5.89,
+            "clicks": 5,
+            "conversions": 1,
+            "estSubscribers": 0.51,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-27",
-            "to": "2026-12-03",
-            "spend": 43.54,
-            "clicks": 36,
-            "conversions": 16,
-            "estSubscribers": 8.16,
-            "estCostPerSubscriber": 5.33
+            "from": "2026-11-28",
+            "to": "2026-12-04",
+            "spend": 40.85,
+            "clicks": 34,
+            "conversions": 15,
+            "estSubscribers": 7.65,
+            "estCostPerSubscriber": 5.34
           },
-          "estSubscribers": 8.16,
-          "estCostPerSubscriber": 5.33,
+          "estSubscribers": 7.65,
+          "estCostPerSubscriber": 5.34,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -302,39 +302,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
-          "spend": 5.09,
-          "results": 1,
-          "impressions": 307,
-          "clicks": 7,
-          "costPerResult": 5.09,
+          "spend": 4.93,
+          "results": 0,
+          "impressions": 259,
+          "clicks": 3,
+          "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.91,
-            "totalSpend": 41.36,
-            "clicks": 64,
-            "results": 19,
-            "costPerResult": 2.18
+            "meanSpend": 5.33,
+            "totalSpend": 37.28,
+            "clicks": 54,
+            "results": 15,
+            "costPerResult": 2.49
           },
           "yesterday": {
-            "from": "2026-12-03",
-            "to": "2026-12-03",
-            "spend": 5.09,
-            "clicks": 7,
-            "conversions": 1,
-            "estSubscribers": 0.51,
+            "from": "2026-12-04",
+            "to": "2026-12-04",
+            "spend": 4.93,
+            "clicks": 3,
+            "conversions": 0,
+            "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-27",
-            "to": "2026-12-03",
-            "spend": 37.28,
-            "clicks": 54,
-            "conversions": 15,
-            "estSubscribers": 7.65,
-            "estCostPerSubscriber": 4.87
+            "from": "2026-11-28",
+            "to": "2026-12-04",
+            "spend": 34.55,
+            "clicks": 48,
+            "conversions": 9,
+            "estSubscribers": 4.59,
+            "estCostPerSubscriber": 7.52
           },
-          "estSubscribers": 7.65,
-          "estCostPerSubscriber": 4.87,
+          "estSubscribers": 4.59,
+          "estCostPerSubscriber": 7.52,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -343,33 +343,33 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
-          "spend": 2.25,
+          "spend": 1.75,
           "results": 0,
-          "impressions": 213,
-          "clicks": 2,
+          "impressions": 184,
+          "clicks": 0,
           "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 2.68,
-            "totalSpend": 18.73,
-            "clicks": 11,
+            "meanSpend": 2.18,
+            "totalSpend": 15.23,
+            "clicks": 7,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-03",
-            "to": "2026-12-03",
-            "spend": 2.25,
-            "clicks": 2,
+            "from": "2026-12-04",
+            "to": "2026-12-04",
+            "spend": 1.75,
+            "clicks": 0,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-27",
-            "to": "2026-12-03",
-            "spend": 15.23,
-            "clicks": 7,
+            "from": "2026-11-28",
+            "to": "2026-12-04",
+            "spend": 13.28,
+            "clicks": 5,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -384,39 +384,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 0.03,
-          "results": 0,
-          "impressions": 107,
-          "clicks": 2,
-          "costPerResult": null,
+          "spend": 0.12,
+          "results": 6,
+          "impressions": 126,
+          "clicks": 15,
+          "costPerResult": 0.02,
           "baseline": {
             "days": 7,
-            "meanSpend": 8.39,
-            "totalSpend": 58.71,
-            "clicks": 1674,
-            "results": 1305,
+            "meanSpend": 6.96,
+            "totalSpend": 48.74,
+            "clicks": 1408,
+            "results": 1102,
             "costPerResult": 0.04
           },
           "yesterday": {
-            "from": "2026-12-03",
-            "to": "2026-12-03",
-            "spend": 0.03,
-            "clicks": 2,
-            "conversions": 0,
-            "estSubscribers": 0,
-            "estCostPerSubscriber": null
+            "from": "2026-12-04",
+            "to": "2026-12-04",
+            "spend": 0.12,
+            "clicks": 15,
+            "conversions": 6,
+            "estSubscribers": 3.06,
+            "estCostPerSubscriber": 0.04
           },
           "last7d": {
-            "from": "2026-11-27",
-            "to": "2026-12-03",
-            "spend": 48.74,
-            "clicks": 1408,
-            "conversions": 1103,
-            "estSubscribers": 562.76,
-            "estCostPerSubscriber": 0.09
+            "from": "2026-11-28",
+            "to": "2026-12-04",
+            "spend": 38.86,
+            "clicks": 1198,
+            "conversions": 912,
+            "estSubscribers": 465.31,
+            "estCostPerSubscriber": 0.08
           },
-          "estSubscribers": 562.76,
-          "estCostPerSubscriber": 0.09,
+          "estSubscribers": 465.31,
+          "estCostPerSubscriber": 0.08,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -439,8 +439,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-03",
-            "to": "2026-12-03",
+            "from": "2026-12-04",
+            "to": "2026-12-04",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -448,8 +448,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-27",
-            "to": "2026-12-03",
+            "from": "2026-11-28",
+            "to": "2026-12-04",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -467,10 +467,10 @@
           "platform": "google",
           "scope": "campaign",
           "kind": "cpa_degraded",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-          "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.09",
-          "detail": "Its own 7-day average is $2.18 (+133%).",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
+          "headline": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.89",
+          "detail": "Its own 7-day average is $2.72 (+117%).",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255"
         },
         {
           "severity": "high",
@@ -478,7 +478,7 @@
           "scope": "campaign",
           "kind": "zero_results",
           "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $20.98 for zero conversions",
+          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $16.98 for zero conversions",
           "detail": "Across the last 8 days.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
         },
@@ -489,7 +489,7 @@
           "kind": "spend_stopped",
           "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
           "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT stopped spending",
-          "detail": "$0.03 yesterday against a 7-day average of $8.39/day — status reads ENABLED.",
+          "detail": "$0.12 yesterday against a 7-day average of $6.96/day — status reads ENABLED.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
         }
       ],
@@ -498,7 +498,7 @@
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-12-04T12:18:25.474Z",
+    "lastRunAt": "2026-12-05T12:17:59.133Z",
     "ageHours": 0.22,
     "stale": false,
     "dryRun": true,
@@ -2184,10 +2184,6 @@
         "visitsField": "instagram_profile_visits",
         "followerDays": [
           {
-            "day": "2026-11-20",
-            "follows": 4
-          },
-          {
             "day": "2026-11-21",
             "follows": 0
           },
@@ -2233,16 +2229,20 @@
           },
           {
             "day": "2026-12-02",
-            "follows": 0
+            "follows": 5
           },
           {
             "day": "2026-12-03",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-04",
             "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-12-02",
+        "settledThrough": "2026-12-03",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2263,8 +2263,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-11-26",
-          "until": "2026-12-02"
+          "since": "2026-11-27",
+          "until": "2026-12-03"
         },
         "follows": 0,
         "activeAds": [
@@ -2601,7 +2601,7 @@
           "permalink": "https://www.instagram.com/reel/DggXiQ8NPoO/"
         }
       ],
-      "generatedAt": "2026-12-04T12:18:14.566Z",
+      "generatedAt": "2026-12-05T12:17:48.283Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2610,7 +2610,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1626.52,
+    "ageHours": 1650.52,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -2774,409 +2774,206 @@
     "events24h": {
       "created": [
         {
-          "at": "2026-12-03T15:06:38.755Z",
+          "at": "2026-12-04T15:05:31.148Z",
           "campaign": "tier2",
-          "videoId": "GNCckwEXLms",
-          "adId": "833605965967",
+          "videoId": "8DLqQq-ESqk",
+          "adId": "833725948030",
           "via": "instant",
-          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · tier2 · 2026-12-03",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · tier2 · 2026-12-04",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "What My Sleep Score Showed Me",
-            "My Oura Ring Sleep Score Review",
-            "Sleep Tracking - What I Learned",
-            "How Stress Hit My Sleep Score",
-            "1.5 Years Of Sleep Score Data"
+            "My First Spray Tan - What It Cost",
+            "Spray Tan Guide For Men",
+            "How Long A Spray Tan Lasts",
+            "Spray Tan Aftercare - 4 Rules",
+            "What A Spray Tan Appointment Is Like"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
-            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
-            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
-          ],
-          "templateAdId": "833495089361",
-          "longHeadlines": [
-            "Here's what my sleep score showed me about the stress in my life. See the data.",
-            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
-            "Sleep tracking showed me which stress was costing me sleep. See the full story."
-          ]
-        },
-        {
-          "at": "2026-12-03T15:06:40.235Z",
-          "campaign": "tier1",
-          "videoId": "GNCckwEXLms",
-          "adId": "833606061508",
-          "via": "instant",
-          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · tier1 · 2026-12-03",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "What My Sleep Score Showed Me",
-            "My Oura Ring Sleep Score Review",
-            "Sleep Tracking - What I Learned",
-            "How Stress Hit My Sleep Score",
-            "1.5 Years Of Sleep Score Data"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
-            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
-            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
-          ],
-          "templateAdId": "833568424205",
-          "longHeadlines": [
-            "Here's what my sleep score showed me about the stress in my life. See the data.",
-            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
-            "Sleep tracking showed me which stress was costing me sleep. See the full story."
-          ]
-        },
-        {
-          "at": "2026-12-03T15:06:41.733Z",
-          "campaign": "us",
-          "videoId": "GNCckwEXLms",
-          "adId": "833685714473",
-          "via": "instant",
-          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · us · 2026-12-03",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "What My Sleep Score Showed Me",
-            "My Oura Ring Sleep Score Review",
-            "Sleep Tracking - What I Learned",
-            "How Stress Hit My Sleep Score",
-            "1.5 Years Of Sleep Score Data"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
-            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
-            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
-          ],
-          "templateAdId": "833495070698",
-          "longHeadlines": [
-            "Here's what my sleep score showed me about the stress in my life. See the data.",
-            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
-            "Sleep tracking showed me which stress was costing me sleep. See the full story."
-          ]
-        },
-        {
-          "at": "2026-12-03T15:06:43.391Z",
-          "campaign": "rmktg-site",
-          "videoId": "GNCckwEXLms",
-          "adId": "833605895503",
-          "via": "instant",
-          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · rmktg-site · 2026-12-03",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "What My Sleep Score Showed Me",
-            "My Oura Ring Sleep Score Review",
-            "Sleep Tracking - What I Learned",
-            "How Stress Hit My Sleep Score",
-            "1.5 Years Of Sleep Score Data"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
-            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
-            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
-          ],
-          "templateAdId": "833568424262",
-          "longHeadlines": [
-            "Here's what my sleep score showed me about the stress in my life. See the data.",
-            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
-            "Sleep tracking showed me which stress was costing me sleep. See the full story."
-          ]
-        },
-        {
-          "at": "2026-12-03T15:06:44.779Z",
-          "campaign": "rmktg-yt",
-          "videoId": "GNCckwEXLms",
-          "adId": "833550644310",
-          "via": "instant",
-          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · rmktg-yt · 2026-12-03",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "What My Sleep Score Showed Me",
-            "My Oura Ring Sleep Score Review",
-            "Sleep Tracking - What I Learned",
-            "How Stress Hit My Sleep Score",
-            "1.5 Years Of Sleep Score Data"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
-            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
-            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
-          ],
-          "templateAdId": "833568468143",
-          "longHeadlines": [
-            "Here's what my sleep score showed me about the stress in my life. See the data.",
-            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
-            "Sleep tracking showed me which stress was costing me sleep. See the full story."
-          ]
-        },
-        {
-          "at": "2026-12-03T15:06:46.278Z",
-          "campaign": "us-rmktg-site",
-          "videoId": "GNCckwEXLms",
-          "adId": "833550572595",
-          "via": "instant",
-          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · us-rmktg-site · 2026-12-03",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "What My Sleep Score Showed Me",
-            "My Oura Ring Sleep Score Review",
-            "Sleep Tracking - What I Learned",
-            "How Stress Hit My Sleep Score",
-            "1.5 Years Of Sleep Score Data"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
-            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
-            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
-          ],
-          "templateAdId": "833446054940",
-          "longHeadlines": [
-            "Here's what my sleep score showed me about the stress in my life. See the data.",
-            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
-            "Sleep tracking showed me which stress was costing me sleep. See the full story."
-          ]
-        },
-        {
-          "at": "2026-12-03T15:06:47.728Z",
-          "campaign": "us-rmktg-yt",
-          "videoId": "GNCckwEXLms",
-          "adId": "833606080288",
-          "via": "instant",
-          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · us-rmktg-yt · 2026-12-03",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "What My Sleep Score Showed Me",
-            "My Oura Ring Sleep Score Review",
-            "Sleep Tracking - What I Learned",
-            "How Stress Hit My Sleep Score",
-            "1.5 Years Of Sleep Score Data"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose shows the sleep score data he tracked over 1.5 years with his ring.",
-            "Stress shows up in your sleep data. See how Daniel Rose reads his nightly score.",
-            "Daniel Rose explains the one use of a sleep ring he never expected. Watch the short."
-          ],
-          "templateAdId": "833568431165",
-          "longHeadlines": [
-            "Here's what my sleep score showed me about the stress in my life. See the data.",
-            "My Oura Ring sleep score dropped during a stressful stretch. Here's what I did about it.",
-            "Sleep tracking showed me which stress was costing me sleep. See the full story."
-          ]
-        },
-        {
-          "at": "2026-12-04T00:08:37.904Z",
-          "campaign": "tier2",
-          "videoId": "AvuD2qMK-HQ",
-          "adId": "833594718657",
-          "via": "instant",
-          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · tier2 · 2026-12-04",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why I Stopped Deadlifting At 40",
-            "Deadlifts And The Powerlifter Look",
-            "4 Exercises I Do Over Deadlifts",
-            "Deadlift Grip - Go Wider",
-            "Deadlifts - Why I Skip Them"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
-            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
-            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
+            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
+            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
           ],
           "templateAdId": "833605965967",
           "longHeadlines": [
-            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
-            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
-            "I deadlifted for years and stopped at 40. This video shows you why."
+            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
+            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
+            "This video shows you how a spray tan works, from booking to the 7 day fade."
           ]
         },
         {
-          "at": "2026-12-04T00:08:39.653Z",
+          "at": "2026-12-04T15:05:32.671Z",
           "campaign": "tier1",
-          "videoId": "AvuD2qMK-HQ",
-          "adId": "833650912498",
+          "videoId": "8DLqQq-ESqk",
+          "adId": "833670188103",
           "via": "instant",
-          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · tier1 · 2026-12-04",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · tier1 · 2026-12-04",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why I Stopped Deadlifting At 40",
-            "Deadlifts And The Powerlifter Look",
-            "4 Exercises I Do Over Deadlifts",
-            "Deadlift Grip - Go Wider",
-            "Deadlifts - Why I Skip Them"
+            "My First Spray Tan - What It Cost",
+            "Spray Tan Guide For Men",
+            "How Long A Spray Tan Lasts",
+            "Spray Tan Aftercare - 4 Rules",
+            "What A Spray Tan Appointment Is Like"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
-            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
-            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
+            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
+            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
           ],
-          "templateAdId": "833606061508",
+          "templateAdId": "833650912498",
           "longHeadlines": [
-            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
-            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
-            "I deadlifted for years and stopped at 40. This video shows you why."
+            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
+            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
+            "This video shows you how a spray tan works, from booking to the 7 day fade."
           ]
         },
         {
-          "at": "2026-12-04T00:08:40.867Z",
+          "at": "2026-12-04T15:05:34.519Z",
           "campaign": "us",
-          "videoId": "AvuD2qMK-HQ",
-          "adId": "833594818272",
+          "videoId": "8DLqQq-ESqk",
+          "adId": "833805221933",
           "via": "instant",
-          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · us · 2026-12-04",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · us · 2026-12-04",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why I Stopped Deadlifting At 40",
-            "Deadlifts And The Powerlifter Look",
-            "4 Exercises I Do Over Deadlifts",
-            "Deadlift Grip - Go Wider",
-            "Deadlifts - Why I Skip Them"
+            "My First Spray Tan - What It Cost",
+            "Spray Tan Guide For Men",
+            "How Long A Spray Tan Lasts",
+            "Spray Tan Aftercare - 4 Rules",
+            "What A Spray Tan Appointment Is Like"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
-            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
-            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
+            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
+            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
           ],
           "templateAdId": "833685714473",
           "longHeadlines": [
-            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
-            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
-            "I deadlifted for years and stopped at 40. This video shows you why."
+            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
+            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
+            "This video shows you how a spray tan works, from booking to the 7 day fade."
           ]
         },
         {
-          "at": "2026-12-04T00:08:42.539Z",
+          "at": "2026-12-04T15:05:36.861Z",
           "campaign": "rmktg-site",
-          "videoId": "AvuD2qMK-HQ",
-          "adId": "833650939882",
+          "videoId": "8DLqQq-ESqk",
+          "adId": "833670188601",
           "via": "instant",
-          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · rmktg-site · 2026-12-04",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · rmktg-site · 2026-12-04",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why I Stopped Deadlifting At 40",
-            "Deadlifts And The Powerlifter Look",
-            "4 Exercises I Do Over Deadlifts",
-            "Deadlift Grip - Go Wider",
-            "Deadlifts - Why I Skip Them"
+            "My First Spray Tan - What It Cost",
+            "Spray Tan Guide For Men",
+            "How Long A Spray Tan Lasts",
+            "Spray Tan Aftercare - 4 Rules",
+            "What A Spray Tan Appointment Is Like"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
-            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
-            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
+            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
+            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
           ],
-          "templateAdId": "833605895503",
+          "templateAdId": "833650939882",
           "longHeadlines": [
-            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
-            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
-            "I deadlifted for years and stopped at 40. This video shows you why."
+            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
+            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
+            "This video shows you how a spray tan works, from booking to the 7 day fade."
           ]
         },
         {
-          "at": "2026-12-04T00:08:43.772Z",
+          "at": "2026-12-04T15:05:38.801Z",
           "campaign": "rmktg-yt",
-          "videoId": "AvuD2qMK-HQ",
-          "adId": "833650912510",
+          "videoId": "8DLqQq-ESqk",
+          "adId": "833725954009",
           "via": "instant",
-          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · rmktg-yt · 2026-12-04",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · rmktg-yt · 2026-12-04",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why I Stopped Deadlifting At 40",
-            "Deadlifts And The Powerlifter Look",
-            "4 Exercises I Do Over Deadlifts",
-            "Deadlift Grip - Go Wider",
-            "Deadlifts - Why I Skip Them"
+            "My First Spray Tan - What It Cost",
+            "Spray Tan Guide For Men",
+            "How Long A Spray Tan Lasts",
+            "Spray Tan Aftercare - 4 Rules",
+            "What A Spray Tan Appointment Is Like"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
-            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
-            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
+            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
+            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
           ],
-          "templateAdId": "833568468143",
+          "templateAdId": "833650912510",
           "longHeadlines": [
-            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
-            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
-            "I deadlifted for years and stopped at 40. This video shows you why."
+            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
+            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
+            "This video shows you how a spray tan works, from booking to the 7 day fade."
           ]
         },
         {
-          "at": "2026-12-04T00:08:44.945Z",
+          "at": "2026-12-04T15:05:40.295Z",
           "campaign": "us-rmktg-site",
-          "videoId": "AvuD2qMK-HQ",
-          "adId": "833594810343",
+          "videoId": "8DLqQq-ESqk",
+          "adId": "833725948300",
           "via": "instant",
-          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · us-rmktg-site · 2026-12-04",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · us-rmktg-site · 2026-12-04",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why I Stopped Deadlifting At 40",
-            "Deadlifts And The Powerlifter Look",
-            "4 Exercises I Do Over Deadlifts",
-            "Deadlift Grip - Go Wider",
-            "Deadlifts - Why I Skip Them"
+            "My First Spray Tan - What It Cost",
+            "Spray Tan Guide For Men",
+            "How Long A Spray Tan Lasts",
+            "Spray Tan Aftercare - 4 Rules",
+            "What A Spray Tan Appointment Is Like"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
-            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
-            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
+            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
+            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
           ],
-          "templateAdId": "833550572595",
+          "templateAdId": "833594810343",
           "longHeadlines": [
-            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
-            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
-            "I deadlifted for years and stopped at 40. This video shows you why."
+            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
+            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
+            "This video shows you how a spray tan works, from booking to the 7 day fade."
           ]
         },
         {
-          "at": "2026-12-04T00:08:46.457Z",
+          "at": "2026-12-04T15:05:41.796Z",
           "campaign": "us-rmktg-yt",
-          "videoId": "AvuD2qMK-HQ",
-          "adId": "833594832171",
+          "videoId": "8DLqQq-ESqk",
+          "adId": "833805233975",
           "via": "instant",
-          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · us-rmktg-yt · 2026-12-04",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · us-rmktg-yt · 2026-12-04",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why I Stopped Deadlifting At 40",
-            "Deadlifts And The Powerlifter Look",
-            "4 Exercises I Do Over Deadlifts",
-            "Deadlift Grip - Go Wider",
-            "Deadlifts - Why I Skip Them"
+            "My First Spray Tan - What It Cost",
+            "Spray Tan Guide For Men",
+            "How Long A Spray Tan Lasts",
+            "Spray Tan Aftercare - 4 Rules",
+            "What A Spray Tan Appointment Is Like"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why he stopped deadlifting and the 4 exercises he swapped in.",
-            "Deadlifts build a thick powerlifter frame. See the 4 exercises I do instead at 40.",
-            "Still deadlifting? See the wider grip I use and the 4 lifts I rank above it."
+            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
+            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
+            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
           ],
           "templateAdId": "833606080288",
           "longHeadlines": [
-            "Here's why I stopped deadlifting at 40, and the 4 exercises I do instead.",
-            "See why deadlifts build a powerlifter frame, and what I train at home instead.",
-            "I deadlifted for years and stopped at 40. This video shows you why."
+            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
+            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
+            "This video shows you how a spray tan works, from booking to the 7 day fade."
           ]
         }
       ],
