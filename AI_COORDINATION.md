@@ -49,7 +49,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-23:ACTIVE:2026-12-05:Codex.** M2 editor started 08:41 Central. Preparing the orange-dress presenter walk-in and two-hand stop frames for the next review. The edit desk now has the active step.
 
-**RO-40:ACTIVE:2026-12-05:Codex:M2.** R7 started on M2 at 9:03 a.m. Central. Dan approved both adjustments. The M2 editor has all timestamp notes.
+**RO-40:REVIEW:2026-12-05:Codex:M2.** Full R7 is rendered and checked. [Watch R7](http://127.0.0.1:10580/). Awaiting Dan's review.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 
