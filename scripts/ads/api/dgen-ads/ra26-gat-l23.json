@@ -1,0 +1,59 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "requestedStatusWhenPlaced": "PAUSED",
+  "label": "RA-26 GAT L23 The Frog Study",
+  "key": "ra26-gat-l23",
+  "accountId": null,
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "videos": [
+    {
+      "youtubeId": "YbgfXjzXO1s",
+      "version": "Dan-approved full 3:31 landscape master",
+      "utm": "16x9-full"
+    }
+  ],
+  "businessName": "SixPackAbs.com",
+  "entryRoute": "https://shop.sixpackabs.com/pages/great-again-t-quiz",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t-quiz?utm_source=google&utm_medium=video_ad&utm_campaign=gat-l23-frog-study&utm_content=16x9-full",
+  "preferredCallToAction": "Take Quiz",
+  "callToAction": "Start Now",
+  "callToActionEnum": "START_NOW",
+  "copy": {
+    "headlines": [
+      "The Frog Study",
+      "Take the Free Quiz",
+      "Food and Fitness After 40",
+      "A Closer Look at the Study",
+      "Daniel Rose on Fitness"
+    ],
+    "longHeadlines": [
+      "Daniel Rose explains what drew him to the frog study and why he built a free quiz.",
+      "Take Daniel Rose’s free quiz about food, activity, and fitness after 40.",
+      "See the food studies Daniel Rose looked at and take his free fitness quiz."
+    ],
+    "descriptions": [
+      "Watch Daniel Rose explain the frog study that got his attention.",
+      "Take Daniel Rose’s free quiz about food and fitness after 40.",
+      "Answer four quick questions in Daniel Rose’s free fitness quiz."
+    ]
+  },
+  "pending": [
+    "Great Again T campaign account and authorized budget",
+    "answer-based personalized quiz result and verified checkout attribution"
+  ],
+  "masterSha256": "d039991194a03d68b27028381cd0dae534bd3480597686781d7a91e3a372dc46",
+  "actualServing": false,
+  "paidSpendChanged": false,
+  "draftReason": "No Great Again T acquisition campaign or authorized daily budget. The live quiz omits the personalized result promised in the video and checkout attribution is unverified.",
+  "checkedAccountId": "3427170837",
+  "conversionActionId": "7907328453",
+  "conversionPrimaryForGoalAtDraft": false,
+  "thumbnail": "Revised Y1, approved on 2026-12-05. Are Pesticides Damaging Your Masculinity?",
+  "thumbnailApprovedSha256": "d00c30c517319b05c309c00d845c42b9633818e22aa67ca3e731cab6130e2f4c",
+  "assetValidation": {
+    "videoAndCallToActionPassed": true,
+    "validateOnly": true
+  }
+}

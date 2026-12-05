@@ -253,3 +253,11 @@ English captions are serving;HD,Unlisted,embedding and selected cover verified. 
 | Men Over 40: Fight Aging And Lose Your Belly Fat | 16:9 | 3:21 | [Unlisted HD](https://youtu.be/_pd1V3eEwc8) | [Round 4 A, How Men 40+ Get Abs](https://i.ytimg.com/vi/_pd1V3eEwc8/maxresdefault.jpg) |
 
 English captions, embedding, and the altered-content disclosure are verified. Paid placement is a local draft and serving is off. [Setup receipt](RA24_GAT_L20_AD_SETUP_RECEIPT_20261205.md)
+
+## 2026-12-05 · RA-26 Great Again T L23
+
+| Ad | Format | Length | Video | Approved cover |
+|---|---|---|---|---|
+| The Frog Study | 16:9 | 3:31 | [Unlisted HD](https://youtu.be/YbgfXjzXO1s) | [Revised Y1, Are Pesticides Damaging Your Masculinity?](https://i.ytimg.com/vi/YbgfXjzXO1s/maxresdefault.jpg) |
+
+English captions, embedding and Studio AI-use disclosure are verified. Paid placement remains a local draft. [Setup receipt](RA26_GAT_L23_AD_SETUP_RECEIPT_20261205.md)
