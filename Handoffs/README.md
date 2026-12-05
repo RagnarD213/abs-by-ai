@@ -11,7 +11,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [Great Again T L23 paid ad setup](handoff-20261205-ra26-gat-l23-ad-setup.md), 2026-12-05. **OPEN.** Dan finalized the Breaking News cut and starts Gemini in the official Antigravity app. The exact M6 master is filed. First decision is the blind thumbnail pick.
+- [Great Again T L23 paid ad setup](handoff-20261205-ra26-gat-l23-ad-setup.md), 2026-12-05. **IN REVIEW.** Setup runs in Dan’s existing Codex chat. [Eight blind thumbnails](http://127.0.0.1:10582/) await his pick.
 
 - [Great Again T L07 paid ad setup](handoff-20261204-ra22-gat-l07-ad-setup.md), 2026-12-04. **YOUTUBE READY.** [Unlisted HD ad](https://youtu.be/L9cTsS4Pw8Y), approved R2 X1, captions and private backups verified. Paid draft awaits GAT campaign settings and quiz eating-plan result. [Receipt](../Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md). Setup executed in original Codex chat; do not launch the old handoff.
 
