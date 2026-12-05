@@ -65,7 +65,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **[RA-29:SETUP:2026-12-02:Antigravity:M6](http://127.0.0.1:10201/).** R2 backup verified; X2 revised awaiting final OK.
 
-**RA-21:REVIEW:2026-12-03:Codex.** [Full landscape cut](http://127.0.0.1:10921/) delivered for Dan’s review.
 
 
 
