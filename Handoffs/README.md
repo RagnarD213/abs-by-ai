@@ -11,7 +11,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [Music licensing: check for replies from the two song creators](handoff-20261206-music-licensing-reply-check.md): **Written 2026-12-06, fire when Dan says.** Claude Sonnet 5 medium. Read-only check of YouTube notifications, the 12 @danrosefit comment threads and Gmail for replies about licensing "Do It Tired" or "Version 2.0"; reports exact words, updates the music brief.
 - [Celebrity Ozempic Shorts (SL-29) setup](handoff-20261206-sl29-celebrity-ozempic-shorts-setup.md), 2026-12-06. **OPEN: Dan starts Gemini in Antigravity on the M6 (newest Gemini Pro, High).** All 3 Shorts finalized and approved (Short 1 `58.84s` @ `1.123x` with upward reaction overlay, Short 2 `59.76s` @ `1.023x`, Short 3 `50.58s` @ `1.0x`), SHA-256 verified on Extreme/Expansion. First decision is blind 8-cover picks.
 
 - [Great Again T L23 paid ad setup](handoff-20261205-ra26-gat-l23-ad-setup.md), 2026-12-05. [Unlisted HD](https://youtu.be/YbgfXjzXO1s) with approved revised Y1. Paid placement remains a [local draft](../scripts/ads/api/dgen-ads/ra26-gat-l23.json).
@@ -395,6 +394,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## All dated handoffs (newest first) — executed / superseded unless listed as Open above
 
+- [Music licensing: check for replies from the two song creators](handoff-20261206-music-licensing-reply-check.md): **DONE 2026-12-06: Mind Over Chaos replied (open to discussing); Street Delight none. See music brief.** Claude Sonnet 5 medium. Read-only check of YouTube notifications, the 12 @danrosefit comment threads and Gmail for replies about licensing "Do It Tired" or "Version 2.0"; reports exact words, updates the music brief.
 - [handoff-20261113-flow-credits-ai-clips-batch-2-3.md](handoff-20261113-flow-credits-ai-clips-batch-2-3.md), **Executed 2026-11-13 to 11-15, Claude.** Batch 2 (A0255-A0262) and batch 3 (A0263-A0271) made, approved by Dan and filed; receipt `Docs/FLOW_CREDITS_CLIPS_RECEIPT_20261128.md`; next: batch 4 handoff.
 - [handoff-20261113-finish-stalled-video-setups.md](handoff-20261113-finish-stalled-video-setups.md), **Executed 2026-11-13, Codex.** DS-15/DS-19 complete on shared waitlist; RO-08 queued Nov27, approved Facebook cover installed.
 - [handoff-20261111-ro08-facebook-cover-blocks-queue.md](handoff-20261111-ro08-facebook-cover-blocks-queue.md), **Executed 2026-11-13, Codex.** Approved A registered in repo/live installer; all waiting long-form cover gaps repaired. RO-08 schedules read back for Nov27/28.

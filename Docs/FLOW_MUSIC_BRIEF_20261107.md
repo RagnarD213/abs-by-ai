@@ -121,3 +121,32 @@ Dan on round 3: best of the three rounds but "I don't like the sound of it, and 
   - All ten showed on the page signed in. Signed-out check minutes later (yt-dlp, newest comments): visible on `fI5T5gfXljA`, `yuZhA2J-EzE`, `TJ6WUGry-tc`, `mVrT_2o2ujM`, `V56cFiPCOFo`; not visible on the other five (likely held for the creator's review). Do not repost; more near-identical comments risk a spam flag.
 - Four pattern-modelled hooks given to Dan in chat (Go Anyway, Finish Ugly, The Rebuild, Second Wind). No audio made.
 - Open: Suno trial for the sound (new account, about $10 a month) needs Dan's yes. Next check on replies: 2026-11-22.
+
+## 2026-12-06: licensing reply check (read only, Claude Sonnet 5.5)
+
+**Mind Over Chaos (@MindOverChaos85, "Do It Tired") replied on two of the five threads, around Nov 22-23. Street Delight Records ("Version 2.0") has not replied anywhere.** Method: signed-out yt-dlp comment dump of all 12 threads (newest first) plus a Gmail search since 11-09. Not run: the signed-in YouTube bell and Instagram/TikTok DMs (no reply pointed there). No reply, like or post was made.
+
+Exact words from Mind Over Chaos:
+- Under Dan's comment on `yuZhA2J-EzE` (Round By Round): "Thanks for reaching out — I appreciate the offer and I'm definitely open to discussing it. Please send over your contact information and the details of how you'd like to use "Do It Tired," including the channel and intended usage, and we can take it from there."
+- Under Dan's comment on `TJ6WUGry-tc` (Hungry For More): "Thank you for the support and interest, please reach out via the business email listed on my channel's About page so we can discuss!"
+
+Per video:
+
+| Video | Dan's comment visible | Reply |
+|---|---|---|
+| `fI5T5gfXljA` Do It Tired | no | none |
+| `yuZhA2J-EzE` Round By Round | yes | yes (above) |
+| `EKKulAxpeRU` Stay In The Fight | no (held) | none |
+| `TJ6WUGry-tc` Hungry For More | yes | yes (above) |
+| `8RjZQ6lDsjI` Become Unrecognizable | no (held) | none |
+| `cCG9uVxI6tM` Version 2.0 | no | none |
+| `HjPUx5UBibE` No Off Switch | no | none |
+| `5T_XCm8edvA` False Alarm | no (held) | none |
+| `mVrT_2o2ujM` Front Row | yes | none |
+| `POzjzNKi2y8` Paid In Memory | no (held) | none |
+| `V56cFiPCOFo` Player Two | yes | none |
+| `WDOdAvctxVs` Restless Wiring | no (held) | none |
+
+Gmail: nothing from either creator since 11-09 (only unrelated mail matched). The creator is also active elsewhere, answering dozens of comments on the song itself, so a reply here is likely to be read.
+
+Next (Dan's call): the creator asked for contact info, channel and intended usage, or for an email to the business address on the channel's About page. The ready reply email is in the 2026-11-09 section. Street Delight: no answer after 17 days. Other options remain a Suno trial for the sound and Dan writing the hook line himself.
