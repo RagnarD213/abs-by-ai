@@ -33,6 +33,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**SixPackAbs Articles:BLOCKED:2026-12-06:Antigravity.** Five ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`) passed `build.py --check` but cannot publish because the WordPress plugin is not connected in Antigravity. Next: install WordPress plugin and publish.
+
 **DS-54:HOLD:2026-12-05:Codex.** R2-A setup complete. [Waitlist receipt](Docs/DS54_SETUP_STATUS_20261205.md), planned Feb 20 at 9 AM Central.
 
 **RO-42:REVIEW:2026-12-04:Codex:M6.** [Opening and asset review](http://127.0.0.1:10900/). Waiting for Dan’s approval.
@@ -53,7 +55,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:REVIEW:2026-12-05:Codex.** Walk-in approved. New posture and speech performance ready for Dan at 0:16.43–0:18.73. http://127.0.0.1:10424/presenter-performance-r5/index.html
+**RA-23:REVIEW:2026-12-06:Codex.** Full 2:59 draft ready for Dan. Approved R5 entrance. Host returns after the channel shots. Dan takes over at 1:18.70. http://127.0.0.1:10424/full-ad-r1/index.html
 
 **RO-40:REVIEW:2026-12-06:Codex:M2.** [R8 samples](http://127.0.0.1:10648/). Awaiting Dan’s background choice before the full cut.
 
