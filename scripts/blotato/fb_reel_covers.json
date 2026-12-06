@@ -50,7 +50,7 @@
   {
     "schedule": "3563151",
     "when": "2026-10-17T22:00:00.000Z",
-    "match": "You have 4 ab muscles \u2014 not just a six-pack.",
+    "match": "You have 4 ab muscles — not just a six-pack.",
     "cover": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/restored-06dcdc8b0c116e55.jpg",
     "w": 1080,
     "h": 1920
@@ -58,7 +58,7 @@
   {
     "schedule": "3563159",
     "when": "2026-10-20T22:00:00.000Z",
-    "match": "The toe touch \u2014 a killer six-pack move you can do at home.",
+    "match": "The toe touch — a killer six-pack move you can do at home.",
     "cover": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/restored-b82626f45cc7f1c5.jpg",
     "w": 1080,
     "h": 1920
@@ -390,7 +390,7 @@
     "h": 1920
   },
   {
-    "match": "Most people jump rope with both feet \u2014 and that's why they keep tripping.",
+    "match": "Most people jump rope with both feet — and that's why they keep tripping.",
     "cover": "/Users/danielrose/Documents/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ds-17-approved.jpg",
     "w": 1080,
     "h": 1920
@@ -938,7 +938,7 @@
   {
     "job": "SL-08 short 5",
     "when": "2027-01-11T15:00:00.000Z",
-    "match": "Drink black coffee while you\u2019re fasting.",
+    "match": "Drink black coffee while you’re fasting.",
     "cover": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/sl08-short5-approved.png",
     "w": 1080,
     "h": 1920,
@@ -1866,5 +1866,68 @@
     "w": 1080,
     "h": 1920,
     "approval": "Dan approved Round 2 cover Y5 on 2026-12-02"
+  },
+  {
+    "job": "DS-48",
+    "when": "2027-02-17T15:00:00.000Z",
+    "match": "A cheap jump rope gives you a cardio workout at home. And it fits in your pocket.",
+    "cover": "scripts/blotato/fb_covers/ds48-X2-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X2 on 2026-12-02"
+  },
+  {
+    "job": "SL-22-1",
+    "when": "2027-02-15T15:00:00.000Z",
+    "match": "Eating healthy gets way easier when you actually look forward to your meals. When I eat $20 a pound salmon, $30 a pound steak, or $30 a pound tuna, meal prep feels like a privilege instead of a sacrifice.",
+    "cover": "scripts/blotato/fb_covers/sl22-s1-X2-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X2 on 2026-12-02"
+  },
+  {
+    "job": "DS-46",
+    "when": "2027-02-19T15:00:00.000Z",
+    "match": "If your upper abs show but your lower abs don't, try these two exercises.",
+    "cover": "scripts/blotato/fb_covers/ds46-X4-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X4 on 2026-12-03"
+  },
+  {
+    "job": "DS-54",
+    "when": "2027-02-20T15:00:00.000Z",
+    "match": "Got one kettlebell? Start with these two moves.",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2-A on 2026-12-05",
+    "cover": "scripts/blotato/fb_covers/ds54-R2-A-approved.jpg"
+  },
+  {
+    "job": "SL-29-1",
+    "when": "2027-02-22T15:00:00.000Z",
+    "match": "Amy Schumer lost about 30 pounds fast on Ozempic, then quit because she got so sick she couldn't lift her head off the pillow.",
+    "cover": "scripts/blotato/fb_covers/sl29-s1-X1-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2 X1 on 2026-12-06"
+  },
+  {
+    "job": "SL-29-2",
+    "when": "2027-02-23T15:00:00.000Z",
+    "match": "Sharon Osbourne lost 42 pounds rapidly on Ozempic, dropped under 100 pounds, and said she looked too gaunt.",
+    "cover": "scripts/blotato/fb_covers/sl29-s2-X1-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2 X1 on 2026-12-06"
+  },
+  {
+    "job": "SL-29-3",
+    "when": "2027-02-24T15:00:00.000Z",
+    "match": "Oprah took herself off weight-loss medication for a year to prove she could keep the weight off without it, and she regained weight.",
+    "cover": "scripts/blotato/fb_covers/sl29-s3-X2-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2 X2 on 2026-12-06"
   }
 ]

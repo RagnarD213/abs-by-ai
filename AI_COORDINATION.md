@@ -33,7 +33,13 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**SL-29:COVER-REVIEW:2026-12-06:Antigravity:M6.** Finals SHA-256 verified on M2 + Drive (`1urzO48CCNoTtGVa2T5TqNZmf0DZAtl5q`). [Round 2 video-screenshot reaction covers](http://127.0.0.1:9872/) live (5 per Short). Next: Dan picks X1-X5, then queue.
+**DS-83:EDITING:2026-12-06:Gemini:M6.**
+
+**DS-82:EDITING:2026-12-06:Gemini:M2.**
+
+**DS-81:EDITING:2026-12-06:Gemini:M2.**
+
+**SL-29:HOLD:2026-12-06:Antigravity.** Setup complete (R2 X1/X1/X2 approved, 12 uploads verified); waitlist Feb 22-24 9 AM CT. [Receipt](Docs/SL29_SETUP_RECEIPT_20261206.md).
 
 **SixPackAbs Articles:BLOCKED:2026-12-06:Antigravity.** Five ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`) passed `build.py --check` but cannot publish because the WordPress plugin is not connected in Antigravity. Next: install WordPress plugin and publish.
 

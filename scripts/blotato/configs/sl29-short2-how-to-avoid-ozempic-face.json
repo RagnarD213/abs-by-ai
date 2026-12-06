@@ -1,0 +1,52 @@
+{
+  "content_type": "organic",
+  "source": "Short-form video content/Celebrity Ozempic - SL-29/celebrityozempic-short2_how-to-avoid-ozempic-face.mp4",
+  "slug": "sl29-short2",
+  "campaign": "celebrity-ozempic",
+  "title": "How To Avoid Ozempic Face On Weight-Loss Meds",
+  "main": "2027-02-23T15:00:00.000Z",
+  "parent_config": "scripts/blotato/configs/ro24-celebrity-ozempic.json",
+  "ai_generated": true,
+  "kitchen": false,
+  "gym": false,
+  "filming_set": "studio (Oct 15)",
+  "hook": "Sharon Osbourne lost 42 pounds rapidly on Ozempic, dropped under 100 pounds, and said she looked too gaunt.",
+  "body": "When you lose weight that fast, your face loses fat faster than your skin can keep up. That outcome is avoidable.\n\nDon't stay on high doses once you're losing weight too quickly. If you're already close to seeing your abs, a low dose of 2.5 mg or less per week of Zepbound paired with lifting weights and high protein protects your muscle and your face.",
+  "close": "Horror stories scare people away from GLP-1s, but doing it right prevents getting gaunt.",
+  "tags": "#OzempicFace #SharonOsbourne #Zepbound #FatLoss #Shorts",
+  "youtube_tags": [
+    "Ozempic face",
+    "how to avoid Ozempic face",
+    "Sharon Osbourne Ozempic",
+    "Zepbound low dose",
+    "GLP-1 muscle loss",
+    "weight loss medication tips",
+    "celebrity Ozempic",
+    "Dan Rose",
+    "Abs By AI"
+  ],
+  "engagement_prompt": "Do horror stories like Sharon Osbourne's make you hesitant to try weight-loss meds?",
+  "pinned_comment": "Do horror stories like Sharon Osbourne's make you hesitant to try weight-loss meds?",
+  "engagement_topic": "avoiding Ozempic face on GLP-1 meds",
+  "engagement_spoken": false,
+  "caption_overrides": {
+    "facebook": "Sharon Osbourne lost 42 pounds rapidly on Ozempic, dropped under 100 pounds, and said she looked too gaunt.\n\nWhen you lose weight that fast, your face loses fat faster than your skin can keep up. That outcome is avoidable.\n\nDon't stay on high doses once you're losing weight too quickly. If you're already close to seeing your abs, a low dose of 2.5 mg or less per week of Zepbound paired with lifting weights and high protein protects your muscle and your face.\n\nHorror stories scare people away from GLP-1s, but doing it right prevents getting gaunt.\n\nTry Abs By AI free for 7 days:\nhttps://absbyai.com/?utm_source=facebook&utm_medium=short&utm_campaign=celebrity-ozempic&utm_content=sl29-short2\n\nThis video includes a labeled AI-generated animation.\n\nGeneral fitness information, not medical advice.\n\n#OzempicFace #SharonOsbourne #Zepbound #FatLoss #Shorts",
+    "instagram": "Sharon Osbourne lost 42 pounds rapidly on Ozempic, dropped under 100 pounds, and said she looked too gaunt.\n\nWhen you lose weight that fast, your face loses fat faster than your skin can keep up. That outcome is avoidable.\n\nDon't stay on high doses once you're losing weight too quickly. If you're already close to seeing your abs, a low dose of 2.5 mg or less per week of Zepbound paired with lifting weights and high protein protects your muscle and your face.\n\nHorror stories scare people away from GLP-1s, but doing it right prevents getting gaunt.\n\nAbs By AI is linked in my bio.\n\nThis video includes a labeled AI-generated animation.\n\nGeneral fitness information, not medical advice.\n\n#OzempicFace #SharonOsbourne #Zepbound #FatLoss #Shorts",
+    "tiktok": "Sharon Osbourne lost 42 pounds rapidly on Ozempic, dropped under 100 pounds, and said she looked too gaunt.\n\nWhen you lose weight that fast, your face loses fat faster than your skin can keep up. That outcome is avoidable.\n\nDon't stay on high doses once you're losing weight too quickly. If you're already close to seeing your abs, a low dose of 2.5 mg or less per week of Zepbound paired with lifting weights and high protein protects your muscle and your face.\n\nHorror stories scare people away from GLP-1s, but doing it right prevents getting gaunt.\n\nTry Abs By AI free for 7 days, link in bio.\nhttps://absbyai.com/?utm_source=tiktok&utm_medium=short&utm_campaign=celebrity-ozempic&utm_content=sl29-short2\n\nThis video includes a labeled AI-generated animation.\n\nGeneral fitness information, not medical advice.\n\n#OzempicFace #SharonOsbourne #Zepbound #FatLoss #Shorts"
+  },
+  "youtube_description": "Sharon Osbourne lost 42 pounds rapidly on Ozempic, dropped under 100 pounds, and said she looked too gaunt.\n\nWhen you lose weight that fast, your face loses fat faster than your skin can keep up. That outcome is avoidable.\n\nDon't stay on high doses once you're losing weight too quickly. If you're already close to seeing your abs, a low dose of 2.5 mg or less per week of Zepbound paired with lifting weights and high protein protects your muscle and your face.\n\nHorror stories scare people away from GLP-1s, but doing it right prevents getting gaunt.\n\nTry Abs By AI free for 7 days:\nhttps://absbyai.com/?utm_source=youtube&utm_medium=short&utm_campaign=celebrity-ozempic&utm_content=sl29-short2\n\nFull video on this channel: Reacting to Celebrity Diets\n\nThis video includes a labeled AI-generated animation.\n\nGeneral fitness information, not medical advice.\n\n#OzempicFace #SharonOsbourne #Zepbound #FatLoss #Shorts",
+  "approved_cover_choice": "R2-X1",
+  "cover_approval_date": "2026-12-06",
+  "film_approval_sha256": "5282c782dacbd622c9fe9008efd9a7236ba1ca01e6af2301ff4bd4a618073c1d",
+  "receipt": "Docs/SL29_SETUP_RECEIPT_20261206.md",
+  "media_sha256": {
+    "master": "5282c782dacbd622c9fe9008efd9a7236ba1ca01e6af2301ff4bd4a618073c1d",
+    "tiktok": "a90d61dbacc8ba633be41027fd7bfe77cce3a25bbe5cac25dd4a0b4be0e6242f",
+    "ig_cover": "dbc68946212b1b30a91e336be36008a2205e0e70eec33717997cde25cfa313fc",
+    "yt_cover": "e7ca47ad36d9ff22e52a54662440aa1e43f76d3853ebad76da421e3c328268ef"
+  },
+  "video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/67d50a8c-5348-4003-b1fe-0dc4f850a9bc.mp4",
+  "tiktok_video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/036991ad-1d0c-46d0-9376-abe15bbd8fd7.mp4",
+  "instagram_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/084f786a-5e44-44a6-ba68-99c1aba81a61.png",
+  "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/efe4e124-592a-4a57-b50a-343446e4e33c.jpg"
+}

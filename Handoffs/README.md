@@ -11,7 +11,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [Celebrity Ozempic Shorts (SL-29) setup](handoff-20261206-sl29-celebrity-ozempic-shorts-setup.md), 2026-12-06. **OPEN: Dan starts Gemini in Antigravity on the M6 (newest Gemini Pro, High).** All 3 Shorts finalized and approved (Short 1 `58.84s` @ `1.123x` with upward reaction overlay, Short 2 `59.76s` @ `1.023x`, Short 3 `50.58s` @ `1.0x`), SHA-256 verified on Extreme/Expansion. First decision is blind 8-cover picks.
+- [Celebrity Ozempic Shorts (SL-29) setup](handoff-20261206-sl29-celebrity-ozempic-shorts-setup.md), 2026-12-06. **SETUP COMPLETE 2026-12-06 (WAITLISTED).** All 3 approved Shorts verified and backed up to M2 + public Google Drive (`1urzO48CCNoTtGVa2T5TqNZmf0DZAtl5q`); Round 2 video-screenshot covers approved (`X1`, `X1`, `X2`), 12 Blotato uploads SHA-256 verified, lossless TikTok cover-first copies + hardware decode verified, Facebook covers synced on M6 and M2, and appended to `scripts/blotato/video_waitlist.json` (projected Feb 22 to 24, 2027 9 AM Central after earlier waitlisted entries). [Receipt](../Docs/SL29_SETUP_RECEIPT_20261206.md).
 
 - [Great Again T L23 paid ad setup](handoff-20261205-ra26-gat-l23-ad-setup.md), 2026-12-05. [Unlisted HD](https://youtu.be/YbgfXjzXO1s) with approved revised Y1. Paid placement remains a [local draft](../scripts/ads/api/dgen-ads/ra26-gat-l23.json).
 

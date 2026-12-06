@@ -1,0 +1,51 @@
+{
+  "content_type": "organic",
+  "source": "Short-form video content/Celebrity Ozempic - SL-29/celebrityozempic-short3_why-stopping-ozempic-brings-the-weight-back.mp4",
+  "slug": "sl29-short3",
+  "campaign": "celebrity-ozempic",
+  "title": "Why Stopping Ozempic Brings The Weight Back",
+  "main": "2027-02-24T15:00:00.000Z",
+  "parent_config": "scripts/blotato/configs/ro24-celebrity-ozempic.json",
+  "ai_generated": false,
+  "kitchen": false,
+  "gym": false,
+  "filming_set": "studio (Oct 15)",
+  "hook": "Oprah took herself off weight-loss medication for a year to prove she could keep the weight off without it, and she regained weight.",
+  "body": "Now she calls it a lifetime medication. In the 2024 JAMA Zepbound trial, people who came off the drug regained 14% of their body weight within a year, while the people who stayed on kept losing.\n\nThe good news is you don't need a heavy dose to maintain. A tiny weekly microdose like 1.5 mg lets me keep my abs effortlessly with zero side effects.",
+  "close": "Plan for maintenance before you start, not after the weight comes back.",
+  "tags": "#Ozempic #Oprah #Zepbound #WeightLoss #Shorts",
+  "youtube_tags": [
+    "stopping Ozempic weight regain",
+    "Oprah Ozempic",
+    "Zepbound maintenance dose",
+    "GLP-1 microdose",
+    "JAMA Zepbound trial",
+    "celebrity Ozempic",
+    "Dan Rose",
+    "Abs By AI"
+  ],
+  "engagement_prompt": "If you took a GLP-1 to get lean, would you stay on a tiny maintenance microdose?",
+  "pinned_comment": "If you took a GLP-1 to get lean, would you stay on a tiny maintenance microdose?",
+  "engagement_topic": "weight regain after stopping Ozempic and maintenance microdosing",
+  "engagement_spoken": false,
+  "caption_overrides": {
+    "facebook": "Oprah took herself off weight-loss medication for a year to prove she could keep the weight off without it, and she regained weight.\n\nNow she calls it a lifetime medication. In the 2024 JAMA Zepbound trial, people who came off the drug regained 14% of their body weight within a year, while the people who stayed on kept losing.\n\nThe good news is you don't need a heavy dose to maintain. A tiny weekly microdose like 1.5 mg lets me keep my abs effortlessly with zero side effects.\n\nPlan for maintenance before you start, not after the weight comes back.\n\nTry Abs By AI free for 7 days:\nhttps://absbyai.com/?utm_source=facebook&utm_medium=short&utm_campaign=celebrity-ozempic&utm_content=sl29-short3\n\nGeneral fitness information, not medical advice.\n\n#Ozempic #Oprah #Zepbound #WeightLoss #Shorts",
+    "instagram": "Oprah took herself off weight-loss medication for a year to prove she could keep the weight off without it, and she regained weight.\n\nNow she calls it a lifetime medication. In the 2024 JAMA Zepbound trial, people who came off the drug regained 14% of their body weight within a year, while the people who stayed on kept losing.\n\nThe good news is you don't need a heavy dose to maintain. A tiny weekly microdose like 1.5 mg lets me keep my abs effortlessly with zero side effects.\n\nPlan for maintenance before you start, not after the weight comes back.\n\nAbs By AI is linked in my bio.\n\nGeneral fitness information, not medical advice.\n\n#Ozempic #Oprah #Zepbound #WeightLoss #Shorts",
+    "tiktok": "Oprah took herself off weight-loss medication for a year to prove she could keep the weight off without it, and she regained weight.\n\nNow she calls it a lifetime medication. In the 2024 JAMA Zepbound trial, people who came off the drug regained 14% of their body weight within a year, while the people who stayed on kept losing.\n\nThe good news is you don't need a heavy dose to maintain. A tiny weekly microdose like 1.5 mg lets me keep my abs effortlessly with zero side effects.\n\nPlan for maintenance before you start, not after the weight comes back.\n\nTry Abs By AI free for 7 days, link in bio.\nhttps://absbyai.com/?utm_source=tiktok&utm_medium=short&utm_campaign=celebrity-ozempic&utm_content=sl29-short3\n\nGeneral fitness information, not medical advice.\n\n#Ozempic #Oprah #Zepbound #WeightLoss #Shorts"
+  },
+  "youtube_description": "Oprah took herself off weight-loss medication for a year to prove she could keep the weight off without it, and she regained weight.\n\nNow she calls it a lifetime medication. In the 2024 JAMA Zepbound trial, people who came off the drug regained 14% of their body weight within a year, while the people who stayed on kept losing.\n\nThe good news is you don't need a heavy dose to maintain. A tiny weekly microdose like 1.5 mg lets me keep my abs effortlessly with zero side effects.\n\nPlan for maintenance before you start, not after the weight comes back.\n\nTry Abs By AI free for 7 days:\nhttps://absbyai.com/?utm_source=youtube&utm_medium=short&utm_campaign=celebrity-ozempic&utm_content=sl29-short3\n\nFull video on this channel: Reacting to Celebrity Diets\n\nGeneral fitness information, not medical advice.\n\n#Ozempic #Oprah #Zepbound #WeightLoss #Shorts",
+  "approved_cover_choice": "R2-X2",
+  "cover_approval_date": "2026-12-06",
+  "film_approval_sha256": "52d9487a3f61d5cf21123b334e5dc3d3ac2682d6eee35baf894e32300473a3e3",
+  "receipt": "Docs/SL29_SETUP_RECEIPT_20261206.md",
+  "media_sha256": {
+    "master": "52d9487a3f61d5cf21123b334e5dc3d3ac2682d6eee35baf894e32300473a3e3",
+    "tiktok": "d5b4ca3e8ca739952a9764ef16b0ef81b072121d0c77eccfb6d1692232ca4a5b",
+    "ig_cover": "46ca082aa8e0230e4b96db39bfcacaf8a2a46ede955238583a06ef7be672549a",
+    "yt_cover": "602a02d74c7d02b95929595914fea08483fa3081b03d90560c172f5065d2c3f4"
+  },
+  "video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/a2e33d25-4498-4586-8dd8-44772a11318d.mp4",
+  "tiktok_video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/327c1003-c01d-420d-8027-6bb4e5cadf9a.mp4",
+  "instagram_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/ff97e93d-8be0-4839-b4fb-5e776631e82d.png",
+  "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/681937b6-4d7e-4089-b3cc-df3dcb8c92dd.jpg"
+}

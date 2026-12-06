@@ -1,3 +1,7 @@
+## WAITLISTED: The Only 2 Kettlebell Exercises You Need (DS-54), December 5, 2026
+
+Approved R2 film and R2-A cover prepared and verified for all four platforms. Projected Saturday, February 20, 2027 at 9 a.m. Central. Blotato read 179/200 and earlier entries take the available spots. DS-54 is next eligible when the shared list reaches it and has four free spots. [Receipt](Docs/DS54_SETUP_STATUS_20261205.md).
+
 ## DONE: I Crashed My Tesla Because I Didn't Trust FSD (RO-39), scheduled December 2, 2026
 
 Approved R2 visual pass (`328,330,681` bytes, 5:23.056, SHA-256 `04f6aa667e6b8cb852f9a74c155feed7b41de0149afa6cf88e4f2c179979e1df`, MD5 `26f56ff2ceb0dd7b0a3c5183675f733d`) and approved Round 2 thumbnail `X1` (`5b3700004d25fb355f2229beff4bec590a23b227e6881fd954ab52a75e36b884`, 1280x720, 279 KB) installed across all four organic platforms via Blotato (`queue 197/200`, `ai_generated: true`). Scheduled and full-download SHA-256 verified for **Friday, December 18, 2026 at 9:00 AM Central** (YouTube `7919637`, account `46963`) and **Saturday, December 19, 2026 at 12:00 PM Central** (Facebook `7919631`, Instagram `@danrosefit` `7919634`, TikTok `7919635`). Verify YouTube public on Dec 18 before Dec 19 noon socials. Facebook cover (`ro39-tesla-fsd-X1-FINAL.jpg`) registered in repo, M6, and M2; TikTok cover-first derivative verified lossless with bit-identical AAC and frame-0 check; Instagram `<300 MB` copy (63.8 MB) verified with bit-identical AAC; SixPackAbs article `sixpackabs/articles/TBD-ro39-tesla-fsd.md` (1,148 words, `build.py --check` OK). Edit Queue `RO-39` marked uploaded; `SL-39` registered for future Shorts. [Receipt](Docs/RO39_SETUP_RECEIPT_20261202.md).
@@ -714,3 +718,19 @@ Short 3 (`Why Diet Won't Fix True Gynecomastia`) is approved and awaiting Dan's 
 ## DONE: Make Time To Work Out With A Robot Lawn Mower (DS-29), 2026-11-30
 
 Scheduled Saturday, February 6, 2027 at 9:00 AM America/Chicago (`2027-02-06T15:00:00.000Z`) on Facebook 7810681, Instagram @danrosefit 7810682, TikTok 7810683, and YouTube 7810684. Approved R1 master SHA-256 `c96464a56577187df75320f486903d435bcc3ca42b1c1d499580cdadfd8cd04a` (243,806,287 bytes, `ai_generated: false`) uploaded byte-for-byte and backed up to project, Extreme, and Google Drive (`1OyKUdv1wpbMstumfITXf3MFq4AC9jxwt`). BT.709 TikTok cover-first copy (`8cf31929...`, 1655 frames, frame-0 PSNR 36.03 dB, bit-identical AAC audio `0422e472...`) verified with zero decode errors. Approved cover X5 installed and Facebook cover registered in repo, M6, and M2 live installers. All four saved posts' actual media and covers downloaded and SHA-256 verified. Queue 194/200, ad_guard CLEAN, cover_audit 0 issues. Edit Queue marked uploaded. Post-release public cover, YouTube pin, and Short article checks remain future. Receipt: `Docs/DS29_SETUP_RECEIPT_20261130.md`.
+
+
+## HOLD - Jump Rope Beats The Treadmill (DS-48), December 2, 2026
+
+Setup complete with Dan's X2 cover pick and exact approved 54.6546s R1 (colour B, voice A). Four publishing assets are uploaded and full-download SHA-256 verified. All four platform plans and Facebook M6/M2 installers pass cover preflight; TikTok's first frame matches X2 and original picture/narration content is preserved. Project/Extreme/public Drive backups match.
+
+One shared waiting-list entry plans February 17, 2027 at 9 AM Central for YouTube Shorts, Facebook, Instagram @danrosefit and TikTok. Current live queue 197/200; four free slots needed. No live DS-48 schedules or YouTube holding upload. Existing daily shared top-up owns scheduling; no per-video automation. Edit Queue remains finalized until all four posts exist/read back. Receipt: `Docs/DS48_SETUP_RECEIPT_20261202.md`.
+
+## HOLD: The Only 2 Exercises You Need For Lower Abs, DS-46, December 3, 2026
+
+Setup complete with Dan-approved X4, original final master, verified platform cover URLs and TikTok cover-first copy. Planned February 19, 2027 at 9 AM Central on YouTube Shorts, Facebook, Instagram @danrosefit and TikTok. One shared waiting-list entry, no live schedules yet; earlier approved entries keep their places. Existing publishing routine handles scheduling when capacity opens. Final files backed up with verified hashes on project/Extreme/Drive. Receipt: `Docs/DS46_SETUP_RECEIPT_20261203.md`.
+
+
+## HOLD: Celebrity Ozempic Shorts (SL-29, 3 Shorts), December 6, 2026
+
+Setup complete with Dan's approved Round 2 video-screenshot reaction covers (`X1`, `X1`, `X2`), exact approved final masters (`c6238532...`, `5282c782...`, `52d9487a...`), 12 full-download SHA-256 verified Blotato uploads, lossless TikTok cover-first derivatives (PSNR 51.50 to 51.66 dB, bit-identical AAC ADTS, M2 hardware decode 0 errors, frame 0 inspected), and Facebook cover registry synced on both M6 and M2 (229/229, 0 missing). All masters, covers, SRTs, and TikTok copies backed up to M2 Extreme, M2 Expansion, and public Google Drive (`1urzO48CCNoTtGVa2T5TqNZmf0DZAtl5q`). Parent RO-24 (`cbWKs5CuQd0`) confirmed public. Three entries appended to `scripts/blotato/video_waitlist.json` projecting Feb 22, 23, and 24, 2027 at 9:00 AM Central across YouTube Shorts, Facebook, Instagram @danrosefit, and TikTok; no live schedules yet (174/200 live queue with earlier waiting entries ahead). `ad_guard` CLEAN, `cover_audit` 0 issues. Edit Queue stays finalized (rev 8) with setup-complete waitlist note. Receipt: `Docs/SL29_SETUP_RECEIPT_20261206.md`.
