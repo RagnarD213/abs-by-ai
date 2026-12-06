@@ -35,7 +35,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **[DS-83:REVIEW:2026-12-06:Gemini:M6](http://127.0.0.1:9885/).**
 
-**[DS-82:REVIEW:2026-12-06:Gemini:M2](http://127.0.0.1:10982/).**
+**[DS-82:REVIEW:2026-12-06:Gemini:M2](http://127.0.0.1:10983/).**
 
 **DS-81:EDITING:2026-12-06:Gemini:M2.** R2 Framing 2 build.
 
