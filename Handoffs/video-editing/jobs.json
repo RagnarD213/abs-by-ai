@@ -4735,22 +4735,19 @@
    "claude": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-81.json, then execute Handoffs/video-editing/DS-81-how-to-do-leg-raises.md for \"How To Do Leg Raises\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-81.json, then execute Handoffs/video-editing/DS-81-how-to-do-leg-raises.md for \"How To Do Leg Raises\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
-   "state": "delivered",
-   "note": "Round 1 complete 1080p Short (58.9s), 13/13 audio gate PASS, independent ra-reviewer SHIP (41/41 watch images, 19/19 boundaries, 0 defects), 37/39 delivery gate PASS (only native Original Portrait defaults flagged), VLC copy verified in Videos to Review.",
+   "state": "in_progress",
+   "note": "Round 2 with Dan's approved picks: Colour F, Voice B, Framing 2 (Slightly Closer).",
    "unattended": false,
    "intakeKey": "SHOOT-20261023-6",
    "order": 183,
    "updated": "2026-12-06",
-   "rev": 5,
+   "rev": 6,
    "syncedRev": 2,
    "by": "Gemini",
    "hold": "",
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/DS-81-how-to-do-leg-raises.md` for DS-81 \"How To Do Leg Raises\". Use `.claude/skills/longform-edit/SKILL.md` for take selection, audio and colour, and `.claude/skills/shorts/SKILL.md` for vertical finishing as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire DS-81`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set DS-81 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
-   "needs": "",
-   "review_ready_at": 1796593763.2353148,
-   "review_question": "Approve F colour, B voice, and Original Portrait framing, or send changes.",
-   "review_url": "http://127.0.0.1:10980/"
+   "needs": ""
   },
   {
    "id": "DS-82",
@@ -4799,14 +4796,14 @@
    "intakeKey": "SHOOT-20261023-8",
    "order": 185,
    "updated": "2026-12-06",
-   "rev": 5,
+   "rev": 7,
    "syncedRev": 2,
    "by": "Gemini",
    "hold": "",
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/DS-83-how-to-use-the-leg-press-without-wrecking-your-knees.md` for DS-83 \"How To Use The Leg Press Without Wrecking Your Knees\". Use `.claude/skills/longform-edit/SKILL.md` for take selection, audio and colour, and `.claude/skills/shorts/SKILL.md` for vertical finishing as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire DS-83`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set DS-83 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
    "needs": "",
-   "review_ready_at": 1796595548.400867
+   "review_ready_at": 1796600362.852402
   },
   {
    "id": "DS-84",
