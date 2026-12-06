@@ -1,3 +1,12 @@
+## Reaction covers: full-screen clip behind Dan, real video screenshot look (Dan, 2026-12-06)
+
+Standing rule for Antigravity, Claude and Codex (tightening the 2026-11-16 reaction-cover rule after SL-29 Round 1). For every reaction video (Shorts and long-form), **at least half** of the distinct cover/thumbnail options presented (round up, e.g. 4 of 8 or 3 of 5) must look like a **real screenshot straight from the video**:
+
+- **Full-screen clip in the background:** the actual video clip Dan is reacting to fills the background full-screen behind him, with no boxed frames, graphic cards, or split-screen collages.
+- **No sticker outlines:** NEVER add a white keyline, cutout outline, or sticker border around Dan on these reaction covers. Match his real video-camera lighting, outfit/glasses, natural soft chroma-keyed edge, and bottom-anchored framing so he genuinely looks like part of the video.
+- **Vary the foreground reaction:** give each screenshot-style option a distinctly different expressive reaction from Dan (shock, cringe, jaw-drop, pointing up, disbelief, skeptical brow) so he can pick the strongest reaction.
+- Full standard: `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `reaction-covers-real-video-screenshot`.
+
 ## Contest task names in the sidebar (Dan, 2026-12-03)
 
 Standing rule for Antigravity, Claude and Codex. Whenever a task or handoff explicitly says it is a **contest of any kind** (funnel design contest, copywriting contest, label design contest, packaging/branding/page design contest, VSL copy contest, etc.), name the sidebar conversation `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS: a brief 2 to 4 word recognizable description of the contest followed by ` - ` and the short model name being used (for example: `FUNNEL DESIGN - OPUS`, `FUNNEL DESIGN - NEON`, `FUNNEL DESIGN - CARBON`, `LABEL DESIGN - CARBON`, `VSL COPY - NEON`). Keep the description short so both the contest and model stay visible in the sidebar.
@@ -9,7 +18,16 @@ Standing rule for Antigravity, Claude and Codex. Whenever a task or handoff expl
 
 ## Sales-video editing priorities
 
-For sales-video work, follow the [direct-response editing rule](.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
+For every client video, the client’s latest explicit editorial direction takes precedence over an internal handoff. Editors and reviewers follow the [shared client-direction rule](.claude/skills/_shared/VIDEO-RULES.md#client-direction-takes-precedence-over-the-handoff).
+
+For sales-video work, follow the [direct-response editing rule](.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion. In handoffs and status replies, carry forward [settled editorial decisions](.claude/skills/_shared/VIDEO-RULES.md#study-details-do-not-hold-up-approved-edits).
+
+## Marketing reviews and selected-copy handoffs (Dan, 2026-12-04)
+
+- Review ads, VSLs, landing pages and sales copy as a direct-response marketer. Lead with the highest-impact change to the hook, demonstration, promise, proof, offer, or reason to click or buy. Give the exact change and why it should help. Preserve Dan’s chosen selling angle and his wording unless he requests edits.
+- Keep routine research, study details, claim checks and platform checks in working notes. Leave them out of Dan’s creative reviews, draft margins, review artifacts and handoffs. When a verified issue materially changes the central selling promise, what the buyer sees after the click, or a real release requirement, raise it once at the relevant checkpoint with the smallest fix that keeps the ad selling. Never invent evidence or a new approval gate.
+- Paid-ad outlines use Dan’s nested bullet format. Put the exact first frame, action and opening words in the 0:00–0:05 Skip Stopper. Spell out the visual and key lines through 0:30, then outline the selling beats and the reason to click. Use [Dan’s finished-outline examples and format](.claude/skills/outline-contest/references/dans-ad-outline-format.md) for new outlines and contestant briefs.
+- When Dan asks for his picks or selected copy, carry over the requested titles and text, his own notes, and the original references where requested. Leave organizer annotations behind. Before delivering, check that the handoff contains the selected work and only the commentary Dan asked for.
 
 ## Past-channel credibility
 
@@ -102,6 +120,8 @@ Standing rule for Antigravity/Gemini, Claude and Codex. Before presenting any vi
 ## Always notify Dan when a video is ready for review (Dan, 2026-11-29)
 
 Standing rule for Claude, Codex and Antigravity. Whenever any video edit, cut or reviewable round is ready for Dan's review, actively notify him right away: post the review link and two-box wrap-up in chat AND send a macOS notification on his M6 via `python3 .claude/skills/_shared/notify_review.py <JOB> --title "<Title>" --url "<Review URL>"` (also fired automatically by `queue.py set <ID> delivered|draft_review` and `editcap.py release <ID> --review`, including over SSH from the M2). When a chat launches a video edit in the background or remotely on the M2 (for example via SSH), do not leave it silent: monitor or schedule a wake-up check so the chat itself alerts Dan as soon as the review page is live. Memory: `notify-when-video-ready-for-review`.
+
+Follow the [review handoff](.claude/skills/_shared/VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) for every reviewable round, including a separate worker on either Mac.
 
 ## Never start a handoff yourself (Dan, 2026-11-29)
 

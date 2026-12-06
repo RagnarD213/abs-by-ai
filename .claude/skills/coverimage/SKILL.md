@@ -29,9 +29,9 @@ Dan rejected the SL-11 AI vacuum covers: "these AI-generated vacuum images of me
 
 **Cover setup does not reserve video-edit slots** (Dan, 2026-11-16). Follow the setup workflow’s resource distinction; do not call editcap acquire/wait for cover work.
 
-## Reaction-video covers (Dan, 2026-11-16)
+## Reaction-video covers (Dan, 2026-11-16; tightened 2026-12-06)
 
-At least half of all distinct designs presented, including comparison choices, must resemble a screenshot of the reaction: the reacted-to person prominent in the background, Dan reacting in the foreground, with different reactions across designs. If several people appear, feature the big-name person. Round up, so3of5or4of8; platform layouts are not separate choices. Generic topic scenes do not count. Match the reaction scene rather than forcing a standalone physique pose. Honor a specific requested count and preserve approved covers. Full rule: [VIDEO-RULES, Reaction covers](../_shared/VIDEO-RULES.md#reaction-covers-at-least-half-resemble-the-reaction-dan-2026-11-16).
+At least half of all distinct designs presented, including comparison choices, must look like a **real screenshot straight from the video**: the actual clip being reacted to fills the background **full-screen** behind Dan, and Dan is visibly reacting in the foreground as if naturally part of the video, with different reactions across designs. NEVER add a white sticker outline or keyline border around Dan, and do not wrap the clip in a graphic card or split-screen collage: match Dan's real video-camera lighting, outfit/glasses, soft natural chroma-key edge, and bottom-anchored framing with clean video-native title styling. If several people appear, feature the big-name person. Round up, so 3 of 5 or 4 of 8; platform layouts are not separate choices. Generic topic scenes do not count. Match the reaction scene rather than forcing a standalone physique pose. Honor a specific requested count and preserve approved covers. Full rule: [VIDEO-RULES, Reaction covers](../_shared/VIDEO-RULES.md#reaction-covers-at-least-half-resemble-a-real-screenshot-of-the-reaction-dan-2026-11-16-tightened-2026-12-06).
 
 ## Required five-choice review
 

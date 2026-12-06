@@ -40,7 +40,6 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Claude + Codex decisions](claude-codex-major-decision-template.md): 10-28 template: two independent plans, verify disputes, compare table, merge into one handoff
 - [Blind Claude vs Codex idea picks](blind-claude-vs-codex-idea-picks.md): 11-12: both AIs' ideas go on ONE shuffled pick page, authors hidden, scorecard only when asked; next-shoot page + key location
 ## Editing
-- [Breaking News studio for fear-based hooks](gat-breaking-news-fear-hooks.md): 12-05: Dan approved the Great Again T L23 newsroom and wants the perspective-matched video-wall graphics used again for future fear-based hooks.
 - [Proposed cuts: full transcript with strikethrough](proposed-cuts-full-transcript-strikethrough.md): 12-02: always show full word-for-word transcript with ~~strikethrough~~ on proposed spoken-line cuts across Claude, Codex and Antigravity
 - [Never produce silent videos without narration](no-silent-videos-without-narration.md): 11-30: if spoken narration/A-roll cannot be found, STOP and mark blocked; never edit a silent/music-only video unless Dan explicitly asks for one
 - [Cut-out traps](cutout-frame-and-gap-traps.md): 10-30: one-frame decode lag + closed arm gaps; audit every shot
@@ -87,6 +86,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Thumbnail five](thumbnail-standard-codex-in-setup.md): Codex makes five unique designs; 2 AI Dan, 1 real photo, 2 history-guided
 - [Thumbnails on video setups](thumbnail-options-all-video-setups.md): 11-29: autoplay muted website/VSL/upsell videos get 1 clean backup thumbnail installed without approval; organic/paid/click-to-play videos get blind 5 Codex + 3 Google/Gemini options (X1-X8)
 - [Cover picks](cover-picks-ai-dan-acting-topic.md): 10-21: AI Dan acting the title out, yellow band; expressive when the topic needs it
+- [Reaction covers: real video screenshot](reaction-covers-real-video-screenshot.md): 12-06: at least half of reaction covers must show the reacted-to clip full-screen behind Dan with natural video-matched reaction in foreground, zero white sticker outline, varied reactions
 - [Bottom-title cover rule](cover-bottom-title-layout-rule.md): 10-27: bigger picture, no pill, much larger bottom title
 - [Cover photos](cover-photo-selection.md): shoot photos, sharp abs
 - [Touched-up = real](touched-up-screenshot-means-real.md): 11-06: "touched-up screenshot" = real frame + photo edits only, never AI
@@ -146,6 +146,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [All American Greens Upsell 4 contest lessons](aag-upsell-4-copy-contest-lessons.md): 12-03: Neon/V Shred 6, Fable/TestoGreens 4; two styled contests Neon 12-10, V Shred 12-10; no callbacks across blocks; 'revise all' note that is a mix = coordinator edit
 - [Copy contest: two styles process](copy-contest-two-styles-process.md): 12-03 approved: job-style outlines, locked text out, two models in two winner styles swapped each contest, block picks, join check
 - [All American Greens Upsell 3 contest lessons](aag-upsell-3-copy-contest-lessons.md): 12-03: Fable/V Shred 6, Neon/TestoGreens 6; styles made 11 of 12 sections clearly different; never brief a story where Dan uses the rival form instead of the product
+- [Breaking News studio for fear-based hooks](gat-breaking-news-fear-hooks.md): 12-05: Dan approved the Great Again T L23 newsroom and wants the perspective-matched video-wall graphics used again for future fear-based hooks.
 - [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert
 - [Exercise demo length](exercise-demo-length-15s.md): 11-15: every demo targets 15 s, minimum 10 s; 1-2 reps too brief, add cues like rep pace
