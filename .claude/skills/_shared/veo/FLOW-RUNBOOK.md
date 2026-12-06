@@ -19,6 +19,9 @@ Driving Flow in Chrome is allowed, for Claude and Codex, only like this. It appl
 
 ## 0. Before you start
 
+- Included credits only. Before every submission, verify the visible included balance and the generation's displayed credit cost. Stop if either is unknown, balance is insufficient, or any top-up, payment or upgrade is requested. Do not switch to a metered provider.
+
+
 - Use supported browser tools in the current client, in this job’s own new tab. Native Mac file-picker controls are allowed when the supported uploader is unavailable. Never touch another job’s tabs.
 - The account is Dan's (signed in, PRO badge top right). Never sign out, never change account settings, never click
   Upgrade or Manage subscription, never buy credits.

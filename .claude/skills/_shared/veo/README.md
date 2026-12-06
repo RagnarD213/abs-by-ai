@@ -1,26 +1,11 @@
-# AI video generation order: free Google API credits first, then Flow browser (Dan, 2026-12-06)
+# AI video generation: included credits only
 
-Standing order across Antigravity, Claude, and Codex (updating the 2026-11-08 subscription-first rule after verifying `gemini-omni-1.2-flash` START+END frame generation via Google's official `/v1beta/interactions` API on Dan's included Google Developer Program monthly credits):
+1. Verify the approved START/END frames and existing frame gate.
+2. Run `veo.py route` and follow `FLOW-RUNBOOK.md` using only credits included in the signed-in Flow subscription. Read the live included balance and displayed credit cost before submitting. If either is unknown, the balance is insufficient, or payment, top-up or an upgrade is offered, stop and report; never enter billing.
+3. Queue the clip with `veo.py add JOBDIR A1 --start A1-start.png --end A1-end.png --prompt-file A1.txt [--aspect 9:16]`. Run one paced Flow session at a time under the existing rules.
+4. Collect the take with `veo.py collect`, then verify motion and have the existing independent reviewer check it. Only gated takes go on the review page.
 
-1. **Free monthly Google API developer credits first (`veo.py google-api`):** Default for all eligible clips (including approved START + END frame pairs, 3-10 s, 9:16 or 16:9, `gemini-omni-1.2-flash`). Fast (~20-35 s/clip), parallel, zero Chrome automation, zero "unusual activity" errors, zero account-ban risk.
-   - **HARD ZERO-CASH GUARDRAIL:** `veo.py` enforces a locked local monthly free-credit cap (`~/.absbyai-google-api-budget.json`, default **$35.00/mo** with a **+15% safety cushion** per call, adjustable via `veo.py google-budget --set <N>` once Dan confirms whether his Ultra tier is $40/mo or $100/mo; always leave at least a $5-$10 buffer below the real grant). When remaining free credits drop below the clip's conservative estimate, `veo.py google-api` hard-refuses (`FREE_CREDITS_EXHAUSTED`) and `veo.py route` automatically falls back to `flow`. **Never buy API credits or spill onto a credit card.**
-   - **Exception (`--veo-only`):** Shirtless/swimwear AI Dan shots that Omni refuses still route straight to Flow (`veo.py route --veo-only`).
-2. **Google Flow in Chrome second (`flow` + `FLOW-RUNBOOK.md`):** Once the monthly free Google API credits hit the local safety cap (or for `--veo-only` shots), fall back to Dan's Google AI Ultra subscription in Flow under the 2026-11-29 pacing rules (one tab at a time, 8-20 s varied pauses, 5-10 per run, stop on CAPTCHA).
-3. **Paid API fallback third (`veo.py api` on Replicate):** Only after BOTH free paths fail, are unavailable, or fail quality gates, and within Dan's explicit spending authorization/cap. Save attempt evidence first.
-
-## The routine inside an editing task
-
-1. Frames approved and gated as always (`_shared/framecheck/README.md`). Nothing here relaxes frame approval.
-2. Check route: `veo.py route [--seconds 8] [--resolution 720p] [--veo-only]`.
-   - Returns `google-api` while free monthly developer credits remain below the hard cap; returns `flow` automatically once exhausted (or with `--veo-only`).
-   - Check remaining headroom anytime with `veo.py google-budget`.
-3. Queue each clip: `veo.py add JOBDIR A1 --start A1-start.png --end A1-end.png --prompt-file A1.txt [--aspect 9:16]`.
-   It refuses frames that have not passed the frame gate and reviewer, and stages small JPEG copies.
-4. **Run the routed free backend:**
-   - **`google-api` (default while free credits remain):** `python3 .claude/skills/_shared/veo/veo.py google-api JOBDIR A1 [--seconds 8] [--resolution 720p]`. Saves `JOBDIR/veo/A1-gapi-tN.mp4`, runs `probe()` + `framecheck()` (opens-on-START), and logs exact token cost + remaining free monthly credits to `~/.absbyai-veo-ledger.jsonl`.
-   - **`flow` (after free API credits exhaust or `--veo-only`, one runner at a time, paced):** **Claude:** spawn `flow-veo` (`.claude/agents/flow-veo.md`, Sonnet 5 medium) with `run_in_background: true`. **Codex:** follow `FLOW-RUNBOOK.md` in your own Chrome session.
-5. Run `veo.py status JOBDIR`, then the motion gate (`_shared/framecheck/clipcheck.py`) and independent `frame-reviewer` on every take. Only gated takes go on a review page.
-6. **Paid fallback (`veo.py api`):** Only if both free paths fail or are exhausted/blocked and within an existing spending authorization: `veo.py api JOBDIR A1 --paid-ok "Dan 2026-11-08 subscription-first fallback; evidence: <path/reason>; budget: <authorization>"`. Ask only if a new authorization or higher cap is needed.
+Both metered routes (`google-api` and `api`) refuse closed before accessing credentials or sending network requests, including when legacy fallback flags are supplied. `google-budget` reports that the API is blocked; an old local cap cannot unlock it. Do not treat Google Cloud credits as a guarantee against cash charges. Revisit the API only after verifying provider-enforced credit-only billing on the intended project and shared, grant-aware accounting across both Macs. Historical API notes below do not authorize spend.
 
 ## Mandatory library filing (Dan, 2026-11-16)
 

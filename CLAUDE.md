@@ -1,6 +1,10 @@
-## Video generation order: free Google API credits first, then Flow browser subscription (Dan, 2026-12-06)
+## AI video generation: included credits only (Dan, 2026-12-06)
 
-Standing rule for Antigravity, Claude and Codex. Generate AI video clips via `veo.py google-api` (`gemini-omni-1.2-flash` Interactions API, supports approved START+END frames, 3-10 s) **first** using ONLY Dan's included monthly Google Developer Program free credits, enforced by a hard locked local cap (`veo.py google-budget`, default $35/mo + 15% safety cushion). Never buy API credits or spill onto Dan's card: once free monthly credits hit the cap (or for `--veo-only` shots like shirtless AI Dan), `veo.py route` automatically falls back to paced Google Flow in Chrome (`FLOW-RUNBOOK.md`). Paid cash API (`veo.py api`) stays last-resort fallback only. Full rule: AGENTS.md and `.claude/skills/_shared/veo/README.md`. Memory: `veo-subscription-first`.
+Use Google Flow in Chrome only with available credits included in Dan's existing subscription. Verify the live balance and displayed cost before submitting. If the balance or price is unclear, credits run out, or Flow asks to buy credits, upgrade, or pay, stop and report. Do not use a paid fallback, even for a rush.
+
+`veo.py route` selects Flow. Direct Google Omni and Replicate commands are blocked before reading credentials or contacting a provider. The old per-Mac $35 cap was not a shared credit balance, and Google issues credits on the activation anniversary, not the calendar-month boundary. Do not re-enable or bypass the API block until a provider-enforced credit-only route is verified for the actual billing project, with shared accounting for both Macs and in-flight requests. Top-ups, billing changes and direct API calls are not authorized by this workflow.
+
+Preserve the existing Flow pacing, approved-frame and motion gates, independent review and source-archive requirements. See `.claude/skills/_shared/veo/README.md`. This applies to the editor's video-generation workflow, not unrelated app or audio services.
 
 ## Contest task names in the sidebar (Dan, 2026-12-03)
 
