@@ -55,7 +55,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-23:REVIEW:2026-12-05:Codex.** Walk-in approved. New posture and speech performance ready for Dan at 0:16.43–0:18.73. http://127.0.0.1:10424/presenter-performance-r5/index.html
 
-**RO-40:REVIEW:2026-12-05:Codex:M2.** Full R7 is rendered and checked. [Watch R7](http://127.0.0.1:10580/). Awaiting Dan's review.
+**RO-40:REVIEW:2026-12-06:Codex:M2.** [R8 samples](http://127.0.0.1:10648/). Awaiting Dan’s background choice before the full cut.
 
 **RA-34:R2-REVIEW:2026-12-04:Codex:M2.** [S13 food graphics, reversal and close](http://127.0.0.1:12534/). R2 ready for Dan. Full 9:16 render waits on visual approval.
 
