@@ -51,6 +51,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RO-40:REVIEW:2026-12-05:Codex:M2.** Full R7 is rendered and checked. [Watch R7](http://127.0.0.1:10580/). Awaiting Dan's review.
 
+**RA-34:R2-REVIEW:2026-12-04:Codex:M2.** [S13 food graphics, reversal and close](http://127.0.0.1:12534/). R2 ready for Dan. Full 9:16 render waits on visual approval.
+
+
+
+
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 
 **RA-28:ADS-DRAFT:2026-12-02:Antigravity.** YT `7KqdFwVJLtI`+X2 done; needs GAT campaign call. `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`.
@@ -228,6 +233,10 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **Love Handles HOLD 2026-10-30, Codex01a188fd.** Setup complete; approved middle thumbnail installed. Automatic waitlist, four slots needed. No Dan action. `Docs/RO30_SETUP_RECEIPT_20261030.md`.
 
+
+**Brief:2026-11-30:Codex.** Edition/new image, all15 metrics, full stored document and owner page verified. No ranked plan today; dashboard planning prompt preserved. Daily local run proven today; revenue overlap counted once. Next: tomorrow’s scheduled edition. Shared collector overlap and existing board maintenance remain open.
+
+
 **DS-01 HOLD 2026-10-27, Claude.** Waitlist, Jan 28. `Docs/DS01_SETUP_RECEIPT_20261027.md`
 
 **RO-18 HOLD 2026-10-27, Claude.** Waitlist, YouTube Wed Jan 13 2027; FB/IG Jan 14 noon; TikTok direct upload Jan 14. `Docs/RO18_SETUP_RECEIPT_20261027.md`
@@ -269,11 +278,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **Meta follower test - NEEDS DAN 2026-11-01, Claude.** Report delivered in chat. Auto-boost stays OFF until Dan rules. `Docs/AUTO_BOOST.md`.
 
-**RO-01 - QUEUED 2026-10-07, Codex.** Dec6/7. TikTok direct Dec7. Next: release check. `Docs/RO01_SETUP_RECEIPT_20261007.md`.
+**RO-01 - FOLLOW-UP 2026-12-06, Codex.** Public since Oct28. Exact English SRT serving; B1 verified; RO12 description link saved. Article original stays held. Next: Dan completes/confirms direct TikTok upload. Stale heartbeat deleted. `Docs/RO01_SETUP_RECEIPT_20261007.md`.
 
 **Video Views - HANDOFF 2026-10-07, Codex.** `24321429584`: $2 CPV, $5/day, zero spend. Thumbnail: `Handoffs/handoff-20261007-belly-fat-emergency-thumbnail-replacement.md`. Next: Oct 8 spend check.
 
-**Nightly footage - SPACE CRITICAL 2026-11-28, Codex/Claude.** Extreme reconnected; nine shoots still verified on Seagate and Drive. Extreme has only 29 GiB free. Originals retained; deletion paused; 8 pm copy-only routine active. Next: edit-work owners urgently free space before new ingest. Detail: `Handoffs/handoff-20261005-claude-nightly-footage-offload.md`.
+**Nightly footage - 2026-12-05, Codex/Claude.** Extreme's Dec 4 directory stall cleared. Tonight's three remaining raw shoots are unchanged and verified on Seagate and Drive. Extreme has 43 GiB free. Copy-only runs nightly; destructive offload remains paused. Separate verified cleanup receipts for 8/28 and 9/23: `Docs/CLEAR_828_SHOOT_RECEIPT_20261130.md` and `/Volumes/Extreme/_backup-receipts/clear-923-shoot-20261201/`. Next: free space before new ingest. Detail: `Handoffs/handoff-20261005-claude-nightly-footage-offload.md`.
 
 **Codex revisions recovery - OPEN 2026-10-05, Codex.** Tool fixes and test Doc delivered; external video judge failed the known case. Fresh passes: 0. Next: eligible short plus sealed Claude Doc, then complete motion/AI coverage and blind comparison. Keep Claude editorial default. Detail: `Handoffs/results-20261005-codex-revisions-quality-recovery.md`.
 
