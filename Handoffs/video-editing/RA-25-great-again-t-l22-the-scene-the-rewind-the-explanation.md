@@ -2,7 +2,17 @@ AD (Great Again T long ad). Task name: `GAT L22 AD R1`.
 
 # RA-25: Great Again T L22: The Scene, The Rewind, The Explanation
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**R10 full ad delivered for review.** Registered 2026-11-14 from the 11/13 shoot. The opening is approved and the full cut awaits Dan’s review.
+
+## December 5 full-cut review
+
+[Watch the full 3:04 ad](http://127.0.0.1:10544/). The 1080p 16:9 cut was rendered on the M2. The same checked file is in `Videos to Review/GAT L22 AD R10 - Full ad.mp4`. The private page was verified on the M6 and left paused at the opening with sound ready for Play.
+
+All 321 approved opening frames match R9. Dan walks in at **0:04.34** and the rewind starts at **0:06.87**. The key pass finished at 8:58:39 p.m. Central and full assembly started 16 seconds later. The body now uses the fitted narration, retimed captions, clean channel proof at **1:50–1:57**, and a closing graphic that holds through the final word.
+
+The independent check covered all 34 picture joins and found no open visual defects. The exact-file audio and new-body caption timing checks passed. The full timing check still flags the approved opening captions at **0:04.00** and **0:08.84**. Three captions beneath the YouTube inserts clear the screenshot by 19 pixels against the 20-pixel automated target. The words and original counts are readable. The full cut is ready for creative review with those two automated findings on record.
+
+Export SHA-256 `ee65a064e0f78050dcfc3265245421499cae966acfc4fe77eeef16b6fa72811f`. Technical reports are in `r10/qa` in the M2 checkpoint. All four generated originals were archived and the approved breakfast composite is filed as **A0418**.
 
 ## December 5 opening approval
 
@@ -10,9 +20,9 @@ Dan approved the [R9 opening](http://127.0.0.1:10542/) with **Gold and black** a
 
 Use the approved 321-frame opening and rewind in the 16:9 full edit on the M2. The picture switches to Dan on frame 130 (0:04.34). Carry forward the slate-blue presenter backdrop and the existing narration. The chosen review export is `r9/review/gold-heartbeat.mp4`, SHA-256 `9ca35c4dae218a47d9b36beaab1705b8ba956da9d791671d05d89cef5e53ae91`. Opening approved. Full ad still needs its own review.
 
-R10 is queued on the M2. Its active working checkpoint is `/Users/danielrose/Projects/_edit_work/RA-25`. The internal copy matched the approved preview hash, 41 checkpoint file hashes and the C1912 backup hash. The M2 decoded a source witness frame from that copy. The previous review link remains live. The same chat resumes from `r10/qa/calibration.log` and `r10/recipe/start-calibration.sh` after slot admission.
+R10’s working checkpoint is `/Users/danielrose/Projects/_edit_work/RA-25` on the M2. Its internal copy matched the approved preview hash, 41 checkpoint file hashes and the C1912 backup hash. The M2 decoded a source witness frame from that copy. The calibration record is `r10/qa/calibration.log`.
 
-The first R10 start stopped at a copied recipe’s import path. The M2 slot was reclaimed, the paths were corrected, the full narration mix was written, and house-key calibration restarted. The M2 preflight now checks the source decode, file paths, imports, mic, and approved opening. Use `r10/recipe/run-stage.sh` for subsequent production steps. It records each result, frees the slot on failure, and tells the edit queue which stage stopped. Keep the full cut in progress until its own review is ready.
+The first R10 start stopped at a copied recipe’s import path. The M2 slot was reclaimed, the paths were corrected, the full narration mix was written, and house-key calibration restarted. The M2 preflight checks the source decode, file paths, imports, mic, and approved opening. `r10/recipe/run-stage.sh` records each result, frees the slot on failure, and tells the edit queue which stage stopped.
 
 ## Read first
 
