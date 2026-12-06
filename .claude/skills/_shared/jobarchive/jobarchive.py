@@ -288,7 +288,12 @@ def decide(now=None):
     reviews=review_paths()
     rows = []
     for label, root in roots():
-        for entry in sorted(root.iterdir(), key=lambda p: p.name.lower()):
+        try:
+            entries = sorted(root.iterdir(), key=lambda p: p.name.lower())
+        except PermissionError as e:
+            log("WARNING skipping {} ({}): {}".format(label, root, e))
+            continue
+        for entry in entries:
             if not entry.is_dir() or entry.is_symlink() or entry.name.startswith((".", "_")):
                 continue
             newest, size, links = tree_stats(entry)
