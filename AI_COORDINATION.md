@@ -84,7 +84,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **DS48:HOLD:2026-12-02:Codex.** X2; Feb17-9AM-Central waiting-list plan; `Docs/DS48_SETUP_RECEIPT_20261202.md`.
 
 
-**[RA-29:SETUP:2026-12-02:Antigravity:M6](http://127.0.0.1:10201/).** R2 backup verified; X2 revised awaiting final OK.
+**[RA-29:ADS-DRAFT:2026-12-06:Antigravity](https://youtu.be/KX9aPLWdOZQ).** Unlisted HD + X2 cover verified; paid draft held. [Receipt](Docs/RA29_GAT_S02_AD_SETUP_RECEIPT_20261206.md).
 
 
 

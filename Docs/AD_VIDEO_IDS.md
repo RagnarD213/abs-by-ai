@@ -238,6 +238,46 @@ The exact approved R1 9:16 master (`34,752,686` bytes, SHA-256 `7b36cff5ea3f9799
 
 Receipt: `Docs/RA28_GAT_S01_AD_SETUP_RECEIPT_20261202.md`. Paid ad only; exclude from organic scheduling.
 
+## 2026-12-02 · RA-17 Great Again T L01
+
+| Ad | Version | Aspect | Length | YouTube | Thumbnail |
+|---|---|---|---|---|---|
+| Eat More of This, Less of This | Approved R13 | 16:9 | 4:39 | [Unlisted HD](https://youtu.be/Au-OZ0cgJrw) | Approved revised X2, installed and verified |
+
+[Setup receipt](RA17_GAT_L01_AD_SETUP_RECEIPT_20261202.md)
+
+## 2026-12-02 · RA-30 Great Again T S03
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| RA-30 Less Of This Meat, More Of This Meat | Codex R1 | 9:16 | 0:41.31 | [Unlisted HD](https://youtu.be/vyCCjwZgyB4) | Dan approved the exact cut 12-02 | Round 4 X2 with glasses and final lettering and arrows. Installed and verified on YouTube. |
+
+Google Ads placement is pending a Great Again T Demand Gen campaign. Exclude from organic scheduling. [Setup receipt](RA30_GAT_S03_AD_SETUP_RECEIPT_20261202.md)
+
+## 2026-12-02 · RA-18 Great Again T L02
+
+| Ad | Version | Aspect | Length | YouTube | Thumbnail |
+|---|---|---|---|---|---|
+| 3 Foods Men Should Never Eat | Approved R13 | 16:9 | 2:48 | [Unlisted HD](https://youtu.be/NE8p4Um0BD4) | Approved tighter X4 crop, installed and verified |
+
+The English captions are serving and Studio confirms the AI disclosure. Paid placement awaits the Great Again T campaign account and daily budget. [Setup receipt](RA18_GAT_L02_AD_SETUP_RECEIPT_20261202.md)
+
+## 2026-12-02 · RA-20 Great Again T L04
+
+| Ad | Version | Aspect | Length | YouTube | Thumbnail |
+|---|---|---|---|---|---|
+| Stop Throwing Out the Yolk | Approved R4 | 16:9 | 2:38 | [Unlisted HD](https://youtu.be/qewBJqRxyXY) | Round 2 X3, “Why Men Must Eat Egg Yolks,” installed and [verified](https://i.ytimg.com/vi/qewBJqRxyXY/maxresdefault.jpg) |
+
+English captions are serving. Paid placement awaits the Great Again T campaign account and daily budget. Exclude from organic scheduling. [Setup receipt](RA20_GAT_L04_AD_SETUP_RECEIPT_20261202.md)
+
+## 2026-12-03 · RA-31 Great Again T S04
+
+| Ad | Version | Aspect | Length | YouTube | Thumbnail |
+|---|---|---|---|---|---|
+| RA-31 Stop Cooking With This | Approved Codex R1 | 9:16 | 0:36.27 | [Unlisted HD](https://youtu.be/yaDjDlwcYlI) | Dan-approved pointing cover, installed and [verified](https://i.ytimg.com/vi/yaDjDlwcYlI/maxresdefault.jpg) |
+
+English captions are serving. The master, captions and cover are verified in the [private Drive backup](https://drive.google.com/drive/folders/1p1beKRsEV1638wUXsW0aC91SVhgjjPQX). Great Again T paid placement remains a local draft. Exclude from organic scheduling. [Setup receipt](RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md)
+
 ## 2026-12-04 · RA-22 Great Again T L07
 
 | Ad | Format | Length | Video | Approved cover |
@@ -261,3 +301,19 @@ English captions, embedding, and the altered-content disclosure are verified. Pa
 | The Frog Study | 16:9 | 3:31 | [Unlisted HD](https://youtu.be/YbgfXjzXO1s) | [Revised Y1, Are Pesticides Damaging Your Masculinity?](https://i.ytimg.com/vi/YbgfXjzXO1s/maxresdefault.jpg) |
 
 English captions, embedding and Studio AI-use disclosure are verified. Paid placement remains a local draft. [Setup receipt](RA26_GAT_L23_AD_SETUP_RECEIPT_20261205.md)
+
+## 2026-12-05 · RA-21 Great Again T L05
+
+| Ad | Version | Format | Length | Video | Approved cover |
+|---|---|---|---|---|---|
+| The “Healthy” Breakfast | R12 full | 16:9 | 2:46 | [Unlisted HD](https://youtu.be/fvlQTyirc0M) | [One-line X1](https://i.ytimg.com/vi/fvlQTyirc0M/maxresdefault.jpg) |
+
+English captions are serving. The paid placement is a local PAUSED-intent draft pointing straight to the free food-swaps video, with zero ad spend. [Setup receipt](RA21_GAT_L05_AD_SETUP_RECEIPT_20261205.md)
+
+## 2026-12-06 · RA-29 Great Again T S02
+
+| Ad | Version | Format | Length | Video | Approved cover |
+|---|---|---|---|---|---|
+| Put The Potato Back On Your Plate | Codex R2 | 9:16 | 0:47 | [Unlisted HD](https://youtu.be/KX9aPLWdOZQ) | [X2 revised, Why Men Over 40 Should Eat Potatoes](https://i.ytimg.com/vi/KX9aPLWdOZQ/maxresdefault.jpg) |
+
+English captions (`AUieDaZIH8q_uFn8lNAnA_IK3PrYR_7lpbDavfB5-ql6z2-fGfSfSILf`), HD processing, Unlisted visibility, embedding, served cover (`maxresdefault` and `sardefault`), and owner-only Drive backups are verified. Paid placement is saved as a local `PAUSED`-intent draft (`scripts/ads/api/dgen-ads/ra29-gat-s02.json`) with zero ad spend. Exclude from organic scheduling. [Setup receipt](RA29_GAT_S02_AD_SETUP_RECEIPT_20261206.md)
