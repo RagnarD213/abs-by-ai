@@ -37,7 +37,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **[DS-82:REVIEW:2026-12-06:Gemini:M2](http://127.0.0.1:10982/).**
 
-**DS-81:EDITING:2026-12-06:Gemini:M2.**
+**DS-81:REVIEW:2026-12-06:Gemini:M2.** R1 ready: http://127.0.0.1:10980/
 
 **SL-29:HOLD:2026-12-06:Antigravity.** Setup complete (R2 X1/X1/X2 approved, 12 uploads verified); waitlist Feb 22-24 9 AM CT. [Receipt](Docs/SL29_SETUP_RECEIPT_20261206.md).
 
