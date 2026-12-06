@@ -404,6 +404,13 @@
       "recurring": false,
       "addedAt": "2026-12-06",
       "addedBy": "assistant"
+    },
+    {
+      "text": "Clean robot & replace mop water",
+      "priority": "unassigned",
+      "recurring": false,
+      "addedAt": "2026-12-06",
+      "addedBy": "assistant"
     }
   ],
   "handoffs": [
