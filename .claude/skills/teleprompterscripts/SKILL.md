@@ -291,9 +291,9 @@ pages. Every line matched after download (484, 149, 140, 1,311). What the handof
 - PromptSmart cards: "10-23 Pool Shoot - Teleprompter 1 - Long Form" (script 1502125), "... 2 - Short Form (Part 1 of
   2)" (1502123), "... 3 - Short Form (Part 2 of 2)" (1502124). Page word counts ran about 60 to 70 over the document's.
 
-### Upload into PromptSmart (Dan, 2026-10-11): the last step, every time
+### Upload into PromptSmart (Dan, 2026-10-11; always authorized 2026-12-06): the last step, every time
 
-Dan reads from PromptSmart Pro. Every teleprompter document goes in as its own script; the B-roll list does not.
+Dan reads from PromptSmart Pro. **Always authorized (Dan, 2026-12-06):** upload any needed teleprompter documents directly to PromptSmart Pro without asking first (stop only if the browser is logged out; never type credentials). Also per Dan 2026-12-06, keep **only talent/gesture directions** Dan needs on camera (e.g., `[GESTURE TO YOUR RIGHT, CAMERA LEFT: ...]` or `[WATCH CLIP FIRST, THEN REACT]`) in the teleprompter document, while keeping all editor/`POST:`/virtual-table/study-card directions in the Filming Script document. Every teleprompter document goes in as its own script; the B-roll list does not.
 
 1. Export the Google Docs as Word files into a folder inside the project (the browser tool can only read files
    there): `rclone copy gdrive: tmp/promptsmart --max-depth 1 --files-only --include "<prefix> - Teleprompter*"
