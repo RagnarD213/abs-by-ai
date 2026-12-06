@@ -11083,3 +11083,10 @@ Finished, approved, superseded, and duplicate entries archived from `AI_COORDINA
 - **Trial thumbnails - INSTALLED 2026-10-02, Claude.** 10-03: recheck policy `24316364155`. 10-09: CTR vs week before 10-02 11:17 CT. `Docs/DGEN_CONVERSION_CAMPAIGN.md`.
 - **Trial `24316364155` LIVE, remarketing `24305381214`/`24316408288` PAUSED, 2026-10-01, Claude.** 10-04: delivery+policy. `Docs/DGEN_CONVERSION_CAMPAIGN.md`.
 - **Ads 3 + 4 in Demand Gen - LIVE 09-11.** Watch the new groups; delete after days of data. Dashboard row "Add the new finished ads..." open for Ad 1 verticals only.
+
+## Board compression archive - 2026-12-06
+- **DS-108:SCHEDULED:2026-11-16:Codex01a1dffe;Jan23-2027-6PM-Central/all4;X5-R2-approved;Docs/DS108_SETUP_RECEIPT_20261116.md;done.**
+- **RA-25:REVIEW:2026-12-03:Codex:M2.** [Opening and rewind storyboard](http://127.0.0.1:10525/), 22 seconds, 1080p, checked on the M6. Slate blue approved. All four matching frame pairs checked independently. With Dan for frame selection. The moving opening and rewind need review before the full ad. (Superseded by RA-25 R10 2026-12-05.)
+- **RA-23:ACTIVE:2026-12-05:Codex.** M2 editor started 08:41 Central. Preparing the orange-dress presenter walk-in and two-hand stop frames for the next review. The edit desk now has the active step. (Superseded by RA-23 REVIEW 2026-12-05.)
+- **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
+- **Brief:2026-11-30:Codex.** Edition/new image, all15 metrics, full stored document and owner page verified. No ranked plan today; dashboard planning prompt preserved. Daily local run proven today; revenue overlap counted once. Next: tomorrow's scheduled edition. Shared collector overlap and existing board maintenance remain open.

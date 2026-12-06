@@ -2,8 +2,6 @@
 
 **DS-34 HOLD 2026-11-14, Codex.** Setup complete; A installed; Jan11-9AM shared waitlist. Next: automatic top-up. `Docs/DS34_SETUP_COMPLETION_20261114.md`.
 
-**DS-108:SCHEDULED:2026-11-16:Codex01a1dffe;Jan23-2027-6PM-Central/all4;X5-R2-approved;Docs/DS108_SETUP_RECEIPT_20261116.md;done.**
-
 **SL13:HOLD:2026-11-08:Codex01a1b65a.** `Docs/SL13_SETUP_RECEIPT_20261108.md`;Jan28-6PM,Jan30-9AM/6PM-waitlist;shared-top-up-next.
 
 **Jiu Jitsu / Battle Ropes HOLD 2026-11-13, Codex.** Setup complete, shared waitlist verified: DS-19 Jan7 6PM, DS-15 Jan9 9AM Central. Next: automatic top-up. `Docs/DS15_DS19_SETUP_RECEIPT_20261102.md`.
@@ -35,10 +33,18 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**DS-54:HOLD:2026-12-05:Codex.** R2-A setup complete. [Waitlist receipt](Docs/DS54_SETUP_STATUS_20261205.md), planned Feb 20 at 9 AM Central.
+
+**RO-42:REVIEW:2026-12-04:Codex:M6.** [Opening and asset review](http://127.0.0.1:10900/). Waiting for Dan’s approval.
+
+**RA-27:REVIEW:2026-12-05:Codex:M2.** [First minute and filmed close](http://127.0.0.1:10885/).
+
+**RA-35:WAITING:2026-12-05:Codex:M6.** [R2 approved pending quiz design](http://127.0.0.1:10840/).
+
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
+
 **RA-25:REVIEW:2026-12-05:Codex:M2.** [R10 complete 16:9 cut](http://127.0.0.1:10544/) rendered and independently checked. The M2 edit slot is released and the 1080p cut is with Dan for review.
-**RA-25:REVIEW:2026-12-03:Codex:M2.** [Opening and rewind storyboard](http://127.0.0.1:10525/), 22 seconds, 1080p, checked on the M6. Slate blue approved. All four matching frame pairs checked independently. With Dan for frame selection. The moving opening and rewind need review before the full ad.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
@@ -47,7 +53,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:ACTIVE:2026-12-05:Codex.** M2 editor started 08:41 Central. Preparing the orange-dress presenter walk-in and two-hand stop frames for the next review. The edit desk now has the active step.
+**RA-23:REVIEW:2026-12-05:Codex.** Walk-in approved. New posture and speech performance ready for Dan at 0:16.43–0:18.73. http://127.0.0.1:10424/presenter-performance-r5/index.html
 
 **RO-40:REVIEW:2026-12-05:Codex:M2.** Full R7 is rendered and checked. [Watch R7](http://127.0.0.1:10580/). Awaiting Dan's review.
 
@@ -100,8 +106,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **CLIPLIB-V2:WAIT:2026-12-03:Codex.** Flow retry for 39Fastr3-t2 refused (prominent-people policy); stopped, 486/5000 credits, 47 files archived. Next: Dan chooses hold 39 + continue 18/28/30 (56 cr) or pause. `Docs/FLOW_CLIP_LIBRARY_BATCH2_20261116.md`.
 
-
-**REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
 
 
 **DS-109:SETUP:DONE:2026-11-16:Codex.** Four schedules verified Jan14,2027 at 6PM Central: YT7055960 FB7055957 IG7055958 TT7055959. Revised B approved. Receipt Docs/DS109_SETUP_RECEIPT_20261116.md. No owner action or edit slot; public release pending.
@@ -233,8 +237,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **Love Handles HOLD 2026-10-30, Codex01a188fd.** Setup complete; approved middle thumbnail installed. Automatic waitlist, four slots needed. No Dan action. `Docs/RO30_SETUP_RECEIPT_20261030.md`.
 
-
-**Brief:2026-11-30:Codex.** Edition/new image, all15 metrics, full stored document and owner page verified. No ranked plan today; dashboard planning prompt preserved. Daily local run proven today; revenue overlap counted once. Next: tomorrow’s scheduled edition. Shared collector overlap and existing board maintenance remain open.
 
 
 **DS-01 HOLD 2026-10-27, Claude.** Waitlist, Jan 28. `Docs/DS01_SETUP_RECEIPT_20261027.md`

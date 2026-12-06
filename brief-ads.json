@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-05T12:31:25.303Z",
-  "day": "2026-12-04",
+  "generatedAt": "2026-12-06T12:31:36.262Z",
+  "day": "2026-12-05",
   "window": {
-    "from": "2026-11-27",
-    "to": "2026-12-04",
+    "from": "2026-11-28",
+    "to": "2026-12-05",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 61.24,
-    "spend7dMean": 82.08,
-    "deltaPct": -0.25,
+    "spendYesterday": 59.98,
+    "spend7dMean": 77.05,
+    "deltaPct": -0.22,
     "platformsLive": [
       "meta",
       "google"
@@ -51,31 +51,11 @@
       "severity": "high",
       "platform": "google",
       "scope": "campaign",
-      "kind": "zero_results",
-      "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-      "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $16.98 for zero conversions",
-      "detail": "Across the last 8 days.",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
-    },
-    {
-      "severity": "high",
-      "platform": "google",
-      "scope": "campaign",
       "kind": "spend_stopped",
       "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
       "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT stopped spending",
-      "detail": "$0.12 yesterday against a 7-day average of $6.96/day — status reads ENABLED.",
+      "detail": "$0.16 yesterday against a 7-day average of $5.55/day — status reads ENABLED.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
-    },
-    {
-      "severity": "medium",
-      "platform": "google",
-      "scope": "campaign",
-      "kind": "cpa_degraded",
-      "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
-      "headline": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.89",
-      "detail": "Its own 7-day average is $2.72 (+117%).",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255"
     }
   ],
   "winners": [],
@@ -149,26 +129,26 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 61.24,
-      "spend7dMean": 82.08,
-      "deltaPct": -0.25,
+      "spend": 59.98,
+      "spend7dMean": 77.05,
+      "deltaPct": -0.22,
       "yesterday": {
-        "from": "2026-12-04",
-        "to": "2026-12-04",
-        "spend": 61.23,
-        "clicks": 162,
-        "conversions": 129,
-        "estSubscribers": 65.82,
-        "estCostPerSubscriber": 0.93
+        "from": "2026-12-05",
+        "to": "2026-12-05",
+        "spend": 59.98,
+        "clicks": 186,
+        "conversions": 140,
+        "estSubscribers": 71.43,
+        "estCostPerSubscriber": 0.84
       },
       "last7d": {
-        "from": "2026-11-28",
-        "to": "2026-12-04",
-        "spend": 539.28,
-        "clicks": 2267,
-        "conversions": 1720,
-        "estSubscribers": 877.55,
-        "estCostPerSubscriber": 0.61
+        "from": "2026-11-29",
+        "to": "2026-12-05",
+        "spend": 511.04,
+        "clicks": 2089,
+        "conversions": 1564,
+        "estSubscribers": 797.96,
+        "estCostPerSubscriber": 0.64
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
@@ -179,39 +159,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 27.08,
-          "results": 58,
-          "impressions": 1628,
-          "clicks": 67,
-          "costPerResult": 0.47,
+          "spend": 26.71,
+          "results": 56,
+          "impressions": 1749,
+          "clicks": 72,
+          "costPerResult": 0.48,
           "baseline": {
             "days": 7,
-            "meanSpend": 29.46,
-            "totalSpend": 206.22,
-            "clicks": 424,
-            "results": 332,
-            "costPerResult": 0.62
+            "meanSpend": 28.59,
+            "totalSpend": 200.1,
+            "clicks": 422,
+            "results": 345,
+            "costPerResult": 0.58
           },
           "yesterday": {
-            "from": "2026-12-04",
-            "to": "2026-12-04",
-            "spend": 27.08,
-            "clicks": 67,
-            "conversions": 58,
-            "estSubscribers": 29.59,
-            "estCostPerSubscriber": 0.91
+            "from": "2026-12-05",
+            "to": "2026-12-05",
+            "spend": 26.71,
+            "clicks": 72,
+            "conversions": 56,
+            "estSubscribers": 28.57,
+            "estCostPerSubscriber": 0.94
           },
           "last7d": {
-            "from": "2026-11-28",
-            "to": "2026-12-04",
-            "spend": 200.16,
-            "clicks": 424,
-            "conversions": 345,
-            "estSubscribers": 176.02,
-            "estCostPerSubscriber": 1.14
+            "from": "2026-11-29",
+            "to": "2026-12-05",
+            "spend": 195.91,
+            "clicks": 429,
+            "conversions": 343,
+            "estSubscribers": 175,
+            "estCostPerSubscriber": 1.12
           },
-          "estSubscribers": 176.02,
-          "estCostPerSubscriber": 1.14,
+          "estSubscribers": 175,
+          "estCostPerSubscriber": 1.12,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -220,80 +200,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 21.47,
-          "results": 64,
-          "impressions": 12066,
-          "clicks": 72,
-          "costPerResult": 0.34,
+          "spend": 21.67,
+          "results": 74,
+          "impressions": 13704,
+          "clicks": 84,
+          "costPerResult": 0.29,
           "baseline": {
             "days": 7,
-            "meanSpend": 31.93,
-            "totalSpend": 223.51,
-            "clicks": 587,
-            "results": 443,
-            "costPerResult": 0.5
-          },
-          "yesterday": {
-            "from": "2026-12-04",
-            "to": "2026-12-04",
-            "spend": 21.47,
-            "clicks": 72,
-            "conversions": 64,
-            "estSubscribers": 32.65,
-            "estCostPerSubscriber": 0.66
-          },
-          "last7d": {
-            "from": "2026-11-28",
-            "to": "2026-12-04",
-            "spend": 211.58,
+            "meanSpend": 30.23,
+            "totalSpend": 211.58,
             "clicks": 558,
-            "conversions": 439,
-            "estSubscribers": 223.98,
-            "estCostPerSubscriber": 0.94
-          },
-          "estSubscribers": 223.98,
-          "estCostPerSubscriber": 0.94,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
-        {
-          "id": "24437265255",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
-          "spend": 5.89,
-          "results": 1,
-          "impressions": 143,
-          "clicks": 5,
-          "costPerResult": 5.89,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 6.22,
-            "totalSpend": 43.54,
-            "clicks": 36,
-            "results": 16,
-            "costPerResult": 2.72
+            "results": 439,
+            "costPerResult": 0.48
           },
           "yesterday": {
-            "from": "2026-12-04",
-            "to": "2026-12-04",
-            "spend": 5.89,
-            "clicks": 5,
-            "conversions": 1,
-            "estSubscribers": 0.51,
-            "estCostPerSubscriber": null
+            "from": "2026-12-05",
+            "to": "2026-12-05",
+            "spend": 21.67,
+            "clicks": 84,
+            "conversions": 74,
+            "estSubscribers": 37.76,
+            "estCostPerSubscriber": 0.57
           },
           "last7d": {
-            "from": "2026-11-28",
-            "to": "2026-12-04",
-            "spend": 40.85,
-            "clicks": 34,
-            "conversions": 15,
-            "estSubscribers": 7.65,
-            "estCostPerSubscriber": 5.34
+            "from": "2026-11-29",
+            "to": "2026-12-05",
+            "spend": 199.98,
+            "clicks": 559,
+            "conversions": 458,
+            "estSubscribers": 233.67,
+            "estCostPerSubscriber": 0.86
           },
-          "estSubscribers": 7.65,
-          "estCostPerSubscriber": 5.34,
+          "estSubscribers": 233.67,
+          "estCostPerSubscriber": 0.86,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -302,39 +241,80 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
-          "spend": 4.93,
-          "results": 0,
-          "impressions": 259,
-          "clicks": 3,
-          "costPerResult": null,
+          "spend": 5.05,
+          "results": 2,
+          "impressions": 402,
+          "clicks": 7,
+          "costPerResult": 2.53,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.33,
-            "totalSpend": 37.28,
-            "clicks": 54,
-            "results": 15,
-            "costPerResult": 2.49
+            "meanSpend": 4.94,
+            "totalSpend": 34.55,
+            "clicks": 48,
+            "results": 9,
+            "costPerResult": 3.84
           },
           "yesterday": {
-            "from": "2026-12-04",
-            "to": "2026-12-04",
-            "spend": 4.93,
-            "clicks": 3,
-            "conversions": 0,
-            "estSubscribers": 0,
-            "estCostPerSubscriber": null
+            "from": "2026-12-05",
+            "to": "2026-12-05",
+            "spend": 5.05,
+            "clicks": 7,
+            "conversions": 2,
+            "estSubscribers": 1.02,
+            "estCostPerSubscriber": 4.95
           },
           "last7d": {
-            "from": "2026-11-28",
-            "to": "2026-12-04",
-            "spend": 34.55,
-            "clicks": 48,
-            "conversions": 9,
-            "estSubscribers": 4.59,
-            "estCostPerSubscriber": 7.52
+            "from": "2026-11-29",
+            "to": "2026-12-05",
+            "spend": 33.95,
+            "clicks": 43,
+            "conversions": 10,
+            "estSubscribers": 5.1,
+            "estCostPerSubscriber": 6.65
           },
-          "estSubscribers": 4.59,
-          "estCostPerSubscriber": 7.52,
+          "estSubscribers": 5.1,
+          "estCostPerSubscriber": 6.65,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24437265255",
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
+          "spend": 5,
+          "results": 4,
+          "impressions": 227,
+          "clicks": 7,
+          "costPerResult": 1.25,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 5.84,
+            "totalSpend": 40.85,
+            "clicks": 34,
+            "results": 15,
+            "costPerResult": 2.72
+          },
+          "yesterday": {
+            "from": "2026-12-05",
+            "to": "2026-12-05",
+            "spend": 5,
+            "clicks": 7,
+            "conversions": 4,
+            "estSubscribers": 2.04,
+            "estCostPerSubscriber": 2.45
+          },
+          "last7d": {
+            "from": "2026-11-29",
+            "to": "2026-12-05",
+            "spend": 40.41,
+            "clicks": 33,
+            "conversions": 15,
+            "estSubscribers": 7.65,
+            "estCostPerSubscriber": 5.28
+          },
+          "estSubscribers": 7.65,
+          "estCostPerSubscriber": 5.28,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -343,33 +323,33 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
-          "spend": 1.75,
+          "spend": 1.39,
           "results": 0,
-          "impressions": 184,
+          "impressions": 99,
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 2.18,
-            "totalSpend": 15.23,
-            "clicks": 7,
+            "meanSpend": 1.9,
+            "totalSpend": 13.28,
+            "clicks": 5,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-04",
-            "to": "2026-12-04",
-            "spend": 1.75,
+            "from": "2026-12-05",
+            "to": "2026-12-05",
+            "spend": 1.39,
             "clicks": 0,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-28",
-            "to": "2026-12-04",
-            "spend": 13.28,
-            "clicks": 5,
+            "from": "2026-11-29",
+            "to": "2026-12-05",
+            "spend": 11.77,
+            "clicks": 4,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -384,38 +364,38 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 0.12,
-          "results": 6,
-          "impressions": 126,
-          "clicks": 15,
-          "costPerResult": 0.02,
+          "spend": 0.16,
+          "results": 4,
+          "impressions": 161,
+          "clicks": 16,
+          "costPerResult": 0.04,
           "baseline": {
             "days": 7,
-            "meanSpend": 6.96,
-            "totalSpend": 48.74,
-            "clicks": 1408,
-            "results": 1102,
+            "meanSpend": 5.55,
+            "totalSpend": 38.86,
+            "clicks": 1197,
+            "results": 912,
             "costPerResult": 0.04
           },
           "yesterday": {
-            "from": "2026-12-04",
-            "to": "2026-12-04",
-            "spend": 0.12,
-            "clicks": 15,
-            "conversions": 6,
-            "estSubscribers": 3.06,
-            "estCostPerSubscriber": 0.04
-          },
-          "last7d": {
-            "from": "2026-11-28",
-            "to": "2026-12-04",
-            "spend": 38.86,
-            "clicks": 1198,
-            "conversions": 912,
-            "estSubscribers": 465.31,
+            "from": "2026-12-05",
+            "to": "2026-12-05",
+            "spend": 0.16,
+            "clicks": 16,
+            "conversions": 4,
+            "estSubscribers": 2.04,
             "estCostPerSubscriber": 0.08
           },
-          "estSubscribers": 465.31,
+          "last7d": {
+            "from": "2026-11-29",
+            "to": "2026-12-05",
+            "spend": 29.01,
+            "clicks": 1021,
+            "conversions": 738,
+            "estSubscribers": 376.53,
+            "estCostPerSubscriber": 0.08
+          },
+          "estSubscribers": 376.53,
           "estCostPerSubscriber": 0.08,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
@@ -439,8 +419,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-04",
-            "to": "2026-12-04",
+            "from": "2026-12-05",
+            "to": "2026-12-05",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -448,8 +428,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-28",
-            "to": "2026-12-04",
+            "from": "2026-11-29",
+            "to": "2026-12-05",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -463,33 +443,13 @@
       ],
       "anomalies": [
         {
-          "severity": "medium",
-          "platform": "google",
-          "scope": "campaign",
-          "kind": "cpa_degraded",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
-          "headline": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers cost per conversion rose to $5.89",
-          "detail": "Its own 7-day average is $2.72 (+117%).",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255"
-        },
-        {
-          "severity": "high",
-          "platform": "google",
-          "scope": "campaign",
-          "kind": "zero_results",
-          "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-          "headline": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers has spent $16.98 for zero conversions",
-          "detail": "Across the last 8 days.",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214"
-        },
-        {
           "severity": "high",
           "platform": "google",
           "scope": "campaign",
           "kind": "spend_stopped",
           "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
           "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT stopped spending",
-          "detail": "$0.12 yesterday against a 7-day average of $6.96/day — status reads ENABLED.",
+          "detail": "$0.16 yesterday against a 7-day average of $5.55/day — status reads ENABLED.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
         }
       ],
@@ -498,8 +458,8 @@
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-12-05T12:17:59.133Z",
-    "ageHours": 0.22,
+    "lastRunAt": "2026-12-06T12:19:24.430Z",
+    "ageHours": 0.2,
     "stale": false,
     "dryRun": true,
     "enabled": false,
@@ -2001,8 +1961,6 @@
       ],
       "dryRun": true,
       "actions": [
-        "WOULD: create \"REEL | Weight loss medication gets some people ripped and… | TEST::18190111423419545\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dfz816kACIB/",
-        "WOULD: create \"CAROUSEL | 3 moves | TEST::18132125450479216\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df0fR_vIdDl/",
         "WOULD: create \"REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df2M-VgCsf7/",
         "WOULD: create \"CAROUSEL | Stop kettlebell deadlifting like this | TEST::18337719889263741\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df5o2bTEQpv/",
         "WOULD: create \"REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df7WsYhnJ7x/",
@@ -2025,21 +1983,11 @@
         "WOULD: create \"REEL | After a bad night of sleep, your Oura Ring tells you to… | TEST::18050076746827020\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgYpGIFgEoA/",
         "WOULD: create \"REEL | Here's why Thursday evening is the best time to inject… | TEST::17961159846270834\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgaQQwztkv_/",
         "WOULD: create \"REEL | A ton of carbs for breakfast or lunch will lower your… | TEST::17916389184481529\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgbN5EhBBVh/",
-        "WOULD: create \"REEL | Want an aesthetic body | TEST::18156395605547062\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DggXiQ8NPoO/"
+        "WOULD: create \"REEL | Want an aesthetic body | TEST::18156395605547062\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DggXiQ8NPoO/",
+        "WOULD: create \"REEL | Here's how to come off Zepbound without gaining the fat back | TEST::18051554189620340\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgkjYS7BEhp/",
+        "WOULD: create \"REEL | If you guys want good photos for Instagram or for your… | TEST::18140344123637570\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DglhGIGhVqh/"
       ],
       "created": [
-        {
-          "type": "VIDEO",
-          "label": "REEL | Weight loss medication gets some people ripped and… | TEST::18190111423419545",
-          "mediaId": "18190111423419545",
-          "permalink": "https://www.instagram.com/reel/Dfz816kACIB/"
-        },
-        {
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | 3 moves | TEST::18132125450479216",
-          "mediaId": "18132125450479216",
-          "permalink": "https://www.instagram.com/p/Df0fR_vIdDl/"
-        },
         {
           "type": "VIDEO",
           "label": "REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938",
@@ -2177,16 +2125,24 @@
           "label": "REEL | Want an aesthetic body | TEST::18156395605547062",
           "mediaId": "18156395605547062",
           "permalink": "https://www.instagram.com/reel/DggXiQ8NPoO/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Here's how to come off Zepbound without gaining the fat back | TEST::18051554189620340",
+          "mediaId": "18051554189620340",
+          "permalink": "https://www.instagram.com/reel/DgkjYS7BEhp/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | If you guys want good photos for Instagram or for your… | TEST::18140344123637570",
+          "mediaId": "18140344123637570",
+          "permalink": "https://www.instagram.com/reel/DglhGIGhVqh/"
         }
       ],
       "enabled": false,
       "metrics": {
         "visitsField": "instagram_profile_visits",
         "followerDays": [
-          {
-            "day": "2026-11-21",
-            "follows": 0
-          },
           {
             "day": "2026-11-22",
             "follows": 1
@@ -2233,16 +2189,20 @@
           },
           {
             "day": "2026-12-03",
-            "follows": 0
+            "follows": 1
           },
           {
             "day": "2026-12-04",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-05",
             "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-12-03",
+        "settledThrough": "2026-12-04",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2263,8 +2223,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-11-27",
-          "until": "2026-12-03"
+          "since": "2026-11-28",
+          "until": "2026-12-04"
         },
         "follows": 0,
         "activeAds": [
@@ -2400,22 +2360,6 @@
       "warnings": [],
       "events24h": [],
       "candidates": [
-        {
-          "id": "18190111423419545",
-          "type": "VIDEO",
-          "label": "REEL | Weight loss medication gets some people ripped and… | TEST::18190111423419545",
-          "caption": "Weight loss medication gets some people ripped and totally destroys other people",
-          "postedAt": "2026-11-16T18:04:04+0000",
-          "permalink": "https://www.instagram.com/reel/Dfz816kACIB/"
-        },
-        {
-          "id": "18132125450479216",
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | 3 moves | TEST::18132125450479216",
-          "caption": "3 moves. 5 minutes. No gym. 30 seconds on, 30 seconds rest, until 5 minutes are ",
-          "postedAt": "2026-11-16T23:02:09+0000",
-          "permalink": "https://www.instagram.com/p/Df0fR_vIdDl/"
-        },
         {
           "id": "18121236004789938",
           "type": "VIDEO",
@@ -2599,9 +2543,25 @@
           "caption": "Want an aesthetic body? Deadlifts build a powerlifter body. Heavy deadlifts buil",
           "postedAt": "2026-12-04T00:01:03+0000",
           "permalink": "https://www.instagram.com/reel/DggXiQ8NPoO/"
+        },
+        {
+          "id": "18051554189620340",
+          "type": "VIDEO",
+          "label": "REEL | Here's how to come off Zepbound without gaining the fat back | TEST::18051554189620340",
+          "caption": "Here's how to come off Zepbound without gaining the fat back. I have watched mul",
+          "postedAt": "2026-12-05T15:02:03+0000",
+          "permalink": "https://www.instagram.com/reel/DgkjYS7BEhp/"
+        },
+        {
+          "id": "18140344123637570",
+          "type": "VIDEO",
+          "label": "REEL | If you guys want good photos for Instagram or for your… | TEST::18140344123637570",
+          "caption": "If you guys want good photos for Instagram or for your dating profile, spray tan",
+          "postedAt": "2026-12-06T00:01:23+0000",
+          "permalink": "https://www.instagram.com/reel/DglhGIGhVqh/"
         }
       ],
-      "generatedAt": "2026-12-05T12:17:48.283Z",
+      "generatedAt": "2026-12-06T12:19:13.330Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2610,7 +2570,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1650.52,
+    "ageHours": 1674.53,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -2774,206 +2734,409 @@
     "events24h": {
       "created": [
         {
-          "at": "2026-12-04T15:05:31.148Z",
+          "at": "2026-12-05T15:01:56.189Z",
           "campaign": "tier2",
-          "videoId": "8DLqQq-ESqk",
-          "adId": "833725948030",
+          "videoId": "aHHkrM1bAHU",
+          "adId": "833901403655",
           "via": "instant",
-          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · tier2 · 2026-12-04",
+          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · tier2 · 2026-12-05",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My First Spray Tan - What It Cost",
-            "Spray Tan Guide For Men",
-            "How Long A Spray Tan Lasts",
-            "Spray Tan Aftercare - 4 Rules",
-            "What A Spray Tan Appointment Is Like"
+            "How To Avoid Rebound Weight Gain",
+            "Why I Step Down Week By Week",
+            "Staying At Your Goal Weight",
+            "Rebound Weight Gain - My Method",
+            "The Step Down Method Explained"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
-            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
-            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
+            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
+            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
+            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
           ],
-          "templateAdId": "833605965967",
+          "templateAdId": "833725948030",
           "longHeadlines": [
-            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
-            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
-            "This video shows you how a spray tan works, from booking to the 7 day fade."
+            "Here's the week by week step down I use instead of stopping all at once.",
+            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
+            "See the step down method I follow, half a step at a time. Not medical advice."
           ]
         },
         {
-          "at": "2026-12-04T15:05:32.671Z",
+          "at": "2026-12-05T15:01:57.516Z",
           "campaign": "tier1",
-          "videoId": "8DLqQq-ESqk",
-          "adId": "833670188103",
+          "videoId": "aHHkrM1bAHU",
+          "adId": "833901354383",
           "via": "instant",
-          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · tier1 · 2026-12-04",
+          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · tier1 · 2026-12-05",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My First Spray Tan - What It Cost",
-            "Spray Tan Guide For Men",
-            "How Long A Spray Tan Lasts",
-            "Spray Tan Aftercare - 4 Rules",
-            "What A Spray Tan Appointment Is Like"
+            "How To Avoid Rebound Weight Gain",
+            "Why I Step Down Week By Week",
+            "Staying At Your Goal Weight",
+            "Rebound Weight Gain - My Method",
+            "The Step Down Method Explained"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
-            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
-            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
+            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
+            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
+            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
           ],
-          "templateAdId": "833650912498",
+          "templateAdId": "833670188103",
           "longHeadlines": [
-            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
-            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
-            "This video shows you how a spray tan works, from booking to the 7 day fade."
+            "Here's the week by week step down I use instead of stopping all at once.",
+            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
+            "See the step down method I follow, half a step at a time. Not medical advice."
           ]
         },
         {
-          "at": "2026-12-04T15:05:34.519Z",
+          "at": "2026-12-05T15:01:58.789Z",
           "campaign": "us",
-          "videoId": "8DLqQq-ESqk",
-          "adId": "833805221933",
+          "videoId": "aHHkrM1bAHU",
+          "adId": "833901410537",
           "via": "instant",
-          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · us · 2026-12-04",
+          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · us · 2026-12-05",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My First Spray Tan - What It Cost",
-            "Spray Tan Guide For Men",
-            "How Long A Spray Tan Lasts",
-            "Spray Tan Aftercare - 4 Rules",
-            "What A Spray Tan Appointment Is Like"
+            "How To Avoid Rebound Weight Gain",
+            "Why I Step Down Week By Week",
+            "Staying At Your Goal Weight",
+            "Rebound Weight Gain - My Method",
+            "The Step Down Method Explained"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
-            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
-            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
+            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
+            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
+            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
           ],
-          "templateAdId": "833685714473",
+          "templateAdId": "833805221933",
           "longHeadlines": [
-            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
-            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
-            "This video shows you how a spray tan works, from booking to the 7 day fade."
+            "Here's the week by week step down I use instead of stopping all at once.",
+            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
+            "See the step down method I follow, half a step at a time. Not medical advice."
           ]
         },
         {
-          "at": "2026-12-04T15:05:36.861Z",
+          "at": "2026-12-05T15:02:00.190Z",
           "campaign": "rmktg-site",
-          "videoId": "8DLqQq-ESqk",
-          "adId": "833670188601",
+          "videoId": "aHHkrM1bAHU",
+          "adId": "833766808761",
           "via": "instant",
-          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · rmktg-site · 2026-12-04",
+          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · rmktg-site · 2026-12-05",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My First Spray Tan - What It Cost",
-            "Spray Tan Guide For Men",
-            "How Long A Spray Tan Lasts",
-            "Spray Tan Aftercare - 4 Rules",
-            "What A Spray Tan Appointment Is Like"
+            "How To Avoid Rebound Weight Gain",
+            "Why I Step Down Week By Week",
+            "Staying At Your Goal Weight",
+            "Rebound Weight Gain - My Method",
+            "The Step Down Method Explained"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
-            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
-            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
+            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
+            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
+            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
           ],
-          "templateAdId": "833650939882",
+          "templateAdId": "833670188601",
           "longHeadlines": [
-            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
-            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
-            "This video shows you how a spray tan works, from booking to the 7 day fade."
+            "Here's the week by week step down I use instead of stopping all at once.",
+            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
+            "See the step down method I follow, half a step at a time. Not medical advice."
           ]
         },
         {
-          "at": "2026-12-04T15:05:38.801Z",
+          "at": "2026-12-05T15:02:01.534Z",
           "campaign": "rmktg-yt",
-          "videoId": "8DLqQq-ESqk",
-          "adId": "833725954009",
+          "videoId": "aHHkrM1bAHU",
+          "adId": "833766853671",
           "via": "instant",
-          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · rmktg-yt · 2026-12-04",
+          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · rmktg-yt · 2026-12-05",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My First Spray Tan - What It Cost",
-            "Spray Tan Guide For Men",
-            "How Long A Spray Tan Lasts",
-            "Spray Tan Aftercare - 4 Rules",
-            "What A Spray Tan Appointment Is Like"
+            "How To Avoid Rebound Weight Gain",
+            "Why I Step Down Week By Week",
+            "Staying At Your Goal Weight",
+            "Rebound Weight Gain - My Method",
+            "The Step Down Method Explained"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
-            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
-            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
+            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
+            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
+            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
           ],
-          "templateAdId": "833650912510",
+          "templateAdId": "833725954009",
           "longHeadlines": [
-            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
-            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
-            "This video shows you how a spray tan works, from booking to the 7 day fade."
+            "Here's the week by week step down I use instead of stopping all at once.",
+            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
+            "See the step down method I follow, half a step at a time. Not medical advice."
           ]
         },
         {
-          "at": "2026-12-04T15:05:40.295Z",
+          "at": "2026-12-05T15:02:02.746Z",
           "campaign": "us-rmktg-site",
-          "videoId": "8DLqQq-ESqk",
-          "adId": "833725948300",
+          "videoId": "aHHkrM1bAHU",
+          "adId": "833766808773",
           "via": "instant",
-          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · us-rmktg-site · 2026-12-04",
+          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · us-rmktg-site · 2026-12-05",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My First Spray Tan - What It Cost",
-            "Spray Tan Guide For Men",
-            "How Long A Spray Tan Lasts",
-            "Spray Tan Aftercare - 4 Rules",
-            "What A Spray Tan Appointment Is Like"
+            "How To Avoid Rebound Weight Gain",
+            "Why I Step Down Week By Week",
+            "Staying At Your Goal Weight",
+            "Rebound Weight Gain - My Method",
+            "The Step Down Method Explained"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
-            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
-            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
+            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
+            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
+            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
           ],
-          "templateAdId": "833594810343",
+          "templateAdId": "833725948300",
           "longHeadlines": [
-            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
-            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
-            "This video shows you how a spray tan works, from booking to the 7 day fade."
+            "Here's the week by week step down I use instead of stopping all at once.",
+            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
+            "See the step down method I follow, half a step at a time. Not medical advice."
           ]
         },
         {
-          "at": "2026-12-04T15:05:41.796Z",
+          "at": "2026-12-05T15:02:04.264Z",
           "campaign": "us-rmktg-yt",
-          "videoId": "8DLqQq-ESqk",
-          "adId": "833805233975",
+          "videoId": "aHHkrM1bAHU",
+          "adId": "833822304124",
           "via": "instant",
-          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · us-rmktg-yt · 2026-12-04",
+          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · us-rmktg-yt · 2026-12-05",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "My First Spray Tan - What It Cost",
-            "Spray Tan Guide For Men",
-            "How Long A Spray Tan Lasts",
-            "Spray Tan Aftercare - 4 Rules",
-            "What A Spray Tan Appointment Is Like"
+            "How To Avoid Rebound Weight Gain",
+            "Why I Step Down Week By Week",
+            "Staying At Your Goal Weight",
+            "Rebound Weight Gain - My Method",
+            "The Step Down Method Explained"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "A premium spray tan ran about $80. Here's what you get and who should skip it.",
-            "Daniel Rose shares the aftercare rules he followed after his first spray tan.",
-            "Men: here's what a spray tan costs, how it is applied, and how to photograph it."
+            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
+            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
+            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
           ],
-          "templateAdId": "833606080288",
+          "templateAdId": "833805233975",
           "longHeadlines": [
-            "Here's what my first spray tan cost, how the appointment went, and how long it lasts.",
-            "Daniel Rose walks through spray tan pricing, aftercare, and who it is not right for.",
-            "This video shows you how a spray tan works, from booking to the 7 day fade."
+            "Here's the week by week step down I use instead of stopping all at once.",
+            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
+            "See the step down method I follow, half a step at a time. Not medical advice."
+          ]
+        },
+        {
+          "at": "2026-12-06T00:04:39.187Z",
+          "campaign": "tier2",
+          "videoId": "BVjnLYY5I64",
+          "adId": "833790378663",
+          "via": "instant",
+          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · tier2 · 2026-12-06",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why Cameras Flatten Definition",
+            "Spray Tanning For Photos",
+            "My Spray Tan Guide For Photos",
+            "Why I Look Different On Camera",
+            "Camera Contrast - Spray Tans"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
+            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
+            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+          ],
+          "templateAdId": "833901403655",
+          "longHeadlines": [
+            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
+            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
+            "See why fitness models go dark for photos. This video shows the camera difference."
+          ]
+        },
+        {
+          "at": "2026-12-06T00:04:40.489Z",
+          "campaign": "tier1",
+          "videoId": "BVjnLYY5I64",
+          "adId": "833924374952",
+          "via": "instant",
+          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · tier1 · 2026-12-06",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why Cameras Flatten Definition",
+            "Spray Tanning For Photos",
+            "My Spray Tan Guide For Photos",
+            "Why I Look Different On Camera",
+            "Camera Contrast - Spray Tans"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
+            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
+            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+          ],
+          "templateAdId": "833901354383",
+          "longHeadlines": [
+            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
+            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
+            "See why fitness models go dark for photos. This video shows the camera difference."
+          ]
+        },
+        {
+          "at": "2026-12-06T00:04:41.909Z",
+          "campaign": "us",
+          "videoId": "BVjnLYY5I64",
+          "adId": "833790384672",
+          "via": "instant",
+          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · us · 2026-12-06",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why Cameras Flatten Definition",
+            "Spray Tanning For Photos",
+            "My Spray Tan Guide For Photos",
+            "Why I Look Different On Camera",
+            "Camera Contrast - Spray Tans"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
+            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
+            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+          ],
+          "templateAdId": "833901410537",
+          "longHeadlines": [
+            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
+            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
+            "See why fitness models go dark for photos. This video shows the camera difference."
+          ]
+        },
+        {
+          "at": "2026-12-06T00:04:43.353Z",
+          "campaign": "rmktg-site",
+          "videoId": "BVjnLYY5I64",
+          "adId": "833924379539",
+          "via": "instant",
+          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · rmktg-site · 2026-12-06",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why Cameras Flatten Definition",
+            "Spray Tanning For Photos",
+            "My Spray Tan Guide For Photos",
+            "Why I Look Different On Camera",
+            "Camera Contrast - Spray Tans"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
+            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
+            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+          ],
+          "templateAdId": "833766808761",
+          "longHeadlines": [
+            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
+            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
+            "See why fitness models go dark for photos. This video shows the camera difference."
+          ]
+        },
+        {
+          "at": "2026-12-06T00:04:45.008Z",
+          "campaign": "rmktg-yt",
+          "videoId": "BVjnLYY5I64",
+          "adId": "833845126921",
+          "via": "instant",
+          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · rmktg-yt · 2026-12-06",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why Cameras Flatten Definition",
+            "Spray Tanning For Photos",
+            "My Spray Tan Guide For Photos",
+            "Why I Look Different On Camera",
+            "Camera Contrast - Spray Tans"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
+            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
+            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+          ],
+          "templateAdId": "833766853671",
+          "longHeadlines": [
+            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
+            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
+            "See why fitness models go dark for photos. This video shows the camera difference."
+          ]
+        },
+        {
+          "at": "2026-12-06T00:04:46.779Z",
+          "campaign": "us-rmktg-site",
+          "videoId": "BVjnLYY5I64",
+          "adId": "833924293592",
+          "via": "instant",
+          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · us-rmktg-site · 2026-12-06",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why Cameras Flatten Definition",
+            "Spray Tanning For Photos",
+            "My Spray Tan Guide For Photos",
+            "Why I Look Different On Camera",
+            "Camera Contrast - Spray Tans"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
+            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
+            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+          ],
+          "templateAdId": "833766808773",
+          "longHeadlines": [
+            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
+            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
+            "See why fitness models go dark for photos. This video shows the camera difference."
+          ]
+        },
+        {
+          "at": "2026-12-06T00:04:48.182Z",
+          "campaign": "us-rmktg-yt",
+          "videoId": "BVjnLYY5I64",
+          "adId": "833924293601",
+          "via": "instant",
+          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · us-rmktg-yt · 2026-12-06",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why Cameras Flatten Definition",
+            "Spray Tanning For Photos",
+            "My Spray Tan Guide For Photos",
+            "Why I Look Different On Camera",
+            "Camera Contrast - Spray Tans"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
+            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
+            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+          ],
+          "templateAdId": "833822304124",
+          "longHeadlines": [
+            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
+            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
+            "See why fitness models go dark for photos. This video shows the camera difference."
           ]
         }
       ],
