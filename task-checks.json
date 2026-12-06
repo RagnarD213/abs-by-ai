@@ -13,7 +13,8 @@
     "assistant::Cook salmon 11/29",
     "assistant::Car inspection",
     "assistant::Clean robot & replace mop water",
-    "assistant::Take trash out"
+    "assistant::Take trash out",
+    "assistant::Take trash bin to curb"
   ],
   "log": {
     "health::Shower": [
@@ -255,6 +256,7 @@
     "assistant::Cook salmon 11/29": "2026-12-01",
     "assistant::Car inspection": "2026-12-01",
     "assistant::Clean robot & replace mop water": "2026-12-06",
-    "assistant::Take trash out": "2026-12-06"
+    "assistant::Take trash out": "2026-12-06",
+    "assistant::Take trash bin to curb": "2026-12-06"
   }
 }
