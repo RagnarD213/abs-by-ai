@@ -13,7 +13,7 @@ AD (Great Again T long ad). Task name: `GAT L22 AD R1`.
 - **0:54** — The photo-based warm wood kitchen replaces the flat slate background. The head and glasses were re-keyed from the original C1912 camera frames using the approved house method and checked against RA-20 and the old shot.
 - At **2:21.54**, extend the later after card for 13 frames so it cuts straight to the moving egg pan. The before and after groups retain 4.44 seconds of live presenter picture between them.
 
-The M2 rendered the 5,506-frame edit. Audio packets, decoded audio and the first 130 picture frames match R10. The review scan found all 14 graphics, no unexplained picture jumps and no black frames. All 80 independent picture checks and 15 deliberate holds were accounted for. The inherited first “Whoa” caption remains about a quarter-second ahead of speech. Reports and source records are in `r11/qa` on the M2. Final review SHA-256 `fd2da6d90c16a806d2bb0487385662bc866ce7a3b64d0005f1c379e3ca761cee`.
+The M2 rendered the 5,506-frame edit. Audio packets, decoded audio and the first 130 picture frames match R10. The review scan found all 14 graphics, no unexplained picture jumps and no black frames. All 80 independent picture checks and 15 deliberate holds were accounted for. The inherited first “Whoa” caption remains about a quarter-second ahead of speech. The palette-based cutaway check reads 25% against the 35% target with the new kitchen. This is a private creative review. Reports and source records are in `r11/qa` on the M2. Final review SHA-256 `fd2da6d90c16a806d2bb0487385662bc866ce7a3b64d0005f1c379e3ca761cee`.
 
 ## December 5 full-cut review
 
