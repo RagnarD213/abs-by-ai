@@ -150,3 +150,8 @@ Per video:
 Gmail: nothing from either creator since 11-09 (only unrelated mail matched). The creator is also active elsewhere, answering dozens of comments on the song itself, so a reply here is likely to be read.
 
 Next (Dan's call): the creator asked for contact info, channel and intended usage, or for an email to the business address on the channel's About page. The ready reply email is in the 2026-11-09 section. Street Delight: no answer after 17 days. Other options remain a Suno trial for the sound and Dan writing the hook line himself.
+
+**Reply drafted 2026-12-06 for Mind Over Chaos (not sent).** The 11-09 email template is for Street Delight, so this is new. YouTube comments must carry no email address (spam filter), and the channel's business email sits behind YouTube's "View email address" CAPTCHA, which Claude does not complete. Sendable as a reply under Dan's comment on `yuZhA2J-EzE` (the one that asked for details):
+> Thanks for getting back to me. I run a fitness channel (youtube.com/@danrosefit) and I'd use "Do It Tired" as the intro and outro music on my videos and ads, with credit in the descriptions. I'm offering $200 for a license. Email me at dan@absbyai.com and I'll send over a short written agreement.
+
+Once YouTube shows no filter problem with the reply, an email to the About-page address (Dan clicks "View email address" himself) can carry the same text.
