@@ -2,13 +2,13 @@
 
 Standing rule for Claude, Codex and Antigravity across all video formats. Always use exercise B-roll clips showing active reps throughout the selected trim window, never clips of Dan sitting, resting, or pausing in a machine unless he is specifically talking about that or there is a very strong reason. Verify trim ranges with dense frame strips before locking the cut. Full rule: `AGENTS.md` and `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `exercise-broll-active-reps-only`.
 
-## AI video generation: included credits only (Dan, 2026-12-06)
+## AI video generation: included Flow credits only via slow Flow Agent batching (Dan, 2026-12-06)
 
-Use Google Flow in Chrome only with available credits included in Dan's existing subscription. Verify the live balance and displayed cost before submitting. If the balance or price is unclear, credits run out, or Flow asks to buy credits, upgrade, or pay, stop and report. Do not use a paid fallback, even for a rush.
+Use Google Flow in Chrome only with available credits included in Dan's existing subscription. Verify the live balance and displayed cost before submitting; if either is unclear, credits run out, or Flow asks to buy credits or upgrade, stop and report. Never use a paid fallback, even for a rush.
 
-`veo.py route` selects Flow. Direct Google Omni and Replicate commands are blocked before reading credentials or contacting a provider. The old per-Mac $35 cap was not a shared credit balance, and Google issues credits on the activation anniversary, not the calendar-month boundary. Do not re-enable or bypass the API block until a provider-enforced credit-only route is verified for the actual billing project, with shared accounting for both Macs and in-flight requests. Top-ups, billing changes and direct API calls are not authorized by this workflow.
-
-Preserve the existing Flow pacing, approved-frame and motion gates, independent review and source-archive requirements. See `.claude/skills/_shared/veo/README.md`. This applies to the editor's video-generation workflow, not unrelated app or audio services.
+- **Preferred Flow submission method:** Use `veo.py flow-agent-prompt JOBDIR --max 5` to build one locked batch prompt for 3 to 5 clips (Veo 3.1 Fast, exact START/END filenames, x1, silent video), upload frames once into a fresh Flow project, pause 8-20 s, toggle Flow's built-in **Agent** ON, paste the single prompt, verify queued tiles, and download slowly one by one. Fall back to single-clip manual clicking (`FLOW-RUNBOOK.md` Section 3B) only if Flow Agent mis-pairs frames.
+- **Metered video APIs stay blocked (`ZERO_CASH_ONLY`):** `veo.py route` selects Flow; direct Google Omni and Replicate commands refuse closed. Dan confirmed (Option A, 2026-12-06) that his $40/month Google Developer Program GCP credits are reserved for the live Abs By AI app's Gemini API bill (shared billing account with prepaid auto-reload ON), not video generation.
+- Preserve Flow pacing (one tab at a time, 8-20 s varied pauses, stop on CAPTCHA), approved-frame/motion gates, independent review and mandatory source archiving. Full rule: `AGENTS.md`, `.claude/skills/_shared/veo/README.md`, `FLOW-RUNBOOK.md`. Memory: `veo-subscription-first`.
 
 ## Contest task names in the sidebar (Dan, 2026-12-03)
 

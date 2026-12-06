@@ -1,40 +1,30 @@
 #!/usr/bin/env python3
-"""Subscription-first Veo/Omni motion for Antigravity, Claude and Codex (Dan, 2026-12-06):
-1st: Official Google Gemini API (`gemini-omni-1.2-flash` Interactions API) using ONLY Dan's included monthly
-     Google AI Ultra free developer credits, guarded by a hard local monthly cap (never buys credits / cash).
-2nd: Google Flow in Chrome (`FLOW-RUNBOOK.md`, paced) once free monthly API credits hit the safety cap (or for
-     --veo-only shots like shirtless AI Dan that Omni refuses).
-3rd: Paid Replicate API fallback ONLY after documented failure of both free paths or Dan's explicit override.
+"""Included-credits-only motion generation. Route to existing Google Flow subscription credits.
+Both metered APIs are intentionally unavailable; no budget flag or rush can enable them.
 
 usage:
   veo.py route [--said "Dan's words"] [--seconds 8] [--resolution 720p] [--veo-only]
                [--subscription-failed "evidence/reason" | --api-request "explicit override"]
-  veo.py google-budget [--set USD] [--cushion PCT]     show or set monthly free-credit cap (hard stop before cash)
-  veo.py google-api JOBDIR ID [--seconds 4|6|8] [--resolution 720p|1080p]   generate via free Google API credits
+  veo.py google-budget [--set USD] [--cushion PCT]     show metered-API status (legacy budget flags refused)
+  veo.py google-api JOBDIR ID [--seconds 4|6|8] [--resolution 720p|1080p]   blocked metered Google API entry point
+  veo.py flow-agent-prompt JOBDIR [--ids A1,A2] [--max 5] [--out PATH]      build locked Flow Agent batch prompt (included credits only)
   veo.py add JOBDIR ID --start S.png [--end E.png] --prompt-file P.txt [--seconds 8] [--aspect 16:9] [--model fast]
              [--takes 1] [--skip-gate "why"]          adds a clip to JOBDIR/veo/job.json; approved frames only (framecheck)
   veo.py status JOBDIR                                 table of every clip, its route, takes and timings
   veo.py mark JOBDIR ID submitted|failed|skipped [--note ...] [--credits-left N]   the Flow agent records progress
   veo.py collect JOBDIR ID --from PATH_OR_URL [--credits-left N]   files a finished Flow take as JOBDIR/veo/<ID>-flow-tN.mp4
   veo.py credits [--set N]                             last known Flow credit balance and the spend log
-  veo.py api JOBDIR ID (--rush "Dan's words" | --paid-ok "Dan's words")   paid Replicate Veo 3.1 Fast for one clip
+  veo.py api JOBDIR ID (--rush "Dan's words" | --paid-ok "Dan's words")   blocked paid Replicate entry point
 """
-import argparse, base64, fcntl, hashlib, io, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request
+import argparse, fcntl, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 LEDGER = os.path.expanduser("~/.absbyai-veo-ledger.jsonl")          # account-wide: Antigravity, Claude and Codex share it
-GOOGLE_BUDGET = os.path.expanduser("~/.absbyai-google-api-budget.json")  # hard monthly cap so free developer credits never spill into cash
-GOOGLE_BUDGET_LOCK = os.path.expanduser("~/.absbyai-google-api-budget.lock")
-PICKS = os.path.expanduser("~/.absbyai-video-model-picks.jsonl")    # Dan's picks between models, read by the monthly model watch
-RUSH = re.compile(r"\b(rush|rushed|rushing|accelerate|accelerated|as fast as possible|asap)\b", re.I)
+PICKS = os.path.expanduser("~/.absbyai-video-model-picks.jsonl")
+ZERO_CASH = ("ZERO_CASH_ONLY: Metered video APIs are disabled. Use existing included Flow credits; "
+             "if available credits or the cost cannot be verified, stop. Do not buy credits or use a paid fallback.")
 CREDITS = {"lite": 10, "fast": 20, "quality": 100, "omni": 12}      # Flow per generation, Pro rates 2026-10-17 (Ultra since 10-20 may be lower; the live popover wins)
-API_MODEL, API_USD_S = "google/veo-3.1-fast", 0.10                  # Replicate, 1080p, no audio
-GOOGLE_VIDEO_MODEL = "gemini-omni-1.2-flash"
-GOOGLE_RATES_PER_M = {"input": 1.50, "text_output": 9.00, "thought": 9.00, "video_output": 12.00}
-GOOGLE_EST_USD_S = {"360p": 0.03, "720p": 0.08, "1080p": 0.12}      # conservative pre-flight estimate per second before safety cushion
-DEFAULT_FREE_MONTHLY_CAP_USD = 35.0                                 # conservative default under Ultra 5x ($40/mo); raise via `google-budget --set 90` for Ultra 20x ($100/mo)
-DEFAULT_SAFETY_CUSHION_PCT = 15.0                                   # 15% buffer counted against cap so rounding never spills onto a card
 
 
 def _find(tool):
@@ -112,294 +102,80 @@ def probe(p):
             "seconds": round(float(d.get("format", {}).get("duration", 0)), 2)}
 
 
-def _load_secret(name):
-    p = os.path.expanduser("~/.absbyai-secrets.env")
-    if os.path.exists(p):
-        for l in open(p):
-            if l.startswith(name + "="):
-                return l.split("=", 1)[1].strip().strip("\"'")
-    return os.environ.get(name) or ""
-
-
-def _load_google_budget():
-    d = {"monthly_free_credits_usd": DEFAULT_FREE_MONTHLY_CAP_USD,
-         "safety_cushion_pct": DEFAULT_SAFETY_CUSHION_PCT,
-         "active_reservations": {}}
-    if os.path.exists(GOOGLE_BUDGET):
-        try:
-            d.update(json.load(open(GOOGLE_BUDGET)))
-        except Exception:
-            pass
-    # Expire stale reservations older than 15 minutes (crashed process safety)
-    now_ts = time.time()
-    d["active_reservations"] = {k: v for k, v in (d.get("active_reservations") or {}).items()
-                                if now_ts - v.get("ts", 0) < 900}
-    return d
-
-
-def _save_google_budget(d):
-    tmp = GOOGLE_BUDGET + ".tmp"
-    json.dump(d, open(tmp, "w"), indent=2)
-    os.replace(tmp, GOOGLE_BUDGET)
-
-
-def _google_month_stats(d=None):
-    if d is None:
-        d = _load_google_budget()
-    month = time.strftime("%Y-%m")
-    rows = [e for e in ledger() if e.get("event") == "google-api-generation" and e.get("when", "").startswith(month)]
-    raw_usd = sum(float(e.get("usd", 0.0)) for e in rows)
-    cushioned_usd = sum(float(e.get("usd_cushioned", e.get("usd", 0.0) * (1.0 + d["safety_cushion_pct"] / 100.0))) for e in rows)
-    reserved_usd = sum(float(v.get("usd_cushioned", 0.0)) for v in (d.get("active_reservations") or {}).values())
-    cap = float(d.get("monthly_free_credits_usd", DEFAULT_FREE_MONTHLY_CAP_USD))
-    remaining = max(0.0, cap - cushioned_usd - reserved_usd)
-    return {"month": month, "count": len(rows), "raw_usd": round(raw_usd, 4),
-            "cushioned_usd": round(cushioned_usd, 4), "reserved_usd": round(reserved_usd, 4),
-            "cap_usd": round(cap, 2), "remaining_usd": round(remaining, 4),
-            "cushion_pct": float(d.get("safety_cushion_pct", DEFAULT_SAFETY_CUSHION_PCT))}
-
-
-def _google_est_cost(seconds, resolution="720p", cushion_pct=DEFAULT_SAFETY_CUSHION_PCT):
-    rate = GOOGLE_EST_USD_S.get(resolution, 0.12)
-    raw = seconds * rate + 0.04  # small margin for input/thought tokens
-    return round(raw * (1.0 + cushion_pct / 100.0), 4)
-
-
-def _usage_to_usd(usage):
-    if not isinstance(usage, dict):
-        return 0.0
-    in_tok = int(usage.get("total_input_tokens") or 0)
-    thought_tok = int(usage.get("total_thought_tokens") or 0)
-    vid_tok = 0
-    txt_out_tok = 0
-    for item in (usage.get("output_tokens_by_modality") or []):
-        mod = (item.get("modality") or "").lower()
-        t = int(item.get("tokens") or 0)
-        if mod == "video":
-            vid_tok += t
-        else:
-            txt_out_tok += t
-    if vid_tok == 0 and txt_out_tok == 0:
-        vid_tok = int(usage.get("total_output_tokens") or 0)
-    usd = (in_tok * GOOGLE_RATES_PER_M["input"]
-           + txt_out_tok * GOOGLE_RATES_PER_M["text_output"]
-           + thought_tok * GOOGLE_RATES_PER_M["thought"]
-           + vid_tok * GOOGLE_RATES_PER_M["video_output"]) / 1_000_000.0
-    return round(usd, 5)
-
-
-# ---------------------------------------------------------------------------- commands
 def cmd_route(a):
-    fallback = a.subscription_failed or a.api_request
-    if fallback:
-        print("api")
-        print("API candidate: " + fallback + "; existing spending authorization and caps still apply", file=sys.stderr)
-        return
-    if getattr(a, "veo_only", False):
-        print("flow")
-        print("veo-only shot (e.g., shirtless AI Dan): route to Google Flow browser subscription", file=sys.stderr)
-        return
-    key = _load_secret("GEMINI_API_KEY")
-    st = _google_month_stats()
-    est = _google_est_cost(getattr(a, "seconds", 8) or 8, getattr(a, "resolution", "720p") or "720p", st["cushion_pct"])
-    if key and st["remaining_usd"] >= est:
-        print("google-api")
-        print(f"default (Dan 2026-12-06): free Google API developer credits first "
-              f"(${st['remaining_usd']:.2f} of ${st['cap_usd']:.2f} left in {st['month']}, est ~${est:.2f} with {st['cushion_pct']:.0f}% cushion)",
-              file=sys.stderr)
-    else:
-        why = "no GEMINI_API_KEY" if not key else f"free monthly Google API credits exhausted (${st['cushioned_usd']:.2f}/${st['cap_usd']:.2f} used in {st['month']})"
-        print("flow")
-        print(f"fallback to Google Flow browser subscription ({why}); never buy API credits", file=sys.stderr)
+    print("flow")
+    print("Included Flow credits only; verify live balance and cost before submitting.", file=sys.stderr)
 
 
 def cmd_google_budget(a):
-    with open(GOOGLE_BUDGET_LOCK, "w") as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX)
-        d = _load_google_budget()
-        changed = False
-        if a.set is not None:
-            if a.set < 0 or a.set > 100:
-                raise SystemExit("Free monthly cap must be between $0 and $100 (Ultra 20x max is $100/mo; keep a buffer like $35 or $90)")
-            d["monthly_free_credits_usd"] = round(float(a.set), 2)
-            changed = True
-        if a.cushion is not None:
-            if a.cushion < 5 or a.cushion > 50:
-                raise SystemExit("Safety cushion must be between 5% and 50%")
-            d["safety_cushion_pct"] = round(float(a.cushion), 1)
-            changed = True
-        if changed:
-            _save_google_budget(d)
-        st = _google_month_stats(d)
-    status = "OPEN (google-api first)" if st["remaining_usd"] >= _google_est_cost(4, "720p", st["cushion_pct"]) else "EXHAUSTED (fall back to Flow browser)"
-    print(f"Google API free monthly credits ({st['month']}): {status}")
-    print(f"  cap:       ${st['cap_usd']:.2f} (safety cushion +{st['cushion_pct']:.0f}% per call)")
-    print(f"  spent:     ${st['raw_usd']:.2f} actual ({st['count']} calls) -> ${st['cushioned_usd']:.2f} counted")
-    if st["reserved_usd"] > 0:
-        print(f"  in-flight: ${st['reserved_usd']:.2f} reserved")
-    print(f"  remaining: ${st['remaining_usd']:.2f} before automatic Flow fallback")
-
-
-def _find_video_node(obj):
-    if isinstance(obj, dict):
-        if (obj.get("mime_type") or "").startswith("video/") or obj.get("type") == "video":
-            return obj
-        for v in obj.values():
-            hit = _find_video_node(v)
-            if hit:
-                return hit
-    elif isinstance(obj, list):
-        for x in obj:
-            hit = _find_video_node(x)
-            if hit:
-                return hit
-    return None
+    if a.set is not None or a.cushion is not None:
+        raise SystemExit(ZERO_CASH)
+    print(ZERO_CASH)
 
 
 def cmd_google_api(a):
-    """Generate a clip on official Google Gemini Omni 1.2 Flash API using ONLY included monthly free developer credits.
-    Hard-refuses once the local monthly free-credit cap is reached so it can never buy credits or charge Dan's card."""
-    key = _load_secret("GEMINI_API_KEY")
-    if not key:
-        raise SystemExit("GEMINI_API_KEY not found in ~/.absbyai-secrets.env; fall back to Flow browser subscription")
-    J = load(a.jobdir); c = clip(J, a.id)
-    secs = a.seconds or c["seconds"]
-    if c.get("end") and secs > 10:
-        secs = 10
-    res_label = a.resolution or "720p"
-    for k in ("start", "end"):
-        if c[k] and sha(c[k]) != c[k + "_sha256"]:
-            raise SystemExit(f"{c[k]} changed since it was approved")
+    raise SystemExit(ZERO_CASH)
 
-    # Reserve conservative cost under exclusive lock BEFORE hitting the network (prevents parallel overspend)
-    res_key = f"{J['job']}:{a.id}:{os.getpid()}:{time.time()}"
-    with open(GOOGLE_BUDGET_LOCK, "w") as lk:
-        fcntl.flock(lk, fcntl.LOCK_EX)
-        d = _load_google_budget()
-        st = _google_month_stats(d)
-        est = _google_est_cost(secs, res_label, st["cushion_pct"])
-        if st["remaining_usd"] < est:
-            raise SystemExit(
-                f"FREE_CREDITS_EXHAUSTED: ${st['cushioned_usd']:.2f} spent + ${st['reserved_usd']:.2f} in-flight "
-                f"of ${st['cap_usd']:.2f} free monthly cap in {st['month']} (need ~${est:.2f}). "
-                f"Never buy credits — fall back to Google Flow in Chrome (FLOW-RUNBOOK.md)."
-            )
-        d["active_reservations"][res_key] = {"ts": time.time(), "usd_cushioned": est, "job": J["job"], "clip": a.id}
-        _save_google_budget(d)
 
-    def _release_reservation():
-        with open(GOOGLE_BUDGET_LOCK, "w") as lk:
-            fcntl.flock(lk, fcntl.LOCK_EX)
-            d2 = _load_google_budget()
-            d2["active_reservations"].pop(res_key, None)
-            _save_google_budget(d2)
+def cmd_flow_agent_prompt(a):
+    """Build one locked copy-paste batch prompt for Google Flow's built-in Agent mode (included Flow credits only, max 5 clips)."""
+    J = load(a.jobdir)
+    want = [x.strip() for x in a.ids.split(",") if x.strip()] if a.ids else None
+    clips = [c for c in J["clips"] if (c["id"] in want if want else c.get("status") == "queued")]
+    if not clips:
+        raise SystemExit("No matching queued clips in job.json (pass --ids A1,A2 to select specific clip IDs)")
+    max_n = max(1, min(int(a.max or 5), 5))
+    batch = clips[:max_n]
+    skipped = [c["id"] for c in clips[max_n:]]
 
-    d_dir = os.path.dirname(jpath(a.jobdir)); n = len(c["outputs"]) + 1
-    while os.path.exists(f"{d_dir}/{a.id}-gapi-t{n}.mp4") or os.path.exists(f"{d_dir}/{a.id}-gapi-t{n}.mp4.part"):
-        n += 1
-    out = f"{d_dir}/{a.id}-gapi-t{n}.mp4"; open(out + ".part", "w").close()
-
-    try:
-        inputs = []
-        orient = "portrait" if c["aspect"] == "9:16" else "landscape"
-        if c.get("start"):
-            src_s = c.get("upload_start") if (c.get("upload_start") and os.path.exists(c["upload_start"])) else c["start"]
-            mime_s = "image/png" if src_s.lower().endswith(".png") else "image/jpeg"
-            inputs.append({"type": "text", "text": "START FRAME (exact opening frame):"})
-            inputs.append({"type": "image", "mime_type": mime_s, "data": base64.b64encode(open(src_s, "rb").read()).decode()})
-        if c.get("end"):
-            src_e = c.get("upload_end") if (c.get("upload_end") and os.path.exists(c["upload_end"])) else c["end"]
-            mime_e = "image/png" if src_e.lower().endswith(".png") else "image/jpeg"
-            inputs.append({"type": "text", "text": "END FRAME (exact closing frame):"})
-            inputs.append({"type": "image", "mime_type": mime_e, "data": base64.b64encode(open(src_e, "rb").read()).decode()})
-        prefix = (f"Generate a {secs}-second {c['aspect']} {orient} {res_label} video"
-                  + (" using the first attached image as the exact START frame and the second attached image as the exact END frame. "
-                     if c.get("start") and c.get("end") else
-                     (" using the attached image as the exact START frame. " if c.get("start") else ". ")))
-        prompt_text = prefix + c["prompt"]
+    model_names = {"fast": "Veo 3.1 - Fast", "lite": "Veo 3.1 - Lite", "omni": "Omni 1.2 Flash", "quality": "Veo 3.1 - Quality"}
+    files_to_upload = []
+    lines = [
+        f"Generate exactly {len(batch)} video clip(s) using ONLY existing included Flow credits and the uploaded frame images in this project.",
+        "Strict rules:",
+        "- Start generating directly without asking follow-up or clarifying questions.",
+        "- Use ONLY the exact model, aspect ratio, duration, and x1 count specified for each clip below.",
+        "- NEVER switch to Veo 3.1 Quality unless a clip below explicitly specifies Veo 3.1 - Quality.",
+        "- Match each clip's exact uploaded START frame filename and exact uploaded END frame filename; do not swap or reuse frames across clips.",
+        "- Keep silent video enabled (no invented dialogue, voiceover, or music).",
+        "",
+    ]
+    for idx, c in enumerate(batch, 1):
+        mkey = c.get("model", "fast")
+        if mkey == "quality" and not c.get("dan_asked"):
+            raise SystemExit(f"{c['id']}: refuses Veo Quality without --dan-asked authorization")
+        mname = model_names.get(mkey, "Veo 3.1 - Fast")
+        s_file = os.path.basename(c["upload_start"]) if c.get("upload_start") else None
+        e_file = os.path.basename(c["upload_end"]) if c.get("upload_end") else None
+        if c.get("upload_start"):
+            files_to_upload.append(c["upload_start"])
+        if c.get("upload_end"):
+            files_to_upload.append(c["upload_end"])
+        lines.append(f"Clip {idx} ({c['id']}):")
+        lines.append(f"- Mode: Video, Frames, x{c.get('takes', 1)}")
+        lines.append(f"- Model: {mname}")
+        lines.append(f"- Aspect ratio: {c['aspect']} | Duration: {c['seconds']}s")
+        if s_file:
+            lines.append(f"- START frame file: {s_file}")
+        if e_file:
+            lines.append(f"- END frame file: {e_file}")
+        lines.append(f"- Motion prompt: {c['prompt']}")
         if c.get("negative"):
-            prompt_text += f" Avoid: {c['negative']}."
-        inputs.append({"type": "text", "text": prompt_text})
+            lines.append(f"- Avoid: {c['negative']}")
+        lines.append("")
 
-        payload = {
-            "model": GOOGLE_VIDEO_MODEL,
-            "input": inputs,
-            "background": True,
-            "response_modalities": ["video"],
-            "generation_config": {"video_config": {"task": "image_to_video" if c.get("start") else "text_to_video"}},
-        }
-        headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
-        t0 = time.time()
-        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/interactions",
-                                     data=json.dumps(payload).encode(), headers=headers, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=90) as r:
-                created = json.loads(r.read().decode())
-        except urllib.error.HTTPError as e:
-            body = e.read().decode()[:400]
-            raise SystemExit(f"Google API HTTP {e.code}: {body}")
+    prompt_text = "\n".join(lines).strip() + "\n"
+    out_path = a.out or os.path.join(os.path.dirname(jpath(a.jobdir)), "flow-agent-batch.txt")
+    with open(out_path, "w") as f:
+        f.write(prompt_text)
 
-        iid = created.get("id")
-        if not iid:
-            raise SystemExit(f"Google API returned no interaction id: {str(created)[:300]}")
-
-        poll_url = f"https://generativelanguage.googleapis.com/v1beta/interactions/{iid}"
-        res = created
-        while res.get("status") == "in_progress":
-            if time.time() - t0 > 360:
-                raise SystemExit(f"{a.id}: Google API interaction {iid} timed out after 360s")
-            time.sleep(5)
-            with urllib.request.urlopen(urllib.request.Request(poll_url, headers={"x-goog-api-key": key}), timeout=120) as r:
-                res = json.loads(r.read().decode())
-
-        usage = res.get("usage") or {}
-        usd = _usage_to_usd(usage)
-        cushion_pct = _load_google_budget()["safety_cushion_pct"]
-        usd_cushioned = round(usd * (1.0 + cushion_pct / 100.0), 5)
-        status = res.get("status")
-        log({"job": J["job"], "clip": c["id"], "event": "google-api-generation", "model": GOOGLE_VIDEO_MODEL,
-             "interaction_id": iid, "status": status, "usd": usd, "usd_cushioned": usd_cushioned, "usage": usage})
-
-        if status != "completed":
-            raise SystemExit(f"{a.id}: Google API status={status} ({str(res.get('error') or '')[:300]})")
-
-        vnode = _find_video_node(res)
-        if not vnode:
-            raise SystemExit(f"{a.id}: Google API completed without a video output")
-        if vnode.get("data"):
-            open(out, "wb").write(base64.b64decode(vnode["data"]))
-        elif vnode.get("uri"):
-            with urllib.request.urlopen(urllib.request.Request(vnode["uri"], headers={"x-goog-api-key": key}), timeout=120) as r2:
-                open(out, "wb").write(r2.read())
-        else:
-            raise SystemExit(f"{a.id}: video node had neither data nor uri")
-
-        meta = probe(out)
-        if not meta["w"] or meta["seconds"] < 1:
-            os.remove(out)
-            raise SystemExit(f"{a.id}: Google API returned an unplayable video ({meta})")
-        fc = framecheck(c, out) if c.get("start") else {"ok": True}
-        rec = {"file": out, "sha256": sha(out), "collected": now(), "model": GOOGLE_VIDEO_MODEL,
-               "interaction_id": iid, "usd": usd, "usd_cushioned": usd_cushioned,
-               "wall_s": int(time.time() - t0), "frames": fc, **meta}
-
-        def add_out(J2):
-            c2 = clip(J2, a.id)
-            c2["route"] = "google-api"
-            c2["outputs"].append(rec)
-            c2["status"] = ("done" if len(c2["outputs"]) >= c2["takes"] else "submitted") if fc.get("ok", True) else "wrong-frames"
-        update(a.jobdir, add_out)
-
-        st_after = _google_month_stats()
-        print(f"{a.id} google-api take {n}: {out}  {meta['w']}x{meta['h']} {meta['fps']}fps {meta['seconds']}s  "
-              f"frames {fc}  (${usd:.2f} free credits, {int(time.time() - t0)}s; "
-              f"${st_after['remaining_usd']:.2f}/${st_after['cap_usd']:.2f} left in {st_after['month']})")
-        if not fc.get("ok", True):
-            raise SystemExit(f"{a.id}: take did not open cleanly on START frame ({fc})")
-    finally:
-        _release_reservation()
-        if os.path.exists(out + ".part"):
-            os.remove(out + ".part")
+    print(f"Saved Flow Agent batch prompt ({len(batch)} clip(s), included Flow credits only): {out_path}")
+    print("Verify live visible Flow credit balance and displayed cost first, then upload these files once into a fresh Flow project:")
+    for fp in files_to_upload:
+        print(f"  {fp}")
+    if skipped:
+        print(f"Held for next chunk after a real break (max {max_n} per batch): {', '.join(skipped)}")
+    print("\n--- COPY-PASTE FLOW AGENT PROMPT ---\n" + prompt_text + "--- END PROMPT ---")
 
 
 def cmd_add(a):
@@ -516,69 +292,15 @@ def cmd_credits(a):
     gen = [e for e in L if e.get("event") == "flow-generation" and e["when"].startswith(month)]
     gapi = [e for e in L if e.get("event") == "google-api-generation" and e["when"].startswith(month)]
     api = [e for e in L if e.get("event") == "api-generation" and e["when"].startswith(month)]
-    st = _google_month_stats()
-    print(f"{month}: {len(gapi)} Google API (free credits) takes, ${st['raw_usd']:.2f} actual (${st['cushioned_usd']:.2f}/${st['cap_usd']:.2f} cap); "
-          f"{len(gen)} Flow generations, ~{sum(e['credits'] for e in gen)} credits; "
-          f"{len(api)} paid Replicate takes, ${sum(e['usd'] for e in api):.2f}")
+    print(f"{month}: {len(gen)} Flow generations, ~{sum(e['credits'] for e in gen)} credits; "
+          f"historical local records: {len(gapi)} Google API takes, "
+          f"${sum(float(e.get('usd', 0)) for e in gapi):.2f} estimated usage; "
+          f"{len(api)} Replicate takes, ${sum(float(e.get('usd', 0)) for e in api):.2f} recorded.")
+    print("Use the live Flow balance, not this local history, before submitting.")
 
 
 def cmd_api(a):
-    """Paid fallback after documented subscription failure or explicit override; record authority and obey caps."""
-    words = a.rush or a.paid_ok
-    if a.rush and not RUSH.search(a.rush):
-        raise SystemExit("--rush needs Dan's words containing rush / accelerate / as fast as possible")
-    J = load(a.jobdir); c = clip(J, a.id)
-    d = os.path.dirname(jpath(a.jobdir)); n = len(c["outputs"]) + 1
-    while os.path.exists(f"{d}/{a.id}-api-t{n}.mp4") or os.path.exists(f"{d}/{a.id}-api-t{n}.mp4.part"):
-        n += 1                                       # never overwrite a take another run is writing or already wrote
-    out = f"{d}/{a.id}-api-t{n}.mp4"; open(out + ".part", "w").close()
-    from PIL import Image
-
-    def uri(p):
-        buf = io.BytesIO(); im = Image.open(p).convert("RGB")
-        im.resize((1920, 1080) if c["aspect"] == "16:9" else (1080, 1920), Image.LANCZOS).save(buf, "PNG")
-        return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
-    for k in ("start", "end"):
-        if c[k] and sha(c[k]) != c[k + "_sha256"]:
-            raise SystemExit(f"{c[k]} changed since it was approved")
-    token = [l.split("=", 1)[1].strip().strip("\"'") for l in open(os.path.expanduser("~/.absbyai-secrets.env"))
-             if l.startswith("REPLICATE_API_TOKEN=")][0]
-    H = {"Authorization": "Bearer " + token, "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
-    inp = {"prompt": c["prompt"], "image": uri(c["start"]), "duration": c["seconds"], "resolution": "1080p",
-           "aspect_ratio": c["aspect"], "generate_audio": False}
-    if c["end"]:
-        inp["last_frame"] = uri(c["end"])
-    if c["negative"]:
-        inp["negative_prompt"] = c["negative"]
-
-    def call(req):
-        for k in range(6):
-            try:
-                return json.load(urllib.request.urlopen(req, timeout=120))
-            except urllib.error.HTTPError as e:
-                body = e.read().decode()[:300]
-                if e.code in (429, 500, 502, 503) or "E005" in body:
-                    time.sleep(15 * (k + 1)); continue
-                raise SystemExit(f"HTTP {e.code}: {body}")
-        raise SystemExit("gave up after 6 tries")
-    t0 = time.time()
-    p = call(urllib.request.Request(f"https://api.replicate.com/v1/models/{API_MODEL}/predictions",
-                                    data=json.dumps({"input": inp}).encode(), headers=H))
-    while p["status"] not in ("succeeded", "failed", "canceled"):
-        time.sleep(8); p = call(urllib.request.Request(p["urls"]["get"], headers=H))
-    usd = c["seconds"] * API_USD_S if p["status"] == "succeeded" else 0.0
-    log({"job": J["job"], "clip": c["id"], "event": "api-generation", "usd": usd, "why": words, "id": p["id"], "status": p["status"]})
-    if p["status"] != "succeeded":
-        if os.path.exists(out + ".part"): os.remove(out + ".part")
-        raise SystemExit(f"{a.id}: {p['status']} {p.get('error')}")
-    o = p.get("output"); urllib.request.urlretrieve(o[0] if isinstance(o, list) else o, out)
-    rec = {"file": out, "sha256": sha(out), "collected": now(), "usd": usd, "why": words, "wall_s": int(time.time() - t0), **probe(out)}
-
-    def add(J2):
-        c2 = clip(J2, a.id); c2["route"] = "api"; c2["outputs"].append(rec); c2["status"] = "done"
-    update(a.jobdir, add)
-    if os.path.exists(out + ".part"): os.remove(out + ".part")
-    print(f"{a.id}: {out} (${usd:.2f}, {int(time.time() - t0)}s)")
+    raise SystemExit(ZERO_CASH)
 
 
 def cmd_pick(a):
@@ -618,11 +340,15 @@ if __name__ == "__main__":
     g = s.add_mutually_exclusive_group()
     g.add_argument("--subscription-failed", help="Recorded subscription attempt failure: evidence path and reason")
     g.add_argument("--api-request", help="Dan's explicit API override for this job; rush alone is not an override")
-    s = S.add_parser("google-budget"); s.add_argument("--set", type=float, help="Monthly free-credit hard cap in USD (e.g. 35 for Ultra 5x, 90 for Ultra 20x)")
-    s.add_argument("--cushion", type=float, help="Safety cushion percentage per call (default 15)")
+    s = S.add_parser("google-budget"); s.add_argument("--set", type=float, help="Legacy flag; cannot enable metered generation")
+    s.add_argument("--cushion", type=float, help="Legacy flag; cannot enable metered generation")
     s = S.add_parser("google-api"); s.add_argument("jobdir"); s.add_argument("id")
     s.add_argument("--seconds", type=int, choices=(3, 4, 5, 6, 7, 8, 9, 10))
     s.add_argument("--resolution", default="720p", choices=("360p", "720p", "1080p"))
+    s = S.add_parser("flow-agent-prompt"); s.add_argument("jobdir")
+    s.add_argument("--ids", help="Comma-separated clip IDs (default: queued clips in job order)")
+    s.add_argument("--max", type=int, default=5, help="Max clips per Flow Agent batch (1-5, default 5)")
+    s.add_argument("--out", help="Output text file path (default: JOBDIR/veo/flow-agent-batch.txt)")
     s = S.add_parser("add"); s.add_argument("jobdir"); s.add_argument("id"); s.add_argument("--start", required=True)
     s.add_argument("--end"); s.add_argument("--prompt-file", required=True); s.add_argument("--negative-file")
     s.add_argument("--seconds", type=int, default=8, choices=(4, 6, 8, 10)); s.add_argument("--aspect", default="16:9", choices=("16:9", "9:16"))

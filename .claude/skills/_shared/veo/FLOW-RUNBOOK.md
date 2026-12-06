@@ -19,6 +19,9 @@ Driving Flow in Chrome is allowed, for Claude and Codex, only like this. It appl
 
 ## 0. Before you start
 
+- Included credits only. Before every submission, verify the visible included balance and the generation's displayed credit cost. Stop if either is unknown, balance is insufficient, or any top-up, payment or upgrade is requested. Do not switch to a metered provider.
+
+
 - Use supported browser tools in the current client, in this job’s own new tab. Native Mac file-picker controls are allowed when the supported uploader is unavailable. Never touch another job’s tabs.
 - The account is Dan's (signed in, PRO badge top right). Never sign out, never change account settings, never click
   Upgrade or Manage subscription, never buy credits.
@@ -42,10 +45,24 @@ On the home page click **New project** (a changelog popup may appear: "Get start
 job name: click the date title top left, select all, type the job name, Enter. Keep the project URL
 (`https://flow.google.com/project/<uuid>`) and write it in your report.
 
-## 3. Set the composer once
+## 3. Preferred submission mode (Dan, 2026-12-06): Slow Flow Agent batching (3-5 clips)
 
-At the bottom is the prompt box. If an **Agent** pill is white (on), click it so it goes grey: we generate directly, never
-through Flow's agent. Click the settings chip at the right of the prompt box (it reads like "Video · 720p · 8s · x1"):
+To cut repetitive Chrome clicking and reduce "We noticed some unusual activity" flags, prefer **Google Flow's built-in Agent** for batches of 3 to 5 clips instead of manually clicking Start/End pickers clip by clip:
+
+1. **Verify live balance and model cost first (Section 1 + Section 3B settings chip):** confirm your visible included credit balance is enough for the batch and confirm **Veo 3.1 - Fast**'s live displayed cost (never guess; never pay or upgrade). Confirm **Visible watermarking** is OFF and **Return silent videos** is ON.
+2. **Upload the batch's frames once (Section 4):** upload all staged START and END JPEGs for the 3-5 clip batch into the fresh Flow project and wait until every upload finishes.
+3. **Generate the locked batch prompt:**
+   ```bash
+   python3 .claude/skills/_shared/veo/veo.py flow-agent-prompt JOBDIR --max 5
+   ```
+   This writes `JOBDIR/veo/flow-agent-batch.txt` with explicit Veo 3.1 Fast locks (never Quality unless `--dan-asked`), exact aspect ratio, exact duration, x1 count, and exact START/END filenames.
+4. **Submit slowly via Flow Agent:** pause a natural 8-20 seconds after uploads finish, toggle the **Agent** pill ON (white), focus the prompt box, insert the single complete batch prompt cleanly (do not submit truncated lines), and click Send once.
+5. **Verify what Flow Agent actually queued:** watch the tiles appear in the grid. Confirm Flow Agent stayed on **Veo 3.1 - Fast** (not Quality) and paired the right START/END frames. Mark each queued clip with `veo.py mark JOBDIR <ID> submitted`. If Flow Agent asks a clarifying question instead of generating, reply once briefly ("Proceed now with Veo 3.1 Fast, x1, exact filenames listed") or fall back to Section 3B below. If Flow Agent mis-pairs frames or refuses the batch, switch to Section 3B (single-clip manual submission) for those clips.
+6. **Collect slowly (Section 6):** download finished clips one by one with varied 8-20 second pauses and run `veo.py collect` (which automatically rejects any clip that does not open on its approved START frame). Take a real break before starting the next 3-5 clip chunk. Stop immediately on any CAPTCHA, unusual-activity notice, credit shortage, or payment/upgrade prompt.
+
+## 3B. Fallback: Single-clip manual composer setup (if Flow Agent mis-pairs or for 1 tricky clip)
+
+At the bottom is the prompt box. If the **Agent** pill is white (on), click it so it goes grey so you can assign Start/End frames manually. Click the settings chip at the right of the prompt box (it reads like "Video · 720p · 8s · x1"):
 
 - **Video** (not Image), then **Frames** (not Ingredients).
 - Orientation from the clip's `aspect`: 16:9 or 9:16.
