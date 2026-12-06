@@ -82,7 +82,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**[SL-29:REVIEW:2026-12-02:Antigravity:M2](http://127.0.0.1:9832/).** Celebrity Ozempic SFL R2 (A, B, C) delivered: vertical intro crops + Amy upward reaction test; awaiting Dan's review.
 
 **[SL-23:REVIEW:2026-12-01:Antigravity:M6](http://127.0.0.1:9820/).**
 

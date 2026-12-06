@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Celebrity Ozempic Shorts (SL-29) setup](handoff-20261206-sl29-celebrity-ozempic-shorts-setup.md), 2026-12-06. **OPEN: Dan starts Gemini in Antigravity on the M6 (newest Gemini Pro, High).** All 3 Shorts finalized and approved (Short 1 `58.84s` @ `1.123x` with upward reaction overlay, Short 2 `59.76s` @ `1.023x`, Short 3 `50.58s` @ `1.0x`), SHA-256 verified on Extreme/Expansion. First decision is blind 8-cover picks.
+
 - [Great Again T L23 paid ad setup](handoff-20261205-ra26-gat-l23-ad-setup.md), 2026-12-05. [Unlisted HD](https://youtu.be/YbgfXjzXO1s) with approved revised Y1. Paid placement remains a [local draft](../scripts/ads/api/dgen-ads/ra26-gat-l23.json).
 
 - [Great Again T L07 paid ad setup](handoff-20261204-ra22-gat-l07-ad-setup.md), 2026-12-04. **YOUTUBE READY.** [Unlisted HD ad](https://youtu.be/L9cTsS4Pw8Y), approved R2 X1, captions and private backups verified. Paid draft awaits GAT campaign settings and quiz eating-plan result. [Receipt](../Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md). Setup executed in original Codex chat; do not launch the old handoff.
