@@ -12,7 +12,8 @@
     "assistant::Take in mail and amazon packages",
     "assistant::Cook salmon 11/29",
     "assistant::Car inspection",
-    "assistant::Clean robot & replace mop water"
+    "assistant::Clean robot & replace mop water",
+    "assistant::Take trash out"
   ],
   "log": {
     "health::Shower": [
@@ -253,6 +254,7 @@
     "assistant::Take in mail and amazon packages": "2026-11-26",
     "assistant::Cook salmon 11/29": "2026-12-01",
     "assistant::Car inspection": "2026-12-01",
-    "assistant::Clean robot & replace mop water": "2026-12-06"
+    "assistant::Clean robot & replace mop water": "2026-12-06",
+    "assistant::Take trash out": "2026-12-06"
   }
 }
