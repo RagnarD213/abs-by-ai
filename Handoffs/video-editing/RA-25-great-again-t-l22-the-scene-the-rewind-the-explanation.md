@@ -2,7 +2,17 @@ AD (Great Again T long ad). Task name: `GAT L22 AD R1`.
 
 # RA-25: Great Again T L22: The Scene, The Rewind, The Explanation
 
-**R11 full ad ready for private review.** Registered 2026-11-14 from the 11/13 shoot. The full cut awaits Dan’s review.
+**R12 excerpts and scene frames ready for private review.** Production on the M2.
+
+## December 6 R12 revisions
+
+[Review the R12 excerpts and 2:23 scene frames](http://127.0.0.1:10546/).
+
+- **0:16.52–0:23.96** — The full-screen breakfast with both food circles carries directly into the first after photo.
+- **1:13–1:17** — Match Dan’s size and position as the age graphic clears, then ease him toward center. A brief cut to the real whole eggs covers the second jump. Interpret “116” as **1:16**.
+- **2:23.01–2:28.08** — Proposed generated scene with the same couple and kitchen. He is noticeably leaner and happier, with a large steak and two whole eggs. She finishes wiping the counter, looks toward him and smiles. Wait for Dan’s start/end frame approval before generating motion. The motion then goes to Dan in context before the full R12 render.
+
+The 4.34-second walk-in and narration are preserved. The approved R11 edit is the base. Exact excerpts, frames, gate receipts and the proposed scene range are on the M2 in the RA-25 R12 checkpoint.
 
 ## December 6 R11 review
 
