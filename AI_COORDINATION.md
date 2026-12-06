@@ -33,7 +33,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**DS-83:EDITING:2026-12-06:Gemini:M6.**
+**[DS-83:REVIEW:2026-12-06:Gemini:M6](http://127.0.0.1:9880/).**
 
 **[DS-82:REVIEW:2026-12-06:Gemini:M2](http://127.0.0.1:10982/).**
 
