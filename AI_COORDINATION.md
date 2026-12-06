@@ -33,11 +33,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**[DS-83:REVIEW:2026-12-06:Gemini:M6](http://127.0.0.1:9885/).**
+**DS-83:EDITING:2026-12-06:Gemini:M6.**
 
 **[DS-82:REVIEW:2026-12-06:Gemini:M2](http://127.0.0.1:10983/).**
 
-**DS-81:EDITING:2026-12-06:Gemini:M2.** R2 Framing 2 build.
+**DS-81:REVIEW:2026-12-06:Gemini:M2.** R2 ready: http://127.0.0.1:10984/
 
 **SL-29:HOLD:2026-12-06:Antigravity.** Setup complete (R2 X1/X1/X2 approved, 12 uploads verified); waitlist Feb 22-24 9 AM CT. [Receipt](Docs/SL29_SETUP_RECEIPT_20261206.md).
 
