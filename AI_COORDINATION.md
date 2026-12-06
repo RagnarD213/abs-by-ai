@@ -46,7 +46,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:REVIEW:2026-12-06:Codex:M2.** [R11 full 16:9 edit](http://127.0.0.1:10545/) is with Dan. The full-screen opening, both food circles, warm wood kitchen, studio photo trio and repaired chroma key were independently checked.
+**RA-25:REVIEW:2026-12-06:Codex:M2.** [R12 excerpts and 2:23 scene frames](http://127.0.0.1:10546/) are with Dan. Animate the steak-and-eggs scene after he approves the frames, then show the motion in context before the full R12 render.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
@@ -82,7 +82,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**[SL-29:REVIEW:2026-12-02:Antigravity:M2](http://127.0.0.1:9832/).** Celebrity Ozempic SFL R2 (A, B, C) delivered: vertical intro crops + Amy upward reaction test; awaiting Dan's review.
 
 **[SL-23:REVIEW:2026-12-01:Antigravity:M6](http://127.0.0.1:9820/).**
 
