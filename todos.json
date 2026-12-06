@@ -418,6 +418,13 @@
       "recurring": false,
       "addedAt": "2026-12-06",
       "addedBy": "assistant"
+    },
+    {
+      "text": "Clean kitchen",
+      "priority": "unassigned",
+      "recurring": false,
+      "addedAt": "2026-12-06",
+      "addedBy": "assistant"
     }
   ],
   "handoffs": [
