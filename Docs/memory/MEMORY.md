@@ -40,6 +40,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Claude + Codex decisions](claude-codex-major-decision-template.md): 10-28 template: two independent plans, verify disputes, compare table, merge into one handoff
 - [Blind Claude vs Codex idea picks](blind-claude-vs-codex-idea-picks.md): 11-12: both AIs' ideas go on ONE shuffled pick page, authors hidden, scorecard only when asked; next-shoot page + key location
 ## Editing
+- [Exercise B-roll: active reps only](exercise-broll-active-reps-only.md): 12-06: always use clips showing active reps (never sitting/resting in a machine unless explicitly talking about it or a very strong reason); verify dense frame strips before locking trims
 - [Proposed cuts: full transcript with strikethrough](proposed-cuts-full-transcript-strikethrough.md): 12-02: always show full word-for-word transcript with ~~strikethrough~~ on proposed spoken-line cuts across Claude, Codex and Antigravity
 - [Never produce silent videos without narration](no-silent-videos-without-narration.md): 11-30: if spoken narration/A-roll cannot be found, STOP and mark blocked; never edit a silent/music-only video unless Dan explicitly asks for one
 - [Cut-out traps](cutout-frame-and-gap-traps.md): 10-30: one-frame decode lag + closed arm gaps; audit every shot
@@ -120,6 +121,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [All American Greens Upsell 1 contest lessons](aag-upsell-1-copy-contest-lessons.md): 12-02: Opus 6, Neon 3, 2 ties; one-breath spoken cadence and signposts beat compressed sentences; direct openers, kept reference anchors, and "$97 a tub" price anchors won
 - [Copy contest blind review UI](copy-contest-blind-review-ui.md): 12-02: white text on black background, inline word-diff highlights, blind "What's Different" notes, identical/nearly identical badges, "No preference" option, zero writer labels in steps/chat
 - [All American Greens audience framing](all-american-greens-audience-framing.md): 12-02: mostly men but 5-10% female, ages 30-60; avoid "guys like us", "men our age", or male/over-40-only framing; Upsell 1 keeps GAT pricing ($177/$199/$299)
+- [All American Greens short ads pilot standard](aag-short-ads-pilot-standard.md): 12-06: Dan approved all 3 Neon High pilot short ads to record; model future short ads on 148-158 words (~57-61 s), frame-1 visual prop hook, payoff by 0:30, exact promised smoothie recipe or 30s quiz + personalized plan, voice_check < 20
 - [Model proven funnels exactly](model-proven-funnels-exactly.md): 11-08: copy what winners actually do (check transcript); no 'improvements' from general judgment
 ## More by topic (open the hub, then the entry)
 - [Workflow](hub-workflow.md): Standing process rules, many also in AGENTS.md: batch approval, downloads, handoffs, dashboard pause, task chips, planning

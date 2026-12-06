@@ -1,3 +1,11 @@
+## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
+
+Standing rule across Antigravity, Claude and Codex for every video edit (Shorts, long-form, ads, website videos, and VSLs). Dan, reviewing DS-82 Round 1: *"There's no reason to ever just use a clip of sitting in the machine unless I'm specifically talking about that. We basically always want to use clips of active reps unless there's a very strong reason to not do that."*
+
+- **Active reps from start to finish:** Every exercise B-roll clip (including intro split screens, demonstrations, and closing tempo shots) must show active, continuous reps throughout the chosen `[start, end]` window.
+- **No idle machine shots:** Never cut to Dan sitting in a machine, resting between sets, adjusting pins/handles, or pausing before/after a set unless the spoken script is specifically talking about sitting or machine setup, or there is a very strong editorial reason.
+- **Dense frame verification before locking trims:** Coarse 4 to 6 frame contact sheets over a 20 to 30 second clip miss multi-second pauses. Before locking any exercise B-roll trim window, inspect dense frame strips (0.5 to 1.0 s intervals) and confirm active rep movement across the entire selected range. Memory: `exercise-broll-active-reps-only`.
+
 ## Client direction takes precedence over the handoff
 
 For every client video edit, the client’s latest explicit direction on an editorial choice is authoritative. If a handoff, edit brief, house default or reviewer recommendation conflicts with it, apply the client’s direction to the shots it covers. Read the original message or feedback document for its wording and scope. Record the source and the decision in the revision notes so the next editor and reviewer honor it. Reopen a choice only if the client changes it or their own instructions genuinely leave it unresolved.

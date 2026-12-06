@@ -1,3 +1,7 @@
+## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
+
+Standing rule for Antigravity, Claude and Codex across all video formats. Always choose exercise B-roll showing active reps from first frame to last frame, never sitting, resting, or pausing in a machine unless Dan is specifically talking about that or there is a very strong reason. Verify trim ranges on dense frame strips before locking the cut. Full rule: `AGENTS.md` and `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `exercise-broll-active-reps-only`.
+
 ## Contest task names in the sidebar (Dan, 2026-12-03)
 
 For **contests only** (whenever a task or handoff explicitly says it is a contest of any kind: funnel design, copywriting, label design, packaging, VSL copy, etc.), immediately rename the current Antigravity conversation at the start of the task to `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS (e.g., `FUNNEL DESIGN - NEON`, `FUNNEL DESIGN - CARBON`, `LABEL DESIGN - NEON`, `VSL COPY - NEON`; or `<BRIEF DESCRIPTION> - COORDINATOR` for a separate coordinator tab) using `ConversationService/UpdateConversation` (per the `conversations` skill) on `$ANTIGRAVITY_CONVERSATION_ID`. Also include `Name this chat "<BRIEF DESCRIPTION> - <MODEL>".` in every contest handoff starter prompt. Do not use this format for regular non-contest tasks, and keep blind review outputs free of model names. Full rule: `AGENTS.md`. Memory: `contest-task-sidebar-naming`.
