@@ -10,7 +10,6 @@
     "assistant::Take out trash",
     "assistant::Take bulk trash and recycling and put them back",
     "assistant::Take in mail and amazon packages",
-    "assistant::Cook meal prep 11/29",
     "assistant::Cook salmon 11/29",
     "assistant::Car inspection"
   ],
@@ -250,7 +249,6 @@
     "assistant::Take out trash": "2026-11-26",
     "assistant::Take bulk trash and recycling and put them back": "2026-11-26",
     "assistant::Take in mail and amazon packages": "2026-11-26",
-    "assistant::Cook meal prep 11/29": "2026-11-29",
     "assistant::Cook salmon 11/29": "2026-12-01",
     "assistant::Car inspection": "2026-12-01"
   }
