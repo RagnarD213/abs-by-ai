@@ -397,6 +397,13 @@
       "recurring": false,
       "addedAt": "2026-12-06",
       "addedBy": "assistant"
+    },
+    {
+      "text": "Take trash bin to curb",
+      "priority": "unassigned",
+      "recurring": false,
+      "addedAt": "2026-12-06",
+      "addedBy": "assistant"
     }
   ],
   "handoffs": [
