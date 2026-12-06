@@ -1,11 +1,18 @@
 ---
 name: veo-subscription-first
-description: "11-08: Google AI/Flow first for video and images, paid API only after recorded failure; 11-29: Flow in Chrome allowed but paced (one tab, 8-20 s, 5-10 per run, stop on CAPTCHA)"
+description: "12-06: free Google API monthly developer credits first (veo.py google-api, hard cap, never buy credits), then paced Flow in Chrome, paid Replicate last"
 metadata:
   node_type: memory
   type: feedback
-  modified: 2026-11-08
+  modified: 2026-12-06
 ---
+
+## Free Google API monthly developer credits first, then Flow browser (Dan, 2026-12-06)
+
+Standing order for Antigravity, Claude, and Codex (after verifying `gemini-omni-1.2-flash` START+END frame video generation on `/v1beta/interactions` in 31s at ~$0.28/4s clip):
+1. **Free monthly Google API developer credits first (`veo.py google-api`):** Use Google's official `gemini-omni-1.2-flash` Interactions API (`GEMINI_API_KEY` in `~/.absbyai-secrets.env`) until the included monthly Google Developer Program free credits are consumed. Hard local cap enforced under file lock (`~/.absbyai-google-api-budget.json`, default `$35/mo` + `15%` safety cushion; adjust via `veo.py google-budget --set <N>` while leaving a buffer below the actual grant). **Never buy credits or spill onto Dan's card.**
+2. **Paced Google Flow in Chrome second (`flow`):** Automatically fall back to driving Flow in Chrome (`FLOW-RUNBOOK.md`) once `veo.py google-api` / `veo.py route` hits the monthly free-credit cap (`FREE_CREDITS_EXHAUSTED`), or for `--veo-only` shots (e.g. shirtless AI Dan).
+3. **Paid API fallback third (`veo.py api`):** Only after both free paths fail or are unavailable, and within Dan's explicit spending authorization.
 
 ## Google AI subscription first for video and images (Dan, 2026-11-08)
 

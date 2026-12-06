@@ -1,6 +1,6 @@
 Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the hub files at the bottom.
 
-- [Google subscription first](veo-subscription-first.md): 11-08 video/images on Google/Flow first, paid API only after failure; 11-29 Flow in Chrome allowed but paced: one tab, 8-20 s, 5-10 per run, stop on CAPTCHA
+- [Google subscription first](veo-subscription-first.md): 12-06 free Google API developer credits first (`veo.py google-api`, hard cap, never buy credits), then paced Flow in Chrome (one tab, 8-20 s, 5-10 per run), paid Replicate last
 ## Working with Dan
 - [Never run Gemini/Antigravity from Claude or Codex](no-google-subscription-from-third-party-apps.md): 11-29 account-ban risk: no agy, gemini CLI, gemini.sh or OAuth bridge on his subscription, no auto-launch; use Codex instead, no paid API; Dan starts Antigravity himself
 - Agency (SRM) work: 11-02: Upwork, outreach, no-calls rule and SRM email memory live in the Social Response Marketing project (`~/Projects/Claude/Projects/Social Response Marketing`)

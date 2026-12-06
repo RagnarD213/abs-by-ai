@@ -1,3 +1,12 @@
+## Video generation order: free Google API credits first, then Flow browser subscription (Dan, 2026-12-06)
+
+Standing rule for Antigravity, Claude and Codex (superseding Flow-first for video generation once Google Developer Program monthly free credits are available).
+
+1. **Free Google API monthly developer credits first (`veo.py google-api`):** Generate AI video clips (including approved START + END frame pairs, 3-10 s, 9:16 or 16:9) through Google's official `gemini-omni-1.2-flash` Interactions API (`/v1beta/interactions` using `GEMINI_API_KEY` from `~/.absbyai-secrets.env`) until the included monthly free developer credits are consumed. Zero Chrome automation, zero "unusual activity" warnings, zero account-ban risk.
+2. **Hard zero-cash guardrail (NEVER buy API credits):** `veo.py` enforces a locked local monthly free-credit cap (`~/.absbyai-google-api-budget.json`, conservative default **$35.00/mo** with a **+15% per-call safety cushion**, configurable via `veo.py google-budget --set <N>` while always keeping a safety buffer below the real monthly grant). When free monthly credits reach the local cap, `veo.py google-api` hard-refuses (`FREE_CREDITS_EXHAUSTED`) and `veo.py route` automatically switches to `flow`. Never buy credits or spill onto Dan's card.
+3. **Google Flow in Chrome second (`flow`):** Once the monthly free Google API credits are used up, or for `--veo-only` shots such as shirtless/swimwear AI Dan that Omni refuses, fall back to driving Google Flow in Chrome under the 2026-11-29 pacing rules (one tab at a time, 8-20 s varied pauses, 5-10 clips per run, stop immediately on CAPTCHA).
+4. **Paid API fallback third (`veo.py api` on Replicate):** Only after both free paths fail or are unavailable, and within Dan's explicit spending authorization. All existing START/END approval, frame/motion gates, independent reviews, and mandatory source-archive clip library filing still apply. Tooling & docs: `.claude/skills/_shared/veo/veo.py`, `.claude/skills/_shared/veo/README.md`. Memory: `veo-subscription-first`.
+
 ## Reaction covers: full-screen clip behind Dan, real video screenshot look (Dan, 2026-12-06)
 
 Standing rule for Antigravity, Claude and Codex (tightening the 2026-11-16 reaction-cover rule after SL-29 Round 1). For every reaction video (Shorts and long-form), **at least half** of the distinct cover/thumbnail options presented (round up, e.g. 4 of 8 or 3 of 5) must look like a **real screenshot straight from the video**:
