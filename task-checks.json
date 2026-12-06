@@ -11,7 +11,8 @@
     "assistant::Take bulk trash and recycling and put them back",
     "assistant::Take in mail and amazon packages",
     "assistant::Cook salmon 11/29",
-    "assistant::Car inspection"
+    "assistant::Car inspection",
+    "assistant::Clean robot & replace mop water"
   ],
   "log": {
     "health::Shower": [
@@ -251,6 +252,7 @@
     "assistant::Take bulk trash and recycling and put them back": "2026-11-26",
     "assistant::Take in mail and amazon packages": "2026-11-26",
     "assistant::Cook salmon 11/29": "2026-12-01",
-    "assistant::Car inspection": "2026-12-01"
+    "assistant::Car inspection": "2026-12-01",
+    "assistant::Clean robot & replace mop water": "2026-12-06"
   }
 }
