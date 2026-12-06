@@ -44,7 +44,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:REVIEW:2026-12-05:Codex:M2.** [R10 complete 16:9 cut](http://127.0.0.1:10544/) rendered and independently checked. The M2 edit slot is released and the 1080p cut is with Dan for review.
+**RA-25:REVIEW:2026-12-06:Codex:M2.** [R11 full 16:9 edit](http://127.0.0.1:10545/) is with Dan. The full-screen opening, both food circles, warm wood kitchen, studio photo trio and repaired chroma key were independently checked.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 

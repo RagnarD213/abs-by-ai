@@ -2,7 +2,18 @@ AD (Great Again T long ad). Task name: `GAT L22 AD R1`.
 
 # RA-25: Great Again T L22: The Scene, The Rewind, The Explanation
 
-**R10 full ad delivered for review.** Registered 2026-11-14 from the 11/13 shoot. The opening is approved and the full cut awaits Dan’s review.
+**R11 full ad ready for private review.** Registered 2026-11-14 from the 11/13 shoot. The full cut awaits Dan’s review.
+
+## December 6 R11 review
+
+[Watch the 3:04 R11 edit](http://127.0.0.1:10545/). The 1080p review copy is also in `Videos to Review/GAT L22 AD R11 - Full ad.mp4`.
+
+- **0:04.34–0:16.52** — Keep the kitchen full screen through the walk-in, rewind and breakfast explanation. The full-screen food close-up highlights both the egg whites and the shake with larger red outlines.
+- **0:23.96–0:27.69** — Use the approved studio trio from RA-21, with the clearer view of Dan’s abs and the existing “Real Photos of Me” label.
+- **0:54** — The photo-based warm wood kitchen replaces the flat slate background. The head and glasses were re-keyed from the original C1912 camera frames using the approved house method and checked against RA-20 and the old shot.
+- At **2:21.54**, extend the later after card for 13 frames so it cuts straight to the moving egg pan. The before and after groups retain 4.44 seconds of live presenter picture between them.
+
+The M2 rendered the 5,506-frame edit. Audio packets, decoded audio and the first 130 picture frames match R10. The review scan found all 14 graphics, no unexplained picture jumps and no black frames. All 80 independent picture checks and 15 deliberate holds were accounted for. The inherited first “Whoa” caption remains about a quarter-second ahead of speech. Reports and source records are in `r11/qa` on the M2. Final review SHA-256 `fd2da6d90c16a806d2bb0487385662bc866ce7a3b64d0005f1c379e3ca761cee`.
 
 ## December 5 full-cut review
 
