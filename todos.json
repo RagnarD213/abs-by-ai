@@ -390,6 +390,13 @@
       "recurring": false,
       "addedAt": "2026-12-01",
       "addedBy": "assistant"
+    },
+    {
+      "text": "Take trash out",
+      "priority": "unassigned",
+      "recurring": false,
+      "addedAt": "2026-12-06",
+      "addedBy": "assistant"
     }
   ],
   "handoffs": [
