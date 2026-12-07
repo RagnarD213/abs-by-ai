@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-06T12:31:36.262Z",
-  "day": "2026-12-05",
+  "generatedAt": "2026-12-07T12:32:11.093Z",
+  "day": "2026-12-06",
   "window": {
-    "from": "2026-11-28",
-    "to": "2026-12-05",
+    "from": "2026-11-29",
+    "to": "2026-12-06",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 59.98,
-    "spend7dMean": 77.05,
-    "deltaPct": -0.22,
+    "spendYesterday": 59.12,
+    "spend7dMean": 73,
+    "deltaPct": -0.19,
     "platformsLive": [
       "meta",
       "google"
@@ -46,16 +46,6 @@
       "headline": "Ad \"IMAGE | Never start your day with carbs | TEST::18175444426443388\" is with issues",
       "detail": "It is not delivering until this is resolved.",
       "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525"
-    },
-    {
-      "severity": "high",
-      "platform": "google",
-      "scope": "campaign",
-      "kind": "spend_stopped",
-      "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
-      "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT stopped spending",
-      "detail": "$0.16 yesterday against a 7-day average of $5.55/day — status reads ENABLED.",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
     }
   ],
   "winners": [],
@@ -129,26 +119,26 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 59.98,
-      "spend7dMean": 77.05,
-      "deltaPct": -0.22,
+      "spend": 59.12,
+      "spend7dMean": 73,
+      "deltaPct": -0.19,
       "yesterday": {
-        "from": "2026-12-05",
-        "to": "2026-12-05",
-        "spend": 59.98,
-        "clicks": 186,
-        "conversions": 140,
-        "estSubscribers": 71.43,
-        "estCostPerSubscriber": 0.84
+        "from": "2026-12-06",
+        "to": "2026-12-06",
+        "spend": 59.13,
+        "clicks": 318,
+        "conversions": 286,
+        "estSubscribers": 145.92,
+        "estCostPerSubscriber": 0.41
       },
       "last7d": {
-        "from": "2026-11-29",
-        "to": "2026-12-05",
-        "spend": 511.04,
-        "clicks": 2089,
-        "conversions": 1564,
-        "estSubscribers": 797.96,
-        "estCostPerSubscriber": 0.64
+        "from": "2026-11-30",
+        "to": "2026-12-06",
+        "spend": 489.61,
+        "clicks": 2077,
+        "conversions": 1580,
+        "estSubscribers": 806.12,
+        "estCostPerSubscriber": 0.61
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
@@ -159,39 +149,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 26.71,
-          "results": 56,
-          "impressions": 1749,
-          "clicks": 72,
-          "costPerResult": 0.48,
+          "spend": 29.97,
+          "results": 53,
+          "impressions": 3252,
+          "clicks": 52,
+          "costPerResult": 0.57,
           "baseline": {
             "days": 7,
-            "meanSpend": 28.59,
-            "totalSpend": 200.1,
-            "clicks": 422,
-            "results": 345,
-            "costPerResult": 0.58
+            "meanSpend": 27.99,
+            "totalSpend": 195.9,
+            "clicks": 428,
+            "results": 343,
+            "costPerResult": 0.57
           },
           "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 26.71,
-            "clicks": 72,
-            "conversions": 56,
-            "estSubscribers": 28.57,
-            "estCostPerSubscriber": 0.94
+            "from": "2026-12-06",
+            "to": "2026-12-06",
+            "spend": 29.97,
+            "clicks": 52,
+            "conversions": 53,
+            "estSubscribers": 27.04,
+            "estCostPerSubscriber": 1.11
           },
           "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 195.91,
-            "clicks": 429,
-            "conversions": 343,
-            "estSubscribers": 175,
-            "estCostPerSubscriber": 1.12
+            "from": "2026-11-30",
+            "to": "2026-12-06",
+            "spend": 194.68,
+            "clicks": 428,
+            "conversions": 353,
+            "estSubscribers": 180.1,
+            "estCostPerSubscriber": 1.08
           },
-          "estSubscribers": 175,
-          "estCostPerSubscriber": 1.12,
+          "estSubscribers": 180.1,
+          "estCostPerSubscriber": 1.08,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -200,162 +190,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 21.67,
-          "results": 74,
-          "impressions": 13704,
-          "clicks": 84,
-          "costPerResult": 0.29,
+          "spend": 11.69,
+          "results": 32,
+          "impressions": 6916,
+          "clicks": 33,
+          "costPerResult": 0.37,
           "baseline": {
             "days": 7,
-            "meanSpend": 30.23,
-            "totalSpend": 211.58,
-            "clicks": 558,
-            "results": 439,
-            "costPerResult": 0.48
-          },
-          "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 21.67,
-            "clicks": 84,
-            "conversions": 74,
-            "estSubscribers": 37.76,
-            "estCostPerSubscriber": 0.57
-          },
-          "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 199.98,
+            "meanSpend": 28.57,
+            "totalSpend": 199.98,
             "clicks": 559,
-            "conversions": 458,
-            "estSubscribers": 233.67,
-            "estCostPerSubscriber": 0.86
-          },
-          "estSubscribers": 233.67,
-          "estCostPerSubscriber": 0.86,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
-        {
-          "id": "24316408288",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
-          "spend": 5.05,
-          "results": 2,
-          "impressions": 402,
-          "clicks": 7,
-          "costPerResult": 2.53,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 4.94,
-            "totalSpend": 34.55,
-            "clicks": 48,
-            "results": 9,
-            "costPerResult": 3.84
+            "results": 458,
+            "costPerResult": 0.44
           },
           "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 5.05,
-            "clicks": 7,
-            "conversions": 2,
-            "estSubscribers": 1.02,
-            "estCostPerSubscriber": 4.95
-          },
-          "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 33.95,
-            "clicks": 43,
-            "conversions": 10,
-            "estSubscribers": 5.1,
-            "estCostPerSubscriber": 6.65
-          },
-          "estSubscribers": 5.1,
-          "estCostPerSubscriber": 6.65,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
-        {
-          "id": "24437265255",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
-          "spend": 5,
-          "results": 4,
-          "impressions": 227,
-          "clicks": 7,
-          "costPerResult": 1.25,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 5.84,
-            "totalSpend": 40.85,
-            "clicks": 34,
-            "results": 15,
-            "costPerResult": 2.72
-          },
-          "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 5,
-            "clicks": 7,
-            "conversions": 4,
-            "estSubscribers": 2.04,
-            "estCostPerSubscriber": 2.45
-          },
-          "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 40.41,
+            "from": "2026-12-06",
+            "to": "2026-12-06",
+            "spend": 11.69,
             "clicks": 33,
-            "conversions": 15,
-            "estSubscribers": 7.65,
-            "estCostPerSubscriber": 5.28
-          },
-          "estSubscribers": 7.65,
-          "estCostPerSubscriber": 5.28,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
-        {
-          "id": "24305381214",
-          "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
-          "spend": 1.39,
-          "results": 0,
-          "impressions": 99,
-          "clicks": 0,
-          "costPerResult": null,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 1.9,
-            "totalSpend": 13.28,
-            "clicks": 5,
-            "results": 0,
-            "costPerResult": null
-          },
-          "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 1.39,
-            "clicks": 0,
-            "conversions": 0,
-            "estSubscribers": 0,
-            "estCostPerSubscriber": null
+            "conversions": 32,
+            "estSubscribers": 16.33,
+            "estCostPerSubscriber": 0.72
           },
           "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 11.77,
-            "clicks": 4,
-            "conversions": 0,
-            "estSubscribers": 0,
-            "estCostPerSubscriber": null
+            "from": "2026-11-30",
+            "to": "2026-12-06",
+            "spend": 182.8,
+            "clicks": 532,
+            "conversions": 447,
+            "estSubscribers": 228.06,
+            "estCostPerSubscriber": 0.8
           },
-          "estSubscribers": 0,
-          "estCostPerSubscriber": null,
+          "estSubscribers": 228.06,
+          "estCostPerSubscriber": 0.8,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -364,39 +231,162 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 0.16,
-          "results": 4,
-          "impressions": 161,
-          "clicks": 16,
-          "costPerResult": 0.04,
+          "spend": 9.25,
+          "results": 200,
+          "impressions": 27189,
+          "clicks": 224,
+          "costPerResult": 0.05,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.55,
-            "totalSpend": 38.86,
-            "clicks": 1197,
-            "results": 912,
+            "meanSpend": 4.14,
+            "totalSpend": 29.01,
+            "clicks": 1020,
+            "results": 738,
             "costPerResult": 0.04
           },
           "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 0.16,
-            "clicks": 16,
-            "conversions": 4,
-            "estSubscribers": 2.04,
-            "estCostPerSubscriber": 0.08
+            "from": "2026-12-06",
+            "to": "2026-12-06",
+            "spend": 9.25,
+            "clicks": 224,
+            "conversions": 200,
+            "estSubscribers": 102.04,
+            "estCostPerSubscriber": 0.09
           },
           "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 29.01,
-            "clicks": 1021,
-            "conversions": 738,
-            "estSubscribers": 376.53,
-            "estCostPerSubscriber": 0.08
+            "from": "2026-11-30",
+            "to": "2026-12-06",
+            "spend": 28.31,
+            "clicks": 1036,
+            "conversions": 756,
+            "estSubscribers": 385.71,
+            "estCostPerSubscriber": 0.07
           },
-          "estSubscribers": 376.53,
-          "estCostPerSubscriber": 0.08,
+          "estSubscribers": 385.71,
+          "estCostPerSubscriber": 0.07,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24437265255",
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
+          "spend": 4.72,
+          "results": 1,
+          "impressions": 154,
+          "clicks": 4,
+          "costPerResult": 4.72,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 5.77,
+            "totalSpend": 40.41,
+            "clicks": 33,
+            "results": 15,
+            "costPerResult": 2.69
+          },
+          "yesterday": {
+            "from": "2026-12-06",
+            "to": "2026-12-06",
+            "spend": 4.72,
+            "clicks": 4,
+            "conversions": 1,
+            "estSubscribers": 0.51,
+            "estCostPerSubscriber": null
+          },
+          "last7d": {
+            "from": "2026-11-30",
+            "to": "2026-12-06",
+            "spend": 41.08,
+            "clicks": 35,
+            "conversions": 15,
+            "estSubscribers": 7.65,
+            "estCostPerSubscriber": 5.37
+          },
+          "estSubscribers": 7.65,
+          "estCostPerSubscriber": 5.37,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24316408288",
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
+          "spend": 2.69,
+          "results": 0,
+          "impressions": 219,
+          "clicks": 4,
+          "costPerResult": null,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 4.85,
+            "totalSpend": 33.95,
+            "clicks": 43,
+            "results": 10,
+            "costPerResult": 3.4
+          },
+          "yesterday": {
+            "from": "2026-12-06",
+            "to": "2026-12-06",
+            "spend": 2.69,
+            "clicks": 4,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
+          },
+          "last7d": {
+            "from": "2026-11-30",
+            "to": "2026-12-06",
+            "spend": 31.54,
+            "clicks": 41,
+            "conversions": 9,
+            "estSubscribers": 4.59,
+            "estCostPerSubscriber": 6.87
+          },
+          "estSubscribers": 4.59,
+          "estCostPerSubscriber": 6.87,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24305381214",
+          "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
+          "spend": 0.8,
+          "results": 0,
+          "impressions": 103,
+          "clicks": 1,
+          "costPerResult": null,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 1.68,
+            "totalSpend": 11.77,
+            "clicks": 4,
+            "results": 0,
+            "costPerResult": null
+          },
+          "yesterday": {
+            "from": "2026-12-06",
+            "to": "2026-12-06",
+            "spend": 0.8,
+            "clicks": 1,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
+          },
+          "last7d": {
+            "from": "2026-11-30",
+            "to": "2026-12-06",
+            "spend": 11.21,
+            "clicks": 5,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
+          },
+          "estSubscribers": 0,
+          "estCostPerSubscriber": null,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -419,8 +409,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
+            "from": "2026-12-06",
+            "to": "2026-12-06",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -428,8 +418,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
+            "from": "2026-11-30",
+            "to": "2026-12-06",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -441,25 +431,14 @@
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         }
       ],
-      "anomalies": [
-        {
-          "severity": "high",
-          "platform": "google",
-          "scope": "campaign",
-          "kind": "spend_stopped",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
-          "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT stopped spending",
-          "detail": "$0.16 yesterday against a 7-day average of $5.55/day — status reads ENABLED.",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
-        }
-      ],
+      "anomalies": [],
       "winners": []
     }
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-12-06T12:19:24.430Z",
-    "ageHours": 0.2,
+    "lastRunAt": "2026-12-07T12:17:11.425Z",
+    "ageHours": 0.25,
     "stale": false,
     "dryRun": true,
     "enabled": false,
@@ -2144,10 +2123,6 @@
         "visitsField": "instagram_profile_visits",
         "followerDays": [
           {
-            "day": "2026-11-22",
-            "follows": 1
-          },
-          {
             "day": "2026-11-23",
             "follows": 1
           },
@@ -2193,16 +2168,20 @@
           },
           {
             "day": "2026-12-04",
-            "follows": 0
+            "follows": 1
           },
           {
             "day": "2026-12-05",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-06",
             "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-12-04",
+        "settledThrough": "2026-12-05",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2223,8 +2202,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-11-28",
-          "until": "2026-12-04"
+          "since": "2026-11-29",
+          "until": "2026-12-05"
         },
         "follows": 0,
         "activeAds": [
@@ -2561,7 +2540,7 @@
           "permalink": "https://www.instagram.com/reel/DglhGIGhVqh/"
         }
       ],
-      "generatedAt": "2026-12-06T12:19:13.330Z",
+      "generatedAt": "2026-12-07T12:17:00.296Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2570,7 +2549,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1674.53,
+    "ageHours": 1698.54,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -2734,409 +2713,206 @@
     "events24h": {
       "created": [
         {
-          "at": "2026-12-05T15:01:56.189Z",
+          "at": "2026-12-06T15:13:39.329Z",
           "campaign": "tier2",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833901403655",
+          "videoId": "qvNGMIko6qQ",
+          "adId": "833829802989",
           "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · tier2 · 2026-12-05",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · tier2 · 2026-12-06",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
+            "Ab Training At 40 vs 25",
+            "What Changes For Men Over 40",
+            "Why I Dropped Deadlifts At 40",
+            "5 Workout Changes I Made At 40",
+            "Shorter Workouts, More Often"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
-          ],
-          "templateAdId": "833725948030",
-          "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
-          ]
-        },
-        {
-          "at": "2026-12-05T15:01:57.516Z",
-          "campaign": "tier1",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833901354383",
-          "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · tier1 · 2026-12-05",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
-          ],
-          "templateAdId": "833670188103",
-          "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
-          ]
-        },
-        {
-          "at": "2026-12-05T15:01:58.789Z",
-          "campaign": "us",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833901410537",
-          "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · us · 2026-12-05",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
-          ],
-          "templateAdId": "833805221933",
-          "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
-          ]
-        },
-        {
-          "at": "2026-12-05T15:02:00.190Z",
-          "campaign": "rmktg-site",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833766808761",
-          "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · rmktg-site · 2026-12-05",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
-          ],
-          "templateAdId": "833670188601",
-          "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
-          ]
-        },
-        {
-          "at": "2026-12-05T15:02:01.534Z",
-          "campaign": "rmktg-yt",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833766853671",
-          "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · rmktg-yt · 2026-12-05",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
-          ],
-          "templateAdId": "833725954009",
-          "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
-          ]
-        },
-        {
-          "at": "2026-12-05T15:02:02.746Z",
-          "campaign": "us-rmktg-site",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833766808773",
-          "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · us-rmktg-site · 2026-12-05",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
-          ],
-          "templateAdId": "833725948300",
-          "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
-          ]
-        },
-        {
-          "at": "2026-12-05T15:02:04.264Z",
-          "campaign": "us-rmktg-yt",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833822304124",
-          "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · us-rmktg-yt · 2026-12-05",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
-          ],
-          "templateAdId": "833805233975",
-          "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
-          ]
-        },
-        {
-          "at": "2026-12-06T00:04:39.187Z",
-          "campaign": "tier2",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833790378663",
-          "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · tier2 · 2026-12-06",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
+            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
+            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
           ],
           "templateAdId": "833901403655",
           "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
+            "Here's what is different about training at 40 compared to 25, and what I changed.",
+            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
+            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
           ]
         },
         {
-          "at": "2026-12-06T00:04:40.489Z",
+          "at": "2026-12-06T15:13:40.960Z",
           "campaign": "tier1",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833924374952",
+          "videoId": "qvNGMIko6qQ",
+          "adId": "833829814221",
           "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · tier1 · 2026-12-06",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · tier1 · 2026-12-06",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
+            "Ab Training At 40 vs 25",
+            "What Changes For Men Over 40",
+            "Why I Dropped Deadlifts At 40",
+            "5 Workout Changes I Made At 40",
+            "Shorter Workouts, More Often"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
+            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
+            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
           ],
-          "templateAdId": "833901354383",
+          "templateAdId": "833924374952",
           "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
+            "Here's what is different about training at 40 compared to 25, and what I changed.",
+            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
+            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
           ]
         },
         {
-          "at": "2026-12-06T00:04:41.909Z",
+          "at": "2026-12-06T15:13:42.506Z",
           "campaign": "us",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833790384672",
+          "videoId": "qvNGMIko6qQ",
+          "adId": "833829798159",
           "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · us · 2026-12-06",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · us · 2026-12-06",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
+            "Ab Training At 40 vs 25",
+            "What Changes For Men Over 40",
+            "Why I Dropped Deadlifts At 40",
+            "5 Workout Changes I Made At 40",
+            "Shorter Workouts, More Often"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
+            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
+            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
           ],
           "templateAdId": "833901410537",
           "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
+            "Here's what is different about training at 40 compared to 25, and what I changed.",
+            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
+            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
           ]
         },
         {
-          "at": "2026-12-06T00:04:43.353Z",
+          "at": "2026-12-06T15:13:43.934Z",
           "campaign": "rmktg-site",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833924379539",
+          "videoId": "qvNGMIko6qQ",
+          "adId": "833884768456",
           "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · rmktg-site · 2026-12-06",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · rmktg-site · 2026-12-06",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
+            "Ab Training At 40 vs 25",
+            "What Changes For Men Over 40",
+            "Why I Dropped Deadlifts At 40",
+            "5 Workout Changes I Made At 40",
+            "Shorter Workouts, More Often"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
+            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
+            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
           ],
-          "templateAdId": "833766808761",
+          "templateAdId": "833924379539",
           "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
+            "Here's what is different about training at 40 compared to 25, and what I changed.",
+            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
+            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
           ]
         },
         {
-          "at": "2026-12-06T00:04:45.008Z",
+          "at": "2026-12-06T15:13:45.291Z",
           "campaign": "rmktg-yt",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833845126921",
+          "videoId": "qvNGMIko6qQ",
+          "adId": "833829798177",
           "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · rmktg-yt · 2026-12-06",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · rmktg-yt · 2026-12-06",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
+            "Ab Training At 40 vs 25",
+            "What Changes For Men Over 40",
+            "Why I Dropped Deadlifts At 40",
+            "5 Workout Changes I Made At 40",
+            "Shorter Workouts, More Often"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
+            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
+            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
           ],
-          "templateAdId": "833766853671",
+          "templateAdId": "833845126921",
           "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
+            "Here's what is different about training at 40 compared to 25, and what I changed.",
+            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
+            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
           ]
         },
         {
-          "at": "2026-12-06T00:04:46.779Z",
+          "at": "2026-12-06T15:13:46.647Z",
           "campaign": "us-rmktg-site",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833924293592",
+          "videoId": "qvNGMIko6qQ",
+          "adId": "833884792549",
           "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · us-rmktg-site · 2026-12-06",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · us-rmktg-site · 2026-12-06",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
+            "Ab Training At 40 vs 25",
+            "What Changes For Men Over 40",
+            "Why I Dropped Deadlifts At 40",
+            "5 Workout Changes I Made At 40",
+            "Shorter Workouts, More Often"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
+            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
+            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
           ],
-          "templateAdId": "833766808773",
+          "templateAdId": "833924293592",
           "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
+            "Here's what is different about training at 40 compared to 25, and what I changed.",
+            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
+            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
           ]
         },
         {
-          "at": "2026-12-06T00:04:48.182Z",
+          "at": "2026-12-06T15:13:48.175Z",
           "campaign": "us-rmktg-yt",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833924293601",
+          "videoId": "qvNGMIko6qQ",
+          "adId": "833884792792",
           "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · us-rmktg-yt · 2026-12-06",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · us-rmktg-yt · 2026-12-06",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
+            "Ab Training At 40 vs 25",
+            "What Changes For Men Over 40",
+            "Why I Dropped Deadlifts At 40",
+            "5 Workout Changes I Made At 40",
+            "Shorter Workouts, More Often"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
+            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
+            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
+            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
           ],
-          "templateAdId": "833822304124",
+          "templateAdId": "833924293601",
           "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
+            "Here's what is different about training at 40 compared to 25, and what I changed.",
+            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
+            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
           ]
         }
       ],

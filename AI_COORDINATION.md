@@ -117,7 +117,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**DS-109:SETUP:DONE:2026-11-16:Codex.** Four schedules verified Jan14,2027 at 6PM Central: YT7055960 FB7055957 IG7055958 TT7055959. Revised B approved. Receipt Docs/DS109_SETUP_RECEIPT_20261116.md. No owner action or edit slot; public release pending.
 
 **DS-30:SETUP-WAITLIST:2026-11-16:Codex01a1e611.** Make Time for Fitness with a Self-Driving Car: covers approved, setup complete, shared waitlist January23,2027 at6PM Central. No live schedule or Dan action. Docs/DS30_SETUP_RECEIPT_20261116.md.
 
@@ -332,10 +331,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **Ad 6 remarketing 2026-10-04:** Awaiting Dan: copy to enabled campaign 24305381214?
 
-**RO-19:QUEUED:2026-11-15:Claude.** Dec4.
-
-
-**RO-07:QUEUED:2026-11-15:Claude.** Dec2.
 
 **SL-07 HOLD 2026-10-18, Claude.** Covers picked, media and configs ready; Blotato full, five shorts on the waitlist for Dec 21-29. Next: the daily top-up routine queues them as slots free. `Docs/SL07_SETUP_RECEIPT_20261018.md`
 
