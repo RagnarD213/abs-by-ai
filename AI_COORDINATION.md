@@ -33,9 +33,9 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**[DS-83:SETUP:2026-12-06:Gemini:M6](http://127.0.0.1:10988/).**
+**DS-83:HOLD:2026-12-07:Gemini.** Setup complete (R2-X3 approved, 4 uploads verified); waitlist Sat Feb 27 9 AM CT. [Receipt](Docs/DS83_SETUP_RECEIPT_20261207.md).
 
-**[DS-82:SETUP:2026-12-06:Gemini:M6](http://127.0.0.1:10989/).**
+**[DS-82:SETUP:2026-12-06:Gemini:M6](http://127.0.0.1:10993/).**
 
 **DS-81:SETUP:2026-12-06:Gemini:M6.** http://127.0.0.1:10987/
 
