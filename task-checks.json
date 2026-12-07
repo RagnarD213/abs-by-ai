@@ -16,7 +16,8 @@
     "assistant::Take trash out",
     "assistant::Take trash bin to curb",
     "assistant::Clean kitchen",
-    "assistant::Meal prep 12/6th"
+    "assistant::Meal prep 12/6th",
+    "assistant::Clean up junk room"
   ],
   "log": {
     "health::Shower": [
@@ -261,6 +262,7 @@
     "assistant::Take trash out": "2026-12-06",
     "assistant::Take trash bin to curb": "2026-12-06",
     "assistant::Clean kitchen": "2026-12-06",
-    "assistant::Meal prep 12/6th": "2026-12-06"
+    "assistant::Meal prep 12/6th": "2026-12-06",
+    "assistant::Clean up junk room": "2026-12-06"
   }
 }
