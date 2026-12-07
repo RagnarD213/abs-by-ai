@@ -58,3 +58,13 @@ One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later 
 
 **Codex: GPT-6.1 Sol, high effort.**
 > AD (Great Again T short ad). Name this chat "GAT S05 AD R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-32-great-again-t-s05-3-swaps-10-seconds.md`: cut "Great Again T S05: 3 Swaps, 10 Seconds" from the 11/13 green-screen shoot, rolls C1906. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.
+
+---
+
+## Round 3 review · December 7, 2026
+
+[Round 3 review](http://127.0.0.1:10444/) · Watch **0:53.720–0:58.725**.
+
+The M2 replaced the provisional quiz artwork with the first two real mobile quiz screens. The crop shows both questions and all answer options and leaves the count, progress bar and quiz-length hint outside the frame. The existing headline, five-second end-card timing and question transition cues are preserved. The full voice, caption file and first 1,610 decoded picture frames match Round 2.
+
+The private review copy was checked against Round 2 and verified on Dan’s Mac with silent playback. Players start paused and ready for sound. Awaiting Dan’s review.
