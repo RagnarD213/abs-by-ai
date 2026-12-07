@@ -152,7 +152,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**FlowMusic:CREATOR-REPLIED:2026-12-06:Claude.** Mind Over Chaos ("Do It Tired") answered ~11-22: open to $200 license, wants Dan's contact, channel and usage, or email to the About-page business address. Street Delight silent. Next: Dan decides the reply. `Docs/FLOW_MUSIC_BRIEF_20261107.md`.
+**FlowMusic:EMAILED:2026-12-07:Claude.** Mind Over Chaos ("Do It Tired") open to $200 license; Dan said send his address, so the offer went to their business email 12-07 (contact dan@sixpackabs.com). Street Delight silent. Next: await reply; send agreement if yes. `Docs/FLOW_MUSIC_BRIEF_20261107.md`.
 
 
 
