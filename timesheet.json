@@ -1,5 +1,7 @@
 {
-  "active": null,
+  "active": {
+    "startedAt": "2026-12-07T15:49:44.142Z"
+  },
   "entries": [
     {
       "start": "2026-12-01T21:54:07.746Z",
