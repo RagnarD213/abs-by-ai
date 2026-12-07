@@ -432,6 +432,13 @@
       "recurring": false,
       "addedAt": "2026-12-06",
       "addedBy": "assistant"
+    },
+    {
+      "text": "Empty dishwasher",
+      "priority": "unassigned",
+      "recurring": false,
+      "addedAt": "2026-12-07",
+      "addedBy": "assistant"
     }
   ],
   "handoffs": [
