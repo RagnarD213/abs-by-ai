@@ -33,11 +33,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**[DS-83:REVIEW:2026-12-06:Gemini:M6](http://127.0.0.1:9887/).**
+**[DS-83:SETUP:2026-12-06:Gemini:M6](http://127.0.0.1:10988/).**
 
-**[DS-82:REVIEW:2026-12-06:Gemini:M2](http://127.0.0.1:10985/).**
+**[DS-82:SETUP:2026-12-06:Gemini:M6](http://127.0.0.1:10989/).**
 
-**DS-81:REVIEW:2026-12-06:Gemini:M2.** R2 ready: http://127.0.0.1:10984/
+**DS-81:SETUP:2026-12-06:Gemini:M6.** http://127.0.0.1:10987/
 
 **SL-29:HOLD:2026-12-06:Antigravity.** Setup complete (R2 X1/X1/X2 approved, 12 uploads verified); waitlist Feb 22-24 9 AM CT. [Receipt](Docs/SL29_SETUP_RECEIPT_20261206.md).
 
@@ -91,9 +91,9 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**[SL-23:REVIEW:2026-12-01:Antigravity:M6](http://127.0.0.1:9820/).**
+**[SL-23:REVIEW:2026-12-06:Antigravity:M6](http://127.0.0.1:9825/).**
 
-**[DS-45:REVIEW:2026-12-01:Antigravity:M2](http://127.0.0.1:9987/).** R1 scripted (54.9 s) + off-the-cuff (73.4 s) delivered, SHIP-verified; pick pending.
+**[DS-45:REVIEW:2026-12-06:Antigravity:M2](http://127.0.0.1:19457/).** R2 off-the-cuff (59.1 s, Cut A+B removed, 1.12x reply, dramatic C1625 B3) SHIP-verified; review ready.
 
 **[RA-30:SETUP:2026-12-02:Codex:M6](https://youtu.be/vyCCjwZgyB4).** Exact cut unlisted in HD with the revised X2 thumbnail verified. Google Ads draft awaits a Great Again T campaign.
 
@@ -102,9 +102,9 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**SL-36:QUEUED:2026-12-02:Antigravity.** S1 Feb2 (X7), S2 Feb4 (X3), S3 Feb9 (R2 X6: 7875265/7919214/7919219/7919222) 9AM CT all verified (189/200; Edit Queue uploaded). `Docs/SL36_SETUP_RECEIPT_20261130.md`.
+**SL-36:QUEUED:2026-12-02:Antigravity.** S1-S3 Feb2/4/9 9AM CT verified; Edit Queue uploaded. [Receipt](Docs/SL36_SETUP_RECEIPT_20261130.md).
 
-**DS-50/106/51:SETUP:2026-12-02:Antigravity.** DS-51/DS-50 queued. DS-106 cut/audio/X7 approved; bg previews: http://127.0.0.1:9989/. `Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md`.
+**[DS-106:REVIEW:2026-12-06:Antigravity](http://127.0.0.1:9990/).** R3 Option-I ready (X7 saved; DS-50/51 queued). [Receipt](Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md).
 
 **DS-32:HOLD:2026-11-30:Codex.** AI Job R2 as-is with X1. Shared waitlist Feb 6, 9 AM CT. Next: existing release routine. `Docs/DS32_SETUP_RECEIPT_20261130.md`.
 
