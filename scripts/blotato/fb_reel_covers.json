@@ -1929,5 +1929,23 @@
     "w": 1080,
     "h": 1920,
     "approval": "Dan approved R2 X2 on 2026-12-06"
+  },
+  {
+    "job": "SL-22-2",
+    "when": "2027-02-25T15:00:00.000Z",
+    "match": "Training around bodybuilders and fitness models completely changes your mentality in the gym.",
+    "cover": "scripts/blotato/fb_covers/sl22-s2-X2-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2-X2 on 2026-12-06"
+  },
+  {
+    "job": "SL-22-3",
+    "when": "2027-02-26T15:00:00.000Z",
+    "match": "I hear people say they can't afford healthy food all the time, and it is the exact wrong way to think.",
+    "cover": "scripts/blotato/fb_covers/sl22-s3-X3-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2-X3 on 2026-12-06"
   }
 ]
