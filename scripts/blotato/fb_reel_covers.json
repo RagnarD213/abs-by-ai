@@ -1956,5 +1956,14 @@
     "w": 1080,
     "h": 1920,
     "approval": "Dan approved R2-X3 on 2026-12-07"
+  },
+  {
+    "job": "DS-81",
+    "when": "2027-03-01T15:00:00.000Z",
+    "match": "Leg raises are a great ab exercise, but most guys are doing them wrong.",
+    "cover": "scripts/blotato/fb_covers/ds81-R2X3-V2-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2-X3-V2 on 2026-12-08"
   }
 ]
