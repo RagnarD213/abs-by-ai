@@ -158,3 +158,4 @@ Once YouTube shows no filter problem with the reply, an email to the About-page 
 
 ## 2026-12-07: email sent to Mind Over Chaos
 Business address found in the public channel description: mindvschaos@gmail.com (no CAPTCHA). Dan said "Send him dan@sixpackabs.com", so Claude emailed the $200 offer for "Do It Tired" with dan@sixpackabs.com as the contact (Gmail thread 1a251b78f454ea16, sent from danroseconsulting@gmail.com). No YouTube comment posted (addresses in comments get removed). Next: wait for his reply; if he agrees, send the short written license agreement.
+Also 12-07: Dan approved a short YouTube reply on TJ6WUGry-tc under his comment: "Thanks again! I just emailed you at the business address on your About page with the license offer and my contact details. Please get back to me there when you can." Posted and visible (no email address in it).

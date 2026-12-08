@@ -35,9 +35,9 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **DS-83:HOLD:2026-12-07:Gemini.** Setup complete (R2-X3 approved, 4 uploads verified); waitlist Sat Feb 27 9 AM CT. [Receipt](Docs/DS83_SETUP_RECEIPT_20261207.md).
 
-**[DS-82:SETUP:2026-12-06:Gemini:M6](http://127.0.0.1:10993/).**
+**[DS-82:SETUP:2026-12-06:Gemini:M6](http://127.0.0.1:10995/).**
 
-**DS-81:SETUP:2026-12-06:Gemini:M6.** http://127.0.0.1:10987/
+**DS-81:SETUP:2026-12-07:Gemini:M6.** http://127.0.0.1:10994/
 
 **SL-29:HOLD:2026-12-06:Antigravity.** Setup complete (R2 X1/X1/X2 approved, 12 uploads verified); waitlist Feb 22-24 9 AM CT. [Receipt](Docs/SL29_SETUP_RECEIPT_20261206.md).
 
@@ -49,8 +49,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-27:REVIEW:2026-12-05:Codex:M2.** [First minute and filmed close](http://127.0.0.1:10885/).
 
-**RA-35:WAITING:2026-12-05:Codex:M6.** [R2 approved pending quiz design](http://127.0.0.1:10840/).
-
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
@@ -58,7 +56,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
-**RA-32:REVIEW:2026-12-03:Codex.**
+**RA-32:REVIEW:2026-12-07:Codex:M2.** [R3 quiz ending](http://127.0.0.1:10444/). Watch 0:53.720–0:58.725.
 
 
 
