@@ -33,7 +33,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**Joint Vigor F6 full draft:REVIEW:2026-12-07:Claude:M6.** [Private page](http://127.0.0.1:10997/), not sent to Eric. Next: Dan's decisions, then Eric's picks swap only switched samples. `/Volumes/SSK SSD/_edit_work/SRM-JV-R5/r27/v72-feedback6/STATUS-R27.md`.
+**Joint Vigor F6 full draft:REVIEW:2026-12-07:Claude:M6.** [Private page](http://127.0.0.1:10997/), unsent. Next: Dan's decisions; Eric's picks swap switched samples. `/Volumes/SSK SSD/_edit_work/SRM-JV-R5/r27/v72-feedback6/STATUS-R27.md`.
 
 **DS-83:HOLD:2026-12-07:Gemini.** Setup complete (R2-X3 approved, 4 uploads verified); waitlist Sat Feb 27 9 AM CT. [Receipt](Docs/DS83_SETUP_RECEIPT_20261207.md).
 
