@@ -1965,5 +1965,14 @@
     "w": 1080,
     "h": 1920,
     "approval": "Dan approved R2-X3-V2 on 2026-12-08"
+  },
+  {
+    "job": "DS-82",
+    "when": "2027-03-02T15:00:00.000Z",
+    "match": "Stop doing squats and deadlifts. These are the only 3 leg exercises I do every week to build thick legs without the risk of injury.",
+    "cover": "scripts/blotato/fb_covers/ds82-R3A-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R3-A on 2026-12-08"
   }
 ]
