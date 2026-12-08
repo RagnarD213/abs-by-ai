@@ -37,7 +37,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **DS-83:HOLD:2026-12-07:Gemini.** Setup complete (R2-X3 approved, 4 uploads verified); waitlist Sat Feb 27 9 AM CT. [Receipt](Docs/DS83_SETUP_RECEIPT_20261207.md).
 
-**DS-82:HOLD:2026-12-08:Gemini.** Setup complete (R3-A approved, 4 uploads verified); waitlist Tue Mar 2 9 AM CT. [Receipt](Docs/DS82_SETUP_RECEIPT_20261208.md).
+**DS-82:HOLD:2026-12-08:Gemini.** [Receipt](Docs/DS82_SETUP_RECEIPT_20261208.md)
 
 **DS-81:HOLD:2026-12-08:Gemini.** Docs/DS81_SETUP_RECEIPT_20261208.md
 
