@@ -33,7 +33,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**Joint Vigor R30:REVIEW:2026-12-08:Claude:M6.** [Draft](http://127.0.0.1:10997/); all picks and outfits built, checks pass. Next: Dan reviews; then SRM page, deliver gate, message draft. `STATUS-R27.md` in v72-feedback6.
+**Joint Vigor R30:REVIEW:2026-12-08:Claude:M6.** [Draft](http://127.0.0.1:10997/); picks and outfits built. Next: Dan reviews; then SRM page, deliver gate. `STATUS-R27.md` in v72-feedback6.
 
 **DS-83:HOLD:2026-12-07:Gemini.** Setup complete (R2-X3 approved, 4 uploads verified); waitlist Sat Feb 27 9 AM CT. [Receipt](Docs/DS83_SETUP_RECEIPT_20261207.md).
 
