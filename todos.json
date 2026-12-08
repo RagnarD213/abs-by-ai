@@ -378,20 +378,6 @@
       "boardRank": 8
     },
     {
-      "text": "Cook salmon 11/29",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-11-29",
-      "addedBy": "assistant"
-    },
-    {
-      "text": "Car inspection",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-12-01",
-      "addedBy": "assistant"
-    },
-    {
       "text": "Take trash out",
       "priority": "unassigned",
       "recurring": false,
