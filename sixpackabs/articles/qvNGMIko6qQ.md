@@ -1,8 +1,8 @@
 ---
 title: Getting Abs At 40 vs 25: What's Different And What To Do About It
-id: TBD
-post_id: TBD
-slug: TBD
+id: qvNGMIko6qQ
+post_id: 1316
+slug: getting-abs-at-40-vs-25-whats-different-and-what-to-do-about-it
 excerpt: Getting abs at 40 is harder in 3 ways and easier in 4 than at 25. Here's what's different and the 6 changes I made to get my abs back at 40.
 ---
 I got abs for the first time in my 20s. In my 30s, I got fat and lost them. Now that I'm 40, I got my abs back. Getting abs at 40 is harder in three ways and easier in four. Overall, I think it's easier than at 25 because of technology, if you use it. The rest of this article is what to change.
