@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-07T12:32:11.093Z",
-  "day": "2026-12-06",
+  "generatedAt": "2026-12-08T12:31:39.769Z",
+  "day": "2026-12-07",
   "window": {
-    "from": "2026-11-29",
-    "to": "2026-12-06",
+    "from": "2026-11-30",
+    "to": "2026-12-07",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 59.12,
-    "spend7dMean": 73,
-    "deltaPct": -0.19,
+    "spendYesterday": 80.59,
+    "spend7dMean": 69.94,
+    "deltaPct": 0.15,
     "platformsLive": [
       "meta",
       "google"
@@ -46,6 +46,26 @@
       "headline": "Ad \"IMAGE | Never start your day with carbs | TEST::18175444426443388\" is with issues",
       "detail": "It is not delivering until this is resolved.",
       "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525"
+    },
+    {
+      "severity": "medium",
+      "platform": "google",
+      "scope": "campaign",
+      "kind": "cpa_degraded",
+      "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+      "headline": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT cost per conversion rose to $0.84",
+      "detail": "Its own 7-day average is $0.55 (+53%).",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023"
+    },
+    {
+      "severity": "medium",
+      "platform": "google",
+      "scope": "campaign",
+      "kind": "cpa_degraded",
+      "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
+      "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT cost per conversion rose to $1.58",
+      "detail": "Its own 7-day average is $0.41 (+285%).",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721"
     }
   ],
   "winners": [],
@@ -119,26 +139,26 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 59.12,
-      "spend7dMean": 73,
-      "deltaPct": -0.19,
+      "spend": 80.59,
+      "spend7dMean": 69.94,
+      "deltaPct": 0.15,
       "yesterday": {
-        "from": "2026-12-06",
-        "to": "2026-12-06",
-        "spend": 59.13,
-        "clicks": 318,
-        "conversions": 286,
-        "estSubscribers": 145.92,
-        "estCostPerSubscriber": 0.41
+        "from": "2026-12-07",
+        "to": "2026-12-07",
+        "spend": 80.59,
+        "clicks": 372,
+        "conversions": 303,
+        "estSubscribers": 154.59,
+        "estCostPerSubscriber": 0.52
       },
       "last7d": {
-        "from": "2026-11-30",
-        "to": "2026-12-06",
-        "spend": 489.61,
-        "clicks": 2077,
-        "conversions": 1580,
-        "estSubscribers": 806.12,
-        "estCostPerSubscriber": 0.61
+        "from": "2026-12-01",
+        "to": "2026-12-07",
+        "spend": 470.58,
+        "clicks": 2019,
+        "conversions": 1551,
+        "estSubscribers": 791.33,
+        "estCostPerSubscriber": 0.59
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
@@ -149,39 +169,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 29.97,
-          "results": 53,
-          "impressions": 3252,
-          "clicks": 52,
-          "costPerResult": 0.57,
+          "spend": 31.84,
+          "results": 38,
+          "impressions": 2750,
+          "clicks": 47,
+          "costPerResult": 0.84,
           "baseline": {
             "days": 7,
-            "meanSpend": 27.99,
-            "totalSpend": 195.9,
-            "clicks": 428,
-            "results": 343,
-            "costPerResult": 0.57
+            "meanSpend": 27.81,
+            "totalSpend": 194.68,
+            "clicks": 427,
+            "results": 353,
+            "costPerResult": 0.55
           },
           "yesterday": {
-            "from": "2026-12-06",
-            "to": "2026-12-06",
-            "spend": 29.97,
-            "clicks": 52,
-            "conversions": 53,
-            "estSubscribers": 27.04,
-            "estCostPerSubscriber": 1.11
+            "from": "2026-12-07",
+            "to": "2026-12-07",
+            "spend": 31.84,
+            "clicks": 47,
+            "conversions": 38,
+            "estSubscribers": 19.39,
+            "estCostPerSubscriber": 1.64
           },
           "last7d": {
-            "from": "2026-11-30",
-            "to": "2026-12-06",
-            "spend": 194.68,
-            "clicks": 428,
-            "conversions": 353,
-            "estSubscribers": 180.1,
-            "estCostPerSubscriber": 1.08
+            "from": "2026-12-01",
+            "to": "2026-12-07",
+            "spend": 196.92,
+            "clicks": 439,
+            "conversions": 365,
+            "estSubscribers": 186.22,
+            "estCostPerSubscriber": 1.06
           },
-          "estSubscribers": 180.1,
-          "estCostPerSubscriber": 1.08,
+          "estSubscribers": 186.22,
+          "estCostPerSubscriber": 1.06,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -190,39 +210,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 11.69,
-          "results": 32,
-          "impressions": 6916,
-          "clicks": 33,
-          "costPerResult": 0.37,
+          "spend": 30.1,
+          "results": 19,
+          "impressions": 1859,
+          "clicks": 36,
+          "costPerResult": 1.58,
           "baseline": {
             "days": 7,
-            "meanSpend": 28.57,
-            "totalSpend": 199.98,
-            "clicks": 559,
-            "results": 458,
-            "costPerResult": 0.44
+            "meanSpend": 26.11,
+            "totalSpend": 182.8,
+            "clicks": 532,
+            "results": 447,
+            "costPerResult": 0.41
           },
           "yesterday": {
-            "from": "2026-12-06",
-            "to": "2026-12-06",
-            "spend": 11.69,
-            "clicks": 33,
-            "conversions": 32,
-            "estSubscribers": 16.33,
-            "estCostPerSubscriber": 0.72
+            "from": "2026-12-07",
+            "to": "2026-12-07",
+            "spend": 30.1,
+            "clicks": 36,
+            "conversions": 19,
+            "estSubscribers": 9.69,
+            "estCostPerSubscriber": 3.11
           },
           "last7d": {
-            "from": "2026-11-30",
-            "to": "2026-12-06",
-            "spend": 182.8,
-            "clicks": 532,
-            "conversions": 447,
-            "estSubscribers": 228.06,
-            "estCostPerSubscriber": 0.8
+            "from": "2026-12-01",
+            "to": "2026-12-07",
+            "spend": 160.88,
+            "clicks": 470,
+            "conversions": 380,
+            "estSubscribers": 193.88,
+            "estCostPerSubscriber": 0.83
           },
-          "estSubscribers": 228.06,
-          "estCostPerSubscriber": 0.8,
+          "estSubscribers": 193.88,
+          "estCostPerSubscriber": 0.83,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -231,39 +251,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 9.25,
-          "results": 200,
-          "impressions": 27189,
-          "clicks": 224,
+          "spend": 11.24,
+          "results": 245,
+          "impressions": 33345,
+          "clicks": 279,
           "costPerResult": 0.05,
           "baseline": {
             "days": 7,
-            "meanSpend": 4.14,
-            "totalSpend": 29.01,
-            "clicks": 1020,
-            "results": 738,
+            "meanSpend": 4.04,
+            "totalSpend": 28.31,
+            "clicks": 1035,
+            "results": 757,
             "costPerResult": 0.04
           },
           "yesterday": {
-            "from": "2026-12-06",
-            "to": "2026-12-06",
-            "spend": 9.25,
-            "clicks": 224,
-            "conversions": 200,
-            "estSubscribers": 102.04,
+            "from": "2026-12-07",
+            "to": "2026-12-07",
+            "spend": 11.24,
+            "clicks": 279,
+            "conversions": 245,
+            "estSubscribers": 125,
             "estCostPerSubscriber": 0.09
           },
           "last7d": {
-            "from": "2026-11-30",
-            "to": "2026-12-06",
-            "spend": 28.31,
-            "clicks": 1036,
-            "conversions": 756,
-            "estSubscribers": 385.71,
-            "estCostPerSubscriber": 0.07
+            "from": "2026-12-01",
+            "to": "2026-12-07",
+            "spend": 32.2,
+            "clicks": 1033,
+            "conversions": 789,
+            "estSubscribers": 402.55,
+            "estCostPerSubscriber": 0.08
           },
-          "estSubscribers": 385.71,
-          "estCostPerSubscriber": 0.07,
+          "estSubscribers": 402.55,
+          "estCostPerSubscriber": 0.08,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -272,39 +292,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
-          "spend": 4.72,
-          "results": 1,
-          "impressions": 154,
-          "clicks": 4,
-          "costPerResult": 4.72,
+          "spend": 5.18,
+          "results": 0,
+          "impressions": 221,
+          "clicks": 2,
+          "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.77,
-            "totalSpend": 40.41,
-            "clicks": 33,
+            "meanSpend": 5.87,
+            "totalSpend": 41.08,
+            "clicks": 35,
             "results": 15,
-            "costPerResult": 2.69
+            "costPerResult": 2.74
           },
           "yesterday": {
-            "from": "2026-12-06",
-            "to": "2026-12-06",
-            "spend": 4.72,
-            "clicks": 4,
-            "conversions": 1,
-            "estSubscribers": 0.51,
+            "from": "2026-12-07",
+            "to": "2026-12-07",
+            "spend": 5.18,
+            "clicks": 2,
+            "conversions": 0,
+            "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-30",
-            "to": "2026-12-06",
-            "spend": 41.08,
-            "clicks": 35,
-            "conversions": 15,
-            "estSubscribers": 7.65,
-            "estCostPerSubscriber": 5.37
+            "from": "2026-12-01",
+            "to": "2026-12-07",
+            "spend": 39.96,
+            "clicks": 29,
+            "conversions": 10,
+            "estSubscribers": 5.1,
+            "estCostPerSubscriber": 7.83
           },
-          "estSubscribers": 7.65,
-          "estCostPerSubscriber": 5.37,
+          "estSubscribers": 5.1,
+          "estCostPerSubscriber": 7.83,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -313,39 +333,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
-          "spend": 2.69,
-          "results": 0,
-          "impressions": 219,
-          "clicks": 4,
-          "costPerResult": null,
+          "spend": 1.75,
+          "results": 1,
+          "impressions": 177,
+          "clicks": 7,
+          "costPerResult": 1.75,
           "baseline": {
             "days": 7,
-            "meanSpend": 4.85,
-            "totalSpend": 33.95,
-            "clicks": 43,
-            "results": 10,
-            "costPerResult": 3.4
+            "meanSpend": 4.51,
+            "totalSpend": 31.54,
+            "clicks": 41,
+            "results": 9,
+            "costPerResult": 3.5
           },
           "yesterday": {
-            "from": "2026-12-06",
-            "to": "2026-12-06",
-            "spend": 2.69,
-            "clicks": 4,
-            "conversions": 0,
-            "estSubscribers": 0,
+            "from": "2026-12-07",
+            "to": "2026-12-07",
+            "spend": 1.75,
+            "clicks": 7,
+            "conversions": 1,
+            "estSubscribers": 0.51,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-30",
-            "to": "2026-12-06",
-            "spend": 31.54,
-            "clicks": 41,
-            "conversions": 9,
-            "estSubscribers": 4.59,
-            "estCostPerSubscriber": 6.87
+            "from": "2026-12-01",
+            "to": "2026-12-07",
+            "spend": 29.9,
+            "clicks": 42,
+            "conversions": 7,
+            "estSubscribers": 3.57,
+            "estCostPerSubscriber": 8.37
           },
-          "estSubscribers": 4.59,
-          "estCostPerSubscriber": 6.87,
+          "estSubscribers": 3.57,
+          "estCostPerSubscriber": 8.37,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -354,33 +374,33 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
-          "spend": 0.8,
+          "spend": 0.48,
           "results": 0,
-          "impressions": 103,
+          "impressions": 75,
           "clicks": 1,
           "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 1.68,
-            "totalSpend": 11.77,
-            "clicks": 4,
+            "meanSpend": 1.6,
+            "totalSpend": 11.21,
+            "clicks": 5,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-06",
-            "to": "2026-12-06",
-            "spend": 0.8,
+            "from": "2026-12-07",
+            "to": "2026-12-07",
+            "spend": 0.48,
             "clicks": 1,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-30",
-            "to": "2026-12-06",
-            "spend": 11.21,
-            "clicks": 5,
+            "from": "2026-12-01",
+            "to": "2026-12-07",
+            "spend": 10.73,
+            "clicks": 6,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -397,7 +417,7 @@
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24086091285",
           "spend": 0,
           "results": 0,
-          "impressions": 0,
+          "impressions": 1,
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
@@ -409,8 +429,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-06",
-            "to": "2026-12-06",
+            "from": "2026-12-07",
+            "to": "2026-12-07",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -418,8 +438,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-30",
-            "to": "2026-12-06",
+            "from": "2026-12-01",
+            "to": "2026-12-07",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -431,14 +451,35 @@
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         }
       ],
-      "anomalies": [],
+      "anomalies": [
+        {
+          "severity": "medium",
+          "platform": "google",
+          "scope": "campaign",
+          "kind": "cpa_degraded",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+          "headline": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT cost per conversion rose to $0.84",
+          "detail": "Its own 7-day average is $0.55 (+53%).",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023"
+        },
+        {
+          "severity": "medium",
+          "platform": "google",
+          "scope": "campaign",
+          "kind": "cpa_degraded",
+          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
+          "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT cost per conversion rose to $1.58",
+          "detail": "Its own 7-day average is $0.41 (+285%).",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721"
+        }
+      ],
       "winners": []
     }
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-12-07T12:17:11.425Z",
-    "ageHours": 0.25,
+    "lastRunAt": "2026-12-08T12:17:29.706Z",
+    "ageHours": 0.24,
     "stale": false,
     "dryRun": true,
     "enabled": false,
@@ -1940,8 +1981,6 @@
       ],
       "dryRun": true,
       "actions": [
-        "WOULD: create \"REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df2M-VgCsf7/",
-        "WOULD: create \"CAROUSEL | Stop kettlebell deadlifting like this | TEST::18337719889263741\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df5o2bTEQpv/",
         "WOULD: create \"REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df7WsYhnJ7x/",
         "WOULD: create \"REEL | I already have abs | TEST::18111582302246844\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df7rQKWgK35/",
         "WOULD: create \"REEL | If you're in your 20s, stop chasing women and build your… | TEST::17974421790190811\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df97dBLjEtB/",
@@ -1964,21 +2003,11 @@
         "WOULD: create \"REEL | A ton of carbs for breakfast or lunch will lower your… | TEST::17916389184481529\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgbN5EhBBVh/",
         "WOULD: create \"REEL | Want an aesthetic body | TEST::18156395605547062\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DggXiQ8NPoO/",
         "WOULD: create \"REEL | Here's how to come off Zepbound without gaining the fat back | TEST::18051554189620340\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgkjYS7BEhp/",
-        "WOULD: create \"REEL | If you guys want good photos for Instagram or for your… | TEST::18140344123637570\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DglhGIGhVqh/"
+        "WOULD: create \"REEL | If you guys want good photos for Instagram or for your… | TEST::18140344123637570\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DglhGIGhVqh/",
+        "WOULD: create \"REEL | Something you do near bedtime might be spiking your… | TEST::18258701866308166\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dgps4MtqCL_/",
+        "WOULD: create \"REEL | The number one mistake with fasting is breaking your… | TEST::18137066323874500\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgqqqNeSZaJ/"
       ],
       "created": [
-        {
-          "type": "VIDEO",
-          "label": "REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938",
-          "mediaId": "18121236004789938",
-          "permalink": "https://www.instagram.com/reel/Df2M-VgCsf7/"
-        },
-        {
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | Stop kettlebell deadlifting like this | TEST::18337719889263741",
-          "mediaId": "18337719889263741",
-          "permalink": "https://www.instagram.com/p/Df5o2bTEQpv/"
-        },
         {
           "type": "VIDEO",
           "label": "REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404",
@@ -2116,16 +2145,24 @@
           "label": "REEL | If you guys want good photos for Instagram or for your… | TEST::18140344123637570",
           "mediaId": "18140344123637570",
           "permalink": "https://www.instagram.com/reel/DglhGIGhVqh/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Something you do near bedtime might be spiking your… | TEST::18258701866308166",
+          "mediaId": "18258701866308166",
+          "permalink": "https://www.instagram.com/reel/Dgps4MtqCL_/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | The number one mistake with fasting is breaking your… | TEST::18137066323874500",
+          "mediaId": "18137066323874500",
+          "permalink": "https://www.instagram.com/reel/DgqqqNeSZaJ/"
         }
       ],
       "enabled": false,
       "metrics": {
         "visitsField": "instagram_profile_visits",
         "followerDays": [
-          {
-            "day": "2026-11-23",
-            "follows": 1
-          },
           {
             "day": "2026-11-24",
             "follows": 0
@@ -2177,11 +2214,15 @@
           {
             "day": "2026-12-06",
             "follows": 0
+          },
+          {
+            "day": "2026-12-07",
+            "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-12-05",
+        "settledThrough": "2026-12-06",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2202,8 +2243,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-11-29",
-          "until": "2026-12-05"
+          "since": "2026-11-30",
+          "until": "2026-12-06"
         },
         "follows": 0,
         "activeAds": [
@@ -2339,22 +2380,6 @@
       "warnings": [],
       "events24h": [],
       "candidates": [
-        {
-          "id": "18121236004789938",
-          "type": "VIDEO",
-          "label": "REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938",
-          "caption": "A giant open bowl turns your salads bad in a couple of days. Use glass container",
-          "postedAt": "2026-11-17T15:01:02+0000",
-          "permalink": "https://www.instagram.com/reel/Df2M-VgCsf7/"
-        },
-        {
-          "id": "18337719889263741",
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | Stop kettlebell deadlifting like this | TEST::18337719889263741",
-          "caption": "Stop kettlebell deadlifting like this. Bell out in front, you end up bending ove",
-          "postedAt": "2026-11-18T23:01:58+0000",
-          "permalink": "https://www.instagram.com/p/Df5o2bTEQpv/"
-        },
         {
           "id": "18162875446508404",
           "type": "VIDEO",
@@ -2538,9 +2563,25 @@
           "caption": "If you guys want good photos for Instagram or for your dating profile, spray tan",
           "postedAt": "2026-12-06T00:01:23+0000",
           "permalink": "https://www.instagram.com/reel/DglhGIGhVqh/"
+        },
+        {
+          "id": "18258701866308166",
+          "type": "VIDEO",
+          "label": "REEL | Something you do near bedtime might be spiking your… | TEST::18258701866308166",
+          "caption": "Something you do near bedtime might be spiking your heart rate and adrenaline an",
+          "postedAt": "2026-12-07T15:01:22+0000",
+          "permalink": "https://www.instagram.com/reel/Dgps4MtqCL_/"
+        },
+        {
+          "id": "18137066323874500",
+          "type": "VIDEO",
+          "label": "REEL | The number one mistake with fasting is breaking your… | TEST::18137066323874500",
+          "caption": "The number one mistake with fasting is breaking your fast with alcohol. Don't dr",
+          "postedAt": "2026-12-08T00:00:43+0000",
+          "permalink": "https://www.instagram.com/reel/DgqqqNeSZaJ/"
         }
       ],
-      "generatedAt": "2026-12-07T12:17:00.296Z",
+      "generatedAt": "2026-12-08T12:17:20.035Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2549,7 +2590,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1698.54,
+    "ageHours": 1722.53,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -2713,206 +2754,409 @@
     "events24h": {
       "created": [
         {
-          "at": "2026-12-06T15:13:39.329Z",
+          "at": "2026-12-07T15:07:36.434Z",
           "campaign": "tier2",
-          "videoId": "qvNGMIko6qQ",
-          "adId": "833829802989",
+          "videoId": "AsGigxB9Edo",
+          "adId": "833906468331",
           "via": "instant",
-          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · tier2 · 2026-12-06",
+          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · tier2 · 2026-12-07",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Ab Training At 40 vs 25",
-            "What Changes For Men Over 40",
-            "Why I Dropped Deadlifts At 40",
-            "5 Workout Changes I Made At 40",
-            "Shorter Workouts, More Often"
+            "Cut Adrenaline Before Bed",
+            "How The Oura Ring Fixed My Sleep",
+            "The Night Habit That Hurt My Sleep",
+            "My Oura Ring Sleep Data At 40",
+            "Sleep Better - My Evening Habit"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
-            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
-            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
+            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
+            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
+            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
           ],
           "templateAdId": "833901403655",
           "longHeadlines": [
-            "Here's what is different about training at 40 compared to 25, and what I changed.",
-            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
-            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
+            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
+            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
+            "This video shows the evening habit I cut, and the wind down routine I use instead."
           ]
         },
         {
-          "at": "2026-12-06T15:13:40.960Z",
+          "at": "2026-12-07T15:07:38.638Z",
           "campaign": "tier1",
-          "videoId": "qvNGMIko6qQ",
-          "adId": "833829814221",
+          "videoId": "AsGigxB9Edo",
+          "adId": "833906519493",
           "via": "instant",
-          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · tier1 · 2026-12-06",
+          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · tier1 · 2026-12-07",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Ab Training At 40 vs 25",
-            "What Changes For Men Over 40",
-            "Why I Dropped Deadlifts At 40",
-            "5 Workout Changes I Made At 40",
-            "Shorter Workouts, More Often"
+            "Cut Adrenaline Before Bed",
+            "How The Oura Ring Fixed My Sleep",
+            "The Night Habit That Hurt My Sleep",
+            "My Oura Ring Sleep Data At 40",
+            "Sleep Better - My Evening Habit"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
-            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
-            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
+            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
+            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
+            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
           ],
           "templateAdId": "833924374952",
           "longHeadlines": [
-            "Here's what is different about training at 40 compared to 25, and what I changed.",
-            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
-            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
+            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
+            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
+            "This video shows the evening habit I cut, and the wind down routine I use instead."
           ]
         },
         {
-          "at": "2026-12-06T15:13:42.506Z",
+          "at": "2026-12-07T15:07:40.155Z",
           "campaign": "us",
-          "videoId": "qvNGMIko6qQ",
-          "adId": "833829798159",
+          "videoId": "AsGigxB9Edo",
+          "adId": "834041211539",
           "via": "instant",
-          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · us · 2026-12-06",
+          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · us · 2026-12-07",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Ab Training At 40 vs 25",
-            "What Changes For Men Over 40",
-            "Why I Dropped Deadlifts At 40",
-            "5 Workout Changes I Made At 40",
-            "Shorter Workouts, More Often"
+            "Cut Adrenaline Before Bed",
+            "How The Oura Ring Fixed My Sleep",
+            "The Night Habit That Hurt My Sleep",
+            "My Oura Ring Sleep Data At 40",
+            "Sleep Better - My Evening Habit"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
-            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
-            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
+            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
+            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
+            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
           ],
-          "templateAdId": "833901410537",
+          "templateAdId": "833971595699",
           "longHeadlines": [
-            "Here's what is different about training at 40 compared to 25, and what I changed.",
-            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
-            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
+            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
+            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
+            "This video shows the evening habit I cut, and the wind down routine I use instead."
           ]
         },
         {
-          "at": "2026-12-06T15:13:43.934Z",
+          "at": "2026-12-07T15:07:41.513Z",
           "campaign": "rmktg-site",
-          "videoId": "qvNGMIko6qQ",
-          "adId": "833884768456",
+          "videoId": "AsGigxB9Edo",
+          "adId": "834041211977",
           "via": "instant",
-          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · rmktg-site · 2026-12-06",
+          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · rmktg-site · 2026-12-07",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Ab Training At 40 vs 25",
-            "What Changes For Men Over 40",
-            "Why I Dropped Deadlifts At 40",
-            "5 Workout Changes I Made At 40",
-            "Shorter Workouts, More Often"
+            "Cut Adrenaline Before Bed",
+            "How The Oura Ring Fixed My Sleep",
+            "The Night Habit That Hurt My Sleep",
+            "My Oura Ring Sleep Data At 40",
+            "Sleep Better - My Evening Habit"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
-            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
-            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
+            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
+            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
+            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
           ],
           "templateAdId": "833924379539",
           "longHeadlines": [
-            "Here's what is different about training at 40 compared to 25, and what I changed.",
-            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
-            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
+            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
+            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
+            "This video shows the evening habit I cut, and the wind down routine I use instead."
           ]
         },
         {
-          "at": "2026-12-06T15:13:45.291Z",
+          "at": "2026-12-07T15:07:42.789Z",
           "campaign": "rmktg-yt",
-          "videoId": "qvNGMIko6qQ",
-          "adId": "833829798177",
+          "videoId": "AsGigxB9Edo",
+          "adId": "834041211983",
           "via": "instant",
-          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · rmktg-yt · 2026-12-06",
+          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · rmktg-yt · 2026-12-07",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Ab Training At 40 vs 25",
-            "What Changes For Men Over 40",
-            "Why I Dropped Deadlifts At 40",
-            "5 Workout Changes I Made At 40",
-            "Shorter Workouts, More Often"
+            "Cut Adrenaline Before Bed",
+            "How The Oura Ring Fixed My Sleep",
+            "The Night Habit That Hurt My Sleep",
+            "My Oura Ring Sleep Data At 40",
+            "Sleep Better - My Evening Habit"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
-            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
-            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
+            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
+            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
+            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
           ],
           "templateAdId": "833845126921",
           "longHeadlines": [
-            "Here's what is different about training at 40 compared to 25, and what I changed.",
-            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
-            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
+            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
+            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
+            "This video shows the evening habit I cut, and the wind down routine I use instead."
           ]
         },
         {
-          "at": "2026-12-06T15:13:46.647Z",
+          "at": "2026-12-07T15:07:44.126Z",
           "campaign": "us-rmktg-site",
-          "videoId": "qvNGMIko6qQ",
-          "adId": "833884792549",
+          "videoId": "AsGigxB9Edo",
+          "adId": "833906526909",
           "via": "instant",
-          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · us-rmktg-site · 2026-12-06",
+          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · us-rmktg-site · 2026-12-07",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Ab Training At 40 vs 25",
-            "What Changes For Men Over 40",
-            "Why I Dropped Deadlifts At 40",
-            "5 Workout Changes I Made At 40",
-            "Shorter Workouts, More Often"
+            "Cut Adrenaline Before Bed",
+            "How The Oura Ring Fixed My Sleep",
+            "The Night Habit That Hurt My Sleep",
+            "My Oura Ring Sleep Data At 40",
+            "Sleep Better - My Evening Habit"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
-            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
-            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
+            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
+            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
+            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
           ],
           "templateAdId": "833924293592",
           "longHeadlines": [
-            "Here's what is different about training at 40 compared to 25, and what I changed.",
-            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
-            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
+            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
+            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
+            "This video shows the evening habit I cut, and the wind down routine I use instead."
           ]
         },
         {
-          "at": "2026-12-06T15:13:48.175Z",
+          "at": "2026-12-07T15:07:45.722Z",
           "campaign": "us-rmktg-yt",
-          "videoId": "qvNGMIko6qQ",
-          "adId": "833884792792",
+          "videoId": "AsGigxB9Edo",
+          "adId": "834041212025",
           "via": "instant",
-          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · us-rmktg-yt · 2026-12-06",
+          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · us-rmktg-yt · 2026-12-07",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Ab Training At 40 vs 25",
-            "What Changes For Men Over 40",
-            "Why I Dropped Deadlifts At 40",
-            "5 Workout Changes I Made At 40",
-            "Shorter Workouts, More Often"
+            "Cut Adrenaline Before Bed",
+            "How The Oura Ring Fixed My Sleep",
+            "The Night Habit That Hurt My Sleep",
+            "My Oura Ring Sleep Data At 40",
+            "Sleep Better - My Evening Habit"
           ],
-          "inFeedOnly": true,
+          "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains what gets harder after 40, what gets easier, and what he changed.",
-            "Injuries, recovery and lifestyle at 40, plus the training changes he made. See why.",
-            "Men 40+: this video shows the exercises he dropped and how he uses AI for tracking."
+            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
+            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
+            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
           ],
           "templateAdId": "833924293601",
           "longHeadlines": [
-            "Here's what is different about training at 40 compared to 25, and what I changed.",
-            "Daniel Rose compares training at 40 and at 25: what gets harder, what gets easier.",
-            "See the exercises I dropped at 40, the shorter workouts I do, and how I use AI."
+            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
+            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
+            "This video shows the evening habit I cut, and the wind down routine I use instead."
+          ]
+        },
+        {
+          "at": "2026-12-08T00:05:57.234Z",
+          "campaign": "tier2",
+          "videoId": "quo6qbLR7s4",
+          "adId": "834089740934",
+          "via": "instant",
+          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · tier2 · 2026-12-08",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Never Break Your Fast With Alcohol",
+            "The Number 1 Fasting Mistake",
+            "How I Break My Fast",
+            "Alcohol And Fasting - What I Do",
+            "Why I Skip Alcohol When Fasting"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
+            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
+            "Men: see how I handle alcohol around fasting and my first meal of the day."
+          ],
+          "templateAdId": "833906468331",
+          "longHeadlines": [
+            "Here's why I never break my fast with alcohol, and what I do instead.",
+            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
+            "This video shows what I do with alcohol around my fasting window."
+          ]
+        },
+        {
+          "at": "2026-12-08T00:05:58.688Z",
+          "campaign": "tier1",
+          "videoId": "quo6qbLR7s4",
+          "adId": "833954145570",
+          "via": "instant",
+          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · tier1 · 2026-12-08",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Never Break Your Fast With Alcohol",
+            "The Number 1 Fasting Mistake",
+            "How I Break My Fast",
+            "Alcohol And Fasting - What I Do",
+            "Why I Skip Alcohol When Fasting"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
+            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
+            "Men: see how I handle alcohol around fasting and my first meal of the day."
+          ],
+          "templateAdId": "833924374952",
+          "longHeadlines": [
+            "Here's why I never break my fast with alcohol, and what I do instead.",
+            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
+            "This video shows what I do with alcohol around my fasting window."
+          ]
+        },
+        {
+          "at": "2026-12-08T00:06:00.262Z",
+          "campaign": "us",
+          "videoId": "quo6qbLR7s4",
+          "adId": "834010256536",
+          "via": "instant",
+          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · us · 2026-12-08",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Never Break Your Fast With Alcohol",
+            "The Number 1 Fasting Mistake",
+            "How I Break My Fast",
+            "Alcohol And Fasting - What I Do",
+            "Why I Skip Alcohol When Fasting"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
+            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
+            "Men: see how I handle alcohol around fasting and my first meal of the day."
+          ],
+          "templateAdId": "834041211539",
+          "longHeadlines": [
+            "Here's why I never break my fast with alcohol, and what I do instead.",
+            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
+            "This video shows what I do with alcohol around my fasting window."
+          ]
+        },
+        {
+          "at": "2026-12-08T00:06:01.866Z",
+          "campaign": "rmktg-site",
+          "videoId": "quo6qbLR7s4",
+          "adId": "834010260175",
+          "via": "instant",
+          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · rmktg-site · 2026-12-08",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Never Break Your Fast With Alcohol",
+            "The Number 1 Fasting Mistake",
+            "How I Break My Fast",
+            "Alcohol And Fasting - What I Do",
+            "Why I Skip Alcohol When Fasting"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
+            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
+            "Men: see how I handle alcohol around fasting and my first meal of the day."
+          ],
+          "templateAdId": "834041211977",
+          "longHeadlines": [
+            "Here's why I never break my fast with alcohol, and what I do instead.",
+            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
+            "This video shows what I do with alcohol around my fasting window."
+          ]
+        },
+        {
+          "at": "2026-12-08T00:06:03.462Z",
+          "campaign": "rmktg-yt",
+          "videoId": "quo6qbLR7s4",
+          "adId": "834080806721",
+          "via": "instant",
+          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · rmktg-yt · 2026-12-08",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Never Break Your Fast With Alcohol",
+            "The Number 1 Fasting Mistake",
+            "How I Break My Fast",
+            "Alcohol And Fasting - What I Do",
+            "Why I Skip Alcohol When Fasting"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
+            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
+            "Men: see how I handle alcohol around fasting and my first meal of the day."
+          ],
+          "templateAdId": "834041211983",
+          "longHeadlines": [
+            "Here's why I never break my fast with alcohol, and what I do instead.",
+            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
+            "This video shows what I do with alcohol around my fasting window."
+          ]
+        },
+        {
+          "at": "2026-12-08T00:06:05.031Z",
+          "campaign": "us-rmktg-site",
+          "videoId": "quo6qbLR7s4",
+          "adId": "834010260367",
+          "via": "instant",
+          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · us-rmktg-site · 2026-12-08",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Never Break Your Fast With Alcohol",
+            "The Number 1 Fasting Mistake",
+            "How I Break My Fast",
+            "Alcohol And Fasting - What I Do",
+            "Why I Skip Alcohol When Fasting"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
+            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
+            "Men: see how I handle alcohol around fasting and my first meal of the day."
+          ],
+          "templateAdId": "833924293592",
+          "longHeadlines": [
+            "Here's why I never break my fast with alcohol, and what I do instead.",
+            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
+            "This video shows what I do with alcohol around my fasting window."
+          ]
+        },
+        {
+          "at": "2026-12-08T00:06:06.548Z",
+          "campaign": "us-rmktg-yt",
+          "videoId": "quo6qbLR7s4",
+          "adId": "834010260916",
+          "via": "instant",
+          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · us-rmktg-yt · 2026-12-08",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Never Break Your Fast With Alcohol",
+            "The Number 1 Fasting Mistake",
+            "How I Break My Fast",
+            "Alcohol And Fasting - What I Do",
+            "Why I Skip Alcohol When Fasting"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
+            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
+            "Men: see how I handle alcohol around fasting and my first meal of the day."
+          ],
+          "templateAdId": "834041212025",
+          "longHeadlines": [
+            "Here's why I never break my fast with alcohol, and what I do instead.",
+            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
+            "This video shows what I do with alcohol around my fasting window."
           ]
         }
       ],
