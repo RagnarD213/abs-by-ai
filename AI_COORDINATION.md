@@ -33,6 +33,15 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**WV-09:WAITING-SLOT:2026-12-09:Claude:M2.** AAG Upsell 1 R1; queued for an edit slot, prep only.
+
+**DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
+
+**DS-80:REVIEW:2026-12-06:Codex:M2.** [Round 1 vertical draft](http://127.0.0.1:10981/). Awaiting Dan’s colour, voice, framing and cutaway choices.
+
+**DS-79:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and graphics](http://127.0.0.1:10979/). Awaiting Dan's choices.
+
+**RA-34:R2-REVIEW:2026-12-04:Codex:M2.** [S13 food graphics, reversal and close](http://127.0.0.1:12534/). R2 ready for Dan. Full 9:16 render waits on visual approval.
 **[DS-83:REVIEW:2026-12-06:Gemini:M6](http://127.0.0.1:9880/).**
 
 **[DS-82:REVIEW:2026-12-06:Gemini:M2](http://127.0.0.1:10982/).**
@@ -67,7 +76,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RO-40:REVIEW:2026-12-06:Codex:M2.** [R8 samples](http://127.0.0.1:10648/). Awaiting Dan’s background choice before the full cut.
 
-**RA-34:R2-REVIEW:2026-12-04:Codex:M2.** [S13 food graphics, reversal and close](http://127.0.0.1:12534/). R2 ready for Dan. Full 9:16 render waits on visual approval.
 
 
 
