@@ -1201,5 +1201,19 @@
   "added": "2026-11-30",
   "kitchen": false,
   "gym": false
+ },
+ {
+  "config": "scripts/blotato/configs/ds46-lower-abs-exercises.json",
+  "kind": "short",
+  "job": "DS-46",
+  "label": "The Only 2 Exercises You Need For Lower Abs",
+  "added": "2026-12-03",
+  "kitchen": false,
+  "gym": false,
+  "cover_pick": "X4",
+  "receipt": "Docs/DS46_SETUP_RECEIPT_20261203.md",
+  "planned": "2027-02-19 09:00 America/Chicago",
+  "planned_utc": "2027-02-19T15:00:00.000Z",
+  "note": "Setup complete: full film and X4 approved, four assets/cover backups verified, TikTok native picture/audio and hardware decode verified. Existing shared top-up handles scheduling in order; planned date is not a live schedule."
  }
 ]

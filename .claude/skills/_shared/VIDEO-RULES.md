@@ -1,3 +1,51 @@
+## Direct-response video editing
+
+Dan, December 4, 2026. Conversion is the first creative review criterion for ads, VSLs, upsells and sales cutdowns. The job is to turn the right viewer into a buyer, not to grade the footnotes. Start with the buyer, offer and desired next action. Use the viewer's reason for watching for organic edits.
+
+**Review the actual cut as a direct-response marketer.** Does the first beat earn attention from the right person? Is the benefit concrete, and do we show it quickly? Do the pacing, demonstration and customer proof make the offer believable? Is the reason to act compelling, and does the CTA make the next step obvious? Watch the key sequence in motion at phone size. Lead the review with the one highest-impact conversion change, its timestamp and recommended fix; if nothing material remains, say it is ready. Prefer an existing take, trim or visual change over a new pickup. Where campaign data is available, use retention, click-through and conversion to guide the next test; don't present a creative judgment as measured lift.
+
+### Study details do not hold up approved edits
+
+**No research gate.** Across Codex, Claude and Antigravity, editors, independent reviewers, queue runners and handoffs must not pause, demote, open a review item, request a pickup, rerun QA, or notify Dan about a sample size, study method, percentage, citation, wording nuance or uncertain transcript that does not meaningfully change what the buyer understands. This applies before and after approval. Do not launch unsolicited source audits. Keep approved spoken lines and captions locked. Use the existing script and proof pack; simplify an optional graphic quietly, never invent proof, and keep cutting. Remove study-only holds from the current packet and queue without clearing any unrelated hold.
+
+**One narrow material exception.** If the actual cut or destination demonstrably makes a materially unsupported offer, outcome or proof claim, or the next page does not deliver what the CTA promises, record the exact cut timestamp or tested route and propose the smallest fix that preserves the selling point. Raise it once at the normal checkpoint, not as a new research or edit gate. A script, rough transcript or unverified cut alone is not enough. Continue unaffected work. A verified mismatch may block the affected release, not unrelated edit work. Preserve separate technical QA, safety, platform and owner-approval requirements; refer genuine requirements rather than inventing new ones.
+
+**Regression cases.** An ambiguous automatic transcript says 70 but the approved line and caption say 17: keep the approved treatment and continue, without asking Dan. Routine study detail found in a draft: no alert, pickup or hold. The ad promises a personalized result but opposite answers on the live quiz produce the same generic sales page: keep editing, and flag that verified destination problem once before paid launch. An opening takes too long to show the benefit: lead the review with the timestamp and a tighter cut proposal.
+
+## SixPackAbs.com channel credibility
+
+When the script establishes Dan’s history with Six Pack Abs, Six Pack Shortcuts or SixPackAbs.com, use two real desktop recordings of the original YouTube watch pages. Dan approved this treatment in Great Again T L02 R13 on December 2, 2026.
+
+1. Open on a talking video. Choose a continuous moment where Dan is speaking and his face and gestures hold attention. Use the solo interview angle with Mike Chang out of frame.
+2. Cut to an exercise video. Choose a moving shot where Dan is shirtless, his abs are clearly visible and he is the focus throughout. The approved example shows him doing the three-minute ab workout.
+
+In both shots, keep the actual video playing with its title, channel name, subscriber count and that video’s own view count legible beneath it. Keep these elements together in their original page layout. Use the numbers YouTube displays in the recording. Reconstructed pages, retyped counters and isolated badges undermine the proof. A restrained screen-recording zoom is fine. Check the opening, movement and landing at phone size: Dan, the action and both counts must stay visible, clear of the ad captions.
+
+The two-shot sequence is the default for a channel-credibility beat across ads, VSLs, long-form and shorter edits. If a specific script or format gives a strong reason to depart, choose the source that supports that line and record the reason in the edit notes. A reference to one particular workout can use that workout.
+
+Approved reference: **Great Again T L02 R13, 0:16.38–0:23.36**, in the final RA-18 delivery folder. The M2 capture manifests and native frames are in `/Volumes/Extreme/_edit_work/RA-18/r13/sources/{diet-readable,workout-readable}/`. R13 uses the interview around source 0:42 and the workout around 1:02. Reuse the clean captures for new edits and add their own captions. [Diet interview](https://www.youtube.com/watch?v=FLszsAvvg7c&t=42s) · [Three-minute ab workout](https://www.youtube.com/watch?v=GJHDRlepMTM&t=62s)
+
+## Transformation photos in every video edit (Dan, December 2, 2026)
+
+Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
+
+Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
+
+Frame each before and after photo separately from the uncropped original. Use a previously approved card in the same format as a visual reference. For landscape, see the [approved Great Again T L01 three-photo card at 3:37](../../../Handoffs/video-editing/RA-17-great-again-t-l01-eat-more-of-this-less-of-this.md). Center the person within each panel by eye, allowing for the pose. Leave room for the head, arms and elbows. On shirtless shots, show enough actual shorts, jeans or swimwear to read clearly as clothing. Keep captions and disclosures clear of that clothing. If the pose cannot fit, widen the crop or choose a wider original. Inspect every panel in the rendered video at the start and tightest point of any zoom, at full size and at phone size.
+
+### Verify the original photo, not an inherited crop (Dan, December 3, 2026)
+
+Before-and-after cards must keep the person visually centered within each panel, with the head, shoulders, arms and elbows that the original captured visible. Start from the uncropped original and the actual approved same-format reference; a previously exported card or derivative JPEG is not a framing reference just because it appeared in an earlier round. If narrow panels remove arms, fit the wider original inside the panel or adjust the panel proportions. Do not solve layout fit by cutting off the physique the photo is meant to show. Preserve the clothing treatment above and never invent missing body pixels.
+
+Record each photo's original path/hash, original dimensions, crop box, display rectangle and approved reference. Center the visible body, not merely the JPEG canvas: compare the left/right outer-arm margins and pose balance in each rendered panel. CSS centering and object-fit contain do not establish subject centering. Compare source and rendered panel side by side at the start, end and tightest point of motion. The editor and independent reviewer must explicitly inspect centering, both visible arms/elbows, headroom and clothing in each panel at native and phone size. A source-pixel match or image-presence correlation does not pass this check: the source derivative may already contain the bad crop. Recheck the final assembled film after any graphic replacement, aspect conversion or zoom. An off-center subject or avoidably cropped arm is an editing defect to fix before delivery, even when inherited from an earlier reviewed component.
+
+RA-22 regression: three studio portraits copied into the after card at about2:43 matched their derivative JPEGs but lost too much arm room and were not centered like the approved example. Trace the originals, restore the approved framing, and inspect all panels in the actual film. Do not clear them by hash preservation alone.
+
+
+## Review timing for video edits (Dan, December 1, 2026)
+
+Use [daytime and overnight review pacing](PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing) when choosing how much to cut before asking Dan. This governs review timing across formats.
+
 ## The editor chooses takes (Dan, 2026-11-30)
 
 For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.
@@ -327,8 +375,8 @@ serves Dan's pages (the M6; M2 pages are mirrored there): it updates every exist
 - How to apply: spoken lines and the captions that print them stay as filmed, with no "claim lines" decision on a review page,
   in a handoff or in a delivery report. This replaces the job docs' "claim lines flagged to me" step and the master list's open
   claim question (RA-06, RA-07, RA-15, RA-08, RA-16). Unchanged: on-screen GRAPHICS (cards, lower thirds, headlines) still
-  never print a number, user count or comparison he cannot back (memory `ad-copy-no-unbelievable-claims`), and a line he
-  ad-libbed that is NOT in the script can still be raised in one line.
+  never invent a number, user count or comparison (memory `ad-copy-no-unbelievable-claims`). Routine study details and
+  transcript uncertainty are handled under “Study details do not hold up approved edits” above, including approved ad-libs.
 
 ## Junk footage between takes is never a cutaway (Dan, 2026-10-16)
 
@@ -1203,7 +1251,7 @@ no content-style edits of ads ("such as making 5 shorts out of an ad").
 ## Approved workout-app format, M100 excerpt and future clip placeholders (Dan, 2026-09-28)
 
 - **Workout-functionality demonstrations:** WV-01 round8's upright phone, exercise list, visible tap, then natural-speed landscape exercise video above its description is the approved impressive presentation format. Reference: `/Volumes/Extreme/_edit_work/wv01-edit/round8/graphics/early-app-flow.mp4`, reviewed at about0:30. Preserve phone shell, side presenter, readable UI and intact exercise action. Its documented review composition is not a live interaction recording. For WV-01, replace leg press with an at-home, minimal-equipment exercise, preferably toe touches or another ab exercise; bodyweight squat is the fallback.
-- **Old-channel exercise proof:** Dan approved the exact M100 original4:48-4:55 excerpt in WV-01 round8 for future exercise / Six Pack Shortcuts references outside diet context. Reuse `/Volumes/Extreme/_edit_work/wv01-edit/round8/graphics/m100-288-295.mp4`; full source `/Volumes/Extreme/_edit_work/wv01-edit/round7/assets/m100-complete.mp4`, original source288-295seconds, full YouTube-page treatment. This specific selection supersedes the older solo-Dan-only selection rule for this excerpt. Keep diet footage for diet references.
+- The approved WV-01 M100 excerpt (source 4:48–4:55) remains available when the script specifically references M100s. For general channel history, use [the two-shot credibility standard](#sixpackabscom-channel-credibility).
 - **Future contextual previews:** When planned AI motion is not ready, show labelled START/END-frame placeholders at its intended location within the opening/context review so Dan can judge the scene with surrounding speech. This is a preview convention, not a finished clip or authorization for a complete placeholder film. Dan explicitly exempts WV-01 and its next round: do not retrofit placeholders into this video. Approved actual motion can still be inserted normally.
 
 ## Lock the graphic style before editing; AI clip frames first; AI openers (Dan, 2026-09-27)
@@ -1220,9 +1268,28 @@ no content-style edits of ads ("such as making 5 shorts out of an ad").
 - Applies to every surface: Instagram, Facebook, TikTok photo posts, covers, thumbnails, site images and in-video real-photo displays. Real shorts are untouched. Instagram needs aspect 0.8 to 1.91.
 - Before queuing any photo post, check it for the Speedo. Crops, boxes and swap maps from 2026-09-27: `photos/finalized social media photos/_speedo-crops-20260927/`. Swap mechanics: `scripts/blotato/swap_media.py` (its "new schedule not found" line is read lag; re-fetch and MD5-check).
 
+
+## Realistic human performance in complex AI scenes
+
+Watch the entire take at normal speed, then watch the selected frames between the preceding shot and the reaction, with the intended crop, grade and cue. Check the beginning, the hardest movement and the last visible frame. Look for skin that keeps its age, texture and natural variation as wet highlights or shadows move. Watch the face, hands and unclothed skin during the reveal and any end-card replay.
+
+Follow the action through a complete transfer of weight. For a step, watch the supporting leg load, the body rise over it and the trailing leg release. Check grip and rail contact, displaced water, the direction of the gaze and whether people in the background behave naturally. A closer angle can hide a footfall when the knee, hip and shoulder still communicate the transfer. Ground the judgment in the shot as a viewer will see it.
+
+Regenerate a key shot when skin looks waxy or painted, the subject glides or poses through the action, or someone freezes in the background. Change what caused the failure: use a real movement reference for timing, simplify the blocking or try an angle that makes the action readable. Compare the replacement in the same edit. Use a shorter selection only if it still tells the whole intended beat. Preserve the approved character, physique, wardrobe and music cue through retries.
+
+Dan’s reference is the Great Again T L17 front pool exit, approved December 4, 2026. In the [approved opening](http://127.0.0.1:10424/pool-exit-r2/pool-exit-t3.mp4), watch 10.90–13.00 seconds. The man checks his footing, loads the knee and rises before the women react. Source archive `G-997e6b498f586e6f`, take `L17-r3-09-t3`, native frames 20–69 at 24 fps. Use this as a performance benchmark across formats. Camera angle and shot length are editorial choices for each scene.
+
+## AI-generated scene disclosures
+
+For every editor and video format, burn **Dramatization - AI Generated Animation** into each moving AI scene that calls for disclosure. Use the exact capitalization and spaced ASCII hyphen. Show the line from the first through the last visible frame of the dramatization. For an inset, center it near the bottom of the generated picture and track the picture. Keep it clear of captions, faces, the demonstrated action and platform controls. If an inset makes it illegible, enlarge the inset or adapt the type and lower margin.
+
+Use Poppins Medium in light gray `#C8CDD1`, centered at the bottom. At 1920×1080 use 54 px type, a 2 px dark edge and a subtle shadow, with about 35 px clear below the letters. This is Dan’s phone-readable revision to the Great Again T treatment. Scale with picture height and cap by width to keep the full phrase inside narrower frames. Inspect the finished video at 360–390 px picture width without zooming, on both bright and dark scenes. Check the whole line against the captions and watch the first and last frame of each labeled shot. If it is difficult to read, increase type or contrast and recheck. Keep the background free of a badge or box. Use [the shared FFmpeg filter](scene_disclosure.py) with `Media/codex-video-trial/assets/fonts/Poppins-Medium.ttf`.
+
+This treatment supersedes older corner pills and actor/scene labels for moving dramatizations. The existing disclosure criteria below, provenance records, real-photo credits, and distinct rules for still images and upload metadata continue to apply.
+
 ## AI imagery disclosures depend on deception risk (Dan, 2026-11-15)
 
-Applies to every new or revised video made by Claude or Codex. Disclose AI imagery when viewers could reasonably feel deceived if they mistook it for a real image. Images of people almost always need disclosure, especially fabricated physiques, transformations, before/after pictures or apparent real-world proof. Ordinary illustrative food, landscapes and other non-person shots usually do not need an on-screen AI disclaimer when they are not deceptive. Non-person imagery still needs disclosure when its presentation could mislead viewers about actual evidence, events or results. Do not add blanket AI labels to harmless food or landscape illustrations.
+Applies to every new or revised video made by Claude, Codex or Antigravity. Disclose AI imagery when viewers could reasonably feel deceived if they mistook it for a real image. Images of people almost always need disclosure, especially fabricated physiques, transformations, before/after pictures or apparent real-world proof. Ordinary illustrative food, landscapes and other non-person shots usually do not need an on-screen AI disclaimer when they are not deceptive. Non-person imagery still needs disclosure when its presentation could mislead viewers about actual evidence, events or results. Do not add blanket AI labels to harmless food or landscape illustrations.
 
 Keep internal source/provenance records even when no on-screen label is needed. Preserve the real-physique-photo wording “Real photo(s) of me, not AI-generated”, existing thumbnail/moving-footage exceptions, and safe placement for labels that are needed. Apply this risk-based rule before older blanket instructions to label every AI image or clip. Previously approved exports stay unchanged unless Dan requests revision. DS-39's ending food labels are explicitly removed at his request.
 
@@ -1234,7 +1301,7 @@ Keep internal source/provenance records even when no on-screen label is needed. 
 ## When an AI picture needs disclosure, place its label ON that picture (Dan, 2026-10-30, RO-21 at 5:27)
 
 - Dan: *"when I have an AI-generated scene in the background within a non-AI-generated scene, I want the AI-generated label to be on the TV or specifically on the background image (just so that doesn't create confusion and make everybody think the entire scene is AI-generated)."* Applies to future videos, Claude and Codex; existing approved films stay as they are.
-- A label in the frame's corner says the whole scene is AI. The label sits inside the AI picture: on the TV, phone screen, card or inset, sized to it, and it moves with it. A fully AI full-screen clip keeps its normal corner label.
+- A label in the frame's corner says the whole scene is AI. The label sits inside the AI picture: on the TV, phone screen, card or inset, sized to it, and it moves with it. A full-screen AI dramatization uses the bottom-center scene disclosure above.
 - `greenscreen-bg`: new plans from `planner.py` set `chip_on_tv: true` on `set` segments (a smaller label inside the TV's top-left, drawn sharp over the depth of field). A hand-written plan sets it too. Keep the label clear of the picture's face and abs (rule above), and if a left-third card covers the TV's left side, place the picture and card so the label still shows.
 
 ## AI label on uploads: only for real AI footage (Dan, 2026-09-27)
@@ -1345,7 +1412,7 @@ something that we can publish."* Every point below is a standing rule for every 
 ## A before and an after never share one screen in a video (Dan, 2026-11-05)
 
 - Dan, on the round 1 opening of I'm 41. Here Are The 10 Exercises I Do Every Week (RO-32), a two-card before/after pair: *"just remember our rule going forward of avoiding a before-and-after on the same screen."*
-- In videos, show the before photos as one full-screen graphic, then cut to the after photos as their own full-screen graphic. No side-by-side pair cards. Reuse the existing three-photo before and after graphics where they fit. Claude and Codex, every format. Already approved exports stay as they are. Memory `no-before-after-same-screen`.
+- In videos, show the before photos as one full-screen graphic, then show a few full seconds of live presenter footage before introducing the after photos as their own full-screen graphic. No side-by-side pair cards. Reuse the existing three-photo before and after graphics where they fit. Claude and Codex, every format. Already approved exports stay as they are. Memory `no-before-after-same-screen`.
 
 ## A before and after picture are the SAME PERSON (Dan, 2026-09-12)
 
@@ -1372,7 +1439,7 @@ something that we can publish."* Every point below is a standing rule for every 
 
 ## Reusing Dan's previously produced videos (Dan, 2026-09-17)
 
-- **Old-channel proof: Dan is the main speaker, inside the full YouTube page.** Always select a native close-up of Dan talking, not a two-person shot where Mike Chang speaks and Dan looks like a sidekick. Keep the video playing inside the full screen capture with channel name, subscribers and views legible; never crop away the page. Use the diet clip for diet references and the M100s clip for exercise/SixPackAbs.com references. Dan reaffirmed this after rejecting Ad14 R3 at 0:24 (2026-09-17).
+- For past-channel proof, follow [SixPackAbs.com channel credibility](#sixpackabscom-channel-credibility).
 - **Use the finished edited export, never the raw camera source.** When an edit borrows footage from any of Dan's previously produced videos, source it from the final edited/color-corrected master. Never use raw, ungraded or unfinished footage merely because it is higher resolution or easier to locate. If the finished export cannot be found, keep the scene unresolved while searching rather than silently substituting raw footage.
 
 
@@ -1390,7 +1457,7 @@ something that we can publish."* Every point below is a standing rule for every 
 
 ## Real-photo labels include touched-up photographs (Dan, 2026-10-17)
 
-- Label a real photograph as real, not AI-generated, even when it has been retouched or touched up. Use **“Real photo of me, not AI-generated”** for one photo and **“Real photos of me, not AI-generated”** for a group (title capitalization in the graphic). Do not substitute “Retouched photo(s) of me.” The distinction is a real photographic source versus a fundamentally AI-generated image; ordinary touch-ups do not change that classification.
+- Label a real photograph as real, not AI-generated, even when it has been retouched or touched up. For current edits, use **“Real Photo of Me”** for one photo and **“Real Photos of Me”** for a group, per Dan’s December 2 update. Do not substitute “Retouched photo(s) of me.” The distinction is a real photographic source versus a fundamentally AI-generated image; ordinary touch-ups do not change that classification.
 - Dan's exact RO-26 revision: replace “Retouched Photos Of Me” on the opening trio at about 0:01 with **“Real Photos Of Me, Not AI-Generated.”** Preserve the photographs, composition and timing.
 - Keep source provenance internally. A fundamentally AI-generated image remains AI-generated; this does not reclassify RO-26's rejected pool image. Keep the existing label-clearance rules and the thumbnail/real-moving-footage exceptions below.
 
@@ -1575,6 +1642,12 @@ something that we can publish."* Every point below is a standing rule for every 
   the M2 gives 8. See both Macs: `editroute.py status` (read-only, covered by the render-queue authorization).
 - Tool and details: `.claude/skills/_shared/editroute/README.md`.
 
+## Send every review round to the requesting chat
+
+The chat where Dan asked for the edit owns delivery of each review round, including frame pairs, motion tests, excerpts and full cuts. On a queued or remote edit, record the job, round, requesting chat and worker location in the existing checkpoint before yielding production to the worker. Keep the requesting chat attached to the running session or wait there for the job’s result in bounded intervals. With a separate M2 worker, check that worker’s checkpoint or queue entry. A worker message to itself, a dashboard update and an M6 notification can all happen while Dan is still waiting for the link in his chat. A queue instruction to close the worker does not close this handoff.
+
+As soon as the round passes its required checks, verify the review URL on Dan’s M6 and the exact round’s media or stills. Immediately post the clickable link first in the requesting chat, followed by the watch range or frame pair and the decision Dan needs to make. Send the existing M6 review notification once for that round, counting one already sent by the queue. Record delivery after posting. On resume, compare the latest ready round with the last one posted in that chat and send any missing link immediately, even if the URL was reused. Repair a broken link or report the actual blocker in that chat. An explicit delivery time requested by Dan takes precedence.
+
 ## Active edit cap: at most 5 edits doing production at once (Dan, 2026-10-21)
 
 - **At most 5 video edits do production work at once, Claude and Codex together.** Production = render-queue jobs,
@@ -1583,9 +1656,7 @@ something that we can publish."* Every point below is a standing rule for every 
   caps edits. Tool and details: `.claude/skills/_shared/editcap/README.md`.
 - **Every edit acquires a slot before its first production step and on every resume:**
   `python3 .claude/skills/_shared/editcap/editcap.py acquire <JOB> --title "<title>" --type <LFC|SFC|SFL|AD>`.
-  Exit 0: go. Exit 3: waiting. Do no rendering, generation, building or spending; read-only prep is fine. Arm the
-  auto-start (Claude: `editcap.py wait <JOB>` with `run_in_background`; Codex: a 10-minute heartbeat automation on
-  the thread that runs `acquire` and continues on exit 0), tell Dan the place in line in one line, end the turn.
+  Exit 0: go. Exit 3: waiting. Do no rendering, generation, building or spending; read-only prep is fine. Keep the requesting chat attached to the existing queue or worker and follow the [review handoff](#send-every-review-round-to-the-requesting-chat).
 - **Waiting on Dan holds no slot.** Review page up, awaiting picks, NEEDS-DAN: `editcap.py release <JOB> --review`.
   When his notes arrive, `acquire` again. Finished: `editcap.py release <JOB>`. The next waiting edit starts by itself.
   If `release` prints `WAKE claude ...`, send that session the message.
@@ -1653,11 +1724,7 @@ the edit slots of both Macs into a time range on the edit desk (http://127.0.0.1
 - **Per-drive caps:** each drive runs at most its cap of heavy steps at once, Extreme 2, Expansion 3, internal 6,
   Seagate 2 until measured (`renderq/drives.json`, measured with `renderq/drivebench.py`). A waiter whose drive is full
   steps aside and the next job on another drive goes first. `renderq.py drives` shows each drive's load and free space.
-- **Every new job's work folder comes from the queue:** `python3 .claude/skills/_shared/renderq/renderq.py workdir
-  <JOB> --need <GB>` prints and creates it: the job's existing `/Volumes/<drive>/_edit_work/<JOB>/` on any drive (a job
-  never splits across drives), else one on the least busy plugged-in work drive with room (Extreme keeps 30 GB free,
-  the hard disks 100 GB). Do not type a drive for a new job. `--source <footage>` steers away from the hard disk the
-  footage is on; `--why` prints the scores. Rounds of an existing video stay in its folder.
+- **Editing storage.** Prefer the assigned Mac’s directly attached editing SSD (SSK SSD on the M6, Extreme on the M2), then its internal SSD when the work leaves at least 80 GB free. If neither fits, check both fast drives on the other Mac and run on the drive’s owner when the job can move. Expansion is for originals and checksummed archives. Use it for edits only when fresh owner checks confirm all four faster drives lack room for that specific job and the M2 can reserve enough room on Expansion. Busy slots, missing volumes, permission failures, cached readings and unreachable Macs do not count as shortages. Give `renderq.py workdir JOB --need GB` the peak additional space for staged media, scratch, intermediates and exports. Keep running rounds in place. Move older work between rounds using a verified copy, a small local render and an updated owner path. Keep the original and review links. Never rely on Expansion as the only copy.
 - **Throwaway files go in scratch on the internal SSD:** `renderq.py scratch <JOB>` prints `/tmp/absbyai-scratch/<JOB>`
   while the internal SSD keeps 50 GB free (else `_scratch` in the job folder). Frame dumps, test renders, temporary
   intermediates that nothing reads after the step that made them. Never review images, anything Dan sees, or caches a
