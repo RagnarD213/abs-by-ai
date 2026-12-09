@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Great Again T S11 paid ad setup](handoff-20261209-ra33-gat-s11-ad-setup.md), 2026-12-09. **Awaiting cover pick in GAT S11 Setup.** Dan approved RA-33 R3. Final master and owner-only backup verified. [Eight cover choices](http://127.0.0.1:10480/). Paid placement awaits quiz fulfillment and campaign settings.
+
 - [All American Greens Upsell 1: Pre-Paid Packs R1 on the M2 (WV-09)](handoff-20261209-wv09-aag-upsell-1-r1-m2.md), 2026-12-09. **OPEN: Dan starts it. Claude Opus 5.5 high, new session on SSH `m2`.** Routed to the M2 (chroma key, M6 slots full); sidecar and approved WV-04 R5 model located; nothing claimed or rendered. Same usage guard as WV-08.
 
 - [All American Greens VSL R1 on the M2 (WV-08)](handoff-20261209-wv08-aag-vsl-r1-m2.md), 2026-12-09. **OPEN: Dan starts it. Claude Opus 5.5 high, new session on SSH `m2`.** Prep done on the M6 (routing, sidecar, approved WV-03 R16 model located); nothing claimed or rendered. Usage guard: stop at 90% weekly, Joint Vigor OTO1 first.
