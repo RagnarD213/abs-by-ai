@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-08T12:31:39.769Z",
-  "day": "2026-12-07",
+  "generatedAt": "2026-12-09T12:31:39.257Z",
+  "day": "2026-12-08",
   "window": {
-    "from": "2026-11-30",
-    "to": "2026-12-07",
+    "from": "2026-12-01",
+    "to": "2026-12-08",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 80.59,
-    "spend7dMean": 69.94,
+    "spendYesterday": 77.15,
+    "spend7dMean": 67.22,
     "deltaPct": 0.15,
     "platformsLive": [
       "meta",
@@ -53,8 +53,8 @@
       "scope": "campaign",
       "kind": "cpa_degraded",
       "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
-      "headline": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT cost per conversion rose to $0.84",
-      "detail": "Its own 7-day average is $0.55 (+53%).",
+      "headline": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT cost per conversion rose to $0.83",
+      "detail": "Its own 7-day average is $0.54 (+54%).",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023"
     },
     {
@@ -63,8 +63,8 @@
       "scope": "campaign",
       "kind": "cpa_degraded",
       "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
-      "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT cost per conversion rose to $1.58",
-      "detail": "Its own 7-day average is $0.41 (+285%).",
+      "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT cost per conversion rose to $1.27",
+      "detail": "Its own 7-day average is $0.42 (+202%).",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721"
     }
   ],
@@ -139,25 +139,25 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 80.59,
-      "spend7dMean": 69.94,
+      "spend": 77.15,
+      "spend7dMean": 67.22,
       "deltaPct": 0.15,
       "yesterday": {
-        "from": "2026-12-07",
-        "to": "2026-12-07",
-        "spend": 80.59,
-        "clicks": 372,
-        "conversions": 303,
-        "estSubscribers": 154.59,
-        "estCostPerSubscriber": 0.52
+        "from": "2026-12-08",
+        "to": "2026-12-08",
+        "spend": 77.15,
+        "clicks": 358,
+        "conversions": 298,
+        "estSubscribers": 152.04,
+        "estCostPerSubscriber": 0.51
       },
       "last7d": {
-        "from": "2026-12-01",
-        "to": "2026-12-07",
-        "spend": 470.58,
-        "clicks": 2019,
-        "conversions": 1551,
-        "estSubscribers": 791.33,
+        "from": "2026-12-02",
+        "to": "2026-12-08",
+        "spend": 468.16,
+        "clicks": 1920,
+        "conversions": 1545,
+        "estSubscribers": 788.27,
         "estCostPerSubscriber": 0.59
       },
       "conversionInflation": 1.96,
@@ -169,39 +169,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 31.84,
-          "results": 38,
-          "impressions": 2750,
-          "clicks": 47,
-          "costPerResult": 0.84,
+          "spend": 33.09,
+          "results": 40,
+          "impressions": 2083,
+          "clicks": 65,
+          "costPerResult": 0.83,
           "baseline": {
             "days": 7,
-            "meanSpend": 27.81,
-            "totalSpend": 194.68,
-            "clicks": 427,
-            "results": 353,
-            "costPerResult": 0.55
+            "meanSpend": 28.13,
+            "totalSpend": 196.92,
+            "clicks": 438,
+            "results": 366,
+            "costPerResult": 0.54
           },
           "yesterday": {
-            "from": "2026-12-07",
-            "to": "2026-12-07",
-            "spend": 31.84,
-            "clicks": 47,
-            "conversions": 38,
-            "estSubscribers": 19.39,
-            "estCostPerSubscriber": 1.64
+            "from": "2026-12-08",
+            "to": "2026-12-08",
+            "spend": 33.09,
+            "clicks": 65,
+            "conversions": 40,
+            "estSubscribers": 20.41,
+            "estCostPerSubscriber": 1.62
           },
           "last7d": {
-            "from": "2026-12-01",
-            "to": "2026-12-07",
-            "spend": 196.92,
-            "clicks": 439,
-            "conversions": 365,
-            "estSubscribers": 186.22,
-            "estCostPerSubscriber": 1.06
+            "from": "2026-12-02",
+            "to": "2026-12-08",
+            "spend": 200.4,
+            "clicks": 449,
+            "conversions": 363,
+            "estSubscribers": 185.2,
+            "estCostPerSubscriber": 1.08
           },
-          "estSubscribers": 186.22,
-          "estCostPerSubscriber": 1.06,
+          "estSubscribers": 185.2,
+          "estCostPerSubscriber": 1.08,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -210,39 +210,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 30.1,
-          "results": 19,
-          "impressions": 1859,
-          "clicks": 36,
-          "costPerResult": 1.58,
+          "spend": 21.66,
+          "results": 17,
+          "impressions": 1224,
+          "clicks": 34,
+          "costPerResult": 1.27,
           "baseline": {
             "days": 7,
-            "meanSpend": 26.11,
-            "totalSpend": 182.8,
-            "clicks": 532,
-            "results": 447,
-            "costPerResult": 0.41
+            "meanSpend": 22.98,
+            "totalSpend": 160.88,
+            "clicks": 467,
+            "results": 380,
+            "costPerResult": 0.42
           },
           "yesterday": {
-            "from": "2026-12-07",
-            "to": "2026-12-07",
-            "spend": 30.1,
-            "clicks": 36,
-            "conversions": 19,
-            "estSubscribers": 9.69,
-            "estCostPerSubscriber": 3.11
+            "from": "2026-12-08",
+            "to": "2026-12-08",
+            "spend": 21.66,
+            "clicks": 34,
+            "conversions": 17,
+            "estSubscribers": 8.67,
+            "estCostPerSubscriber": 2.5
           },
           "last7d": {
-            "from": "2026-12-01",
-            "to": "2026-12-07",
-            "spend": 160.88,
-            "clicks": 470,
-            "conversions": 380,
-            "estSubscribers": 193.88,
-            "estCostPerSubscriber": 0.83
+            "from": "2026-12-02",
+            "to": "2026-12-08",
+            "spend": 153.11,
+            "clicks": 390,
+            "conversions": 311,
+            "estSubscribers": 158.67,
+            "estCostPerSubscriber": 0.96
           },
-          "estSubscribers": 193.88,
-          "estCostPerSubscriber": 0.83,
+          "estSubscribers": 158.67,
+          "estCostPerSubscriber": 0.96,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -251,80 +251,39 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 11.24,
-          "results": 245,
-          "impressions": 33345,
-          "clicks": 279,
+          "spend": 10.8,
+          "results": 238,
+          "impressions": 32719,
+          "clicks": 243,
           "costPerResult": 0.05,
           "baseline": {
             "days": 7,
-            "meanSpend": 4.04,
-            "totalSpend": 28.31,
-            "clicks": 1035,
-            "results": 757,
+            "meanSpend": 4.6,
+            "totalSpend": 32.2,
+            "clicks": 1033,
+            "results": 787,
             "costPerResult": 0.04
           },
           "yesterday": {
-            "from": "2026-12-07",
-            "to": "2026-12-07",
-            "spend": 11.24,
-            "clicks": 279,
-            "conversions": 245,
-            "estSubscribers": 125,
+            "from": "2026-12-08",
+            "to": "2026-12-08",
+            "spend": 10.8,
+            "clicks": 243,
+            "conversions": 238,
+            "estSubscribers": 121.43,
             "estCostPerSubscriber": 0.09
           },
           "last7d": {
-            "from": "2026-12-01",
-            "to": "2026-12-07",
-            "spend": 32.2,
-            "clicks": 1033,
-            "conversions": 789,
-            "estSubscribers": 402.55,
+            "from": "2026-12-02",
+            "to": "2026-12-08",
+            "spend": 37.09,
+            "clicks": 1002,
+            "conversions": 856,
+            "estSubscribers": 436.73,
             "estCostPerSubscriber": 0.08
           },
-          "estSubscribers": 402.55,
+          "estSubscribers": 436.73,
           "estCostPerSubscriber": 0.08,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
-        {
-          "id": "24437265255",
-          "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
-          "spend": 5.18,
-          "results": 0,
-          "impressions": 221,
-          "clicks": 2,
-          "costPerResult": null,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 5.87,
-            "totalSpend": 41.08,
-            "clicks": 35,
-            "results": 15,
-            "costPerResult": 2.74
-          },
-          "yesterday": {
-            "from": "2026-12-07",
-            "to": "2026-12-07",
-            "spend": 5.18,
-            "clicks": 2,
-            "conversions": 0,
-            "estSubscribers": 0,
-            "estCostPerSubscriber": null
-          },
-          "last7d": {
-            "from": "2026-12-01",
-            "to": "2026-12-07",
-            "spend": 39.96,
-            "clicks": 29,
-            "conversions": 10,
-            "estSubscribers": 5.1,
-            "estCostPerSubscriber": 7.83
-          },
-          "estSubscribers": 5.1,
-          "estCostPerSubscriber": 7.83,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -333,39 +292,80 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
-          "spend": 1.75,
-          "results": 1,
-          "impressions": 177,
+          "spend": 5.86,
+          "results": 0,
+          "impressions": 415,
           "clicks": 7,
-          "costPerResult": 1.75,
+          "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 4.51,
-            "totalSpend": 31.54,
-            "clicks": 41,
-            "results": 9,
-            "costPerResult": 3.5
+            "meanSpend": 4.27,
+            "totalSpend": 29.9,
+            "clicks": 42,
+            "results": 7,
+            "costPerResult": 4.27
           },
           "yesterday": {
-            "from": "2026-12-07",
-            "to": "2026-12-07",
-            "spend": 1.75,
+            "from": "2026-12-08",
+            "to": "2026-12-08",
+            "spend": 5.86,
             "clicks": 7,
-            "conversions": 1,
-            "estSubscribers": 0.51,
+            "conversions": 0,
+            "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-12-01",
-            "to": "2026-12-07",
-            "spend": 29.9,
+            "from": "2026-12-02",
+            "to": "2026-12-08",
+            "spend": 30.44,
             "clicks": 42,
-            "conversions": 7,
-            "estSubscribers": 3.57,
-            "estCostPerSubscriber": 8.37
+            "conversions": 6,
+            "estSubscribers": 3.06,
+            "estCostPerSubscriber": 9.94
           },
-          "estSubscribers": 3.57,
-          "estCostPerSubscriber": 8.37,
+          "estSubscribers": 3.06,
+          "estCostPerSubscriber": 9.94,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24437265255",
+          "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
+          "spend": 5.13,
+          "results": 3,
+          "impressions": 153,
+          "clicks": 9,
+          "costPerResult": 1.71,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 5.71,
+            "totalSpend": 39.96,
+            "clicks": 28,
+            "results": 10,
+            "costPerResult": 4
+          },
+          "yesterday": {
+            "from": "2026-12-08",
+            "to": "2026-12-08",
+            "spend": 5.13,
+            "clicks": 9,
+            "conversions": 3,
+            "estSubscribers": 1.53,
+            "estCostPerSubscriber": 3.35
+          },
+          "last7d": {
+            "from": "2026-12-02",
+            "to": "2026-12-08",
+            "spend": 37.09,
+            "clicks": 32,
+            "conversions": 9,
+            "estSubscribers": 4.59,
+            "estCostPerSubscriber": 8.08
+          },
+          "estSubscribers": 4.59,
+          "estCostPerSubscriber": 8.08,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -374,33 +374,33 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
-          "spend": 0.48,
+          "spend": 0.61,
           "results": 0,
-          "impressions": 75,
-          "clicks": 1,
+          "impressions": 69,
+          "clicks": 0,
           "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 1.6,
-            "totalSpend": 11.21,
-            "clicks": 5,
+            "meanSpend": 1.53,
+            "totalSpend": 10.73,
+            "clicks": 6,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-07",
-            "to": "2026-12-07",
-            "spend": 0.48,
-            "clicks": 1,
+            "from": "2026-12-08",
+            "to": "2026-12-08",
+            "spend": 0.61,
+            "clicks": 0,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-12-01",
-            "to": "2026-12-07",
-            "spend": 10.73,
-            "clicks": 6,
+            "from": "2026-12-02",
+            "to": "2026-12-08",
+            "spend": 10.04,
+            "clicks": 5,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -417,11 +417,11 @@
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24086091285",
           "spend": 0,
           "results": 0,
-          "impressions": 1,
+          "impressions": 0,
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 1,
+            "days": 2,
             "meanSpend": 0,
             "totalSpend": 0,
             "clicks": 0,
@@ -429,8 +429,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-07",
-            "to": "2026-12-07",
+            "from": "2026-12-08",
+            "to": "2026-12-08",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -438,8 +438,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-12-01",
-            "to": "2026-12-07",
+            "from": "2026-12-02",
+            "to": "2026-12-08",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -458,8 +458,8 @@
           "scope": "campaign",
           "kind": "cpa_degraded",
           "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
-          "headline": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT cost per conversion rose to $0.84",
-          "detail": "Its own 7-day average is $0.55 (+53%).",
+          "headline": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT cost per conversion rose to $0.83",
+          "detail": "Its own 7-day average is $0.54 (+54%).",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023"
         },
         {
@@ -468,8 +468,8 @@
           "scope": "campaign",
           "kind": "cpa_degraded",
           "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
-          "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT cost per conversion rose to $1.58",
-          "detail": "Its own 7-day average is $0.41 (+285%).",
+          "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT cost per conversion rose to $1.27",
+          "detail": "Its own 7-day average is $0.42 (+202%).",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721"
         }
       ],
@@ -478,8 +478,8 @@
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-12-08T12:17:29.706Z",
-    "ageHours": 0.24,
+    "lastRunAt": "2026-12-09T12:18:31.084Z",
+    "ageHours": 0.22,
     "stale": false,
     "dryRun": true,
     "enabled": false,
@@ -1981,8 +1981,6 @@
       ],
       "dryRun": true,
       "actions": [
-        "WOULD: create \"REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df7WsYhnJ7x/",
-        "WOULD: create \"REEL | I already have abs | TEST::18111582302246844\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df7rQKWgK35/",
         "WOULD: create \"REEL | If you're in your 20s, stop chasing women and build your… | TEST::17974421790190811\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df97dBLjEtB/",
         "WOULD: create \"CAROUSEL | Carbs at night make you fat | TEST::18121202813089562\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df-yTP7ltB1/",
         "WOULD: create \"REEL | Here's why I stopped using the pen to inject Zepbound… | TEST::18122395900992343\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgAgKWLj56R/",
@@ -2005,21 +2003,11 @@
         "WOULD: create \"REEL | Here's how to come off Zepbound without gaining the fat back | TEST::18051554189620340\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgkjYS7BEhp/",
         "WOULD: create \"REEL | If you guys want good photos for Instagram or for your… | TEST::18140344123637570\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DglhGIGhVqh/",
         "WOULD: create \"REEL | Something you do near bedtime might be spiking your… | TEST::18258701866308166\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dgps4MtqCL_/",
-        "WOULD: create \"REEL | The number one mistake with fasting is breaking your… | TEST::18137066323874500\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgqqqNeSZaJ/"
+        "WOULD: create \"REEL | The number one mistake with fasting is breaking your… | TEST::18137066323874500\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgqqqNeSZaJ/",
+        "WOULD: create \"REEL | Here's how much protein you need on a GLP-1 so you lose… | TEST::18067914035546273\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgsRxTrBEwb/",
+        "WOULD: create \"REEL | The most important pro of spray tanning, in my opinion,… | TEST::17939551635419958\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgtPdbVBxYt/"
       ],
       "created": [
-        {
-          "type": "VIDEO",
-          "label": "REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404",
-          "mediaId": "18162875446508404",
-          "permalink": "https://www.instagram.com/reel/Df7WsYhnJ7x/"
-        },
-        {
-          "type": "VIDEO",
-          "label": "REEL | I already have abs | TEST::18111582302246844",
-          "mediaId": "18111582302246844",
-          "permalink": "https://www.instagram.com/reel/Df7rQKWgK35/"
-        },
         {
           "type": "VIDEO",
           "label": "REEL | If you're in your 20s, stop chasing women and build your… | TEST::17974421790190811",
@@ -2157,16 +2145,24 @@
           "label": "REEL | The number one mistake with fasting is breaking your… | TEST::18137066323874500",
           "mediaId": "18137066323874500",
           "permalink": "https://www.instagram.com/reel/DgqqqNeSZaJ/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Here's how much protein you need on a GLP-1 so you lose… | TEST::18067914035546273",
+          "mediaId": "18067914035546273",
+          "permalink": "https://www.instagram.com/reel/DgsRxTrBEwb/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | The most important pro of spray tanning, in my opinion,… | TEST::17939551635419958",
+          "mediaId": "17939551635419958",
+          "permalink": "https://www.instagram.com/reel/DgtPdbVBxYt/"
         }
       ],
       "enabled": false,
       "metrics": {
         "visitsField": "instagram_profile_visits",
         "followerDays": [
-          {
-            "day": "2026-11-24",
-            "follows": 0
-          },
           {
             "day": "2026-11-25",
             "follows": 4
@@ -2213,16 +2209,20 @@
           },
           {
             "day": "2026-12-06",
-            "follows": 0
+            "follows": 3
           },
           {
             "day": "2026-12-07",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-08",
             "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-12-06",
+        "settledThrough": "2026-12-07",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2243,8 +2243,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-11-30",
-          "until": "2026-12-06"
+          "since": "2026-12-01",
+          "until": "2026-12-07"
         },
         "follows": 0,
         "activeAds": [
@@ -2380,22 +2380,6 @@
       "warnings": [],
       "events24h": [],
       "candidates": [
-        {
-          "id": "18162875446508404",
-          "type": "VIDEO",
-          "label": "REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404",
-          "caption": "Rear delt flys work the most neglected muscle on your entire body. Your rear del",
-          "postedAt": "2026-11-19T15:01:59+0000",
-          "permalink": "https://www.instagram.com/reel/Df7WsYhnJ7x/"
-        },
-        {
-          "id": "18111582302246844",
-          "type": "VIDEO",
-          "label": "REEL | I already have abs | TEST::18111582302246844",
-          "caption": "I already have abs. What I care about now is keeping the weight off and thinking",
-          "postedAt": "2026-11-19T18:03:38+0000",
-          "permalink": "https://www.instagram.com/reel/Df7rQKWgK35/"
-        },
         {
           "id": "17974421790190811",
           "type": "VIDEO",
@@ -2579,9 +2563,25 @@
           "caption": "The number one mistake with fasting is breaking your fast with alcohol. Don't dr",
           "postedAt": "2026-12-08T00:00:43+0000",
           "permalink": "https://www.instagram.com/reel/DgqqqNeSZaJ/"
+        },
+        {
+          "id": "18067914035546273",
+          "type": "VIDEO",
+          "label": "REEL | Here's how much protein you need on a GLP-1 so you lose… | TEST::18067914035546273",
+          "caption": "Here's how much protein you need on a GLP-1 so you lose fat and not muscle. Stud",
+          "postedAt": "2026-12-08T15:02:03+0000",
+          "permalink": "https://www.instagram.com/reel/DgsRxTrBEwb/"
+        },
+        {
+          "id": "17939551635419958",
+          "type": "VIDEO",
+          "label": "REEL | The most important pro of spray tanning, in my opinion,… | TEST::17939551635419958",
+          "caption": "The most important pro of spray tanning, in my opinion, is that you get tan whil",
+          "postedAt": "2026-12-09T00:01:03+0000",
+          "permalink": "https://www.instagram.com/reel/DgtPdbVBxYt/"
         }
       ],
-      "generatedAt": "2026-12-08T12:17:20.035Z",
+      "generatedAt": "2026-12-09T12:18:17.015Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2590,7 +2590,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1722.53,
+    "ageHours": 1746.53,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -2754,409 +2754,409 @@
     "events24h": {
       "created": [
         {
-          "at": "2026-12-07T15:07:36.434Z",
+          "at": "2026-12-08T15:01:20.753Z",
           "campaign": "tier2",
-          "videoId": "AsGigxB9Edo",
-          "adId": "833906468331",
+          "videoId": "eFxgDS03FYA",
+          "adId": "834077703742",
           "via": "instant",
-          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · tier2 · 2026-12-07",
+          "name": "AT · How Much Protein You Need On A GLP-1 · yt:eFxgDS03FYA · tier2 · 2026-12-08",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Cut Adrenaline Before Bed",
-            "How The Oura Ring Fixed My Sleep",
-            "The Night Habit That Hurt My Sleep",
-            "My Oura Ring Sleep Data At 40",
-            "Sleep Better - My Evening Habit"
+            "How Much Protein I Eat Each Day",
+            "Protein When You Are Not Hungry",
+            "My Protein Snacks - What I Pick",
+            "Hit Protein On Smaller Meals",
+            "Protein At Lunch And Dinner"
           ],
           "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
-            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
-            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
+            "Daniel Rose explains how he plans protein when appetite is low. Not medical advice.",
+            "Protein snacks over carb snacks. Here's what Daniel Rose keeps on hand.",
+            "Men: see how to fit protein into smaller meals with chicken, sardines, jerky and eggs."
           ],
-          "templateAdId": "833901403655",
+          "templateAdId": "834089740934",
           "longHeadlines": [
-            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
-            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
-            "This video shows the evening habit I cut, and the wind down routine I use instead."
+            "Here's how much protein I aim for each day, and the snacks I use to get there.",
+            "This video shows how I hit my protein target when my appetite is small.",
+            "Daniel Rose shows the protein he eats at lunch, at dinner and in between."
           ]
         },
         {
-          "at": "2026-12-07T15:07:38.638Z",
+          "at": "2026-12-08T15:01:22.781Z",
           "campaign": "tier1",
-          "videoId": "AsGigxB9Edo",
-          "adId": "833906519493",
+          "videoId": "eFxgDS03FYA",
+          "adId": "834157813433",
           "via": "instant",
-          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · tier1 · 2026-12-07",
+          "name": "AT · How Much Protein You Need On A GLP-1 · yt:eFxgDS03FYA · tier1 · 2026-12-08",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Cut Adrenaline Before Bed",
-            "How The Oura Ring Fixed My Sleep",
-            "The Night Habit That Hurt My Sleep",
-            "My Oura Ring Sleep Data At 40",
-            "Sleep Better - My Evening Habit"
+            "How Much Protein I Eat Each Day",
+            "Protein When You Are Not Hungry",
+            "My Protein Snacks - What I Pick",
+            "Hit Protein On Smaller Meals",
+            "Protein At Lunch And Dinner"
           ],
           "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
-            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
-            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
+            "Daniel Rose explains how he plans protein when appetite is low. Not medical advice.",
+            "Protein snacks over carb snacks. Here's what Daniel Rose keeps on hand.",
+            "Men: see how to fit protein into smaller meals with chicken, sardines, jerky and eggs."
           ],
-          "templateAdId": "833924374952",
+          "templateAdId": "833954145570",
           "longHeadlines": [
-            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
-            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
-            "This video shows the evening habit I cut, and the wind down routine I use instead."
+            "Here's how much protein I aim for each day, and the snacks I use to get there.",
+            "This video shows how I hit my protein target when my appetite is small.",
+            "Daniel Rose shows the protein he eats at lunch, at dinner and in between."
           ]
         },
         {
-          "at": "2026-12-07T15:07:40.155Z",
+          "at": "2026-12-08T15:01:24.167Z",
           "campaign": "us",
-          "videoId": "AsGigxB9Edo",
-          "adId": "834041211539",
+          "videoId": "eFxgDS03FYA",
+          "adId": "834157820339",
           "via": "instant",
-          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · us · 2026-12-07",
+          "name": "AT · How Much Protein You Need On A GLP-1 · yt:eFxgDS03FYA · us · 2026-12-08",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Cut Adrenaline Before Bed",
-            "How The Oura Ring Fixed My Sleep",
-            "The Night Habit That Hurt My Sleep",
-            "My Oura Ring Sleep Data At 40",
-            "Sleep Better - My Evening Habit"
+            "How Much Protein I Eat Each Day",
+            "Protein When You Are Not Hungry",
+            "My Protein Snacks - What I Pick",
+            "Hit Protein On Smaller Meals",
+            "Protein At Lunch And Dinner"
           ],
           "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
-            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
-            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
-          ],
-          "templateAdId": "833971595699",
-          "longHeadlines": [
-            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
-            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
-            "This video shows the evening habit I cut, and the wind down routine I use instead."
-          ]
-        },
-        {
-          "at": "2026-12-07T15:07:41.513Z",
-          "campaign": "rmktg-site",
-          "videoId": "AsGigxB9Edo",
-          "adId": "834041211977",
-          "via": "instant",
-          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · rmktg-site · 2026-12-07",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Cut Adrenaline Before Bed",
-            "How The Oura Ring Fixed My Sleep",
-            "The Night Habit That Hurt My Sleep",
-            "My Oura Ring Sleep Data At 40",
-            "Sleep Better - My Evening Habit"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
-            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
-            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
-          ],
-          "templateAdId": "833924379539",
-          "longHeadlines": [
-            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
-            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
-            "This video shows the evening habit I cut, and the wind down routine I use instead."
-          ]
-        },
-        {
-          "at": "2026-12-07T15:07:42.789Z",
-          "campaign": "rmktg-yt",
-          "videoId": "AsGigxB9Edo",
-          "adId": "834041211983",
-          "via": "instant",
-          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · rmktg-yt · 2026-12-07",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Cut Adrenaline Before Bed",
-            "How The Oura Ring Fixed My Sleep",
-            "The Night Habit That Hurt My Sleep",
-            "My Oura Ring Sleep Data At 40",
-            "Sleep Better - My Evening Habit"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
-            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
-            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
-          ],
-          "templateAdId": "833845126921",
-          "longHeadlines": [
-            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
-            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
-            "This video shows the evening habit I cut, and the wind down routine I use instead."
-          ]
-        },
-        {
-          "at": "2026-12-07T15:07:44.126Z",
-          "campaign": "us-rmktg-site",
-          "videoId": "AsGigxB9Edo",
-          "adId": "833906526909",
-          "via": "instant",
-          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · us-rmktg-site · 2026-12-07",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Cut Adrenaline Before Bed",
-            "How The Oura Ring Fixed My Sleep",
-            "The Night Habit That Hurt My Sleep",
-            "My Oura Ring Sleep Data At 40",
-            "Sleep Better - My Evening Habit"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
-            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
-            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
-          ],
-          "templateAdId": "833924293592",
-          "longHeadlines": [
-            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
-            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
-            "This video shows the evening habit I cut, and the wind down routine I use instead."
-          ]
-        },
-        {
-          "at": "2026-12-07T15:07:45.722Z",
-          "campaign": "us-rmktg-yt",
-          "videoId": "AsGigxB9Edo",
-          "adId": "834041212025",
-          "via": "instant",
-          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · us-rmktg-yt · 2026-12-07",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Cut Adrenaline Before Bed",
-            "How The Oura Ring Fixed My Sleep",
-            "The Night Habit That Hurt My Sleep",
-            "My Oura Ring Sleep Data At 40",
-            "Sleep Better - My Evening Habit"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose shows the late night habit his Oura Ring flagged as a sleep disruptor.",
-            "Fast driving late at night spiked his heart rate. Here's what the Oura Ring showed.",
-            "Daniel Rose explains the wind down routine he uses before bed at 40 years old."
-          ],
-          "templateAdId": "833924293601",
-          "longHeadlines": [
-            "Here's the late night habit my Oura Ring showed was disrupting my sleep.",
-            "I drove fast late at night. Here's what my Oura Ring sleep scores showed.",
-            "This video shows the evening habit I cut, and the wind down routine I use instead."
-          ]
-        },
-        {
-          "at": "2026-12-08T00:05:57.234Z",
-          "campaign": "tier2",
-          "videoId": "quo6qbLR7s4",
-          "adId": "834089740934",
-          "via": "instant",
-          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · tier2 · 2026-12-08",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Never Break Your Fast With Alcohol",
-            "The Number 1 Fasting Mistake",
-            "How I Break My Fast",
-            "Alcohol And Fasting - What I Do",
-            "Why I Skip Alcohol When Fasting"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
-            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
-            "Men: see how I handle alcohol around fasting and my first meal of the day."
-          ],
-          "templateAdId": "833906468331",
-          "longHeadlines": [
-            "Here's why I never break my fast with alcohol, and what I do instead.",
-            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
-            "This video shows what I do with alcohol around my fasting window."
-          ]
-        },
-        {
-          "at": "2026-12-08T00:05:58.688Z",
-          "campaign": "tier1",
-          "videoId": "quo6qbLR7s4",
-          "adId": "833954145570",
-          "via": "instant",
-          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · tier1 · 2026-12-08",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Never Break Your Fast With Alcohol",
-            "The Number 1 Fasting Mistake",
-            "How I Break My Fast",
-            "Alcohol And Fasting - What I Do",
-            "Why I Skip Alcohol When Fasting"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
-            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
-            "Men: see how I handle alcohol around fasting and my first meal of the day."
-          ],
-          "templateAdId": "833924374952",
-          "longHeadlines": [
-            "Here's why I never break my fast with alcohol, and what I do instead.",
-            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
-            "This video shows what I do with alcohol around my fasting window."
-          ]
-        },
-        {
-          "at": "2026-12-08T00:06:00.262Z",
-          "campaign": "us",
-          "videoId": "quo6qbLR7s4",
-          "adId": "834010256536",
-          "via": "instant",
-          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · us · 2026-12-08",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Never Break Your Fast With Alcohol",
-            "The Number 1 Fasting Mistake",
-            "How I Break My Fast",
-            "Alcohol And Fasting - What I Do",
-            "Why I Skip Alcohol When Fasting"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
-            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
-            "Men: see how I handle alcohol around fasting and my first meal of the day."
+            "Daniel Rose explains how he plans protein when appetite is low. Not medical advice.",
+            "Protein snacks over carb snacks. Here's what Daniel Rose keeps on hand.",
+            "Men: see how to fit protein into smaller meals with chicken, sardines, jerky and eggs."
           ],
           "templateAdId": "834041211539",
           "longHeadlines": [
-            "Here's why I never break my fast with alcohol, and what I do instead.",
-            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
-            "This video shows what I do with alcohol around my fasting window."
+            "Here's how much protein I aim for each day, and the snacks I use to get there.",
+            "This video shows how I hit my protein target when my appetite is small.",
+            "Daniel Rose shows the protein he eats at lunch, at dinner and in between."
           ]
         },
         {
-          "at": "2026-12-08T00:06:01.866Z",
+          "at": "2026-12-08T15:01:25.979Z",
           "campaign": "rmktg-site",
-          "videoId": "quo6qbLR7s4",
-          "adId": "834010260175",
+          "videoId": "eFxgDS03FYA",
+          "adId": "834157830881",
           "via": "instant",
-          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · rmktg-site · 2026-12-08",
+          "name": "AT · How Much Protein You Need On A GLP-1 · yt:eFxgDS03FYA · rmktg-site · 2026-12-08",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Never Break Your Fast With Alcohol",
-            "The Number 1 Fasting Mistake",
-            "How I Break My Fast",
-            "Alcohol And Fasting - What I Do",
-            "Why I Skip Alcohol When Fasting"
+            "How Much Protein I Eat Each Day",
+            "Protein When You Are Not Hungry",
+            "My Protein Snacks - What I Pick",
+            "Hit Protein On Smaller Meals",
+            "Protein At Lunch And Dinner"
           ],
           "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
-            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
-            "Men: see how I handle alcohol around fasting and my first meal of the day."
+            "Daniel Rose explains how he plans protein when appetite is low. Not medical advice.",
+            "Protein snacks over carb snacks. Here's what Daniel Rose keeps on hand.",
+            "Men: see how to fit protein into smaller meals with chicken, sardines, jerky and eggs."
           ],
           "templateAdId": "834041211977",
           "longHeadlines": [
-            "Here's why I never break my fast with alcohol, and what I do instead.",
-            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
-            "This video shows what I do with alcohol around my fasting window."
+            "Here's how much protein I aim for each day, and the snacks I use to get there.",
+            "This video shows how I hit my protein target when my appetite is small.",
+            "Daniel Rose shows the protein he eats at lunch, at dinner and in between."
           ]
         },
         {
-          "at": "2026-12-08T00:06:03.462Z",
+          "at": "2026-12-08T15:01:27.739Z",
           "campaign": "rmktg-yt",
-          "videoId": "quo6qbLR7s4",
-          "adId": "834080806721",
+          "videoId": "eFxgDS03FYA",
+          "adId": "834023469303",
           "via": "instant",
-          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · rmktg-yt · 2026-12-08",
+          "name": "AT · How Much Protein You Need On A GLP-1 · yt:eFxgDS03FYA · rmktg-yt · 2026-12-08",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Never Break Your Fast With Alcohol",
-            "The Number 1 Fasting Mistake",
-            "How I Break My Fast",
-            "Alcohol And Fasting - What I Do",
-            "Why I Skip Alcohol When Fasting"
+            "How Much Protein I Eat Each Day",
+            "Protein When You Are Not Hungry",
+            "My Protein Snacks - What I Pick",
+            "Hit Protein On Smaller Meals",
+            "Protein At Lunch And Dinner"
           ],
           "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
-            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
-            "Men: see how I handle alcohol around fasting and my first meal of the day."
+            "Daniel Rose explains how he plans protein when appetite is low. Not medical advice.",
+            "Protein snacks over carb snacks. Here's what Daniel Rose keeps on hand.",
+            "Men: see how to fit protein into smaller meals with chicken, sardines, jerky and eggs."
           ],
-          "templateAdId": "834041211983",
+          "templateAdId": "834080806721",
           "longHeadlines": [
-            "Here's why I never break my fast with alcohol, and what I do instead.",
-            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
-            "This video shows what I do with alcohol around my fasting window."
+            "Here's how much protein I aim for each day, and the snacks I use to get there.",
+            "This video shows how I hit my protein target when my appetite is small.",
+            "Daniel Rose shows the protein he eats at lunch, at dinner and in between."
           ]
         },
         {
-          "at": "2026-12-08T00:06:05.031Z",
+          "at": "2026-12-08T15:01:29.320Z",
           "campaign": "us-rmktg-site",
-          "videoId": "quo6qbLR7s4",
-          "adId": "834010260367",
+          "videoId": "eFxgDS03FYA",
+          "adId": "834157837568",
           "via": "instant",
-          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · us-rmktg-site · 2026-12-08",
+          "name": "AT · How Much Protein You Need On A GLP-1 · yt:eFxgDS03FYA · us-rmktg-site · 2026-12-08",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Never Break Your Fast With Alcohol",
-            "The Number 1 Fasting Mistake",
-            "How I Break My Fast",
-            "Alcohol And Fasting - What I Do",
-            "Why I Skip Alcohol When Fasting"
+            "How Much Protein I Eat Each Day",
+            "Protein When You Are Not Hungry",
+            "My Protein Snacks - What I Pick",
+            "Hit Protein On Smaller Meals",
+            "Protein At Lunch And Dinner"
           ],
           "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
-            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
-            "Men: see how I handle alcohol around fasting and my first meal of the day."
+            "Daniel Rose explains how he plans protein when appetite is low. Not medical advice.",
+            "Protein snacks over carb snacks. Here's what Daniel Rose keeps on hand.",
+            "Men: see how to fit protein into smaller meals with chicken, sardines, jerky and eggs."
           ],
-          "templateAdId": "833924293592",
+          "templateAdId": "834010260367",
           "longHeadlines": [
-            "Here's why I never break my fast with alcohol, and what I do instead.",
-            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
-            "This video shows what I do with alcohol around my fasting window."
+            "Here's how much protein I aim for each day, and the snacks I use to get there.",
+            "This video shows how I hit my protein target when my appetite is small.",
+            "Daniel Rose shows the protein he eats at lunch, at dinner and in between."
           ]
         },
         {
-          "at": "2026-12-08T00:06:06.548Z",
+          "at": "2026-12-08T15:01:30.633Z",
           "campaign": "us-rmktg-yt",
-          "videoId": "quo6qbLR7s4",
-          "adId": "834010260916",
+          "videoId": "eFxgDS03FYA",
+          "adId": "834157837583",
           "via": "instant",
-          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · us-rmktg-yt · 2026-12-08",
+          "name": "AT · How Much Protein You Need On A GLP-1 · yt:eFxgDS03FYA · us-rmktg-yt · 2026-12-08",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "Never Break Your Fast With Alcohol",
-            "The Number 1 Fasting Mistake",
-            "How I Break My Fast",
-            "Alcohol And Fasting - What I Do",
-            "Why I Skip Alcohol When Fasting"
+            "How Much Protein I Eat Each Day",
+            "Protein When You Are Not Hungry",
+            "My Protein Snacks - What I Pick",
+            "Hit Protein On Smaller Meals",
+            "Protein At Lunch And Dinner"
           ],
           "inFeedOnly": false,
           "descriptions": [
-            "Daniel Rose explains why alcohol is the wrong way to break an intermittent fast.",
-            "Alcohol absorbs faster after a fast. Here's how Daniel Rose times his first meal.",
-            "Men: see how I handle alcohol around fasting and my first meal of the day."
+            "Daniel Rose explains how he plans protein when appetite is low. Not medical advice.",
+            "Protein snacks over carb snacks. Here's what Daniel Rose keeps on hand.",
+            "Men: see how to fit protein into smaller meals with chicken, sardines, jerky and eggs."
           ],
           "templateAdId": "834041212025",
           "longHeadlines": [
-            "Here's why I never break my fast with alcohol, and what I do instead.",
-            "Daniel Rose explains the number one fasting mistake and how he breaks his fast.",
-            "This video shows what I do with alcohol around my fasting window."
+            "Here's how much protein I aim for each day, and the snacks I use to get there.",
+            "This video shows how I hit my protein target when my appetite is small.",
+            "Daniel Rose shows the protein he eats at lunch, at dinner and in between."
+          ]
+        },
+        {
+          "at": "2026-12-09T00:15:23.617Z",
+          "campaign": "tier2",
+          "videoId": "On5vFUoI4vY",
+          "adId": "834200534081",
+          "via": "instant",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · tier2 · 2026-12-09",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Spray Tan, Not Sunbathe",
+            "Spray Tanning - My Top Reason",
+            "Get A Tan Without The Sun",
+            "The Case For Spray Tanning",
+            "How I Tan For Photos"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains the main reason he spray tans instead of sitting in the sun.",
+            "The sun is harsher on skin than most men think. Here's what a spray tan does instead.",
+            "Men: here's the top pro of spray tanning, explained in one short video."
+          ],
+          "templateAdId": "834089740934",
+          "longHeadlines": [
+            "Here's the main reason I spray tan instead of sitting in the sun. This video shows why.",
+            "I explain the top pro of spray tanning, and why I keep my skin out of the sun.",
+            "Spray tanning versus the sun - here's how I tan for photos at 40 years old."
+          ]
+        },
+        {
+          "at": "2026-12-09T00:15:25.245Z",
+          "campaign": "tier1",
+          "videoId": "On5vFUoI4vY",
+          "adId": "834119389618",
+          "via": "instant",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · tier1 · 2026-12-09",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Spray Tan, Not Sunbathe",
+            "Spray Tanning - My Top Reason",
+            "Get A Tan Without The Sun",
+            "The Case For Spray Tanning",
+            "How I Tan For Photos"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains the main reason he spray tans instead of sitting in the sun.",
+            "The sun is harsher on skin than most men think. Here's what a spray tan does instead.",
+            "Men: here's the top pro of spray tanning, explained in one short video."
+          ],
+          "templateAdId": "834157813433",
+          "longHeadlines": [
+            "Here's the main reason I spray tan instead of sitting in the sun. This video shows why.",
+            "I explain the top pro of spray tanning, and why I keep my skin out of the sun.",
+            "Spray tanning versus the sun - here's how I tan for photos at 40 years old."
+          ]
+        },
+        {
+          "at": "2026-12-09T00:15:26.763Z",
+          "campaign": "us",
+          "videoId": "On5vFUoI4vY",
+          "adId": "834119656225",
+          "via": "instant",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · us · 2026-12-09",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Spray Tan, Not Sunbathe",
+            "Spray Tanning - My Top Reason",
+            "Get A Tan Without The Sun",
+            "The Case For Spray Tanning",
+            "How I Tan For Photos"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains the main reason he spray tans instead of sitting in the sun.",
+            "The sun is harsher on skin than most men think. Here's what a spray tan does instead.",
+            "Men: here's the top pro of spray tanning, explained in one short video."
+          ],
+          "templateAdId": "834157820339",
+          "longHeadlines": [
+            "Here's the main reason I spray tan instead of sitting in the sun. This video shows why.",
+            "I explain the top pro of spray tanning, and why I keep my skin out of the sun.",
+            "Spray tanning versus the sun - here's how I tan for photos at 40 years old."
+          ]
+        },
+        {
+          "at": "2026-12-09T00:15:28.077Z",
+          "campaign": "rmktg-site",
+          "videoId": "On5vFUoI4vY",
+          "adId": "834065671146",
+          "via": "instant",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · rmktg-site · 2026-12-09",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Spray Tan, Not Sunbathe",
+            "Spray Tanning - My Top Reason",
+            "Get A Tan Without The Sun",
+            "The Case For Spray Tanning",
+            "How I Tan For Photos"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains the main reason he spray tans instead of sitting in the sun.",
+            "The sun is harsher on skin than most men think. Here's what a spray tan does instead.",
+            "Men: here's the top pro of spray tanning, explained in one short video."
+          ],
+          "templateAdId": "834157830881",
+          "longHeadlines": [
+            "Here's the main reason I spray tan instead of sitting in the sun. This video shows why.",
+            "I explain the top pro of spray tanning, and why I keep my skin out of the sun.",
+            "Spray tanning versus the sun - here's how I tan for photos at 40 years old."
+          ]
+        },
+        {
+          "at": "2026-12-09T00:15:29.919Z",
+          "campaign": "rmktg-yt",
+          "videoId": "On5vFUoI4vY",
+          "adId": "834119686219",
+          "via": "instant",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · rmktg-yt · 2026-12-09",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Spray Tan, Not Sunbathe",
+            "Spray Tanning - My Top Reason",
+            "Get A Tan Without The Sun",
+            "The Case For Spray Tanning",
+            "How I Tan For Photos"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains the main reason he spray tans instead of sitting in the sun.",
+            "The sun is harsher on skin than most men think. Here's what a spray tan does instead.",
+            "Men: here's the top pro of spray tanning, explained in one short video."
+          ],
+          "templateAdId": "834080806721",
+          "longHeadlines": [
+            "Here's the main reason I spray tan instead of sitting in the sun. This video shows why.",
+            "I explain the top pro of spray tanning, and why I keep my skin out of the sun.",
+            "Spray tanning versus the sun - here's how I tan for photos at 40 years old."
+          ]
+        },
+        {
+          "at": "2026-12-09T00:15:31.537Z",
+          "campaign": "us-rmktg-site",
+          "videoId": "On5vFUoI4vY",
+          "adId": "834065691243",
+          "via": "instant",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · us-rmktg-site · 2026-12-09",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Spray Tan, Not Sunbathe",
+            "Spray Tanning - My Top Reason",
+            "Get A Tan Without The Sun",
+            "The Case For Spray Tanning",
+            "How I Tan For Photos"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains the main reason he spray tans instead of sitting in the sun.",
+            "The sun is harsher on skin than most men think. Here's what a spray tan does instead.",
+            "Men: here's the top pro of spray tanning, explained in one short video."
+          ],
+          "templateAdId": "834157837568",
+          "longHeadlines": [
+            "Here's the main reason I spray tan instead of sitting in the sun. This video shows why.",
+            "I explain the top pro of spray tanning, and why I keep my skin out of the sun.",
+            "Spray tanning versus the sun - here's how I tan for photos at 40 years old."
+          ]
+        },
+        {
+          "at": "2026-12-09T00:15:33.510Z",
+          "campaign": "us-rmktg-yt",
+          "videoId": "On5vFUoI4vY",
+          "adId": "834200663246",
+          "via": "instant",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · us-rmktg-yt · 2026-12-09",
+          "status": "ENABLED",
+          "attempt": 1,
+          "headlines": [
+            "Why I Spray Tan, Not Sunbathe",
+            "Spray Tanning - My Top Reason",
+            "Get A Tan Without The Sun",
+            "The Case For Spray Tanning",
+            "How I Tan For Photos"
+          ],
+          "inFeedOnly": false,
+          "descriptions": [
+            "Daniel Rose explains the main reason he spray tans instead of sitting in the sun.",
+            "The sun is harsher on skin than most men think. Here's what a spray tan does instead.",
+            "Men: here's the top pro of spray tanning, explained in one short video."
+          ],
+          "templateAdId": "834157837583",
+          "longHeadlines": [
+            "Here's the main reason I spray tan instead of sitting in the sun. This video shows why.",
+            "I explain the top pro of spray tanning, and why I keep my skin out of the sun.",
+            "Spray tanning versus the sun - here's how I tan for photos at 40 years old."
           ]
         }
       ],
