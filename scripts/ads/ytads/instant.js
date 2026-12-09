@@ -72,8 +72,13 @@ function keyFor(campaignId, adGroupId) {
   return Object.keys(TARGETS).find(k => TARGETS[k].campaign === campaignId && (!TARGETS[k].adGroup || TARGETS[k].adGroup === adGroupId)) || null;
 }
 
+// Pure: SixPackAbs.com homepage URL with Demand Gen engagement UTMs per video (Dan 2026-12-09).
+function finalUrlFor(key, videoId) {
+  return `https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-engagement-${key}&utm_content=yt-${videoId}`;
+}
+
 // Pure: the create operation for one campaign.
-function createOp({ cid, adGroupId, name, set, template, videoAsset, isShort, status = 'ENABLED' }) {
+function createOp({ cid, adGroupId, name, set, template, videoAsset, isShort, status = 'ENABLED', finalUrls }) {
   const video = { asset: videoAsset };
   // Dan 2026-09-13: long-form runs in-feed only; Shorts keep the default (no preference).
   if (!isShort) video.adVideoAssetInfo = { adVideoAssetInventoryPreferences: IN_FEED_ONLY };
@@ -88,7 +93,7 @@ function createOp({ cid, adGroupId, name, set, template, videoAsset, isShort, st
   if (template.callToActions.length) dg.callToActions = template.callToActions.map(asset => ({ asset }));
   return { adGroupAdOperation: { create: {
     adGroup: `customers/${cid}/adGroups/${adGroupId}`, status,
-    ad: { name, finalUrls: template.finalUrls, demandGenVideoResponsiveAd: dg },
+    ad: { name, finalUrls: finalUrls || template.finalUrls, demandGenVideoResponsiveAd: dg },
   } } };
 }
 
@@ -173,7 +178,8 @@ function start({ pool, db, writeHeadlinesFor, config, ads = require('../api/clie
             const tpl = await templateFor(key);
             const name = engine.testAdName(video.id, key, now, video.title);
             const status = newAdStatus(now);
-            const op = createOp({ cid: ads.CID, adGroupId: tpl.adGroupId, name, set, template: tpl, videoAsset: asset, isShort: !!video.isShort, status });
+            const finalUrls = [finalUrlFor(key, video.id)];
+            const op = createOp({ cid: ads.CID, adGroupId: tpl.adGroupId, name, set, template: tpl, videoAsset: asset, isShort: !!video.isShort, status, finalUrls });
             const r = await ads.mutate([op], { note: `instant: new video ${video.id} → ${key}`, reason: 'ytads-instant' });
             const adId = String(r.results[0] || '').split('~').pop();
             done.add(`${key}:${video.id}`);
@@ -204,4 +210,4 @@ function start({ pool, db, writeHeadlinesFor, config, ads = require('../api/clie
   return { tick };
 }
 
-module.exports = { start, missing, createOp, keyFor, CAMPAIGNS, TARGETS, LOOKBACK_HOURS, newAdStatus };
+module.exports = { start, missing, createOp, finalUrlFor, keyFor, CAMPAIGNS, TARGETS, LOOKBACK_HOURS, newAdStatus };
