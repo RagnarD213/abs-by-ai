@@ -91,20 +91,20 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**[SL-23:REVIEW:2026-12-06:Antigravity:M6](http://127.0.0.1:9825/).**
+**[SL-23:REVIEW:2026-12-08:Antigravity:M6](http://127.0.0.1:9826/).**
 
 **[DS-45:REVIEW:2026-12-06:Antigravity:M2](http://127.0.0.1:19457/).** R2 off-the-cuff (59.1 s, Cut A+B removed, 1.12x reply, dramatic C1625 B3) SHIP-verified; review ready.
 
 **[RA-30:SETUP:2026-12-02:Codex:M6](https://youtu.be/vyCCjwZgyB4).** Exact cut unlisted in HD with the revised X2 thumbnail verified. Google Ads draft awaits a Great Again T campaign.
 
-**DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Feb6 9AM CT (all4, X5, uploaded). `Docs/DS29_SETUP_RECEIPT_20261130.md`.
+**DS-29:QUEUED:2026-11-30:Antigravity.** Feb6 9AM CT. [Receipt](Docs/DS29_SETUP_RECEIPT_20261130.md).
 
 
 
 
-**SL-36:QUEUED:2026-12-02:Antigravity.** S1-S3 Feb2/4/9 9AM CT verified; Edit Queue uploaded. [Receipt](Docs/SL36_SETUP_RECEIPT_20261130.md).
+**SL-36:QUEUED:2026-12-02:Antigravity.** Feb2/4/9 9AM CT. [Receipt](Docs/SL36_SETUP_RECEIPT_20261130.md).
 
-**[DS-106:REVIEW:2026-12-06:Antigravity](http://127.0.0.1:9990/).** R3 Option-I ready (X7 saved; DS-50/51 queued). [Receipt](Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md).
+**DS-106:HOLD:2026-12-08:Antigravity.** R3+X7 waitlist Mar3 9AM CT; DS-50/51 queued. [Receipt](Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md).
 
 **DS-32:HOLD:2026-11-30:Codex.** AI Job R2 as-is with X1. Shared waitlist Feb 6, 9 AM CT. Next: existing release routine. `Docs/DS32_SETUP_RECEIPT_20261130.md`.
 
