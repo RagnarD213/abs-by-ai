@@ -6,7 +6,7 @@ metadata:
 ---
 Dan, 2026-11-14: "remind me of this next time we shoot, so we shoot this before coming up with new ideas."
 
-The doc: "Unfilmed Content And Ads (12-08)", https://docs.google.com/document/d/1Cyfv0x1dx47tbsSdww5JHZ1qwC6J4-AkRvWJgBMu2UY/edit (summary at top; 3 All American Greens long ads remaining after 12/08 Card 1, 2 Great Again T long ads, 35 content scripts + 1 outline-only from 11/13 and 10/23, 12 leftovers from 10/15). `/process-footage` rebuilds it after every shoot; the newest version is linked at the top of `Docs/NEXT_SHOOT_LIST.md`.
+The doc: "Unfilmed Content And Ads (12-08)", https://docs.google.com/document/d/1Cyfv0x1dx47tbsSdww5JHZ1qwC6J4-AkRvWJgBMu2UY/edit (summary at top; 0 All American Greens scripts left after 12/08 Cards 1 and 2, A21 filmed on C2001, 2 Great Again T long ads, 34 content scripts + 1 outline-only from 11/13 and 10/23, 12 leftovers from 10/15). `/process-footage` rebuilds it after every shoot; the newest version is linked at the top of `Docs/NEXT_SHOOT_LIST.md`.
 
 **Why:** finished, Dan-approved scripts were piling up unfilmed while new idea batches kept getting written.
 

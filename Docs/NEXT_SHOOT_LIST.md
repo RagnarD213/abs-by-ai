@@ -10,7 +10,7 @@ reason.
 
 Keep this file current: when something is filmed, delete its row and note the roll number.
 
-**FILM THIS FIRST (Dan, 2026-11-14; rebuilt 2026-12-08 after Card 1): the Unfilmed Content And Ads doc.** Every approved script not filmed on the 12/08 All American Greens shoot (Card 1: 3 long ads left), the 11/13 shoot, and the 10/23 shoot, plus 10/15 leftovers, with a summary at the top: https://docs.google.com/document/d/1Cyfv0x1dx47tbsSdww5JHZ1qwC6J4-AkRvWJgBMu2UY/edit . Dan: shoot this before coming up with new ideas. Any session planning a shoot or writing new ideas reminds him of it first. `/process-footage` rebuilds this doc after every shoot and updates this link.
+**FILM THIS FIRST (Dan, 2026-11-14; rebuilt 2026-12-08 after Cards 1 and 2): the Unfilmed Content And Ads doc.** Every approved script not yet filmed (all 27 All American Greens videos and long-form A21 were filmed on 12/08; 2 Great Again T long ads, 21 long-form content scripts, and 26 short-form content scripts remain), with a summary at the top: https://docs.google.com/document/d/1Cyfv0x1dx47tbsSdww5JHZ1qwC6J4-AkRvWJgBMu2UY/edit . Dan: shoot this before coming up with new ideas. Any session planning a shoot or writing new ideas reminds him of it first. `/process-footage` rebuilds this doc after every shoot and updates this link.
 
 **Shoot-day documents, since 2026-10-19:**
 - "Next Studio Shoot, Not Yet Filmed" (was "Next Shoot - Filming Document"),
