@@ -43,7 +43,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **SL-29:HOLD:2026-12-06:Antigravity.** Setup complete (R2 X1/X1/X2 approved, 12 uploads verified); waitlist Feb 22-24 9 AM CT. [Receipt](Docs/SL29_SETUP_RECEIPT_20261206.md).
 
-**SixPackAbs Articles:BLOCKED:2026-12-08:Antigravity.** Six ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`, `qvNGMIko6qQ`) passed `build.py --check` but cannot publish without the WordPress plugin; 3 newer Shorts (`AsGigxB9Edo`, `quo6qbLR7s4`, `eFxgDS03FYA`) wait for tomorrow. Next: install WordPress plugin and publish.
+**SixPackAbs Articles:BLOCKED:2026-12-09:Antigravity.** Eight ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`, `qvNGMIko6qQ`, `AsGigxB9Edo`, `JcHZYuqyn0M`) passed `build.py --check`, 3 duplicate Shorts skipped (`quo6qbLR7s4`, `eFxgDS03FYA`, `On5vFUoI4vY`), 0 unworked gaps left; cannot publish without WordPress plugin. Next: install WordPress plugin and publish all 8.
 
 **DS-54:HOLD:2026-12-05:Codex.** R2-A setup complete. [Waitlist receipt](Docs/DS54_SETUP_STATUS_20261205.md), planned Feb 20 at 9 AM Central.
 
