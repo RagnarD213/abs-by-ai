@@ -1,7 +1,7 @@
 'use strict';
 // node scripts/ads/ytads/instant.test.js — every new video must reach all seven targets (Dan 2026-10-18; US 2026-11-03; US remarketing 2026-11-07).
 const assert = require('assert');
-const { missing, keyFor, createOp, TARGETS, newAdStatus } = require('./instant.js');
+const { missing, keyFor, createOp, finalUrlFor, TARGETS, newAdStatus } = require('./instant.js');
 
 assert.deepStrictEqual(Object.keys(TARGETS), ['tier2', 'tier1', 'us', 'rmktg-site', 'rmktg-yt', 'us-rmktg-site', 'us-rmktg-yt']);
 assert.strictEqual(keyFor('24437265255', '201297112505'), 'us-rmktg-site');
@@ -18,8 +18,11 @@ const got = missing({ videos: [v], existing: new Set(['tier2:tnzIUH6RW7g', 'tier
 assert.deepStrictEqual(got[0].keys, ['us', 'rmktg-site', 'rmktg-yt', 'us-rmktg-site', 'us-rmktg-yt']);
 
 const op = createOp({ cid: '1', adGroupId: '2', name: 'n', set: { headlines: ['h'], longHeadlines: ['l'], descriptions: ['d'] },
-  template: { businessName: 'b', finalUrls: ['u'], logoImages: ['a'], callToActions: [] }, videoAsset: 'x', isShort: false, status: 'PAUSED' });
+  template: { businessName: 'SixPackAbs.com', finalUrls: ['u'], logoImages: ['a'], callToActions: ['c'] }, videoAsset: 'x', isShort: false, status: 'PAUSED',
+  finalUrls: [finalUrlFor('us', 'tnzIUH6RW7g')] });
 assert.strictEqual(op.adGroupAdOperation.create.status, 'PAUSED');
+assert.deepStrictEqual(op.adGroupAdOperation.create.ad.finalUrls, ['https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-engagement-us&utm_content=yt-tnzIUH6RW7g']);
+assert.deepStrictEqual(op.adGroupAdOperation.create.ad.demandGenVideoResponsiveAd.callToActions, [{ asset: 'c' }]);
 const release = { id: 'ro28test001', title: 'Got Abs? You need to see this.', published: '2026-11-19T16:00:00Z' };
 const onRelease = new Date('2026-11-19T16:01:00Z');
 const inputs = { now: onRelease, startDate: '2026-09-03', skiplist: [], existing: new Set() };
