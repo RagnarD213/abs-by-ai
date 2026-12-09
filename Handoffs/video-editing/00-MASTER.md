@@ -326,7 +326,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 
 | job | video | rolls | status | size |
 |---|---|---|---|---|
-| [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | READY | L |
+| [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | IN PROGRESS | L |
 | [WV-09](WV-09-all-american-greens-upsell-1-pre-paid-packs.md) | All American Greens Upsell 1: Pre-Paid Packs | C1990 | READY | M |
 | [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | READY | M |
 | [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | READY | M |
