@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens Upsell 1: Pre-Paid Packs R1 on the M2 (WV-09)](handoff-20261209-wv09-aag-upsell-1-r1-m2.md), 2026-12-09. **OPEN: Dan starts it. Claude Opus 5.5 high, new session on SSH `m2`.** Routed to the M2 (chroma key, M6 slots full); sidecar and approved WV-04 R5 model located; nothing claimed or rendered. Same usage guard as WV-08.
+
 - [All American Greens VSL R1 on the M2 (WV-08)](handoff-20261209-wv08-aag-vsl-r1-m2.md), 2026-12-09. **OPEN: Dan starts it. Claude Opus 5.5 high, new session on SSH `m2`.** Prep done on the M6 (routing, sidecar, approved WV-03 R16 model located); nothing claimed or rendered. Usage guard: stop at 90% weekly, Joint Vigor OTO1 first.
 
 - Joint Vigor VSL AD R29 (Eric's Feedback 6 picks into the full draft), 2026-12-08. **OPEN: start now. Claude Opus 5.5 high, M6. Due to Eric Fri 12-11.** Handoff is private: SRM job folder, `HANDOFF-20261208-JOINT-VIGOR-R29-ERIC-PICKS.md`.
