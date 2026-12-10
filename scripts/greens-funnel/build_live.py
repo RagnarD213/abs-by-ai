@@ -570,7 +570,7 @@ def build_sales_body(data, links):
   <section class="band band-white" id="L3">
     <div class="col">
       <div class="founder-card">
-        <img src="letter-art/story-after-2.jpg" alt="Daniel Rose, Founder of SixPackAbs.com" class="founder-avatar" loading="lazy" decoding="async">
+        <img src="assets/founder-portrait.jpg" alt="Daniel Rose, Founder of SixPackAbs.com" class="founder-avatar" loading="lazy" decoding="async">
         <div>
           <span class="founder-name">Daniel Rose</span>
           <span class="founder-role">Founder, SixPackAbs.com</span>
@@ -2110,6 +2110,29 @@ LIVE_PLAYER_CSS = '''
 .mini-still-slot.has-img figcaption{padding:6px 8px;text-align:center}
 '''
 
+LIVE_SALES_CSS = LIVE_PLAYER_CSS + '''
+/* ---------- sales page desktop + mobile polish revisions (build_live.py) ---------- */
+.founder-card{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;margin-bottom:20px;border-radius:14px;box-shadow:0 2px 10px rgba(9,42,29,0.05)}
+.founder-avatar{width:74px;height:90px;border-radius:10px;object-fit:cover;object-position:center top}
+.founder-card .founder-name{font-size:18px;line-height:1.25}
+.founder-card .founder-role{font-size:14px;line-height:1.38;margin-top:3px}
+.signoff-row{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;margin-top:28px;padding-top:24px}
+.signoff-avatar{width:118px;height:162px;border-radius:12px;object-fit:cover;object-position:center 40%}
+.signoff-row .founder-name{font-size:19px}
+.signoff-row .founder-role{font-size:14.5px;margin-top:3px}
+@media (min-width:1024px){
+  .band{padding:36px 0}
+  .band.l1-wrap{padding-top:36px;padding-bottom:36px}
+  .band.l15-band{padding-bottom:0}
+  .band.reveal-band{padding:28px 0 36px}
+  .band-white+.band-white{padding-top:0}
+  .band>.col>.film-slot:last-child,.band>.col>.film-still-fig:last-child{margin-bottom:0}
+  .founder-card{display:inline-flex;gap:18px;min-width:340px;max-width:100%;padding:12px 26px 12px 12px;margin-bottom:22px}
+  .founder-avatar{width:76px;height:92px}
+  .signoff-row{margin-top:32px;padding-top:26px}
+}
+'''
+
 LIVE_UPSELL_CSS = LIVE_PLAYER_CSS + '''
 .gu-err{margin:12px 0 0;padding:11px 13px;border-radius:8px;background:#FBF2F2;border:1px solid #E3B6B6;color:#8F2F25;font-size:14px;font-weight:700;line-height:1.45;text-align:center}
 .gu-err[hidden]{display:none}
@@ -2186,7 +2209,8 @@ LIVE_APP_CSS = '''
 
 
 # ---------------------------------------------------------------- asset flattening & optimization
-ASSET_REF_RE = re.compile(r'(src|href)="((?:assets|letter-art)/([^"]+))"')
+ASSET_REF_RE = re.compile(r'(src|srcset|href)="((?:assets|letter-art)/([^"]+))"')
+GENERATED_ASSETS = {'assets/founder-portrait.jpg'}
 IMG_MAX = {
     'web-front.png': 900,
     'web-three-quarter.png': 900,
@@ -2214,6 +2238,14 @@ def find_source_asset(rel_path):
 
 
 def copy_optimized_asset(rel_path, outdir):
+    if rel_path == 'assets/founder-portrait.jpg':
+        dst = outdir / flat_name('founder-portrait.jpg')
+        if not dst.exists():
+            with Image.open(PROTO / 'letter-art/story-after-2.jpg') as im:
+                # Tight top-cropped founder portrait (head near top of frame, balanced upper torso)
+                crop = im.crop((116, 122, 776, 922)).resize((330, 400), Image.LANCZOS)
+                crop.convert('RGB').save(dst, quality=90, optimize=True, progressive=True)
+        return flat_name('founder-portrait.jpg')
     src = find_source_asset(rel_path)
     bn = src.name
     dst = outdir / flat_name(bn)
@@ -2403,7 +2435,7 @@ def build():
         used_refs.add(dyn)
 
     # Extract exact locked CSS from the 3 prototype HTML files
-    css_sales = extract_style(PROTO / 'letter.html') + '\n' + LIVE_PLAYER_CSS
+    css_sales = extract_style(PROTO / 'letter.html') + '\n' + LIVE_SALES_CSS
     css_upsell = extract_style(PROTO / 'upsell.html') + '\n' + LIVE_UPSELL_CSS
     css_app = extract_style(PROTO / 'index.html') + '\n' + LIVE_APP_CSS
 
@@ -2536,7 +2568,7 @@ def check():
     assert len(liq_files) == 16, f'Expected 16 Liquid files, got {len(liq_files)}'
     for f in liq_files:
         raw = f.read_text(encoding='utf-8')
-        assert 'src="assets/' not in raw and 'src="letter-art/' not in raw, f'Unconverted asset src in {f.name}'
+        assert 'src="assets/' not in raw and 'srcset="assets/' not in raw and 'src="letter-art/' not in raw, f'Unconverted asset src in {f.name}'
         assert 'href="./' not in raw and '.html"' not in raw, f'Prototype .html link in {f.name}'
         assert f.stat().st_size < 250_000, f'Template too large ({f.stat().st_size}): {f.name}'
         # Ensure zero model/designer names leaked anywhere (carbon appears literally in Dan's L9 Corvette engine copy)
