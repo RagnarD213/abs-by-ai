@@ -19,6 +19,10 @@ Standing rule for Antigravity, Claude and Codex. For **contests only** (whenever
 
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
 
+## AI-extended real photos keep the real-photo label (Dan, 2026-12-10)
+
+Standing rule for Claude, Codex and Antigravity. A real photo enhanced with AI, such as an extended background or a body edge the frame cut off filled in so the person is whole, is still a real photo when it accurately depicts reality. It keeps **Real Photo of Me** / **Real Photos of Me** and gets no AI-generated label. The AI label is for images that are wholly or fundamentally AI-generated. Do not swap such an image for a cropped original that cuts Dan off, and do not flag it in reviews. Dan, on the gray-shirt before photo with his daughter: "This is the real image." Memory: `ai-extended-real-photos-keep-real-label`.
+
 ## Transformation photos in every video edit (Dan, December 2, 2026)
 
 Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.

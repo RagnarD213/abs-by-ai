@@ -81,7 +81,8 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [AI frames start+end first](ai-frames-start-and-end-first.md): 11-05: Dan sees START and END together from the first step, two full pairs for the blind test
 - [Blind Google vs Codex](blind-google-vs-codex-images.md): 10-30: start frames both ways, thumbnails 5 Codex + 3 Google, unlabeled; scorecard only when asked
 - [Codex image batches exhaust the subscription](codex-image-batches-exhaust-subscription.md): 11-15: ~150 Codex images in a day used up the ChatGPT limit for 3 days; warn Dan, pace big frame batches
-- [Gray-shirt before photo is AI-extended](gray-shirt-before-photo-ai-extended.md): 12-10: `02b_before_shirt_standing`/`before_standing.jpg` are ~35% AI-invented under "Real Photo" labels; crop from Drive original "fat dad pic - standing.JPG"
+- [Gray-shirt before photo](gray-shirt-before-photo-ai-extended.md): 12-10: AI-extended version approved as real and stays everywhere; only WV-08 uses the unextended crop
+- [AI-extended real photos keep real label](ai-extended-real-photos-keep-real-label.md): 12-10 hard rule: extended/filled-in real photos that depict reality keep "Real Photo of Me", no AI label
 - [Clip library](clip-library.md): find first, add after
 - [B-roll first](broll-library-first.md): scan the library
 - [B-roll grade](broll-always-colour-corrected.md): never raw footage, ever; real grade, not a gamma lift (10-23)

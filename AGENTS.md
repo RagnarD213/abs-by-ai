@@ -67,15 +67,19 @@ When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, 
 
 Standing rule for Claude, Codex and Antigravity whenever putting Track Changes (Suggesting mode) edits into any Google Doc (`/copy-edit`). Always trim every tracked suggestion to the **minimal differing word span** (plus only the shortest anchor needed to match `1 of 1`). Never strike out two or three whole sentences when only one or two words inside changed; split distant small edits in one paragraph into separate minimal suggestions so Dan can spot the exact change at a glance. On VSLs, never slip a hedge (`"you can"` instead of `"you'll"`), keep section-closing trust anchors (e.g., USA/GMP), and use minimal edits on multi-sentence empathy/story blocks Dan typed himself. Full v6 calibration: `.claude/skills/copy-edit/SKILL.md`. Memory: `copy-polish-direct-edits`.
 
+## AI-extended real photos keep the real-photo label (Dan, 2026-12-10)
+
+Standing rule for Claude, Codex and Antigravity. A real photo enhanced with AI, such as an extended background or a body edge the frame cut off filled in so the person is whole, is still a real photo when it accurately depicts reality. It keeps **Real Photo of Me** / **Real Photos of Me** and gets no AI-generated label. The AI label is for images that are wholly or fundamentally AI-generated. Do not swap such an image for a cropped original that cuts Dan off, and do not flag it in reviews. Dan, on the gray-shirt before photo with his daughter: "This is the real image." Memory: `ai-extended-real-photos-keep-real-label`.
+
 ## Transformation photos in every video edit (Dan, December 2, 2026)
 
 Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
 
 Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
 
-## AI-generated scene disclosures
+## AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)
 
-For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+For moving AI scenes that require disclosure, use **Dramatization - AI-generated animation** (`scene_text(motion=True)` from `.claude/skills/_shared/scene_disclosure.py`) in small phone-readable light-gray (`#C8CDD1`) Poppins Medium text with a dark edge and subtle shadow, horizontally centered near the bottom of the finished frame for its full duration (clear of captions and watermarks). Never use old top-left `AI-GENERATED` corner pills on any format (including Shorts). Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
 
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 

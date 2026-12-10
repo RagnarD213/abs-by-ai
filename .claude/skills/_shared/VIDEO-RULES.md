@@ -1518,7 +1518,7 @@ something that we can publish."* Every point below is a standing rule for every 
 
 ## Real-photo labels include touched-up photographs (Dan, 2026-10-17)
 
-- Label a real photograph as real, not AI-generated, even when it has been retouched or touched up. For current edits, use **“Real Photo of Me”** for one photo and **“Real Photos of Me”** for a group, per Dan’s December 2 update. Do not substitute “Retouched photo(s) of me.” The distinction is a real photographic source versus a fundamentally AI-generated image; ordinary touch-ups do not change that classification.
+- Label a real photograph as real, not AI-generated, even when it has been retouched or touched up. For current edits, use **“Real Photo of Me”** for one photo and **“Real Photos of Me”** for a group, per Dan’s December 2 update. Do not substitute “Retouched photo(s) of me.” The distinction is a real photographic source versus a fundamentally AI-generated image; ordinary touch-ups do not change that classification. **AI-extended real photos (Dan, 2026-12-10):** a real photo extended or filled in with AI (background, or a body edge the frame cut off) that accurately depicts reality keeps the real-photo label; the AI label is only for wholly or fundamentally AI-generated images. Never replace such an image with a crop that cuts Dan off.
 - Dan's exact RO-26 revision: replace “Retouched Photos Of Me” on the opening trio at about 0:01 with **“Real Photos Of Me, Not AI-Generated.”** Preserve the photographs, composition and timing.
 - Keep source provenance internally. A fundamentally AI-generated image remains AI-generated; this does not reclassify RO-26's rejected pool image. Keep the existing label-clearance rules and the thumbnail/real-moving-footage exceptions below.
 
