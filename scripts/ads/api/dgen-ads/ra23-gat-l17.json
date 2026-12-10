@@ -1,0 +1,21 @@
+{
+  "job": "RA-23",
+  "status": "DRAFT_NOT_SUBMITTED",
+  "youtubeId": "FKqp3dn4ZnU",
+  "accountId": null,
+  "campaignId": null,
+  "authorizedBudget": null,
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t-quiz?utm_source=google&utm_medium=video_ad&utm_campaign=gat-l17-fix-this-hormone&utm_content=16x9-r4",
+  "cta": "Take Quiz",
+  "pending": [
+    "Confirmed Great Again T campaign account and daily budget",
+    "Personalized quiz result promised in the approved ad and downstream attribution verification"
+  ],
+  "key": "ra23-gat-l17",
+  "label": "RA-23 GAT L17 Fix This Hormone",
+  "requestedStatusWhenPlaced": "PAUSED",
+  "masterSha256": "d5941604afa49048c1695115676e98ec003ea11d8faca6a616091d456a41b70f",
+  "thumbnailApprovedSha256": "85db70ea4c1e00855b1d12ed039f5006a5066e7f986a56b616e15012390083b7",
+  "actualServing": false,
+  "paidSpendChanged": false
+}

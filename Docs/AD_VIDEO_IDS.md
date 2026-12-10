@@ -325,3 +325,11 @@ English captions (`AUieDaZIH8q_uFn8lNAnA_IK3PrYR_7lpbDavfB5-ql6z2-fGfSfSILf`), H
 | 3 Male Health Warning Signs. | Codex R3 | 9:16 | 0:51.25 | [Unlisted](https://youtu.be/YinvfN_xFFE) | [Y5 installed](https://i.ytimg.com/vi/YinvfN_xFFE/maxresdefault.jpg) |
 
 English captions, Unlisted visibility, embedding, processing and the served Y5 cover are verified. Paid placement remains pending. [Setup record](../Handoffs/handoff-20261209-ra33-gat-s11-ad-setup.md)
+
+## 2026-12-10 · RA-23 Great Again T L17
+
+| Ad | Version | Format | Length | Video | Approved cover |
+|---|---|---|---|---|---|
+| Fix This Hormone (That Helps You Attract Women) | Approved full Round 4 | 16:9 | 2:58.800 | [Unlisted HD](https://youtu.be/FKqp3dn4ZnU) | [Y1, How Men 40+ Boost Masculinity](https://i.ytimg.com/vi/FKqp3dn4ZnU/maxresdefault.jpg) |
+
+YouTube is serving English captions, and Studio confirms AI-use disclosure. Paid placement is a local draft. [Setup receipt](RA23_GAT_L17_AD_SETUP_RECEIPT_20261210.md)
