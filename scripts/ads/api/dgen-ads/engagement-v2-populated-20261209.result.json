@@ -1,0 +1,300 @@
+{
+  "at": "2026-12-09T23:56:47.446Z",
+  "summary": {
+    "views-us": {
+      "campaignId": "24611435493",
+      "totalAds": 7,
+      "enabled": 7,
+      "paused": 0,
+      "ads": [
+        {
+          "id": "834285542768",
+          "status": "ENABLED",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · views-us · 2026-12-09"
+        },
+        {
+          "id": "834285542771",
+          "status": "ENABLED",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · views-us · 2026-12-09"
+        },
+        {
+          "id": "834285875204",
+          "status": "ENABLED",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · views-us · 2026-12-09"
+        },
+        {
+          "id": "834285875207",
+          "status": "ENABLED",
+          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · views-us · 2026-12-09"
+        },
+        {
+          "id": "834285875210",
+          "status": "ENABLED",
+          "name": "AT · Home Arm Workout: Shoulders, Biceps & Triceps With Just Dumbbells (Do It With Me) · yt:ZxsFnsv7mLo · views-us · 2026-12-09"
+        },
+        {
+          "id": "834285875213",
+          "status": "ENABLED",
+          "name": "AT · 3 Minute Total Body Home Workout - Follow Along (No Talking) · yt:27vZC4xVkms · views-us · 2026-12-09"
+        },
+        {
+          "id": "834285875216",
+          "status": "ENABLED",
+          "name": "AT · 1 Minute Ab Workout That Hits All 4 Ab Muscle Groups (At Home) · yt:Sv5wZha_a8c · views-us · 2026-12-09"
+        }
+      ]
+    },
+    "views-tier1": {
+      "campaignId": "24611435691",
+      "totalAds": 7,
+      "enabled": 7,
+      "paused": 0,
+      "ads": [
+        {
+          "id": "834203538655",
+          "status": "ENABLED",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · views-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834203538658",
+          "status": "ENABLED",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · views-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834285881495",
+          "status": "ENABLED",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · views-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834285881498",
+          "status": "ENABLED",
+          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · views-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834285881501",
+          "status": "ENABLED",
+          "name": "AT · Home Arm Workout: Shoulders, Biceps & Triceps With Just Dumbbells (Do It With Me) · yt:ZxsFnsv7mLo · views-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834285881504",
+          "status": "ENABLED",
+          "name": "AT · 3 Minute Total Body Home Workout - Follow Along (No Talking) · yt:27vZC4xVkms · views-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834285881507",
+          "status": "ENABLED",
+          "name": "AT · 1 Minute Ab Workout That Hits All 4 Ab Muscle Groups (At Home) · yt:Sv5wZha_a8c · views-tier1 · 2026-12-09"
+        }
+      ]
+    },
+    "views-tier2": {
+      "campaignId": "24616141421",
+      "totalAds": 7,
+      "enabled": 6,
+      "paused": 1,
+      "ads": [
+        {
+          "id": "834150265845",
+          "status": "PAUSED",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · views-tier2 · 2026-12-09"
+        },
+        {
+          "id": "834150265848",
+          "status": "ENABLED",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · views-tier2 · 2026-12-09"
+        },
+        {
+          "id": "834203939182",
+          "status": "ENABLED",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · views-tier2 · 2026-12-09"
+        },
+        {
+          "id": "834203939185",
+          "status": "ENABLED",
+          "name": "AT · My Honest Oura Ring Review After 1.5 Years (The Good, Bad & Ugly) · yt:zSovJJbiLhQ · views-tier2 · 2026-12-09"
+        },
+        {
+          "id": "834203939188",
+          "status": "ENABLED",
+          "name": "AT · Home Arm Workout: Shoulders, Biceps & Triceps With Just Dumbbells (Do It With Me) · yt:ZxsFnsv7mLo · views-tier2 · 2026-12-09"
+        },
+        {
+          "id": "834203939191",
+          "status": "ENABLED",
+          "name": "AT · 3 Minute Total Body Home Workout - Follow Along (No Talking) · yt:27vZC4xVkms · views-tier2 · 2026-12-09"
+        },
+        {
+          "id": "834203939194",
+          "status": "ENABLED",
+          "name": "AT · 1 Minute Ab Workout That Hits All 4 Ab Muscle Groups (At Home) · yt:Sv5wZha_a8c · views-tier2 · 2026-12-09"
+        }
+      ]
+    },
+    "subs-us": {
+      "campaignId": "24622495432",
+      "totalAds": 16,
+      "enabled": 16,
+      "paused": 0,
+      "ads": [
+        {
+          "id": "834203589544",
+          "status": "ENABLED",
+          "name": "AT · Every Man Should Train A Martial Art · yt:JmV98Mg7nrE · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834203589547",
+          "status": "ENABLED",
+          "name": "AT · How To Use The Ab Wheel · yt:PqXvo2unfDo · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834203589550",
+          "status": "ENABLED",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834203589553",
+          "status": "ENABLED",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834203589556",
+          "status": "ENABLED",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834203589559",
+          "status": "ENABLED",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834285881882",
+          "status": "ENABLED",
+          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834285881885",
+          "status": "ENABLED",
+          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834285881888",
+          "status": "ENABLED",
+          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834285881891",
+          "status": "ENABLED",
+          "name": "AT · Spray Tanning Guide: How To Looksmax With A Spray Tan · yt:8DLqQq-ESqk · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834285881894",
+          "status": "ENABLED",
+          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834285881897",
+          "status": "ENABLED",
+          "name": "AT · Why Carbs Destroy Your Productivity · yt:wNtexdMWLhQ · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834285881900",
+          "status": "ENABLED",
+          "name": "AT · How To Start Fasting: Just Skip Breakfast · yt:nUzqSGl-SlE · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834285881903",
+          "status": "ENABLED",
+          "name": "AT · Make AI Calorie Tracking Accurate · yt:mOr_iVjpsV0 · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834285881906",
+          "status": "ENABLED",
+          "name": "AT · How To Do Hamstring Curls · yt:L979tXp6ugk · subs-us · 2026-12-09"
+        },
+        {
+          "id": "834285881909",
+          "status": "ENABLED",
+          "name": "AT · The $20 Salad You Can Make For $4 · yt:wVsyBxoT85M · subs-us · 2026-12-09"
+        }
+      ]
+    },
+    "subs-tier1": {
+      "campaignId": "24616142585",
+      "totalAds": 14,
+      "enabled": 14,
+      "paused": 0,
+      "ads": [
+        {
+          "id": "834150266133",
+          "status": "ENABLED",
+          "name": "AT · Try To Knee Yourself In The Face · yt:bi_fpkW-3eE · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150266136",
+          "status": "ENABLED",
+          "name": "AT · How To Do Side Laterals · yt:distZH0Jv2Y · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150266139",
+          "status": "ENABLED",
+          "name": "AT · I'm 41. I Wasted My Life. · yt:xyi-B_5tccw · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150266142",
+          "status": "ENABLED",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150266145",
+          "status": "ENABLED",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150266148",
+          "status": "ENABLED",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150562989",
+          "status": "ENABLED",
+          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150562992",
+          "status": "ENABLED",
+          "name": "AT · Deadlifts Build A Powerlifter Body, Not An Aesthetic One · yt:AvuD2qMK-HQ · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150562995",
+          "status": "ENABLED",
+          "name": "AT · Your Sleep Score Shows Who's Toxic In Your Life · yt:GNCckwEXLms · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150562998",
+          "status": "ENABLED",
+          "name": "AT · Why Carbs Destroy Your Productivity · yt:wNtexdMWLhQ · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150563001",
+          "status": "ENABLED",
+          "name": "AT · Train Harder After A Bad Night's Sleep · yt:r4D1k4Z3X3w · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150563004",
+          "status": "ENABLED",
+          "name": "AT · Every Man Should Train A Martial Art · yt:JmV98Mg7nrE · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150563007",
+          "status": "ENABLED",
+          "name": "AT · How To Start Fasting: Just Skip Breakfast · yt:nUzqSGl-SlE · subs-tier1 · 2026-12-09"
+        },
+        {
+          "id": "834150563010",
+          "status": "ENABLED",
+          "name": "AT · How To Do Hamstring Curls · yt:L979tXp6ugk · subs-tier1 · 2026-12-09"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "at": "2026-12-09T23:42:39.755Z",
+  "results": [
+    {
+      "key": "views-us",
+      "campaignId": "24611435493",
+      "name": "[VIDEO VIEWS] [DGEN] MU 18-65+ | in-feed | US ONLY | LONG FORM",
+      "status": "PAUSED",
+      "budget": 25,
+      "bidding": "MAXIMIZE_CONVERSIONS",
+      "campaignTargetCpa": null,
+      "geoType": "PRESENCE",
+      "biddableGoals": [
+        "ENGAGEMENT/YOUTUBE_HOSTED"
+      ],
+      "adGroupId": "202408687363",
+      "adGroupTargetCpa": 7,
+      "channels": {
+        "youtubeInFeed": true
+      },
+      "criteriaCounts": {
+        "posLocations": 1,
+        "negLocations": 0,
+        "languages": 1,
+        "audiences": 1
+      },
+      "ads": [
+        {
+          "id": "834285542768",
+          "status": "ENABLED",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · views-us · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-views-us&utm_content=yt-JcHZYuqyn0M"
+        },
+        {
+          "id": "834285542771",
+          "status": "ENABLED",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · views-us · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-views-us&utm_content=yt-qvNGMIko6qQ"
+        }
+      ]
+    },
+    {
+      "key": "views-tier1",
+      "campaignId": "24611435691",
+      "name": "[VIDEO VIEWS] [DGEN] MU 18-65+ | in-feed | geo tier 1 | LONG FORM",
+      "status": "PAUSED",
+      "budget": 10,
+      "bidding": "MAXIMIZE_CONVERSIONS",
+      "campaignTargetCpa": null,
+      "geoType": "PRESENCE_OR_INTEREST",
+      "biddableGoals": [
+        "ENGAGEMENT/YOUTUBE_HOSTED"
+      ],
+      "adGroupId": "208402008888",
+      "adGroupTargetCpa": 7,
+      "channels": {
+        "youtubeInFeed": true
+      },
+      "criteriaCounts": {
+        "posLocations": 5,
+        "negLocations": 85,
+        "languages": 1,
+        "audiences": 1
+      },
+      "ads": [
+        {
+          "id": "834203538655",
+          "status": "ENABLED",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · views-tier1 · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-views-tier1&utm_content=yt-JcHZYuqyn0M"
+        },
+        {
+          "id": "834203538658",
+          "status": "ENABLED",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · views-tier1 · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-views-tier1&utm_content=yt-qvNGMIko6qQ"
+        }
+      ]
+    },
+    {
+      "key": "views-tier2",
+      "campaignId": "24616141421",
+      "name": "[VIDEO VIEWS] [DGEN] MU 18-65+ | in-feed | geo tier 2 | LONG FORM",
+      "status": "PAUSED",
+      "budget": 5,
+      "bidding": "TARGET_CPA",
+      "campaignTargetCpa": 0.05,
+      "geoType": "PRESENCE_OR_INTEREST",
+      "biddableGoals": [
+        "ENGAGEMENT/YOUTUBE_HOSTED"
+      ],
+      "adGroupId": "203439633115",
+      "adGroupTargetCpa": 0.05,
+      "channels": {
+        "youtubeInFeed": true
+      },
+      "criteriaCounts": {
+        "posLocations": 153,
+        "negLocations": 85,
+        "languages": 1,
+        "audiences": 1
+      },
+      "ads": [
+        {
+          "id": "834150265845",
+          "status": "PAUSED",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · views-tier2 · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-views-tier2&utm_content=yt-JcHZYuqyn0M"
+        },
+        {
+          "id": "834150265848",
+          "status": "ENABLED",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · views-tier2 · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-views-tier2&utm_content=yt-qvNGMIko6qQ"
+        }
+      ]
+    },
+    {
+      "key": "subs-us",
+      "campaignId": "24622495432",
+      "name": "[SUBSCRIBERS] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+      "status": "PAUSED",
+      "budget": 10,
+      "bidding": "MAXIMIZE_CONVERSIONS",
+      "campaignTargetCpa": null,
+      "geoType": "PRESENCE",
+      "biddableGoals": [
+        "ENGAGEMENT/YOUTUBE_HOSTED"
+      ],
+      "adGroupId": "202821794596",
+      "adGroupTargetCpa": 7,
+      "channels": {
+        "youtubeInFeed": true,
+        "youtubeShorts": true
+      },
+      "criteriaCounts": {
+        "posLocations": 1,
+        "negLocations": 0,
+        "languages": 1,
+        "audiences": 1
+      },
+      "ads": [
+        {
+          "id": "834203589544",
+          "status": "ENABLED",
+          "name": "AT · Every Man Should Train A Martial Art · yt:JmV98Mg7nrE · subs-us · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-us&utm_content=yt-JmV98Mg7nrE"
+        },
+        {
+          "id": "834203589547",
+          "status": "ENABLED",
+          "name": "AT · How To Use The Ab Wheel · yt:PqXvo2unfDo · subs-us · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-us&utm_content=yt-PqXvo2unfDo"
+        },
+        {
+          "id": "834203589550",
+          "status": "ENABLED",
+          "name": "AT · Why You MUST Work Out Every Day (5 Minute Beginner Workout) · yt:VXwJVVQqmPU · subs-us · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-us&utm_content=yt-VXwJVVQqmPU"
+        },
+        {
+          "id": "834203589553",
+          "status": "ENABLED",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · subs-us · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-us&utm_content=yt-JcHZYuqyn0M"
+        },
+        {
+          "id": "834203589556",
+          "status": "ENABLED",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · subs-us · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-us&utm_content=yt-On5vFUoI4vY"
+        },
+        {
+          "id": "834203589559",
+          "status": "ENABLED",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · subs-us · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-us&utm_content=yt-qvNGMIko6qQ"
+        }
+      ]
+    },
+    {
+      "key": "subs-tier1",
+      "campaignId": "24616142585",
+      "name": "[SUBSCRIBERS] [DGEN] MU 18-65+ | in-feed & shorts | geo tier 1 | ALL CONTENT",
+      "status": "PAUSED",
+      "budget": 10,
+      "bidding": "MAXIMIZE_CONVERSIONS",
+      "campaignTargetCpa": null,
+      "geoType": "PRESENCE_OR_INTEREST",
+      "biddableGoals": [
+        "ENGAGEMENT/YOUTUBE_HOSTED"
+      ],
+      "adGroupId": "202634187973",
+      "adGroupTargetCpa": 7,
+      "channels": {
+        "youtubeInFeed": true,
+        "youtubeShorts": true
+      },
+      "criteriaCounts": {
+        "posLocations": 5,
+        "negLocations": 85,
+        "languages": 1,
+        "audiences": 1
+      },
+      "ads": [
+        {
+          "id": "834150266133",
+          "status": "ENABLED",
+          "name": "AT · Try To Knee Yourself In The Face · yt:bi_fpkW-3eE · subs-tier1 · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-tier1&utm_content=yt-bi_fpkW-3eE"
+        },
+        {
+          "id": "834150266136",
+          "status": "ENABLED",
+          "name": "AT · How To Do Side Laterals · yt:distZH0Jv2Y · subs-tier1 · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-tier1&utm_content=yt-distZH0Jv2Y"
+        },
+        {
+          "id": "834150266139",
+          "status": "ENABLED",
+          "name": "AT · I'm 41. I Wasted My Life. · yt:xyi-B_5tccw · subs-tier1 · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-tier1&utm_content=yt-xyi-B_5tccw"
+        },
+        {
+          "id": "834150266142",
+          "status": "ENABLED",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · subs-tier1 · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-tier1&utm_content=yt-JcHZYuqyn0M"
+        },
+        {
+          "id": "834150266145",
+          "status": "ENABLED",
+          "name": "AT · Get A Tan Without Sun Damage · yt:On5vFUoI4vY · subs-tier1 · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-tier1&utm_content=yt-On5vFUoI4vY"
+        },
+        {
+          "id": "834150266148",
+          "status": "ENABLED",
+          "name": "AT · Getting Abs At 40 vs 25: What's Different And What To Do About It · yt:qvNGMIko6qQ · subs-tier1 · 2026-12-09",
+          "url": "https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-tier1&utm_content=yt-qvNGMIko6qQ"
+        }
+      ]
+    }
+  ]
+}
