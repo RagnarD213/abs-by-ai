@@ -1,3 +1,7 @@
+# TikTok stopped by Dan, December 10, 2026
+
+Do not schedule, retry, mirror or directly publish anything to TikTok until Dan explicitly reopens it. All 36 queued TikTok posts were moved to drafts. Keep Facebook, Instagram and YouTube operating. The platform policy and queue planners enforce this override; do not remove it to satisfy historical four-platform instructions below.
+
 # Social queue: daily video and photo top-up
 
 Moved from Claude on 2026-11-29 (old task `social-queue-daily-refresh`, now deleted). **Advice: Move first. Waiting videos stop being queued until this runs.**
