@@ -2,7 +2,7 @@ AD (All American Greens sales video). Task name: `AAG Upsell 4 AD R1`.
 
 # WV-12: All American Greens Upsell 4: Abs By AI
 
-**Filmed source ready for editing.** Registered from the 12/08 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**Round 1 claimed 2026-12-10 (Claude chat "AAG Upsell 4 AD R1"), paused before production at 90% weekly usage.** Continue from `/Volumes/Extreme/_edit_work/WV-12/HANDOFF-R1.md` on the M2 (models: WV-07 R4, WV-09 R1; kitchen and graphics colour come from WV-08 R2). **Filmed source ready for editing.** Registered from the 12/08 shoot. Not edited, rendered, approved, uploaded or scheduled.
 
 ## Read first
 
