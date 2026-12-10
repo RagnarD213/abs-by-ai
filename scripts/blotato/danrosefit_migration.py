@@ -142,6 +142,8 @@ def api_key() -> str:
 
 def call(method: str, path: str, key: str, body=None, retries: int = 4):
     if method == "POST" and path == "/posts":
+        from platform_policy import assert_publish_allowed
+        assert_publish_allowed(body)
         from cover_guard import assert_video_cover
         try:
             assert_video_cover(body or {})
