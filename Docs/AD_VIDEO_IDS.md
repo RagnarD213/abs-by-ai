@@ -317,3 +317,11 @@ English captions are serving. The paid placement is a local PAUSED-intent draft 
 | Put The Potato Back On Your Plate | Codex R2 | 9:16 | 0:47 | [Unlisted HD](https://youtu.be/KX9aPLWdOZQ) | [X2 revised, Why Men Over 40 Should Eat Potatoes](https://i.ytimg.com/vi/KX9aPLWdOZQ/maxresdefault.jpg) |
 
 English captions (`AUieDaZIH8q_uFn8lNAnA_IK3PrYR_7lpbDavfB5-ql6z2-fGfSfSILf`), HD processing, Unlisted visibility, embedding, served cover (`maxresdefault` and `sardefault`), and owner-only Drive backups are verified. Paid placement is saved as a local `PAUSED`-intent draft (`scripts/ads/api/dgen-ads/ra29-gat-s02.json`) with zero ad spend. Exclude from organic scheduling. [Setup receipt](RA29_GAT_S02_AD_SETUP_RECEIPT_20261206.md)
+
+## 2026-12-09 · RA-33 Great Again T S11
+
+| Ad | Version | Format | Length | Video | Approved cover |
+|---|---|---|---|---|---|
+| 3 Male Health Warning Signs. | Codex R3 | 9:16 | 0:51.25 | [Unlisted](https://youtu.be/YinvfN_xFFE) | [Y5 installed](https://i.ytimg.com/vi/YinvfN_xFFE/maxresdefault.jpg) |
+
+English captions, Unlisted visibility, embedding, processing and the served Y5 cover are verified. Paid placement remains pending. [Setup record](../Handoffs/handoff-20261209-ra33-gat-s11-ad-setup.md)

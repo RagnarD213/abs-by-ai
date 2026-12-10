@@ -10,14 +10,14 @@ The final file matches the approved review copy byte for byte. SHA-256 `a35a1134
 
 ## Cover and upload
 
-[Choose X1–X8](http://127.0.0.1:10480/). All eight are ready for Dan’s pick. The preserved selection registry is in `/Volumes/SSK SSD/_edit_work/RA-33/setup/cover`. Keep the match between the displayed label and original art. Record the pick with `blind.py pick` and back up the exact selected cover.
+Dan approved **Y5** on December 9, 2026: “Y5, finalize and install Y5”. The exact 1080 × 1920 Round 2 cover is installed on [3 Male Health Warning Signs.](https://youtu.be/YinvfN_xFFE). YouTube's [served cover](https://i.ytimg.com/vi/YinvfN_xFFE/maxresdefault.jpg) shows the full approved portrait in the center of its widescreen preview. [Owner-only backup of the exact selected Y5](https://drive.google.com/file/d/1GxvVkpiHYK3AseouY4Wk7WYS4iOqlWW4/view). SHA-256 `96d1b851759583c347f10729dd8f5f75272aca06269766e686df21f98679b114`.
 
-The 50 most recent uploads on Daniel Rose’s channel were checked on December 9 and contained no S11 match. After Dan picks a cover, recheck for an upload and use the approved R3 master for one Unlisted upload to channel `UC236gjadarHAhEhOMYNGJ9g`. Use existing approved wording for metadata. Verify processing, embedding, visibility, disclosure, English captions and the installed cover. Record the YouTube ID and readback here and in the video register.
+The approved R3 master was uploaded once to Daniel Rose, channel `UC236gjadarHAhEhOMYNGJ9g`. YouTube confirmed Unlisted, processing succeeded and embedding enabled. The manual English captions match all 33 source cues and are serving under track `AUieDaYoI9vRCxQW93SfC9HBhOsCbzNcawc1wkjI4gpwuzW_opK0sGi9`. The upload request used the unaltered-content setting for the approved hybrid of filmed dialogue, stock B-roll and graphics. Thumbnail imagery is separate from the film. [Studio](https://studio.youtube.com/video/YinvfN_xFFE/edit).
 
 ## Paid placement
 
 The four queryable Google Ads accounts had no campaign named for Great Again T on December 9. Confirm a suitable campaign and its budget before assigning spend. Use the [Great Again T quiz](https://shop.sixpackabs.com/pages/great-again-t-quiz) as the destination. Keep purchase attribution in the launch checks.
 
-The approved narration promises “a personalized plan built for you”. Two fresh 390 px mobile tests (all Yes and all No) each reached the same [sales presentation](https://shop.sixpackabs.com/pages/great-again-t) after four questions. Neither showed a personalized plan. The fulfillment work is tracked in [Great Again T launch checklist item 6](../Docs/GAT_LAUNCH_CHECKLIST_20261125.md). Keep the approved cut and wait for that fulfillment before turning on paid traffic. No Ads entry, upload, or schedule exists for S11 at this stage.
+The approved narration promises “a personalized plan built for you”. Two fresh 390 px mobile tests (all Yes and all No) each reached the same [sales presentation](https://shop.sixpackabs.com/pages/great-again-t) after four questions. Neither showed a personalized plan. The fulfillment work is tracked in [Great Again T launch checklist item 6](../Docs/GAT_LAUNCH_CHECKLIST_20261125.md). Keep the approved cut and wait for that fulfillment before turning on paid traffic. S11 is unlisted on YouTube. Google Ads placement and scheduling are pending.
 
 Edit Queue state remains Finalized. Change it to Uploaded only after the Unlisted upload and the Google Ads entry have both been verified.

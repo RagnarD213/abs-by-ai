@@ -6571,18 +6571,18 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (Great Again T short ad). Name this chat \"GAT S11 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-33-great-again-t-s11-3-signs-your-testosterone-is-dropping.md`: cut \"Great Again T S11: 3 Signs Your Testosterone Is Dropping\" from the 11/13 green-screen shoot, rolls C1906. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
    "state": "finalized",
-   "note": "Dan approved R3 on December 9, 2026. Exact 1080p vertical review export saved as FINAL R3. S11 paid-ad setup is in progress.",
+   "note": "Dan approved R3 and cover Y5. Y5 installed on verified Unlisted S11 upload https://youtu.be/YinvfN_xFFE. Paid placement awaits quiz fulfillment and campaign settings.",
    "order": 253,
    "updated": "2026-12-09",
    "by": "Codex",
-   "rev": 14,
+   "rev": 15,
    "syncedRev": 2,
    "hold": "",
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/RA-33-great-again-t-s11-3-signs-your-testosterone-is-dropping.md` for RA-33 \"Great Again T S11: 3 Signs Your Testosterone Is Dropping\". Use `.claude/skills/ad-edit/SKILL.md` as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire RA-33`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set RA-33 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
    "needs": "",
    "editor": "Codex",
-   "completed_at": 1796858031.04033
+   "completed_at": 1796862887.332545
   },
   {
    "id": "RA-34",
