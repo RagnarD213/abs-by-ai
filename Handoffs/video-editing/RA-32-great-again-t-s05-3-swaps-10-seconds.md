@@ -95,3 +95,13 @@ The exact-file cut check flags the visible framing change at 0:26.360. It is ava
 - The original voice, caption file, frame timing, all other decoded picture, and the approved iPhone ending match Round 4.
 
 The M2 draft was compared against Round 4. The verified M6 review opens paused and ready for sound. The close-to-tight framing change at 0:26.360 remains visible and can be reviewed there.
+
+---
+
+## Round 6 review · December 9, 2026
+
+[Round 6 review](http://127.0.0.1:10447/) · Watch **0:53.720–0:58.725**.
+
+The closing screen shows the live Great Again T sales page, with the opening of the approved sales video playing inside the phone. Dan points to the foods in the actual sales-video footage. The headline reads “Click the Button Below to Learn All the Food Swaps That Boost T” in title case. The bottom action reads “Watch The Free Video.” The embedded footage plays silently.
+
+The first 1,610 picture frames, voice, captions and runtime match Round 5. The review page opens paused and ready for sound. The prior visible camera cut at 0:26.360 remains as reviewed.
