@@ -150,4 +150,4 @@ Original B is the exact Round 8 review file. Mirrored B flips the flag footage h
 
 Dan selected Mirrored B. The full cut uses the exact 150 approved ending frames, with the stars on the left, the white headline and both real quiz questions in the iPhone. The first 1,610 decoded picture frames, AAC packets and timing, and caption file match the Round 6 review. The spoken line leading into the ending still says “and watch my new video.” The new quiz overlay is a picture change only.
 
-The Round 10 full cut is awaiting Dan’s review.
+Dan finalized the exact Round 10 full cut on December 10, 2026 with “This is finalized. Proceed to setup”. Mirrored B is the [standard Great Again T end-screen design](../../.claude/skills/_shared/GRAPHICS-STANDARDS.md#great-again-t-end-screens), with the approved portrait reference and native landscape adaptation. The [paid-ad setup handoff](../handoff-20261210-ra32-gat-s05-ad-setup.md) carries the verified master and captions.

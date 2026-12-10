@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Great Again T S05 · 3 Swaps, 10 Seconds paid ad setup](handoff-20261210-ra32-gat-s05-ad-setup.md), December 10. Round 10 is finalized and backed up privately. Dan starts Codex on the M6. First deliverable is the blind vertical thumbnail review.
+
 - [Great Again T S11 paid ad setup](handoff-20261209-ra33-gat-s11-ad-setup.md), 2026-12-09. **YOUTUBE READY.** [Unlisted R3](https://youtu.be/YinvfN_xFFE) with Dan-approved Y5 installed. English captions and owner-only backups verified. Paid placement awaits quiz fulfillment and campaign settings.
 
 - [All American Greens Upsell 1: Pre-Paid Packs R1 on the M2 (WV-09)](handoff-20261209-wv09-aag-upsell-1-r1-m2.md), 2026-12-09. **OPEN: Dan starts it. Claude Opus 5.5 high, new session on SSH `m2`.** Routed to the M2 (chroma key, M6 slots full); sidecar and approved WV-04 R5 model located; nothing claimed or rendered. Same usage guard as WV-08.
