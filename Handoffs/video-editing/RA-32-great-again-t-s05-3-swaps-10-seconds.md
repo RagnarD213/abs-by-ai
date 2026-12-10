@@ -68,3 +68,18 @@ One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later 
 The M2 replaced the provisional quiz artwork with the first two real mobile quiz screens. The crop shows both questions and all answer options and leaves the count, progress bar and quiz-length hint outside the frame. The existing headline, five-second end-card timing and question transition cues are preserved. The full voice, caption file and first 1,610 decoded picture frames match Round 2.
 
 The private review copy was checked against Round 2 and verified on Dan’s Mac with silent playback. Players start paused and ready for sound. Awaiting Dan’s review.
+
+---
+
+## Round 4 review · December 9, 2026
+
+[Round 4 review](http://127.0.0.1:10445/).
+
+- 0:23.790–0:28.996 uses the original keyed wood-kitchen camera for the recap. The close-to-wide cut at 0:26.360 falls between sentences.
+- 0:32.933–0:39.439 uses moving microscope B-roll for the nutrient and mineral line (licensed library clip B0250).
+- 0:39.439–0:46.780 uses the original camera with the zinc study in an upper-left overlay. The existing caption states return to the restored camera scene, and the result appears on its original cue. The returning caption carries through the end of the original spoken phrase.
+- 0:53.720–0:58.725 shows the real quiz inside an iPhone frame. The two question screens, cropped length cues, headline and five-second duration carry forward from Round 3.
+
+The M2 cut was checked against Round 3. The original audio, frame timing and caption sidecar match exactly. The unaltered shots before the closing camera segment were carried over directly. The verified M6 review opens paused and ready for sound.
+
+The exact-file cut check flags the visible framing change at 0:26.360. It is available for Dan’s review at that timestamp.
