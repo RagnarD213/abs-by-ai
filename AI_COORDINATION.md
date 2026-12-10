@@ -33,7 +33,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**WV-08:IN-PROGRESS:2026-12-09:Claude:M2.** All American Greens VSL R1 from C1989, run from the M6 chat via resume.py. Next: take map, then first-review page. Usage guard: pause at 90% weekly (Joint Vigor OTO1 first). `/Volumes/Extreme/_edit_work/WV-08/HANDOFF-R1.md`.
+**WV-08:REVIEW:2026-12-09:Claude:M2.** [AAG VSL R1](http://127.0.0.1:11008/).
 
 **Joint Vigor R30:REVIEW:2026-12-08:Claude:M6.** [Draft](http://127.0.0.1:10997/); picks and outfits built. Next: Dan reviews; then SRM page, deliver gate. `STATUS-R27.md` in v72-feedback6.
 
@@ -56,11 +56,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:REVIEW:2026-12-06:Codex:M2.** [R12 excerpts and 2:23 scene frames](http://127.0.0.1:10546/) are with Dan. Animate the steak-and-eggs scene after he approves the frames, then show the motion in context before the full R12 render.
+**RA-25:REVIEW:2026-12-09:Codex:M2.** [R12 full ad](http://127.0.0.1:10548/) is with Dan. Includes the approved Veo clip, the extended circled-breakfast hold, and both transition repairs.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
-**RA-32:REVIEW:2026-12-07:Codex:M2.** [R3 quiz ending](http://127.0.0.1:10444/). Watch 0:53.720–0:58.725.
+**RA-32:REVIEW:2026-12-09:Codex:M2.** [R6 sales video](http://127.0.0.1:10447/). Awaiting Dan.
 
 
 
