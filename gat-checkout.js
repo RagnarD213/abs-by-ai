@@ -27,6 +27,7 @@ const PRICE = { single: 9700, ship: 999, monthly: 6700 };
 const TRIAL_DAYS = 30;
 const CYCLE_DAYS = 30;
 const DESCRIPTOR = 'SIXPACKABS.COM';
+const CARD_UPDATE = 'gat-card-update';
 const SUPPORT = 'support@sixpackabs.com';
 const SHOP_URL = 'https://shop.sixpackabs.com';
 const PAGES = {
@@ -83,6 +84,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
           ship JSONB NOT NULL, bill JSONB, agreed_at TIMESTAMPTZ, agreed_terms TEXT, ip TEXT, user_agent TEXT, attribution JSONB,
           stripe_customer_id TEXT, stripe_subscription_id TEXT, stripe_invoice_id TEXT, stripe_payment_intent_id TEXT,
           amount_cents INTEGER NOT NULL, tracked_at TIMESTAMPTZ, paid_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+        ALTER TABLE gat_orders ADD COLUMN IF NOT EXISTS card_setup_revision INTEGER NOT NULL DEFAULT 0;
         CREATE TABLE IF NOT EXISTS gat_subscriptions (
           stripe_subscription_id TEXT PRIMARY KEY, order_id TEXT NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL,
           first_charge_at TIMESTAMPTZ, next_charge_at TIMESTAMPTZ, reminder_sent_at TIMESTAMPTZ, canceled_at TIMESTAMPTZ,
@@ -498,6 +500,13 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
   async function handleEvent(event) {
     const obj = event.data.object, s = stripe();
     await ready();
+    if (event.type === 'checkout.session.completed' && obj.mode === 'setup' && obj.metadata?.funnel === CARD_UPDATE) {
+      try { return await completeCardUpdate(obj.metadata.order_id, obj.id); }
+      catch (e) {
+        if (e instanceof GatError) return false;
+        throw e;
+      }
+    }
     if (event.type === 'invoice.paid') return processPaidInvoice(await s.invoices.retrieve(obj.id));
     if (event.type === 'customer.subscription.updated' || event.type === 'customer.subscription.deleted') {
       if (!await one('SELECT 1 FROM gat_subscriptions WHERE stripe_subscription_id=$1', [obj.id])) return false;
@@ -553,6 +562,8 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     };
   }
 
+  const activeDelivery = sub => ['trialing', 'active', 'past_due'].includes(sub.status) && !sub.cancel_at_period_end;
+
   async function account(id) {
     const order = await one('SELECT * FROM gat_orders WHERE id=$1 AND mode=$2', [id, MODE]);
     if (!order) throw new GatError(404, 'We could not find that order.');
@@ -560,7 +571,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     if (!order.stripe_subscription_id) return { order, out };
     const sub = await stripe().subscriptions.retrieve(order.stripe_subscription_id);
     await syncSubscription(sub).catch(() => {});
-    const live = ['trialing', 'active', 'past_due'].includes(sub.status) && !sub.cancel_at_period_end;
+    const live = activeDelivery(sub);
     out.status = live ? sub.status : 'cancelled';
     out.active = live;
     if (live) {
@@ -572,20 +583,76 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     return { order, sub, out };
   }
 
-  let portalId = null;
-  async function portalConfig() {
-    if (portalId) return portalId;
+  async function startCardUpdate(order, sub) {
+    if (!order.stripe_customer_id || sub.customer !== order.stripe_customer_id) {
+      throw new GatError(409, 'We could not find the billing account for this delivery.');
+    }
+    const row = await one(`UPDATE gat_orders SET card_setup_revision = card_setup_revision + 1
+      WHERE id=$1 AND mode=$2 RETURNING card_setup_revision`, [order.id, MODE]);
+    const back = accountLink(order.id);
+    const session = await stripe().checkout.sessions.create({
+      mode: 'setup',
+      currency: 'usd',
+      customer: order.stripe_customer_id,
+      payment_method_types: ['card'],
+      wallet_options: { link: { display: 'never' } },
+      branding_settings: { display_name: 'sixpackabs.com' },
+      consent_collection: { payment_method_reuse_agreement: { position: 'hidden' } },
+      custom_text: { submit: {
+        message: `By saving this card, you authorize sixpackabs.com to charge it for your Great Again T monthly delivery under the [Great Again T Terms](${PAGES.terms}).`,
+      } },
+      metadata: { funnel: CARD_UPDATE, order_id: order.id, subscription_id: sub.id, revision: String(row.card_setup_revision) },
+      success_url: back + '&card_session={CHECKOUT_SESSION_ID}',
+      cancel_url: back,
+    });
+    return { url: session.url };
+  }
+
+  async function completeCardUpdate(id, sessionId) {
+    const invalid = () => new GatError(400, 'We could not confirm this card update. Please select Update My Card to try again.');
+    if (!/^[a-f0-9]{24}$/.test(id) || typeof sessionId !== 'string' ||
+        !/^cs_(test|live)_[a-zA-Z0-9]{1,200}$/.test(sessionId)) throw invalid();
+
     const s = stripe();
-    const list = await s.billingPortal.configurations.list({ limit: 100 });
-    const mine = list.data.find(c => c.metadata && c.metadata.funnel === 'gat' && c.active);
-    // (the headline may be at most 60 characters)
-    portalId = mine ? mine.id : (await s.billingPortal.configurations.create({
-      metadata: { funnel: 'gat' },
-      business_profile: { headline: 'Update the card for your Great Again T monthly delivery', privacy_policy_url: SHOP_URL + '/pages/great-again-t-privacy-policy', terms_of_service_url: PAGES.terms },
-      features: { payment_method_update: { enabled: true }, invoice_history: { enabled: true }, customer_update: { enabled: false },
-        subscription_cancel: { enabled: false } },
-    })).id;
-    return portalId;
+    const session = await s.checkout.sessions.retrieve(sessionId, { expand: ['setup_intent.payment_method'] }).catch(e => {
+      if (e.code === 'resource_missing') throw invalid();
+      throw e;
+    });
+    const setup = session.setup_intent, method = setup?.payment_method;
+    const meta = session.metadata || {};
+    const revision = Number(meta.revision);
+    if (session.mode !== 'setup' || session.status !== 'complete' || session.livemode !== (MODE === 'live') ||
+        meta.funnel !== CARD_UPDATE || meta.order_id !== id || !Number.isSafeInteger(revision) || revision < 1 ||
+        setup?.status !== 'succeeded' || setup.usage !== 'off_session' || !session.customer || setup.customer !== session.customer ||
+        method?.type !== 'card' || method.customer !== session.customer) throw invalid();
+
+    const c = await db.connect();
+    try {
+      await c.query('BEGIN');
+      const { rows: [order] } = await c.query('SELECT * FROM gat_orders WHERE id=$1 AND mode=$2 FOR UPDATE', [id, MODE]);
+      if (!order || order.stripe_customer_id !== session.customer || !order.stripe_subscription_id ||
+          order.stripe_subscription_id !== meta.subscription_id || revision > order.card_setup_revision) throw invalid();
+
+      const sub = await s.subscriptions.retrieve(order.stripe_subscription_id);
+      if (sub.customer !== order.stripe_customer_id) throw invalid();
+      if (!activeDelivery(sub)) throw new GatError(409, 'Your monthly delivery is already cancelled.');
+      // Keep the revision with the Stripe update so a replay cannot replace a newer card.
+      const applied = Number(sub.metadata?.gat_card_setup_revision || 0);
+      if (applied > revision) throw new GatError(409, 'You already saved a newer card for this delivery.');
+      if (applied < revision) {
+        await s.subscriptions.update(sub.id, {
+          default_payment_method: method.id,
+          metadata: { gat_card_setup_revision: meta.revision },
+        }, { idempotencyKey: CARD_UPDATE + '-' + session.id });
+      }
+      await c.query('COMMIT');
+      return true;
+    } catch (e) {
+      await c.query('ROLLBACK');
+      throw e;
+    } finally {
+      c.release();
+    }
   }
 
   // ------------------------------------------------------------------ routes
@@ -667,16 +734,15 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       try {
         await ready();
         const id = guard(req, res); if (!id) return;
-        const { order, sub, out } = await account(id);
+        res.set('Cache-Control', 'no-store');
         const action = req.params.action;
-        if (action === 'card') {
-          // our own settings for Stripe's card page; if they cannot be made, Stripe's default page still lets the buyer change the card
-          const configuration = await portalConfig().catch(e => { log.error('GAT portal settings failed:', e.message); return undefined; });
-          const portal = await stripe().billingPortal.sessions.create({ customer: order.stripe_customer_id, return_url: accountLink(id), configuration,
-            flow_data: { type: 'payment_method_update' } }).catch(() => stripe().billingPortal.sessions.create({ customer: order.stripe_customer_id, return_url: accountLink(id), configuration }));
-          return res.json({ url: portal.url });
+        if (action === 'card-complete') {
+          await completeCardUpdate(id, req.body?.sessionId);
+          return res.json({ cardUpdated: true });
         }
+        const { order, sub, out } = await account(id);
         if (!sub || !out.active) throw new GatError(400, 'Your monthly delivery is already cancelled.');
+        if (action === 'card') return res.json(await startCardUpdate(order, sub));
         if (action === 'cancel') {
           const done = await stripe().subscriptions.cancel(sub.id);
           await syncSubscription(done);

@@ -45,6 +45,10 @@ app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), async
   }
 
   if (event.type === 'checkout.session.completed') {
+    const session = event.data.object;
+    if (session.mode === 'setup' && session.metadata?.funnel === 'gat-card-update') {
+      return res.json({ received: true });
+    }
     try {
       const meta = event.data.object.metadata || {};
       // Three kinds of checkout share this webhook: credit-pack purchases

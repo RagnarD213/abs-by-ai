@@ -260,7 +260,28 @@
     };
     if (!/^[a-f0-9]{24}$/.test(oid) || !/^[a-f0-9]{32}$/.test(key)) { show($('#ac-wait'), false); show($('#ac-miss'), true); }
     else {
-      api('/api/gat/account/' + oid + '?k=' + key).then(paintAcct).catch(function () { show($('#ac-wait'), false); show($('#ac-miss'), true); });
+      var accountPath = '/api/gat/account/' + oid;
+      var cardReturn = new URL(window.location.href);
+      var sessionId = cardReturn.searchParams.get('card_session');
+      var loadAccount = function () {
+        return api(accountPath + '?k=' + key).then(paintAcct).catch(function () {
+          show($('#ac-wait'), false); show($('#ac-miss'), true);
+        });
+      };
+      var clearCardReturn = function () {
+        cardReturn.searchParams.delete('card_session');
+        window.history.replaceState(null, '', cardReturn);
+      };
+      if (sessionId) {
+        api(accountPath + '/card-complete', { k: key, sessionId: sessionId }).then(function () {
+          clearCardReturn();
+          note('Your card was updated.');
+        }).catch(function (x) {
+          var canRetry = !x.status || x.status === 429 || x.status >= 500;
+          if (!canRetry) clearCardReturn();
+          asay(!canRetry ? x.message : 'We could not confirm your card update. Reload to try again, or email ' + CFG.support + '.');
+        }).then(loadAccount);
+      } else loadAccount();
       $('#ac-skip').addEventListener('click', function () { act('skip', this, function (d) { return 'Done. Your next bottle and charge moved to ' + d.nextCharge + '.'; }); });
       $('#ac-card').addEventListener('click', function () { act('card', this); });
       $('#ac-cancel').addEventListener('click', function () { show($('#ac-confirm'), true); $('#ac-yes').focus(); });
