@@ -1,6 +1,27 @@
-# YouTube engagement champion — every new video gets a $5 test ad in each Demand Gen campaign, one champion per campaign
+# YouTube engagement automation: V2 (5 Demand Gen campaigns, Dan 2026-12-09)
 
-**Standing rule (Dan, 2026-10-18; US campaign 2026-11-03; US remarketing 2026-11-07):** new engagement ads go in all five campaigns (tier 2, tier 1, US only, remarketing tier 1, remarketing US) and both ad groups of each remarketing campaign (7 ads); copy changes apply to every instance. See `AGENTS.md`.
+**ACTIVE BEHAVIOR (`YTADS_V2=1` on Railway `abs-by-ai`, replacing `instant.js` + `sunday.js`):**
+
+Both engagement remarketing campaigns (`24316408288`, `24437265255`) are **PAUSED**. Traffic runs across **5 clean `sixpackabs.com`-only Demand Gen ad groups** ($60/day total, all optimized for YouTube channel subscriptions `ENGAGEMENT/YOUTUBE_HOSTED`):
+
+| Key | Campaign ID | Active Ad Group ID | Daily Budget | Role & Rules |
+|---|---|---|---:|---|
+| `views-us` | `24611435493` | `202408687363` | $25/day | `[1.2K VIEWS]` US ONLY (new): Long-form ONLY, in-feed only; auto-pauses at **1,200 YouTube views** |
+| `views-tier1` | `24611435691` | `208402008888` | $10/day | `[1.2K VIEWS]` Geo Tier 1 (new): Long-form ONLY, in-feed only; auto-pauses at **1,200 YouTube views** |
+| `views-tier2` | `24122099676` | `205816771194` | $5/day | `[1.2K VIEWS] [EMERGENCY]` Geo Tier 2 (existing, $0.05 tCPA): Long-form added PAUSED, auto-enabled after **48h** if still < 1,200 views, auto-paused at **1,200 views** |
+| `subs-us` | `24422704023` | `200521202857` | $10/day | `[SUBSCRIBERS]` US ONLY (existing): All new long-form + Shorts; keeps **Top 3** lowest cost/sub (>= $10 spend) + any ad < $10 spend & < 60 days; pauses everything else |
+| `subs-tier1` | `24163535721` | `199955027502` | $10/day | `[SUBSCRIBERS]` Geo Tier 1 (existing): Same Top 3 + $10 / 60-day rules independently |
+
+- Code: `scripts/ads/ytads/v2.js` (`v2.test.js`), mounted from `routes.js` when `YTADS_V2=1`.
+- Cutover receipt: `scripts/ads/api/dgen-ads/engagement-v2-cutover-20261209.result.json`.
+- Every ad uses `https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-<key>&utm_content=yt-<videoId>` inside a clean `sixpackabs.com`-only ad group (old mixed `absbyai.com` ad groups `197884856303`, `201123318425`, `206274722584` are PAUSED to prevent `ONE_WEBSITE_PER_AD_GROUP` disapprovals while preserving campaign conversion history).
+- Honors `skiplist.json` and the standing no-drug-terms metadata rule (GLP-1/Zepbound/Ozempic skipped automatically).
+
+---
+
+## Earlier history (pre-2026-12-09)
+
+**Former standing rule (Dan, 2026-10-18; US campaign 2026-11-03; US remarketing 2026-11-07; superseded 2026-12-09 above):** new engagement ads go in all five campaigns (tier 2, tier 1, US only, remarketing tier 1, remarketing US) and both ad groups of each remarketing campaign (7 ads); copy changes apply to every instance. See `AGENTS.md`.
 
 ## SUNDAY PAUSE (Dan 2026-09-29): newest long-form gets the traffic
 

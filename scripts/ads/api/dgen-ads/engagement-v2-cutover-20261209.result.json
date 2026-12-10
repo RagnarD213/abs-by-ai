@@ -1,0 +1,132 @@
+{
+  "at": "2026-12-10T00:09:00.110Z",
+  "finalTargets": {
+    "views-us": {
+      "campaign": "24611435493",
+      "adGroup": "202408687363"
+    },
+    "views-tier1": {
+      "campaign": "24611435691",
+      "adGroup": "208402008888"
+    },
+    "views-tier2": {
+      "campaign": "24122099676",
+      "adGroup": "205816771194"
+    },
+    "subs-us": {
+      "campaign": "24422704023",
+      "adGroup": "200521202857"
+    },
+    "subs-tier1": {
+      "campaign": "24163535721",
+      "adGroup": "199955027502"
+    }
+  },
+  "readback": [
+    {
+      "key": "views-us",
+      "campaignId": "24611435493",
+      "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | US ONLY | LONG FORM",
+      "status": "ENABLED",
+      "budget": 25,
+      "bidding": "MAXIMIZE_CONVERSIONS",
+      "activeAdGroupId": "202408687363",
+      "allAdGroups": [
+        {
+          "id": "202408687363",
+          "status": "ENABLED",
+          "name": "[1.2K VIEWS] [DGEN] MU 18-65+, UA | US ONLY | LONG FORM"
+        }
+      ],
+      "enabledAds": 7,
+      "pausedAds": 0
+    },
+    {
+      "key": "views-tier1",
+      "campaignId": "24611435691",
+      "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | geo tier 1 | LONG FORM",
+      "status": "ENABLED",
+      "budget": 10,
+      "bidding": "MAXIMIZE_CONVERSIONS",
+      "activeAdGroupId": "208402008888",
+      "allAdGroups": [
+        {
+          "id": "208402008888",
+          "status": "ENABLED",
+          "name": "[1.2K VIEWS] [DGEN] MU 18-65+, UA | geo tier 1 | LONG FORM"
+        }
+      ],
+      "enabledAds": 7,
+      "pausedAds": 0
+    },
+    {
+      "key": "views-tier2",
+      "campaignId": "24122099676",
+      "name": "[1.2K VIEWS] [DGEN] [EMERGENCY] MU 18-65+ | in-feed | geo tier 2 | LONG FORM",
+      "status": "ENABLED",
+      "budget": 5,
+      "bidding": "TARGET_CPA",
+      "activeAdGroupId": "205816771194",
+      "allAdGroups": [
+        {
+          "id": "197884856303",
+          "status": "PAUSED",
+          "name": "[DAN] [DGEN] [ENGAGEMENT] MU 18-65+, UA | ALL COUNTRIES | ALL CONTENT"
+        },
+        {
+          "id": "205816771194",
+          "status": "ENABLED",
+          "name": "[1.2K VIEWS] [DGEN] [EMERGENCY] MU 18-65+, UA | geo tier 2 | LONG FORM"
+        }
+      ],
+      "enabledAds": 6,
+      "pausedAds": 1
+    },
+    {
+      "key": "subs-us",
+      "campaignId": "24422704023",
+      "name": "[SUBSCRIBERS] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+      "status": "ENABLED",
+      "budget": 10,
+      "bidding": "MAXIMIZE_CONVERSIONS",
+      "activeAdGroupId": "200521202857",
+      "allAdGroups": [
+        {
+          "id": "200521202857",
+          "status": "ENABLED",
+          "name": "[SUBSCRIBERS] [DGEN] MU 18-65+, UA | US ONLY | ALL CONTENT"
+        },
+        {
+          "id": "201123318425",
+          "status": "PAUSED",
+          "name": "[DAN] [DGEN] [ENGAGEMENT] MU 18-65+, UA | US ONLY | ALL CONTENT"
+        }
+      ],
+      "enabledAds": 16,
+      "pausedAds": 0
+    },
+    {
+      "key": "subs-tier1",
+      "campaignId": "24163535721",
+      "name": "[SUBSCRIBERS] [DGEN] MU 18-65+ | in-feed & shorts | geo tier 1 | ALL CONTENT",
+      "status": "ENABLED",
+      "budget": 10,
+      "bidding": "MAXIMIZE_CONVERSIONS",
+      "activeAdGroupId": "199955027502",
+      "allAdGroups": [
+        {
+          "id": "199955027502",
+          "status": "ENABLED",
+          "name": "[SUBSCRIBERS] [DGEN] MU 18-65+, UA | geo tier 1 | ALL CONTENT"
+        },
+        {
+          "id": "206274722584",
+          "status": "PAUSED",
+          "name": "[DAN] [DGEN] [ENGAGEMENT] MU 18-65+, UA | ALL COUNTRIES | ALL CONTENT"
+        }
+      ],
+      "enabledAds": 14,
+      "pausedAds": 0
+    }
+  ]
+}

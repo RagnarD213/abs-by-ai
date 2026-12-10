@@ -1,21 +1,16 @@
 ---
 name: ytads-retired-manual-management
-description: "2026-09-27 engagement ads (US-only campaign added 11-03): new videos auto-get ENABLED ads within a minute; automation never pauses except the Sunday routine (09-29); Dan re-enables Tuesday"
+description: "Superseded 2026-12-09 by YTADS_V2=1 (scripts/ads/ytads/v2.js): 5-campaign 1,200-view booster + Top-3 subscriber pruning replaces instant.js + sunday.js"
 metadata:
   node_type: memory
   type: project
-  originSessionId: 7356e2c3-35b5-41bc-90a8-f9309b346fc9
-  modified: 2026-09-29T18:16:08.649Z
+  modified: 2026-12-09T18:10:00-06:00
 ---
 
-Dan's rule 2026-09-27 for the three YouTube engagement campaigns (tier2 24122099676, tier1 24163535721, rmktg 24169507109): every new video gets an ad in all three **as soon as it goes up, ENABLED**, and automation **never pauses, enables or removes** anything. Dan does all pausing by hand.
+**Superseded 2026-12-09 (Dan):** `instant.js` + `sunday.js` are replaced by `scripts/ads/ytads/v2.js` (`YTADS_V2=1` on Railway `abs-by-ai`).
 
-Built as `scripts/ads/ytads/instant.js` (server polls the RSS feed every 60 s, creates via the Google Ads API, in-feed only for long-form). Switch `YTADS_INSTANT=1`. The old hourly Ads Script is Disabled in Google Ads and `YTADS_ENABLED=0`; do not re-enable them.
-
-**Update 2026-09-29 (Dan):** one exception. The Sunday routine (`scripts/ads/ytads/sunday.js`, `YTADS_SUNDAY=1`, detail in `Docs/YTADS.md` "SUNDAY PAUSE") pauses every long-form ad in tier1 + tier2 except the newest long-form at 10 AM CT each Sunday, leaves Shorts alone, labels the pauses "Sunday pause", and 6 hours later adds a tamer-copy ad if the newest is not fully approved (in review, disapproved or approved-limited). Dan re-enables by hand on Tuesday. instant.js itself still never pauses.
-
-**Why:** the old script ran hourly (missed a 9:01 upload by an hour) and its stale live copy ignored the paused/in-feed rules; Dan wants speed and full manual control of status.
-
-**Update 2026-11-03 (Dan):** a fourth campaign, US only `24422704023` ($10/day), gets every new video too (instant.js key `us`) and is in the Sunday pause; tier 1 ($20/day) no longer targets the US. Detail: `Docs/YTADS.md`.
-
-**How to apply:** never add pause/enable/remove logic to this path. If an ad is missing, check `created`/`error` events with `via: "instant"` and the Railway log line "YTADS instant". Detail: `Docs/YTADS.md` "CURRENT BEHAVIOR".
+- New long-form videos auto-add ENABLED (in-feed only, `sixpackabs.com` URL) to `views-us` (`24611435493`), `views-tier1` (`24611435691`), `subs-us` (`24422704023`), `subs-tier1` (`24163535721`), and PAUSED to `views-tier2` (`24122099676`).
+- New Shorts auto-add ENABLED to `subs-us` and `subs-tier1` only.
+- Every 15m, `v2.js` checks live public YouTube view counts: pauses all 3 `[1.2K VIEWS]` campaigns once `viewCount >= 1200` (never touches `[SUBSCRIBERS]`), and enables `views-tier2` once if age >= 48h and `viewCount < 1200`.
+- Every 60m, `v2.js` prunes `subs-us` and `subs-tier1` independently: keeps Top 3 lowest cost/sub ads (>= $10 spend) + ads under $10 spend and under 60 days old; pauses all others.
+- Detail: `Docs/YTADS.md` and [[engagement-ads-all-campaigns]].
