@@ -133,3 +133,11 @@ All three served previews were verified against the M2 exports at phone width. T
 - E uses a flat navy background with thin red and ivory trim.
 
 Each export runs 150 frames and uses the exact previous white headline and Round 4 iPhone quiz motion. Two real quiz questions are shown with length cues out of the crop. The five picture-only options are in the M2 RA-32 work directory under `r8/review/`. Round 6 is the existing full cut.
+
+---
+
+## Round 9 flag comparison · December 10, 2026
+
+[Compare Original B and Mirrored B](http://127.0.0.1:10450/) for the 0:53.720–0:58.725 end-card slot. Awaiting Dan’s choice.
+
+Original B is the exact Round 8 review file. Mirrored B flips the flag footage horizontally so the stars are on the left. Both use the same grade, white headline, iPhone frame, two quiz questions and 150-frame duration. The two picture-only previews are in the M2 RA-32 work directory under `r9/review/`.
