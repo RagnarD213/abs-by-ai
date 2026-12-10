@@ -83,3 +83,15 @@ The private review copy was checked against Round 2 and verified on Dan’s Mac 
 The M2 cut was checked against Round 3. The original audio, frame timing and caption sidecar match exactly. The unaltered shots before the closing camera segment were carried over directly. The verified M6 review opens paused and ready for sound.
 
 The exact-file cut check flags the visible framing change at 0:26.360. It is available for Dan’s review at that timestamp.
+
+---
+
+## Round 5 review · December 9, 2026
+
+[Round 5 review](http://127.0.0.1:10446/).
+
+- 0:26.360–0:32.933 stays on a tight camera shot for the free-video passage, with the cut on the original sentence pause.
+- 0:39.439–0:46.780 places a larger zinc study title, citation and result across the top above a wide shot. The card stays clear of Dan’s head and the captions.
+- The original voice, caption file, frame timing, all other decoded picture, and the approved iPhone ending match Round 4.
+
+The M2 draft was compared against Round 4. The verified M6 review opens paused and ready for sound. The close-to-tight framing change at 0:26.360 remains visible and can be reviewed there.
