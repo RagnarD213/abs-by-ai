@@ -106,6 +106,29 @@ app.use(gatCheckout.router());
 setInterval(() => { gatCheckout.sweep().catch(e => console.error('GAT sweep error:', e.message)); }, 60 * 60 * 1000).unref?.();
 setTimeout(() => { gatCheckout.sweep().catch(e => console.error('GAT sweep error:', e.message)); }, 90 * 1000).unref?.();
 
+// All American Greens one-page order form and offers (aag-checkout.js): same pattern as Great Again T, fully separate
+// settings (AAG_*), webhook, tables and Stripe prices. Unset AAG_STRIPE_* keys leave it off. A failure to load it
+// must never take down the app or the Great Again T order form, so it is wrapped.
+try {
+  const aagCheckout = require('./aag-checkout').createAagCheckout({ db, dbReady, express, rateLimit,
+    eligibleLifetime: async email => {
+      const {rows} = await db.query("SELECT membership_status FROM users WHERE email=$1",[email]);
+      return !rows.some(row => ['active','trialing','past_due'].includes(row.membership_status));
+    },
+    grantLifetime: async email => {
+      const account = await resolveCartAccount(email);
+      const result = await db.query(`UPDATE users SET membership_plan='lifetime',membership_status='active',membership_period_end=NULL
+        WHERE id=$1 AND (membership_status IS NULL OR membership_status NOT IN ('active','trialing','past_due')
+          OR (membership_plan='lifetime' AND membership_status='active')) RETURNING id`,[account.userId]);
+      if (!result.rowCount) throw new Error('Conflicting active membership; paid upgrade requires reconciliation');
+    }
+  });
+  app.use(aagCheckout.router());
+  setInterval(() => { aagCheckout.sweep().catch(e => console.error('AAG sweep error:', e.message)); }, 60 * 60 * 1000).unref?.();
+  setTimeout(() => { aagCheckout.sweep().catch(e => console.error('AAG sweep error:', e.message)); }, 120 * 1000).unref?.();
+  console.log('All American Greens order form mounted (' + aagCheckout.mode + ' mode)');
+} catch (e) { console.error('AAG checkout failed to mount:', e.message); }
+
 // Workboard owns authentication and bounded body parsers before product middleware.
 const {createRouter: createWorkboardRouter} = require('./workboard/router');
 const {createStore: createWorkboardStore} = require('./workboard/store');
