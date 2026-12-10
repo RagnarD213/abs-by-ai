@@ -33,9 +33,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**DS-85:IN-PROGRESS:2026-12-10:Codex:M2.**
+
 **WV-10:IN-PROGRESS:2026-12-10:Claude:M2.** R1 underway.
 
-**WV-12:IN-PROGRESS:2026-12-10:Claude:M2.** AAG Upsell 4 R1 underway.
+**WV-12:PAUSED:2026-12-10:Claude:M2.**
 
 **WV-11:IN-PROGRESS:2026-12-10:Claude:M6.**
 
@@ -51,7 +53,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **SL-29:HOLD:2026-12-06:Antigravity.** Setup complete (R2 X1/X1/X2 approved, 12 uploads verified); waitlist Feb 22-24 9 AM CT. [Receipt](Docs/SL29_SETUP_RECEIPT_20261206.md).
 
-**SixPackAbs Articles:BLOCKED:2026-12-09:Antigravity.** Eight ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`, `qvNGMIko6qQ`, `AsGigxB9Edo`, `JcHZYuqyn0M`) passed `build.py --check`, 3 duplicate Shorts skipped (`quo6qbLR7s4`, `eFxgDS03FYA`, `On5vFUoI4vY`), 0 unworked gaps left; cannot publish without WordPress plugin. Next: install WordPress plugin and publish all 8.
+**SixPackAbs Articles:BLOCKED:2026-12-10:Antigravity.** Nine ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`, `qvNGMIko6qQ`, `AsGigxB9Edo`, `JcHZYuqyn0M`, `nn4UgqJchhg`) passed `build.py --check`, 0 unworked gaps left; cannot publish without WordPress plugin. Next: install WordPress plugin and publish all 9.
 
 **DS-54:HOLD:2026-12-05:Codex.** R2-A setup complete. [Waitlist receipt](Docs/DS54_SETUP_STATUS_20261205.md), planned Feb 20 at 9 AM Central.
 
@@ -62,7 +64,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:REVIEW:2026-12-10:Codex:M2.** [R13 revised excerpts and choices](http://127.0.0.1:10549/) are with Dan. Awaiting after photos and the two breakfast frame decisions before animation and the full render.
+**RA-25:REVIEW:2026-12-10:Codex:M2.** [R14 narrated motion and opening hair frames](http://127.0.0.1:10550/) are with Dan. P3 first, P2 later, X1, and the 4.34-second walk-in are approved. Awaiting motion and opening-frame review before the full render.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
