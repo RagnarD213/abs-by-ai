@@ -33,7 +33,9 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**WV-10:IN-PROGRESS:2026-12-10:Claude:M2.** Plate+ASR running; resumes after usage reset.
+**WV-10:IN-PROGRESS:2026-12-10:Claude:M2.** R1 underway.
+
+**WV-11:IN-PROGRESS:2026-12-10:Claude:M6.**
 
 **WV-08:REVIEW:2026-12-09:Claude:M2.** [AAG VSL R1](http://127.0.0.1:11008/).
 
@@ -58,16 +60,16 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:REVIEW:2026-12-09:Codex:M2.** [R12 full ad](http://127.0.0.1:10548/) is with Dan. Includes the approved Veo clip, the extended circled-breakfast hold, and both transition repairs.
+**RA-25:REVIEW:2026-12-10:Codex:M2.** [R13 revised excerpts and choices](http://127.0.0.1:10549/) are with Dan. Awaiting after photos and the two breakfast frame decisions before animation and the full render.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
-**RA-32:REVIEW:2026-12-09:Codex:M2.** [R6 sales video](http://127.0.0.1:10447/). Awaiting Dan.
+**[RA-32:REVIEW:2026-12-10:Codex:M2.](http://127.0.0.1:10451/)**
 
 
 
 
-**RA-23:REVIEW:2026-12-09:Codex.** Round 2 full ad, 2:59. Presenter sync and cutaways revised. Four introductions with source excerpts ready for Dan. http://127.0.0.1:10424/full-ad-r2/index.html
+**RA-23:REVIEW:2026-12-10:Codex.** Round 4 full ad and 12-second excerpt. Pool press with age callout, Seniority Health speaking close-up, then group. http://127.0.0.1:10424/full-ad-r4/index.html
 
 **RO-40:REVIEW:2026-12-06:Codex:M2.** [R8 samples](http://127.0.0.1:10648/). Awaiting Dan’s background choice before the full cut.
 
