@@ -105,3 +105,17 @@ The M2 draft was compared against Round 4. The verified M6 review opens paused a
 The closing screen shows the live Great Again T sales page, with the opening of the approved sales video playing inside the phone. Dan points to the foods in the actual sales-video footage. The headline reads “Click the Button Below to Learn All the Food Swaps That Boost T” in title case. The bottom action reads “Watch The Free Video.” The embedded footage plays silently.
 
 The first 1,610 picture frames, voice, captions and runtime match Round 5. The review page opens paused and ready for sound. The prior visible camera cut at 0:26.360 remains as reviewed.
+
+---
+
+## Round 7 end-screen options · December 10, 2026
+
+[Compare A, B and C](http://127.0.0.1:10448/) for the 0:53.720–0:58.725 end-card slot. Awaiting Dan’s background choice.
+
+- A uses a moving American flag.
+- B uses a cropped, graded [Statue of Liberty sunset photograph by Elijah Lubetkin, CC0](https://commons.wikimedia.org/wiki/File:Statue_of_Liberty-New_York_City.jpg).
+- C uses a vintage stars-and-stripes print.
+
+Each 150-frame option shows the real mobile quiz moving through the same two questions in the Round 4 iPhone. The question count, progress bar and length hint remain outside the crop. The headline “Tap the button below to start the free testosterone quiz.” is white. The end-screen candidates and source layers are in the M2 RA-32 working directory under `r7/`.
+
+All three served previews were verified against the M2 exports at phone width. They are picture-only design excerpts. The previous full cut is Round 6. Its spoken closing line, “and watch my new video,” refers to the sales video.
