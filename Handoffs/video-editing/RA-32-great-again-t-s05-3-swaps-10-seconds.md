@@ -119,3 +119,17 @@ The first 1,610 picture frames, voice, captions and runtime match Round 5. The r
 Each 150-frame option shows the real mobile quiz moving through the same two questions in the Round 4 iPhone. The question count, progress bar and length hint remain outside the crop. The headline “Tap the button below to start the free testosterone quiz.” is white. The end-screen candidates and source layers are in the M2 RA-32 working directory under `r7/`.
 
 All three served previews were verified against the M2 exports at phone width. They are picture-only design excerpts. The previous full cut is Round 6. Its spoken closing line, “and watch my new video,” refers to the sales video.
+
+---
+
+## Round 8 end-screen options · December 10, 2026
+
+[Compare A–E](http://127.0.0.1:10449/) for the 0:53.720–0:58.725 end-card slot. Awaiting Dan’s background choice.
+
+- A uses a faded [American flag photo by Sabalo22](https://commons.wikimedia.org/wiki/File:Us_flag_in_the_wind.jpg), CC0.
+- B uses faded [footage of a real flag in the breeze by John Hill](https://www.pexels.com/video/video-of-a-waving-flag-7049943/), Pexels license. A fixed crop and color grade preserve the original flag motion.
+- C uses a [night photo of the Washington Monument and its reflection by Harajuku](https://commons.wikimedia.org/wiki/File:Washington_Monument_during_night.jpg), public domain.
+- D uses an [archival Independence Hall postcard by Sabold-Herb Co.](https://commons.wikimedia.org/wiki/File:Independece_hall.jpg), public domain.
+- E uses a flat navy background with thin red and ivory trim.
+
+Each export runs 150 frames and uses the exact previous white headline and Round 4 iPhone quiz motion. Two real quiz questions are shown with length cues out of the crop. The five picture-only options are in the M2 RA-32 work directory under `r8/review/`. Round 6 is the existing full cut.
