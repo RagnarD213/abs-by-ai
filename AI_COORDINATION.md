@@ -33,6 +33,9 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
+
+[**DS-85:REVIEW:2026-12-10:Codex:M2.**](http://127.0.0.1:11085/)
 **WV-09:REVIEW:2026-12-10:Claude:M2.** [AAG Upsell 1 R1 first review](http://127.0.0.1:10909/). Awaiting picks.
 
 **DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
@@ -48,7 +51,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **WV-12:PAUSED:2026-12-10:Claude:M2.**
 
-**WV-11:IN-PROGRESS:2026-12-10:Claude:M6.**
+**WV-11:REVIEW:2026-12-10:Claude:M6.** [R1](http://127.0.0.1:11011/)
 
 **WV-08:REVIEW:2026-12-10:Claude:M6.** [AAG VSL R2](http://127.0.0.1:9810/).
 
@@ -73,7 +76,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:REVIEW:2026-12-10:Codex:M2.** [R14 narrated motion and opening hair frames](http://127.0.0.1:10550/) are with Dan. P3 first, P2 later, X1, and the 4.34-second walk-in are approved. Awaiting motion and opening-frame review before the full render.
+**RA-25:REVIEW:2026-12-10:Codex:M2.** [R15 narrated 1:03 and opening hair revision](http://127.0.0.1:10551/) are with Dan. Ten Flow takes are archived. X1 at 2:24, opening START, P3 first, P2 later, and the 4.34-second walk-in are approved. Awaiting R15 review before the full render.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
