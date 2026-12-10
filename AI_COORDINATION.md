@@ -41,7 +41,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **WV-11:IN-PROGRESS:2026-12-10:Claude:M6.**
 
-**WV-08:REVIEW:2026-12-09:Claude:M2.** [AAG VSL R1](http://127.0.0.1:11008/).
+**WV-08:REVIEW:2026-12-10:Claude:M6.** [AAG VSL R2](http://127.0.0.1:9810/).
 
 **Joint Vigor R31:REVIEW:2026-12-10:Claude:M6.** [Draft](http://127.0.0.1:10997/): Eric's joint gap fix + Dan's spot notes; Fable SHIP. Next: Dan decides 22:29, then SRM page, deliver gate. `STATUS-R27.md` in v72-feedback6.
 
