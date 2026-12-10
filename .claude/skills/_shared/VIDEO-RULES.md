@@ -10,6 +10,12 @@ Standing rule across Antigravity, Claude and Codex for every video edit (Shorts,
 
 For every client video edit, the client’s latest explicit direction on an editorial choice is authoritative. If a handoff, edit brief, house default or reviewer recommendation conflicts with it, apply the client’s direction to the shots it covers. Read the original message or feedback document for its wording and scope. Record the source and the decision in the revision notes so the next editor and reviewer honor it. Reopen a choice only if the client changes it or their own instructions genuinely leave it unresolved.
 
+### Client micro-approvals before the full edit
+
+**When a client is dissatisfied with a full edit (Dan, 2026-12-10):** the next round is a micro-approval page covering every change, not another full render. Show each change as a short clip in context with the recommendation pre-picked and the client's own note quoted. Use one "Skip To A Clip" menu and a "My Picks" button. Follow [RECOVERY-ROUND.md](../client-vsl/reference/RECOVERY-ROUND.md).
+
+For every client video, check current notes against all earlier directions and rejected footage. If acceptance remains uncertain, use the [client micro-approval workflow](../client-vsl/reference/REVISION-SAFETY.md). Prepare one short packet of finished clips in context, with separate choices for each difficult revision. Obtain explicit client approval for every difficult clip before full assembly or render. Keep clear fixes moving. Preserve approved choices, repeat only unresolved previews and compare each selected clip with the actual final exports. Dan controls outreach. An internal approval, a technical pass or silence cannot stand in for the client's decision.
+
 ## Direct-response video editing
 
 Dan, December 4, 2026. Conversion is the first creative review criterion for ads, VSLs, upsells and sales cutdowns. The job is to turn the right viewer into a buyer, not to grade the footnotes. Start with the buyer, offer and desired next action. Use the viewer's reason for watching for organic edits.

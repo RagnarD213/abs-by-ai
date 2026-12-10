@@ -3,6 +3,8 @@ name: client-vsl
 description: "Edit a CLIENT's long-form direct-response VSL (front-end or upsell/OTO) for the Social Response Marketing agency from the client's spokesperson footage, voice-over and master script, to the Joint Vigor standard Dan approved 2026-11-18. Covers the whole job: $5 trial lead, style-options page, key-visuals and script-cuts page, full uncut build with parallel block agents, recommended-cut split-test render, upsells and the mobile vertical, plus the review gates that took Joint Vigor to SHIP and the numbers for quoting. Use it whenever anyone mentions a client VSL, an agency, Upwork or SRM video edit, a sales video for a client's product, a trial edit of a lead, a style-options or key-visuals page for a client, a client upsell or OTO video, or any Goldenroots / Joint Vigor round, even without \"/client-vsl\". Not for Dan-on-camera Abs By AI work (/ad-edit, /website-video, /longform-edit); sales copy is /dan-copywriting."
 ---
 
+**Client unhappy with a full edit? Run [the micro-approval round](reference/RECOVERY-ROUND.md) (Dan's standard since 2026-12-10).** The next thing the client sees is a page with every change as a short clip in context, our recommendation pre-picked, one "Skip To A Clip" menu and a "My Picks" button. It is never another full render.
+
 **Before any client revision round, read [Difficult revisions and micro-approvals](reference/REVISION-SAFETY.md).** Check the full instruction history. When acceptance is uncertain, prepare one short packet with each difficult clip in context. Get the client's explicit choice on every item before full assembly or render. Carry those exact choices into each export. Routine corrections can proceed. This applies on resume and overrides older round examples.
 
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
@@ -108,6 +110,7 @@ and Seagate drives; when the M6 edits there, run the keepalive and throttle big 
 | 1 Trial | The finished first ~5 minutes (the lead), captioned + clean + SRT, for the $5 milestone | nothing: the lead is our draft until he approves it in writing; his feedback on it is itemized into the ledger |
 | 2 Style options | A page with one pick per area: opening, set/framing, pace, music, callouts, mechanism animation | picks |
 | 3 Key visuals + script cuts | Replacement options for anything he asked to change, 10 to 15 key-visual stills, cut options as tracked-change Docs | `STYLE-LOCK.md` (first step of R4): his picks plus every open ledger item |
+| Client dissatisfied with a full edit | The [micro-approval round](reference/RECOVERY-ROUND.md): every change as a pre-picked clip | A pick on every item, then a small page for new footage, then the full render |
 | Any round with uncertain revisions | One [micro-approval packet](reference/REVISION-SAFETY.md) of short playable clips | An explicit choice per clip before full assembly |
 | 4 Full build | The whole uncut film (or the version he names), with the lead rebuilt from his feedback, captioned + clean + SRT, VTurb reveal time, and his notes answered one by one | |
 | 5 Split-test cut | The same edit with the approved cuts lifted out, its own reveal time | |

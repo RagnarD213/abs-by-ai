@@ -7,7 +7,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Client ledger gates client work](client-ledger-gates-client-work.md): 11-19: every client instruction itemized in his exact words the turn it arrives; client_ledger.py gate before build, review and any send; never 'approved by client' without his quote
 - [Client message lessons](client-message-lessons.md): 11-27 greet back by name, recommend with a business reason, commit a delivery day; never invent facts about Dan
 - [Client messages: review in chat first](client-messages-review-in-chat-first.md): 12-09: paste every client message word for word in chat and wait for Dan's OK before sending; only very routine acknowledgements skip
-- [Client micro-approvals](client-micro-approvals-for-uncertain-edits.md): 12-07: uncertain client-video edits get short samples + Upwork pick (Dan OKs the wording) before the full render
+- [Client micro-approvals](client-micro-approvals-for-uncertain-edits.md): 12-07/12-10: client unhappy with a full edit = micro-approval page of every change (pre-picked clips, Skip To A Clip + My Picks), never another full render; RECOVERY-ROUND.md
 - [Client VSL motion graphics and upsell tone](client-vsl-no-verdict-cards-upsell-tone.md): 12-09: ban text-heavy static verdict cards (use product shots + animated motion graphics), use positive reassuring upsell music, inherit exact latest FE assets, scan FE rejected clips, and micro-approve before full re-renders
 - [Bias to action](bias-toward-action.md): act if reversible
 - [Do the clicks yourself](do-the-clicks-yourself.md): 11-05 standing rule: checkout/buy = do every step up to payment (Continue, shipping address); hand Dan only payment
