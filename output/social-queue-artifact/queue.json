@@ -1,16 +1,7 @@
 {
-"generated": "2026-12-09T12:21:19+00:00",
+"generated": "2026-12-10T12:21:32+00:00",
 "cap": 200,
 "scheduled": [
-{
-"id": "7243401",
-"platform": "youtube",
-"when": "2026-12-09T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Most guys think making money comes first and getting in shape can wait. That's totally the wrong way to think.",
-"batch": ""
-},
 {
 "id": "7294502",
 "platform": "facebook",
