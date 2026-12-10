@@ -33,6 +33,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**WV-10:IN-PROGRESS:2026-12-10:Claude:M2.** Plate+ASR running; resumes after usage reset.
+
 **WV-08:REVIEW:2026-12-09:Claude:M2.** [AAG VSL R1](http://127.0.0.1:11008/).
 
 **Joint Vigor R30:REVIEW:2026-12-08:Claude:M6.** [Draft](http://127.0.0.1:10997/); picks and outfits built. Next: Dan reviews; then SRM page, deliver gate. `STATUS-R27.md` in v72-feedback6.
@@ -65,7 +67,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:REVIEW:2026-12-06:Codex.** Full 2:59 draft ready for Dan. Approved R5 entrance. Host returns after the channel shots. Dan takes over at 1:18.70. http://127.0.0.1:10424/full-ad-r1/index.html
+**RA-23:REVIEW:2026-12-09:Codex.** Round 2 full ad, 2:59. Presenter sync and cutaways revised. Four introductions with source excerpts ready for Dan. http://127.0.0.1:10424/full-ad-r2/index.html
 
 **RO-40:REVIEW:2026-12-06:Codex:M2.** [R8 samples](http://127.0.0.1:10648/). Awaiting Dan’s background choice before the full cut.
 
