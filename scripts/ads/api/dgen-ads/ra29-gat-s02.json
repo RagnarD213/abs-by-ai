@@ -1,0 +1,44 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "intendedCampaignStatus": "PAUSED",
+  "draftReason": "No Great Again T Demand Gen campaign exists yet in connected Ads account 342-717-0837, and daily budget / launch timing have not been set by Dan.",
+  "accountId": "3427170837",
+  "campaignId": null,
+  "proposedCampaignName": "[GAT] [DGEN] Sales Page | MU 40+ | US",
+  "conversionActionId": "7907328453",
+  "conversionActionName": "Great Again T Purchase",
+  "label": "RA-29 GAT S02 Put The Potato Back On Your Plate",
+  "key": "ra29-gat-s02",
+  "businessName": "SixPackAbs.com",
+  "entryRoute": "https://40plus.sixpackabs.com/gat",
+  "canonicalDestination": "https://shop.sixpackabs.com/pages/great-again-t",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t?utm_source=google&utm_medium=video_ad&utm_campaign=gat-s02-potato-plate&utm_content=9x16",
+  "callToAction": "WATCH_NOW",
+  "videos": [
+    {
+      "youtubeId": "KX9aPLWdOZQ",
+      "version": "Codex R2 9:16 (46.68s)",
+      "utm": "9x16"
+    }
+  ],
+  "copy": {
+    "headlines": [
+      "Why Men Over 40 Should Eat Potatoes",
+      "Put The Potato Back On Your Plate",
+      "Baked Potato Vs Protein Bar",
+      "Great Again T Food Swaps",
+      "Watch The Free Food Swap Video"
+    ],
+    "longHeadlines": [
+      "Daniel Rose explains why men over 40 should put the baked potato back on their plate.",
+      "Watch Daniel Rose compare a baked potato and a protein bar in a 10-day diet study.",
+      "Watch a free presentation on everyday food swaps for men over 40 with Daniel Rose."
+    ],
+    "descriptions": [
+      "See the baked potato vs protein bar comparison Daniel Rose shares in this video.",
+      "Daniel Rose breaks down the 10-day high-carb vs high-protein diet study.",
+      "Watch the free video for more everyday food swaps for men over 40."
+    ]
+  },
+  "thumbnail": "Dan-approved X2 revised. RA-29 | 9x16 | X2-revised FINAL.jpg"
+}

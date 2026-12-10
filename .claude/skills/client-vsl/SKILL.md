@@ -3,11 +3,20 @@ name: client-vsl
 description: "Edit a CLIENT's long-form direct-response VSL (front-end or upsell/OTO) for the Social Response Marketing agency from the client's spokesperson footage, voice-over and master script, to the Joint Vigor standard Dan approved 2026-11-18. Covers the whole job: $5 trial lead, style-options page, key-visuals and script-cuts page, full uncut build with parallel block agents, recommended-cut split-test render, upsells and the mobile vertical, plus the review gates that took Joint Vigor to SHIP and the numbers for quoting. Use it whenever anyone mentions a client VSL, an agency, Upwork or SRM video edit, a sales video for a client's product, a trial edit of a lead, a style-options or key-visuals page for a client, a client upsell or OTO video, or any Goldenroots / Joint Vigor round, even without \"/client-vsl\". Not for Dan-on-camera Abs By AI work (/ad-edit, /website-video, /longform-edit); sales copy is /dan-copywriting."
 ---
 
-For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
+**Client unhappy with a full edit? Run [the micro-approval round](reference/RECOVERY-ROUND.md) (Dan's standard since 2026-12-10).** The next thing the client sees is a page with every change as a short clip in context, our recommendation pre-picked, one "Skip To A Clip" menu and a "My Picks" button. It is never another full render.
+
+**Before any client revision round, read [Difficult revisions and micro-approvals](reference/REVISION-SAFETY.md).** Check the full instruction history. When acceptance is uncertain, prepare one short packet with each difficult clip in context. Get the client's explicit choice on every item before full assembly or render. Carry those exact choices into each export. Routine corrections can proceed. This applies on resume and overrides older round examples.
 
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
+
+For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
+
+For moving AI scenes that require disclosure, use **Dramatization - AI-generated animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](../_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
 Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit.
 
+
+Follow the [review handoff](../_shared/VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) for every reviewable round, including a separate worker on either Mac.
 
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 
@@ -38,9 +47,14 @@ publishing.
    subscription first, AI start/end frames, AI imagery disclosure, review pages and Full screen, silent checks, render
    queue, edit cap, two Macs. `_shared/PRE-RENDER-APPROVAL.md` for the round method.
 
+## Keep client feedback current during production
+Use the [live feedback workflow](reference/CLIENT-LEDGER.md#live-feedback-during-an-active-edit) on every active client edit. Use existing client-message alerts for early intake, a three-hour backstop while the edit is active, and a fresh check of the client thread and registered feedback documents before full renders and deliveries. Route new edit notes once to the current edit owner. Checkpoint only affected work, incorporate clear in-scope revisions, and keep unaffected work going. Access and status requests go to [client-message](../client-message/SKILL.md), not the render queue.
+
 ## Hard rules for every client VSL
+- Follow the client’s latest explicit editorial direction whenever a handoff conflicts with it. Carry the decision and its source into the revision table and review. See the [shared client-direction rule](../_shared/VIDEO-RULES.md#client-direction-takes-precedence-over-the-handoff).
+- **Work with the client footage and voiceover already supplied** (Dan, 2026-12-02). Use the cleanest existing take, repair the edit, or cover the moment with footage or graphics available within the brief. Keep the recorded wording and captions aligned. Fix material picture and graphics problems first. Treat minor differences in rounding or wording that preserve the buyer’s takeaway as settled. Carry the decision through delivery and follow-up. Request a new client recording only when the problem would make the VSL unusable or severely damage conversion and the available material offers no workable fix. Show Dan the exact time, impact, and options tried before proposing a client request. Follow his send approval.
 - **ALWAYS verify client Drive access before finalizing a message and again before send (2026-12-02).** Confirm the recipient's verified email AND Anyone with the link, Viewer on the delivery folder and every delivered file, read permissions back and test exact links logged out. Save a private dated receipt; uploads, old checks and owner access do not count. Follow [the mandatory client file-access check](reference/ROUNDS.md#mandatory-client-file-access-check-dan-2026-12-02).
-- **Delivery gate (2026-11-20): nothing reaches Dan's page or the client without delivery_gate.py passing on the exact file. Never skip a gate to save usage; run reviews on Codex or Gemini instead.**
+- **Final delivery requires delivery_gate.py to pass on the exact file.** Keep a Dan-authorized interim owner review clearly labeled as a draft and record any remaining final checks.
   See [delivery gate inputs and commands](tools/DELIVERY-GATE.md).
 - **Nothing goes to the client without Dan's approval in his own words.** Draft every client message in
   `CLIENT-MESSAGE-<round>-DRAFT.md`, mark it SENT with the story id after Dan says to send. No calls. Dan's voice:
@@ -48,8 +62,8 @@ publishing.
   messages").
 - **The client's script is the copy.** Every figure, price, date, study and quote on screen comes from the master
   script (prices checked against the client's live order page). Never reword, never add a claim. Cuts are verbatim
-  deletions on sentence boundaries. Flag spoken differences; do not fix them with captions that disagree with the audio.
-- **Source-credit research runs alongside production** (Dan, 2026-11-30). Use the client's supplied script and figures for an editing job. A missing paper or optional on-screen citation does not stop editing, rendering, routine reviews or draft delivery. Keep working and finish the job if the source is unavailable. Flag concrete differences between the client's materials and the edit, and add short source credits where a matching reference is available. The original brief, exact-file gates and client-send approvals still apply.
+  deletions on sentence boundaries. Keep captions faithful to the approved recording. Apply the shared materiality rule to spoken differences.
+- **Use the supplied proof for the edit.** Add a short source credit when the brief calls for one and a matching reference is available. Follow the [shared study-detail rule](../_shared/VIDEO-RULES.md#study-details-do-not-hold-up-approved-edits) for any discrepancy and for later status questions. An explicit fact-check request has its own scope.
 - **The client's casting rule is a gate**, written into `STYLE-LOCK.md` and audited over the whole film before every
   review (Joint Vigor: Caucasian seniors everywhere, Japanese people and settings only where the script mentions Japan
   or Okinawa).
@@ -58,8 +72,8 @@ publishing.
   and the method in [reference/CLIENT-LEDGER.md](reference/CLIENT-LEDGER.md)). Every instruction the client writes and
   every promise we send goes into `CLIENT-LEDGER.json` in his exact words the turn it arrives
   (`tools/client_ledger.py`). Run `gate --stage plan` at the start of every round and every new chat, `--stage build`
-  before the first render, `--stage review` before the reviewer, `--stage deliver` before Dan's page and before any
-  send. A failing gate stops the work; never argue with it, close the items.
+  before full assembly or render, `--stage review` before the reviewer, and `--stage deliver` before final owner review and any
+  full-film delivery. Short decision packets use the separate preview checks above. Resolve a failed requirement before the affected release step and keep unaffected work moving.
 - **Read the client's thread yourself at the start of every round**, to its newest message, and fetch every doc he has
   linked again (he edits them after sending). A handoff, plan or style lock is our summary and has already lost
   something; it never replaces his words.
@@ -69,14 +83,13 @@ publishing.
 - **His notes that need no option still need an owner.** Anything he asks for that is not an A/B choice (more B-roll,
   no sales-letter images, timestamp fixes) is shown back to him on the next review page under "Also changing, no
   choice needed", and is a row in every brief.
-- **Every AI picture of a person carries the "Dramatization" chip** top left, clear of faces, on every frame it shows,
-  including crops and client-supplied AI images. Product, ingredient, study and illustration shots do not.
+- For AI scenes, check the client’s approved label treatment first. Where the client has left the choice to the editor, use the [shared AI scene disclosure standard](../_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for insets.
 - **No em or en dashes in any on-screen text, page copy or client message.** Page builders assert it.
-- **Generation:** Google Flow on Dan's subscription first (Nano Banana Pro stills 0 credits, Veo 3.1 Fast 10 credits a
-  take), Codex image subscription as the alternative, paid API only after a recorded subscription failure. Stock
-  (Pexels, Pixabay, free licences) before AI. Every AI take is filed in the clip library before the job closes.
+- **Generation.** Use licensed stock first. For generated video follow the shared Flow runbook in Chrome, one session with human pacing, verified included credits only. Stop for unclear cost, unavailable credits or security checks. No paid fallback or Google subscription CLI. File takes in the clip library.
 - **Silent checks on our Macs.** The independent reviewer must inspect the moving video and its audio together.
   Record whether a person listened or a model processed the audio. Hand Dan the review page paused with sound ready.
+- **No static text-heavy "verdict cards" (AI default look) (2026-12-09).** Never turn ordinary script lines (order confirmations, shipping bars, ingredient intros, cost spikes, daily checklists, stockouts, or guarantee summaries) into repetitive white or dark cards packed with bullet text. Clients immediately spot text-heavy verdict cards as AI slop. Use clean real product visuals (exact client bottles and exact product capsules, never generic unlabeled bottles or wrong-color pills), purposeful split screens, and smooth animated motion graphics (animated line/bar charts, animated calendars/meters, icon motion, and centered blurred-background text callouts used sparingly and color-matched to the emotion, never red on positive moments like "Congratulations").
+- **Upsell/OTO tone, asset inheritance, and micro-approvals (2026-12-09).** Never blindly copy cold-traffic front-end sad/solemn piano or eerie/ominous tension music onto a post-purchase upsell. Upsells play immediately after a buyer checks out, so default to positive, uplifting, reassuring music (with light grounded urgency on scarcity beats, never ominous/horror tones) and ask the client upfront whether they want exact front-end pacing/density or a calmer, less busy, trust-focused upsell feel. Always pull the exact latest locked front-end spokesperson intro card, latest approved callout treatment, latest brand palette, and real product/capsule assets instead of inventing new ones. Always scan every B-roll clip against the client's full front-end rejection register (`rejected-sources.json` and all prior feedback rounds) so an already-rejected clip can never reappear in an upsell or later cut. Before rendering a full multi-version upsell or recovery draft, present a short interactive micro-approval review page covering music options, intro card, callouts, key motion graphics, and a continuous 30-second opening pacing sample.
 - **One owner.** The orchestrator session owns the job; helpers and block agents write only inside their own folder.
 
 ## Before the first production step
@@ -97,6 +110,8 @@ and Seagate drives; when the M6 edits there, run the keepalive and throttle big 
 | 1 Trial | The finished first ~5 minutes (the lead), captioned + clean + SRT, for the $5 milestone | nothing: the lead is our draft until he approves it in writing; his feedback on it is itemized into the ledger |
 | 2 Style options | A page with one pick per area: opening, set/framing, pace, music, callouts, mechanism animation | picks |
 | 3 Key visuals + script cuts | Replacement options for anything he asked to change, 10 to 15 key-visual stills, cut options as tracked-change Docs | `STYLE-LOCK.md` (first step of R4): his picks plus every open ledger item |
+| Client dissatisfied with a full edit | The [micro-approval round](reference/RECOVERY-ROUND.md): every change as a pre-picked clip | A pick on every item, then a small page for new footage, then the full render |
+| Any round with uncertain revisions | One [micro-approval packet](reference/REVISION-SAFETY.md) of short playable clips | An explicit choice per clip before full assembly |
 | 4 Full build | The whole uncut film (or the version he names), with the lead rebuilt from his feedback, captioned + clean + SRT, VTurb reveal time, and his notes answered one by one | |
 | 5 Split-test cut | The same edit with the approved cuts lifted out, its own reveal time | |
 | 6 Upsells, vertical | Each upsell/OTO version; the mobile vertical from the version he names | |
@@ -105,7 +120,7 @@ Internal reviews by Dan come before every client round. Two revision rounds per 
 anything beyond is a new quote.
 
 ## The full build (detail: [reference/PIPELINE.md](reference/PIPELINE.md))
-1. `STYLE-LOCK.md` written from the picks AND every open ledger item before anything renders; `gate --stage build`
+1. `STYLE-LOCK.md` written from the picks AND every open ledger item before full assembly; `gate --stage build`
    passes on the lock and the blocks brief.
 2. Opening rebuilt from the original layers with the picked clips.
 3. House chroma key over the whole spokesperson roll (start it first; it is the longest machine step).
@@ -128,7 +143,7 @@ anything beyond is a new quote.
 Run every one of these on the delivered masters BEFORE the reviewer sees them. Each exists because a Joint Vigor review
 found its defect class:
 - **client ledger** (`client_ledger.py gate`): every client instruction done with a frame from the master, or waived in
-  his own words; no "approved by the client" claim without his quote; thread swept in the last 24 hours;
+  his own words; no "approved by the client" claim without his quote; verify thread and registered docs at the live-feedback checkpoints;
 - frame counts and video = audio length at 1x and paced; loudness; seam scan on every EDL join; music dropouts;
 - per-frame luma (isolated dark frames, dark runs, one-frame flashes) and black/freeze detection;
 - **BT.709 decode check after any patch round** (patch tools that decode as BT.601 darken the film 2 to 3% per round);
@@ -138,7 +153,7 @@ found its defect class:
   speech, no dash characters in burned text;
 - VTurb reveal: first product frame lands on the spoken product word and nothing shows the product before it;
 - **whole-film casting audit** of every stock, clip and photo shot against the client's casting rule, read by eye;
-- **Dramatization chip sweep** at native size on the first and last frame of every AI shot of people;
+- **Client-approved AI label treatment** checked at native size throughout the affected shots, including their first and last frames;
 - doctor colour across the whole film (camera white-balance steps) and one-frame pose jumps at cuts;
 - story-scene read: one location and one cast per narrative scene, beats in script order;
 - check the rendered AI story shots in motion at native size, through the surrounding cuts. Follow hands, faces,
@@ -152,17 +167,16 @@ until it returns SHIP, given the delivered files, the master script, `STYLE-LOCK
 review, **the client's own source copies and `client_ledger.py report --for reviewer`** (his words and our claimed film
 times, no fix notes). It marks every ledger row PASS or FAIL with a time; any FAIL is a MUST. Never the editor's
 receipts. Brief: [reference/REVIEWER-BRIEF.md](reference/REVIEWER-BRIEF.md). Dan sees
-the film only after a SHIP and a passing exact-file delivery receipt. Use Codex or Gemini when the reviewer cannot
-inspect the whole moving film with audio.
+the film only after a SHIP and a passing exact-file delivery receipt. If continuous synchronized review is unavailable, report what remains unchecked and keep the verdict pending.
 
-**Second blind reviewer before anything goes to the client (Joint Vigor, 2026-11-19).** The R5 head passed the reviewer
+**Second blind reviewer before full-film delivery (Joint Vigor, 2026-11-19).** The R5 head passed the reviewer
 above after three rounds (ALL PASS); a second fresh agent that saw ONLY the client's source files, the final film and the
 trial film then found 2 visible glitches (a stray mark and two pointer lines in the praised animation, likely added by a
 later fix) and 7 near-misses on the client's own notes (his 2:29 red highlight visible 0.3 s, a casting doubt, possible
 stills). Why the first missed them: it saw our claimed film times (anchoring), judged presence not visibility (a highlight
 "exists" = PASS), and later rounds re-checked the fixes rather than the whole file. So, on every client delivery: after
-the SHIP, one more brand-new agent (no plans, no ledger, no earlier reviews, no claimed times) samples the WHOLE final file
-with audio and checks densely around each client timestamp. It judges each note as the client would see it at speed,
+the SHIP, one more brand-new agent (no plans, no ledger, no earlier reviews, no claimed times) reviews the WHOLE final file continuously
+with synchronized audio and checks densely around each client timestamp. It judges each note as the client would see it at speed,
 including whether text stays up long enough to read, the people are right, and the footage moves. Any FAIL or UNSURE is fixed, then that same
 blind pass runs again on the fixed file. Never tell Dan "passed, ready to send" on one reviewer's word.
 

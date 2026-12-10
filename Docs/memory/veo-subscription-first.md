@@ -1,17 +1,20 @@
 ---
 name: veo-subscription-first
-description: "12-06: editor video generation uses included Flow credits only; metered API routes blocked"
+description: "12-06 Option A: included Flow credits only via slow Flow Agent batching (veo.py flow-agent-prompt, 3-5 clips); metered video APIs stay blocked so $40/mo GCP developer credits pay the live Abs By AI app bill"
 metadata:
   node_type: memory
   type: feedback
   modified: 2026-12-06
 ---
 
-## AI video generation: included credits only (Dan, 2026-12-06)
+## Included Flow credits only via slow Flow Agent batching (Dan, 2026-12-06, Option A)
 
-Use Google Flow in Chrome only with available credits included in Dan's existing subscription. Verify the live balance and displayed cost before submitting. If the balance or price is unclear, credits run out, or Flow asks to buy credits, upgrade, or pay, stop and report. Do not use a paid fallback, even for a rush.
+Standing rule for Antigravity, Claude, and Codex:
+1. **Included Flow subscription credits only (`veo.py route` -> `flow`):** All AI video generation runs on Dan's existing included Google Flow credits. Always verify live visible balance and displayed credit cost before submitting; stop immediately if unclear, insufficient, or if payment/upgrade is offered.
+2. **Preferred submission method: slow Flow Agent batching (3-5 clips):** Run `veo.py flow-agent-prompt JOBDIR --max 5` to build one locked batch prompt (Veo 3.1 Fast, exact START/END filenames, x1, silent video, never Quality unless `--dan-asked`), upload frames once into a fresh Flow project, pause 8-20 s, toggle Flow's built-in **Agent** ON, paste the single prompt, verify the queued tiles stay on Veo 3.1 Fast, and download slowly 1-by-1 (`veo.py collect`). Fall back to single-clip manual clicking (`FLOW-RUNBOOK.md` Section 3B) only if Flow Agent mis-pairs frames.
+3. **Metered video APIs remain blocked (`ZERO_CASH_ONLY`):** Both `veo.py google-api` and `veo.py api` (Replicate) refuse closed. Dan confirmed on 2026-12-06 that his $40/month Google Developer Program GCP credits are reserved for the live **Abs By AI** app's Gemini API bill (which shares the billing account with prepaid auto-reload enabled) so video clips never drain the app's buffer or trigger a $50 card reload.
 
-`veo.py route` selects Flow. Direct Google Omni and Replicate commands are blocked before reading credentials or contacting a provider. The old per-Mac $35 cap was not a shared credit balance, and Google issues credits on the activation anniversary, not the calendar-month boundary. Do not re-enable or bypass the API block until a provider-enforced credit-only route is verified for the actual billing project, with shared accounting for both Macs and in-flight requests. Top-ups, billing changes and direct API calls are not authorized by this workflow.
+Also (same day): `veo.py route` selects Flow. Direct Google Omni and Replicate commands are blocked before reading credentials or contacting a provider. The old per-Mac $35 cap was not a shared credit balance, and Google issues credits on the activation anniversary, not the calendar-month boundary. Do not re-enable or bypass the API block until a provider-enforced credit-only route is verified for the actual billing project, with shared accounting for both Macs and in-flight requests. Top-ups, billing changes and direct API calls are not authorized by this workflow.
 
 Preserve the existing Flow pacing, approved-frame and motion gates, independent review and source-archive requirements. See `.claude/skills/_shared/veo/README.md`. This applies to the editor's video-generation workflow, not unrelated app or audio services.
 

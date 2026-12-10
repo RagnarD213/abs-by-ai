@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-06T12:31:36.262Z",
-  "day": "2026-12-05",
+  "generatedAt": "2026-12-10T12:31:38.000Z",
+  "day": "2026-12-09",
   "window": {
-    "from": "2026-11-28",
-    "to": "2026-12-05",
+    "from": "2026-12-02",
+    "to": "2026-12-09",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 59.98,
-    "spend7dMean": 77.05,
-    "deltaPct": -0.22,
+    "spendYesterday": 90.94,
+    "spend7dMean": 66.88,
+    "deltaPct": 0.36,
     "platformsLive": [
       "meta",
       "google"
@@ -46,16 +46,6 @@
       "headline": "Ad \"IMAGE | Never start your day with carbs | TEST::18175444426443388\" is with issues",
       "detail": "It is not delivering until this is resolved.",
       "link": "https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=2143998876461525"
-    },
-    {
-      "severity": "high",
-      "platform": "google",
-      "scope": "campaign",
-      "kind": "spend_stopped",
-      "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
-      "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT stopped spending",
-      "detail": "$0.16 yesterday against a 7-day average of $5.55/day — status reads ENABLED.",
-      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
     }
   ],
   "winners": [],
@@ -129,226 +119,349 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 59.98,
-      "spend7dMean": 77.05,
-      "deltaPct": -0.22,
+      "spend": 90.94,
+      "spend7dMean": 66.88,
+      "deltaPct": 0.36,
       "yesterday": {
-        "from": "2026-12-05",
-        "to": "2026-12-05",
-        "spend": 59.98,
-        "clicks": 186,
-        "conversions": 140,
-        "estSubscribers": 71.43,
-        "estCostPerSubscriber": 0.84
+        "from": "2026-12-09",
+        "to": "2026-12-09",
+        "spend": 90.95,
+        "clicks": 352,
+        "conversions": 302,
+        "estSubscribers": 154.08,
+        "estCostPerSubscriber": 0.59
       },
       "last7d": {
-        "from": "2026-11-29",
-        "to": "2026-12-05",
-        "spend": 511.04,
-        "clicks": 2089,
-        "conversions": 1564,
-        "estSubscribers": 797.96,
-        "estCostPerSubscriber": 0.64
+        "from": "2026-12-03",
+        "to": "2026-12-09",
+        "spend": 491.35,
+        "clicks": 1901,
+        "conversions": 1585,
+        "estSubscribers": 808.67,
+        "estCostPerSubscriber": 0.61
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
       "campaigns": [
         {
-          "id": "24422704023",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+          "id": "24611435493",
+          "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | US ONLY | LONG FORM",
           "status": "ENABLED",
           "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 26.71,
-          "results": 56,
-          "impressions": 1749,
-          "clicks": 72,
-          "costPerResult": 0.48,
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24611435493",
+          "spend": 25.06,
+          "results": 21,
+          "impressions": 5485,
+          "clicks": 21,
+          "costPerResult": 1.19,
           "baseline": {
-            "days": 7,
-            "meanSpend": 28.59,
-            "totalSpend": 200.1,
-            "clicks": 422,
-            "results": 345,
-            "costPerResult": 0.58
+            "days": 0,
+            "meanSpend": 0,
+            "totalSpend": 0,
+            "clicks": 0,
+            "results": 0,
+            "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 26.71,
-            "clicks": 72,
-            "conversions": 56,
-            "estSubscribers": 28.57,
-            "estCostPerSubscriber": 0.94
+            "from": "2026-12-09",
+            "to": "2026-12-09",
+            "spend": 25.06,
+            "clicks": 21,
+            "conversions": 21,
+            "estSubscribers": 10.71,
+            "estCostPerSubscriber": 2.34
           },
           "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 195.91,
-            "clicks": 429,
-            "conversions": 343,
-            "estSubscribers": 175,
-            "estCostPerSubscriber": 1.12
+            "from": "2026-12-03",
+            "to": "2026-12-09",
+            "spend": 25.06,
+            "clicks": 21,
+            "conversions": 21,
+            "estSubscribers": 10.71,
+            "estCostPerSubscriber": 2.34
           },
-          "estSubscribers": 175,
-          "estCostPerSubscriber": 1.12,
+          "estSubscribers": 10.71,
+          "estCostPerSubscriber": 2.34,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
           "id": "24163535721",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
+          "name": "[SUBSCRIBERS] [DGEN] MU 18-65+ | in-feed & shorts | geo tier 1 | ALL CONTENT",
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 21.67,
-          "results": 74,
-          "impressions": 13704,
-          "clicks": 84,
-          "costPerResult": 0.29,
+          "spend": 21.66,
+          "results": 43,
+          "impressions": 1935,
+          "clicks": 90,
+          "costPerResult": 0.5,
           "baseline": {
             "days": 7,
-            "meanSpend": 30.23,
-            "totalSpend": 211.58,
-            "clicks": 558,
-            "results": 439,
-            "costPerResult": 0.48
+            "meanSpend": 21.87,
+            "totalSpend": 153.1,
+            "clicks": 390,
+            "results": 311,
+            "costPerResult": 0.49
           },
           "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 21.67,
-            "clicks": 84,
-            "conversions": 74,
-            "estSubscribers": 37.76,
-            "estCostPerSubscriber": 0.57
+            "from": "2026-12-09",
+            "to": "2026-12-09",
+            "spend": 21.66,
+            "clicks": 90,
+            "conversions": 43,
+            "estSubscribers": 21.94,
+            "estCostPerSubscriber": 0.99
           },
           "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 199.98,
-            "clicks": 559,
-            "conversions": 458,
-            "estSubscribers": 233.67,
-            "estCostPerSubscriber": 0.86
+            "from": "2026-12-03",
+            "to": "2026-12-09",
+            "spend": 150.09,
+            "clicks": 416,
+            "conversions": 309,
+            "estSubscribers": 157.65,
+            "estCostPerSubscriber": 0.95
           },
-          "estSubscribers": 233.67,
-          "estCostPerSubscriber": 0.86,
+          "estSubscribers": 157.65,
+          "estCostPerSubscriber": 0.95,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24422704023",
+          "name": "[SUBSCRIBERS] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
+          "spend": 16.92,
+          "results": 24,
+          "impressions": 653,
+          "clicks": 30,
+          "costPerResult": 0.71,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 28.63,
+            "totalSpend": 200.4,
+            "clicks": 447,
+            "results": 362,
+            "costPerResult": 0.55
+          },
+          "yesterday": {
+            "from": "2026-12-09",
+            "to": "2026-12-09",
+            "spend": 16.92,
+            "clicks": 30,
+            "conversions": 24,
+            "estSubscribers": 12.24,
+            "estCostPerSubscriber": 1.38
+          },
+          "last7d": {
+            "from": "2026-12-03",
+            "to": "2026-12-09",
+            "spend": 193.27,
+            "clicks": 410,
+            "conversions": 337,
+            "estSubscribers": 171.94,
+            "estCostPerSubscriber": 1.12
+          },
+          "estSubscribers": 171.94,
+          "estCostPerSubscriber": 1.12,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24122099676",
+          "name": "[1.2K VIEWS] [DGEN] [EMERGENCY] MU 18-65+ | in-feed | geo tier 2 | LONG FORM",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
+          "spend": 10.4,
+          "results": 204,
+          "impressions": 41389,
+          "clicks": 195,
+          "costPerResult": 0.05,
+          "baseline": {
+            "days": 7,
+            "meanSpend": 5.3,
+            "totalSpend": 37.09,
+            "clicks": 1002,
+            "results": 855,
+            "costPerResult": 0.04
+          },
+          "yesterday": {
+            "from": "2026-12-09",
+            "to": "2026-12-09",
+            "spend": 10.4,
+            "clicks": 195,
+            "conversions": 204,
+            "estSubscribers": 104.08,
+            "estCostPerSubscriber": 0.1
+          },
+          "last7d": {
+            "from": "2026-12-03",
+            "to": "2026-12-09",
+            "spend": 42,
+            "clicks": 971,
+            "conversions": 895,
+            "estSubscribers": 456.63,
+            "estCostPerSubscriber": 0.09
+          },
+          "estSubscribers": 456.63,
+          "estCostPerSubscriber": 0.09,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24611435691",
+          "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | geo tier 1 | LONG FORM",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24611435691",
+          "spend": 10.06,
+          "results": 8,
+          "impressions": 4618,
+          "clicks": 8,
+          "costPerResult": 1.26,
+          "baseline": {
+            "days": 0,
+            "meanSpend": 0,
+            "totalSpend": 0,
+            "clicks": 0,
+            "results": 0,
+            "costPerResult": null
+          },
+          "yesterday": {
+            "from": "2026-12-09",
+            "to": "2026-12-09",
+            "spend": 10.06,
+            "clicks": 8,
+            "conversions": 8,
+            "estSubscribers": 4.08,
+            "estCostPerSubscriber": 2.47
+          },
+          "last7d": {
+            "from": "2026-12-03",
+            "to": "2026-12-09",
+            "spend": 10.06,
+            "clicks": 8,
+            "conversions": 8,
+            "estSubscribers": 4.08,
+            "estCostPerSubscriber": 2.47
+          },
+          "estSubscribers": 4.08,
+          "estCostPerSubscriber": 2.47,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
           "id": "24316408288",
           "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
-          "status": "ENABLED",
+          "status": "PAUSED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288",
-          "spend": 5.05,
+          "spend": 3.43,
           "results": 2,
-          "impressions": 402,
-          "clicks": 7,
-          "costPerResult": 2.53,
+          "impressions": 297,
+          "clicks": 4,
+          "costPerResult": 1.71,
           "baseline": {
             "days": 7,
-            "meanSpend": 4.94,
-            "totalSpend": 34.55,
-            "clicks": 48,
-            "results": 9,
-            "costPerResult": 3.84
+            "meanSpend": 4.35,
+            "totalSpend": 30.44,
+            "clicks": 42,
+            "results": 6,
+            "costPerResult": 5.07
           },
           "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 5.05,
-            "clicks": 7,
+            "from": "2026-12-09",
+            "to": "2026-12-09",
+            "spend": 3.43,
+            "clicks": 4,
             "conversions": 2,
             "estSubscribers": 1.02,
-            "estCostPerSubscriber": 4.95
+            "estCostPerSubscriber": 3.36
           },
           "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 33.95,
-            "clicks": 43,
-            "conversions": 10,
-            "estSubscribers": 5.1,
-            "estCostPerSubscriber": 6.65
+            "from": "2026-12-03",
+            "to": "2026-12-09",
+            "spend": 28.8,
+            "clicks": 39,
+            "conversions": 6,
+            "estSubscribers": 3.06,
+            "estCostPerSubscriber": 9.41
           },
-          "estSubscribers": 5.1,
-          "estCostPerSubscriber": 6.65,
+          "estSubscribers": 3.06,
+          "estCostPerSubscriber": 9.41,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
           "id": "24437265255",
           "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
-          "status": "ENABLED",
+          "status": "PAUSED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255",
-          "spend": 5,
-          "results": 4,
-          "impressions": 227,
-          "clicks": 7,
-          "costPerResult": 1.25,
+          "spend": 3.21,
+          "results": 0,
+          "impressions": 101,
+          "clicks": 4,
+          "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 5.84,
-            "totalSpend": 40.85,
-            "clicks": 34,
-            "results": 15,
-            "costPerResult": 2.72
+            "meanSpend": 5.3,
+            "totalSpend": 37.09,
+            "clicks": 32,
+            "results": 9,
+            "costPerResult": 4.12
           },
           "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 5,
-            "clicks": 7,
-            "conversions": 4,
-            "estSubscribers": 2.04,
-            "estCostPerSubscriber": 2.45
+            "from": "2026-12-09",
+            "to": "2026-12-09",
+            "spend": 3.21,
+            "clicks": 4,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 40.41,
-            "clicks": 33,
-            "conversions": 15,
-            "estSubscribers": 7.65,
-            "estCostPerSubscriber": 5.28
+            "from": "2026-12-03",
+            "to": "2026-12-09",
+            "spend": 34.61,
+            "clicks": 32,
+            "conversions": 9,
+            "estSubscribers": 4.59,
+            "estCostPerSubscriber": 7.54
           },
-          "estSubscribers": 7.65,
-          "estCostPerSubscriber": 5.28,
+          "estSubscribers": 4.59,
+          "estCostPerSubscriber": 7.54,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
           "id": "24305381214",
           "name": "[TRIAL] [DGEN] [RMKTG] VSL page | 6 ads | US+CA | site visitors + youtube viewers",
-          "status": "ENABLED",
+          "status": "PAUSED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24305381214",
-          "spend": 1.39,
+          "spend": 0.2,
           "results": 0,
-          "impressions": 99,
+          "impressions": 23,
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
             "days": 7,
-            "meanSpend": 1.9,
-            "totalSpend": 13.28,
+            "meanSpend": 1.43,
+            "totalSpend": 10.04,
             "clicks": 5,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 1.39,
+            "from": "2026-12-09",
+            "to": "2026-12-09",
+            "spend": 0.2,
             "clicks": 0,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 11.77,
+            "from": "2026-12-03",
+            "to": "2026-12-09",
+            "spend": 7.47,
             "clicks": 4,
             "conversions": 0,
             "estSubscribers": 0,
@@ -356,47 +469,6 @@
           },
           "estSubscribers": 0,
           "estCostPerSubscriber": null,
-          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
-        },
-        {
-          "id": "24122099676",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
-          "status": "ENABLED",
-          "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676",
-          "spend": 0.16,
-          "results": 4,
-          "impressions": 161,
-          "clicks": 16,
-          "costPerResult": 0.04,
-          "baseline": {
-            "days": 7,
-            "meanSpend": 5.55,
-            "totalSpend": 38.86,
-            "clicks": 1197,
-            "results": 912,
-            "costPerResult": 0.04
-          },
-          "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
-            "spend": 0.16,
-            "clicks": 16,
-            "conversions": 4,
-            "estSubscribers": 2.04,
-            "estCostPerSubscriber": 0.08
-          },
-          "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
-            "spend": 29.01,
-            "clicks": 1021,
-            "conversions": 738,
-            "estSubscribers": 376.53,
-            "estCostPerSubscriber": 0.08
-          },
-          "estSubscribers": 376.53,
-          "estCostPerSubscriber": 0.08,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -419,8 +491,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-05",
-            "to": "2026-12-05",
+            "from": "2026-12-09",
+            "to": "2026-12-09",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -428,8 +500,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-11-29",
-            "to": "2026-12-05",
+            "from": "2026-12-03",
+            "to": "2026-12-09",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -441,25 +513,14 @@
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         }
       ],
-      "anomalies": [
-        {
-          "severity": "high",
-          "platform": "google",
-          "scope": "campaign",
-          "kind": "spend_stopped",
-          "name": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
-          "headline": "[ENGAGEMENT] [DGEN] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT stopped spending",
-          "detail": "$0.16 yesterday against a 7-day average of $5.55/day — status reads ENABLED.",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
-        }
-      ],
+      "anomalies": [],
       "winners": []
     }
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-12-06T12:19:24.430Z",
-    "ageHours": 0.2,
+    "lastRunAt": "2026-12-10T12:15:40.309Z",
+    "ageHours": 0.27,
     "stale": false,
     "dryRun": true,
     "enabled": false,
@@ -1961,10 +2022,6 @@
       ],
       "dryRun": true,
       "actions": [
-        "WOULD: create \"REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df2M-VgCsf7/",
-        "WOULD: create \"CAROUSEL | Stop kettlebell deadlifting like this | TEST::18337719889263741\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df5o2bTEQpv/",
-        "WOULD: create \"REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df7WsYhnJ7x/",
-        "WOULD: create \"REEL | I already have abs | TEST::18111582302246844\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df7rQKWgK35/",
         "WOULD: create \"REEL | If you're in your 20s, stop chasing women and build your… | TEST::17974421790190811\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Df97dBLjEtB/",
         "WOULD: create \"CAROUSEL | Carbs at night make you fat | TEST::18121202813089562\" ($10.00 lifetime, 5d) https://www.instagram.com/p/Df-yTP7ltB1/",
         "WOULD: create \"REEL | Here's why I stopped using the pen to inject Zepbound… | TEST::18122395900992343\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgAgKWLj56R/",
@@ -1985,33 +2042,13 @@
         "WOULD: create \"REEL | A ton of carbs for breakfast or lunch will lower your… | TEST::17916389184481529\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgbN5EhBBVh/",
         "WOULD: create \"REEL | Want an aesthetic body | TEST::18156395605547062\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DggXiQ8NPoO/",
         "WOULD: create \"REEL | Here's how to come off Zepbound without gaining the fat back | TEST::18051554189620340\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgkjYS7BEhp/",
-        "WOULD: create \"REEL | If you guys want good photos for Instagram or for your… | TEST::18140344123637570\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DglhGIGhVqh/"
+        "WOULD: create \"REEL | If you guys want good photos for Instagram or for your… | TEST::18140344123637570\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DglhGIGhVqh/",
+        "WOULD: create \"REEL | Something you do near bedtime might be spiking your… | TEST::18258701866308166\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dgps4MtqCL_/",
+        "WOULD: create \"REEL | The number one mistake with fasting is breaking your… | TEST::18137066323874500\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgqqqNeSZaJ/",
+        "WOULD: create \"REEL | Here's how much protein you need on a GLP-1 so you lose… | TEST::18067914035546273\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgsRxTrBEwb/",
+        "WOULD: create \"REEL | The most important pro of spray tanning, in my opinion,… | TEST::17939551635419958\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgtPdbVBxYt/"
       ],
       "created": [
-        {
-          "type": "VIDEO",
-          "label": "REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938",
-          "mediaId": "18121236004789938",
-          "permalink": "https://www.instagram.com/reel/Df2M-VgCsf7/"
-        },
-        {
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | Stop kettlebell deadlifting like this | TEST::18337719889263741",
-          "mediaId": "18337719889263741",
-          "permalink": "https://www.instagram.com/p/Df5o2bTEQpv/"
-        },
-        {
-          "type": "VIDEO",
-          "label": "REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404",
-          "mediaId": "18162875446508404",
-          "permalink": "https://www.instagram.com/reel/Df7WsYhnJ7x/"
-        },
-        {
-          "type": "VIDEO",
-          "label": "REEL | I already have abs | TEST::18111582302246844",
-          "mediaId": "18111582302246844",
-          "permalink": "https://www.instagram.com/reel/Df7rQKWgK35/"
-        },
         {
           "type": "VIDEO",
           "label": "REEL | If you're in your 20s, stop chasing women and build your… | TEST::17974421790190811",
@@ -2137,28 +2174,36 @@
           "label": "REEL | If you guys want good photos for Instagram or for your… | TEST::18140344123637570",
           "mediaId": "18140344123637570",
           "permalink": "https://www.instagram.com/reel/DglhGIGhVqh/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Something you do near bedtime might be spiking your… | TEST::18258701866308166",
+          "mediaId": "18258701866308166",
+          "permalink": "https://www.instagram.com/reel/Dgps4MtqCL_/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | The number one mistake with fasting is breaking your… | TEST::18137066323874500",
+          "mediaId": "18137066323874500",
+          "permalink": "https://www.instagram.com/reel/DgqqqNeSZaJ/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Here's how much protein you need on a GLP-1 so you lose… | TEST::18067914035546273",
+          "mediaId": "18067914035546273",
+          "permalink": "https://www.instagram.com/reel/DgsRxTrBEwb/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | The most important pro of spray tanning, in my opinion,… | TEST::17939551635419958",
+          "mediaId": "17939551635419958",
+          "permalink": "https://www.instagram.com/reel/DgtPdbVBxYt/"
         }
       ],
       "enabled": false,
       "metrics": {
         "visitsField": "instagram_profile_visits",
         "followerDays": [
-          {
-            "day": "2026-11-22",
-            "follows": 1
-          },
-          {
-            "day": "2026-11-23",
-            "follows": 1
-          },
-          {
-            "day": "2026-11-24",
-            "follows": 0
-          },
-          {
-            "day": "2026-11-25",
-            "follows": 4
-          },
           {
             "day": "2026-11-26",
             "follows": 1
@@ -2193,16 +2238,32 @@
           },
           {
             "day": "2026-12-04",
-            "follows": 0
+            "follows": 1
           },
           {
             "day": "2026-12-05",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-06",
+            "follows": 3
+          },
+          {
+            "day": "2026-12-07",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-08",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-09",
             "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-12-04",
+        "settledThrough": "2026-12-08",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2223,8 +2284,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-11-28",
-          "until": "2026-12-04"
+          "since": "2026-12-02",
+          "until": "2026-12-08"
         },
         "follows": 0,
         "activeAds": [
@@ -2360,38 +2421,6 @@
       "warnings": [],
       "events24h": [],
       "candidates": [
-        {
-          "id": "18121236004789938",
-          "type": "VIDEO",
-          "label": "REEL | A giant open bowl turns your salads bad in a couple of days | TEST::18121236004789938",
-          "caption": "A giant open bowl turns your salads bad in a couple of days. Use glass container",
-          "postedAt": "2026-11-17T15:01:02+0000",
-          "permalink": "https://www.instagram.com/reel/Df2M-VgCsf7/"
-        },
-        {
-          "id": "18337719889263741",
-          "type": "CAROUSEL_ALBUM",
-          "label": "CAROUSEL | Stop kettlebell deadlifting like this | TEST::18337719889263741",
-          "caption": "Stop kettlebell deadlifting like this. Bell out in front, you end up bending ove",
-          "postedAt": "2026-11-18T23:01:58+0000",
-          "permalink": "https://www.instagram.com/p/Df5o2bTEQpv/"
-        },
-        {
-          "id": "18162875446508404",
-          "type": "VIDEO",
-          "label": "REEL | Rear delt flys work the most neglected muscle on your… | TEST::18162875446508404",
-          "caption": "Rear delt flys work the most neglected muscle on your entire body. Your rear del",
-          "postedAt": "2026-11-19T15:01:59+0000",
-          "permalink": "https://www.instagram.com/reel/Df7WsYhnJ7x/"
-        },
-        {
-          "id": "18111582302246844",
-          "type": "VIDEO",
-          "label": "REEL | I already have abs | TEST::18111582302246844",
-          "caption": "I already have abs. What I care about now is keeping the weight off and thinking",
-          "postedAt": "2026-11-19T18:03:38+0000",
-          "permalink": "https://www.instagram.com/reel/Df7rQKWgK35/"
-        },
         {
           "id": "17974421790190811",
           "type": "VIDEO",
@@ -2559,9 +2588,41 @@
           "caption": "If you guys want good photos for Instagram or for your dating profile, spray tan",
           "postedAt": "2026-12-06T00:01:23+0000",
           "permalink": "https://www.instagram.com/reel/DglhGIGhVqh/"
+        },
+        {
+          "id": "18258701866308166",
+          "type": "VIDEO",
+          "label": "REEL | Something you do near bedtime might be spiking your… | TEST::18258701866308166",
+          "caption": "Something you do near bedtime might be spiking your heart rate and adrenaline an",
+          "postedAt": "2026-12-07T15:01:22+0000",
+          "permalink": "https://www.instagram.com/reel/Dgps4MtqCL_/"
+        },
+        {
+          "id": "18137066323874500",
+          "type": "VIDEO",
+          "label": "REEL | The number one mistake with fasting is breaking your… | TEST::18137066323874500",
+          "caption": "The number one mistake with fasting is breaking your fast with alcohol. Don't dr",
+          "postedAt": "2026-12-08T00:00:43+0000",
+          "permalink": "https://www.instagram.com/reel/DgqqqNeSZaJ/"
+        },
+        {
+          "id": "18067914035546273",
+          "type": "VIDEO",
+          "label": "REEL | Here's how much protein you need on a GLP-1 so you lose… | TEST::18067914035546273",
+          "caption": "Here's how much protein you need on a GLP-1 so you lose fat and not muscle. Stud",
+          "postedAt": "2026-12-08T15:02:03+0000",
+          "permalink": "https://www.instagram.com/reel/DgsRxTrBEwb/"
+        },
+        {
+          "id": "17939551635419958",
+          "type": "VIDEO",
+          "label": "REEL | The most important pro of spray tanning, in my opinion,… | TEST::17939551635419958",
+          "caption": "The most important pro of spray tanning, in my opinion, is that you get tan whil",
+          "postedAt": "2026-12-09T00:01:03+0000",
+          "permalink": "https://www.instagram.com/reel/DgtPdbVBxYt/"
         }
       ],
-      "generatedAt": "2026-12-06T12:19:13.330Z",
+      "generatedAt": "2026-12-10T12:15:27.347Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2570,7 +2631,7 @@
     "enabled": true,
     "dryRun": false,
     "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1674.53,
+    "ageHours": 1770.53,
     "stale": true,
     "resultsPosted": true,
     "thresholds": {
@@ -2734,410 +2795,240 @@
     "events24h": {
       "created": [
         {
-          "at": "2026-12-05T15:01:56.189Z",
+          "at": "2026-12-09T15:13:20.812Z",
           "campaign": "tier2",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833901403655",
+          "videoId": "JcHZYuqyn0M",
+          "adId": "834257133248",
           "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · tier2 · 2026-12-05",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · tier2 · 2026-12-09",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
+            "4 Reasons To Invest In Your Health",
+            "Why I Invest In My Health First",
+            "Health Before Money - Here's Why",
+            "The Halo Effect And Your Training",
+            "Gym Time Or Doctor Time"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
+            "Daniel Rose gives 4 reasons to invest in your health, no matter how little you have.",
+            "Most men put money first and training last. Here's why Daniel Rose does the opposite.",
+            "Gym time or doctor's office time - Daniel Rose explains where his money goes."
           ],
-          "templateAdId": "833725948030",
+          "templateAdId": "834200534081",
           "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
+            "Here are the 4 reasons I put money into my health first, at 40 years old. See why.",
+            "This video shows why I spend on the gym instead of waiting until I can afford it.",
+            "Part 1 of 3: why health comes before money, from the halo effect to doctor bills."
           ]
         },
         {
-          "at": "2026-12-05T15:01:57.516Z",
+          "at": "2026-12-09T15:13:22.227Z",
           "campaign": "tier1",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833901354383",
+          "videoId": "JcHZYuqyn0M",
+          "adId": "834257104454",
           "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · tier1 · 2026-12-05",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · tier1 · 2026-12-09",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
+            "4 Reasons To Invest In Your Health",
+            "Why I Invest In My Health First",
+            "Health Before Money - Here's Why",
+            "The Halo Effect And Your Training",
+            "Gym Time Or Doctor Time"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
+            "Daniel Rose gives 4 reasons to invest in your health, no matter how little you have.",
+            "Most men put money first and training last. Here's why Daniel Rose does the opposite.",
+            "Gym time or doctor's office time - Daniel Rose explains where his money goes."
           ],
-          "templateAdId": "833670188103",
+          "templateAdId": "834157813433",
           "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
+            "Here are the 4 reasons I put money into my health first, at 40 years old. See why.",
+            "This video shows why I spend on the gym instead of waiting until I can afford it.",
+            "Part 1 of 3: why health comes before money, from the halo effect to doctor bills."
           ]
         },
         {
-          "at": "2026-12-05T15:01:58.789Z",
+          "at": "2026-12-09T15:13:24.065Z",
           "campaign": "us",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833901410537",
+          "videoId": "JcHZYuqyn0M",
+          "adId": "834175717105",
           "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · us · 2026-12-05",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · us · 2026-12-09",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
+            "4 Reasons To Invest In Your Health",
+            "Why I Invest In My Health First",
+            "Health Before Money - Here's Why",
+            "The Halo Effect And Your Training",
+            "Gym Time Or Doctor Time"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
+            "Daniel Rose gives 4 reasons to invest in your health, no matter how little you have.",
+            "Most men put money first and training last. Here's why Daniel Rose does the opposite.",
+            "Gym time or doctor's office time - Daniel Rose explains where his money goes."
           ],
-          "templateAdId": "833805221933",
+          "templateAdId": "834157820339",
           "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
+            "Here are the 4 reasons I put money into my health first, at 40 years old. See why.",
+            "This video shows why I spend on the gym instead of waiting until I can afford it.",
+            "Part 1 of 3: why health comes before money, from the halo effect to doctor bills."
           ]
         },
         {
-          "at": "2026-12-05T15:02:00.190Z",
+          "at": "2026-12-09T15:13:25.718Z",
           "campaign": "rmktg-site",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833766808761",
+          "videoId": "JcHZYuqyn0M",
+          "adId": "834122205597",
           "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · rmktg-site · 2026-12-05",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · rmktg-site · 2026-12-09",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
+            "4 Reasons To Invest In Your Health",
+            "Why I Invest In My Health First",
+            "Health Before Money - Here's Why",
+            "The Halo Effect And Your Training",
+            "Gym Time Or Doctor Time"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
+            "Daniel Rose gives 4 reasons to invest in your health, no matter how little you have.",
+            "Most men put money first and training last. Here's why Daniel Rose does the opposite.",
+            "Gym time or doctor's office time - Daniel Rose explains where his money goes."
           ],
-          "templateAdId": "833670188601",
+          "templateAdId": "834157830881",
           "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
+            "Here are the 4 reasons I put money into my health first, at 40 years old. See why.",
+            "This video shows why I spend on the gym instead of waiting until I can afford it.",
+            "Part 1 of 3: why health comes before money, from the halo effect to doctor bills."
           ]
         },
         {
-          "at": "2026-12-05T15:02:01.534Z",
+          "at": "2026-12-09T15:13:26.992Z",
           "campaign": "rmktg-yt",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833766853671",
+          "videoId": "JcHZYuqyn0M",
+          "adId": "834257106680",
           "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · rmktg-yt · 2026-12-05",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · rmktg-yt · 2026-12-09",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
+            "4 Reasons To Invest In Your Health",
+            "Why I Invest In My Health First",
+            "Health Before Money - Here's Why",
+            "The Halo Effect And Your Training",
+            "Gym Time Or Doctor Time"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
+            "Daniel Rose gives 4 reasons to invest in your health, no matter how little you have.",
+            "Most men put money first and training last. Here's why Daniel Rose does the opposite.",
+            "Gym time or doctor's office time - Daniel Rose explains where his money goes."
           ],
-          "templateAdId": "833725954009",
+          "templateAdId": "834119686219",
           "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
+            "Here are the 4 reasons I put money into my health first, at 40 years old. See why.",
+            "This video shows why I spend on the gym instead of waiting until I can afford it.",
+            "Part 1 of 3: why health comes before money, from the halo effect to doctor bills."
           ]
         },
         {
-          "at": "2026-12-05T15:02:02.746Z",
+          "at": "2026-12-09T15:13:28.737Z",
           "campaign": "us-rmktg-site",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833766808773",
+          "videoId": "JcHZYuqyn0M",
+          "adId": "834257129246",
           "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · us-rmktg-site · 2026-12-05",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · us-rmktg-site · 2026-12-09",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
+            "4 Reasons To Invest In Your Health",
+            "Why I Invest In My Health First",
+            "Health Before Money - Here's Why",
+            "The Halo Effect And Your Training",
+            "Gym Time Or Doctor Time"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
+            "Daniel Rose gives 4 reasons to invest in your health, no matter how little you have.",
+            "Most men put money first and training last. Here's why Daniel Rose does the opposite.",
+            "Gym time or doctor's office time - Daniel Rose explains where his money goes."
           ],
-          "templateAdId": "833725948300",
+          "templateAdId": "834157837568",
           "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
+            "Here are the 4 reasons I put money into my health first, at 40 years old. See why.",
+            "This video shows why I spend on the gym instead of waiting until I can afford it.",
+            "Part 1 of 3: why health comes before money, from the halo effect to doctor bills."
           ]
         },
         {
-          "at": "2026-12-05T15:02:04.264Z",
+          "at": "2026-12-09T15:13:30.029Z",
           "campaign": "us-rmktg-yt",
-          "videoId": "aHHkrM1bAHU",
-          "adId": "833822304124",
+          "videoId": "JcHZYuqyn0M",
+          "adId": "834122265114",
           "via": "instant",
-          "name": "AT · How To Avoid Rebound Weight Gain · yt:aHHkrM1bAHU · us-rmktg-yt · 2026-12-05",
+          "name": "AT · Why You Should Invest More In Your Health · yt:JcHZYuqyn0M · us-rmktg-yt · 2026-12-09",
           "status": "ENABLED",
           "attempt": 1,
           "headlines": [
-            "How To Avoid Rebound Weight Gain",
-            "Why I Step Down Week By Week",
-            "Staying At Your Goal Weight",
-            "Rebound Weight Gain - My Method",
-            "The Step Down Method Explained"
+            "4 Reasons To Invest In Your Health",
+            "Why I Invest In My Health First",
+            "Health Before Money - Here's Why",
+            "The Halo Effect And Your Training",
+            "Gym Time Or Doctor Time"
           ],
-          "inFeedOnly": false,
+          "inFeedOnly": true,
           "descriptions": [
-            "Daniel Rose explains the week by week step down he follows and when he holds steady.",
-            "Most people stop all at once. This video shows the slower way down. Not medical advice.",
-            "See why I walk down the stairs instead of jumping off the roof, at 40 years old."
+            "Daniel Rose gives 4 reasons to invest in your health, no matter how little you have.",
+            "Most men put money first and training last. Here's why Daniel Rose does the opposite.",
+            "Gym time or doctor's office time - Daniel Rose explains where his money goes."
           ],
-          "templateAdId": "833805233975",
+          "templateAdId": "834200663246",
           "longHeadlines": [
-            "Here's the week by week step down I use instead of stopping all at once.",
-            "Daniel Rose shows how he steps down slowly to avoid rebound weight gain.",
-            "See the step down method I follow, half a step at a time. Not medical advice."
+            "Here are the 4 reasons I put money into my health first, at 40 years old. See why.",
+            "This video shows why I spend on the gym instead of waiting until I can afford it.",
+            "Part 1 of 3: why health comes before money, from the halo effect to doctor bills."
           ]
         },
         {
-          "at": "2026-12-06T00:04:39.187Z",
-          "campaign": "tier2",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833790378663",
-          "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · tier2 · 2026-12-06",
+          "at": "2026-12-10T00:13:59.942Z",
+          "campaign": "subs-tier1",
+          "videoId": "quo6qbLR7s4",
+          "adId": "834151145517",
+          "via": "v2",
+          "name": "AT · Never Break Your Fast With Alcohol · yt:quo6qbLR7s4 · subs-tier1 · 2026-12-10",
           "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
-          ],
-          "templateAdId": "833901403655",
-          "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
-          ]
+          "isShort": true,
+          "inFeedOnly": false
         },
         {
-          "at": "2026-12-06T00:04:40.489Z",
-          "campaign": "tier1",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833924374952",
-          "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · tier1 · 2026-12-06",
+          "at": "2026-12-10T00:14:34.627Z",
+          "campaign": "subs-us",
+          "videoId": "AsGigxB9Edo",
+          "adId": "834204431482",
+          "via": "v2",
+          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · subs-us · 2026-12-10",
           "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
-          ],
-          "templateAdId": "833901354383",
-          "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
-          ]
+          "isShort": true,
+          "inFeedOnly": false
         },
         {
-          "at": "2026-12-06T00:04:41.909Z",
-          "campaign": "us",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833790384672",
-          "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · us · 2026-12-06",
+          "at": "2026-12-10T00:14:36.046Z",
+          "campaign": "subs-tier1",
+          "videoId": "AsGigxB9Edo",
+          "adId": "834286392155",
+          "via": "v2",
+          "name": "AT · Cut The Adrenaline Before Bed · yt:AsGigxB9Edo · subs-tier1 · 2026-12-10",
           "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
-          ],
-          "templateAdId": "833901410537",
-          "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
-          ]
-        },
-        {
-          "at": "2026-12-06T00:04:43.353Z",
-          "campaign": "rmktg-site",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833924379539",
-          "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · rmktg-site · 2026-12-06",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
-          ],
-          "templateAdId": "833766808761",
-          "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
-          ]
-        },
-        {
-          "at": "2026-12-06T00:04:45.008Z",
-          "campaign": "rmktg-yt",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833845126921",
-          "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · rmktg-yt · 2026-12-06",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
-          ],
-          "templateAdId": "833766853671",
-          "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
-          ]
-        },
-        {
-          "at": "2026-12-06T00:04:46.779Z",
-          "campaign": "us-rmktg-site",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833924293592",
-          "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · us-rmktg-site · 2026-12-06",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
-          ],
-          "templateAdId": "833766808773",
-          "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
-          ]
-        },
-        {
-          "at": "2026-12-06T00:04:48.182Z",
-          "campaign": "us-rmktg-yt",
-          "videoId": "BVjnLYY5I64",
-          "adId": "833924293601",
-          "via": "instant",
-          "name": "AT · Why You Look Less Ripped In Photos · yt:BVjnLYY5I64 · us-rmktg-yt · 2026-12-06",
-          "status": "ENABLED",
-          "attempt": 1,
-          "headlines": [
-            "Why Cameras Flatten Definition",
-            "Spray Tanning For Photos",
-            "My Spray Tan Guide For Photos",
-            "Why I Look Different On Camera",
-            "Camera Contrast - Spray Tans"
-          ],
-          "inFeedOnly": false,
-          "descriptions": [
-            "Daniel Rose explains why definition shows up less in photos than in the mirror.",
-            "Cameras flatten contrast. See why photo shoots need a spray tan, with real photos.",
-            "Men: see the real photo shoot pictures and the spray tan Daniel Rose uses on camera."
-          ],
-          "templateAdId": "833822304124",
-          "longHeadlines": [
-            "Here's why cameras flatten definition, and why I use a spray tan for photos.",
-            "Daniel Rose shows his real photo shoot pictures, pale versus spray tanned.",
-            "See why fitness models go dark for photos. This video shows the camera difference."
-          ]
+          "isShort": true,
+          "inFeedOnly": false
         }
       ],
       "verdicts": [],

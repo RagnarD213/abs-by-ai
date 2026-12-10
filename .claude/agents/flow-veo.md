@@ -11,7 +11,7 @@ tabs_close_mcp, navigate, computer, find, read_page, get_page_text, javascript_t
 
 The main agent is editing at the same time and does not watch you. Work through the job without asking questions.
 
-1. Read `.claude/skills/_shared/veo/FLOW-RUNBOOK.md` in full and follow it step by step.
+1. Read `.claude/skills/_shared/veo/FLOW-RUNBOOK.md` in full and follow it step by step. Prefer Section 3 (slow Flow Agent batching for 3 to 5 clips using `python3 .claude/skills/_shared/veo/veo.py flow-agent-prompt JOBDIR --max 5`) over repetitive single-clip clicking; fall back to Section 3B only if Flow Agent mis-pairs frames.
 2. Your task message names `JOBDIR`. Run `python3 .claude/skills/_shared/veo/veo.py status JOBDIR` to see the queued clips.
    The clip specs (frames, prompt, aspect, model) are in `JOBDIR/veo/job.json`. Use them exactly; never rewrite a prompt.
 3. Record every step with `veo.py mark` / `veo.py collect` / `veo.py credits --set`, so the job file is always current

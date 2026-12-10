@@ -10,7 +10,7 @@ reason.
 
 Keep this file current: when something is filmed, delete its row and note the roll number.
 
-**FILM THIS FIRST (Dan, 2026-11-14): the Unfilmed Content And Ads doc.** Every approved script not filmed on the 11/13 and 10/23 shoots, plus 10/15 leftovers, with a summary at the top: https://docs.google.com/document/d/1m3f0CPjFQnlIwVVpfQkgP35VrddSiVG11q574lVBvwk/edit . Dan: shoot this before coming up with new ideas. Any session planning a shoot or writing new ideas reminds him of it first. `/process-footage` rebuilds this doc after every shoot and updates this link.
+**FILM THIS FIRST (Dan, 2026-11-14; rebuilt 2026-12-08 after Cards 1 and 2): the Unfilmed Content And Ads doc.** Every approved script not yet filmed (all 27 All American Greens videos and long-form A21 were filmed on 12/08; 2 Great Again T long ads, 21 long-form content scripts, and 26 short-form content scripts remain), with a summary at the top: https://docs.google.com/document/d/1Cyfv0x1dx47tbsSdww5JHZ1qwC6J4-AkRvWJgBMu2UY/edit . Dan: shoot this before coming up with new ideas. Any session planning a shoot or writing new ideas reminds him of it first. `/process-footage` rebuilds this doc after every shoot and updates this link.
 
 **Shoot-day documents, since 2026-10-19:**
 - "Next Studio Shoot, Not Yet Filmed" (was "Next Shoot - Filming Document"),
@@ -49,6 +49,7 @@ DS-25 is the only job in the whole queue blocked purely by missing footage. The 
 every unlabelled roll on the 8/28 card specifically looking for these three moves and found none.
 
 ## 2. B-roll worth filming while the lights are up
+
 
 A full list, grouped by priority and tied to the jobs that need each shot, is in the shoot Google
 Doc above. The short version: daily-habit shots (scale, black coffee, supplements, turning down a

@@ -155,3 +155,7 @@ Next (Dan's call): the creator asked for contact info, channel and intended usag
 > Thanks for getting back to me. I run a fitness channel (youtube.com/@danrosefit) and I'd use "Do It Tired" as the intro and outro music on my videos and ads, with credit in the descriptions. I'm offering $200 for a license. Tell me where to send a short written agreement and my contact details, and I'll send them right away.
 
 Once YouTube shows no filter problem with the reply, an email to the About-page address (Dan clicks "View email address" himself) can carry the same text.
+
+## 2026-12-07: email sent to Mind Over Chaos
+Business address found in the public channel description: mindvschaos@gmail.com (no CAPTCHA). Dan said "Send him dan@sixpackabs.com", so Claude emailed the $200 offer for "Do It Tired" with dan@sixpackabs.com as the contact (Gmail thread 1a251b78f454ea16, sent from danroseconsulting@gmail.com). No YouTube comment posted (addresses in comments get removed). Next: wait for his reply; if he agrees, send the short written license agreement.
+Also 12-07: Dan approved a short YouTube reply on TJ6WUGry-tc under his comment: "Thanks again! I just emailed you at the business address on your About page with the license offer and my contact details. Please get back to me there when you can." Posted and visible (no email address in it).

@@ -1,7 +1,7 @@
 ---
-id: TBD
-post_id: TBD
-slug: TBD
+id: JcHZYuqyn0M
+post_id: 1335
+slug: why-you-should-invest-more-in-your-health
 title: Why You Should Invest More In Your Health
 excerpt: Even if money is your top priority, spend more on your health: the halo effect, getting more done, mental health, and what bad health costs.
 ---

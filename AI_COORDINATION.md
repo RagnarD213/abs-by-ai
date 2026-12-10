@@ -42,15 +42,27 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **DS-79:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and graphics](http://127.0.0.1:10979/). Awaiting Dan's choices.
 
 **RA-34:R2-REVIEW:2026-12-04:Codex:M2.** [S13 food graphics, reversal and close](http://127.0.0.1:12534/). R2 ready for Dan. Full 9:16 render waits on visual approval.
-**[DS-83:REVIEW:2026-12-06:Gemini:M6](http://127.0.0.1:9880/).**
+**DS-85:IN-PROGRESS:2026-12-10:Codex:M2.**
 
-**[DS-82:REVIEW:2026-12-06:Gemini:M2](http://127.0.0.1:10982/).**
+**WV-10:IN-PROGRESS:2026-12-10:Claude:M2.** R1 underway.
 
-**DS-81:REVIEW:2026-12-06:Gemini:M2.** R1 ready: http://127.0.0.1:10980/
+**WV-12:PAUSED:2026-12-10:Claude:M2.**
+
+**WV-11:IN-PROGRESS:2026-12-10:Claude:M6.**
+
+**WV-08:REVIEW:2026-12-10:Claude:M6.** [AAG VSL R2](http://127.0.0.1:9810/).
+
+**Joint Vigor R31:REVIEW:2026-12-10:Claude:M6.** [Draft](http://127.0.0.1:10997/): Eric's joint gap fix + Dan's spot notes; Fable SHIP. Next: Dan decides 22:29, then SRM page, deliver gate. `STATUS-R27.md` in v72-feedback6.
+
+**DS-83:HOLD:2026-12-07:Gemini.** Setup complete (R2-X3 approved, 4 uploads verified); waitlist Sat Feb 27 9 AM CT. [Receipt](Docs/DS83_SETUP_RECEIPT_20261207.md).
+
+**DS-82:HOLD:2026-12-08:Gemini.** [Receipt](Docs/DS82_SETUP_RECEIPT_20261208.md)
+
+**DS-81:HOLD:2026-12-08:Gemini.** Docs/DS81_SETUP_RECEIPT_20261208.md
 
 **SL-29:HOLD:2026-12-06:Antigravity.** Setup complete (R2 X1/X1/X2 approved, 12 uploads verified); waitlist Feb 22-24 9 AM CT. [Receipt](Docs/SL29_SETUP_RECEIPT_20261206.md).
 
-**SixPackAbs Articles:BLOCKED:2026-12-06:Antigravity.** Five ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`) passed `build.py --check` but cannot publish because the WordPress plugin is not connected in Antigravity. Next: install WordPress plugin and publish.
+**SixPackAbs Articles:BLOCKED:2026-12-10:Antigravity.** Nine ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`, `qvNGMIko6qQ`, `AsGigxB9Edo`, `JcHZYuqyn0M`, `nn4UgqJchhg`) passed `build.py --check`, 0 unworked gaps left; cannot publish without WordPress plugin. Next: install WordPress plugin and publish all 9.
 
 **DS-54:HOLD:2026-12-05:Codex.** R2-A setup complete. [Waitlist receipt](Docs/DS54_SETUP_STATUS_20261205.md), planned Feb 20 at 9 AM Central.
 
@@ -58,21 +70,19 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-27:REVIEW:2026-12-05:Codex:M2.** [First minute and filmed close](http://127.0.0.1:10885/).
 
-**RA-35:WAITING:2026-12-05:Codex:M6.** [R2 approved pending quiz design](http://127.0.0.1:10840/).
-
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:REVIEW:2026-12-06:Codex:M2.** [R12 excerpts and 2:23 scene frames](http://127.0.0.1:10546/) are with Dan. Animate the steak-and-eggs scene after he approves the frames, then show the motion in context before the full R12 render.
+**RA-25:REVIEW:2026-12-10:Codex:M2.** [R14 narrated motion and opening hair frames](http://127.0.0.1:10550/) are with Dan. P3 first, P2 later, X1, and the 4.34-second walk-in are approved. Awaiting motion and opening-frame review before the full render.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
-**RA-32:REVIEW:2026-12-03:Codex.**
+**[RA-32:REVIEW:2026-12-10:Codex:M2.](http://127.0.0.1:10451/)**
 
 
 
 
-**RA-23:REVIEW:2026-12-09:Codex.** Round 2 full ad, 2:59. Presenter sync and cutaways revised. Four introductions with source excerpts ready for Dan. http://127.0.0.1:10424/full-ad-r2/index.html
+**RA-23:REVIEW:2026-12-10:Codex.** Round 4 full ad and 12-second excerpt. Pool press with age callout, Seniority Health speaking close-up, then group. http://127.0.0.1:10424/full-ad-r4/index.html
 
 **RO-40:REVIEW:2026-12-06:Codex:M2.** [R8 samples](http://127.0.0.1:10648/). Awaiting Dan’s background choice before the full cut.
 
@@ -92,27 +102,27 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **DS48:HOLD:2026-12-02:Codex.** X2; Feb17-9AM-Central waiting-list plan; `Docs/DS48_SETUP_RECEIPT_20261202.md`.
 
 
-**[RA-29:SETUP:2026-12-02:Antigravity:M6](http://127.0.0.1:10201/).** R2 backup verified; X2 revised awaiting final OK.
+**[RA-29:ADS-DRAFT:2026-12-06:Antigravity](https://youtu.be/KX9aPLWdOZQ).** Unlisted HD + X2 cover verified; paid draft held. [Receipt](Docs/RA29_GAT_S02_AD_SETUP_RECEIPT_20261206.md).
 
 
 
 
 
 
-**[SL-23:REVIEW:2026-12-01:Antigravity:M6](http://127.0.0.1:9820/).**
+**[SL-23:REVIEW:2026-12-08:Antigravity:M6](http://127.0.0.1:9826/).**
 
-**[DS-45:REVIEW:2026-12-01:Antigravity:M2](http://127.0.0.1:9987/).** R1 scripted (54.9 s) + off-the-cuff (73.4 s) delivered, SHIP-verified; pick pending.
+**[DS-45:REVIEW:2026-12-06:Antigravity:M2](http://127.0.0.1:19457/).** R2 off-the-cuff (59.1 s, Cut A+B removed, 1.12x reply, dramatic C1625 B3) SHIP-verified; review ready.
 
 **[RA-30:SETUP:2026-12-02:Codex:M6](https://youtu.be/vyCCjwZgyB4).** Exact cut unlisted in HD with the revised X2 thumbnail verified. Google Ads draft awaits a Great Again T campaign.
 
-**DS-29:QUEUED:2026-11-30:Antigravity.** Scheduled Feb6 9AM CT (all4, X5, uploaded). `Docs/DS29_SETUP_RECEIPT_20261130.md`.
+**DS-29:QUEUED:2026-11-30:Antigravity.** Feb6 9AM CT. [Receipt](Docs/DS29_SETUP_RECEIPT_20261130.md).
 
 
 
 
-**SL-36:QUEUED:2026-12-02:Antigravity.** S1 Feb2 (X7), S2 Feb4 (X3), S3 Feb9 (R2 X6: 7875265/7919214/7919219/7919222) 9AM CT all verified (189/200; Edit Queue uploaded). `Docs/SL36_SETUP_RECEIPT_20261130.md`.
+**SL-36:QUEUED:2026-12-02:Antigravity.** Feb2/4/9 9AM CT. [Receipt](Docs/SL36_SETUP_RECEIPT_20261130.md).
 
-**DS-50/106/51:SETUP:2026-12-02:Antigravity.** DS-51/DS-50 queued. DS-106 cut/audio/X7 approved; bg previews: http://127.0.0.1:9989/. `Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md`.
+**DS-106:HOLD:2026-12-08:Antigravity.** R3+X7 waitlist Mar3 9AM CT; DS-50/51 queued. [Receipt](Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md).
 
 **DS-32:HOLD:2026-11-30:Codex.** AI Job R2 as-is with X1. Shared waitlist Feb 6, 9 AM CT. Next: existing release routine. `Docs/DS32_SETUP_RECEIPT_20261130.md`.
 
@@ -125,7 +135,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**DS-109:SETUP:DONE:2026-11-16:Codex.** Four schedules verified Jan14,2027 at 6PM Central: YT7055960 FB7055957 IG7055958 TT7055959. Revised B approved. Receipt Docs/DS109_SETUP_RECEIPT_20261116.md. No owner action or edit slot; public release pending.
 
 **DS-30:SETUP-WAITLIST:2026-11-16:Codex01a1e611.** Make Time for Fitness with a Self-Driving Car: covers approved, setup complete, shared waitlist January23,2027 at6PM Central. No live schedule or Dan action. Docs/DS30_SETUP_RECEIPT_20261116.md.
 
@@ -161,7 +170,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**FlowMusic:CREATOR-REPLIED:2026-12-06:Claude.** Mind Over Chaos ("Do It Tired") answered ~11-22: open to $200 license, wants Dan's contact, channel and usage, or email to the About-page business address. Street Delight silent. Next: Dan decides the reply. `Docs/FLOW_MUSIC_BRIEF_20261107.md`.
+**FlowMusic:EMAILED:2026-12-07:Claude.** Mind Over Chaos ("Do It Tired") open to $200 license; Dan said send his address, so the offer went to their business email 12-07 (contact dan@sixpackabs.com). Street Delight silent. Next: await reply; send agreement if yes. `Docs/FLOW_MUSIC_BRIEF_20261107.md`.
 
 
 
@@ -193,8 +202,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **Overhead Tricep Extensions HOLD 2026-11-02, Codex01a19df9.** X3 installed; uploads verified; Dec29 6PM Central shared waitlist,200/200. Daily top-up owns scheduling. Push pending, live shared edits. `Docs/DS63_SETUP_RECEIPT_20261102.md`.
 
 
-**SL-13:2026-11-07:Codex01a19e60.** Finalized;Codex-setup-rule;push-pending.
-
 **ZepboundFree:HOLD:2026-11-02:Codex01a19cb2.** B;Dec28-6PM-waitlist; `Docs/DS52_SETUP_RECEIPT_20261102.md`.
 
 
@@ -202,8 +209,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 **DS-27:HOLD:2026-11-02:Codex01a19c79.** Cover2;Dec31-6PM-waitlist;push-pending; `Docs/DS27_SETUP_RECEIPT_20261102.md`.
-
-**DS63:PUSH-PENDING:2026-11-02:Codex01a19c75.** Finalization metadata sync only; setup indexed in Handoffs/README.md.
 
 **RO-37:QUEUED:2026-11-02:Claude.** YouTube Jan 1 9AM, socials Jan 2. Then: captions, tags, cover check. Push pending. `Docs/RO37_SETUP_RECEIPT_20261102.md`
 
@@ -269,8 +274,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **Arms Shoulders Workout LFC Setup - CAPACITY HOLD 2026-10-25, Codex.** Approved Jan 6/7, 2027; waitlisted (197/200). Backups/covers/article verified. Next: daily top-up. `Docs/RO04_SETUP_RECEIPT_20261025.md`.
 
 **ChatGPT Ads account - NEEDS DAN 2026-10-23, Codex.** Final creation prepared for Rose Digital Holdings LLC (US, USD, Chicago); awaiting action-time approval of OpenAI advertising/promo terms. Research complete: BetterMe and Fitbod observed. No campaign or spend. Evidence: `Research/ChatGPT Ads 2026-10-23/research-evidence.json`. Next: submit once approved, verify account.
-
-**SL-06 QUEUED 2026-10-22, Claude.** Six shorts Nov 9-Dec 8, nothing blocked; delete after Dec 8. `Docs/SL06_SETUP_RECEIPT_20261022.md`
 
 
 **SL-16 HOLD 2026-10-27, Claude.** Waitlist Dec 4/7/15, Jan 12 after RO-08. `Docs/SL16_SETUP_RECEIPT_20261027.md`
@@ -340,10 +343,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **Ad 6 remarketing 2026-10-04:** Awaiting Dan: copy to enabled campaign 24305381214?
 
-**RO-19:QUEUED:2026-11-15:Claude.** Dec4.
-
-
-**RO-07:QUEUED:2026-11-15:Claude.** Dec2.
 
 **SL-07 HOLD 2026-10-18, Claude.** Covers picked, media and configs ready; Blotato full, five shorts on the waitlist for Dec 21-29. Next: the daily top-up routine queues them as slots free. `Docs/SL07_SETUP_RECEIPT_20261018.md`
 

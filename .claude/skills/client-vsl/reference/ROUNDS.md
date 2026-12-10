@@ -12,6 +12,8 @@ anything new into the ledger, `sweep`, then `client_ledger.py gate <job> --stage
 handoff. Joint Vigor planned each round from the last handoff plus his newest message: the 19 timestamp notes were one
 sentence by round 2, gone by round 3, and his no-sales-letter-images rule was gone by round 4.
 
+At every revision round, follow [Difficult client revisions](REVISION-SAFETY.md). Preview all uncertain treatments together and lock each client choice before full assembly. This comes before the historical round sequence below.
+
 ## Round 0: intake and plan
 - `client_ledger.py init`, then register the brief and every doc it links that carries instructions (Joint Vigor: the
   brief and his Joint Genesis editing-references doc) and itemize them.
@@ -27,8 +29,9 @@ sentence by round 2, gone by round 3, and his no-sales-letter-images rule was go
   the client's VSL page reveal setting (VTurb), a first-five-minutes table in source time, and a time budget.
 - For a substantial plan, Claude and Codex write independent proposals and merge them (memory
   `claude-codex-major-decision-template`); Joint Vigor's merged plan is the model.
-- **Intake message:** ask only for what blocks you (Joint Vigor: a trashed image folder) and say what you plan to use
-  unless told otherwise (a testimonial clip from his sales page). Do not wait for optional data.
+- **Intake message:** ask for missing files the client already agreed to supply when they are needed for the edit.
+  State what existing footage, audio, or graphics you can use and continue with available material. Apply the
+  [existing footage and voiceover rule](../SKILL.md#hard-rules-for-every-client-vsl) before proposing a new recording.
 
 ## Round 1: the $5 trial lead
 Goal: one usable, captioned first five minutes that shows the client you can make the next 45 minutes of decisions.
@@ -97,14 +100,12 @@ Three sections on one page:
 
 Joint Vigor builder: `claude-r3/work/build_page2.py` (`--all` client page, `--dan` Dan's), key-visual cards
 `claude-r3/kv/kv_cards.py`. The client's answer, together with every open ledger item, is the input to `STYLE-LOCK.md`
-([STYLE-LOCK-TEMPLATE.md](STYLE-LOCK-TEMPLATE.md)), written as the first step of round 4. Revised key visuals he did not
-approve go to Dan as a quick look (blind A/B if both AIs made one) and never hold the edit.
+([STYLE-LOCK-TEMPLATE.md](STYLE-LOCK-TEMPLATE.md)), written as the first step of round 4. Resolve uncertain key visuals with the [micro-approval packet](REVISION-SAFETY.md). Give moving treatments separate playable clips. Obtain an explicit decision per difficult item before the full build. A general stills approval cannot clear unseen motion.
 
 ## Round 4: the full build
 See [PIPELINE.md](PIPELINE.md). The lead is rebuilt from his feedback items, not carried over from the trial; reuse only
 the pieces he praised or picked, each tied to its ledger item. Promise a date with a day of padding (Joint Vigor: promised end of Thursday, delivered
-Wednesday). Re-estimate from block 1's measured time on day one and tell Dan the same day if the date is at risk. No
-review page goes to the client before the full film. Delivery message: `gate --stage deliver --file FILE --rows ROWS.json` PASSED first, then the
+Wednesday). Re-estimate from block 1's measured time on day one and tell Dan the same day if the date is at risk. Send only authorized preview material for unresolved choices before committing to the full film. Delivery message: `gate --stage deliver --file FILE --rows ROWS.json` PASSED first, then the
 folder link, his notes answered one by one with the new film time of each (`report --for client`), the runtime and the exact VTurb
 reveal time, the cut version's projected length and reveal, what the casting and Dramatization treatment is, a request
 for timestamped revisions from the captioned version, the number of included revision rounds, and what comes next.
@@ -118,10 +119,13 @@ for timestamped revisions from the captioned version, the number of included rev
   re-run every gate, a fresh Fable review on the whole cut film, then Dan.
 - Give the new reveal time. Joint Vigor projection: about 51:30, reveal about 24:05 (1,039 words at 128 wpm).
 
-## Round 6: upsells and the vertical (method; not yet run on Joint Vigor)
-- **Upsells/OTOs:** the same `STYLE-LOCK.md`, one block, the same gates and reviewer. Confirm the final upsell script,
-  offer, prices, guarantee and CTA for each version before building (Joint Vigor owes three OTO1 versions; the shared
-  segments are built once and the version-specific offer sections swapped).
+## Round 6: upsells and the vertical (updated 2026-12-09)
+- **Upsells/OTOs:**
+  1. **Confirm upsell tone and pacing upfront:** ask the client whether they want the exact front-end VSL pacing/energy or a slightly calmer, less busy, more trust-focused post-purchase upsell style. Never reuse solemn/sad front-end piano or eerie/ominous tension tracks on a post-purchase upsell; default to positive, uplifting, reassuring music (with light grounded urgency on scarcity beats only).
+  2. **Inherit the exact latest front-end assets, not an older style lock:** pull the exact latest approved spokesperson intro card, latest approved callout style (for example, centered blurred-background text, color-matched to emotion), latest brand offer palette, and exact client product bottles/capsules (never generic unlabeled bottles or wrong-color capsules).
+  3. **No static text-heavy verdict cards:** replace repetitive text cards with clean product visuals, split screens, and smooth animated motion graphics (animated charts/graphs, animated calendars/meters, clean icon motion).
+  4. **Cross-deliverable rejected-clip scan:** audit every candidate B-roll clip against the client's full front-end rejection history (`rejected-sources.json` and all prior feedback docs) before locking the timeline.
+  5. **Micro-approval packet before full multi-version render:** ship one short playable review page covering music options, spokesperson intro card + opening callout, clean product shots, key animated motion graphics, and a 30-second continuous opening pacing clip. Confirm the final upsell script, offer, prices, guarantee, and CTA for each version, then render all versions (building shared segments once and swapping version-specific offer sections) through the same gates and independent reviewer.
 - **Mobile vertical (1080x1920):** from the clean master of the version the client names. Follow the shared vertical
   rules (the camera lands on the spokesperson and holds; a 16:9 card or clip is never cropped shorter; fill the frame
   when the clip allows). Re-lay captions and callouts for 9:16, re-check card keep-out and chips at the new geometry.

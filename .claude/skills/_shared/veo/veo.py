@@ -7,6 +7,7 @@ usage:
                [--subscription-failed "evidence/reason" | --api-request "explicit override"]
   veo.py google-budget [--set USD] [--cushion PCT]     show metered-API status (legacy budget flags refused)
   veo.py google-api JOBDIR ID [--seconds 4|6|8] [--resolution 720p|1080p]   blocked metered Google API entry point
+  veo.py flow-agent-prompt JOBDIR [--ids A1,A2] [--max 5] [--out PATH]      build locked Flow Agent batch prompt (included credits only)
   veo.py add JOBDIR ID --start S.png [--end E.png] --prompt-file P.txt [--seconds 8] [--aspect 16:9] [--model fast]
              [--takes 1] [--skip-gate "why"]          adds a clip to JOBDIR/veo/job.json; approved frames only (framecheck)
   veo.py status JOBDIR                                 table of every clip, its route, takes and timings
@@ -114,6 +115,67 @@ def cmd_google_budget(a):
 
 def cmd_google_api(a):
     raise SystemExit(ZERO_CASH)
+
+
+def cmd_flow_agent_prompt(a):
+    """Build one locked copy-paste batch prompt for Google Flow's built-in Agent mode (included Flow credits only, max 5 clips)."""
+    J = load(a.jobdir)
+    want = [x.strip() for x in a.ids.split(",") if x.strip()] if a.ids else None
+    clips = [c for c in J["clips"] if (c["id"] in want if want else c.get("status") == "queued")]
+    if not clips:
+        raise SystemExit("No matching queued clips in job.json (pass --ids A1,A2 to select specific clip IDs)")
+    max_n = max(1, min(int(a.max or 5), 5))
+    batch = clips[:max_n]
+    skipped = [c["id"] for c in clips[max_n:]]
+
+    model_names = {"fast": "Veo 3.1 - Fast", "lite": "Veo 3.1 - Lite", "omni": "Omni 1.2 Flash", "quality": "Veo 3.1 - Quality"}
+    files_to_upload = []
+    lines = [
+        f"Generate exactly {len(batch)} video clip(s) using ONLY existing included Flow credits and the uploaded frame images in this project.",
+        "Strict rules:",
+        "- Start generating directly without asking follow-up or clarifying questions.",
+        "- Use ONLY the exact model, aspect ratio, duration, and x1 count specified for each clip below.",
+        "- NEVER switch to Veo 3.1 Quality unless a clip below explicitly specifies Veo 3.1 - Quality.",
+        "- Match each clip's exact uploaded START frame filename and exact uploaded END frame filename; do not swap or reuse frames across clips.",
+        "- Keep silent video enabled (no invented dialogue, voiceover, or music).",
+        "",
+    ]
+    for idx, c in enumerate(batch, 1):
+        mkey = c.get("model", "fast")
+        if mkey == "quality" and not c.get("dan_asked"):
+            raise SystemExit(f"{c['id']}: refuses Veo Quality without --dan-asked authorization")
+        mname = model_names.get(mkey, "Veo 3.1 - Fast")
+        s_file = os.path.basename(c["upload_start"]) if c.get("upload_start") else None
+        e_file = os.path.basename(c["upload_end"]) if c.get("upload_end") else None
+        if c.get("upload_start"):
+            files_to_upload.append(c["upload_start"])
+        if c.get("upload_end"):
+            files_to_upload.append(c["upload_end"])
+        lines.append(f"Clip {idx} ({c['id']}):")
+        lines.append(f"- Mode: Video, Frames, x{c.get('takes', 1)}")
+        lines.append(f"- Model: {mname}")
+        lines.append(f"- Aspect ratio: {c['aspect']} | Duration: {c['seconds']}s")
+        if s_file:
+            lines.append(f"- START frame file: {s_file}")
+        if e_file:
+            lines.append(f"- END frame file: {e_file}")
+        lines.append(f"- Motion prompt: {c['prompt']}")
+        if c.get("negative"):
+            lines.append(f"- Avoid: {c['negative']}")
+        lines.append("")
+
+    prompt_text = "\n".join(lines).strip() + "\n"
+    out_path = a.out or os.path.join(os.path.dirname(jpath(a.jobdir)), "flow-agent-batch.txt")
+    with open(out_path, "w") as f:
+        f.write(prompt_text)
+
+    print(f"Saved Flow Agent batch prompt ({len(batch)} clip(s), included Flow credits only): {out_path}")
+    print("Verify live visible Flow credit balance and displayed cost first, then upload these files once into a fresh Flow project:")
+    for fp in files_to_upload:
+        print(f"  {fp}")
+    if skipped:
+        print(f"Held for next chunk after a real break (max {max_n} per batch): {', '.join(skipped)}")
+    print("\n--- COPY-PASTE FLOW AGENT PROMPT ---\n" + prompt_text + "--- END PROMPT ---")
 
 
 def cmd_add(a):
@@ -283,6 +345,10 @@ if __name__ == "__main__":
     s = S.add_parser("google-api"); s.add_argument("jobdir"); s.add_argument("id")
     s.add_argument("--seconds", type=int, choices=(3, 4, 5, 6, 7, 8, 9, 10))
     s.add_argument("--resolution", default="720p", choices=("360p", "720p", "1080p"))
+    s = S.add_parser("flow-agent-prompt"); s.add_argument("jobdir")
+    s.add_argument("--ids", help="Comma-separated clip IDs (default: queued clips in job order)")
+    s.add_argument("--max", type=int, default=5, help="Max clips per Flow Agent batch (1-5, default 5)")
+    s.add_argument("--out", help="Output text file path (default: JOBDIR/veo/flow-agent-batch.txt)")
     s = S.add_parser("add"); s.add_argument("jobdir"); s.add_argument("id"); s.add_argument("--start", required=True)
     s.add_argument("--end"); s.add_argument("--prompt-file", required=True); s.add_argument("--negative-file")
     s.add_argument("--seconds", type=int, default=8, choices=(4, 6, 8, 10)); s.add_argument("--aspect", default="16:9", choices=("16:9", "9:16"))

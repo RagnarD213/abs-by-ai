@@ -1,0 +1,52 @@
+{
+  "content_type": "organic",
+  "source": "Short-form video content/whattobuy SL-22/whattobuy-short1_buy-salmon-before-you-fund-your-401k.mp4",
+  "slug": "sl22-short1",
+  "campaign": "what-to-buy",
+  "title": "Buy Salmon Before You Fund Your 401k",
+  "main": "2027-02-15T15:00:00.000Z",
+  "parent_config": "scripts/blotato/configs/ro20c-what-to-buy.json",
+  "ai_generated": false,
+  "kitchen": true,
+  "gym": false,
+  "filming_set": "kitchen (RO-20C)",
+  "hook": "Eating healthy gets way easier when you actually look forward to your meals. When I eat $20 a pound salmon, $30 a pound steak, or $30 a pound tuna, meal prep feels like a privilege instead of a sacrifice.",
+  "body": "I know plenty of people who say they can't afford $30 a week for salmon while contributing to a 401k every month. If you neglect your health to save a few extra bucks, that retirement money ends up going straight to hospital visits and medication in your 60s and 70s.",
+  "close": "Max out your health spending before worrying about funding a retirement account.",
+  "tags": "#HealthyEating #Salmon #NutritionTips #FatLoss #Shorts",
+  "youtube_tags": [
+    "buy salmon before 401k",
+    "invest in your health",
+    "healthy eating budget",
+    "salmon vs 401k",
+    "meal prep premium protein",
+    "nutrition tips",
+    "what to buy for your health",
+    "Dan Rose",
+    "Abs By AI"
+  ],
+  "engagement_prompt": "Do you spend more on good food each month or on your retirement account?",
+  "pinned_comment": "Do you spend more on good food each month or on your retirement account?",
+  "engagement_topic": "health spending vs 401k",
+  "engagement_spoken": false,
+  "instagram_first_comment": "Try Abs By AI free for 7 days: https://absbyai.com/?utm_source=instagram&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short1",
+  "caption_overrides": {
+    "facebook": "Eating healthy gets way easier when you actually look forward to your meals. When I eat $20 a pound salmon, $30 a pound steak, or $30 a pound tuna, meal prep feels like a privilege instead of a sacrifice.\n\nI know plenty of people who say they can't afford $30 a week for salmon while contributing to a 401k every month. If you neglect your health to save a few extra bucks, that retirement money ends up going straight to hospital visits and medication in your 60s and 70s.\n\nMax out your health spending before worrying about funding a retirement account.\n\nTry Abs By AI free for 7 days:\nhttps://absbyai.com/?utm_source=facebook&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short1\n\nThis is my opinion, not medical or financial advice.\n\n#HealthyEating #Salmon #NutritionTips #FatLoss #Shorts",
+    "instagram": "Eating healthy gets way easier when you actually look forward to your meals. When I eat $20 a pound salmon, $30 a pound steak, or $30 a pound tuna, meal prep feels like a privilege instead of a sacrifice.\n\nI know plenty of people who say they can't afford $30 a week for salmon while contributing to a 401k every month. If you neglect your health to save a few extra bucks, that retirement money ends up going straight to hospital visits and medication in your 60s and 70s.\n\nMax out your health spending before worrying about funding a retirement account.\n\nThis is my opinion, not medical or financial advice.\n\n#HealthyEating #Salmon #NutritionTips #FatLoss #Shorts",
+    "tiktok": "Eating healthy gets way easier when you actually look forward to your meals. When I eat $20 a pound salmon, $30 a pound steak, or $30 a pound tuna, meal prep feels like a privilege instead of a sacrifice.\n\nI know plenty of people who say they can't afford $30 a week for salmon while contributing to a 401k every month. If you neglect your health to save a few extra bucks, that retirement money ends up going straight to hospital visits and medication in your 60s and 70s.\n\nMax out your health spending before worrying about funding a retirement account.\n\nTry Abs By AI free for 7 days, link in bio.\nhttps://absbyai.com/?utm_source=tiktok&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short1\n\nThis is my opinion, not medical or financial advice.\n\n#HealthyEating #Salmon #NutritionTips #FatLoss #Shorts"
+  },
+  "youtube_description": "Eating healthy gets way easier when you actually look forward to your meals. When I eat $20 a pound salmon, $30 a pound steak, or $30 a pound tuna, meal prep feels like a privilege instead of a sacrifice.\n\nI know plenty of people who say they can't afford $30 a week for salmon while contributing to a 401k every month. If you neglect your health to save a few extra bucks, that retirement money ends up going straight to hospital visits and medication in your 60s and 70s.\n\nMax out your health spending before worrying about funding a retirement account.\n\nTry Abs By AI free for 7 days:\nhttps://absbyai.com/?utm_source=youtube&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short1\n\nFull video on this channel: What To Buy For Your Health At Every Income Level\n\nThis is my opinion, not medical or financial advice.\n\n#HealthyEating #Salmon #NutritionTips #FatLoss #Shorts",
+  "approved_cover_choice": "X2",
+  "cover_approval_date": "2026-12-02",
+  "film_approval_sha256": "5d026ecf4c581f016b58a1239fe9fcce5a753159ee0924a8647d0ae059e79e37",
+  "media_sha256": {
+    "master": "5d026ecf4c581f016b58a1239fe9fcce5a753159ee0924a8647d0ae059e79e37",
+    "tiktok": "3f8fdb92b6a24253b61234966a92c8a2ea629108ac06713922a95d96a4745f77",
+    "ig_cover": "3d49654b934c39c80c6f8c951f36288ffe6d1de30d05bdd50401cdd22849d583",
+    "yt_cover": "3d62b8608f9a6011c1734905b5c1161c21fd60e676c8a077f0936e12812caa66"
+  },
+  "video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/42bc3002-230f-429a-b79d-30f913061c66.mp4",
+  "tiktok_video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/201c23da-1801-4ff4-a4b7-60b365b62918.mp4",
+  "instagram_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/be335758-edc5-40bf-94a8-8063add95f04.png",
+  "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/d578afb4-137e-429f-8954-009367bb6087.jpg"
+}

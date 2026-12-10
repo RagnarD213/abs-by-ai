@@ -1,0 +1,53 @@
+{
+  "content_type": "organic",
+  "source": "Short-form video content/whattobuy SL-22/whattobuy-short2_pick-the-gym-with-the-most-ripped-people.mp4",
+  "slug": "sl22-short2",
+  "campaign": "what-to-buy",
+  "title": "Pick The Gym With The Most Ripped People",
+  "main": "2027-02-25T15:00:00.000Z",
+  "parent_config": "scripts/blotato/configs/ro20c-what-to-buy.json",
+  "ai_generated": false,
+  "kitchen": true,
+  "gym": false,
+  "filming_set": "kitchen (RO-20C)",
+  "hook": "Training around bodybuilders and fitness models completely changes your mentality in the gym.",
+  "body": "Even when you never say a word to them, you absorb their energy and push harder just by being in the same room. You become like the people you spend the most time around, which is why an $80 to $120 gym membership is worth it even if you already have a home gym.",
+  "close": "Don't pick the most expensive gym or the one with the best equipment. Pick the gym with the most ripped people.",
+  "tags": "#GymMotivation #Bodybuilding #FitnessTips #WorkoutEnvironment #Shorts",
+  "youtube_tags": [
+    "pick the right gym",
+    "gym environment",
+    "train around ripped people",
+    "gym membership vs home gym",
+    "bodybuilding motivation",
+    "fitness mindset",
+    "what to buy for your health",
+    "Dan Rose",
+    "Abs By AI"
+  ],
+  "engagement_prompt": "Do you train harder at a serious gym around jacked people or at a home gym?",
+  "pinned_comment": "Do you train harder at a serious gym around jacked people or at a home gym?",
+  "engagement_topic": "gym environment vs home gym",
+  "engagement_spoken": false,
+  "instagram_first_comment": "Try Abs By AI free for 7 days: https://absbyai.com/?utm_source=instagram&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short2",
+  "caption_overrides": {
+    "facebook": "Training around bodybuilders and fitness models completely changes your mentality in the gym.\n\nEven when you never say a word to them, you absorb their energy and push harder just by being in the same room. You become like the people you spend the most time around, which is why an $80 to $120 gym membership is worth it even if you already have a home gym.\n\nDon't pick the most expensive gym or the one with the best equipment. Pick the gym with the most ripped people.\n\nTry Abs By AI free for 7 days:\nhttps://absbyai.com/?utm_source=facebook&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short2\n\n#GymMotivation #Bodybuilding #FitnessTips #WorkoutEnvironment #Shorts",
+    "instagram": "Training around bodybuilders and fitness models completely changes your mentality in the gym.\n\nEven when you never say a word to them, you absorb their energy and push harder just by being in the same room. You become like the people you spend the most time around, which is why an $80 to $120 gym membership is worth it even if you already have a home gym.\n\nDon't pick the most expensive gym or the one with the best equipment. Pick the gym with the most ripped people.\n\nAbs By AI is linked in my bio.\n\n#GymMotivation #Bodybuilding #FitnessTips #WorkoutEnvironment #Shorts",
+    "tiktok": "Training around bodybuilders and fitness models completely changes your mentality in the gym.\n\nEven when you never say a word to them, you absorb their energy and push harder just by being in the same room. You become like the people you spend the most time around, which is why an $80 to $120 gym membership is worth it even if you already have a home gym.\n\nDon't pick the most expensive gym or the one with the best equipment. Pick the gym with the most ripped people.\n\nTry Abs By AI free for 7 days, link in bio.\nhttps://absbyai.com/?utm_source=tiktok&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short2\n\n#GymMotivation #Bodybuilding #FitnessTips #WorkoutEnvironment #Shorts"
+  },
+  "youtube_description": "Training around bodybuilders and fitness models completely changes your mentality in the gym.\n\nEven when you never say a word to them, you absorb their energy and push harder just by being in the same room. You become like the people you spend the most time around, which is why an $80 to $120 gym membership is worth it even if you already have a home gym.\n\nDon't pick the most expensive gym or the one with the best equipment. Pick the gym with the most ripped people.\n\nTry Abs By AI free for 7 days:\nhttps://absbyai.com/?utm_source=youtube&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short2\n\nFull video on this channel: What To Buy For Your Health At Every Income Level\n\n#GymMotivation #Bodybuilding #FitnessTips #WorkoutEnvironment #Shorts",
+  "approved_cover_choice": "R2-X2",
+  "cover_approval_date": "2026-12-06",
+  "film_approval_sha256": "84dc641893940fff2aa2d65c6799119cc6286f04b727ce5d5bd96311aca623da",
+  "receipt": "Docs/SL22_SETUP_RECEIPT_20261206.md",
+  "media_sha256": {
+    "master": "84dc641893940fff2aa2d65c6799119cc6286f04b727ce5d5bd96311aca623da",
+    "tiktok": "ed5f40de86bba80d5569a7faefe2ceaeed916cd38bc76517aa7fc61f17cb1661",
+    "ig_cover": "f216a4dbd49ca0675463f068803a4f968845180c0f5c53fee150b3693a0e2b07",
+    "yt_cover": "3cd9c15e2d789b208c394bd9a698c4aeb56e3f414446a6bbc86551e1232ead4c"
+  },
+  "video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/87902fbf-acf4-4d8b-b18d-bdf846dd0294.mp4",
+  "tiktok_video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/619b5678-4a30-43a8-a691-96d651d48314.mp4",
+  "instagram_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/9de0d7a4-e1c7-4337-89c1-6472dd28c5a4.png",
+  "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/b082f598-dfb5-4e54-9d23-92e3329c0ccd.jpg"
+}

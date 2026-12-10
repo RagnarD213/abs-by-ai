@@ -1,11 +1,14 @@
 Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the hub files at the bottom.
 
-- [Included credits only for AI editor video](veo-subscription-first.md): Flow with included credits; metered Google Omni and paid Replicate blocked.
+- [Google subscription first](veo-subscription-first.md): 12-06 Option A: included Flow credits only via slow Flow Agent batching (`veo.py flow-agent-prompt`, 3-5 clips); metered video APIs stay blocked so $40/mo GCP credits pay the live Abs By AI app bill
 ## Working with Dan
 - [Never run Gemini/Antigravity from Claude or Codex](no-google-subscription-from-third-party-apps.md): 11-29 account-ban risk: no agy, gemini CLI, gemini.sh or OAuth bridge on his subscription, no auto-launch; use Codex instead, no paid API; Dan starts Antigravity himself
 - Agency (SRM) work: 11-02: Upwork, outreach, no-calls rule and SRM email memory live in the Social Response Marketing project (`~/Projects/Claude/Projects/Social Response Marketing`)
 - [Client ledger gates client work](client-ledger-gates-client-work.md): 11-19: every client instruction itemized in his exact words the turn it arrives; client_ledger.py gate before build, review and any send; never 'approved by client' without his quote
 - [Client message lessons](client-message-lessons.md): 11-27 greet back by name, recommend with a business reason, commit a delivery day; never invent facts about Dan
+- [Client messages: review in chat first](client-messages-review-in-chat-first.md): 12-09: paste every client message word for word in chat and wait for Dan's OK before sending; only very routine acknowledgements skip
+- [Client micro-approvals](client-micro-approvals-for-uncertain-edits.md): 12-07/12-10: client unhappy with a full edit = micro-approval page of every change (pre-picked clips, Skip To A Clip + My Picks), never another full render; RECOVERY-ROUND.md
+- [Client VSL motion graphics and upsell tone](client-vsl-no-verdict-cards-upsell-tone.md): 12-09: ban text-heavy static verdict cards (use product shots + animated motion graphics), use positive reassuring upsell music, inherit exact latest FE assets, scan FE rejected clips, and micro-approve before full re-renders
 - [Bias to action](bias-toward-action.md): act if reversible
 - [Do the clicks yourself](do-the-clicks-yourself.md): 11-05 standing rule: checkout/buy = do every step up to payment (Continue, shipping address); hand Dan only payment
 - [Do the next step, contact support](do-the-next-step-and-contact-support.md): 11-05: do it yourself, open vendor support chat/tickets proactively (like ChatGPT); only hard limits stay Dan's
@@ -27,6 +30,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Never start handoffs yourself](never-start-handoffs-yourself.md): 11-29: write it, give the starter prompt, wait for Dan's word to start
 - [Gmail single line breaks](gmail-single-line-breaks-no-double-spacing.md): 11-29: no double blank lines or spaced list/detail lines in Gmail; visually check compose screenshot before Send
 - [Contest task names](contest-task-sidebar-naming.md): 12-03: contests only (funnel/label/copy/etc.) rename sidebar chat to `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS (e.g. `FUNNEL DESIGN - NEON`); include in every contest handoff starter prompt
+- [PromptSmart Pro uploads always authorized](promptsmart-upload-always-authorized.md): 12-06: always authorized to upload needed teleprompter scripts directly to PromptSmart Pro without asking; keep only talent/gesture cues on teleprompter, strip editor/POST notes
 ## Machine, repo and models
 - [Work drive order](work-drive-order.md): 11-06: internal first, then Extreme, Seagate last; Seagate corrupts copies, checksum always
 - [Auto push](auto-commit-push.md): safe-push.sh only, no rebase
@@ -40,6 +44,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Claude + Codex decisions](claude-codex-major-decision-template.md): 10-28 template: two independent plans, verify disputes, compare table, merge into one handoff
 - [Blind Claude vs Codex idea picks](blind-claude-vs-codex-idea-picks.md): 11-12: both AIs' ideas go on ONE shuffled pick page, authors hidden, scorecard only when asked; next-shoot page + key location
 ## Editing
+- [Exercise B-roll: active reps only](exercise-broll-active-reps-only.md): 12-06: always use clips showing active reps (never sitting/resting in a machine unless explicitly talking about it or a very strong reason); verify dense frame strips before locking trims
 - [Proposed cuts: full transcript with strikethrough](proposed-cuts-full-transcript-strikethrough.md): 12-02: always show full word-for-word transcript with ~~strikethrough~~ on proposed spoken-line cuts across Claude, Codex and Antigravity
 - [Never produce silent videos without narration](no-silent-videos-without-narration.md): 11-30: if spoken narration/A-roll cannot be found, STOP and mark blocked; never edit a silent/music-only video unless Dan explicitly asks for one
 - [Cut-out traps](cutout-frame-and-gap-traps.md): 10-30: one-frame decode lag + closed arm gaps; audit every shot
@@ -76,6 +81,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [AI frames start+end first](ai-frames-start-and-end-first.md): 11-05: Dan sees START and END together from the first step, two full pairs for the blind test
 - [Blind Google vs Codex](blind-google-vs-codex-images.md): 10-30: start frames both ways, thumbnails 5 Codex + 3 Google, unlabeled; scorecard only when asked
 - [Codex image batches exhaust the subscription](codex-image-batches-exhaust-subscription.md): 11-15: ~150 Codex images in a day used up the ChatGPT limit for 3 days; warn Dan, pace big frame batches
+- [Gray-shirt before photo is AI-extended](gray-shirt-before-photo-ai-extended.md): 12-10: `02b_before_shirt_standing`/`before_standing.jpg` are ~35% AI-invented under "Real Photo" labels; crop from Drive original "fat dad pic - standing.JPG"
 - [Clip library](clip-library.md): find first, add after
 - [B-roll first](broll-library-first.md): scan the library
 - [B-roll grade](broll-always-colour-corrected.md): never raw footage, ever; real grade, not a gamma lift (10-23)
@@ -120,6 +126,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [All American Greens Upsell 1 contest lessons](aag-upsell-1-copy-contest-lessons.md): 12-02: Opus 6, Neon 3, 2 ties; one-breath spoken cadence and signposts beat compressed sentences; direct openers, kept reference anchors, and "$97 a tub" price anchors won
 - [Copy contest blind review UI](copy-contest-blind-review-ui.md): 12-02: white text on black background, inline word-diff highlights, blind "What's Different" notes, identical/nearly identical badges, "No preference" option, zero writer labels in steps/chat
 - [All American Greens audience framing](all-american-greens-audience-framing.md): 12-02: mostly men but 5-10% female, ages 30-60; avoid "guys like us", "men our age", or male/over-40-only framing; Upsell 1 keeps GAT pricing ($177/$199/$299)
+- [All American Greens short ads pilot standard](aag-short-ads-pilot-standard.md): 12-06: Dan approved all 3 Neon High pilot short ads to record; model future short ads on 148-158 words (~57-61 s), frame-1 visual prop hook, payoff by 0:30, exact promised smoothie recipe or 30s quiz + personalized plan, voice_check < 20
 - [Model proven funnels exactly](model-proven-funnels-exactly.md): 11-08: copy what winners actually do (check transcript); no 'improvements' from general judgment
 ## More by topic (open the hub, then the entry)
 - [Workflow](hub-workflow.md): Standing process rules, many also in AGENTS.md: batch approval, downloads, handoffs, dashboard pause, task chips, planning

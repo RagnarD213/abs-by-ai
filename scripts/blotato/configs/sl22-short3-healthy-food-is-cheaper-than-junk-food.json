@@ -1,0 +1,53 @@
+{
+  "content_type": "organic",
+  "source": "Short-form video content/whattobuy SL-22/whattobuy-short3_healthy-food-is-cheaper-than-junk-food.mp4",
+  "slug": "sl22-short3",
+  "campaign": "what-to-buy",
+  "title": "Healthy Food Is Cheaper Than Junk Food",
+  "main": "2027-02-26T15:00:00.000Z",
+  "parent_config": "scripts/blotato/configs/ro20c-what-to-buy.json",
+  "ai_generated": true,
+  "kitchen": true,
+  "gym": false,
+  "filming_set": "kitchen (RO-20C)",
+  "hook": "I hear people say they can't afford healthy food all the time, and it is the exact wrong way to think.",
+  "body": "Eating healthy actually saves you money compared to the standard American diet. You do not need luxury or organic groceries. Grab chicken thighs, drumsticks, or chicken breasts at Costco plus broccoli, Brussels sprouts, or cabbage, and skip the rice if you want to save even more.",
+  "close": "Stop saying you don't have enough money for healthy food. Start thinking you don't have enough money for junk food.",
+  "tags": "#HealthyEatingOnABudget #MealPrep #CostcoHaul #FatLoss #Shorts",
+  "youtube_tags": [
+    "healthy food is cheaper than junk food",
+    "eat healthy on a budget",
+    "Costco meal prep",
+    "cheap healthy food",
+    "chicken and broccoli budget",
+    "fat loss nutrition",
+    "what to buy for your health",
+    "Dan Rose",
+    "Abs By AI"
+  ],
+  "engagement_prompt": "What is your cheapest go-to high-protein meal when you're on a tight budget?",
+  "pinned_comment": "What is your cheapest go-to high-protein meal when you're on a tight budget?",
+  "engagement_topic": "cheap healthy eating",
+  "engagement_spoken": false,
+  "instagram_first_comment": "Try Abs By AI free for 7 days: https://absbyai.com/?utm_source=instagram&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short3",
+  "caption_overrides": {
+    "facebook": "I hear people say they can't afford healthy food all the time, and it is the exact wrong way to think.\n\nEating healthy actually saves you money compared to the standard American diet. You do not need luxury or organic groceries. Grab chicken thighs, drumsticks, or chicken breasts at Costco plus broccoli, Brussels sprouts, or cabbage, and skip the rice if you want to save even more.\n\nStop saying you don't have enough money for healthy food. Start thinking you don't have enough money for junk food.\n\nTry Abs By AI free for 7 days:\nhttps://absbyai.com/?utm_source=facebook&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short3\n\nThis video includes a labeled AI-generated animation.\n\n#HealthyEatingOnABudget #MealPrep #CostcoHaul #FatLoss #Shorts",
+    "instagram": "I hear people say they can't afford healthy food all the time, and it is the exact wrong way to think.\n\nEating healthy actually saves you money compared to the standard American diet. You do not need luxury or organic groceries. Grab chicken thighs, drumsticks, or chicken breasts at Costco plus broccoli, Brussels sprouts, or cabbage, and skip the rice if you want to save even more.\n\nStop saying you don't have enough money for healthy food. Start thinking you don't have enough money for junk food.\n\nAbs By AI is linked in my bio.\n\nThis video includes a labeled AI-generated animation.\n\n#HealthyEatingOnABudget #MealPrep #CostcoHaul #FatLoss #Shorts",
+    "tiktok": "I hear people say they can't afford healthy food all the time, and it is the exact wrong way to think.\n\nEating healthy actually saves you money compared to the standard American diet. You do not need luxury or organic groceries. Grab chicken thighs, drumsticks, or chicken breasts at Costco plus broccoli, Brussels sprouts, or cabbage, and skip the rice if you want to save even more.\n\nStop saying you don't have enough money for healthy food. Start thinking you don't have enough money for junk food.\n\nTry Abs By AI free for 7 days, link in bio.\nhttps://absbyai.com/?utm_source=tiktok&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short3\n\nThis video includes a labeled AI-generated animation.\n\n#HealthyEatingOnABudget #MealPrep #CostcoHaul #FatLoss #Shorts"
+  },
+  "youtube_description": "I hear people say they can't afford healthy food all the time, and it is the exact wrong way to think.\n\nEating healthy actually saves you money compared to the standard American diet. You do not need luxury or organic groceries. Grab chicken thighs, drumsticks, or chicken breasts at Costco plus broccoli, Brussels sprouts, or cabbage, and skip the rice if you want to save even more.\n\nStop saying you don't have enough money for healthy food. Start thinking you don't have enough money for junk food.\n\nTry Abs By AI free for 7 days:\nhttps://absbyai.com/?utm_source=youtube&utm_medium=short&utm_campaign=what-to-buy&utm_content=sl22-short3\n\nFull video on this channel: What To Buy For Your Health At Every Income Level\n\nThis video includes a labeled AI-generated animation.\n\n#HealthyEatingOnABudget #MealPrep #CostcoHaul #FatLoss #Shorts",
+  "approved_cover_choice": "R2-X3",
+  "cover_approval_date": "2026-12-06",
+  "film_approval_sha256": "92e046991341eb8baeff89e483c50704e8f468e4a43a073a7b6ad43cbb22136b",
+  "receipt": "Docs/SL22_SETUP_RECEIPT_20261206.md",
+  "media_sha256": {
+    "master": "92e046991341eb8baeff89e483c50704e8f468e4a43a073a7b6ad43cbb22136b",
+    "tiktok": "b3f6737b1a65ec2f3ec9212e6940b0bf24f6ec0e6f77a3567d087e45adb84132",
+    "ig_cover": "3ffe49d1f4bafb976dc6e39fdf1428bd422e99c7899821b6dc2ac5a1b68743fc",
+    "yt_cover": "bb3b9be992472b0f90975fba200011ef9e8cacdf779f949dfa693221b2f10d1e"
+  },
+  "video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/0c3d3e99-481c-4804-92ba-76db756b72bf.mp4",
+  "tiktok_video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/b00267f3-3c78-4e7e-80b1-a3956023c8e0.mp4",
+  "instagram_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/2f14050e-7846-4c25-bc9f-f6da6774aad6.png",
+  "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/651cc681-763a-4efa-af38-00897f01423a.jpg"
+}

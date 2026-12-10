@@ -11090,3 +11090,8 @@ Finished, approved, superseded, and duplicate entries archived from `AI_COORDINA
 - **RA-23:ACTIVE:2026-12-05:Codex.** M2 editor started 08:41 Central. Preparing the orange-dress presenter walk-in and two-hand stop frames for the next review. The edit desk now has the active step. (Superseded by RA-23 REVIEW 2026-12-05.)
 - **REALDEMOS-B04:DONE:2026-11-30:Codex01a1e613:M2.** Dan approved five demos/copy and pull-up crop; all five exercise entries/demos installed and live hashes verified. Masters B0789-B0793 filed/Drive verified; two checked archives. Receipt Docs/REALDEMOS_B04_INSTALLED_20261130.md. Native phone playback untested.
 - **Brief:2026-11-30:Codex.** Edition/new image, all15 metrics, full stored document and owner page verified. No ranked plan today; dashboard planning prompt preserved. Daily local run proven today; revenue overlap counted once. Next: tomorrow's scheduled edition. Shared collector overlap and existing board maintenance remain open.
+
+## Weekly board cleanup - 2026-12-07
+- **DS-109:SETUP:DONE:2026-11-16:Codex.** Four schedules verified Jan14,2027 at 6PM Central: YT7055960 FB7055957 IG7055958 TT7055959. Revised B approved. Receipt Docs/DS109_SETUP_RECEIPT_20261116.md. No owner action or edit slot; public release pending.
+- **RO-19:QUEUED:2026-11-15:Claude.** Dec4.
+- **RO-07:QUEUED:2026-11-15:Claude.** Dec2.

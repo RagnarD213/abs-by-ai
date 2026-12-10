@@ -50,7 +50,7 @@
   {
     "schedule": "3563151",
     "when": "2026-10-17T22:00:00.000Z",
-    "match": "You have 4 ab muscles — not just a six-pack.",
+    "match": "You have 4 ab muscles \u2014 not just a six-pack.",
     "cover": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/restored-06dcdc8b0c116e55.jpg",
     "w": 1080,
     "h": 1920
@@ -58,7 +58,7 @@
   {
     "schedule": "3563159",
     "when": "2026-10-20T22:00:00.000Z",
-    "match": "The toe touch — a killer six-pack move you can do at home.",
+    "match": "The toe touch \u2014 a killer six-pack move you can do at home.",
     "cover": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/restored-b82626f45cc7f1c5.jpg",
     "w": 1080,
     "h": 1920
@@ -390,7 +390,7 @@
     "h": 1920
   },
   {
-    "match": "Most people jump rope with both feet — and that's why they keep tripping.",
+    "match": "Most people jump rope with both feet \u2014 and that's why they keep tripping.",
     "cover": "/Users/danielrose/Documents/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ds-17-approved.jpg",
     "w": 1080,
     "h": 1920
@@ -938,7 +938,7 @@
   {
     "job": "SL-08 short 5",
     "when": "2027-01-11T15:00:00.000Z",
-    "match": "Drink black coffee while you’re fasting.",
+    "match": "Drink black coffee while you\u2019re fasting.",
     "cover": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/sl08-short5-approved.png",
     "w": 1080,
     "h": 1920,
@@ -1929,5 +1929,50 @@
     "w": 1080,
     "h": 1920,
     "approval": "Dan approved R2 X2 on 2026-12-06"
+  },
+  {
+    "job": "SL-22-2",
+    "when": "2027-02-25T15:00:00.000Z",
+    "match": "Training around bodybuilders and fitness models completely changes your mentality in the gym.",
+    "cover": "scripts/blotato/fb_covers/sl22-s2-X2-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2-X2 on 2026-12-06"
+  },
+  {
+    "job": "SL-22-3",
+    "when": "2027-02-26T15:00:00.000Z",
+    "match": "I hear people say they can't afford healthy food all the time, and it is the exact wrong way to think.",
+    "cover": "scripts/blotato/fb_covers/sl22-s3-X3-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2-X3 on 2026-12-06"
+  },
+  {
+    "job": "DS-83",
+    "when": "2027-02-27T15:00:00.000Z",
+    "match": "Stop doing squats. The leg press machine is way better when you set it up right.",
+    "cover": "scripts/blotato/fb_covers/ds83-R2X3-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2-X3 on 2026-12-07"
+  },
+  {
+    "job": "DS-81",
+    "when": "2027-03-01T15:00:00.000Z",
+    "match": "Leg raises are a great ab exercise, but most guys are doing them wrong.",
+    "cover": "scripts/blotato/fb_covers/ds81-R2X3-V2-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R2-X3-V2 on 2026-12-08"
+  },
+  {
+    "job": "DS-82",
+    "when": "2027-03-02T15:00:00.000Z",
+    "match": "Stop doing squats and deadlifts. These are the only 3 leg exercises I do every week to build thick legs without the risk of injury.",
+    "cover": "scripts/blotato/fb_covers/ds82-R3A-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved R3-A on 2026-12-08"
   }
 ]
