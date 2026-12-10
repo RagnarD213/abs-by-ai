@@ -640,7 +640,11 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
   function router() {
     const r = express.Router();
     const json = express.json({ limit: '20kb' });
+    // `trust proxy` is off app-wide, so the default key would be Railway's proxy and every buyer would share one bucket.
+    // Key on the visitor's own forwarded address instead (same approach as the Abs By AI cart limiter).
+    const clientIp = req => { const xff = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim(); return xff || req.socket?.remoteAddress || req.ip || 'unknown'; };
     const limiter = (max, minutes) => rateLimit({ windowMs: minutes * 60000, max, standardHeaders: true, legacyHeaders: false,
+      keyGenerator: clientIp, validate: false,
       message: { error: 'Too many tries. Please wait a few minutes and try again.' } });
     const origin = (req, res, next) => {
       const o = req.headers.origin;
@@ -674,7 +678,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     r.post('/api/aag/order', origin, limiter(20, 10), json, async (req, res) => {
       try {
         if (!open()) throw new AagError(503, `Ordering is not open yet. Please email ${SUPPORT} and we will let you know when it is.`);
-        res.json(await createOrder(req.body, { ip: req.ip, ua: req.headers['user-agent'], testKey: req.headers['x-aag-test-key'] }));
+        res.json(await createOrder(req.body, { ip: clientIp(req), ua: req.headers['user-agent'], testKey: req.headers['x-aag-test-key'] }));
       } catch (e) { fail(res, e, 'order'); }
     });
 
