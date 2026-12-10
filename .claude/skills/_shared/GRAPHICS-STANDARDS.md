@@ -35,6 +35,17 @@ Phone demos must read as a real modern iPhone: rounded outer body and display, c
 
 Preserve approved screen content, actions and timing when the requested change is the surrounding device. An approved simulation remains internally identified as simulated; a better device frame does not establish live functionality. Inspect the whole moving demo at display size, including its corners, scrolling and touch transitions. Validate one short working prototype before applying the device treatment across the remaining demonstrations.
 
+## Great Again T end screens
+
+Dan chose **Great Again T S05 (RA-32) Round 10, Mirrored B** on December 10, 2026 as the standing design for Great Again T ad end screens. Use the real moving American flag with its stars on the left, muted color, bold white Poppins with a dark edge, realistic iPhone, and white down arrow. The [approved vertical reference](http://127.0.0.1:10451/) shows the card at 0:53.720–0:58.725.
+
+- **9:16.** Use the approved 1080 × 1920 layout for the five-second card, with the headline above the centered iPhone and the arrow below. The S05 quiz headline reads exactly “Tap the button below to start the free testosterone quiz.” Show the real mobile quiz and approved taps through two questions. Keep answer options legible with the count, progress bar and length hint outside the crop.
+- **16:9.** Recompose the same elements on a native 1920 × 1080 flag plate, with the headline on the left, the upright iPhone on the right, and the arrow beneath the CTA. Keep the stars on the left and preserve the phone and screen proportions. Verify the rendered motion and legibility at phone width against the vertical reference.
+- **Destination.** Use the ad's exact approved headline and show its actual destination in the iPhone. For sales-video invitations, use the relevant real footage. For L30, use its approved food-swaps line and Dan’s opening food-pointing footage. Match the spoken invitation, on-screen CTA and actual click path in future edits.
+- **Reusable sources on both Macs.** Find the approved 150-frame clip and its layers under `Media/ad-assets/great-again-t/end-screen/`. The exact vertical file is `gat-quiz-end-screen-9x16.mp4`. The folder includes the moving phone, matte, shadow, headline and arrow, and the original flag and grading layer. Verify against `SHA256SUMS`. The source clip starts at 0:21.000 with a fixed crop, muted grade and horizontal flip. [John Hill’s flag footage](https://www.pexels.com/video/video-of-a-waving-flag-7049943/).
+
+Use this closing design for new or revised Great Again T ads. The approved C invitation remains the reference for earlier in-film sales-video invitations.
+
 ## Lists and phones alongside Dan
 
 **Round-4 clarification from Dan, 2026-09-26:** the standard left-third text/list treatment is one rounded Soft Blue Light blue/glass rectangle immediately behind the text, with padding and visible margins on every side. Keep large bold type readable. His earlier "remove the background" instruction removed only the secondary field that extended to the left edge and the full frame height; it did not remove the local rounded card. Floating text directly over the camera scene was rejected. Do not add a second field behind the card. Apply this to the five-benefit and custom-plan lists. The One App treatment remains just the approved phone alongside Dan, without a title or background panel. Other approved phone demos and lower thirds remain unchanged.

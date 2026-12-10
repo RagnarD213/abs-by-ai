@@ -77,6 +77,10 @@ Across all formats and editors, including Claude, Codex and Antigravity, show be
 
 Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
 
+## Great Again T end screens (Dan, 2026-12-10)
+
+Use GAT S05 Round 10, Mirrored B, as the standard vertical end screen for Great Again T. Use the horizontal adaptation of that same design for landscape ads. Keep the moving flag with stars on the left, bold white headline, realistic iPhone and down arrow. Match the phone content and exact headline to the ad's destination. Follow the [shared graphics standard](.claude/skills/_shared/GRAPHICS-STANDARDS.md#great-again-t-end-screens).
+
 ## AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)
 
 For moving AI scenes that require disclosure, use **Dramatization - AI-generated animation** (`scene_text(motion=True)` from `.claude/skills/_shared/scene_disclosure.py`) in small phone-readable light-gray (`#C8CDD1`) Poppins Medium text with a dark edge and subtle shadow, horizontally centered near the bottom of the finished frame for its full duration (clear of captions and watermarks). Never use old top-left `AI-GENERATED` corner pills on any format (including Shorts). Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
