@@ -33,7 +33,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**WV-09:WAITING-SLOT:2026-12-09:Claude:M2.** AAG Upsell 1 R1; queued for an edit slot, prep only.
+**WV-09:REVIEW:2026-12-10:Claude:M2.** [AAG Upsell 1 R1 first review](http://127.0.0.1:10909/). Awaiting picks.
 
 **DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
 
@@ -72,7 +72,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**RA-23:REVIEW:2026-12-06:Codex.** Full 2:59 draft ready for Dan. Approved R5 entrance. Host returns after the channel shots. Dan takes over at 1:18.70. http://127.0.0.1:10424/full-ad-r1/index.html
+**RA-23:REVIEW:2026-12-09:Codex.** Round 2 full ad, 2:59. Presenter sync and cutaways revised. Four introductions with source excerpts ready for Dan. http://127.0.0.1:10424/full-ad-r2/index.html
 
 **RO-40:REVIEW:2026-12-06:Codex:M2.** [R8 samples](http://127.0.0.1:10648/). Awaiting Dan’s background choice before the full cut.
 
