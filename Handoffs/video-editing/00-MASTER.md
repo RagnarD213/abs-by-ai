@@ -296,18 +296,18 @@ Dan approved the RO-39 R2 visual pass and Round 2 thumbnail X1 on December 2, 20
 | [RA-20](RA-20-great-again-t-l04-stop-throwing-out-the-yolk.md) | Great Again T L04: Stop Throwing Out The Yolk | C1911 | FINALIZED | M |
 | [RA-21](RA-21-great-again-t-l05-the-healthy-breakfast-thats-lowering-your.md) | Great Again T L05: The "Healthy" Breakfast That's Lowering Your Testosterone | C1911 | FINALIZED | M |
 | [RA-22](RA-22-great-again-t-l07-your-low-fat-diet-is-lowering-your-testost.md) | Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone | C1911 | FINALIZED | M |
-| [RA-23](RA-23-great-again-t-l17-fix-this-hormone-that-helps-you-attract-wo.md) | Great Again T L17: Fix This Hormone (That Helps You Attract Women) | C1911 | [R2 · 2:59 · Choose the 1:01 introduction](http://127.0.0.1:10424/full-ad-r2/index.html) | M |
+| [RA-23](RA-23-great-again-t-l17-fix-this-hormone-that-helps-you-attract-wo.md) | Great Again T L17: Fix This Hormone (That Helps You Attract Women) | C1911 | [R4 · Review the three-shot introduction](http://127.0.0.1:10424/full-ad-r4/index.html) | M |
 | [RA-24](RA-24-great-again-t-l20-men-over-40-fight-aging-and-lose-your-bell.md) | Great Again T L20: Men Over 40: Fight Aging And Lose Your Belly Fat | C1911 | FINALIZED · Dan approved December 4. [Master](https://drive.google.com/file/d/124KAA5wdkTRwQpzkt4SLpGxBU-NStFhN/view) · [Sol setup](../handoff-20261204-ra24-gat-l20-ad-setup.md) · [Unlisted](https://youtu.be/_pd1V3eEwc8) · Paid draft held | M |
-| [RA-25](RA-25-great-again-t-l22-the-scene-the-rewind-the-explanation.md) | Great Again T L22: The Scene, The Rewind, The Explanation | C1911 + C1912 | DELIVERED · [R12 full ad awaiting Dan](http://127.0.0.1:10548/) | M |
+| [RA-25](RA-25-great-again-t-l22-the-scene-the-rewind-the-explanation.md) | Great Again T L22: The Scene, The Rewind, The Explanation | C1911 + C1912 | IN PROGRESS | M |
 | [RA-26](RA-26-great-again-t-l23-the-frog-study.md) | Great Again T L23: The Frog Study | C1912 | FINALIZED · [Unlisted HD](https://youtu.be/YbgfXjzXO1s) · Paid draft held · [Setup](../../Docs/RA26_GAT_L23_AD_SETUP_RECEIPT_20261205.md) | M |
-| [RA-27](RA-27-great-again-t-l30-3-roots-men-have-used-for-centuries.md) | Great Again T L30: 3 Roots Men Have Used For Centuries | C1913 | DRAFT: [Round 2 continuity review from the M2](http://127.0.0.1:10887/) awaits Dan’s approval | M |
+| [RA-27](RA-27-great-again-t-l30-3-roots-men-have-used-for-centuries.md) | Great Again T L30: 3 Roots Men Have Used For Centuries | C1913 | DRAFT: [Five Round 3 end-screen options](http://127.0.0.1:10888/) await Dan’s choice | M |
 | [RA-28](RA-28-great-again-t-s01-stop-eating-egg-whites.md) | Great Again T S01: Stop Eating Egg Whites | C1906 | FINALIZED | S |
 | [RA-29](RA-29-great-again-t-s02-put-the-potato-back-on-your-plate.md) | Great Again T S02: Put The Potato Back On Your Plate | C1906 | FINALIZED · [Unlisted HD](https://youtu.be/KX9aPLWdOZQ) · Paid draft held · [Setup](../../Docs/RA29_GAT_S02_AD_SETUP_RECEIPT_20261206.md) | S |
 | [RA-30](RA-30-great-again-t-s03-less-of-this-meat-more-of-this-meat.md) | Great Again T S03: Less Of This Meat, More Of This Meat | C1906 | FINALIZED | S |
 | [RA-31](RA-31-great-again-t-s04-stop-cooking-with-this.md) | Great Again T S04: Stop Cooking With This | C1906 | FINALIZED | S |
-| [RA-32](RA-32-great-again-t-s05-3-swaps-10-seconds.md) | Great Again T S05: 3 Swaps, 10 Seconds | C1906 | DRAFT: awaiting Dan. [Round 6 review](http://127.0.0.1:10447/) | S |
+| [RA-32](RA-32-great-again-t-s05-3-swaps-10-seconds.md) | Great Again T S05: 3 Swaps, 10 Seconds | C1906 | DRAFT: awaiting Dan’s review. [Round 10 review](http://127.0.0.1:10451/) | S |
 | [RA-33](RA-33-great-again-t-s11-3-signs-your-testosterone-is-dropping.md) | Great Again T S11: 3 Signs Your Testosterone Is Dropping | C1906 | FINALIZED | S |
-| [RA-34](RA-34-great-again-t-s13-how-to-keep-your-gut-after-40.md) | Great Again T S13: How To Keep Your Gut After 40 | C1906 | DELIVERED: awaiting Dan | S |
+| [RA-34](RA-34-great-again-t-s13-how-to-keep-your-gut-after-40.md) | Great Again T S13: How To Keep Your Gut After 40 | C1906 | DRAFT: asset choices waiting for Dan | S |
 | [RA-35](RA-35-great-again-t-s21-the-frog-study-in-45-seconds.md) | Great Again T S21: The Frog Study In 45 Seconds | C1906 | FINALIZED | S |
 | [RO-39](RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md) | I Crashed My Tesla Because I Didn't Trust FSD | C1914 | UPLOADED | L |
 | [RO-40](RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. | C1914 + C1915 | R8 · [Choose a background](http://127.0.0.1:10648/) | L |
@@ -326,11 +326,11 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 
 | job | video | rolls | status | size |
 |---|---|---|---|---|
-| [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | DRAFT: asset choices waiting for Dan | L |
+| [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | IN PROGRESS | L |
 | [WV-09](WV-09-all-american-greens-upsell-1-pre-paid-packs.md) | All American Greens Upsell 1: Pre-Paid Packs | C1990 | DRAFT: asset choices waiting for Dan | M |
 | [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | IN PROGRESS | M |
-| [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | READY | M |
-| [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | READY | M |
+| [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | IN PROGRESS | M |
+| [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | IN PROGRESS | M |
 | [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | READY | M |
 | [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | READY | M |
 | [RA-38](RA-38-all-american-greens-l03-are-vegans-and-vegetarians-healthy.md) | All American Greens L03: Are Vegans And Vegetarians Healthy? | C1997 | READY | M |

@@ -35,6 +35,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **WV-10:IN-PROGRESS:2026-12-10:Claude:M2.** R1 underway.
 
+**WV-12:IN-PROGRESS:2026-12-10:Claude:M2.** AAG Upsell 4 R1 underway.
+
 **WV-11:IN-PROGRESS:2026-12-10:Claude:M6.**
 
 **WV-08:REVIEW:2026-12-09:Claude:M2.** [AAG VSL R1](http://127.0.0.1:11008/).
