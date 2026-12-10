@@ -49,11 +49,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **WV-10:IN-PROGRESS:2026-12-10:Claude:M2.** R1 underway.
 
-**WV-12:PAUSED:2026-12-10:Claude:M2.**
+**WV-12:IN-PROGRESS:2026-12-10:Claude:M2.**
 
 **WV-11:REVIEW:2026-12-10:Claude:M6.** [R1](http://127.0.0.1:11011/)
 
-**WV-08:REVIEW:2026-12-10:Claude:M6.** [AAG VSL R2](http://127.0.0.1:9810/).
+**WV-08:REVIEW:2026-12-10:Claude:M6.** [R3](http://127.0.0.1:9813/).
 
 **Joint Vigor R31:REVIEW:2026-12-10:Claude:M6.** [Draft](http://127.0.0.1:10997/): Eric's joint gap fix + Dan's spot notes; Fable SHIP. Next: Dan decides 22:29, then SRM page, deliver gate. `STATUS-R27.md` in v72-feedback6.
 
@@ -76,16 +76,15 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:REVIEW:2026-12-10:Codex:M2.** [R15 narrated 1:03 and opening hair revision](http://127.0.0.1:10551/) are with Dan. Ten Flow takes are archived. X1 at 2:24, opening START, P3 first, P2 later, and the 4.34-second walk-in are approved. Awaiting R15 review before the full render.
+**RA-25:WAITING:2026-12-10:Codex:M2.** Dan approved the [R15 1:03 lip-sync](http://127.0.0.1:10551/#excuse). R16 is first in line on the M2 to put the 0:58 quiz beside Dan in an iPhone frame. The 2:24 motion and 4.34-second walk-in are approved.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
-**[RA-32:REVIEW:2026-12-10:Codex:M2.](http://127.0.0.1:10451/)**
 
 
 
 
-**RA-23:REVIEW:2026-12-10:Codex.** Round 4 full ad and 12-second excerpt. Pool press with age callout, Seniority Health speaking close-up, then group. http://127.0.0.1:10424/full-ad-r4/index.html
+**RA-23:FINALIZED:2026-12-10:Codex.** Dan approved the full R4 landscape ad. Exact master filed on the M6. [Open setup handoff](Handoffs/handoff-20261210-ra23-gat-l17-ad-setup.md). Dan starts the setup chat in Codex.
 
 **RO-40:REVIEW:2026-12-06:Codex:M2.** [R8 samples](http://127.0.0.1:10648/). Awaiting Dan’s background choice before the full cut.
 
@@ -402,3 +401,5 @@ List: `Handoffs/README.md` (OPEN section). Add new handoffs there, never here.
 **RO-23:SETUP-HANDOFF:2026-11-01:Codex01a1989e.** Metadata push blocked by live staged article deletion. Retry when clear; setup pointer in `Handoffs/README.md`.
 
 
+
+**TikTok stop - December 10, Unified.** Dan reported ban: 36 scheduled posts moved to drafts, zero scheduled verified. Transport guard committed ab5e570d; local planners exclude TikTok while preserving three active platforms. End-of-turn safe-push retry succeeded (1a562d62; ahead0/behind0). Planner files also contain earlier organic-engagement owner edits; preserve those. No TikTok retries or rescheduling until Dan reopens.
