@@ -2113,9 +2113,9 @@ LIVE_PLAYER_CSS = '''
 LIVE_SALES_CSS = LIVE_PLAYER_CSS + '''
 /* ---------- sales page desktop + mobile polish revisions (build_live.py) ---------- */
 .founder-card{display:flex;align-items:center;gap:16px;padding:12px 16px 12px 12px;margin-bottom:20px;border-radius:14px;box-shadow:0 2px 10px rgba(9,42,29,0.05)}
-.founder-avatar{width:74px;height:90px;border-radius:10px;object-fit:cover;object-position:center top}
-.founder-card .founder-name{font-size:18px;line-height:1.25}
-.founder-card .founder-role{font-size:14px;line-height:1.38;margin-top:3px}
+.founder-avatar{width:86px;height:114px;border-radius:10px;object-fit:cover;object-position:center top}
+.founder-card .founder-name{font-size:18.5px;line-height:1.25}
+.founder-card .founder-role{font-size:14.5px;line-height:1.4;margin-top:3px}
 .signoff-row{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;margin-top:28px;padding-top:24px}
 .signoff-avatar{width:118px;height:162px;border-radius:12px;object-fit:cover;object-position:center 40%}
 .signoff-row .founder-name{font-size:19px}
@@ -2127,8 +2127,9 @@ LIVE_SALES_CSS = LIVE_PLAYER_CSS + '''
   .band.reveal-band{padding:28px 0 36px}
   .band-white+.band-white{padding-top:0}
   .band>.col>.film-slot:last-child,.band>.col>.film-still-fig:last-child{margin-bottom:0}
-  .founder-card{display:inline-flex;gap:18px;min-width:340px;max-width:100%;padding:12px 26px 12px 12px;margin-bottom:22px}
-  .founder-avatar{width:76px;height:92px}
+  .founder-card{display:inline-flex;gap:18px;min-width:360px;max-width:100%;padding:12px 26px 12px 12px;margin-bottom:22px}
+  .founder-avatar{width:90px;height:120px}
+  .founder-card .founder-name{font-size:19px}
   .signoff-row{margin-top:32px;padding-top:26px}
 }
 '''
@@ -2242,8 +2243,8 @@ def copy_optimized_asset(rel_path, outdir):
         dst = outdir / flat_name('founder-portrait.jpg')
         if not dst.exists():
             with Image.open(PROTO / 'letter-art/story-after-2.jpg') as im:
-                # Tight top-cropped founder portrait (head near top of frame, balanced upper torso)
-                crop = im.crop((116, 122, 776, 922)).resize((330, 400), Image.LANCZOS)
+                # Tight top-cropped founder portrait (head near top of frame, down through belt & jeans waistband)
+                crop = im.crop((88, 122, 828, 1110)).resize((360, 480), Image.LANCZOS)
                 crop.convert('RGB').save(dst, quality=90, optimize=True, progressive=True)
         return flat_name('founder-portrait.jpg')
     src = find_source_asset(rel_path)
