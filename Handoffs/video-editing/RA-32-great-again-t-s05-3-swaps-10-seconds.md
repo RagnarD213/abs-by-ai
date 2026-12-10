@@ -141,3 +141,13 @@ Each export runs 150 frames and uses the exact previous white headline and Round
 [Compare Original B and Mirrored B](http://127.0.0.1:10450/) for the 0:53.720–0:58.725 end-card slot. Awaiting Dan’s choice.
 
 Original B is the exact Round 8 review file. Mirrored B flips the flag footage horizontally so the stars are on the left. Both use the same grade, white headline, iPhone frame, two quiz questions and 150-frame duration. The two picture-only previews are in the M2 RA-32 work directory under `r9/review/`.
+
+---
+
+## Round 10 review · December 10, 2026
+
+[Review the full cut](http://127.0.0.1:10451/) · Watch **0:53.720–0:58.725**.
+
+Dan selected Mirrored B. The full cut uses the exact 150 approved ending frames, with the stars on the left, the white headline and both real quiz questions in the iPhone. The first 1,610 decoded picture frames, AAC packets and timing, and caption file match the Round 6 review. The spoken line leading into the ending still says “and watch my new video.” The new quiz overlay is a picture change only.
+
+The Round 10 full cut is awaiting Dan’s review.
