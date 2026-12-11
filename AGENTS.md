@@ -1,3 +1,19 @@
+## Video reviews: cross-family reviewers (Dan, 2026-12-11)
+
+Standing rule for Claude, Codex and Antigravity. Every video's independent review runs on model families other than the one that edited it, because a model reviewing its own family's work shares its blind spots. Families: **Claude** (Opus, Fable), **GPT** (Sol, Astra), **Gemini** (Neon). The editor's own gates and self bake-off still run; the editor's family never writes the independent review.
+
+| Editor | Routine video | Critical video |
+|---|---|---|
+| Opus | Astra + Neon | Fable + Astra + Neon |
+| Neon | Opus + Astra | Fable + Opus + Astra |
+| Astra or Sol | Opus + Neon | Fable + Opus + Neon |
+
+- **Critical:** client videos (Joint Vigor and other SRM jobs), VSLs and upsells, website videos, paid ads, and anything Dan marks critical. Everything else is routine.
+- At least one reviewer must actually watch and listen (Astra or Neon). Opus and Fable judge from frames and audio measurements.
+- If Claude usage is short, drop the Opus review on routine videos first, never the only watching reviewer.
+- Reviewers work blind: no editor notes, no other reviewer's report. The editor fixes or answers every finding before Dan sees the cut.
+- Neon runs through official `agy -p` (rule above); Astra through Codex on the ChatGPT subscription; Opus and Fable through the `ra-reviewer` agent. This replaces the three-review Fable trial. Build: `Handoffs/handoff-20261211-cross-family-review-build.md`; two-video test: `Handoffs/handoff-20261211-cross-family-review-test.md`. Memory: `cross-family-video-reviews`.
+
 ## PromptSmart Pro uploads always authorized & teleprompter talent cues (Dan, 2026-12-06)
 
 Standing rule for Antigravity, Claude and Codex. Going forward, you are always authorized to upload any needed teleprompter documents directly to Dan's PromptSmart Pro account (`https://my.promptsmart.com/scripts`) and verify the imported cards without asking first (stop and ask Dan to sign in only if the browser session is logged out; never enter passwords). In teleprompter documents, strip all editor-only, `POST:`, virtual-table, study-card, and metadata notes, keeping **only** spoken words (no blank lines between paragraphs) plus talent/gesture directions Dan needs while reading on camera (e.g., `[GESTURE TO YOUR RIGHT, CAMERA LEFT: ...]` or `[WATCH CLIP FIRST, THEN REACT]`). Full filming/editor directions stay in the Filming Script document. Memory: `promptsmart-upload-always-authorized`.
@@ -129,20 +145,21 @@ Standing rule for Claude, Codex and Antigravity. Dan (rejecting Pushup Mastercla
 
 Standing rule for Claude, Codex and Antigravity. Never send a Gmail message with double blank lines between paragraphs or blank lines separating consecutive list items, `Key: Value` detail lines, or `Thanks,` / `Dan`. Double-spaced emails look like pasted AI output. In Gmail's `div[role="textbox"]` compose editor, plain-text `\n\n` via `insertText` or `innerText` can inflate into double `<div><br></div><div><br></div>` gaps: use at most one `<div><br></div>` between paragraphs, adjacent `<div>...</div>` lines (zero blank lines) inside lists, detail blocks and sign-offs, and always inspect a screenshot of the populated Gmail compose box against the thread's incoming human emails before clicking Send. Memory: `gmail-single-line-breaks-no-double-spacing`.
 
-## Never call Gemini or Antigravity on Dan's Google subscription from Claude or Codex (Dan, 2026-11-29)
+## Antigravity `agy` may run as a subagent under Google's December 1 terms (Dan, 2026-12-11; replaces the 2026-11-29 ban)
 
-Standing rule for Claude and Codex, every project.
+Standing rule for Claude and Codex, every project. Google's revised [Antigravity Additional Terms](https://antigravity.google/terms) (clause 6, December 1, 2026) and [FAQ](https://antigravity.google/docs/faq/) explicitly permit running the unmodified Antigravity CLI in headless mode (`agy -p`), including calling it as a tool or subagent from another harness. A violation now suspends Antigravity only, with one appeal; Google states it has no impact on the wider Google account. Dan lifted the November 29 ban on December 11.
 
-- **Forbidden:** from Claude Code, Codex, or any script they launch, never invoke `agy` (including `agy -p`), the `gemini` CLI, or any Antigravity/Gemini consumer OAuth token, proxy or wrapper. This includes indirect calls through other tools, agents, or machines. The former `gemini.sh` wrapper has been retired. The client video delivery check runs on Codex.
-- **Never auto-launch an Antigravity session for Dan.** If a task belongs in Antigravity, write the handoff and let Dan start it himself inside the official Antigravity app.
-- **Use Codex instead, no paid API (Dan, 2026-11-29):** work that would have gone to Gemini from Claude, Codex or their scripts, including quality review, runs on Codex on the ChatGPT subscription. Do not swap in a paid Gemini API or Vertex. Dan running Antigravity natively himself and Google Flow in Chrome are unchanged.
-- This overrides every older rule, skill, memory, receipt or handoff that says to run `agy` or `gemini.sh`, or to send a Gemini quality review.
+- **Allowed:** Claude Code, Codex and scripts they launch may run the official, unmodified `agy -p "<task>"` on Dan's main Google account, one complete task per call (for example a full video review or a contest entry). Gemini 4 Neon reviews, Neon contest entries and other Gemini work can now run automatically instead of being pasted by Dan.
+- **Still forbidden:** the separate `gemini` CLI and the retired `gemini.sh`; reading, copying or reusing Antigravity or Gemini OAuth tokens in any other software; patched or modified `agy`, proxies, or wrappers that turn it into a raw model endpoint for another agent's loop; tight loops of many tiny calls; a second, shared or rotated Google account for automation (Google treats concurrent accounts on one Mac like pooling); paid Gemini API or Vertex.
+- **Modest volume:** one `agy` job at a time per Mac unless a task truly needs two. No fan-out of many parallel calls.
+- **Stop on any warning:** if Antigravity shows a warning, suspension notice, verification prompt or unusual-activity message, stop every `agy` call on both Macs and tell Dan. One appeal per account; a second violation is permanent loss of Antigravity.
+- Handoffs into the interactive Antigravity app still follow "Never start a handoff yourself": write it, Dan starts it. Google Flow in Chrome keeps its pacing rules below.
 
-Why: Clause 6 of Google's Antigravity Additional Terms bans reaching Antigravity or Gemini CLI through third-party software, wrappers, proxies or outside coding agents. Breaking it has disabled access (permanent on a second offense) and puts Dan's whole Google account (Gmail, Drive, YouTube, Google Ads) at risk. Memory: `no-google-subscription-from-third-party-apps`.
+Why: the November 29 ban rested on the old clause 6; Google rewrote it on December 1 after the ban backlash. Memory: `no-google-subscription-from-third-party-apps`.
 
 ## Google Flow in Chrome: light, human-like pacing until moved to a separate Google account (Dan, 2026-11-29)
 
-Standing rule for Claude and Codex. **Driving Google Flow (`flow.google.com`) in Dan's already signed-in Chrome is allowed**, for video clips and images, under the limits below. Google subscription first still applies. The ban above on `agy`, the `gemini` CLI, `gemini.sh` and any Google OAuth token, proxy or wrapper is unchanged.
+Standing rule for Claude and Codex. **Driving Google Flow (`flow.google.com`) in Dan's already signed-in Chrome is allowed**, for video clips and images, under the limits below. Google subscription first still applies. The `agy` rule above (official CLI only, no `gemini` CLI, tokens or proxies) applies.
 
 - **One agent, one Flow tab at a time**, across Claude and Codex together. No parallel `flow-veo` agents or concurrent Flow browser sessions. If another is running, wait.
 - **Human-like pacing:** pause about 8 to 20 seconds, varied (never a fixed or zero delay), between clip or image submissions and between downloads. No rapid-fire submits or bulk download bursts.
@@ -291,7 +308,7 @@ I am a non-technical user. Explain all tasks in simple terms that a non-technica
 ## Claude model routing and established specialties (Dan, 2026-10-02, updated 2026-11-17)
 
 - Opus 5.5 (high effort, never max) is the Claude default for everything editorial: writing, scripts including ship-critical copy (VSL, /start page, ad scripts), edit plans, reviews, photo work, design-system locks, and routine first cuts (RO long-forms, DS shorts). Sonnet 5 runs mechanical checklist work. Fable 5.1 is escalation only: an edit or review Opus has failed twice, or a one-off second opinion on copy where a rewrite costs a filming day; never a category default. Codex Astra owns flagship first cuts (VSL, website video), image and thumbnail generation, and GUI-driven work; Codex Sol handles routine Codex work under the GPT-6.2 routing above. Every handoff recommends model + effort from memory `model-routing-plan`.
-- **Fable 5.2 (Dan, 2026-11-09):** high effort (extra-high only for the hardest coding problem, never max) for hard coding: multi-file app, payment, shop or video-pipeline builds and bugs Opus missed; and for reviewing risky code before it ships (security audits stay on Opus, Fable's safeguards block them). Trial: the next 3 independent video reviews (`ra-reviewer`, `frame-reviewer`) run on Fable 5.2 high (Agent `model: "fable"`); log each in memory `fable-5-2-release` with what it caught versus what Dan later flagged; keep it if it catches more. Writing, photo work and edits stay on Opus 5.5 (page and website design: Codex Astra, see "Design work: Astra first"); Fable stays the escalation when Opus fails twice. Allowance low: drop the reviewer trial first. Evidence: memory `fable-5-2-release`.
+- **Fable 5.2 (Dan, 2026-11-09):** high effort (extra-high only for the hardest coding problem, never max) for hard coding: multi-file app, payment, shop or video-pipeline builds and bugs Opus missed; and for reviewing risky code before it ships (security audits stay on Opus, Fable's safeguards block them). Superseded 2026-12-11 by "Video reviews: cross-family reviewers" (Fable reviews critical videos). Former trial: the next 3 independent video reviews (`ra-reviewer`, `frame-reviewer`) run on Fable 5.2 high (Agent `model: "fable"`); log each in memory `fable-5-2-release` with what it caught versus what Dan later flagged; keep it if it catches more. Writing, photo work and edits stay on Opus 5.5 (page and website design: Codex Astra, see "Design work: Astra first"); Fable stays the escalation when Opus fails twice. Allowance low: drop the reviewer trial first. Evidence: memory `fable-5-2-release`.
 
 ## Website design: phone first (Dan, 2026-11-04)
 

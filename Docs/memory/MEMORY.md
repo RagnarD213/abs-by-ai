@@ -2,7 +2,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 
 - [Google subscription first](veo-subscription-first.md): 12-06 Option A: included Flow credits only via slow Flow Agent batching (`veo.py flow-agent-prompt`, 3-5 clips); metered video APIs stay blocked so $40/mo GCP credits pay the live Abs By AI app bill
 ## Working with Dan
-- [Never run Gemini/Antigravity from Claude or Codex](no-google-subscription-from-third-party-apps.md): 11-29 account-ban risk: no agy, gemini CLI, gemini.sh or OAuth bridge on his subscription, no auto-launch; use Codex instead, no paid API; Dan starts Antigravity himself
+- [agy allowed as subagent](no-google-subscription-from-third-party-apps.md): 12-11 Dan lifted the 11-29 ban: official unmodified agy -p from Claude/Codex on his main account is OK under Google's Dec 1 terms; gemini CLI, tokens, proxies, second accounts, paid API stay banned
 - Agency (SRM) work: 11-02: Upwork, outreach, no-calls rule and SRM email memory live in the Social Response Marketing project (`~/Projects/Claude/Projects/Social Response Marketing`)
 - [Client ledger gates client work](client-ledger-gates-client-work.md): 11-19: every client instruction itemized in his exact words the turn it arrives; client_ledger.py gate before build, review and any send; never 'approved by client' without his quote
 - [Client message lessons](client-message-lessons.md): 11-27 greet by name, recommend with a reason, commit a day; 12-11 sound like Dan typing, no "As promised" or recycled openers, never imply earlier rounds were less careful, pick-vs-note conflicts get bullet alternatives
@@ -156,6 +156,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [All American Greens Upsell 3 contest lessons](aag-upsell-3-copy-contest-lessons.md): 12-03: Fable/V Shred 6, Neon/TestoGreens 6; styles made 11 of 12 sections clearly different; never brief a story where Dan uses the rival form instead of the product
 - [No usage pause for edits](no-usage-pause-for-edits.md): 12-10: the 90%-weekly-usage stop for edits is lifted; keep editing regardless of usage
 - [Never stall; verify agent results](never-stall-verify-agent-results.md): 12-11: "finished" agent notice is not proof, open its output; /eta resumes own stalled work; agents never end on "waiting"; no self-matching pgrep loops
+- [Cross-family video reviews](cross-family-video-reviews.md): 12-11: reviewers are the two families that didn't edit (Opus→Astra+Neon, Neon→Opus+Astra, Astra/Sol→Opus+Neon); critical adds Fable; one must watch+listen
 - [Breaking News studio for fear-based hooks](gat-breaking-news-fear-hooks.md): 12-05: Dan approved the Great Again T L23 newsroom and wants the perspective-matched video-wall graphics used again for future fear-based hooks.
 - [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert

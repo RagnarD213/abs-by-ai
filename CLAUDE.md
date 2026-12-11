@@ -1,3 +1,7 @@
+## Video reviews: cross-family reviewers (Dan, 2026-12-11)
+
+Every video is reviewed by model families other than the editor's: Opus edits get Astra + Neon, Neon edits get Opus + Astra, Astra or Sol edits get Opus + Neon. Critical videos (client, VSL, upsell, website, paid ads, or Dan's call) add Fable. At least one reviewer watches and listens (Astra or Neon). Full rule: AGENTS.md. Memory: `cross-family-video-reviews`.
+
 ## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
 
 Standing rule for Claude, Codex and Antigravity across all video formats. Always use exercise B-roll clips showing active reps throughout the selected trim window, never clips of Dan sitting, resting, or pausing in a machine unless he is specifically talking about that or there is a very strong reason. Verify trim ranges with dense frame strips before locking the cut. Full rule: `AGENTS.md` and `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `exercise-broll-active-reps-only`.
@@ -57,20 +61,21 @@ Standing rule for Claude, Codex and Antigravity. Before editing or rendering any
 
 Standing rule for Claude, Codex and Antigravity. Never send Gmail emails with double blank lines between paragraphs or blank lines inside lists, `Key: Value` blocks, or `Thanks,` / `Dan` (double spacing is an AI giveaway, often caused by `\n\n` in Gmail's `contenteditable` box). Use one blank line between paragraphs, tight single line breaks inside lists/details/sign-offs, and inspect a compose screenshot before clicking Send. Full rule: AGENTS.md. Memory: `gmail-single-line-breaks-no-double-spacing`.
 
-## Never call Gemini or Antigravity on Dan's Google subscription from Claude or Codex (Dan, 2026-11-29)
+## Antigravity `agy` may run as a subagent under Google's December 1 terms (Dan, 2026-12-11; replaces the 2026-11-29 ban)
 
-Standing rule for Claude and Codex, every project.
+Standing rule for Claude and Codex, every project. Google's revised [Antigravity Additional Terms](https://antigravity.google/terms) (clause 6, December 1, 2026) and [FAQ](https://antigravity.google/docs/faq/) explicitly permit running the unmodified Antigravity CLI in headless mode (`agy -p`), including calling it as a tool or subagent from another harness. A violation now suspends Antigravity only, with one appeal; Google states it has no impact on the wider Google account. Dan lifted the November 29 ban on December 11.
 
-- **Forbidden:** from Claude Code, Codex, or any script they launch, never invoke `agy` (including `agy -p`), the `gemini` CLI, or any Antigravity/Gemini consumer OAuth token, proxy or wrapper. This includes indirect calls through other tools, agents, or machines. The former `gemini.sh` wrapper has been retired. The client video delivery check runs on Codex.
-- **Never auto-launch an Antigravity session for Dan.** If a task belongs in Antigravity, write the handoff and let Dan start it himself inside the official Antigravity app.
-- **Use Codex instead, no paid API (Dan, 2026-11-29):** work that would have gone to Gemini from Claude, Codex or their scripts, including quality review, runs on Codex on the ChatGPT subscription. Do not swap in a paid Gemini API or Vertex. Dan running Antigravity natively himself and Google Flow in Chrome are unchanged.
-- This overrides every older rule, skill, memory, receipt or handoff that says to run `agy` or `gemini.sh`, or to send a Gemini quality review.
+- **Allowed:** Claude Code, Codex and scripts they launch may run the official, unmodified `agy -p "<task>"` on Dan's main Google account, one complete task per call (for example a full video review or a contest entry). Gemini 4 Neon reviews, Neon contest entries and other Gemini work can now run automatically instead of being pasted by Dan.
+- **Still forbidden:** the separate `gemini` CLI and the retired `gemini.sh`; reading, copying or reusing Antigravity or Gemini OAuth tokens in any other software; patched or modified `agy`, proxies, or wrappers that turn it into a raw model endpoint for another agent's loop; tight loops of many tiny calls; a second, shared or rotated Google account for automation (Google treats concurrent accounts on one Mac like pooling); paid Gemini API or Vertex.
+- **Modest volume:** one `agy` job at a time per Mac unless a task truly needs two. No fan-out of many parallel calls.
+- **Stop on any warning:** if Antigravity shows a warning, suspension notice, verification prompt or unusual-activity message, stop every `agy` call on both Macs and tell Dan. One appeal per account; a second violation is permanent loss of Antigravity.
+- Handoffs into the interactive Antigravity app still follow "Never start a handoff yourself": write it, Dan starts it. Google Flow in Chrome keeps its pacing rules below.
 
-Why: Clause 6 of Google's Antigravity Additional Terms bans reaching Antigravity or Gemini CLI through third-party software, wrappers, proxies or outside coding agents. Breaking it has disabled access (permanent on a second offense) and puts Dan's whole Google account (Gmail, Drive, YouTube, Google Ads) at risk. Memory: `no-google-subscription-from-third-party-apps`.
+Why: the November 29 ban rested on the old clause 6; Google rewrote it on December 1 after the ban backlash. Memory: `no-google-subscription-from-third-party-apps`.
 
 ## Google Flow in Chrome: light, human-like pacing until moved to a separate Google account (Dan, 2026-11-29)
 
-Standing rule for Claude and Codex. **Driving Google Flow (`flow.google.com`) in Dan's already signed-in Chrome is allowed**, for video clips and images, under the limits below. Google subscription first still applies. The ban above on `agy`, the `gemini` CLI, `gemini.sh` and any Google OAuth token, proxy or wrapper is unchanged.
+Standing rule for Claude and Codex. **Driving Google Flow (`flow.google.com`) in Dan's already signed-in Chrome is allowed**, for video clips and images, under the limits below. Google subscription first still applies. The `agy` rule above (official CLI only, no `gemini` CLI, tokens or proxies) applies.
 
 - **One agent, one Flow tab at a time**, across Claude and Codex together. No parallel `flow-veo` agents or concurrent Flow browser sessions. If another is running, wait.
 - **Human-like pacing:** pause about 8 to 20 seconds, varied (never a fixed or zero delay), between clip or image submissions and between downloads. No rapid-fire submits or bulk download bursts.
@@ -135,9 +140,9 @@ Applies to both Claude and Codex, including exercise demos, editing, marketing a
 - Fallback stays within existing task/session spending limits. State the estimate, track actual spend and explain the fallback; ask only if the applicable authorization or cap does not cover it. No subscription upgrades or credit purchases are implied.
 - This supersedes older Codex-only image routing, paid-1080p-first exercise recipes and rush-only API routing in skills, memory and unexecuted handoffs. Preserve required quality gates, source-blind reviews, real-photo pixels and existing approved assets. It does not change the live app's generation for visitors or narration/audio providers.
 
-## Video setup handoffs go to Gemini in Antigravity (Dan, 2026-11-29)
+## Video setup handoffs go to Codex (Dan, 2026-12-10)
 
-Claude and Codex write one setup handoff and ready-to-paste starter prompt for Gemini in the official Antigravity app for every finalized video. This covers organic long-form, Shorts/Reels, paid ads, websites, VSLs and checkout upsells. Dan starts the app session himself. Follow the setup ownership, device access and blind thumbnail rules in [AGENTS.md](AGENTS.md). This supersedes the November 7 Codex setup-owner rule. Preserve existing approvals and active setup work.
+All AIs, including Claude, Codex and Gemini in Antigravity, address every new video setup handoff to Codex. This covers paid ads, organic long-form videos, Shorts/Reels, website videos, VSLs and checkout upsells. Give Dan the verified handoff path and a ready-to-paste Codex starter. Dan starts the setup chat himself. Reuse existing assets, approvals and cover picks, and follow the publishing rules for the video’s category. For setups requiring eight blind thumbnail choices, Codex makes five designs and uses Google Flow in signed-in Chrome for the three Google designs under the existing Flow rules. Codex uses approved marketing wording verbatim and flags missing wording for Dan while continuing technical setup.
 
 
 ## Meeting hours (Dan, 2026-11-06)
