@@ -5,13 +5,15 @@ built 2026-11-14, receipt `Docs/TWO_MAC_EDIT_ROUTING_RECEIPT_20261114.md`):
 
 | | M6 (Dan's Mac) `m6`, 10.66.0.1 | M2 Pro (edit machine) `m2`, 10.66.0.2 |
 |---|---|---|
-| Edit slots | 2 | 3 |
+| Temporary edit slots (2026-12-11) | 1 | 2 |
 | Cores for edits while Dan is at the Mac | 6 of 12 | 8 of 10 |
 | Cores when Dan is away 30+ min, or 10 PM to 7 AM | 10 (all but 2) | 8 |
 | Goes here first | Shorts (SFC, SFL), ad cutdowns, later-round revisions | long-form R1, full chroma key, exercise-demo batches |
 | Footage | copied from the M2 with `editroute.py fetch` (local job folder) | stage under the assigned work folder |
 | New work folders | SSK SSD, then internal | Extreme, then internal |
 | Review pages | served here | served here AND on the M6, same link (automatic) |
+
+Dan temporarily reduced the previous 2 + 3 limits on December 11. Keep existing edits running and let each Mac drain before admitting more. No automatic end date. This changes whole edits only.
 
 All the numbers are in `hosts.json`. Change one there and `editcap.py` (slots), `renderq.py` (cores, work-folder
 order) and `editroute.py` follow on the next call. The M2 has its own checkout: copy a changed `hosts.json` to it too

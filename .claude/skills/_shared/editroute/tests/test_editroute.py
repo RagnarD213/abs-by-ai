@@ -52,15 +52,15 @@ def pick(statuses, job="DS-200", kind="OTHER", rnd=1, chroma=False, named=None, 
 
 class Config(unittest.TestCase):
     def test_numbers_dan_gets(self):
-        self.assertEqual(CFG["hosts"]["m6"]["slots"], 2)
-        self.assertEqual(CFG["hosts"]["m2"]["slots"], 3)
-        self.assertEqual(CFG["hosts"]["m6"]["slots"] + CFG["hosts"]["m2"]["slots"], 5, "total stays 5")
+        self.assertEqual(CFG["hosts"]["m6"]["slots"], 1)
+        self.assertEqual(CFG["hosts"]["m2"]["slots"], 2)
+        self.assertEqual(CFG["hosts"]["m6"]["slots"] + CFG["hosts"]["m2"]["slots"], 3, "temporary whole-edit cap")
         self.assertEqual(CFG["hosts"]["m2"]["cores_present"], 8)
         self.assertEqual(CFG["hosts"]["m2"]["cores_away"], 8)
         self.assertEqual(CFG["hosts"]["m6"]["cores_away"], 12 - 2, "M6 away/night: all but 2 of its 12 cores")
 
     def test_host_lookup_and_slots(self):
-        for h, n in (("m6", 2), ("m2", 3)):
+        for h, n in (("m6", 1), ("m2", 2)):
             os.environ["EDITROUTE_HOST"] = h
             try:
                 self.assertEqual(hostcfg.this_host(), h)
@@ -107,7 +107,7 @@ class Config(unittest.TestCase):
     def test_editcap_and_renderq_read_the_host(self):
         code = ("import sys; sys.path[:0] = [%r, %r]; import editcap, renderq; print(editcap.CAP, renderq.core_budget())"
                 % (str(SHARED / "editcap"), str(SHARED / "renderq")))
-        for h, hour, idle, want in (("m6", "14", "0", "2 6"), ("m6", "23", "0", "2 6"), ("m2", "14", "0", "3 8")):
+        for h, hour, idle, want in (("m6", "14", "0", "1 6"), ("m6", "23", "0", "1 6"), ("m2", "14", "0", "2 8")):
             env = dict(os.environ, EDITROUTE_HOST=h, EDITROUTE_HOUR=hour, EDITROUTE_IDLE_S=idle, EDITCAP_MAX="",
                        GATE_BUDGET="")
             env.pop("EDITCAP_MAX")
@@ -180,16 +180,16 @@ class Rules(unittest.TestCase):
         self.assertEqual(pick(pressure, kind="SFC")[0], "m2")
         self.assertEqual(pick(both(m2=st("m2", load5=40, ncpu=10)), kind="LFC")[0], "m2", "no load guard on the M2")
 
-    def test_rule6_order_from_idle_is_m6_m2_m2_m6_m2_then_wait(self):
+    def test_rule6_order_from_idle_is_m6_m2_m2_then_wait(self):
         m6, m2, got = [], [], []
-        for i in range(6):
+        for i in range(4):
             h, _ = pick(both(st("m6", in_use=m6), st("m2", in_use=m2)), job="J-{}".format(i), kind="OTHER")
             got.append(h)
             {"m6": m6, "m2": m2}.get(h, []).append("J-{}".format(i))
-        self.assertEqual(got, ["m6", "m2", "m2", "m6", "m2", "wait"])
+        self.assertEqual(got, ["m6", "m2", "m2", "wait"])
 
-    def test_rule6_fourth_edit_skips_a_loaded_m6(self):
-        h, _ = pick(both(st("m6", in_use=["A"], load5=20), st("m2", in_use=["B", "C"])), kind="OTHER")
+    def test_rule6_second_edit_skips_a_loaded_m6(self):
+        h, _ = pick(both(st("m6", load5=20), st("m2", in_use=["B"])), kind="OTHER")
         self.assertEqual(h, "m2")
 
     def test_rule7_both_full_waits(self):
@@ -198,13 +198,13 @@ class Rules(unittest.TestCase):
         self.assertIn("rule 7", why[-1])
 
     def test_waiters_on_a_mac_count_as_used(self):
-        s = both(st("m6", in_use=["A"], waiting=["B"]))
+        s = both(st("m6", waiting=["B"]))
         self.assertEqual(pick(s, kind="SFC")[0], "m2")
 
     def test_routed_but_not_started_reserves_a_slot(self):
-        self.assertEqual(pick(both(), kind="SFC", reserved={"m6": ["DS-1", "DS-2"]})[0], "m2")
-        s = both(st("m6", in_use=["DS-1"]))                    # DS-1 started: counted once, not twice
-        self.assertEqual(pick(s, kind="SFC", reserved={"m6": ["DS-1"]})[0], "m6")
+        self.assertEqual(pick(both(), kind="SFC", reserved={"m6": ["DS-1"]})[0], "m2")
+        s = both(m2=st("m2", in_use=["DS-1"]))                    # DS-1 started: counted once, not twice
+        self.assertEqual(pick(s, kind="LFC", reserved={"m2": ["DS-1"]})[0], "m2")
 
     def test_unreachable_m2_counts_as_full_and_is_reported(self):
         s = both(m2=st("m2", reachable=False))
@@ -262,7 +262,7 @@ class CombinedLine(unittest.TestCase):
         line = json.loads((Path(self.d) / "waiting.json").read_text())
         self.assertEqual(sorted(line), ["DS-301", "DS-302"])
         # one slot frees on the M2: the older waiter gets it, the newer keeps waiting
-        er.gather = lambda job=None, c=None: both(st("m6", in_use=["A", "B"]), st("m2", in_use=["C", "D"]))
+        er.gather = lambda job=None, c=None: both(st("m6", in_use=["A"]), st("m2", in_use=["C"]))
         line["DS-301"]["seen"] = line["DS-302"]["seen"] = time.time()
         (Path(self.d) / "waiting.json").write_text(json.dumps(line))
         self.assertEqual(er.cmd_wait("DS-302", max_hours=0.0, poll=0.01), er.EXIT_TIMEOUT)
@@ -280,7 +280,7 @@ class CombinedLine(unittest.TestCase):
         line = json.loads(p.read_text())
         line["DS-311"]["seen"] = time.time() - 3600              # its wait loop died an hour ago
         p.write_text(json.dumps(line))
-        er.gather = lambda job=None, c=None: both(st("m6", in_use=["A"]), st("m2", in_use=["C", "D", "E"]))
+        er.gather = lambda job=None, c=None: both(st("m6"), st("m2", in_use=["C", "D"]))
         self.assertEqual(er.cmd_wait("DS-312", max_hours=0.0, poll=0.01), er.EXIT_GO)
 
     def test_repeat_pick_sticks_to_the_first_decision(self):
@@ -304,7 +304,7 @@ class StatusTable(unittest.TestCase):
         self.assertIn("M2 Pro (edit machine)", txt)
         self.assertIn("WV-03", txt)
         self.assertIn("NO:", txt)
-        self.assertIn("Next a dedicated Short would go to: m6", txt)
+        self.assertIn("Next a dedicated Short would go to: wait", txt)
 
 
 class OvernightQueue(unittest.TestCase):
