@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Coordination-board limits. No dependencies; --hook reads Claude's JSON on stdin."""
 import datetime
+import hashlib
 import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parent.parent
 TITLE = re.compile(r"^(?:(?:[-+*]|\d+[.)])\s+)?(?:⚠\ufe0f?\s*)*\*\*(.+?)\*\*")
@@ -62,31 +64,73 @@ def check(path, release=False):
     return errors, count
 
 
+TARGETS = (ROOT / 'AI_COORDINATION.md', ROOT / 'Docs/RELEASE_LEDGER.md')
+
+
+def targets(payload):
+    tool = payload.get('tool_name')
+    args = payload.get('tool_input') or {}
+    if tool in ('Edit', 'Write', 'MultiEdit'):
+        name = args.get('file_path')
+        if name:
+            path = (Path(payload.get('cwd') or ROOT) / name).resolve()
+            if path in TARGETS:
+                return [path]
+    if tool == 'Bash':
+        cmd = args.get('command', '').strip()
+        # A concurrent writer must not turn a simple read into a board edit.
+        if (re.match(r'^(cat|head|tail|wc|less|grep|rg|git (diff|show|status))\s', cmd)
+                and not re.search(r'[>;&|\n`$]', cmd)):
+            return []
+        return [p for p in TARGETS if p.name in cmd]
+    return []
+
+
+def digest(path):
+    try:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    except FileNotFoundError:
+        return None
+
+
+def changed(payload, before):
+    paths = targets(payload)
+    if not paths:
+        return []
+    call = payload.get('tool_use_id')
+    if not call:
+        # Older direct edit hooks already identify the write. A shell command
+        # mentioning a filename alone is never evidence of a change.
+        return paths if not before and payload.get('tool_name') != 'Bash' else []
+    key = json.dumps([str(ROOT), payload.get('session_id'), call]).encode()
+    store = Path(tempfile.gettempdir()) / 'absbyai-board-hooks'
+    store.mkdir(mode=0o700, exist_ok=True)
+    snapshot = store / hashlib.sha256(key).hexdigest()
+    if before:
+        snapshot.write_text(json.dumps({p.name: digest(p) for p in paths}))
+        return []
+    try:
+        old = json.loads(snapshot.read_text())
+    except FileNotFoundError:
+        return []
+    snapshot.unlink(missing_ok=True)
+    return [p for p in paths if p.name in old and old[p.name] != digest(p)]
+
+
 def main():
-    hook = sys.argv[1:] == ['--hook']
-    path = ROOT / 'AI_COORDINATION.md'
-    if hook:
-        # Fail only the session that edited the board, so other sessions are not
-        # blocked by an over-budget board they never touched.
+    if sys.argv[1:] in (['--before'], ['--hook']):
         payload = json.load(sys.stdin)
-        tool = payload.get('tool_name', '')
-        tool_input = payload.get('tool_input', {}) or {}
-        if tool in ('Edit', 'Write', 'MultiEdit'):
-            edited = Path(tool_input.get('file_path', ''))
-            if not edited.is_absolute():
-                edited = Path(payload.get('cwd', str(ROOT))) / edited
-            if edited.resolve() == ROOT / 'Docs/RELEASE_LEDGER.md':
-                path = edited.resolve()
-            if edited.resolve() != path:
-                return 0
-        elif tool == 'Bash':
-            if not any(name in str(tool_input.get('command', '')) for name in ('AI_COORDINATION.md', 'RELEASE_LEDGER.md')):
-                return 0
-            if 'AI_COORDINATION.md' not in tool_input.get('command', ''):
-                path = ROOT / 'Docs/RELEASE_LEDGER.md'
-        else:
-            return 0
-    elif len(sys.argv) == 2:
+        bad = False
+        for path in changed(payload, sys.argv[1] == '--before'):
+            errors, _ = check(path, path == TARGETS[1])
+            if errors:
+                print(f'{path.name} check FAILED:\n' + '\n'.join(errors), file=sys.stderr)
+                print('Fix your own entry only. Recheck with scripts/board-check.sh '
+                      + str(path.relative_to(ROOT)), file=sys.stderr)
+                bad = True
+        return 2 if bad else 0
+    path = TARGETS[0]
+    if len(sys.argv) == 2:
         path = Path(sys.argv[1])
     elif len(sys.argv) != 1:
         print(__doc__, file=sys.stderr)
@@ -95,16 +139,11 @@ def main():
     errors, words = check(path, release)
     if errors:
         print('Board check FAILED:\n' + '\n'.join(errors), file=sys.stderr)
-        if hook:
-            print('You edited the board. Trim YOUR OWN entry only (never another session\'s), '
-                  'then rerun scripts/board-check.sh.', file=sys.stderr)
-        else:
-            print('Compress or archive finished work, fix dates, then rerun scripts/board-check.sh.', file=sys.stderr)
-        return 2 if hook else 1  # PostToolUse exit 2 feeds stderr back to Claude.
-    if not hook:
-        if release:
-            print('Release ledger PASS: dated entries all <=80 words.')
-            return 0
+        print('Compress or archive finished work, fix dates, then rerun scripts/board-check.sh.', file=sys.stderr)
+        return 1
+    if release:
+        print('Release ledger PASS: dated entries all <=80 words.')
+    else:
         print(f'Board check PASS: {words}/1,200 words; dated entries all <=80 words.')
     return 0
 

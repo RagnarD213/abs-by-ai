@@ -18,6 +18,16 @@
     "enabled": true,
     "PreToolUse": [
       {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/safety_adapter.py board_before",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "matcher": "run_command",
         "hooks": [
           {
@@ -45,7 +55,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "write_file|edit_file",
+        "matcher": "write_file|edit_file|run_command",
         "hooks": [
           {
             "type": "command",

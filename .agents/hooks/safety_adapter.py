@@ -110,24 +110,25 @@ def handle_blotato_ad_guard(tc: dict) -> int:
     return pre_deny(err) if rc == 2 else pre_allow()
 
 
-def handle_board_check(tc: dict) -> int:
-    path = (tc.get("args") or {}).get("Path", "")
-    if path.endswith(("AI_COORDINATION.md", "Docs/RELEASE_LEDGER.md")):
-        script = ROOT / "scripts/board-check.sh"
-        target = "Docs/RELEASE_LEDGER.md" if path.endswith("RELEASE_LEDGER.md") else "AI_COORDINATION.md"
-        if script.is_file():
-            proc = subprocess.run(
-                [str(script), str(ROOT / target)],
-                text=True,
-                capture_output=True,
-                cwd=str(ROOT),
-                timeout=10,
-            )
-            if proc.returncode != 0:
-                msg = (proc.stderr or proc.stdout).strip()
-                if msg:
-                    sys.stderr.write(msg + "\n")
+def handle_board_check(event: dict, before: bool) -> int:
+    tc = event.get("toolCall") or {}
+    args = tc.get("args") or {}
+    tool = {"edit_file": "Edit", "write_file": "Write", "run_command": "Bash"}.get(tc.get("name"))
+    payload = {
+        "tool_name": tool, "tool_use_id": tc.get("id"),
+        "session_id": event.get("conversationId"), "cwd": event.get("cwd") or str(ROOT),
+        "tool_input": {"file_path": args.get("Path"), "command": args.get("CommandLine", "")},
+    }
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/board-check.py"), "--before" if before else "--hook"],
+        input=json.dumps(payload), text=True, capture_output=True, cwd=str(ROOT), timeout=8,
+    )
+    if before:
+        return pre_allow()
     sys.stdout.write("{}")
+    if proc.returncode == 2:
+        sys.stderr.write(proc.stderr)
+        return 2
     return 0
 
 
@@ -166,14 +167,14 @@ def main() -> int:
             return handle_voice_hard_rules(tc)
         if mode == "blotato_ad_guard":
             return handle_blotato_ad_guard(tc)
-        if mode == "board_check":
-            return handle_board_check(tc)
+        if mode in ("board_before", "board_check"):
+            return handle_board_check(event, mode == "board_before")
         if mode == "git_drift_check":
             return handle_git_drift_check(tc)
     except Exception:
         pass
 
-    if mode in ("no_http_server", "voice_hard_rules", "blotato_ad_guard"):
+    if mode in ("board_before", "no_http_server", "voice_hard_rules", "blotato_ad_guard"):
         return pre_allow()
     sys.stdout.write("{}")
     return 0

@@ -118,6 +118,16 @@
     ],
     "PreToolUse": [
       {
+        "matcher": "Edit|Write|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/board-check.sh --before",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "matcher": "mcp__.*blotato_(create_post|update_schedule|create_automation|update_automation|update_automation_trigger)",
         "hooks": [
           {
