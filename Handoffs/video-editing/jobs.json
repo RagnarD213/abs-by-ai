@@ -4880,12 +4880,12 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-86.json, then execute Handoffs/video-editing/DS-86-how-to-do-lat-pulldowns.md for \"How To Do Lat Pulldowns\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
    "state": "draft_review",
-   "note": "Round 1 first review ready. The 1080p opening and narrated exercise and sets previews passed their checks. Full render awaits look, voice and framing choices.",
+   "note": "Full 58-second Round 2 cut awaits Dan’s review. Gym colour matched across all six shots. The automated check flagged the approved fixed framing, the retained filmed repeat, and the caption detector’s scan area. The caption picture and timing check passed.",
    "unattended": false,
    "intakeKey": "SHOOT-20261023-11",
    "order": 188,
-   "updated": "2026-12-10",
-   "rev": 5,
+   "updated": "2026-12-11",
+   "rev": 8,
    "syncedRev": 2,
    "by": "Codex",
    "hold": "",
@@ -4893,9 +4893,9 @@
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/DS-86-how-to-do-lat-pulldowns.md` for DS-86 \"How To Do Lat Pulldowns\". Use `.claude/skills/longform-edit/SKILL.md` for take selection, audio and colour, and `.claude/skills/shorts/SKILL.md` for vertical finishing as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire DS-86`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set DS-86 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
    "editor": "Codex",
    "needs": "",
-   "review_ready_at": 1796931094.324476,
-   "review_question": "Approve Deep and Vivid, Natural Warmth and Original Portrait, or specify changes.",
-   "review_url": "http://127.0.0.1:9812/"
+   "review_ready_at": 1797031049.041363,
+   "review_question": "Review the gym colour, especially 0:08–0:32.",
+   "review_url": "http://127.0.0.1:9828/"
   },
   {
    "id": "DS-87",
