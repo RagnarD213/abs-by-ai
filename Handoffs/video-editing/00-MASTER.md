@@ -298,7 +298,7 @@ Dan approved the RO-39 R2 visual pass and Round 2 thumbnail X1 on December 2, 20
 | [RA-22](RA-22-great-again-t-l07-your-low-fat-diet-is-lowering-your-testost.md) | Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone | C1911 | FINALIZED | M |
 | [RA-23](RA-23-great-again-t-l17-fix-this-hormone-that-helps-you-attract-wo.md) | Great Again T L17: Fix This Hormone (That Helps You Attract Women) | C1911 | FINALIZED · [Unlisted HD](https://youtu.be/FKqp3dn4ZnU) · Paid draft held · [Setup](../../Docs/RA23_GAT_L17_AD_SETUP_RECEIPT_20261210.md) | M |
 | [RA-24](RA-24-great-again-t-l20-men-over-40-fight-aging-and-lose-your-bell.md) | Great Again T L20: Men Over 40: Fight Aging And Lose Your Belly Fat | C1911 | FINALIZED · Dan approved December 4. [Master](https://drive.google.com/file/d/124KAA5wdkTRwQpzkt4SLpGxBU-NStFhN/view) · [Sol setup](../handoff-20261204-ra24-gat-l20-ad-setup.md) · [Unlisted](https://youtu.be/_pd1V3eEwc8) · Paid draft held | M |
-| [RA-25](RA-25-great-again-t-l22-the-scene-the-rewind-the-explanation.md) | Great Again T L22: The Scene, The Rewind, The Explanation | C1911 + C1912 | R16 quiz revision queued. [R15 approved lip-sync](http://127.0.0.1:10551/#excuse) | M |
+| [RA-25](RA-25-great-again-t-l22-the-scene-the-rewind-the-explanation.md) | Great Again T L22: The Scene, The Rewind, The Explanation | C1911 + C1912 | DRAFT: [R16 iPhone quiz excerpt](http://127.0.0.1:10552/) ready for Dan | M |
 | [RA-26](RA-26-great-again-t-l23-the-frog-study.md) | Great Again T L23: The Frog Study | C1912 | FINALIZED · [Unlisted HD](https://youtu.be/YbgfXjzXO1s) · Paid draft held · [Setup](../../Docs/RA26_GAT_L23_AD_SETUP_RECEIPT_20261205.md) | M |
 | [RA-27](RA-27-great-again-t-l30-3-roots-men-have-used-for-centuries.md) | Great Again T L30: 3 Roots Men Have Used For Centuries | C1913 | FINALIZED: Round 4 · [Codex ad setup](../handoff-20261211-ra27-gat-l30-ad-setup.md) | M |
 | [RA-28](RA-28-great-again-t-s01-stop-eating-egg-whites.md) | Great Again T S01: Stop Eating Egg Whites | C1906 | FINALIZED | S |
@@ -331,15 +331,15 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | DRAFT: asset choices waiting for Dan | M |
 | [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | DRAFT: asset choices waiting for Dan | M |
 | [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | DRAFT: asset choices waiting for Dan | M |
-| [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | READY | M |
-| [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | READY | M |
+| [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | IN PROGRESS | M |
+| [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | BLOCKED | M |
 | [RA-38](RA-38-all-american-greens-l03-are-vegans-and-vegetarians-healthy.md) | All American Greens L03: Are Vegans And Vegetarians Healthy? | C1997 | READY | M |
 | [RA-39](RA-39-all-american-greens-l04-gummy-bears-vs-greens-powder.md) | All American Greens L04: Gummy Bears vs. Greens Powder | C1997 | READY | M |
 | [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | READY | M |
 | [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | READY | M |
 | [RA-42](RA-42-all-american-greens-l07-why-90-of-americans-must-detox.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | READY | M |
 | [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | READY | S |
-| [RA-44](RA-44-all-american-greens-s02-are-vegans-healthier.md) | All American Greens S02: Are Vegans Healthier? | C1994 | READY | S |
+| [RA-44](RA-44-all-american-greens-s02-are-vegans-healthier.md) | All American Greens S02: Are Vegans Healthier? | C1994 | IN PROGRESS | S |
 | [RA-45](RA-45-all-american-greens-s03-can-this-green-powder-fight-hunger.md) | All American Greens S03: Can This Green Powder Fight Hunger? | C1994 | READY | S |
 | [RA-46](RA-46-all-american-greens-s04-take-the-detox-quiz.md) | All American Greens S04: Take The Detox Quiz | C1994 | READY | S |
 | [RA-47](RA-47-all-american-greens-s05-top-3-superfoods.md) | All American Greens S05: Top 3 Superfoods | C1995 | READY | S |

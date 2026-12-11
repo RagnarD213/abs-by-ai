@@ -33,6 +33,12 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**RA-37:BLOCKED:2026-12-11:Codex:M6.** Both Macs full; queue registration blocked by M2 installed-release audio-reference verification failure. No render or queued worker. Next: Codex repairs queue then resumes. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
+
+**RA-36:IN-PROGRESS:2026-12-11:Claude:M2.** AAG L01 R1 first review in prep.
+
+**RA-44:WAITING-SLOT:2026-12-11:Claude:M6.** AAG S02 Are Vegans Healthier? Prep done (take map, plan), 1st in edit line. `/Volumes/SSK SSD/_edit_work/RA-44/r1/plan/PLAN_R1.md`.
+
 **[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
 
 [**DS-85:REVIEW:2026-12-10:Codex:M2.**](http://127.0.0.1:11085/)
@@ -74,7 +80,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:WAITING:2026-12-10:Codex:M2.** Dan approved the [R15 1:03 lip-sync](http://127.0.0.1:10551/#excuse). R16 is first in line on the M2 to put the 0:58 quiz beside Dan in an iPhone frame. The 2:24 motion and 4.34-second walk-in are approved.
+**RA-25:REVIEW:2026-12-11:Codex:M2.** [R16 iPhone quiz excerpt](http://127.0.0.1:10552/) is rendered and verified for Dan. The 1:03 lip-sync, 2:24 motion and 4.34-second walk-in are approved. Full render awaits the outstanding opening review.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
