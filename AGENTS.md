@@ -22,7 +22,7 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 
 ## Before acting
 
-- Paid Gemini reviews superseded 2026-11-29. December 11 permits only the subscription CLI. Victory stays paused. Report in chat.
+- Google AI subscription (Gemini, Flow): any method from Claude or Codex since 2026-12-11; paid Gemini API and Vertex stay off. Victory stays paused. Report in chat.
 
 **video-editing.md**
 - Every video is CONTENT or an AD. Decide which before editing. State it on the first line of tasks and handoffs. Long-form content gets Shorts cut from it and nothing else. An ad gets its vertical, square and 1-minute versions. Wrong kind? Stop before spending anything and tell Dan in one line. Only his own words naming that video and that format override this.
@@ -39,8 +39,8 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - Every video finalization includes a complete setup handoff for Codex in the same reply. Give a ready-to-paste Codex starter with the verified M6 handoff path, model/effort and “start now”. Dan starts the setup chat himself.
 
 **ai-generation.md**
-- Google AI subscription first for video and images. Keep required Codex subscription comparisons and blind picks. Video uses included Flow credits only via slow Flow Agent batching. Verify the live balance and displayed cost before submitting. Do not use a paid fallback, even for a rush.
-- One agent, one Flow tab at a time. Pause about 8 to 20 seconds, varied. Small batches. On any CAPTCHA, identity check or unusual security prompt, stop immediately and tell Dan.
+- Google AI subscription first for video and images. Keep required Codex subscription comparisons and blind picks. Video uses included Flow credits only. Verify the live balance and displayed cost before submitting. Do not use a paid fallback, even for a rush.
+- Gemini and Flow: any method, any pace (Dan, 2026-12-11). On any Google warning, CAPTCHA, identity check or unusual-activity prompt, stop immediately and tell Dan.
 - START and END together from the first step. Before pausing for review, archive all outputs in `07 AI Generation Source Archive`, including unused, rejected and unreviewed takes.
 
 **thumbnails-covers.md**
@@ -91,17 +91,19 @@ Apply this rule in every Codex chat and project, including handoffs to people, a
 
 If anything in the handoff conflicts with Dan's request, or you think an instruction is mistaken or needs changing, show Dan his exact instruction, describe the conflict, and show the complete handoff word for word as the recipient would receive it. Hold the entire handoff. Wait for Dan's explicit answer resolving the conflict and approving what to send before sending, launching, or delegating. Send only what he approved. If the handoff changes beyond his approval, show the revised text and wait again. Silence, time passing, and earlier general authorization do not resolve a conflict.
 
-## Antigravity `agy` may run as a subagent under Google's December 1 terms (Dan, 2026-12-11; replaces the 2026-11-29 ban)
+## Google AI subscription: Claude and Codex may use Gemini and Flow any way that works (Dan, 2026-12-11; replaces the `agy`-only rule and the 2026-11-29 Flow pacing rule)
 
-Standing rule for Claude and Codex, every project. Google's revised [Antigravity Additional Terms](https://antigravity.google/terms) (clause 6, December 1, 2026) and [FAQ](https://antigravity.google/docs/faq/) explicitly permit running the unmodified Antigravity CLI in headless mode (`agy -p`), including calling it as a tool or subagent from another harness. A violation now suspends Antigravity only, with one appeal; Google states it has no impact on the wider Google account. Dan lifted the November 29 ban on December 11.
+Standing rule for Claude, Codex and every project. Dan: *"We found out that it is okay to use other harnesses to call my Gemini subscription... We can now call Flow or Gemini, generally, any way that we want through this harness."*
 
-- **Allowed:** Claude Code, Codex and scripts they launch may run the official, unmodified `agy -p "<task>"` on Dan's main Google account, one complete task per call (for example a full video review or a contest entry). Gemini 4 Neon reviews, Neon contest entries and other Gemini work can now run automatically instead of being pasted by Dan.
-- **Still forbidden:** the separate `gemini` CLI and the retired `gemini.sh`; reading, copying or reusing Antigravity or Gemini OAuth tokens in any other software; patched or modified `agy`, proxies, or wrappers that turn it into a raw model endpoint for another agent's loop; tight loops of many tiny calls; a second, shared or rotated Google account for automation (Google treats concurrent accounts on one Mac like pooling); paid Gemini API or Vertex.
-- **Modest volume:** one `agy` job at a time per Mac unless a task truly needs two. No fan-out of many parallel calls.
-- **Stop on any warning:** if Antigravity shows a warning, suspension notice, verification prompt or unusual-activity message, stop every `agy` call on both Macs and tell Dan. One appeal per account; a second violation is permanent loss of Antigravity.
-- Handoffs into the interactive Antigravity app still follow "Never start a handoff yourself": write it, Dan starts it. Google Flow in Chrome keeps its pacing rules below.
+- **Allowed, any method:** Claude Code, Codex and scripts they launch may use Dan's Google AI subscription however works best. That includes `agy -p`, the `gemini` CLI, `gemini.sh`, Flow in Chrome (page scripts such as the file-input catch included), Flow Agent, batches and parallel jobs. The old limits are lifted: official-`agy`-only, one Flow tab at a time, 8 to 20 second pauses and 5 to 10 items per run. Neon reviews and other Gemini work run automatically.
+- **Still in force (spend and account safety):**
+  - Use included subscription credits only. No paid Gemini API or Vertex, no buying credits, no top-ups and no plan upgrades unless Dan says so; the spend caps apply.
+  - Never automate Google login, passwords, account settings or billing.
+  - On any Google warning, suspension notice, CAPTCHA, verification or unusual-activity prompt, stop that Google work on both Macs and tell Dan.
+- **Practical:** give each parallel Flow job its own Flow project, so frames are never mis-paired.
+- Handoffs into the interactive Antigravity app still follow "Never start a handoff yourself".
 
-Why: the November 29 ban rested on the old clause 6; Google rewrote it on December 1 after the ban backlash. Memory: `no-google-subscription-from-third-party-apps`.
+Memory: `no-google-subscription-from-third-party-apps`.
 
 ## Never start a handoff yourself (Dan, 2026-11-29)
 

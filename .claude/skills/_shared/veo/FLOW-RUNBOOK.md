@@ -7,15 +7,13 @@ often: if a step below no longer matches the screen, find the control by its lab
 You get a job folder. Everything you need is in `JOBDIR/veo/job.json`: per clip the `upload_start` / `upload_end` JPEGs,
 the `prompt`, `aspect` and `model`. Only clips with `"status": "queued"` and `"route": "flow"` are yours.
 
-## Pacing while Flow is on Dan's primary Google account (Dan, 2026-11-29): read first
+## Pacing and methods (Dan, 2026-12-11; replaces the 2026-11-29 pacing rule): read first
 
-Driving Flow in Chrome is allowed, for Claude and Codex, only like this. It applies to video and images. Temporary until Dan moves Flow to a separate, dedicated Google account.
+Claude and Codex may drive Flow any way that works: Chrome UI, page scripts (the file-input catch in section 4), Flow Agent, `agy`, the `gemini` CLI, several jobs at once. No forced pauses, tab limit or per-run cap. Full rule: AGENTS.md, "Google AI subscription".
 
-- **One agent, one Flow tab at a time**, across Claude and Codex together. Never two runners or browser sessions at once.
-- **Pause about 8 to 20 seconds, varied,** between submissions and between downloads. Never fire them back to back.
-- **5 to 10 clips or frames per run.** With more queued, do one chunk, collect it, stop and report the ids left; the next chunk starts after a real break.
-- **Never automate login, password entry, account settings or billing pages.** On any CAPTCHA, identity check or unusual security prompt, **stop immediately** and tell Dan. Do not click it, reload or retry around it.
-- Never drive Flow through `agy`, the `gemini` CLI or any OAuth token, proxy or wrapper: Chrome UI only.
+- **Give each parallel job its own Flow project,** so frames are never mis-paired.
+- **Included credits only.** Never click Upgrade, buy credits or enter billing.
+- **Never automate login, password entry, account settings or billing pages.** On any Google warning, CAPTCHA, identity check or unusual-activity prompt, **stop immediately** and tell Dan. Do not click it, reload or retry around it.
 
 ## 0. Before you start
 
@@ -56,9 +54,9 @@ To cut repetitive Chrome clicking and reduce "We noticed some unusual activity" 
    python3 .claude/skills/_shared/veo/veo.py flow-agent-prompt JOBDIR --max 5
    ```
    This writes `JOBDIR/veo/flow-agent-batch.txt` with explicit Veo 3.1 Fast locks (never Quality unless `--dan-asked`), exact aspect ratio, exact duration, x1 count, and exact START/END filenames.
-4. **Submit slowly via Flow Agent:** pause a natural 8-20 seconds after uploads finish, toggle the **Agent** pill ON (white), focus the prompt box, insert the single complete batch prompt cleanly (do not submit truncated lines), and click Send once.
+4. **Submit via Flow Agent:** after uploads finish, toggle the **Agent** pill ON (white), focus the prompt box, insert the single complete batch prompt cleanly (do not submit truncated lines), and click Send once.
 5. **Verify what Flow Agent actually queued:** watch the tiles appear in the grid. Confirm Flow Agent stayed on **Veo 3.1 - Fast** (not Quality) and paired the right START/END frames. Mark each queued clip with `veo.py mark JOBDIR <ID> submitted`. If Flow Agent asks a clarifying question instead of generating, reply once briefly ("Proceed now with Veo 3.1 Fast, x1, exact filenames listed") or fall back to Section 3B below. If Flow Agent mis-pairs frames or refuses the batch, switch to Section 3B (single-clip manual submission) for those clips.
-6. **Collect slowly (Section 6):** download finished clips one by one with varied 8-20 second pauses and run `veo.py collect` (which automatically rejects any clip that does not open on its approved START frame). Take a real break before starting the next 3-5 clip chunk. Stop immediately on any CAPTCHA, unusual-activity notice, credit shortage, or payment/upgrade prompt.
+6. **Collect (Section 6):** download finished clips and run `veo.py collect` (which automatically rejects any clip that does not open on its approved START frame). Stop immediately on any CAPTCHA, unusual-activity notice, credit shortage, or payment/upgrade prompt.
 
 ## 3B. Fallback: Single-clip manual composer setup (if Flow Agent mis-pairs or for 1 tricky clip)
 
@@ -76,7 +74,7 @@ Observed November 17, 2026 on Ultra: **Veo 3.1 Fast Frames offered 4, 6 and 8 se
 
 Flow builds its file chooser only when **Upload media** is clicked. Use the current client's documented file-chooser/upload API, arming its filechooser event before clicking. Do not inject upload hooks, mutate the DOM with evaluation, use CDP/private APIs, or bypass current tool restrictions.
 
-**Approved exception: the file-input catch (Dan, 2026-12-11, "Yes, allow it").** When Claude in Chrome cannot reach Flow's file chooser, this one page script is allowed; nothing else in the line above is relaxed. Proven on WV-08 MIX1: two full-size 1080x1920 JPEGs uploaded at native size, where the localhost image-drop method gave only about 400x713 pillarboxed copies.
+**The file-input catch (Dan, 2026-12-11, "Yes, allow it"; any method is now allowed, see Pacing and methods).** When Claude in Chrome cannot reach Flow's file chooser, use this page script. Proven on WV-08 MIX1: two full-size 1080x1920 JPEGs uploaded at native size, where the localhost image-drop method gave only about 400x713 pillarboxed copies.
 1. Before clicking anything, run in the Flow tab (`javascript_tool`): `window.__caught=[];const oc=HTMLInputElement.prototype.click;HTMLInputElement.prototype.click=function(){if(this.type==='file'){this.id='caught_file_'+__caught.length;if(!this.isConnected)document.body.appendChild(this);__caught.push(this);return}return oc.call(this)}`. This stops the native picker opening and keeps the input in the page.
 2. Open the prompt bar's **+** (Add media), then click **Upload media**.
 3. `find` "file input" gives its ref; `file_upload` with that ref and the staged JPEG paths (under 10 MB per call).
@@ -102,7 +100,7 @@ For each queued clip, in job order:
    grid with a percentage; the prompt box clears and the Start/End slots empty.
 5. Record it: `python3 veo.py mark JOBDIR A1 submitted` (this also logs the credits spent).
 
-Before the next submit, pause a natural, varied 8 to 20 seconds. You need not wait for the clip to finish. Stop at 10 submissions in one run (see Pacing above).
+You need not wait for a clip to finish before the next submit.
 Measured 2026-10-17: one Veo 3.1 Fast frames-to-video clip took about 70 s from submit to finished.
 
 ## 6. Wait, then collect each finished clip
@@ -116,8 +114,6 @@ Flow titles each finished tile itself ("Businessman smirking at desk"). Tie it t
 More options** → **Rename**, **wait about a second** for the box, select all (cmd+a), type the clip id (`A1`), Enter.
 Typing too early appends to the old title. Tiles start newest first, but the grid re-sorts after renames and reloads:
 find tiles by name, or click **Videos** in the left sidebar to hide the uploaded frames.
-
-Pause a varied 8 to 20 seconds between downloads, one at a time, never a bulk burst.
 
 Always collect the **full native original** first. In the November 17 Flow UI, the tile’s direct Download button saved native 720p immediately. Right-clicking the completed asset group opened Rename and a Download submenu with **720p Original size** and **1080p Upscaled**. Reinspect the current UI rather than assuming this layout persists. Do not click paid 4K or Upgrade options without applicable authorization. Rename first, wait for the edit box, select all and confirm the exact saved title.
 

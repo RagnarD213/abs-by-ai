@@ -6,7 +6,7 @@ Read `Docs/memory/hub-workflow.md`. Read “Never start a handoff yourself” in
 
 For session coordination, read the core before closing work. Unexecuted handoffs are listed only in the OPEN section of `Handoffs/README.md`. Re-read the board from disk and edit only your own entry.
 
-For video finalization read both setup sections in video-editing.md. Put the verified M6 file path in the starter prompt with the model, effort and start instruction. For Antigravity, the core permits only the official unmodified `agy -p` route. Read “Still forbidden” and “Stop on any warning” before acting.
+For video finalization read both setup sections in video-editing.md. Put the verified M6 file path in the starter prompt with the model, effort and start instruction. For Antigravity and Gemini, any method on the subscription is allowed since 2026-12-11; read the core rule's “Still in force” list before acting.
 
 If instructions conflict, follow “Show Dan the full handoff and wait” in the core. Wait for Dan’s explicit answer resolving the conflict and approving what to send. Repeat for any change beyond his approval.
 

@@ -26,6 +26,7 @@ Read AGENTS.md and the matching Docs/rules/ packs first. Entries not listed here
 - [Fable in Max](fable-included-in-max.md): costs allowance, not dollars
 - [Fable 5.2 release](fable-5-2-release.md): 11-09: beats Opus on coding/agents/charts, not writing/design; adopted: hard coding, code review, 3-round reviewer trial
 - [Blind Claude vs Codex idea picks](blind-claude-vs-codex-idea-picks.md): 11-12: both AIs' ideas go on ONE shuffled pick page, authors hidden, scorecard only when asked; next-shoot page + key location
+- [Google subscription, any method](no-google-subscription-from-third-party-apps.md): 12-11: Gemini/Flow any way from Claude or Codex, no pacing; credits only, stop on Google warnings
 ## More by topic (open the hub, then the entry)
 - [Workflow](hub-workflow.md): Standing process rules, many also in AGENTS.md: batch approval, downloads, handoffs, dashboard pause, task chips, planning
 - [Editing detail](hub-editing.md): Formats and per-shoot facts: green-screen standards, chroma key, shoots, audio demos, edit kit, Muhammad workout model
