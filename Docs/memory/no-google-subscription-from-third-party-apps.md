@@ -1,17 +1,16 @@
 ---
 name: no-google-subscription-from-third-party-apps
-description: "11-29 standing rule: Claude and Codex never run agy, gemini CLI, gemini.sh or Google OAuth tokens/proxies on Dan's consumer subscription; never auto-launch Antigravity; use Codex instead, no paid API"
+description: "12-11: Dan lifted the 11-29 agy ban; Claude/Codex may run the official unmodified `agy -p` as a subagent on his main account under Google's Dec 1 terms; gemini CLI, OAuth tokens, proxies, second accounts and paid Gemini API stay banned"
 metadata:
   type: feedback
 ---
 
-Never call Gemini or Antigravity on Dan's Google subscription from Claude or Codex (Dan, 2026-11-29).
+Dan, 2026-12-11: "Let's lift the November 29th rule." This replaces the 11-29 ban on calling Gemini or Antigravity from Claude or Codex.
 
-- **Forbidden:** from Claude Code, Codex, or any script they launch, never invoke `agy` (including `agy -p`), the `gemini` CLI, or any Antigravity/Gemini consumer OAuth token, proxy or wrapper. This includes `.claude/skills/_shared/gemini-cli/gemini.sh` (it runs `agy` on Dan's account) (now retired).
-- **Never auto-launch an Antigravity session for Dan.** If a task belongs in Antigravity, write the handoff and let Dan start it himself inside the official Antigravity app.
-- **Use Codex instead, no paid API (Dan, 2026-11-29):** work that would have gone to Gemini from Claude, Codex or their scripts, including quality review, runs on Codex on the ChatGPT subscription. Do not swap in a paid Gemini API or Vertex. Dan running Antigravity natively himself is unchanged. Google Flow in Chrome stays allowed, under the light, human-like pacing limits in [[veo-subscription-first]] (one tab, 8-20 s varied pauses, 5-10 per run, stop on any CAPTCHA) until Flow moves to a separate Google account.
-- This overrides every older rule, skill, memory, receipt or handoff that says to run `agy` or `gemini.sh`, or to send a Gemini quality review.
+- **Allowed:** official, unmodified `agy -p "<task>"` from Claude Code, Codex or their scripts, on Dan's main Google account, one complete task per call (a full video review, a contest entry). Neon work no longer needs Dan to paste a packet.
+- **Still banned:** the `gemini` CLI and retired `gemini.sh`; reusing Antigravity/Gemini OAuth tokens outside the official runtime; patched `agy`, proxies or wrappers that make it a raw model endpoint; tight loops of tiny calls; a second/shared Google account for automation; paid Gemini API or Vertex.
+- One `agy` job at a time per Mac. Stop everything and tell Dan on any Antigravity warning or suspension notice (one appeal, then permanent).
 
-**Why:** Clause 6 of Google's Antigravity Additional Terms bans reaching Antigravity or Gemini CLI through third-party software, wrappers, proxies or outside coding agents. Breaking it has disabled access (permanent on a second offense) and puts Dan's whole Google account (Gmail, Drive, YouTube, Google Ads) at risk.
+**Why:** Google rewrote Antigravity Additional Terms clause 6 on 2026-12-01. Permitted: "calling it as a tool or subagent from another harness" and "using the Antigravity CLI in headless mode". Penalty is Antigravity-only suspension with appeal, "no impact on your broader Google account". The viral whole-account bans were fraud-signal false positives, reversed. Google's forum says concurrent accounts on one host look like pooling, so a second account is riskier, not safer.
 
-**How to apply:** a job that used Gemini goes to Codex, never a paid API; need Antigravity, write the handoff and Dan starts it. See [[gemini-agy-next-longform-greenscreen]], [[never-start-handoffs-yourself]], [[veo-subscription-first]].
+**How to apply:** Gemini/Neon steps run via `agy -p`; interactive Antigravity handoffs still wait for Dan ([[never-start-handoffs-yourself]]). Flow pacing unchanged ([[veo-subscription-first]]). Review routing: [[cross-family-video-reviews]].

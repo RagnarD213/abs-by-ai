@@ -1,0 +1,1237 @@
+{
+  "A": {
+    "source": "AGENTS.md",
+    "sha256": "b44bfda99ccd24eec3f623d7a0250d22d449288fd84d77ac671bc674cbc18c82",
+    "sections": [
+      {
+        "id": "A000",
+        "heading": "## Video reviews: cross-family reviewers (Dan, 2026-12-11)",
+        "start": 0,
+        "end": 1577,
+        "sha256": "8abc1e53058af55b7cc286383f84f2ffe5ccf9790181f577fb26a386f665f2ec"
+      },
+      {
+        "id": "A001",
+        "heading": "## PromptSmart Pro uploads always authorized & teleprompter talent cues (Dan, 2026-12-06)",
+        "start": 1577,
+        "end": 2473,
+        "sha256": "e2aca5a76091a7a167ea923bce9bbcc4230ee3e426b84752fb7c3857f01657ed"
+      },
+      {
+        "id": "A002",
+        "heading": "## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)",
+        "start": 2473,
+        "end": 3176,
+        "sha256": "e23c175f1f92fb20302a2995237803dc477b6146aa906dda455ba646795d2c2c"
+      },
+      {
+        "id": "A003",
+        "heading": "## Codex responsibility for contests and marketing writing (Dan, 2026-12-06)",
+        "start": 3176,
+        "end": 3630,
+        "sha256": "09388b38be1f6bbc3ba642f4f67de3170c3d12454c7e2c26328de0fb671ff22a"
+      },
+      {
+        "id": "A004",
+        "heading": "## Show Dan the full handoff and wait when instructions conflict (Dan, 2026-12-06)",
+        "start": 3630,
+        "end": 4771,
+        "sha256": "526a31592ce800b453ee00fb4ef4ac76bc4756d4011c3461085a27b4170b6ace"
+      },
+      {
+        "id": "A005",
+        "heading": "## AI video generation: included Flow credits only via slow Flow Agent batching (Dan, 2026-12-06)",
+        "start": 4771,
+        "end": 7272,
+        "sha256": "a9d65246ce4d8dec15cd1efd02c721f3b316e6d49268e929cde3beed9a642156"
+      },
+      {
+        "id": "A006",
+        "heading": "## Reaction covers: full-screen clip behind Dan, real video screenshot look (Dan, 2026-12-06)",
+        "start": 7272,
+        "end": 8509,
+        "sha256": "6757a2b4c41d142027d6b85d931155a0001000a1ed0481a0a0e5eabcb529b811"
+      },
+      {
+        "id": "A007",
+        "heading": "## Contest task names in the sidebar (Dan, 2026-12-03)",
+        "start": 8509,
+        "end": 10418,
+        "sha256": "b528c9f3e49495c0fe6045b30350bc992fc380caa60e8ee10dae3ff32f810c0b"
+      },
+      {
+        "id": "A008",
+        "heading": "## Client revisions: clips first, then the full render (Dan, 2026-12-11)",
+        "start": 10418,
+        "end": 11047,
+        "sha256": "76b6648202a966c8c87ec160800a48d4aa8c6bec94223d4ccd677f08ddc4018e"
+      },
+      {
+        "id": "A009",
+        "heading": "## Sales-video editing priorities",
+        "start": 11047,
+        "end": 11788,
+        "sha256": "b8bfb79993fa239e9c6ce2078dcd0d95ca858ef923cc470bdbbc33c27024fc66"
+      },
+      {
+        "id": "A010",
+        "heading": "## Marketing reviews and selected-copy handoffs (Dan, 2026-12-04)",
+        "start": 11788,
+        "end": 15237,
+        "sha256": "7703a742131ca1eff5ba24e42f4a03eb240113536e2eda508d0984acb855fb3a"
+      },
+      {
+        "id": "A011",
+        "heading": "## Past-channel credibility",
+        "start": 15237,
+        "end": 15579,
+        "sha256": "0c5c6489b87639efbc313aba69a5db477062f8a03883e079f701fbc963945647"
+      },
+      {
+        "id": "A012",
+        "heading": "## Copy edit: minimal tracked diffs across all AIs (Dan, 2026-12-02)",
+        "start": 15579,
+        "end": 16426,
+        "sha256": "51c63665a73af80084b5e154baa77d0ef9193ee8a3dfa7a462d488646ace5388"
+      },
+      {
+        "id": "A013",
+        "heading": "## AI-extended real photos keep the real-photo label (Dan, 2026-12-10)",
+        "start": 16426,
+        "end": 17126,
+        "sha256": "5da35e98a7f3b2ea8ee0403af2b754f69a18a0d927102568387a7c902b2f4ce5"
+      },
+      {
+        "id": "A014",
+        "heading": "## Transformation photos in every video edit (Dan, December 2, 2026)",
+        "start": 17126,
+        "end": 17948,
+        "sha256": "6219b2a063e51cbf202fc55bba6e4381ed97964f2a5c1b9bb1d5adba0c6a4604"
+      },
+      {
+        "id": "A015",
+        "heading": "## Quizzes in video edits use an iPhone frame (Dan, 2026-12-10)",
+        "start": 17948,
+        "end": 18440,
+        "sha256": "b3a26163e631ed1ec04b0d774d2878cbff4963b8fd2211dab8af0ff9d7808223"
+      },
+      {
+        "id": "A016",
+        "heading": "## Great Again T end screens (Dan, 2026-12-10)",
+        "start": 18440,
+        "end": 18925,
+        "sha256": "9772f43ee58234b8c9b664f8ee0f707e58b7df3065b18693ac27b18b7b429204"
+      },
+      {
+        "id": "A017",
+        "heading": "## AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)",
+        "start": 18925,
+        "end": 19675,
+        "sha256": "197f069f2141cc4f83e156d090224609379fcdb4503272bdb0c529b6225001b2"
+      },
+      {
+        "id": "A018",
+        "heading": "## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)",
+        "start": 19675,
+        "end": 20711,
+        "sha256": "a5bab7c2f5851436c6ab2e79600479e016fcc36269649780872e2bfb2fda5189"
+      },
+      {
+        "id": "A019",
+        "heading": "## VSL copy contests (/copy-contest) (Dan, 2026-12-01)",
+        "start": 20711,
+        "end": 22001,
+        "sha256": "a641afb1c2934946fafb73b7121d316942fba1f1c96dab21d44c2ab967f63543"
+      },
+      {
+        "id": "A020",
+        "heading": "## Product naming",
+        "start": 22001,
+        "end": 22280,
+        "sha256": "c74d0cb7bda6c1fadbed4ae1fb331558b78f9d466221f6abfd3a5d7ecaf18bc0"
+      },
+      {
+        "id": "A021",
+        "heading": "## Keep private plans off the personal dashboard (Dan, 2026-11-30)",
+        "start": 22280,
+        "end": 22696,
+        "sha256": "6ba1ad8c34a0f710c8be95824979c3537b30bb2c732777ccf6506e48a44492b4"
+      },
+      {
+        "id": "A022",
+        "heading": "## First review for every new Great Again T ad (Dan, 2026-11-30)",
+        "start": 22696,
+        "end": 23129,
+        "sha256": "89b8ee872d6fce59092b1d7d3e0bc95cf6447cec02dd8f41fd129493147b7a2a"
+      },
+      {
+        "id": "A023",
+        "heading": "## The editor chooses takes (Dan, 2026-11-30)",
+        "start": 23129,
+        "end": 23735,
+        "sha256": "0f9123a24578760f56d4675a5fb0be8b4076580ddb3c13e302f4ca3c2a2dba6b"
+      },
+      {
+        "id": "A024",
+        "heading": "## Never produce a silent video when narration is missing (Dan, 2026-11-30)",
+        "start": 23735,
+        "end": 25232,
+        "sha256": "f8b8174a75382cc348e3d26e427347cd0cf3ce2e1767841929eb4caf0da58934"
+      },
+      {
+        "id": "A025",
+        "heading": "## Gmail and outward-facing emails: single line breaks, visually checked before Send (Dan, 2026-11-29)",
+        "start": 25232,
+        "end": 26100,
+        "sha256": "0f2d9828d3831a24725ab017e32ccf71b6c1f98836a8cdbcc11a259a5ab24cbe"
+      },
+      {
+        "id": "A026",
+        "heading": "## Antigravity `agy` may run as a subagent under Google's December 1 terms (Dan, 2026-12-11; replaces the 2026-11-29 ban)",
+        "start": 26100,
+        "end": 28262,
+        "sha256": "f5b19bd25acf2a3313b205911600c0a22f820b7fec2e3d895c0bdc27d48d4f84"
+      },
+      {
+        "id": "A027",
+        "heading": "## Google Flow in Chrome: light, human-like pacing until moved to a separate Google account (Dan, 2026-11-29)",
+        "start": 28262,
+        "end": 29750,
+        "sha256": "e742cb88477afe6858e23fe6e2c321658d0324373eac1baa5a732022f0e21136"
+      },
+      {
+        "id": "A028",
+        "heading": "## Thumbnail rules for video setups: blind options for public/clickable videos; one backup thumbnail without approval for autoplay website videos (Dan, 2026-11-29)",
+        "start": 29750,
+        "end": 31760,
+        "sha256": "04e5e345503ab8dc9738b294a2405495ed307c98eb7b243dee80696738689e24"
+      },
+      {
+        "id": "A029",
+        "heading": "## Benchmark every video against approved Claude/Codex masters before Dan's review (Dan, 2026-11-29)",
+        "start": 31760,
+        "end": 32825,
+        "sha256": "7912dc72c6a68ce0136ed29503fe3e9aee87bd850ea5858dfad8bc0fa1b56a1e"
+      },
+      {
+        "id": "A030",
+        "heading": "## Always notify Dan when a video is ready for review (Dan, 2026-11-29)",
+        "start": 32825,
+        "end": 33844,
+        "sha256": "996465902e61c5fa4a1d4755baa9670c123c3bdb5e7cb29a621ebeed2fb3c02d"
+      },
+      {
+        "id": "A031",
+        "heading": "## Never start a handoff yourself (Dan, 2026-11-29)",
+        "start": 33844,
+        "end": 34844,
+        "sha256": "e9afdf948066ff0fa5a9ea4030bdada55df23208def6e354b1b40fe54c835b04"
+      },
+      {
+        "id": "A032",
+        "heading": "## A video made private comes off sixpackabs.com the same day (Dan, 2026-11-18)",
+        "start": 34844,
+        "end": 35779,
+        "sha256": "84d478c347a7ce3718894ca4dd8060215e318f958cc947cdfa855e45ae284d22"
+      },
+      {
+        "id": "A033",
+        "heading": "## Advertised videos: no Zepbound or GLP-1 imagery in title, description, thumbnail or ad text (Dan, 2026-11-18)",
+        "start": 35779,
+        "end": 36967,
+        "sha256": "7126956831c768ccc4b64dcf0a683ecf55894cf142c8de529187972768fcf842"
+      },
+      {
+        "id": "A034",
+        "heading": "## Shorts from long-form: review vertical drafts first (Dan, 2026-11-16)",
+        "start": 36967,
+        "end": 38027,
+        "sha256": "0e2b6103ae8397e48002a3b5524e23ea93ea1b01ad3b52b33e6bcaf8bfcba642"
+      },
+      {
+        "id": "A035",
+        "heading": "## Every B-roll insert is corrected and checked in the finished film (Dan, 2026-11-16)",
+        "start": 38027,
+        "end": 38690,
+        "sha256": "d3d2920baee5d4d6531f80b876e282796619090f861a5a28dfe419b5f562af0e"
+      },
+      {
+        "id": "A036",
+        "heading": "## Every generated AI clip is filed before the job closes (Dan, 2026-11-16)",
+        "start": 38690,
+        "end": 40655,
+        "sha256": "66bd508bd68dbccbb8252ca2d0c6cf5c60b1b861e164807988eac6b0f16410e2"
+      },
+      {
+        "id": "A037",
+        "heading": "## Source footage length (Dan, 2026-11-15)",
+        "start": 40655,
+        "end": 41260,
+        "sha256": "78d1c8539c083cf1b917f89383d537ed49fc1239821958d649a190f25568a6f5"
+      },
+      {
+        "id": "A038",
+        "heading": "## Narrated exercise demo timing (Dan, 2026-11-16)",
+        "start": 41260,
+        "end": 42205,
+        "sha256": "9a330f029309dd6e3e35cf249ed48070a3dde4dd11887828751f7f3d234d7c2a"
+      },
+      {
+        "id": "A039",
+        "heading": "## Google AI subscription first for video and images (Dan, 2026-11-08)",
+        "start": 42205,
+        "end": 43822,
+        "sha256": "90f292cc3efff55d432c5b1357c6a39aae8816136f4fdb79f06b782ce5aefad9"
+      },
+      {
+        "id": "A040",
+        "heading": "## Exercise demos: real B-roll first, AI only without it (Dan, 2026-11-13)",
+        "start": 43822,
+        "end": 45021,
+        "sha256": "bfc674b8bffa2d80d9a4c2166c551a0032d594457a8eb97f7da8c159b91eb547"
+      },
+      {
+        "id": "A041",
+        "heading": "## Empty gym backgrounds stay still (Dan, 2026-11-08)",
+        "start": 45021,
+        "end": 45723,
+        "sha256": "8d098cf2602e475f128cacc8e9d0951297ee57569cb3a1290f5614dfc6ff9299"
+      },
+      {
+        "id": "A042",
+        "heading": "## Sales videos: outline first (Dan, 2026-11-06)",
+        "start": 45723,
+        "end": 46417,
+        "sha256": "729bd731bad232ab828cd7a41806e12a88fb94827950509338614c574d496bdf"
+      },
+      {
+        "id": "A043",
+        "heading": "## December 1, 2026 update: section contests",
+        "start": 46417,
+        "end": 47144,
+        "sha256": "2c7b3791a43b26b03ff42a56471cb9d1aee9c8eee7c18771d3e8a02fb634d5a7"
+      },
+      {
+        "id": "A044",
+        "heading": "## VSL scripts: from Dan's outline, in the winners' voice (Dan, 2026-11-09)",
+        "start": 47144,
+        "end": 50136,
+        "sha256": "d8071dc0ddfb383751012998bb59f8c68ed67661345cd8cedc3622af871412ce"
+      },
+      {
+        "id": "A045",
+        "heading": "## Meeting hours (Dan, 2026-11-06)",
+        "start": 50136,
+        "end": 50507,
+        "sha256": "73fd57d433e746c74e7be8b130fe6900b59170e78b7684b9eae4ad22c073e971"
+      },
+      {
+        "id": "A046",
+        "heading": "## Mobile-first website design (Dan, 2026-11-04)",
+        "start": 50507,
+        "end": 51003,
+        "sha256": "8fc7bc077d8cd80b787c09a205c1e66a80763919b88ecb97b245fa01685b41cf"
+      },
+      {
+        "id": "A047",
+        "heading": "## Editing drive order (Dan, 2026-11-30)",
+        "start": 51003,
+        "end": 52047,
+        "sha256": "893713c59ab6626bd7af631618afa8233f498823b18de338309d7c8f7bdaa351"
+      },
+      {
+        "id": "A048",
+        "heading": "## Review export default (Dan, 2026-11-02)",
+        "start": 52047,
+        "end": 52389,
+        "sha256": "ed3ed35007855a4de7a7ac5d0ca73ceff98305d3077902466713b95e557e2166"
+      },
+      {
+        "id": "A049",
+        "heading": "## Silent checks, sound-ready owner handoff (Dan, 2026-10-28)",
+        "start": 52389,
+        "end": 54598,
+        "sha256": "1f587b33b0f74f80565461e078bd9f35a0a06a24e224d18e39ea819bee1e4371"
+      },
+      {
+        "id": "A050",
+        "heading": "## Claude and Codex on major business decisions (Dan, 2026-10-28)",
+        "start": 54598,
+        "end": 55248,
+        "sha256": "cf5aa5110663e3ed516e472d55484c29d814f5569394d4b0b6a3863d38fd36e5"
+      },
+      {
+        "id": "A051",
+        "heading": "## Imported Claude Cowork project instructions",
+        "start": 55248,
+        "end": 55857,
+        "sha256": "9d3ad5d4855c65205046ea3158e57fbe51ddf31f38b52993cf4018fcf2226b79"
+      },
+      {
+        "id": "A052",
+        "heading": "## Communication",
+        "start": 55857,
+        "end": 56005,
+        "sha256": "a92777122e62f1ae170ec6d126e171a94e564d20ef46a75500885cf0c7da20cb"
+      },
+      {
+        "id": "A053",
+        "heading": "## GPT model recommendations (Dan, 2026-10-20)",
+        "start": 56005,
+        "end": 57222,
+        "sha256": "b318033df74de036231d0fe6b98b535eb25072e0b49820114d9368d0c75d242a"
+      },
+      {
+        "id": "A054",
+        "heading": "## GPT-6.2 routing (Dan, 2026-11-17)",
+        "start": 57222,
+        "end": 58198,
+        "sha256": "7abb2f2d77582da816ec9e728f914018b73ae3a408af8c3e6c7e97b94a1e7425"
+      },
+      {
+        "id": "A055",
+        "heading": "## Claude model routing and established specialties (Dan, 2026-10-02, updated 2026-11-17)",
+        "start": 58198,
+        "end": 59935,
+        "sha256": "e8bfaeddea17e6f5cb9b8ee347b26c3f073f15397dea27a80825e4ef0316fa25"
+      },
+      {
+        "id": "A056",
+        "heading": "## Website design: phone first (Dan, 2026-11-04)",
+        "start": 59935,
+        "end": 60536,
+        "sha256": "78aec7d8b879b8220538c2472010c56956a2de3158f6df9cc3638a895c66bb5a"
+      },
+      {
+        "id": "A057",
+        "heading": "## Design work: Astra first (Dan, 2026-11-17, replaces the 2026-10-02 Opus-first line)",
+        "start": 60536,
+        "end": 61510,
+        "sha256": "5b672377665464e82e0d02d70a35c4e73e248e434297a904008f00dc396c3a5c"
+      },
+      {
+        "id": "A058",
+        "heading": "## Cart and page design quality (Dan, 2026-10-02)",
+        "start": 61510,
+        "end": 62237,
+        "sha256": "01dfa3e156367400c4bcdcdc67f8ec39da7c135f61d6aa71bb829c82f614a992"
+      },
+      {
+        "id": "A059",
+        "heading": "## A step Claude can't do goes to Codex and Grokbot (Dan, 2026-11-05)",
+        "start": 62237,
+        "end": 64236,
+        "sha256": "a97ce66248816b249658f851c8e34b384382005dcb9c6c9e6db04330fd1de85f"
+      },
+      {
+        "id": "A060",
+        "heading": "## Codex can call Claude as a subagent (Dan, 2026-11-05)",
+        "start": 64236,
+        "end": 65275,
+        "sha256": "821c0d64f3c7d7a03752c2f55f97420fc4254d061506feee3c6767ef8c9de1f6"
+      },
+      {
+        "id": "A061",
+        "heading": "## Standing authorization for autonomous execution",
+        "start": 65275,
+        "end": 66724,
+        "sha256": "cb4341050a08762082e559870c9b917d79c791f86dc4b330f218ec47fdbc7fab"
+      },
+      {
+        "id": "A062",
+        "heading": "## Approved chroma key for all green-screen videos (Dan, 2026-10-21, replaces 2026-10-20)",
+        "start": 66724,
+        "end": 67744,
+        "sha256": "7ae0edafc10e3bcc9b179efd51418408fd143580de83c5337f709ad58d86b17a"
+      },
+      {
+        "id": "A063",
+        "heading": "## Green-screen editing and reaction format (Dan, 2026-10-25; routing changed 2026-10-27)",
+        "start": 67744,
+        "end": 70793,
+        "sha256": "74966140515194685fd36894e6f4a7dcbb67e5d30297c24deff8a544d7abe075"
+      },
+      {
+        "id": "A064",
+        "heading": "## Tier-list long-form standard (Dan, 2026-11-01)",
+        "start": 70793,
+        "end": 71573,
+        "sha256": "b59d49ad619fbdbb922f0a6da9cbd7acd8a338dae0abb29dc7ed59a762c199c2"
+      },
+      {
+        "id": "A065",
+        "heading": "## Real-photo disclosure wording (Dan, 2026-10-17)",
+        "start": 71573,
+        "end": 72032,
+        "sha256": "6282c99ccf0916f5fa8a06f945e8c338b30dddabee5fcfbe024dbc2efa8b5ce9"
+      },
+      {
+        "id": "A066",
+        "heading": "## Video graphics use Soft Blue Light HyperFrames motion (Dan, 2026-10-17)",
+        "start": 72032,
+        "end": 72620,
+        "sha256": "d9840ced1cfbe3f09d9afeda15d7aa8c95d565d564c2266eb44d959f8c7a660b"
+      },
+      {
+        "id": "A067",
+        "heading": "## Video rounds: automatically start, verify and transfer pins (Dan, 2026-10-20)",
+        "start": 72620,
+        "end": 74877,
+        "sha256": "2de720612cb2ff737d89dfd69e329558b83c57ec36217b254263406a0ad70cc4"
+      },
+      {
+        "id": "A068",
+        "heading": "## Later-round video review timestamps (Dan, 2026-10-10)",
+        "start": 74877,
+        "end": 75372,
+        "sha256": "bc2540f6f5e1ef3aecfae3578c7c9a95a8acd5d9f6c0ed2d4184c6a606fa43a5"
+      },
+      {
+        "id": "A069",
+        "heading": "## Thumbnail and cover mix, and who makes them (Dan, 2026-10-25)",
+        "start": 75372,
+        "end": 76872,
+        "sha256": "774d81cf860c95ebe82ee564c224e1e6a70850d6ec1504dd24ad375f716624f4"
+      },
+      {
+        "id": "A070",
+        "heading": "## Context preservation",
+        "start": 76872,
+        "end": 78495,
+        "sha256": "6435742fcad094c7b65fe44f2d029d413808b33144206ca47beb259b58d0fb33"
+      },
+      {
+        "id": "A071",
+        "heading": "## Session coordination",
+        "start": 78495,
+        "end": 80273,
+        "sha256": "37b66ffedea1ae6488d5110127e4ea5e0336c944e6a69a767c376d0398bcb7ac"
+      },
+      {
+        "id": "A072",
+        "heading": "## Checkout and purchases: do every step up to payment (Dan, 2026-11-05)",
+        "start": 80273,
+        "end": 80963,
+        "sha256": "8f6604274f320d4c4af2e2220a5bfec50ffc9b31dc3039a7354f1a145a3edafc"
+      },
+      {
+        "id": "A073",
+        "heading": "## Standing authorization for downloads (Dan, 2026-10-21)",
+        "start": 80963,
+        "end": 81465,
+        "sha256": "dc5832e7d2fb197cc63209107d810c2ac829a67e39ac37e5cd5ec8b3185fe1f0"
+      },
+      {
+        "id": "A074",
+        "heading": "## Standing authorization for render-queue checks (Dan, 2026-10-20)",
+        "start": 81465,
+        "end": 82474,
+        "sha256": "faa01fa45e350a3af7bbdc361acac3478921c2acc6998e6153d61e4e496598c5"
+      },
+      {
+        "id": "A075",
+        "heading": "## Active edit cap: 5 edits at once (Dan, 2026-10-21)",
+        "start": 82474,
+        "end": 85044,
+        "sha256": "a7b53de228fde6985ba4792a503c9af992eaa4d17de5dcf4137fda1bd5470914"
+      },
+      {
+        "id": "A076",
+        "heading": "## Standing authorization for routine provider configuration",
+        "start": 85044,
+        "end": 86084,
+        "sha256": "e0a9c60964e35a95ceba15fe4775fcd42746800b8968ca920b992005fb398095"
+      },
+      {
+        "id": "A077",
+        "heading": "## Standing authorization for SixPackAbs.com content and site changes",
+        "start": 86084,
+        "end": 86959,
+        "sha256": "1c2b61ecaa26d2c8d90ebf8bac8ee31ad8e60db01a2eb1730901af39784350b6"
+      },
+      {
+        "id": "A078",
+        "heading": "## Standing authorization for analytics and telemetry configuration",
+        "start": 86959,
+        "end": 87676,
+        "sha256": "3ca7e23890de4196e5df77d4aa0d0ac6d40a3905806c5738ec5aaefe47fb94c7"
+      },
+      {
+        "id": "A079",
+        "heading": "## Standing authorization for Gemini quality review",
+        "start": 87676,
+        "end": 88368,
+        "sha256": "cc6f6feed563ca1aaf91242baff1e9091913b285aa0f23daf0713965f6b2ebdc"
+      },
+      {
+        "id": "A080",
+        "heading": "## Standing authorization for small AI-generation spend",
+        "start": 88368,
+        "end": 89263,
+        "sha256": "f087c4af3115c695fb26a939ea707523ad7d315b9c6104da3e546da8275cd181"
+      },
+      {
+        "id": "A081",
+        "heading": "## Standing authorization for dashboard and task-board updates",
+        "start": 89263,
+        "end": 90053,
+        "sha256": "f3801cdf3c8aa06cdd4d9ee2e9cec17db39c3a0c7e7897a893a4139772585af9"
+      },
+      {
+        "id": "A082",
+        "heading": "## Marketing advice: proven direct response only (Dan, 2026-09-24)",
+        "start": 90053,
+        "end": 90680,
+        "sha256": "7e50d6352feed45c248bb2a7a2fe6071252528d2e5a2273456954005b84bf337"
+      },
+      {
+        "id": "A083",
+        "heading": "## No compliance commentary unless the task is compliance (Dan, 2026-09-25)",
+        "start": 90680,
+        "end": 92298,
+        "sha256": "96539d543b38e4e0343da93fba483fb63a2e45420396c2208c686e364ceca5a6"
+      },
+      {
+        "id": "A084",
+        "heading": "## Assessing people and worldviews: one standard for every side (Dan, 2026-10-08)",
+        "start": 92298,
+        "end": 93741,
+        "sha256": "eccb3743b60da1fdc9a99bbfcbc07598027a884bb1e13d168a415eb17615e51b"
+      },
+      {
+        "id": "A085",
+        "heading": "## An AD is never published organically (Dan, 2026-09-17)",
+        "start": 93741,
+        "end": 94218,
+        "sha256": "25c58c8e91b520f331810c1b939c10211edaeeaf0884945d535589c420ddba1f"
+      },
+      {
+        "id": "A086",
+        "heading": "## New engagement ads go in all five engagement campaigns, every ad group (Dan, 2026-10-18; US campaign 2026-11-03; US remarketing 2026-11-07)",
+        "start": 94218,
+        "end": 95387,
+        "sha256": "441a138eafd5097276e45c728ae42a03d15b118de8f93e5c3cebce14c80dc7e7"
+      },
+      {
+        "id": "A087",
+        "heading": "## Google Ads final URLs within ad groups (Dan, 2026-10-05)",
+        "start": 95387,
+        "end": 95825,
+        "sha256": "430f4dd778e4be79aa54c4cf67ee46ad7cf332c41c3a28c8910a170c22821a14"
+      },
+      {
+        "id": "A088",
+        "heading": "## YouTube visibility — never upload Public (Dan, 2026-09-16)",
+        "start": 95825,
+        "end": 96183,
+        "sha256": "770e0235598cd2e1e602d9e8c4e74c9c21b37c79f3432f470d30e2c7aaca80a0"
+      },
+      {
+        "id": "A089",
+        "heading": "## Long-form YouTube release cadence (Dan, 2026-10-28, replaces 2026-10-17)",
+        "start": 96183,
+        "end": 99187,
+        "sha256": "efbba6f68fd3366d51794f986da65387122239b8494a3f3921800d1dfe3b949b"
+      },
+      {
+        "id": "A090",
+        "heading": "## Shorts release cadence (Dan, 2026-10-28, replaces 2026-10-17)",
+        "start": 99187,
+        "end": 100736,
+        "sha256": "bec5cef66ecfee1a990eeb7f29b6d195881b01ae1c47820fe85ab0bf4aaaff1c"
+      },
+      {
+        "id": "A091",
+        "heading": "## One routine queues waiting videos (Dan, 2026-10-11)",
+        "start": 100736,
+        "end": 101370,
+        "sha256": "be6d29e220a3330f631468125bc2334313120456fa0b1d94fc2c29d9760ff34b"
+      },
+      {
+        "id": "A092",
+        "heading": "## Organic engagement after ManyChat (Dan, 2026-11-17)",
+        "start": 101370,
+        "end": 101714,
+        "sha256": "5a9881abf4778612c3ed350cb82228420f9c46ea853f754c192454c59844804d"
+      },
+      {
+        "id": "A093",
+        "heading": "## Finalizing a video always includes its setup handoff (Dan, 2026-11-02)",
+        "start": 101714,
+        "end": 102687,
+        "sha256": "7cfd39fadb450d607d10c165b29ced357b93763ccb964db10676621cf23a166a"
+      },
+      {
+        "id": "A094",
+        "heading": "## Video setup handoffs go to Codex (Dan, 2026-12-10)",
+        "start": 102687,
+        "end": 103466,
+        "sha256": "f121628b33134b56982212a270fd1642f0fb53c82114596a9914b618a101c3bc"
+      },
+      {
+        "id": "A095",
+        "heading": "## Categorize every video before editing it (Dan, 2026-10-04)",
+        "start": 103466,
+        "end": 104593,
+        "sha256": "0fb9f5498080d8c73741ea890367208bb334c5f0444c48abe26dd696c4cb905f"
+      },
+      {
+        "id": "A096",
+        "heading": "## Always name videos by title when talking to Dan (Dan, 2026-10-17)",
+        "start": 104593,
+        "end": 104988,
+        "sha256": "f91d3bfbbaf9deacc8945a6a3fdb41b5032780889348e4f01a2c8eb3e05994cb"
+      },
+      {
+        "id": "A097",
+        "heading": "## Video task names in the sidebar (Dan, 2026-10-16)",
+        "start": 104988,
+        "end": 106308,
+        "sha256": "76e246beabe8367dde0f6b08ece3c4c00ba4773473330d9ae364017e0aa00b11"
+      },
+      {
+        "id": "A098",
+        "heading": "## AI clip frames: START and END together from the first step (Dan, 2026-11-05)",
+        "start": 106308,
+        "end": 106806,
+        "sha256": "78d1124cf0924efb57f1a8e0132de13d5f746b5ec85360e338648f642ce52ee7"
+      },
+      {
+        "id": "A099",
+        "heading": "## Blind Codex-vs-Google image test (Dan, 2026-10-30)",
+        "start": 106806,
+        "end": 108311,
+        "sha256": "01b46641d6f5f0830a3701400883d8790b26095047747c19dcb2ff24fb27f1ab"
+      },
+      {
+        "id": "A100",
+        "heading": "## Client-facing pages: socialresponsemarketing.com only (Dan, 2026-11-26)",
+        "start": 108311,
+        "end": 108748,
+        "sha256": "c0abead1c458a2586d872f5872cd025a4c95159f9c197ca3fd061ddebb49413b"
+      },
+      {
+        "id": "A101",
+        "heading": "## Google Drive sharing: always public (Dan, 2026-09-24)",
+        "start": 108748,
+        "end": 109330,
+        "sha256": "8d3490cbd28d4385ca5a9fab3ca2afada4b43fea661d463c8f0aa901a21c8619"
+      },
+      {
+        "id": "A102",
+        "heading": "## Delivery and deployment",
+        "start": 109330,
+        "end": 112571,
+        "sha256": "7ea459c3a147c1971f4fbe7aabe6e0a9027ec31f92e8b7e682a672274e6673a0"
+      },
+      {
+        "id": "A103",
+        "heading": "## No em dashes in outward-facing writing (Dan, 2026-09-18, narrowed 2026-10-20)",
+        "start": 112571,
+        "end": 113690,
+        "sha256": "a03d832fdfe4de88e147e2623fca1ae22defbe3034b21c48e19bfe431d420d37"
+      },
+      {
+        "id": "A104",
+        "heading": "## Multi-AI design process and SixPackAbs lock (Dan, 2026-11-03)",
+        "start": 113690,
+        "end": 114698,
+        "sha256": "dd4aa18af6f025d7f8d9ec74efc207bd7bf076b36c08a299161102dae00c4d00"
+      },
+      {
+        "id": "A105",
+        "heading": "## Meal showcases: appetizing food and visible photos (Dan, 2026-11-14)",
+        "start": 114698,
+        "end": 116322,
+        "sha256": "2c7cae6bc88d5b4b6fab83126b25a30c1fff58e02e322e7b998ceda406459594"
+      },
+      {
+        "id": "A106",
+        "heading": "## No new Abs By AI ads (Dan, 2026-11-15)",
+        "start": 116322,
+        "end": 116774,
+        "sha256": "ff26f55468c1c427b5a0052f749110d066f5dbdb61d11c8830383dbfba635965"
+      },
+      {
+        "id": "A107",
+        "heading": "## AI imagery disclosures depend on deception risk (Dan, 2026-11-15)",
+        "start": 116774,
+        "end": 117997,
+        "sha256": "728343537156bd539c022931dcc20976a453163c8e574db9031d0985ccd0dd0c"
+      },
+      {
+        "id": "A108",
+        "heading": "## Travel purchases: verify every component (Dan, 2026-11-15)",
+        "start": 117997,
+        "end": 119028,
+        "sha256": "55a9af41a26f87d7c3f0b79b763caa0332fab1e232f1ecb4955faf0bf5d48b55"
+      }
+    ]
+  },
+  "C": {
+    "source": "CLAUDE.md",
+    "sha256": "6850cea5a9cd406d66f3027abab2fe0efaf76138b0c7ef01e3e61a2845a01b2f",
+    "sections": [
+      {
+        "id": "C000",
+        "heading": "## Video reviews: cross-family reviewers (Dan, 2026-12-11)",
+        "start": 0,
+        "end": 424,
+        "sha256": "cf1d22d39392bd8ce56b0e21585213d9fffb1df0604b342d12336bf4447d18ca"
+      },
+      {
+        "id": "C001",
+        "heading": "## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)",
+        "start": 424,
+        "end": 991,
+        "sha256": "fa62890745b564feecd018f7dbf321dfff0e13abcddd1672a0f08e22c5c1d5e4"
+      },
+      {
+        "id": "C002",
+        "heading": "## AI video generation: included Flow credits only via slow Flow Agent batching (Dan, 2026-12-06)",
+        "start": 991,
+        "end": 2971,
+        "sha256": "bda28960be865d9c1a0301ccae4c83300a80cd9352485038205533ea37217d8c"
+      },
+      {
+        "id": "C003",
+        "heading": "## Contest task names in the sidebar (Dan, 2026-12-03)",
+        "start": 2971,
+        "end": 3915,
+        "sha256": "d43d3a24c61a02b6eaff33d2a032b6ede0825a39ffc9d8e0b21a6073817a1e7a"
+      },
+      {
+        "id": "C004",
+        "heading": "## Past-channel credibility",
+        "start": 3915,
+        "end": 4257,
+        "sha256": "0c5c6489b87639efbc313aba69a5db477062f8a03883e079f701fbc963945647"
+      },
+      {
+        "id": "C005",
+        "heading": "## AI-extended real photos keep the real-photo label (Dan, 2026-12-10)",
+        "start": 4257,
+        "end": 4957,
+        "sha256": "5da35e98a7f3b2ea8ee0403af2b754f69a18a0d927102568387a7c902b2f4ce5"
+      },
+      {
+        "id": "C006",
+        "heading": "## Transformation photos in every video edit (Dan, December 2, 2026)",
+        "start": 4957,
+        "end": 5779,
+        "sha256": "6219b2a063e51cbf202fc55bba6e4381ed97964f2a5c1b9bb1d5adba0c6a4604"
+      },
+      {
+        "id": "C007",
+        "heading": "## AI-generated scene disclosures",
+        "start": 5779,
+        "end": 6215,
+        "sha256": "6693c4e20e6e268317fbfb2ea888c67b8d1262af77bf77dd3f543713b3f8d37f"
+      },
+      {
+        "id": "C008",
+        "heading": "## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)",
+        "start": 6215,
+        "end": 6969,
+        "sha256": "947f146b50c5166061ef75864d036d971cb1cc49e8db38f6bcdd61fa8f4b2682"
+      },
+      {
+        "id": "C009",
+        "heading": "## Product naming",
+        "start": 6969,
+        "end": 7248,
+        "sha256": "c74d0cb7bda6c1fadbed4ae1fb331558b78f9d466221f6abfd3a5d7ecaf18bc0"
+      },
+      {
+        "id": "C010",
+        "heading": "## Keep private plans off the personal dashboard (Dan, 2026-11-30)",
+        "start": 7248,
+        "end": 7664,
+        "sha256": "6ba1ad8c34a0f710c8be95824979c3537b30bb2c732777ccf6506e48a44492b4"
+      },
+      {
+        "id": "C011",
+        "heading": "## The editor chooses takes (Dan, 2026-11-30)",
+        "start": 7664,
+        "end": 8270,
+        "sha256": "0f9123a24578760f56d4675a5fb0be8b4076580ddb3c13e302f4ca3c2a2dba6b"
+      },
+      {
+        "id": "C012",
+        "heading": "## Never produce a silent video when narration is missing (Dan, 2026-11-30)",
+        "start": 8270,
+        "end": 8950,
+        "sha256": "b288acf871c806b9d79e3af213f1d2b2fc5f4324a3f70c82f01e682164a427cd"
+      },
+      {
+        "id": "C013",
+        "heading": "## Gmail and outward-facing emails: single line breaks, visually checked before Send (Dan, 2026-11-29)",
+        "start": 8950,
+        "end": 9562,
+        "sha256": "0289ad23178ff2e91765b512f8402fea5cf29102658e4b01b9bef95b907a5461"
+      },
+      {
+        "id": "C014",
+        "heading": "## Antigravity `agy` may run as a subagent under Google's December 1 terms (Dan, 2026-12-11; replaces the 2026-11-29 ban)",
+        "start": 9562,
+        "end": 11724,
+        "sha256": "f5b19bd25acf2a3313b205911600c0a22f820b7fec2e3d895c0bdc27d48d4f84"
+      },
+      {
+        "id": "C015",
+        "heading": "## Google Flow in Chrome: light, human-like pacing until moved to a separate Google account (Dan, 2026-11-29)",
+        "start": 11724,
+        "end": 13212,
+        "sha256": "e742cb88477afe6858e23fe6e2c321658d0324373eac1baa5a732022f0e21136"
+      },
+      {
+        "id": "C016",
+        "heading": "## Benchmark every video against approved Claude/Codex masters before Dan's review (Dan, 2026-11-29)",
+        "start": 13212,
+        "end": 13820,
+        "sha256": "1e6b8ee54afcd970b7a51dd73dbaef4aacc80f19d2878a2baa093fa2417c0127"
+      },
+      {
+        "id": "C017",
+        "heading": "## Always notify Dan when a video is ready for review (Dan, 2026-11-29)",
+        "start": 13820,
+        "end": 14443,
+        "sha256": "c8071fbccd987bc9a228c9933ecd6ea93cd0b8ffe3f0d12c0eb5adb194e0647d"
+      },
+      {
+        "id": "C018",
+        "heading": "## Never start a handoff yourself (Dan, 2026-11-29)",
+        "start": 14443,
+        "end": 14996,
+        "sha256": "41c9f9e82a4ae8c0fa68ecb9393cc74ea3cf8361d707d0a3489174befb164809"
+      },
+      {
+        "id": "C019",
+        "heading": "## A video made private comes off sixpackabs.com the same day (Dan, 2026-11-18)",
+        "start": 14996,
+        "end": 15393,
+        "sha256": "2c49be0e7442c219cd38f88b4104608254b2fa4188b9a600f17136ddd7bd6a4a"
+      },
+      {
+        "id": "C020",
+        "heading": "## Advertised videos: no Zepbound or GLP-1 imagery in title, description, thumbnail or ad text (Dan, 2026-11-18)",
+        "start": 15393,
+        "end": 15991,
+        "sha256": "be1ba0e92cc472fa2a5ab9f59b6a9839d352770baabd3be252fa551cbe1578b6"
+      },
+      {
+        "id": "C021",
+        "heading": "## GPT-6.2 routing (Dan, 2026-11-17)",
+        "start": 15991,
+        "end": 16453,
+        "sha256": "9912de6fac01290b45d9142c61a0dbbea7b009576850297a105463d177ba6b5a"
+      },
+      {
+        "id": "C022",
+        "heading": "## Shorts from long-form: review vertical drafts first (Dan, 2026-11-16)",
+        "start": 16453,
+        "end": 17513,
+        "sha256": "0e2b6103ae8397e48002a3b5524e23ea93ea1b01ad3b52b33e6bcaf8bfcba642"
+      },
+      {
+        "id": "C023",
+        "heading": "## Every B-roll insert is corrected and checked in the finished film (Dan, 2026-11-16)",
+        "start": 17513,
+        "end": 18176,
+        "sha256": "d3d2920baee5d4d6531f80b876e282796619090f861a5a28dfe419b5f562af0e"
+      },
+      {
+        "id": "C024",
+        "heading": "## Narrated exercise demos: 10–15 seconds, no dead air (Dan, 2026-11-16)",
+        "start": 18176,
+        "end": 18961,
+        "sha256": "969871990b1fdb9f954aed601f5b7676c868d2495249909d8324a276f16943be"
+      },
+      {
+        "id": "C025",
+        "heading": "## Every generated AI clip is filed before the job closes (Dan, 2026-11-16)",
+        "start": 18961,
+        "end": 20926,
+        "sha256": "66bd508bd68dbccbb8252ca2d0c6cf5c60b1b861e164807988eac6b0f16410e2"
+      },
+      {
+        "id": "C026",
+        "heading": "## Google AI subscription first for video and images (Dan, 2026-11-08)",
+        "start": 20926,
+        "end": 22543,
+        "sha256": "90f292cc3efff55d432c5b1357c6a39aae8816136f4fdb79f06b782ce5aefad9"
+      },
+      {
+        "id": "C027",
+        "heading": "## Video setup handoffs go to Codex (Dan, 2026-12-10)",
+        "start": 22543,
+        "end": 23322,
+        "sha256": "f121628b33134b56982212a270fd1642f0fb53c82114596a9914b618a101c3bc"
+      },
+      {
+        "id": "C028",
+        "heading": "## Meeting hours (Dan, 2026-11-06)",
+        "start": 23322,
+        "end": 23693,
+        "sha256": "73fd57d433e746c74e7be8b130fe6900b59170e78b7684b9eae4ad22c073e971"
+      },
+      {
+        "id": "C029",
+        "heading": "## Operating rules: read first (Dan, 2026-11-05)",
+        "start": 23693,
+        "end": 24368,
+        "sha256": "4648f044af3798616a0634e62ab8470b3362bda329ccad3d8eeb8a839ff967da"
+      },
+      {
+        "id": "C030",
+        "heading": "## Mobile-first website design (Dan, 2026-11-04)",
+        "start": 24368,
+        "end": 24864,
+        "sha256": "8fc7bc077d8cd80b787c09a205c1e66a80763919b88ecb97b245fa01685b41cf"
+      },
+      {
+        "id": "C031",
+        "heading": "# Claude Code Instructions",
+        "start": 24864,
+        "end": 26347,
+        "sha256": "ca1e852e9f3b09e47778538e924e622834778e0ac3ce38b5f20da0ce330b73ea"
+      },
+      {
+        "id": "C032",
+        "heading": "## Bias toward action (Dan's standing instruction, 2026-08-06)",
+        "start": 26347,
+        "end": 27806,
+        "sha256": "0297eaaf9ef0cc7328c70248322df6ae599a66ceaac7883041ece19ae60ae71c"
+      },
+      {
+        "id": "C033",
+        "heading": "### Exception: brainstorming / prioritization sessions (Dan's instruction, 2026-08-11)",
+        "start": 27806,
+        "end": 28531,
+        "sha256": "24ae5191c27c643435d69aa185a6e242a84de1d31cf993db6336f19c69e9fc57"
+      },
+      {
+        "id": "C034",
+        "heading": "## End every task with the two wrap-up boxes (Dan, 2026-10-16)",
+        "start": 28531,
+        "end": 30073,
+        "sha256": "2b83bccdd65af479d5f14975287a38b190aee9ec6b469da8ce4e7401733f9b98"
+      },
+      {
+        "id": "C035",
+        "heading": "## Suggested-task chips: plain language only (Dan, 2026-10-16)",
+        "start": 30073,
+        "end": 31384,
+        "sha256": "8a7f84049a009d09146801e8abdb932d490f0cc8fe97652d720f187156a8ac6e"
+      },
+      {
+        "id": "C036",
+        "heading": "## Shared-workflow requirements",
+        "start": 31384,
+        "end": 33896,
+        "sha256": "8cba8c85d9e49a4d7b84707b1270c51e803de5e4f9044e5408b945f366dfe3a1"
+      },
+      {
+        "id": "C037",
+        "heading": "## Check the task off on the Victory Dashboard when you finish it",
+        "start": 33896,
+        "end": 35137,
+        "sha256": "4dfa19713466f7d88f557567e0d6efc9fdf5ff259c551367f02482ce82c58cdd"
+      },
+      {
+        "id": "C038",
+        "heading": "## Secrets and env vars — NEVER ask Dan to fetch these (Dan's instruction, 2026-08-18)",
+        "start": 35137,
+        "end": 35871,
+        "sha256": "074dfb274f6ee0f9a12ab7b66fc8cdcf5d355b90df190db73f66c2ec68bb18ae"
+      },
+      {
+        "id": "C039",
+        "heading": "## Voice input (Wispr Flow)",
+        "start": 35871,
+        "end": 36304,
+        "sha256": "3d1910746fec62d052e6691e3252bbcbf6e269398ffb685c148a7c01cdca7b5f"
+      },
+      {
+        "id": "C040",
+        "heading": "## Multi-AI design process and SixPackAbs lock (Dan, 2026-11-03)",
+        "start": 36304,
+        "end": 37342,
+        "sha256": "128d05a4c8df06ad5fcc56139aa6e6d3158cbabeb460d048d0e89c954b5cd4f7"
+      },
+      {
+        "id": "C041",
+        "heading": "## Meal showcases: appetizing food and visible photos (Dan, 2026-11-14)",
+        "start": 37342,
+        "end": 38966,
+        "sha256": "2c7cae6bc88d5b4b6fab83126b25a30c1fff58e02e322e7b998ceda406459594"
+      },
+      {
+        "id": "C042",
+        "heading": "## No new Abs By AI ads (Dan, 2026-11-15)",
+        "start": 38966,
+        "end": 39418,
+        "sha256": "ff26f55468c1c427b5a0052f749110d066f5dbdb61d11c8830383dbfba635965"
+      },
+      {
+        "id": "C043",
+        "heading": "## AI imagery disclosures depend on deception risk (Dan, 2026-11-15)",
+        "start": 39418,
+        "end": 40640,
+        "sha256": "24daa82bc90a2cdb147c242d2bb267ed1479e4f6dafe905ddf8cce169d2967df"
+      }
+    ]
+  },
+  "G": {
+    "source": "GEMINI.md",
+    "sha256": "55df0626679eec7cab1b99c2d053d7c6a77b713f6c23710356bf931072909067",
+    "sections": [
+      {
+        "id": "G000",
+        "heading": "## Video setup handoffs go to Codex (Dan, 2026-12-10)",
+        "start": 0,
+        "end": 778,
+        "sha256": "d71ea552c65dcd76eebab8df12aecc9f7ad34f2ee4dcfb893c4c46836457e1a2"
+      },
+      {
+        "id": "G001",
+        "heading": "## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)",
+        "start": 778,
+        "end": 1323,
+        "sha256": "998eb8608c3d5949260a266180d0213b5bec272e4845d4f27ed323d572584954"
+      },
+      {
+        "id": "G002",
+        "heading": "## Contest task names in the sidebar (Dan, 2026-12-03)",
+        "start": 1323,
+        "end": 2229,
+        "sha256": "3752dd9876fda18669164d37fa44fff6e0458332ccab347df3c809a251ee159f"
+      },
+      {
+        "id": "G003",
+        "heading": "## Past-channel credibility",
+        "start": 2229,
+        "end": 2571,
+        "sha256": "0c5c6489b87639efbc313aba69a5db477062f8a03883e079f701fbc963945647"
+      },
+      {
+        "id": "G004",
+        "heading": "## Transformation photos in every video edit (Dan, December 2, 2026)",
+        "start": 2571,
+        "end": 3393,
+        "sha256": "6219b2a063e51cbf202fc55bba6e4381ed97964f2a5c1b9bb1d5adba0c6a4604"
+      },
+      {
+        "id": "G005",
+        "heading": "# Antigravity Persistent Memory & Improvement Loop (Abs By AI)",
+        "start": 3393,
+        "end": 3686,
+        "sha256": "2aa31944eed41aaddc188a875d6438c66bfedf2f92dc82526a98e5f24a793197"
+      },
+      {
+        "id": "G006",
+        "heading": "## AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)",
+        "start": 3686,
+        "end": 4436,
+        "sha256": "197f069f2141cc4f83e156d090224609379fcdb4503272bdb0c529b6225001b2"
+      },
+      {
+        "id": "G007",
+        "heading": "## 1. Full Rules Coverage (Bypassing the 24 KB Per-File Cap)",
+        "start": 4436,
+        "end": 5204,
+        "sha256": "4d3fa69b188669a9e88e3c95a7dbd5e0ed684f327c5adb1478b3d9f6bc6bdf01"
+      },
+      {
+        "id": "G008",
+        "heading": "## 2. Where Shared Memory Lives (Read Before Acting)",
+        "start": 5204,
+        "end": 6655,
+        "sha256": "884e40d8e94129236f837f6fb743fc9634c0c083f9a33c220e338528b85dd98c"
+      },
+      {
+        "id": "G009",
+        "heading": "## 3. Continuous Improvement Loop (Write Back What You Learn)",
+        "start": 6655,
+        "end": 8933,
+        "sha256": "583c6eff554d5265beff8d134ab0fedc2e164ec9abba913a0212b583b25690f3"
+      },
+      {
+        "id": "G010",
+        "heading": "## 4. End-of-Task Wrap-Up (Exact Copy of Claude & Codex, Dan's Preference)",
+        "start": 8933,
+        "end": 11217,
+        "sha256": "f21f8d3aab92de188e618613c037a3220916d6e814fbb6bc29fd61e763bbbba2"
+      },
+      {
+        "id": "G011",
+        "heading": "## 5. Always Notify Dan When a Video Is Ready for Review (Dan, 2026-11-29)",
+        "start": 11217,
+        "end": 12041,
+        "sha256": "cae05fab1fdb1b80b0c0b1e26d06320fe6a8970fec475869022047b695821074"
+      },
+      {
+        "id": "G012",
+        "heading": "## 6. Benchmark Every Video Against Approved Claude/Codex Masters Before Review (Dan, 2026-11-29)",
+        "start": 12041,
+        "end": 13215,
+        "sha256": "91197302b55f7e32c099a7de239d4756bb8a4eae1a68c3896314334af71a7268"
+      },
+      {
+        "id": "G013",
+        "heading": "## 7. Core Guardrails (Always Active)",
+        "start": 13215,
+        "end": 14051,
+        "sha256": "ca686236419678b70cf542fceb38ec2937a3e589fae0950b92e11a83690dfab8"
+      }
+    ]
+  },
+  "B": {
+    "source": "AI_COORDINATION.md",
+    "sha256": "8553dce4b1f99d7c9deb810ed9336ec6fc23664ef9345b78c42f5cc47a8b5349",
+    "sections": [
+      {
+        "id": "B000",
+        "heading": "(preamble)",
+        "start": 0,
+        "end": 750,
+        "sha256": "7fec362d5d055bc73d146997ad6e647bece43f85a42d273515ea0171e67dcef8"
+      },
+      {
+        "id": "B001",
+        "heading": "# Abs By AI — Coordination / Status Board",
+        "start": 750,
+        "end": 1508,
+        "sha256": "f6520aa0eaa454415b5f64c4eaf552316e53b043ce561193798c42d65dd9d592"
+      },
+      {
+        "id": "B002",
+        "heading": "## Working rules",
+        "start": 1508,
+        "end": 2121,
+        "sha256": "95a4dd2d2dcb65442f09f3d5ee8144d1178e4dcb3d683aec3ebed27f63b6c5f4"
+      },
+      {
+        "id": "B003",
+        "heading": "# ACTIVE",
+        "start": 2121,
+        "end": 25832,
+        "sha256": "6f2b1f6bacf9be8a09b46661688e7ac76d61b03e959ce41599da6e0d21e5bee3"
+      },
+      {
+        "id": "B004",
+        "heading": "# BLOCKED — external",
+        "start": 25832,
+        "end": 26764,
+        "sha256": "5c823ab1016826f4509840b1bf45f42e53fd5f10516b1297c439185bc3135bdc"
+      },
+      {
+        "id": "B005",
+        "heading": "# HANDOFFS WRITTEN, NOT EXECUTED",
+        "start": 26764,
+        "end": 27471,
+        "sha256": "b580ab3df927e38f0f3eebb1295153556b60722ee3dd1bd2b8da5a6b8c476183"
+      }
+    ]
+  }
+}

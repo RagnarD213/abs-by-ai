@@ -1,0 +1,419 @@
+[
+ [
+  "A003",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "AGENTS.md@.codex": 1
+  }
+ ],
+ [
+  "A004",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "AGENTS.md@.codex": 1
+  }
+ ],
+ [
+  "A011",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "A013",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A014",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "A017",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "A020",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A021",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A023",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A026",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "CLAUDE.md@.claude": 1,
+   "AGENTS.md@.codex": 1
+  }
+ ],
+ [
+  "A027",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A034",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A035",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A036",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A039",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A045",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A046",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A094",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "A105",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A106",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "A107",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C004",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "C005",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C006",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "C009",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C010",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C011",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C014",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "CLAUDE.md@.claude": 1,
+   "AGENTS.md@.codex": 1
+  }
+ ],
+ [
+  "C015",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C018",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C022",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C023",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C025",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C026",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C027",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "C028",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C030",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C041",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C042",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C043",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "G000",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "G003",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "G004",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "G006",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "B003",
+  2,
+  null,
+  {
+   "AI_COORDINATION.md": 1
+  }
+ ]
+]
