@@ -33,6 +33,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**Startup Slimdown:ACTIVE:2026-12-11:Codex:M6.** Stage 1. Next: verify ledger, spot check and receipt.
+
 **[DS-80 — COVER R2 2026-12-11, Codex M6.](http://127.0.0.1:23981/)** Five real-footage revisions ready. Awaiting the cover pick and delivery clearance.
 **RA-43:ACTIVE:2026-12-11:Codex:M2.** Dan requested the approved AAG VSL and upsell voice. Queued for Voice E opening, full ad awaits approvals.
 **RA-37:QUEUED:2026-12-11:Codex.** AAG L02 R1 confirmed by both Macs. Waiting for a slot. No render yet. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.

@@ -1,3 +1,7 @@
+## Video setup handoffs go to Codex (Dan, 2026-12-10)
+
+All AIs, including Claude, Codex and Gemini in Antigravity, address every new video setup handoff to Codex. This covers paid ads, organic long-form videos, Shorts/Reels, website videos, VSLs and checkout upsells. Give Dan the verified handoff path and a ready-to-paste Codex starter. Dan starts the setup chat himself. Reuse existing assets, approvals and cover picks, and follow the publishing rules for the video’s category. For setups requiring eight blind thumbnail choices, Codex makes five designs and uses Google Flow in signed-in Chrome for the three Google designs under the existing Flow rules. Codex uses approved marketing wording verbatim and flags missing wording for Dan while continuing technical setup.
+
 ## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
 
 Standing rule for Antigravity, Claude and Codex across all video formats. Always choose exercise B-roll showing active reps from first frame to last frame, never sitting, resting, or pausing in a machine unless Dan is specifically talking about that or there is a very strong reason. Verify trim ranges on dense frame strips before locking the cut. Full rule: `AGENTS.md` and `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `exercise-broll-active-reps-only`.
@@ -22,9 +26,9 @@ This file wires Google Antigravity into the **single shared brain** already used
 
 ---
 
-## AI-generated scene disclosures
+## AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)
 
-For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+For moving AI scenes that require disclosure, use **Dramatization - AI-generated animation** (`scene_text(motion=True)` from `.claude/skills/_shared/scene_disclosure.py`) in small phone-readable light-gray (`#C8CDD1`) Poppins Medium text with a dark edge and subtle shadow, horizontally centered near the bottom of the finished frame for its full duration (clear of captions and watermarks). Never use old top-left `AI-GENERATED` corner pills on any format (including Shorts). Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
 
 ## 1. Full Rules Coverage (Bypassing the 24 KB Per-File Cap)
 
