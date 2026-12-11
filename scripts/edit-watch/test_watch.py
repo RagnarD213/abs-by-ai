@@ -9,6 +9,11 @@ def row(state='waiting',**kw):
     return dict(dict(key='test',job='RO-42',request=12,since=100,last=100,host='m6',ai='codex',thread=tid,
                      state=state,review=200,link='http://127.0.0.1:10552/'),**kw)
 class Continuity(unittest.TestCase):
+    def test_capacity_placeholders(self):
+        local=dict(edits={'CAP-HOLD':row('active',job='CAP-HOLD',ai='',thread='')})
+        self.assertEqual(w.combine(local,local,{},{},config,900),({},[]))
+        self.assertEqual(w.request_time(dict(state='active',since=100,waiting_since=12,active_since=105)),12)
+        self.assertEqual(w.request_time(dict(state='active',since=100,request_at=99,waiting_since=12)),99)
     def test_bulking(self):
         self.assertEqual(w.classify(row(),850,False,False),'restore-check')
         self.assertEqual(w.classify(row('promoted'),410,False,False),'verify-start')

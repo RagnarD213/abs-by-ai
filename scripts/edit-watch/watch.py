@@ -104,6 +104,11 @@ def track_renders(observed,previous,now):
         prev=previous.get(job,{})
         x['progress_at']=prev.get('progress_at',now) if signature==prev.get('work') else now
 
+def request_time(e):
+    # A waiter launched before rollout can start with an older copy of editcap.
+    # Keep the same attempt through promotion, work and review in that case too.
+    return e.get('request_at') or e.get('waiting_since') or e.get('active_since') or e['since']
+
 def capture(now):
     import importlib
     sys.path.insert(0,str(REPO/'.claude/skills/_shared/editcap'))
@@ -149,7 +154,9 @@ def capture(now):
     for job,e in registry['edits'].items():
         if e['state'] not in ACTIVE+REVIEW:continue
         if e['state'] in REVIEW and now-e['since']>48*3600:continue
-        request=e.get('request_at') or (e.get('waiting_since') if e['state'] in ('waiting','promoted') else None) or e.get('active_since') or e['since']
+        # Temporary local capacity reservations are not editors, even on both Macs.
+        if e.get('cap_transition'):continue
+        request=request_time(e)
         edits[job]=dict(host=HOST,job=job,request=request,state=e['state'],title=e.get('title',''),
                         thread=identity(e.get('wake')) if e.get('ai')=='codex' else '',ai=e.get('ai',''),
                         since=e['since'],started=e.get('active_since',0),last=e.get('last_seen',0),link=e.get('link') or '',
@@ -238,6 +245,8 @@ def combine(local,remote,batches,catalog,config,now):
     alerts=[]
     for source in (local,remote):
         for j,e in source['edits'].items():
+            # Also handle a cached observation from before the capacity transition.
+            if j=='CAP-HOLD' and not e.get('thread') and not e.get('ai'):continue
             if e['state'] not in ACTIVE and e['since']<config['since']:continue
             if e['state']=='stalled' and e['since']<config['since']:continue
             if j in jobs and e['state'] in ACTIVE and jobs[j]['state'] in ACTIVE:
