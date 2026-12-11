@@ -71,8 +71,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RO-42:REVIEW:2026-12-04:Codex:M6.** [Opening and asset review](http://127.0.0.1:10900/). Waiting for Dan’s approval.
 
-**RA-27:REVIEW:2026-12-05:Codex:M2.** [First minute and filmed close](http://127.0.0.1:10885/).
-
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
