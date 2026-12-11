@@ -1283,6 +1283,9 @@ def main():
     p.add_argument('--size',choices=['S','M','L'],required=True);p.add_argument('--kind',required=True)
     p.add_argument('--executor',choices=['claude','codex'],required=True);p.add_argument('--need-gb',type=float,required=True)
     p.add_argument('--target',required=True);p.add_argument('--chroma',action='store_true')
+    p.add_argument('--visible-round',help="Round shown to Dan if different from the attempt number")
+    p.add_argument('--assigned-host',choices=['m6','m2'])
+    p.add_argument('--request-thread',default=os.environ.get('CODEX_THREAD_ID'))
     p=sub.add_parser('receipt');p.add_argument('batch')
     p=sub.add_parser('start');p.add_argument('batch')
     p=sub.add_parser('takeover');p.add_argument('job');p.add_argument('--round',type=int)
@@ -1310,10 +1313,19 @@ def main():
     elif args.cmd=='enqueue':result=enqueue(args.batch,args.manifest)
     elif args.cmd=='enqueue-chat':
         spec=HOME/'chat-submissions'/(args.job+'-R'+str(args.round)+'.json')
-        write(spec,dict(jobs=[dict(id=args.job,round=args.round,title=args.title,size=args.size,kind=args.kind,
+        tracking={}
+        if args.assigned_host:tracking['assigned_host']=args.assigned_host
+        if args.executor=='codex':
+            if not args.request_thread or not re.fullmatch('[0-9a-fA-F-]{36}', args.request_thread):
+                ap.error('Supply the requesting Codex chat UUID with --request-thread, or run from the original chat.')
+            tracking.update(request_thread=str(uuid.UUID(args.request_thread)),visible_round=args.visible_round or str(args.round))
+        write(spec,dict(jobs=[dict(id=args.job,round=args.round,title=args.title,size=args.size,kind=args.kind,**tracking,
                                   executor=args.executor,need_gb=args.need_gb,target=args.target,chroma=args.chroma,
                                   brief=str(Path(args.brief).resolve()))]))
         result=enqueue('chat-'+args.job+'-R'+str(args.round),spec)
+        if tracking.get('request_thread'):
+            print('Delivery owner:', tracking['request_thread'], '· visible round', tracking['visible_round'])
+            print('Verify a five-minute heartbeat in this chat until the link or blocker is posted. See scripts/edit-watch/README.md.')
         print(json.dumps(result,indent=2));print(result['start_status']);return 0
     elif args.cmd=='receipt':
         result=receipt(args.batch);print(json.dumps(result,indent=2));print(result['start_status']);return 0

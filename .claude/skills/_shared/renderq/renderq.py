@@ -144,7 +144,12 @@ SCHEDULER_VERSION = 5
 
 def feature(name):
     env = os.environ.get("GATE_" + name.upper())
-    return env == "1" if env is not None else bool(_read(DIR / "features.json").get(name, False))
+    if env is not None:
+        return env == "1"
+    flags = _read(DIR / "features.json")
+    if name == "fairness" and name not in flags and DIR == Path("/tmp/absbyai-renderq"):
+        return (Path.home()/".absbyai-edit-watch"/"fairness.enabled").exists()
+    return bool(flags.get(name, False))
 
 
 def project(group):
@@ -167,9 +172,10 @@ def _fair_order(tickets, states, pool=None):
     def key(t):
         j=project(t.get('group')); due=counts.get(j,{}).get('skips',0)>=2
         urgent=t.get('priority') or job_priority.urgent(j)
-        repeat=pool=='heavy' and j in active
+        repeat=t.get('pool',pool)=='heavy' and j in active
         starving=_starving(t,now)
-        return (0 if due else 1, 0 if urgent else 1, 0 if starving else 1, t.get('created',0) if starving else 0,
+        return (0 if due else 1, -counts.get(j,{}).get('skips',0) if due else 0,
+                0 if urgent else 1, 0 if starving else 1, t.get('created',0) if starving else 0,
                 1 if repeat else 0, 0 if t.get('group') in _active_groups(states) and pool!='quick' else 1,t['seq'])
     return sorted(tickets,key=key)
 
@@ -244,7 +250,7 @@ def _lane_reason(ticket, states, unmanaged):
 
 def _record_opening(chosen, eligible):
     p=DIR/'fairness.json'; counts=_read(p); j=project(chosen.get('group'))
-    for other in {project(t.get('group')) for t in eligible}:
+    for other in {project(t.get('group')) for t in eligible} | {j}:
         counts.setdefault(other,{'skips':0})
         counts[other]['skips']=0 if other==j else counts[other]['skips']+1
     _write(p,counts)
@@ -1226,7 +1232,7 @@ def _admit(ticket, pool, group, idle=None, pipe=False):          # idle: unused 
             candidates = [t for t in ranked if t['pool']==pool]
             if ranked and ranked[0]['path'] != ticket.path:
                 return None, 1
-        line = _rank(candidates, states, pool)
+        line = candidates if feature('fairness') else _rank(candidates, states, pool)
         pos = next((k for k, t in enumerate(line) if t["path"] == ticket.path), len(line))
         full = []
         if pool == "heavy":

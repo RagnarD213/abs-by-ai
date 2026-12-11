@@ -14,6 +14,7 @@ CLI usage:
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 import socket
@@ -57,7 +58,9 @@ def _save_state(state: dict) -> None:
     try:
         now = time.time()
         pruned = {k: v for k, v in state.items() if now - float(v) < 86400}
-        STATE_PATH.write_text(json.dumps(pruned), encoding="utf-8")
+        tmp=STATE_PATH.with_suffix(".tmp")
+        tmp.write_text(json.dumps(pruned), encoding="utf-8")
+        tmp.replace(STATE_PATH)
     except Exception:
         pass
 
@@ -68,7 +71,27 @@ def notify_review(
     url: str = "",
     note: str = "",
     force: bool = False,
+    request_at: float = 0,
 ) -> dict:
+    """Serialize local and remote alerts in one M6 ledger. Never fail the edit."""
+    if not force and _should_skip_env():
+        return {"sent": False, "skipped": "test_env"}
+    try:
+        if _is_m2():
+            # Forward data on stdin. SSH does not preserve argv quoting.
+            payload = dict(job_id=job_id,title=title,url=url,note=note,force=force,request_at=request_at)
+            remote = """cd '/Users/danrrose/Projects/Claude/Projects/Abs By AI/.claude/skills/_shared' && python3 -B -c 'import json,sys,notify_review as n;print(json.dumps(n.notify_review(**json.load(sys.stdin))))'"""
+            proc = subprocess.run(["ssh","-T","-o","BatchMode=yes","-o","ConnectTimeout=4","m6",remote],
+                                  input=json.dumps(payload),capture_output=True,text=True,timeout=22,check=True)
+            return json.loads(proc.stdout)
+        with STATE_PATH.with_suffix(".lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return _local(job_id,title,url,note,force,request_at)
+    except Exception as exc:
+        return {"sent":False,"error":str(exc)[:200]}
+
+
+def _local(job_id,title,url,note,force,request_at):
     """Send a macOS notification on Dan's M6. Never raises."""
     if not force and _should_skip_env():
         return {"sent": False, "skipped": "test_env"}
@@ -83,6 +106,10 @@ def notify_review(
     state = _load_state()
     if not force:
         last = state.get(dedupe_key)
+        if request_at and url_clean and last and float(last) >= request_at:
+            return {"sent":False,"skipped":"already_notified_for_request"}
+        if request_at and last and float(last)<request_at:
+            last=None
         if last is not None and (now - float(last)) < DEDUPE_SECONDS:
             return {"sent": False, "skipped": "dedupe"}
         # Also dedupe when the URL-less editcap release follows queue.py with URL
@@ -112,22 +139,8 @@ def notify_review(
     )
 
     try:
-        if _is_m2():
-            cmd = [
-                "ssh",
-                "-o",
-                "ConnectTimeout=5",
-                "-o",
-                "BatchMode=yes",
-                "m6",
-                "/usr/bin/osascript",
-                "-e",
-                script,
-            ]
-            target = "m6_via_ssh"
-        else:
-            cmd = ["/usr/bin/osascript", "-e", script]
-            target = "local_m6"
+        cmd = ["/usr/bin/osascript", "-e", script]
+        target = "local_m6"
         res = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
         ok = res.returncode == 0
         if ok:

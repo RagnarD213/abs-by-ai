@@ -10,8 +10,7 @@ nearest upcoming release. Undated and 2027 work goes last. Rule: VIDEO-RULES.md,
                                     exit 0 = go (slot held, also refreshes it), 3 = waiting (do not produce)
                                     5 = remote owner (use editroute/resume.py run), 6 = ownership unresolved
     editcap.py wait JOB [--max-hours 24]
-                                    blocks until JOB holds a slot, then exits 0 (run it in the background:
-                                    the session is re-invoked when it exits). Exit 4 = gave up after max hours.
+                                    blocks until JOB holds a slot, then exits 0. This never starts an editor. Exit 4 = gave up after max hours.
     editcap.py release JOB [--review]
                                     --review: the edit now waits on Dan (review page up, awaiting picks): slot freed,
                                     acquire again when his notes arrive. Without it: the edit is finished.
@@ -312,6 +311,17 @@ def _save(reg):
         json.dump(reg, f, indent=1)
         f.write("\n")
     os.replace(tmp, p)
+    # Preserve the last owner and the pending review across a reboot of /tmp.
+    # Only the observer reads this copy. Never blindly restore production leases.
+    if DIR == Path("/tmp/absbyai-editcap"):
+        try:
+            home = Path.home()/".absbyai-edit-watch"
+            home.mkdir(mode=0o700,exist_ok=True)
+            save = home / ("owners.%s.tmp" % os.getpid())
+            save.write_text(json.dumps(dict(at=time.time(), edits=reg["edits"])))
+            save.replace(home/"owners.json")
+        except OSError as exc:
+            warn("cannot save recovery checkpoint: "+str(exc))
     try:
         os.chmod(p, 0o666)
     except OSError:
@@ -452,6 +462,10 @@ def _entry(reg, job, now, args):
     for k, v in (("title", args.get("title")), ("type", args.get("type")), ("release", args.get("release"))):
         if v:
             e[k] = v
+    if e['state'] in ('new','with-dan','stalled'):
+        for field in ('wake','ai','waiter_pid','waiter_seen','waiter_start','link','question'):
+            e.pop(field,None)
+        e['request_at'] = now
     if ai:
         e["ai"] = ai
     if wake:
@@ -472,6 +486,13 @@ def acquire(job, title=None, type_=None, release=None, today=None, ctx=None, pri
         with _locked():
             now, rq, cal = ctx or _context(today)
             reg = settle(_load(), now, rq, cal)
+            previous = reg['edits'].get(job, {})
+            ai, thread = _who()
+            if (not ctx and not os.environ.get("EDIT_BATCH_TOKEN") and ai == "codex" and thread
+                    and previous.get("state") in ("active", "waiting", "promoted", "parked")
+                    and previous.get("ai") == "codex" and previous.get("wake")
+                    and previous["wake"] != thread):
+                return EXIT_WAIT, job + ": already assigned to a different Codex chat. Do not start a second editor."
             e = _entry(reg, job, now, dict(title=title, type=type_, release=release))
             if priority:e['priority']=True
             st = e.get("state")
@@ -507,10 +528,11 @@ def acquire(job, title=None, type_=None, release=None, today=None, ctx=None, pri
             line = [x["job"] for x in order(reg, cal)]
             d, why = cal.date(job, e.get("release"))
             return EXIT_WAIT, ("{}: WAITING, number {} of {} in line (release {}, {}). All {} edit slots are in use. "
-                               "Do not render, generate or build. Arm the auto-start (Claude: `editcap.py wait {}` in the "
-                               "background; Codex: a heartbeat that runs `editcap.py acquire {}`), tell Dan, then stop."
-                               .format(job, line.index(job) + 1, len(line), d if d != UNDATED else "undated", why, CAP,
-                                       job, job))
+                               "Do not render, generate or build. Claude: use editcap.py wait {} in the background. "
+                               "Codex: keep this chat attached or create and read back a five-minute heartbeat in "
+                               "the requesting chat through review delivery. A waiter alone only acquires a slot. "
+                               "See scripts/edit-watch/README.md before leaving."
+                               .format(job, line.index(job) + 1, len(line), d if d != UNDATED else "undated", why, CAP, job))
     except (LockTimeout, OSError) as ex:
         warn("registry not available ({}); allowing the edit (fail-open)".format(ex))
         return EXIT_GO, "{}: edit cap unavailable, allowed.".format(job)
@@ -531,8 +553,10 @@ def release(job, review=False, ctx=None, today=None, handoff_at=None, question=N
             if e is not None:
                 if review:
                     e.update(state="with-dan", since=now, reason="waiting on Dan's review or picks")
-                    e.pop("question", None)
-                    e.pop("link", None)
+                    if question and link or not e.get('review_event') or e['review_event'] < e.get('request_at',0):
+                        e.pop("question", None)
+                        e.pop("link", None)
+                    e['review_event'] = handoff_at or now
                     if question and link:
                         e.update(question=question, link=link)
                     _note(reg, now, job, "with Dan")
@@ -549,7 +573,7 @@ def release(job, review=False, ctx=None, today=None, handoff_at=None, question=N
         warn("registry not available ({}); nothing released".format(ex))
         return (1 if handoff_at is not None else EXIT_GO), "{}: edit cap unavailable.".format(job)
     msg = ["{}: slot released{}.".format(job, " (with Dan)" if review else " (finished)")]
-    if review and not os.environ.get("EDITCAP_DIR"):
+    if review and handoff_at is None and not os.environ.get("EDITCAP_DIR"):
         try:
             shared_dir = str(Path(__file__).resolve().parent.parent)
             if shared_dir not in sys.path:
@@ -560,6 +584,7 @@ def release(job, review=False, ctx=None, today=None, handoff_at=None, question=N
                 title=(e.get("title") if isinstance(e, dict) else "") or "",
                 url=link or "",
                 note=question or "",
+                request_at=(e or {}).get("request_at",0),
             )
         except Exception:
             pass
@@ -690,6 +715,21 @@ def view(today=None, ctx=None):
     return settle(reg, now, rq, cal), now, rq, cal
 
 
+def continuation(e, now):
+    if e.get("ai") == "codex":
+        try:
+            proof = json.loads((Path.home()/".absbyai-edit-watch"/"proof.json").read_text())
+            row = proof["jobs"][e["job"]]
+            if (0 <= now - proof["at"] < 300 and row["thread"] == e["wake"]
+                    and row["request"] == e.get("request_at", e.get("waiting_since") or e["since"])):
+                return row["coverage"]
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        return "restart unverified; keep requesting chat attached"
+    return ("auto-start armed" if _alive(e.get("waiter_pid")) else
+            "gemini chat" if e.get("ai") == "gemini" else "no auto-start process running")
+
+
 def status(as_json=False, ctx=None):
     reg, now, rq, cal = view(ctx=ctx)
     used = occupancy(reg, rq)
@@ -715,7 +755,7 @@ def status(as_json=False, ctx=None):
             out.append("  {}. {} {}: not registered, counted because it has steps in the render queue{}".format(
                 n, j, title(j), rqtxt))
         elif e["state"] == "promoted":
-            out.append("  {}. {} {} [{}]: slot reserved {} ago, starting{}".format(
+            out.append("  {}. {} {} [{}]: slot reserved {} ago, editor start unconfirmed{}".format(
                 n, j, title(j), e.get("ai", "?"), _ago(e.get("since"), now),
                 "" if _alive(e.get("waiter_pid")) else " (no auto-start process running: needs a wake message)"))
         elif e["state"] == "active":
@@ -731,9 +771,7 @@ def status(as_json=False, ctx=None):
     out.append("WAITING, in start order (soonest release first)")
     for i, e in enumerate(line, 1):
         d, why = cal.date(e["job"], e.get("release"))
-        armed = ("auto-start armed" if _alive(e.get("waiter_pid")) else
-                 "codex heartbeat" if e.get("ai") == "codex" else
-                 "gemini chat" if e.get("ai") == "gemini" else "no auto-start process running")
+        armed = continuation(e, now)
         out.append("  {}. {} {} [{}]: release {} ({}), waiting {}, {}".format(
             i, e["job"], title(e["job"]), e.get("ai", "?"), _pretty(d), why, _ago(e.get("waiting_since"), now), armed))
     if not line:

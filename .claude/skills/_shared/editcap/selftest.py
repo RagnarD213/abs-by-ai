@@ -188,6 +188,7 @@ def main():
     env = dict(os.environ, EDITCAP_DIR=str(d), EDITCAP_NO_RENDERQ="1", EDITCAP_POLL="0.3",
                EDITCAP_TODAY=TODAY.isoformat())
     env.pop("CLAUDE_CODE_SESSION_ID", None)
+    env["CODEX_THREAD_ID"]="11111111-1111-4111-8111-111111111111"
     cli = lambda *a: subprocess.run([sys.executable, str(HERE / "editcap.py")] + list(a), env=env,
                                     capture_output=True, text=True)
     codes = [cli("acquire", j).returncode for j in ("RO-24", "RO-27", "SL-06", "RA-09", "RO-14")]
@@ -197,8 +198,8 @@ def main():
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
     time.sleep(1.5)
     st = cli("status").stdout
-    check("CLI: status shows the waiter in line with auto-start armed",
-          waiter.poll() is None and "1. SL-18" in st and "auto-start armed" in st, st)
+    check("CLI: a waiting process does not prove a Codex restart",
+          waiter.poll() is None and "1. SL-18" in st and "restart unverified" in st and "codex heartbeat" not in st, st)
     cli("release", "RO-24")
     try:
         out, _ = waiter.communicate(timeout=10)
