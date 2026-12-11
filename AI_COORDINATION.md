@@ -61,7 +61,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **WV-08:REVIEW:2026-12-10:Claude:M6.** [R3](http://127.0.0.1:9813/).
 
-**Joint Vigor F6:GATE:2026-12-10:Claude:M6.** Page jv-f6-9tq4wz; send Fri after gate.
+**Joint Vigor F6:SENT:2026-12-11:Claude:M6.** Awaiting Eric.
 
 **DS-83:HOLD:2026-12-07:Gemini.** Setup complete (R2-X3 approved, 4 uploads verified); waitlist Sat Feb 27 9 AM CT. [Receipt](Docs/DS83_SETUP_RECEIPT_20261207.md).
 
@@ -80,7 +80,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:REVIEW:2026-12-11:Codex:M2.** [R16 iPhone quiz excerpt](http://127.0.0.1:10552/) is rendered and verified for Dan. The 1:03 lip-sync, 2:24 motion and 4.34-second walk-in are approved. Full render awaits the outstanding opening review.
+**RA-25:REVIEW:2026-12-11:Codex:M2.** The [R17 opening and rewind](http://127.0.0.1:10553/) is rendered and verified for Dan. His 4.34-second walk-in, the R16 iPhone quiz, the R15 1:03 lip-sync and the 2:24 motion are locked. Full render awaits his opening review.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
