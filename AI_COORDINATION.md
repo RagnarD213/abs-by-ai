@@ -35,6 +35,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-43:ACTIVE:2026-12-11:Codex:M2.** Dan requested the approved AAG VSL and upsell voice. Queued for Voice E opening, full ad awaits approvals.
 **RA-37:BLOCKED:2026-12-11:Codex:M6.** Both Macs full; queue registration blocked by M2 installed-release audio-reference verification failure. No render or queued worker. Next: Codex repairs queue then resumes. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
+**[DS-80 — COVER REVIEW 2026-12-11, Codex M6.](http://127.0.0.1:23980/)** Eight covers ready. The byte-matched approved Round 1 and backup are verified. Awaiting the cover pick and delivery clearance.
+
 **RA-37:BLOCKED:2026-12-11:Codex.** Queue storage repaired; M2 Claude login expired. Dan signs in, then Codex resumes R1. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
 
 **RA-36:IN-PROGRESS:2026-12-11:Claude:M2.** AAG L01 R1 first review in prep.
@@ -45,6 +47,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 [**DS-85:REVIEW:2026-12-10:Codex:M2.**](http://127.0.0.1:11085/)
 **WV-09:WAIT-SLOT:2026-12-11:Claude:M2.** White kitchen, forest graphics; auto-start armed.
+**DS-85:R2-WAITING:2026-12-11:Codex:M2.**
+**WV-09:HOLD:2026-12-10:Claude:M2.** R2 prepped; awaits WV-08 kitchen/graphics pick.
 
 **DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
 
@@ -60,7 +64,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **WV-11:REVIEW:2026-12-11:Claude:M6.** [R2](http://127.0.0.1:11011/)
 
-**WV-08:REVIEW:2026-12-10:Claude:M6.** [R3](http://127.0.0.1:9813/).
+**WV-08:REVIEW:2026-12-11:Claude:M6.** [R3b choices](http://127.0.0.1:9827/).
 
 **Joint Vigor F6:SENT:2026-12-11:Claude:M6.** Awaiting Eric.
 
@@ -81,7 +85,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
 
-**RA-25:REVIEW:2026-12-11:Codex:M2.** The [R17 opening and rewind](http://127.0.0.1:10553/) is rendered and verified for Dan. His 4.34-second walk-in, the R16 iPhone quiz, the R15 1:03 lip-sync and the 2:24 motion are locked. Full render awaits his opening review.
+**RA-25:IN_PROGRESS:2026-12-11:Codex:M2.** Dan approved the [R17 opening and rewind](http://127.0.0.1:10553/) and authorized the R18 full render on the M2. His 4.34-second walk-in, both iPhone quiz inserts, the R15 1:03 lip-sync and the 2:24 motion are locked.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
@@ -91,7 +95,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-23:FINALIZED:2026-12-10:Codex.** Dan approved the full R4 landscape ad. Exact master filed on the M6. [Open setup handoff](Handoffs/handoff-20261210-ra23-gat-l17-ad-setup.md). Dan starts the setup chat in Codex.
 
-**RO-40:REVIEW:2026-12-06:Codex:M2.** [R8 samples](http://127.0.0.1:10648/). Awaiting Dan’s background choice before the full cut.
+**RO-40:REVIEW:2026-12-11:Codex:M2.** [Full R8 Daylight Gym](http://127.0.0.1:10660/). Awaiting Dan’s review of framing, captions and pacing.
 
 
 
