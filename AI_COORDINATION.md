@@ -33,11 +33,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**RA-37:BLOCKED:2026-12-11:Codex:M6.** Both Macs full; queue registration blocked by M2 installed-release audio-reference verification failure. No render or queued worker. Next: Codex repairs queue then resumes. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
+**RA-37:BLOCKED:2026-12-11:Codex.** Queue storage repaired; M2 Claude login expired. Dan signs in, then Codex resumes R1. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
 
 **RA-36:IN-PROGRESS:2026-12-11:Claude:M2.** AAG L01 R1 first review in prep.
 
-**RA-44:WAITING-SLOT:2026-12-11:Claude:M6.** AAG S02 Are Vegans Healthier? Prep done (take map, plan), 1st in edit line. `/Volumes/SSK SSD/_edit_work/RA-44/r1/plan/PLAN_R1.md`.
+**RA-44:WAIT-SLOT:2026-12-11:Claude:M6.**
 
 **[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
 
@@ -71,7 +71,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **SL-29:HOLD:2026-12-06:Antigravity.** Setup complete (R2 X1/X1/X2 approved, 12 uploads verified); waitlist Feb 22-24 9 AM CT. [Receipt](Docs/SL29_SETUP_RECEIPT_20261206.md).
 
-**SixPackAbs Articles:BLOCKED:2026-12-10:Antigravity.** Nine ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`, `qvNGMIko6qQ`, `AsGigxB9Edo`, `JcHZYuqyn0M`, `nn4UgqJchhg`) passed `build.py --check`, 0 unworked gaps left; cannot publish without WordPress plugin. Next: install WordPress plugin and publish all 9.
+**SixPackAbs Articles:BLOCKED:2026-12-11:Antigravity.** Eleven ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`, `qvNGMIko6qQ`, `AsGigxB9Edo`, `JcHZYuqyn0M`, `nn4UgqJchhg`, `7sOSvW5zCo0`, `4a55jDzpPL0`) passed `build.py --check`, 0 unworked gaps left; cannot publish without WordPress plugin. Next: install WordPress plugin and publish all 11.
 
 **DS-54:HOLD:2026-12-05:Codex.** R2-A setup complete. [Waitlist receipt](Docs/DS54_SETUP_STATUS_20261205.md), planned Feb 20 at 9 AM Central.
 
