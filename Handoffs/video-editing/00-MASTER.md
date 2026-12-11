@@ -310,7 +310,7 @@ Dan approved the RO-39 R2 visual pass and Round 2 thumbnail X1 on December 2, 20
 | [RA-34](RA-34-great-again-t-s13-how-to-keep-your-gut-after-40.md) | Great Again T S13: How To Keep Your Gut After 40 | C1906 | DRAFT: asset choices waiting for Dan | S |
 | [RA-35](RA-35-great-again-t-s21-the-frog-study-in-45-seconds.md) | Great Again T S21: The Frog Study In 45 Seconds | C1906 | FINALIZED | S |
 | [RO-39](RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md) | I Crashed My Tesla Because I Didn't Trust FSD | C1914 | UPLOADED | L |
-| [RO-40](RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. | C1914 + C1915 | R8 · [Choose a background](http://127.0.0.1:10648/) | L |
+| [RO-40](RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. | C1914 + C1915 | R8 · Daylight Gym approved · waiting for M2 | L |
 | [RO-41](RO-41-i-ranked-15-healthy-foods-from-actually-healthy-to-basically.md) | I Ranked 15 "Healthy" Foods From Actually Healthy To Basically Candy | C1915 | BLOCKED | L |
 | [RO-42](RO-42-why-bulking-is-a-scam.md) | Why Bulking Is a Scam | C1915 | [R4 review](http://127.0.0.1:10914/) · R5 motion queued on M6 | L |
 | [RO-43](RO-43-7-fitness-rules-that-are-completely-made-up.md) | 7 Fitness Rules That Are Completely Made Up | C1915 | READY | L |
@@ -328,7 +328,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 |---|---|---|---|---|
 | [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | DRAFT: asset choices waiting for Dan | L |
 | [WV-09](WV-09-all-american-greens-upsell-1-pre-paid-packs.md) | All American Greens Upsell 1: Pre-Paid Packs | C1990 | IN PROGRESS | M |
-| [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | IN PROGRESS | M |
+| [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | DRAFT: asset choices waiting for Dan | M |
 | [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | DRAFT: asset choices waiting for Dan | M |
 | [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | IN PROGRESS | M |
 | [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | READY | M |
