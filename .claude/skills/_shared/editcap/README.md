@@ -30,8 +30,7 @@ on 8, ~7.8 GB swap), heavy waiters sat 3-5 hours and no video finished all day.
 3. **Edit finished** (final delivered and approved, or handed to setup): `python3 $E release RO-27`.
 4. If `release` prints `WAKE claude local_...` lines, a promoted Claude waiter has no auto-start process running:
    send it that message with `mcp__ccd_session_mgmt__send_message` (or `SendMessage`). `WAKE codex <id>` lines are for
-   a Codex session (`send_message_to_thread`); a Claude session cannot reach Codex threads, the Codex heartbeat
-   covers it. `python3 $E wakes --claim --ai claude` lists and claims them.
+   a Codex session (`send_message_to_thread`); a Claude session cannot reach Codex threads, verify [the requesting chat follow-up](../../../../scripts/edit-watch/README.md). `python3 $E wakes --claim --ai claude` lists and claims them.
 
 Exempt (never call it): setup/upload tasks, thumbnail and cover picks, script and doc work, status checks.
 
@@ -68,7 +67,7 @@ one-line summary at the bottom.
   bug prints a warning and allows the edit (exit 0). Nothing here can deadlock an edit.
 
 Limits: a Claude waiter's background `wait` dies if the app quits; after 90 minutes its reservation passes to the
-next edit and `status` shows it stalled. A Codex waiter starts up to 10 minutes late (heartbeat interval).
+next edit and `status` shows it stalled. Codex waiters only acquire a slot. Check the original chat separately.
 
 ## Files
 
