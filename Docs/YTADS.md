@@ -6,9 +6,9 @@ Both engagement remarketing campaigns (`24316408288`, `24437265255`) are **PAUSE
 
 | Key | Campaign ID | Active Ad Group ID | Daily Budget | Role & Rules |
 |---|---|---|---:|---|
-| `views-us` | `24611435493` | `202408687363` | $25/day | `[1.2K VIEWS]` US ONLY (new): Long-form ONLY, in-feed only; auto-pauses at **1,200 YouTube views** |
-| `views-tier1` | `24611435691` | `208402008888` | $10/day | `[1.2K VIEWS]` Geo Tier 1 (new): Long-form ONLY, in-feed only; auto-pauses at **1,200 YouTube views** |
-| `views-tier2` | `24122099676` | `205816771194` | $5/day | `[1.2K VIEWS] [EMERGENCY]` Geo Tier 2 (existing, $0.05 tCPA): Long-form added PAUSED, auto-enabled after **48h** if still < 1,200 views, auto-paused at **1,200 views** |
+| `views-us` | `24611435493` | `202408687363` | $25/day | `[1.2K VIEWS]` US ONLY (new): Long-form ONLY, in-feed only; Newest-First Spotlight (1 video at a time), auto-pauses at **1,200 YouTube views** and rotates to next newest |
+| `views-tier1` | `24611435691` | `208402008888` | $10/day | `[1.2K VIEWS]` Geo Tier 1 (new): Long-form ONLY, in-feed only; Newest-First Spotlight (1 video at a time), auto-pauses at **1,200 YouTube views** and rotates to next newest |
+| `views-tier2` | `24122099676` | `205816771194` | $5/day | `[1.2K VIEWS] [EMERGENCY]` Geo Tier 2 (existing, $0.05 tCPA): Newest-First Spotlight (1 video at a time among >= 48h old & < 1,200 views), auto-pauses at **1,200 views** and rotates |
 | `subs-us` | `24422704023` | `200521202857` | $10/day | `[SUBSCRIBERS]` US ONLY (existing): All new long-form + Shorts; keeps **Top 3** lowest cost/sub (>= $10 spend) + any ad < $10 spend & < 60 days; pauses everything else |
 | `subs-tier1` | `24163535721` | `199955027502` | $10/day | `[SUBSCRIBERS]` Geo Tier 1 (existing): Same Top 3 + $10 / 60-day rules independently |
 
