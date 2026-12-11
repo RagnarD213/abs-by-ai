@@ -58,7 +58,7 @@ def private_records():
     return [x for p in sorted((HOME/'intake').glob('*.json')) for x in read(p)['rows']]
 
 def inputs():
-    files=[CAT/'catalog.json',CAT/'broll-cut-list.json',Path(CFG['register'])]
+    files=[HOME/'copies.json',HOME/'reports.json',HOME/'checks.json',HOME/'filing.json',CAT/'catalog.json',CAT/'broll-cut-list.json',Path(CFG['register'])]
     files+=list(INDEX.glob('*/*.roll.json'))+list(INDEX.glob('*/*.roll/words.json'))
     files+=list(INDEX.glob('shoot-*/*.transcript.json'))+list(INDEX.glob('shoot-*/queue-jobs/*.json'))
     files+=list((HOME/'intake').glob('*.json'))+list((HOME/'changes').glob('*.json'))
@@ -96,6 +96,7 @@ def update(db,events):
         if typ=='asset':
             x=ev['data']
             old=lookup.get(x['id'])
+            if old and old['origin']=='intake' and old.get('path')==x.get('path'):old=None
             if old and old['origin']!='events':raise ValueError('protected ID')
             if old and old['state']=='excluded':x.update(state='excluded',reason=old['reason'])
             lookup[x['id']]=x
@@ -165,6 +166,14 @@ def build(files,inv,changes):
                 add([row(sid('J',p.stem,a['file'],a.get('in')),join(p.stem,d.get('title')),'report','job maps','report',
                     (a.get('lav') or {}).get('file',''),shoot=datetime.datetime.strptime(p.parents[1].name[6:],'%Y%m%d').date().isoformat(),file=a['file'],start=a.get('in'),end=a.get('out'),notes=str(p))])
     add([x for i,x in cards.items() if i not in seen])
+    copies=read(HOME/'copies.json',{})
+    for x in db['rows']:
+        if x['origin']!='sidecars' or x.get('path') not in copies:continue
+        target,sha,size=copies[x['path']]
+        if size!=x.get('size'):continue
+        x.setdefault('copies',[]).append(target)
+        x['sha256']=sha
+        if x['precision']=='roll':x['duplicates']=1
     registered={p for x in db['rows'] for p in [x.get('path'),*x.get('copies',[])]}
     for d in inv.values():
         for item in d['rows']:
@@ -268,7 +277,7 @@ def sync(full=False,remote=False,incoming=None):
         (HOME/'failure.json').unlink(missing_ok=True)
     if MASTER and not remote and CFG.get('peer'):
         try:
-            if read(HOME/'sent.json',{}).get('digest')!=digest(blob):
+            if (HOME/'mirror-gap.json').exists() or read(HOME/'sent.json',{}).get('digest')!=digest(blob):
                 ssh('m6','mirror',blob)
                 atomic(HOME/'sent.json',{'digest':digest(blob)})
             else:ssh('m6','confirm',digest(blob).encode())

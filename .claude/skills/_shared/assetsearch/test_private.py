@@ -128,6 +128,17 @@ class LibraryTests(unittest.TestCase):
         r=self.results('"sample speech"')[0]
         self.assertEqual((r['id'],r['start'],r['end']),(rid,1,3))
 
+    def test_delivery_plan_and_protection(self):
+        self.call('workflow','plan',self.d)
+        decision=self.d/'timeline.json'
+        self.put(decision,dict(photos=[],graphics=[dict(name='surprise',beat=[5,6])]))
+        self.call('hook','preflight',self.d,'a'*64,self.d/'result.mov',decision,fail=True)
+        self.put(decision,dict(broll=[dict(beat=[5,6],path=str(self.h/'clip.txt'))]))
+        self.call('hook','preflight',self.d,'a'*64,self.d/'result.mov',decision)
+        self.call('hook','handoff','OLD-1')
+        self.call('hook','handoff','DS-777',fail=True)
+        self.call('hook','resume','DS-777','sample narration')
+
     def test_concurrent_events(self):
         processes=[]
         for i,kind in enumerate('photo graphic music sound animation screen image template ai stock export demo'.split()):

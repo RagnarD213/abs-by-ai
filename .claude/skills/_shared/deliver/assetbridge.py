@@ -5,7 +5,9 @@ from pathlib import Path
 BASE=Path.home()/'.absbyai-library'
 def run(action,*args,required=True,payload=None):
     installed=(BASE/'config.json').is_file()
-    if not installed:return
+    if not installed:
+        if required and BASE.exists():raise RuntimeError('Private library configuration unavailable')
+        return
     try:
         cmd=[sys.executable,'-B',str(BASE/'live'/'hook.py'),action,*map(str,args)]
         result=subprocess.run(cmd,input=json.dumps(payload) if payload is not None else None,

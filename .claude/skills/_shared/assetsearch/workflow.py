@@ -74,6 +74,8 @@ def plan_search(plan,db):
     for n in plan['needs']:
         q=n['query']
         choices=lookup(db,q,scope,plan.get('audience',''),n.get('mode',''))
+        if n.get('dan_direction') and n.get('pick') and not any(c['id']==n['pick'] for c in choices):
+            choices=lookup(db,n['pick'],scope)+choices
         if n['type']=='demo':
             choices=[x for x in choices if x['kind'] in ('real','raw','ai','demo')]
             choices.sort(key=lambda x:x['kind'] not in ('real','raw'))
@@ -133,6 +135,8 @@ def validate(plan,edl,db,video_hash=None):
             require(ticket['job']==r['job'] and ticket['plan']==digest(plan) and ticket['need']['need']==n,'unsearched outside asset')
             require(reason(n),'missing pass reason')
         x=byid[u['id']]
+        allowed={'photo':{'photo'},'music':{'music'},'sound':{'sound'},'screen':{'screen','screenshot'},'template':{'template'},'graphic':{'template','graphic','logo','animation'},'animation':{'ai','animation','template'},'image':{'image','screenshot','graphic','photo','logo'},'footage':{'raw','real','ai','screen','stock','demo'},'demo':{'real','raw','ai','demo'},'source':{'raw','screen','real'}}
+        require(x['kind'] in allowed[n['type']],'asset category mismatch: '+k)
         require(x['scope']==r['scope'] and x['state']!='excluded','excluded or wrong collection: '+k)
         require(x['kind'] not in ('report','export') and x.get('path') and u['path']==x['path'],'wrong source path: '+k)
         require(available([dict(x)])[0].get('accessible'),'unavailable source: '+k)
@@ -185,7 +189,32 @@ def locate(path):
         if (a/'ASSET_PLAN.json').is_file():return a
     raise ValueError('missing ASSET_PLAN.json at '+str(p))
 
-def gate(directory,action,job='',sha='',key='',expected_round=None):
+def compare_decisions(edl,decision_path):
+    if not decision_path:return
+    raw=read(decision_path)
+    for name,kinds in [('graphics',('graphic','animation','template')),('ai_inserts',('footage','image','animation','graphic')),('real_photos',('photo',)),('broll',('footage','demo','screen')),('music',('music',)),('sfx',('sound',))]:
+        entries=raw.get(name) or []
+        if isinstance(entries,dict):entries=[entries]
+        if isinstance(entries,str):entries=[{'path':entries}]
+        seen=set()
+        for entry in entries:
+            require(isinstance(entry,dict),'unsupported decision shape: '+name)
+            beat=entry.get('beat') or [entry.get('at')]
+            path=entry.get('mov') or entry.get('path')
+            def same(u):
+                if entry.get('asset_key') and entry['asset_key']!=u['key']:return False
+                if beat[0] is not None and abs(u['at']-float(beat[0]))>.05:return False
+                if path:
+                    expected=(Path(decision_path).parent/path).resolve()
+                    if expected not in [Path(p).resolve() for p in (u.get('path'),u.get('rendered_path')) if p]:return False
+                return u['type'] in kinds and u['key'] not in seen
+            match=next((u for u in edl['uses'] if same(u)),None)
+            require(match,'unsearched or changed delivery decision: '+name)
+            seen.add(match['key'])
+    if raw.get('asset_timeline_sha256'):
+        require(raw['asset_timeline_sha256']==digest(edl),'timeline no longer matches renderer')
+
+def gate(directory,action,job='',sha='',key='',expected_round=None,decision_path=None):
     d=locate(directory)
     plan=read(d/'ASSET_PLAN.json')
     if job:require(plan['job']==job,'wrong job folder')
@@ -194,7 +223,9 @@ def gate(directory,action,job='',sha='',key='',expected_round=None):
     if action=='plan':return plan_search(plan,db)
     if action=='source':return source(plan,key,db)
     edl=read(d/'ASSET_EDL.json')
+    compare_decisions(edl,decision_path)
     if action=='delivery':return deliver(plan,edl,db,sha)
+    if action=='preflight':return validate(plan,edl,db,sha)
     if action=='check':return validate(plan,edl,db)
     raise ValueError('unknown gate')
 

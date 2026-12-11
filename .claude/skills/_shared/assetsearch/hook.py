@@ -43,7 +43,8 @@ def route(action,*args):
         job=args[0]
         if not safe(job).exists() and job in read(HOME/'rollout.json')['prior']:
             atomic(safe(job)/'prior-seen',b'1')
-        if action=='intake' and len(args)>2 and args[2]=='new':atomic(safe(job)/'enrolled',b'1')
+        if (action=='intake' and len(args)>2 and args[2]=='new') or (action=='queue' and len(args)>2 and str(args[2]) not in ('0','None') and int(args[2])>read(HOME/'rollout.json').get('rounds',{}).get(job,999999)):
+            atomic(safe(job)/'enrolled',b'1')
         intake(job,args[1] if len(args)>1 else '',action)
         return
     if action in ('finalize','handoff'):
@@ -63,14 +64,15 @@ def route(action,*args):
         return
     directory=args[0]
     packet=read(Path(directory)/'WORK_PACKET.json',{})
-    job=packet.get('job') or job_at(directory) or (job_at(args[2]) if action=='delivery' and len(args)>2 else '')
+    job=packet.get('job') or job_at(directory) or (job_at(args[2]) if action in ('delivery','preflight') and len(args)>2 else '')
     if exempt(job,directory):return
-    if not job and action=='delivery' and len(args)>2 and Path(args[2]).stat().st_mtime<read(HOME/'rollout.json')['at']:return
+    if not job and action in ('delivery','preflight') and len(args)>2 and Path(args[2]).stat().st_mtime<read(HOME/'rollout.json')['at']:return
     if action=='source':
         for key in args[1:]:gate(directory,action,job,key=key)
-    elif action=='delivery':
+    elif action in ('delivery','preflight'):
         sha=args[1]
-        body=gate(directory,action,job,sha=sha,expected_round=packet.get('revision_number'))
+        body=gate(directory,action,job,sha=sha,expected_round=packet.get('revision_number'),decision_path=args[3] if len(args)>3 else None)
+        if action=='preflight':return
         if len(args)>2:
             x=file_row(Path(args[2]),'export','events',scope=scope_for(body['job']))
             x.update(state='excluded',reason='draft reference only',sha256=sha,uses=body['uses'],job=body['job'],round=body['round'])

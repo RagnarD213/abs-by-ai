@@ -320,7 +320,7 @@ def run(args):
         if not os.environ.get('EDIT_QUEUE_DIR'):
             if args.state == 'in_progress':
                 _assets['event']('resume', args.id, find(data,args.id).get('title',''))
-            if args.state in ('delivered', 'finalized') and str(args.by or '').lower() in ('claude','codex','gemini','antigravity','grokbot'):
+            if args.state in ('delivered', 'finalized') and re.search(r'claude|codex|gemini|antigravity|grokbot', str(args.by or args.editor or find(data,args.id).get('editor') or ''), re.I):
                 _assets['run']('finalize' if args.state=='finalized' else 'handoff', args.id)
         j = set_state(data, args.id, args.state, args.by, args.note, args.editor, args.needs)
         if question:

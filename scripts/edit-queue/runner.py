@@ -233,7 +233,7 @@ def write_work_packet(job, workdir, run_id, prior_delivery=None):
         import runpy as _asset_runpy
         _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[2] / '.claude/skills/_shared/deliver/assetbridge.py'))
         if not os.environ.get('EDIT_QUEUE_DIR'):
-            _assets['event']('queue', job['id'], job.get('title') or '')
+            _assets['event']('queue', job['id'], job.get('title') or '', packet['revision_number'])
     except Exception as _asset_error:
         print("Library update pending:", _asset_error, file=__import__("sys").stderr)
     return packet

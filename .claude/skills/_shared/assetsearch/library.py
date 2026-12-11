@@ -157,16 +157,19 @@ def search(db,query,scope='business',kind='',mode='',history=False,limit=15,audi
         hay=raw+' '+x.get('tags','')+' '+x.get('shape','')+' '+x.get('provider','')+' '+x.get('file','')+' '+x.get('shoot','')+' '+x['kind']
         if not ts.issubset(tokens(hay)):continue
         score=80 if q in norm(raw) else 42
-        score+=dict(real=25,ai=14,stock=6).get(x['kind'],0)
+        score+=dict(real=44,ai=18,stock=6).get(x['kind'],0)
         score+=28 if x['state']=='ready' else -50 if x['state']=='excluded' else 0
         score+=8 if x.get('favorite') else 0
         score+=7 if x.get('availability') in ('present','receipt + size','verified') else 0
+        score+=4 if x.get('intended_use')=='correct demonstration' else 0
         score-=min(8,len(x.get('uses',[])))+12*bool(audience and audience in str(x.get('uses',[])))
         if x['precision']=='take' and mode!='speech' and not exact:score-=35
         add(x,score,'phrase' if q in norm(raw) else 'terms')
     if exact and mode!='action' and not kind:
+        blocked_rolls={r.get('roll',r['id']) for r in db['rows'] if r['state']=='excluded' and r['origin']=='sidecars'}
         for roll,track in db['words'].items():
-            if track['scope']!=scope or (track.get('blocked') and not history): continue
+            if roll in blocked_rolls and not history:continue
+            if track['scope']!=scope or ((track.get('blocked') or track['base'].get('state')=='excluded') and not history): continue
             s=track['text']
             i=(' '+s+' ').find(' '+q+' ')
             if i<0:continue

@@ -248,13 +248,13 @@ def load_plan(path, video):
 
 
 # ---------------------------------------------------------------------------- running
-def run(video, fmt, plan_path=None, only=None):
+def run(video, fmt, plan_path=None, only=None, library_check=True):
     plan = load_plan(plan_path, video)
     from pathlib import Path as _AssetPath
     import runpy as _asset_runpy
     _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[4] / '.claude/skills/_shared/deliver/assetbridge.py'))
-    if not only:
-        _assets['run']('delivery', plan['_dir'], plan['_sha256'], os.path.abspath(video))
+    if not only and library_check:
+        _assets['run']('preflight', plan['_dir'], plan['_sha256'], os.path.abspath(video), os.path.abspath(plan_path) if plan_path else '')
     F = FMT.config_for(fmt, plan.get("caption_mode"))
     rows_cfg, na = F["rows"], F.get("not_applicable", {})
     declared = plan.get("declare") or {}
@@ -397,8 +397,13 @@ def main():
         raise SystemExit(f"not on disk: {A_.video}")
 
     t0 = time.time()
-    pr, plan, rows = run(A_.video, A_.fmt, A_.plan, set(A_.row) if A_.row else None)
+    pr, plan, rows = run(A_.video, A_.fmt, A_.plan, set(A_.row) if A_.row else None, library_check=not A_.no_stamp)
     v, fails, unmeasured, pending, reviews = verdict(rows)
+    if v == 'PASS' and not A_.row and not A_.no_stamp:
+        import runpy
+        runpy.run_path(os.path.join(HERE, 'assetbridge.py'))['run'](
+            'delivery', plan['_dir'], plan['_sha256'], os.path.abspath(A_.video),
+            os.path.abspath(A_.plan) if A_.plan else '')
 
     print(f"\nDELIVERY GATE {GATE_VERSION}   {os.path.basename(A_.video)}")
     print(f"  format {A_.fmt}   {pr['size']} @ {pr['fps_str']}   {C.mmss(pr['vdur'])}"

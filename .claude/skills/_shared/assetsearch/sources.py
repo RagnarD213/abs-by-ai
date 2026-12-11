@@ -42,8 +42,8 @@ def catalog(d,checks,filing):
         m=re.search(r'source ([\w.-]+) ([\d.]+)-([\d.]+) s \(([^)]+)',notes)
         if m and not s:
             s={'file':m[1],'in':float(m[2]),'out':float(m[3])}
-        provider=re.search(r'(storyblocks[- ]sbv|pexels|pixabay)[^0-9]{0,15}(\d{4,})',join(c.get('slug'),text,c.get('legacy_name')),re.I)
-        provider=(('SBV' if 'sbv' in provider[1].lower() else provider[1].title())+'-'+provider[2]) if provider else ('Pexels' if 'pexels' in text.lower() else '')
+        provider=re.search(r'(storyblocks[- ]sbv|pexels|pixabay)[^0-9]{0,15}(\d{4,})',join(c.get('slug'),text,c.get('legacy_name'),c.get('source_path'),c.get('tags')),re.I)
+        provider=(('SBV' if 'sbv' in provider[1].lower() else provider[1].title())+'-'+provider[2]) if provider else ('Pexels' if 'pexels' in str(c).lower() else '')
         kind='export' if re.search(r'/realdemos/out/|/edited (?:ads|longform)',str(c.get('source_path')),re.I) else c['kind']
         name=c.get('exercise') if c.get('identity_note') else join(c.get('exercise'),c.get('description'))
         tags=join(c.get('aliases'),c.get('people'),s.get('file'),*[c.get(k) for k in ['equipment','angle','category','intended_use','model']])
@@ -58,6 +58,10 @@ def catalog(d,checks,filing):
             **fields(c,'approval intended_use favorite added duration exercise grade usable_action drive_id status approved_demo_source_shots'))
         low=re.search(r'from clip ([0-9.]+) s or later',notes)
         if low:r['range']=[float(low[1]),c['duration']]
+        if c.get('usable_action') and not low:
+            span=c['usable_action']
+            if isinstance(span,dict) and all(isinstance(span.get(k),(int,float)) for k in ('preferred_in','preferred_out')):
+                r['range']=[max(0,span['preferred_in']),min(span['preferred_out'],c['duration'])]
         if r['state']=='ready':
             if not path.is_file() or path.stat().st_size!=c.get('size_bytes'):
                 r.update(availability='changed size' if path.is_file() else 'missing',state='excluded',reason='file changed, needs verification' if path.is_file() else 'missing file')
@@ -163,13 +167,13 @@ def reconcile(rows):
     blocked=defaultdict(list)
     keys=set()
     for x in rows:
-        if x['state']=='excluded' and x['origin'] not in ('archive','reports'):
+        if x['state']=='excluded' and x['origin'] in ('sidecars','catalog','cuts'):
             if x.get('key') and x['origin']=='catalog':keys.add(x['key'])
             s=x.get('source',{})
             if x.get('start') is not None:blocked[x.get('shoot'),s.get('file',x.get('file'))].append(x)
     for x in rows:
         if x.get('key') in keys and x['state']!='excluded':x.update(state='excluded',reason='same content as excluded clip')
-        if x['origin'] in ('sidecars','cuts','reports','offload','intake','job maps') and x['precision']!='take':
+        if x['origin'] in ('sidecars','cuts','reports','offload','intake','job maps'):
             for bad in blocked[x.get('shoot'),x.get('file')]:
                 if bad['id']==x['id']:continue
                 if x.get('start') is None or x.get('end') is None or bad.get('end') is None or (x['start']<bad['end'] and bad['start']<x['end']):
