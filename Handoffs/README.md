@@ -28,7 +28,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [Great Again T S13 paid-ad setup](handoff-20261211-ra34-gat-s13-ad-setup.md), December 11. **YouTube ready.** [Unlisted HD](https://youtu.be/N36HQt874qM) with X2 and English captions. [Paid placement](../Docs/RA34_GAT_S13_AD_SETUP_RECEIPT_20261211.md) awaits campaign settings, approved text and purchase attribution.
 
-- [Slim the startup instructions for Claude, Codex and Gemini](handoff-20261211-startup-instructions-slimdown.md), 2026-12-11. **OPEN: Dan starts it. One owner, his pick: Codex GPT-6.2 Astra High (option B in the file) or Claude Opus 5.5 high. M6, main project folder.** Plan approved by Dan, all phases. Three stages run one after another in separate sessions; Stage 1 first (baseline exam, remove copies, slim the board). Nothing executed yet.
 
 - [Great Again T L30 paid ad setup](handoff-20261211-ra27-gat-l30-ad-setup.md), December 11. Dan approved the exact Round 4 landscape master and horizontal end screen. Dan starts Codex on the M6. First deliverable is the landscape thumbnail selection page.
 
@@ -375,6 +374,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [Startup instructions slimdown](handoff-20261211-startup-instructions-slimdown.md), 2026-12-11. All three stages executed. Dan handles the Claude connector settings. See [one-week watch](../Docs/rules/MISSES.md) before planning any video rulebook split.
 
 - [Overnight editing system stability](handoff-20261130-overnight-system-stability.md), November 30, 2026. **EXECUTED.** Installed and verified on both Macs. Unattended pilot awaits separate approval. [Receipt](../Docs/OVERNIGHT_SYSTEM_STABILITY_20261130.md).
 
