@@ -59,3 +59,9 @@ The M6 board had 2,066 words against a limit of 1,200 at closeout and the Unifie
 Use Git revert for the Stage 2 commits. For the shared memory commit restore only the eight index and hub files from its parent, preserving subsequent edits and the unrelated new memory. The original [frozen files](rules/archive/2026-12-11/) remain available. Private materials are under `~/.startup-slimdown-20261211/stage2/` on each Mac. The M6 has `orig/` (including `X` for global Codex and `private.json` for private retention checks) and `before/`. The M2 has its own index, hubs, skill backups and checkout delta. Its global backup is `~/.startup-slimdown-backups/globals.pwcyUVR6/before/`. Restore only affected files and preserve newer work.
 
 Dan can paste the Gemini prompt into Antigravity on the M6. No Gemini exam or Stage 3 work was started here. Stage 3 can grade the resulting private `gemini-stage2-answers.md` under `~/.startup-slimdown-20261211/` using the same independent method.
+
+## Concurrent change after the exam
+
+After the two Stage 2 pushes, `6e7e4d70` changed the waiting instruction for edit slots in the guide and the shared video rulebook. That separate change made the frozen A075 comparison fail. I matched the core reminder to the newer “verify the restart, tell Dan, and follow through to chat delivery” instruction. The full older wording remains in the original snapshot. The ledger compares every byte on both sides of the replaced phrase. I did not modify the shared video rulebook.
+
+The table above records the tested Stage 2 commits. After the outside change the core is 22,983 bytes. The ledger now counts 119 unique, 51 duplicate and 30 archived sections, with no unaccounted text. The exam scores above predate the separate restart change. The exam and grading materials are unchanged.

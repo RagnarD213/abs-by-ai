@@ -89,3 +89,5 @@ The original snapshots remain frozen. The retention ranges now point to the new 
 - M007 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
 - M008 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
 - M009 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
+
+- A075 archived, the December 11 restart rule in 6e7e4d70 superseded only “arm the auto-start, tell Dan, stop”. Both surrounding spans remain verbatim in video-editing.md. The original is in the frozen AGENTS.md.
