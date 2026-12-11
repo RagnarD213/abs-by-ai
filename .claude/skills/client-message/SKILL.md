@@ -41,6 +41,17 @@ Dan rejected a short reply to a client's numbered notes as reading "a little wei
 - **Vary the acknowledgement, and make it specific.** Don't repeat one formula per note ("You're right." "Agreed." "Good catch."). Own a miss plainly in your own words ("I only bumped them up a little last time, so it's hard to see the difference"). Show you understood a point by restating it ("It does look more like a factory than a fulfillment center").
 - **Write the way Dan talks.** Use contractions and everyday verbs: "bumped them up," "a lot bigger," "really stand out," "As for the full VSL." Plain, warm and short. Don't use stiff summary lines like "I've got them all, and X is next."
 - **Read it aloud before handing it to Dan.** If it sounds like a status report or a checklist, rewrite it as a person typing to a client they know.
+- **Fresh first sentence, no stock openers (Dan, 2026-12-11).** Never open with "As promised" or any phrase Dan has already used to start recent messages. Before handing over a draft, read the opening lines of Dan's last several sent messages in that thread and make sure the new first sentence repeats none of them word for word or in the same shape. A recycled opener reads as an AI template.
+- **Don't imply earlier rounds were less careful (Dan, 2026-12-11).** When mentioning a self-review or extra fixes, frame it as continuing what Dan always does: "Like every round, I reviewed the whole video myself before sending it. This time I went through it several times..." Never write it so the client could infer Dan skipped a full review before ("I also went through the whole video myself this time").
+
+## Pick versus note conflicts: deliver the pick, list the alternatives (Dan, 2026-12-11)
+
+When a client's pick on a review page contradicts their written note (for example, the note asks for two ice cubes gliding past each other, but they picked the version where the cubes come to rest), build the version they picked. Before delivery, check every pick against the original notes. Then in the delivery message:
+
+- Name each conflict plainly: what the note asked for, what they picked, and that the draft uses the pick.
+- Under it, give a short bullet list of the ready alternatives, closest to the note first, with a link where the client can watch them (the existing samples page anchor is fine).
+- Say these are ready to swap in if they meant the note. Don't re-render alternatives in advance.
+- List only real conflicts. Check the rendered frames before calling something a conflict; a padded list makes the review look careless.
 
 The approved version, in outline: thanks plus what's starting now, one paragraph per note led by its topic, the committed delivery day, a separate short paragraph for any other open delivery, then "Dan".
 
