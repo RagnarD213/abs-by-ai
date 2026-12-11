@@ -125,3 +125,4 @@ Each stage is its own commit or small set of commits: `git revert` restores the 
 - 2026-12-11: plan approved, handoff written, nothing executed.
 - 2026-12-11: owner option B (Codex Astra High) added at Dan's question. Owner not yet chosen; still nothing executed.
 - 2026-12-11: Option B, Stage 1 only. Baseline and independent scores recorded. Ledger verified, five-question check passed. See `Docs/STARTUP_SLIMDOWN_STAGE1_RECEIPT_20261211.md` for the board overage, measurements, local exam location and restore notes. Stage 2 awaits Dan.
+- 2026-12-11: Option B, Stage 2 only. Rules in `8197c179`. Ledger passed. Opus 112/120 (54/54 flagged), Sol 97/120, no question below baseline. See `Docs/STARTUP_SLIMDOWN_STAGE2_RECEIPT_20261211.md` for the measurements, retries, separate memory sync and local board status. Dan runs the Gemini prompt if desired and starts Stage 3 himself. Stage 3 has not started.
