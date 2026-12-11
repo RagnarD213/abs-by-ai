@@ -1,8 +1,12 @@
 ---
 name: youtube-packaging
-description: Package an Abs By AI YouTube video for upload — SEO title options, description with UTM link + chapters, tags, pinned comment, thumbnails, and Shorts cutdowns. Use whenever Dan asks to get a video ready for YouTube, make thumbnails, or cut Shorts.
+description: "Prepare organic YouTube packaging with title options, description, tracked link, chapters, tags, pinned comment and thumbnails. Use for “package this video,” “get it ready for YouTube” or “make thumbnails.” Scheduling, paid ad setup and cutting Shorts have separate skills."
 ---
 For Abs By AI, first read `Docs/rules/ai-generation.md`, `Docs/rules/thumbnails-covers.md`, `Docs/rules/publishing.md`, `Docs/rules/ads.md` from the project root.
+
+## When to use
+
+Package an Abs By AI YouTube video for upload — SEO title options, description with UTM link + chapters, tags, pinned comment, thumbnails, and Shorts cutdowns. Use whenever Dan asks to get a video ready for YouTube, make thumbnails, or cut Shorts.
 
 
 > **Shared writing rules (2026-10-06):** before writing, read `.claude/skills/_shared/WRITING-RULES.md`. It holds the rules every writing skill follows and the list of memory entries (`Docs/memory/`) to read. Where it and this skill disagree, the newer dated line wins.

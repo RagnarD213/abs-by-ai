@@ -1,15 +1,18 @@
 ---
 name: copy-contest
-description: >
-  Run a blind section-by-section sales-copy contest (VSLs, upsell videos, sales letters): two writers on two
-  different models, each assigned a different proven winner's style (TestoGreens, V Shred), writing only the open
-  parts of Dan's contest-ready outline while locked text stays fixed. Builds the dark side-by-side review page where
-  Dan picks per block or per section, stitches the winners into one Google Doc, checks every join between writers,
-  reveals who wrote what and logs the lessons. Use whenever Dan invokes /copy-contest, asks for a copy contest, wants
-  writers or models to compete on a VSL or upsell script, or wants contest winners stitched. For the outline itself
-  use /vsl-outline (or the upsell outline step in /dan-copywriting); for final polish use /copy-edit.
+description: "Blind sales-copy comparison for VSLs, upsells and sales letters. Matches “copy contest,” competing versions from a locked outline, picking sections or stitching winners into a Google Doc. Separate from outlines and final polish. Codex is excluded from this work."
 ---
 For Abs By AI, first read `Docs/rules/copy-and-scripts.md`, `Docs/rules/handoffs-and-models.md` from the project root.
+
+## When to use
+
+Run a blind section-by-section sales-copy contest (VSLs, upsell videos, sales letters): two writers on two
+different models, each assigned a different proven winner's style (TestoGreens, V Shred), writing only the open
+parts of Dan's contest-ready outline while locked text stays fixed. Builds the dark side-by-side review page where
+Dan picks per block or per section, stitches the winners into one Google Doc, checks every join between writers,
+reveals who wrote what and logs the lessons. Use whenever Dan invokes /copy-contest, asks for a copy contest, wants
+writers or models to compete on a VSL or upsell script, or wants contest winners stitched. For the outline itself
+use /vsl-outline (or the upsell outline step in /dan-copywriting); for final polish use /copy-edit.
 
 
 # Copy Contest (/copy-contest)

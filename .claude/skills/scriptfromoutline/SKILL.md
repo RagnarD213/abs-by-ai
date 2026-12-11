@@ -1,15 +1,18 @@
 ---
 name: scriptfromoutline
-description: >
-  Turn one of Dan's CONTENT video outlines into a word-for-word teleprompter
-  script — so content videos are delivered off the teleprompter like the ads,
-  instead of off the cuff. Use whenever Dan asks to script a content video from
-  an outline, make a teleprompter script for a YouTube video, or "turn this
-  outline into a script" for anything that is NOT an ad — even if he doesn't say
-  "/scriptfromoutline". For AD scripts from ad outlines use /scriptwriting; for
-  a clean teleprompter-only copy of a finished doc use /teleprompterscripts.
+description: "Turn Dan's organic content outline into a word-for-word teleprompter script. Use for “script this content video,” “write out this outline” or preparing a long-form talk for camera. Excludes paid ad scripts, dedicated Shorts and stripping cues from a finished document."
 ---
 For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+Turn one of Dan's CONTENT video outlines into a word-for-word teleprompter
+script — so content videos are delivered off the teleprompter like the ads,
+instead of off the cuff. Use whenever Dan asks to script a content video from
+an outline, make a teleprompter script for a YouTube video, or "turn this
+outline into a script" for anything that is NOT an ad — even if he doesn't say
+"/scriptfromoutline". For AD scripts from ad outlines use /scriptwriting; for
+a clean teleprompter-only copy of a finished doc use /teleprompterscripts.
 
 
 > **Shared writing rules (2026-10-06):** before writing, read `.claude/skills/_shared/WRITING-RULES.md`. It holds the rules every writing skill follows and the list of memory entries (`Docs/memory/`) to read. Where it and this skill disagree, the newer dated line wins.

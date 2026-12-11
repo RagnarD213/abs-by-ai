@@ -1,15 +1,18 @@
 ---
 name: shorts
-description: >
-  Cut vertical Shorts/Reels/TikToks (1080x1920) from an existing long-form Abs By AI
-  video — pick segments with Dan, snap the cuts to silence, handle every graphic so
-  nothing is sliced or covers him, burn word-timed captions, QC and deliver. Use
-  whenever Dan asks to cut Shorts/Reels/TikToks from a video, mine a longform for
-  short-form, or to REVISE a short that was already cut — even if he doesn't say
-  "/shorts". For packaging a longform for upload (titles, description, thumbnails)
-  use /youtube-packaging. For a fully AI-generated video ad use /make-ad.
+description: "Cut vertical Shorts, Reels or TikToks from an existing organic long-form video. Use for “pull Shorts from this,” choosing segments, reframing graphics or burning word-timed captions. Excludes paid ad adaptations, dedicated Short scripts and long-form upload packaging."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
+
+## When to use
+
+Cut vertical Shorts/Reels/TikToks (1080x1920) from an existing long-form Abs By AI
+video — pick segments with Dan, snap the cuts to silence, handle every graphic so
+nothing is sliced or covers him, burn word-timed captions, QC and deliver. Use
+whenever Dan asks to cut Shorts/Reels/TikToks from a video, mine a longform for
+short-form, or to REVISE a short that was already cut — even if he doesn't say
+"/shorts". For packaging a longform for upload (titles, description, thumbnails)
+use /youtube-packaging. For a fully AI-generated video ad use /make-ad.
 
 
 Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.

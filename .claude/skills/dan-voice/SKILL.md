@@ -1,17 +1,20 @@
 ---
 name: dan-voice
-description: >
-  Write, assemble or check anything that goes out under Dan Rose's name so it reads as his and not as AI. Three
-  modes. WRITE: turn a content plan (an outline, a brief, a list of points) into finished words in his voice through
-  the dan-voice-writer agent. ASSEMBLE: Dan dictates a 3 to 5 minute take and this orders and cuts it into a script,
-  letter or post with at least 80% of the sentences left as he said them. CHECK: score a draft against his numbers
-  and have the critic agent mark what gives it away. Use whenever Dan says "write this in my voice", "make this sound
-  like me", "this sounds like AI", "assemble my take", "here's my dictation, turn it into a script", "check this
-  draft", or invokes "/dan-voice". The writing skills (/scriptwriting, /scriptfromoutline, /shorts-scripting,
-  /ad-copy, /copy-edit, /ad-outlines, /shortsideas, /youtube-packaging) decide WHAT a piece says; this skill and its
-  agents decide how it sounds.
+description: "Write, assemble or check text that goes out under Dan's name. Use for “make this sound like me,” combining approved wording, checking tone or comparing a draft with Dan's edits. The relevant task skill owns content and structure. Codex cannot write marketing copy."
 ---
 For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+Write, assemble or check anything that goes out under Dan Rose's name so it reads as his and not as AI. Three
+modes. WRITE: turn a content plan (an outline, a brief, a list of points) into finished words in his voice through
+the dan-voice-writer agent. ASSEMBLE: Dan dictates a 3 to 5 minute take and this orders and cuts it into a script,
+letter or post with at least 80% of the sentences left as he said them. CHECK: score a draft against his numbers
+and have the critic agent mark what gives it away. Use whenever Dan says "write this in my voice", "make this sound
+like me", "this sounds like AI", "assemble my take", "here's my dictation, turn it into a script", "check this
+draft", or invokes "/dan-voice". The writing skills (/scriptwriting, /scriptfromoutline, /shorts-scripting,
+/ad-copy, /copy-edit, /ad-outlines, /shortsideas, /youtube-packaging) decide WHAT a piece says; this skill and its
+agents decide how it sounds.
 
 
 # /dan-voice

@@ -1,8 +1,12 @@
 ---
 name: background-removal
-description: Remove the background from finished Abs By AI photos, producing full-resolution transparent PNG cutouts for thumbnails, covers, and composites. Use whenever Dan asks to remove a background, cut him out of a photo, make a transparent PNG, key out a backdrop, build cutouts for thumbnails, or extend the _cutouts folder with newly finalized photos — even if he doesn't say "/background-removal". Retouching the photo itself is /photo-edit; building the thumbnail that USES a cutout is /youtube-packaging or /coverimage.
+description: "Cut Dan out of a finished photo at full resolution. Use for “remove the background,” “key out the backdrop,” “transparent PNG” or a batch of cutouts for covers, thumbnails and composites. Retouching the subject and designing the finished artwork are separate tasks."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ai-generation.md` from the project root.
+
+## When to use
+
+Remove the background from finished Abs By AI photos, producing full-resolution transparent PNG cutouts for thumbnails, covers, and composites. Use whenever Dan asks to remove a background, cut him out of a photo, make a transparent PNG, key out a backdrop, build cutouts for thumbnails, or extend the _cutouts folder with newly finalized photos — even if he doesn't say "/background-removal". Retouching the photo itself is /photo-edit; building the thumbnail that USES a cutout is /youtube-packaging or /coverimage.
 
 
 Read `_shared/VIDEO-RULES.md` first.

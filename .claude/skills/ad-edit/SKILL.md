@@ -1,15 +1,18 @@
 ---
 name: ad-edit
-description: >
-  Edit a FILMED ad — Dan on camera reading a teleprompter script — from raw shoot
-  footage into finished 16:9 + 9:16 ad creatives: script-driven rough cut, zoom cuts
-  (never jump cuts), product-demo inserts, ad graphics, burned captions, color and
-  audio per /longform-edit. Use whenever Dan asks to edit an ad, cut ad footage,
-  build the ad from a shoot, or REVISE an ad edit — even if he doesn't say
-  "/ad-edit". For fully AI-generated ads use /make-ad; for content videos use
-  /longform-edit; for writing the script itself use /scriptwriting.
+description: "Cut or revise a filmed ad from Dan's camera footage and spoken script. Use for “edit an ad,” “cut ad footage” or “build the ad from a shoot,” including demos, captions, color and audio. Check the ad pause first. Excludes AI ads, organic content and approved-master adaptations."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md` from the project root.
+
+## When to use
+
+Edit a FILMED ad — Dan on camera reading a teleprompter script — from raw shoot
+footage into finished 16:9 + 9:16 ad creatives: script-driven rough cut, zoom cuts
+(never jump cuts), product-demo inserts, ad graphics, burned captions, color and
+audio per /longform-edit. Use whenever Dan asks to edit an ad, cut ad footage,
+build the ad from a shoot, or REVISE an ad edit — even if he doesn't say
+"/ad-edit". For fully AI-generated ads use /make-ad; for content videos use
+/longform-edit; for writing the script itself use /scriptwriting.
 
 
 Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.

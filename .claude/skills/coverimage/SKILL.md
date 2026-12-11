@@ -1,15 +1,18 @@
 ---
 name: coverimage
-description: >
-  Build the cover image (grid thumbnail) for an Abs By AI Short/Reel — pick the
-  most ripped source image, crop it grid-safe, and deliver five unique designs
-  made with Codex on the subscription (two distinct AI images of Dan acting out the topic, one real pool OR studio photo, and two history-guided Codex choices). Use whenever Dan asks for a cover, a cover photo, a
-  thumbnail for a short, or says a short's cover looks wrong — even if he doesn't
-  say "/coverimage". For cutting the short itself use /shorts. For long-form
-  YouTube thumbnails use /youtube-packaging. For retouching Dan's personal photos
-  use /photo-edit.
+description: "Design a grid-safe cover from real or generated images for a Short, Reel or TikTok. Use for “cover image,” “grid thumbnail,” cover options or a revised crop for a vertical video. Cutting the Short, long-form YouTube packaging and personal photo edits are separate tasks."
 ---
 For Abs By AI, first read `Docs/rules/ai-generation.md`, `Docs/rules/thumbnails-covers.md`, `Docs/rules/publishing.md` from the project root.
+
+## When to use
+
+Build the cover image (grid thumbnail) for an Abs By AI Short/Reel — pick the
+most ripped source image, crop it grid-safe, and deliver five unique designs
+made with Codex on the subscription (two distinct AI images of Dan acting out the topic, one real pool OR studio photo, and two history-guided Codex choices). Use whenever Dan asks for a cover, a cover photo, a
+thumbnail for a short, or says a short's cover looks wrong — even if he doesn't
+say "/coverimage". For cutting the short itself use /shorts. For long-form
+YouTube thumbnails use /youtube-packaging. For retouching Dan's personal photos
+use /photo-edit.
 
 
 > **Image generation: Codex only (Dan, 2026-10-01).** Every still image this skill generates (backgrounds, plates, AI frames, thumbnails, covers, posts, retouch passes) is made with `.claude/skills/_shared/codex-image.sh` on the ChatGPT subscription. Where the steps below name Nano Banana Pro, Gemini, Seedream, FLUX, `gemini-image.js`, `rep-t2i.js` or `replicate-edit.js` for a still image, use the helper instead. Read `.claude/skills/_shared/IMAGE-GENERATION.md` first. Video generation is unchanged.

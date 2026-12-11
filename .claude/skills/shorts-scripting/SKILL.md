@@ -1,17 +1,20 @@
 ---
 name: shorts-scripting
-description: >
-  Turn ONE dedicated shorts idea — a title plus bullets from /shortsideas, or a
-  brief outline Dan writes himself — into a finished word-for-word teleprompter
-  script with b-roll cues, built to Dan's measured 172-185 word target under a hard 66-second ceiling, and deliver it
-  into the DEDICATED SHORTS CONTENT section of the current shoot's outline doc. Use
-  whenever Dan asks to script a short, write out a shorts idea, turn a shorts title
-  into a script, or edit a short he drafted himself — even if he doesn't say
-  "/shorts-scripting". For generating the ideas use /shortsideas; for full-length
-  CONTENT video scripts use /scriptfromoutline; for AD scripts use /scriptwriting;
-  for cutting shorts out of an existing longform video use /shorts.
+description: "Write one dedicated Short from a title and bullets or Dan's brief outline. Use for “script this Short,” a teleprompter draft with B-roll cues or fitting 172-185 words under 66 seconds. Excludes long-form content, ad scripts and extracting clips from an existing video."
 ---
 For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+Turn ONE dedicated shorts idea — a title plus bullets from /shortsideas, or a
+brief outline Dan writes himself — into a finished word-for-word teleprompter
+script with b-roll cues, built to Dan's measured 172-185 word target under a hard 66-second ceiling, and deliver it
+into the DEDICATED SHORTS CONTENT section of the current shoot's outline doc. Use
+whenever Dan asks to script a short, write out a shorts idea, turn a shorts title
+into a script, or edit a short he drafted himself — even if he doesn't say
+"/shorts-scripting". For generating the ideas use /shortsideas; for full-length
+CONTENT video scripts use /scriptfromoutline; for AD scripts use /scriptwriting;
+for cutting shorts out of an existing longform video use /shorts.
 
 
 > **Shared writing rules (2026-10-06):** before writing, read `.claude/skills/_shared/WRITING-RULES.md`. It holds the rules every writing skill follows and the list of memory entries (`Docs/memory/`) to read. Where it and this skill disagree, the newer dated line wins.

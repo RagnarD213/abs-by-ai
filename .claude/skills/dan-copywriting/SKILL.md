@@ -1,14 +1,17 @@
 ---
 name: dan-copywriting
-description: >
-  Write sales copy the way Dan Rose writes it: VSL scripts and sections, sales letters, ad scripts, sales emails,
-  landing page copy, offer and price sections, FAQs and closes. Trained only on copy Dan wrote himself (plus Claude
-  edits he accepted), so a blind reviewer cannot tell his copy from this skill's. Use whenever Dan asks to write,
-  draft or extend any sales copy or a section of it, even if he doesn't say "/dan-copywriting". Replaces the retired
-  /scriptwriting skill and the scripting step of /vsl-outline (2026-11-10). Content video scripts are
-  /scriptfromoutline; polishing finished copy is /copy-edit; finding what the winners do is /vsl-outline research.
+description: "Write sales material in Dan Rose's voice from his own work and accepted edits. Use for “write the VSL,” a sales letter, landing page, ad script, offer, pricing, close or sales email. Check the outline first. Excludes organic scripts, final polish and all Codex writing."
 ---
 For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+Write sales copy the way Dan Rose writes it: VSL scripts and sections, sales letters, ad scripts, sales emails,
+landing page copy, offer and price sections, FAQs and closes. Trained only on copy Dan wrote himself (plus Claude
+edits he accepted), so a blind reviewer cannot tell his copy from this skill's. Use whenever Dan asks to write,
+draft or extend any sales copy or a section of it, even if he doesn't say "/dan-copywriting". Replaces the retired
+/scriptwriting skill and the scripting step of /vsl-outline (2026-11-10). Content video scripts are
+/scriptfromoutline; polishing finished copy is /copy-edit; finding what the winners do is /vsl-outline research.
 
 
 # Dan Copywriting

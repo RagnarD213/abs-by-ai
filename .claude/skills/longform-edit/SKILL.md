@@ -1,16 +1,19 @@
 ---
 name: longform-edit
-description: >
-  Turn a folder of raw longform shoot footage into a finished YouTube-ready MP4 —
-  rough cut (retakes/flubs/dead air removed), screen-recording split screen, color
-  correction, Soft Blue Light graphics, and a subtitle file. Use whenever Dan asks to edit a
-  longform video, cut down raw shoot footage, add the screen capture to a video,
-  color correct a video, add graphics to a longform, or REVISE a longform that was
-  already cut — even if he doesn't say "/longform-edit". For vertical Shorts use
-  /shorts. For a fully AI-generated video ad use /make-ad. For upload setup (title,
-  description, five thumbnails) use /video-setup.
+description: "Edit or revise raw long-form organic footage into a YouTube master. Use for “edit a longform,” rough cuts, flubs, split screens, color, Soft Blue Light graphics or subtitles. Excludes paid ads, website sales videos, extracting vertical Shorts and upload setup."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
+
+## When to use
+
+Turn a folder of raw longform shoot footage into a finished YouTube-ready MP4 —
+rough cut (retakes/flubs/dead air removed), screen-recording split screen, color
+correction, Soft Blue Light graphics, and a subtitle file. Use whenever Dan asks to edit a
+longform video, cut down raw shoot footage, add the screen capture to a video,
+color correct a video, add graphics to a longform, or REVISE a longform that was
+already cut — even if he doesn't say "/longform-edit". For vertical Shorts use
+/shorts. For a fully AI-generated video ad use /make-ad. For upload setup (title,
+description, five thumbnails) use /video-setup.
 
 
 Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.

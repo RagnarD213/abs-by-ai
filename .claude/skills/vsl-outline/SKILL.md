@@ -1,14 +1,17 @@
 ---
 name: vsl-outline
-description: >
-  Outline (and, once Dan approves the outline, script) a video sales letter (VSL) by modeling the winning VSLs in its
-  category instead of Claude's own taste: find who is spending the most on VidTao right now, download and transcribe
-  their VSLs, map their structure, timing and tactics, then build an outline that is unique and attention-grabbing in
-  the first minutes and follows the winners closely after that. Use whenever Dan asks for a VSL, a sales video, a
-  sales video outline, a funnel to model, "what are the winners doing", or a VSL contest between AIs, even if he
-  doesn't say "/vsl-outline". For ads use /ad-outlines and /scriptwriting; for organic videos /scriptfromoutline.
+description: "Research winning video sales letters and outline a VSL before scripting after Dan's approval. Use for “outline a sales video,” “what are the winners doing?” or studying category leaders on VidTao. Excludes paid ad outlines, organic scripts and Codex marketing writing."
 ---
 For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+Outline (and, once Dan approves the outline, script) a video sales letter (VSL) by modeling the winning VSLs in its
+category instead of Claude's own taste: find who is spending the most on VidTao right now, download and transcribe
+their VSLs, map their structure, timing and tactics, then build an outline that is unique and attention-grabbing in
+the first minutes and follows the winners closely after that. Use whenever Dan asks for a VSL, a sales video, a
+sales video outline, a funnel to model, "what are the winners doing", or a VSL contest between AIs, even if he
+doesn't say "/vsl-outline". For ads use /ad-outlines and /scriptwriting; for organic videos /scriptfromoutline.
 
 
 # /vsl-outline

@@ -1,15 +1,18 @@
 ---
 name: ad-outlines
-description: >
-  Write a NEW ad/video outline as a variation of one Dan already wrote, and insert
-  it into his Google Doc "Abs By AI ad outlines - batch 1" in the right place. Use
-  whenever Dan asks for another outline "like" an existing one, a variation on a
-  theme (swap trainers → nutritionists, coaches, meal-plan services, supplements),
-  or to add a new outline to the outlines doc — even if he doesn't say
-  "/ad-outlines". For turning a FINISHED outline into a word-for-word teleprompter
-  script, use /scriptwriting instead. For AI-generated video ads, use /make-ad.
+description: "Develop a variation on an existing ad outline and place it in Dan's batch Google Doc. Use for “another outline like this,” a different angle on a theme or a swap within the same format. Leave finished scripts, organic video ideas and AI ad production to their own workflows."
 ---
 For Abs By AI, first read `Docs/rules/ads.md`, `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+Write a NEW ad/video outline as a variation of one Dan already wrote, and insert
+it into his Google Doc "Abs By AI ad outlines - batch 1" in the right place. Use
+whenever Dan asks for another outline "like" an existing one, a variation on a
+theme (swap trainers → nutritionists, coaches, meal-plan services, supplements),
+or to add a new outline to the outlines doc — even if he doesn't say
+"/ad-outlines". For turning a FINISHED outline into a word-for-word teleprompter
+script, use /scriptwriting instead. For AI-generated video ads, use /make-ad.
 
 
 > **Film the unfilmed scripts first (Dan, 2026-11-14).** Before brainstorming anything new, remind Dan in one line that the Unfilmed Content And Ads doc exists (link at the top of `Docs/NEXT_SHOOT_LIST.md`), with how many scripts are still open. New ideas only fill what is left after those are on the filming plan. Memory: `shoot-unfilmed-first`.

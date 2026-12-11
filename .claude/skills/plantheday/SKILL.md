@@ -1,8 +1,12 @@
 ---
 name: plantheday
-description: Plan and prioritize Dan's workday for Abs By AI from his current ideas, relevant recent tasks, and a checked dashboard. Produce a realistic schedule and ready-to-paste task prompts with model and effort recommendations. Use for /plantheday, planning today or tomorrow, or deciding what deserves today's attention.
+description: "Plan Dan's workday from current ideas, recent work and open priorities. Use for /plantheday, “plan today,” “plan tomorrow” or “what deserves attention today?” Provide a realistic schedule, prompts, models and effort. Leave execution to the sessions Dan starts."
 ---
 For Abs By AI, first read `Docs/rules/personal-ops.md` from the project root.
+
+## When to use
+
+Plan and prioritize Dan's workday for Abs By AI from his current ideas, relevant recent tasks, and a checked dashboard. Produce a realistic schedule and ready-to-paste task prompts with model and effort recommendations. Use for /plantheday, planning today or tomorrow, or deciding what deserves today's attention.
 
 
 ## Night-before board and calendar (Dan, 2026-11-16)

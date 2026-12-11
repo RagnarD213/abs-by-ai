@@ -1,16 +1,19 @@
 ---
 name: ads-compliance
-description: >
-  Diagnose, fix, appeal, and escalate Google Ads policy disapprovals and account/domain compliance flags
-  (Compromised Site, Unreliable Claims, Misleading Content, Healthcare and medicines, Destination not working,
-  restricted drug terms, limited ads) across Abs By AI, SixPackAbs.com, Great Again T, and All American Greens.
-  Runs a two-gear workflow: Gear 1 Fast API Triage for clear single-line flags, or Gear 2 Deep Multi-AI Read-Only
-  Diagnosis (Carbon + Claude Opus 5.5 High + Codex Astra High independently diagnosing from a shared evidence packet,
-  unified and executed by Carbon, with Opus-written single-line-break gTech support emails). Use whenever Dan mentions
-  a disapproved or limited Google Ad, a Google Ads policy warning, Compromised Site, Unreliable Claims, an appeal,
-  Policy Manager, or a Google Ads support email thread, even if he does not say "/ads-compliance".
+description: "Investigate Google Ads disapprovals, limited ads and account or domain flags. Use for “Compromised Site,” “Unreliable Claims,” destination errors, restricted terms, Policy Manager, appeals and support threads. Routine setup and campaign performance use other workflows."
 ---
 For Abs By AI, first read `Docs/rules/ads.md` from the project root.
+
+## When to use
+
+Diagnose, fix, appeal, and escalate Google Ads policy disapprovals and account/domain compliance flags
+(Compromised Site, Unreliable Claims, Misleading Content, Healthcare and medicines, Destination not working,
+restricted drug terms, limited ads) across Abs By AI, SixPackAbs.com, Great Again T, and All American Greens.
+Runs a two-gear workflow: Gear 1 Fast API Triage for clear single-line flags, or Gear 2 Deep Multi-AI Read-Only
+Diagnosis (Carbon + Claude Opus 5.5 High + Codex Astra High independently diagnosing from a shared evidence packet,
+unified and executed by Carbon, with Opus-written single-line-break gTech support emails). Use whenever Dan mentions
+a disapproved or limited Google Ad, a Google Ads policy warning, Compromised Site, Unreliable Claims, an appeal,
+Policy Manager, or a Google Ads support email thread, even if he does not say "/ads-compliance".
 
 
 # /ads-compliance: Google Ads Policy Diagnosis, Remediation & Support Escalation

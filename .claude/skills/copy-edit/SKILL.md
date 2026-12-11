@@ -1,18 +1,21 @@
 ---
 name: copy-edit
-description: >
-  Final polish pass on finished copy before it goes into production: a sales
-  letter, a landing page, a VSL or ad teleprompter script, a sales email, or the
-  filming scripts in a shoot doc. Fixes typos and inconsistencies, removes
-  AI-sounding wording, applies the claims rules on record and keeps Dan's voice.
-  Edits Dan is sure to accept go straight into the Google Doc; only the uncertain
-  ones are tracked as suggestions for him to review. It never changes the marketing
-  message, the structure or the offer. Use whenever Dan asks to polish, sharpen,
-  tighten, proofread, copy-edit, or "do a final pass" on sales copy, even if he
-  doesn't say "/copy-edit". Writing the copy is /scriptwriting or /scriptfromoutline;
-  a teleprompter-only copy is /teleprompterscripts; reviewing a video cut is /revisions.
+description: "Polish finished sales letters, pages, VSLs, emails and filming scripts. Use for “proofread,” “final pass,” “fix inconsistencies” or “make it sound less AI.” Excludes drafting, teleprompter-only copies and video reviews. Codex is excluded from this work."
 ---
 For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+Final polish pass on finished copy before it goes into production: a sales
+letter, a landing page, a VSL or ad teleprompter script, a sales email, or the
+filming scripts in a shoot doc. Fixes typos and inconsistencies, removes
+AI-sounding wording, applies the claims rules on record and keeps Dan's voice.
+Edits Dan is sure to accept go straight into the Google Doc; only the uncertain
+ones are tracked as suggestions for him to review. It never changes the marketing
+message, the structure or the offer. Use whenever Dan asks to polish, sharpen,
+tighten, proofread, copy-edit, or "do a final pass" on sales copy, even if he
+doesn't say "/copy-edit". Writing the copy is /scriptwriting or /scriptfromoutline;
+a teleprompter-only copy is /teleprompterscripts; reviewing a video cut is /revisions.
 
 
 > **Shared writing rules (2026-10-06):** before writing, read `.claude/skills/_shared/WRITING-RULES.md`. It holds the rules every writing skill follows and the list of memory entries (`Docs/memory/`) to read. Where it and this skill disagree, the newer dated line wins.

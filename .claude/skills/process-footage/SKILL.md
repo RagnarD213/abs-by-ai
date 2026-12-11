@@ -1,8 +1,12 @@
 ---
 name: process-footage
-description: Process raw camera footage after (or during) a shoot, end to end - offload every card to the Extreme drive (making room by moving finished edit folders to the Seagate), keep a verified second copy on the Seagate and back it all up to Google Drive, transcribe and map every roll to its script, put every filmed video on the Abs By AI Edit Queue, write the shoot footage report, and rebuild the "Unfilmed Content And Ads" Google Doc of everything not filmed this shoot or the last one. Use whenever Dan says the SD card is in, "we finished part of the shoot", "offload the footage", "move the footage to the Extreme", "categorize the footage", "add everything filmed to the edit queue", or types /process-footage, even if he only names one of these steps. It does not edit videos, make thumbnails or schedule anything.
+description: "Process a camera shoot from card offload through verified backups, transcription, footage reports and edit queue intake. Use for “process footage,” “back up the cards,” “transcribe the shoot” or “add everything filmed.” Excludes editing, thumbnails and release scheduling."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
+
+## When to use
+
+Process raw camera footage after (or during) a shoot, end to end - offload every card to the Extreme drive (making room by moving finished edit folders to the Seagate), keep a verified second copy on the Seagate and back it all up to Google Drive, transcribe and map every roll to its script, put every filmed video on the Abs By AI Edit Queue, write the shoot footage report, and rebuild the "Unfilmed Content And Ads" Google Doc of everything not filmed this shoot or the last one. Use whenever Dan says the SD card is in, "we finished part of the shoot", "offload the footage", "move the footage to the Extreme", "categorize the footage", "add everything filmed to the edit queue", or types /process-footage, even if he only names one of these steps. It does not edit videos, make thumbnails or schedule anything.
 
 
 # /process-footage: from camera card to Edit Queue

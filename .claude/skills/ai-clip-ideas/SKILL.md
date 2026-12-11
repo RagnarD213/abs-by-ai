@@ -1,8 +1,12 @@
 ---
 name: ai-clip-ideas
-description: Brainstorm AI-generated concept-clip ideas to illustrate a specific line or moment in one of Dan's videos, generate START and END keyframes for EVERY idea up front, then — after Dan picks — generate the keyframe-locked video clip. Use whenever Dan asks for "AI clip ideas", "an AI-generated clip for this line", a visual gag to open a video, or to illustrate a concept in an ad or content video — even if he doesn't say "/ai-clip-ideas". For exercise demos use /exercisegeneration; for full AI-generated ads use /make-ad; for finding EXISTING footage use /findassets.
+description: "Illustrate a specific video line with AI concept clips. Use for “AI clip ideas,” “how can we show this?” or “generate that pick.” Present START and END frames for each idea before producing the chosen clip. Excludes existing footage searches, exercise demos and whole ads."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ai-generation.md` from the project root.
+
+## When to use
+
+Brainstorm AI-generated concept-clip ideas to illustrate a specific line or moment in one of Dan's videos, generate START and END keyframes for EVERY idea up front, then — after Dan picks — generate the keyframe-locked video clip. Use whenever Dan asks for "AI clip ideas", "an AI-generated clip for this line", a visual gag to open a video, or to illustrate a concept in an ad or content video — even if he doesn't say "/ai-clip-ideas". For exercise demos use /exercisegeneration; for full AI-generated ads use /make-ad; for finding EXISTING footage use /findassets.
 
 
 > **Image generation: Codex only (Dan, 2026-10-01).** Every still image this skill generates (backgrounds, plates, AI frames, thumbnails, covers, posts, retouch passes) is made with `.claude/skills/_shared/codex-image.sh` on the ChatGPT subscription. Where the steps below name Nano Banana Pro, Gemini, Seedream, FLUX, `gemini-image.js`, `rep-t2i.js` or `replicate-edit.js` for a still image, use the helper instead. Read `.claude/skills/_shared/IMAGE-GENERATION.md` first. Video generation is unchanged.

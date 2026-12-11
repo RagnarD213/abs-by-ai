@@ -1,8 +1,12 @@
 ---
 name: shortad-from-longform
-description: ADS ONLY. Rebuild a FINISHED, approved AD as its vertical 9:16, its 1:1 square and its ≤0:59 cutdown, reproducing the finished ad's style: first verify the editor's HD export is the draft Dan approved with no new errors (so Dan never has to watch the export), then recover its edit, measure its grade and graphics, and re-lay them out for a phone or a square feed. Use whenever Dan asks for a vertical, 9:16, square, 1:1 or 1-minute version of a finished ad, to "make a short ad from" an ad cut, or for a square and its ≤0:59 cutdown for Google Ads Demand Gen / Meta feed, even if he doesn't say "/shortad-from-longform". Never for content videos (LFC, SFC, SFL): their Shorts come from /shorts. For editing an ad from raw shoot footage use /ad-edit.
+description: "Adapt an approved finished ad into 9:16, square or a cut under one minute. Use for “make the vertical,” “square version” or “one-minute cutdown” after checking the HD export and ad pause. Excludes organic Shorts and original cuts from raw footage."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md` from the project root.
+
+## When to use
+
+ADS ONLY. Rebuild a FINISHED, approved AD as its vertical 9:16, its 1:1 square and its ≤0:59 cutdown, reproducing the finished ad's style: first verify the editor's HD export is the draft Dan approved with no new errors (so Dan never has to watch the export), then recover its edit, measure its grade and graphics, and re-lay them out for a phone or a square feed. Use whenever Dan asks for a vertical, 9:16, square, 1:1 or 1-minute version of a finished ad, to "make a short ad from" an ad cut, or for a square and its ≤0:59 cutdown for Google Ads Demand Gen / Meta feed, even if he doesn't say "/shortad-from-longform". Never for content videos (LFC, SFC, SFL): their Shorts come from /shorts. For editing an ad from raw shoot footage use /ad-edit.
 
 
 Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.

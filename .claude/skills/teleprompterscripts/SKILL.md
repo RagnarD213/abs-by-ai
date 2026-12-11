@@ -1,16 +1,19 @@
 ---
 name: teleprompterscripts
-description: >
-  Produce a clean teleprompter-only copy of a finalized scripts Google Doc — strip
-  every filming direction, bracketed cue, image, asset caption, per-ad note and
-  production-notes section, leaving nothing but the words Dan reads on camera.
-  Use whenever Dan asks for a "teleprompter version", a "clean copy for the
-  teleprompter", a copy "with the filming notes removed", or to get a scripts doc
-  ready for his editor to load into a teleprompter app — even if he doesn't say
-  "/teleprompterscripts". Writing the script itself is /scriptwriting; placing the
-  images and clips is /imagesandclips.
+description: "Make a clean spoken-only copy of a finalized scripts Google Doc for PromptSmart. Use for “teleprompter version,” “strip filming notes,” “just the words I read” or the shoot-day reaction clip list. Excludes writing new scripts and placing assets under visual cues."
 ---
 For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+Produce a clean teleprompter-only copy of a finalized scripts Google Doc — strip
+every filming direction, bracketed cue, image, asset caption, per-ad note and
+production-notes section, leaving nothing but the words Dan reads on camera.
+Use whenever Dan asks for a "teleprompter version", a "clean copy for the
+teleprompter", a copy "with the filming notes removed", or to get a scripts doc
+ready for his editor to load into a teleprompter app — even if he doesn't say
+"/teleprompterscripts". Writing the script itself is /scriptwriting; placing the
+images and clips is /imagesandclips.
 
 
 > **Shared writing rules (2026-10-06):** before writing, read `.claude/skills/_shared/WRITING-RULES.md`. It holds the rules every writing skill follows and the list of memory entries (`Docs/memory/`) to read. Where it and this skill disagree, the newer dated line wins.

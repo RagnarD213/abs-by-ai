@@ -1,8 +1,12 @@
 ---
 name: ad-copy
-description: Write the text of a paid ad for Abs By AI in Dan's own voice (Google Demand Gen headlines, long headlines and descriptions; the same lines for Meta or TikTok when asked) so Dan reads it and changes nothing. Use whenever Dan asks to write, rewrite, improve or "do the copy for" an ad, asks for headlines or descriptions, when /ad-setup needs copy for a new ad, or when Dan edits ad copy and says to learn from it, even if he doesn't say "/ad-copy". The spoken script of an ad is /scriptwriting; polishing a sales letter is /copy-edit; putting the ad live is /ad-setup.
+description: "Write or revise paid ad text in Dan's voice for Google Demand Gen, Meta or TikTok. Use for “write the headlines,” “improve the long headlines,” descriptions or text for an existing creative. Spoken scripts, letter polish and launching the ad have separate workflows."
 ---
 For Abs By AI, first read `Docs/rules/ads.md`, `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+Write the text of a paid ad for Abs By AI in Dan's own voice (Google Demand Gen headlines, long headlines and descriptions; the same lines for Meta or TikTok when asked) so Dan reads it and changes nothing. Use whenever Dan asks to write, rewrite, improve or "do the copy for" an ad, asks for headlines or descriptions, when /ad-setup needs copy for a new ad, or when Dan edits ad copy and says to learn from it, even if he doesn't say "/ad-copy". The spoken script of an ad is /scriptwriting; polishing a sales letter is /copy-edit; putting the ad live is /ad-setup.
 
 
 > **Shared writing rules (2026-10-06):** before writing, read `.claude/skills/_shared/WRITING-RULES.md`. It holds the rules every writing skill follows and the list of memory entries (`Docs/memory/`) to read. Where it and this skill disagree, the newer dated line wins.

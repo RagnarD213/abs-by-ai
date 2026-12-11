@@ -1,15 +1,18 @@
 ---
 name: imagesandclips
-description: >
-  Fill in the actual images and clips for a finished ad/video script — walk every
-  bracketed visual cue in the script doc, source or generate the right asset, and
-  place it in the Google Doc under its cue. Use whenever Dan asks to "fill in the
-  assets", "add the images", "get the clips", or "do the images and clips" for a
-  script — even if he doesn't say "/imagesandclips". Writing the script itself is
-  /scriptwriting; writing the outline is /ad-outlines; a fully AI-generated video
-  ad is /make-ad.
+description: "Fill the bracketed visual cues of a finished video or ad script in Google Docs. Use for “fill in the assets,” “add the images and clips” or sourcing and inserting each visual under its cue. Excludes writing the outline or script, revision notes and whole AI ad production."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ai-generation.md` from the project root.
+
+## When to use
+
+Fill in the actual images and clips for a finished ad/video script — walk every
+bracketed visual cue in the script doc, source or generate the right asset, and
+place it in the Google Doc under its cue. Use whenever Dan asks to "fill in the
+assets", "add the images", "get the clips", or "do the images and clips" for a
+script — even if he doesn't say "/imagesandclips". Writing the script itself is
+/scriptwriting; writing the outline is /ad-outlines; a fully AI-generated video
+ad is /make-ad.
 
 
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.

@@ -1,17 +1,20 @@
 ---
 name: reaction-clips
-description: >
-  Find clips for Dan's green screen REACTION shorts and deliver them as a review page where every clip
-  plays inside the page, cued to the second he reacts to. A clip must grab attention or be
-  controversial, come from a big influencer or a celebrity where possible, run under 15 seconds
-  (25 at the most), and carry a lesson Dan teaches, so the viewer has a reason to watch his reaction.
-  Use whenever Dan asks for reaction video ideas, clips to react to, "more reactions like the Bill
-  Maher one", a new round of reaction clips, or a review page of clips for a shoot, even if he doesn't
-  say "/reaction-clips". Ordinary (non-reaction) shorts ideas are /shortsideas. Writing the script for
-  a chosen reaction is /shorts-scripting. The filming list of clips for shoot day is the "Reaction clip
-  list" step in /teleprompterscripts.
+description: "Find source clips for green-screen reaction Shorts and present a playable review page cued to the moment Dan reacts. Use for “find reaction clips,” influencer or celebrity examples and new reaction ideas. Excludes writing the script and assembling the shoot-day clip list."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
+
+## When to use
+
+Find clips for Dan's green screen REACTION shorts and deliver them as a review page where every clip
+plays inside the page, cued to the second he reacts to. A clip must grab attention or be
+controversial, come from a big influencer or a celebrity where possible, run under 15 seconds
+(25 at the most), and carry a lesson Dan teaches, so the viewer has a reason to watch his reaction.
+Use whenever Dan asks for reaction video ideas, clips to react to, "more reactions like the Bill
+Maher one", a new round of reaction clips, or a review page of clips for a shoot, even if he doesn't
+say "/reaction-clips". Ordinary (non-reaction) shorts ideas are /shortsideas. Writing the script for
+a chosen reaction is /shorts-scripting. The filming list of clips for shoot day is the "Reaction clip
+list" step in /teleprompterscripts.
 
 
 > **Film the unfilmed scripts first (Dan, 2026-11-14).** Before brainstorming anything new, remind Dan in one line that the Unfilmed Content And Ads doc exists (link at the top of `Docs/NEXT_SHOOT_LIST.md`), with how many scripts are still open. New ideas only fill what is left after those are on the filming plan. Memory: `shoot-unfilmed-first`.

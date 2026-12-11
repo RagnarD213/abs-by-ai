@@ -1,14 +1,17 @@
 ---
 name: make-ad
-description: >
-  End-to-end production of an AI-generated video ad for Abs By AI, MadMuscles-style
-  (9:16 vertical, 60–110s, AI characters + voiceover, stitched from 5–10s clips).
-  Use this skill whenever Dan asks to make an ad, video ad, ad creative, ad variant,
-  "MadMuscles-style" content, or to continue ad production at ANY stage (script,
-  character sheet, voiceover, clips, assembly, variants) — even if he doesn't say
-  "/make-ad". Also use when reviewing or revising a previously produced ad.
+description: "AI-generated ad production and revisions, including MadMuscles-style vertical ads with generated characters, voiceover and clips. Matches “make an AI video ad” or “ad variant.” Check the Abs By AI production pause first. Filmed ads and organic edits use other skills."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md`, `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+End-to-end production of an AI-generated video ad for Abs By AI, MadMuscles-style
+(9:16 vertical, 60–110s, AI characters + voiceover, stitched from 5–10s clips).
+Use this skill whenever Dan asks to make an ad, video ad, ad creative, ad variant,
+"MadMuscles-style" content, or to continue ad production at ANY stage (script,
+character sheet, voiceover, clips, assembly, variants) — even if he doesn't say
+"/make-ad". Also use when reviewing or revising a previously produced ad.
 
 
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.

@@ -1,17 +1,20 @@
 ---
 name: shortsideas
-description: >
-  Brainstorm a batch of DEDICATED short-form video ideas (YouTube Shorts / IG Reels)
-  in Dan's own idea format — a Title Case title plus 2-4 concrete content bullets —
-  and add the survivors to the "Ideas for shorts to write out" list at the bottom of
-  the current shoot's outline doc. Use whenever Dan asks for shorts ideas, shorts
-  topics, "what shorts should I film", more ideas like the ones he wrote, or ideas
-  for the next shoot — even if he doesn't say "/shortsideas". For turning a chosen
-  idea into a word-for-word script use /shorts-scripting; for AD ideas and ad
-  outlines use /ad-outlines; for cutting shorts out of an existing longform use
-  /shorts.
+description: "Brainstorm dedicated Shorts and Reels in Dan's title-and-bullets format. Use for “shorts ideas,” “ideas for shorts to write out” or adding surviving concepts to the current ideas list. Excludes finished scripts, ad outlines and cutting Shorts from a long-form video."
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+Brainstorm a batch of DEDICATED short-form video ideas (YouTube Shorts / IG Reels)
+in Dan's own idea format — a Title Case title plus 2-4 concrete content bullets —
+and add the survivors to the "Ideas for shorts to write out" list at the bottom of
+the current shoot's outline doc. Use whenever Dan asks for shorts ideas, shorts
+topics, "what shorts should I film", more ideas like the ones he wrote, or ideas
+for the next shoot — even if he doesn't say "/shortsideas". For turning a chosen
+idea into a word-for-word script use /shorts-scripting; for AD ideas and ad
+outlines use /ad-outlines; for cutting shorts out of an existing longform use
+/shorts.
 
 
 > **Film the unfilmed scripts first (Dan, 2026-11-14).** Before brainstorming anything new, remind Dan in one line that the Unfilmed Content And Ads doc exists (link at the top of `Docs/NEXT_SHOOT_LIST.md`), with how many scripts are still open. New ideas only fill what is left after those are on the filming plan. Memory: `shoot-unfilmed-first`.

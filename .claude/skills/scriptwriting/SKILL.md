@@ -1,10 +1,13 @@
 ---
 name: scriptwriting
-description: >
-  RETIRED 2026-11-10 (Dan: it "produces slop"). For writing any sales copy or sales script (ads, VSLs, sales letters,
-  emails) use /dan-copywriting instead. For content video scripts use /scriptfromoutline; for polishing use /copy-edit.
+description: "Retired 2026-11-10. Route “write a sales script,” ads, VSLs, sales letters and emails to /dan-copywriting, organic outlines to /scriptfromoutline and finished drafts to /copy-edit. Never use this retired workflow for new scripts. Codex's marketing exclusion still applies."
 ---
 For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
+## When to use
+
+RETIRED 2026-11-10 (Dan: it "produces slop"). For writing any sales copy or sales script (ads, VSLs, sales letters,
+emails) use /dan-copywriting instead. For content video scripts use /scriptfromoutline; for polishing use /copy-edit.
 
 
 # Retired: use /dan-copywriting
