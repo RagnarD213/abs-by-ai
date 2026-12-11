@@ -11,6 +11,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Automatic drive cleanup for both Macs](handoff-20261211-automatic-drive-cleanup.md), 2026-12-11. **OPEN. Dan starts Codex on M6.** Check five drives every 15 minutes and ask only about uncertain items.
 - [Greens and Great Again T profitability](handoff-20261211-supplement-profitability.md), 2026-12-11. **OPEN. Dan starts Codex on M6.** Editable cost, renewal and advertising model. Analysis only.
 
 
