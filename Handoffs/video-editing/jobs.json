@@ -4852,12 +4852,12 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-85.json, then execute Handoffs/video-editing/DS-85-how-to-use-the-glute-bridge-machine.md for \"How To Use The Glute Bridge Machine\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
    "state": "draft_review",
-   "note": "Round 1 verified on the M6. Watch the 32-second opening and the later setup/form and sets/close excerpts. The full Short waits for review of the look and assets.",
+   "note": "Round 2 clips checked and ready for review. Removed the abandoned “this glute bridge” start and regraded the gym footage. Deep And Vivid, Original Portrait, and Fuller Bass selected. Full render follows gym colour approval.",
    "unattended": false,
    "intakeKey": "SHOOT-20261023-10",
    "order": 187,
-   "updated": "2026-12-10",
-   "rev": 6,
+   "updated": "2026-12-11",
+   "rev": 8,
    "syncedRev": 2,
    "by": "Codex",
    "hold": "",
@@ -4865,9 +4865,9 @@
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/DS-85-how-to-use-the-glute-bridge-machine.md` for DS-85 \"How To Use The Glute Bridge Machine\". Use `.claude/skills/longform-edit/SKILL.md` for take selection, audio and colour, and `.claude/skills/shorts/SKILL.md` for vertical finishing as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire DS-85`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set DS-85 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
    "editor": "Codex",
    "needs": "",
-   "review_ready_at": 1796927564.4577122,
-   "review_question": "Choose the colour, framing and voice. Approve the proposed machine shots and graphics or flag any moments to change.",
-   "review_url": "http://127.0.0.1:11085/"
+   "review_ready_at": 1797028982.144352,
+   "review_question": "Check the line around 0:06 in Fixed Repeat and confirm the new gym colour in Gym Colour In Motion.",
+   "review_url": "http://127.0.0.1:11086/"
   },
   {
    "id": "DS-86",
