@@ -1,0 +1,17 @@
+# Clear space on the M6 and other low drives
+
+Dan, December 11, 2026
+
+> Okay go ahead and make that change. Temporarily limit us to one edit on the M6 and two edits on the M2. Also give me a handoff to clear space from the M6 and any other drives that are low on space
+
+The queue change is already in place. This session owns storage cleanup. Start now in Codex on the M6, GPT-6.3 Astra High. Leave the temporary limits at one edit on the M6 and two on the M2. Leave all active edits, queued work, reviews and automatic restarts intact, including any temporary slot hold while old queue processes finish. Do not launch another editing session.
+
+## Where to start
+
+Recheck actual free space from the Mac that owns each drive. At about 4:44 PM Central on December 11 the M6 internal drive had only 4 GB free. Prioritize getting it breathing room immediately, before a long scan. The M2 internal had 75 GB and Extreme had 242 GB free, 94% used. SSK SSD had about 1.9 TB and Expansion 7.8 TB available. Work on the M2 via ssh m2 from its local checkout at ~/Projects/Claude/Projects/Abs By AI. Do not scan its shared mounts from the M6 or count a shared drive twice. Include any other low drives you find.
+
+1. Inspect the live edit, render, review and archive records on both Macs. Start with the largest sources of recent growth on the M6, including unused, reproducible scratch files, abandoned temporary exports and safe application caches. Check for deleted files still held open and space used by snapshots. Avoid large scans in parallel with production. Do not interrupt an editor or restart the Macs.
+2. Actually reclaim space using verified, disposable material and safe transfers. Recheck free space after each group. Aim for 150 GB or more free on each internal drive where safe, in line with the archive warning threshold. Check Extreme against upcoming work, recover useful headroom there too, and avoid filling the other working drives. Report what is achievable without risking data.
+3. Check ~/.absbyai-jobarchive/jobarchive.log on each machine and read .claude/skills/_shared/jobarchive/README.md. The M2 nightly job reported “Operation not permitted” on /Volumes/Extreme/_edit_work December 9 through 11. Diagnose and correct the cause within existing permissions, then verify with a scan from the same execution context. On December 11 the M6 verified nine archives and retained their originals pending independent second copies. Check whether valid second copies already exist. Keep the archive protection in place.
+4. Preserve original footage, unique work, deliverables, review links, active or waiting rounds, project references, user files and backups. Follow the existing keep lists, independent second-copy and checksum requirements before removing an archived source. Never rely on Expansion alone. Do not empty Trash wholesale or delete uncertain files. Complete routine safe cleanup first. If a Mac permission needs Dan or important data would have to be deleted, group the remaining choices into one request with sizes and exact locations.
+5. Verify room gained on each physical disk, any moved files and affected links, the archive scan, continued queue operation and the one/two limits. Report before and after free space, the main sources of growth, what moved or was removed, and any unresolved blocker. Leave the queue limits in place until Dan changes them. Update the open handoff index when executed.

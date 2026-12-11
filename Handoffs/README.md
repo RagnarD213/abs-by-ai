@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Clear space on the M6 and other low drives](handoff-20261211-drive-space.md), 2026-12-11. **OPEN. Dan starts Codex on M6 now.** M6 first, then M2 internal, Extreme and any other low drives.
+
 - [Greens test transactions](handoff-20261211-greens-transaction-tests.md), 2026-12-11. **OPEN. Dan starts Codex on M6.** Physical iPhone and Android, four desktop browsers, sandbox payments now and real video paths after installation.
 
 - [SixPackAbs Google Shopping warm-up](handoff-20261211-sixpackabs-shopping.md), 2026-12-11. **OPEN. Dan starts in Codex.** All Shopify feed products, $10/day total, regular store first.
