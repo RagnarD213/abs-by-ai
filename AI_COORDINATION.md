@@ -33,7 +33,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**RA-37:BLOCKED:2026-12-11:Codex:M6.** Both Macs full; queue registration blocked by M2 installed-release audio-reference verification failure. No render or queued worker. Next: Codex repairs queue then resumes. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
+
 **RA-36:IN-PROGRESS:2026-12-11:Claude:M2.** AAG L01 R1 first review in prep.
+
+**RA-44:WAITING-SLOT:2026-12-11:Claude:M6.** AAG S02 Are Vegans Healthier? Prep done (take map, plan), 1st in edit line. `/Volumes/SSK SSD/_edit_work/RA-44/r1/plan/PLAN_R1.md`.
 
 **[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
 
