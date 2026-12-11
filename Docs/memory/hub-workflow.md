@@ -50,3 +50,10 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Two-Mac edit routing](two-mac-edit-routing.md) — M6 2 slots + M2 3 slots; editroute.py pick before editcap acquire
 - [Edit Queue ETA](edit-queue-eta.md): 11-18: sessions report steps with eta.py; page shows ETA ranges every 10 min, no AI; never post ETAs in chat unprompted
 - [Antigravity memory & improvement loop](antigravity-memory-and-improvement-loop.md): 11-24: Antigravity reads/writes this shared memory via GEMINI.md + .agents/hooks.json (SessionStart loads AGENTS.md overflow + MEMORY.md); do not delete or create a separate silo
+- Agency (SRM) work: 11-02: Upwork, outreach, no-calls rule and SRM email memory live in the Social Response Marketing project (`~/Projects/Claude/Projects/Social Response Marketing`)
+- [Client ledger gates client work](client-ledger-gates-client-work.md): 11-19: every client instruction itemized in his exact words the turn it arrives; client_ledger.py gate before build, review and any send; never 'approved by client' without his quote
+- [Client message lessons](client-message-lessons.md): 11-27 greet by name, recommend with a reason, commit a day; 12-11 sound like Dan typing, no "As promised" or recycled openers, never imply earlier rounds were less careful, pick-vs-note conflicts get bullet alternatives
+- [Client messages: review in chat first](client-messages-review-in-chat-first.md): 12-09: paste every client message word for word in chat and wait for Dan's OK before sending; only very routine acknowledgements skip
+- [Work drive order](work-drive-order.md): 11-06: internal first, then Extreme, Seagate last; Seagate corrupts copies, checksum always
+- [Delegate to Codex until Nov 26](delegate-to-codex-until-nov-26.md): 11-20: Claude usage low; until Thu 11-26 delegate as much as possible to Codex, incl. Claude-owned edits
+- [Claude schedules stopped](claude-scheduled-tasks-stopped.md): 11-29: all moved to Gemini/Antigravity; queue top-up and other routines don't run in Claude; don't recreate

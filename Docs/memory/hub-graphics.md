@@ -30,3 +30,12 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Frowning photos](frowning-photos-standing-rule.md): never default
 - [Recap row loved](recap-ladder-end-graphic-loved.md): 10-30: full-screen level recap that closes RO-21; reuse for level videos
 - [Caps](graphic-caps-emphasis-sparingly.md): rare punch word
+- [Thumbnail five](thumbnail-standard-codex-in-setup.md): Codex makes five unique designs; 2 AI Dan, 1 real photo, 2 history-guided
+- [Cover picks](cover-picks-ai-dan-acting-topic.md): 10-21: AI Dan acting the title out, yellow band; expressive when the topic needs it
+- [Bottom-title cover rule](cover-bottom-title-layout-rule.md): 10-27: bigger picture, no pill, much larger bottom title
+- [Cover photos](cover-photo-selection.md): shoot photos, sharp abs
+- [Touched-up = real](touched-up-screenshot-means-real.md): 11-06: "touched-up screenshot" = real frame + photo edits only, never AI
+- [Thumbnail system](thumbnail-design-system.md): Manrope/red bar look; five unique designs since 10-13
+- [Thumbnail claims](thumbnail-no-claims.md): none; waist crop
+- [Approve revised cover](approve-revised-cover-before-install.md): revised thumbnail or cover waits for his OK on the final file
+- [Analysis card](analysis-card-reusable-graphic.md): reuse it; Soft Blue HyperFrames since 10-14

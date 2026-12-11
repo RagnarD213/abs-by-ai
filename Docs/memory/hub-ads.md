@@ -34,3 +34,9 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [YT ads](ytads-retired-manual-management.md): instant on, never pause
 - [Ads UI](google-ads-ui-automation.md): Chrome traps
 - [Channel research traps](channel-performance-research-traps.md): 11-12: Studio organic filter by URL; ad cost per sub fell 85% on Oct 7 (never rank across it); rank Shorts on stayed/US views
+- [Ad retry](ad-retry-rule-and-no-trick.md): never "trick"; tamer
+- [Headlines](ad-copy-headline-voice.md): person + outcome
+- [Ad claims](ad-copy-no-unbelievable-claims.md): believable only
+- [Google Ads compliance (/ads-compliance)](google-ads-compromised-site-legacy-subdomains-and-investigation-lock.md): 12-02: `/ads-compliance` two-gear workflow (fast API triage -> Carbon+Opus+Astra read-only diagnosis, unified Carbon fix, Opus single-line-break gTech emails); check crt.sh NXDOMAIN subdomains + `Google Investigation` manual override
+- [All American Greens short ads pilot standard](aag-short-ads-pilot-standard.md): 12-06: Dan approved all 3 Neon High pilot short ads to record; model future short ads on 148-158 words (~57-61 s), frame-1 visual prop hook, payoff by 0:30, exact promised smoothie recipe or 30s quiz + personalized plan, voice_check < 20
+- [Model proven funnels exactly](model-proven-funnels-exactly.md): 11-08: copy what winners actually do (check transcript); no 'improvements' from general judgment

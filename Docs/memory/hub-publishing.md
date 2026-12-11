@@ -20,3 +20,6 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [IG what works](instagram-what-works-oct2026.md): exercise fix Reels win; photos don't grow
 - [IG post formats](instagram-post-formats.md): Fix, Receipts, Steal My Workout carousels + cheat sheets; no Swaps or Timeline
 - [YouTube comments: no email](youtube-comments-no-email.md): 11-09: emails get comments auto-deleted; ask for a reply; Dan posts outreach comments himself
+- [Long-form ranking](longform-strength-ranking.md): studio>kitchen, scripted>cuff; Sun strong, Wed weak; Shorts evidence
+- [Ad or organic](ad-vs-organic-classification.md): closing CTA decides
+- [January 2027 launch plan](january-2027-launch-plan.md): 11-27: Dec month plan; GAT + greens live in Jan, $5k-8k ad cash, ChatGPT $500 plan ends 12-20, goal $10k revenue and $10k projected profit

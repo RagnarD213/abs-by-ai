@@ -35,3 +35,13 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [No before+after on one screen](no-before-after-same-screen.md): 11-05: before full screen, then after full screen; never a side-by-side pair
 - [Fat pinch](no-fat-pinch-belly-focus.md): no belly pinching or zoom
 - [Speedo crop](speedo-crop-rule.md): at waistband
+- [AI clips natural or regenerate](ai-clips-natural-or-regenerate.md): 10-21: calm real-looking, closed-mouth smile, no shake; regenerate slop, never patch
+- [AI giveaways](ai-clip-artifact-giveaways.md): visible at speed
+- [AI clip sense QC](ai-clip-sense-qc.md): cause and effect, shows the line; ~5 clips; ask budget
+- [AI clip gags: no injury jokes](ai-clip-gags-injury-and-sense.md): 11-08: injury lines play straight; gag must read in one look; sleep clips show good sleep
+- [AI clip ideas](ai-clip-ideas-more-and-funnier.md): more, funnier; abstract lines get an unreal gag
+- [Graphic lock](graphic-lock-and-ai-frames-first.md): AI frames first
+- [Codex image batches exhaust the subscription](codex-image-batches-exhaust-subscription.md): 11-15: ~150 Codex images in a day used up the ChatGPT limit for 3 days; warn Dan, pace big frame batches
+- [Gray-shirt before photo](gray-shirt-before-photo-ai-extended.md): 12-10: AI-extended version approved as real and stays everywhere; only WV-08 uses the unextended crop
+- [Clip library](clip-library.md): find first, add after
+- [B-roll first](broll-library-first.md): scan the library

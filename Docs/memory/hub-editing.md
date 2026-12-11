@@ -40,3 +40,30 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [BT.601 trap](untagged-video-bt601-trap.md): decode as BT.709
 - [Longform finals](longform-delivery-location.md): finals in folder; work in `renderq.py workdir` folder
 - [M6 network drive drops](m6-network-drive-drops.md): 11-16: M6 edits on M2 drives die when the share drops; keepalive + throttled copies
+- [Client micro-approvals](client-micro-approvals-for-uncertain-edits.md): 12-07/12-10: client unhappy with a full edit = micro-approval page of every change (pre-picked clips, Skip To A Clip + My Picks), never another full render; RECOVERY-ROUND.md
+- [Client VSL motion graphics and upsell tone](client-vsl-no-verdict-cards-upsell-tone.md): 12-09: ban text-heavy static verdict cards (use product shots + animated motion graphics), use positive reassuring upsell music, inherit exact latest FE assets, scan FE rejected clips, and micro-approve before full re-renders
+- [Cut-out traps](cutout-frame-and-gap-traps.md): 10-30: one-frame decode lag + closed arm gaps; audit every shot
+- [Audio joins smooth](audio-joins-smooth-before-ship.md): 10-20: seamscan every join, listen twice, fix; never carry a failing audio row
+- [Audio strip](audio-never-over-strip.md): never past reference
+- [Editor audio](editor-audio-untouched.md): untouched, --verbatim
+- [Framing](framing-standard-hair-anchored.md): hair anchor, NEAR/FAR
+- [Clip fit + calm camera](vertical-clip-rule-and-calm-camera.md): verticals fill, else square, else whole; camera 30% calmer; clip_fit.py
+- [Take picks](take-selection-rule-approved.md): last clean take
+- [Jump cuts](muhammad-trial-edit-analysis.md): punch-in or insert hides
+- [Swearing](swearing-never-cut-never-ask.md): stays, never ask
+- [No next round until review is finished](no-next-round-until-review-finished.md): 11-16: notes still coming or a decision open = write the handoff and wait; never start the next chat on partial feedback
+- [Review page](review-page-what-i-decided.md): "What I decided"
+- [Review pages seek](review-page-must-seek.md): review_server.py only; http.server cannot scrub
+- [Review page plays in side pane](review-page-plays-in-side-pane.md): 11-14: Dan reviews in the app's side pane; load a video into the player at start, side panel from 760 px, test at 800 and 1150 px
+- [Select, not kill](review-pages-select-not-kill.md): 11-12: on pick pages he clicks what he WANTS (Select/Pick); untouched = out; clip template changed
+- [Edit Queue page](edit-queue-artifact-is-working-list.md): show every change
+- [Self bake-off](self-bakeoff-before-dan-reviews.md): judge first
+- [Round 1](round1-full-graphics-review.md): show all graphics
+- [Whole short in one round](short-form-whole-video-round.md): ads/shorts nearly approved: full video, not 30 s
+- [Zero-edit goal](revisions-zero-edit-goal.md): diff Dan's edits
+- [Revision voice](revision-docs-in-dans-voice.md): always as Dan
+- [Editor messages](editor-message-voice.md): Dan's voice, praise first
+- [Human editor tolerance](human-editor-end-of-job-tolerance.md): 11-02: late rounds from Muhammad/Zeeshan send back only missing/broken things; polish goes to "For Dan's call"
+- [Real demos + down-arrow CTA](real-demos-and-down-arrow-cta.md): 11-19 exercise demos in any video = real B-roll (gym + home); funnel video CTA = "Click the button below" + down arrows, no in-video button
+- [Gemini agy for next long-form green screen](gemini-agy-next-longform-greenscreen.md): 11-25 default after RO-24 blind rebuild passed; Dan launches it natively, never Claude/Codex; not yet an AGENTS.md rule
+- [No usage pause for edits](no-usage-pause-for-edits.md): 12-10: the 90%-weekly-usage stop for edits is lifted; keep editing regardless of usage
