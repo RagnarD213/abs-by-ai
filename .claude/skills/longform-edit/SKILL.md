@@ -11,6 +11,8 @@ description: >
   description, five thumbnails) use /video-setup.
 ---
 
+Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.
+
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 
 Keep the viewer’s reason for watching in focus. Handle routine study details within the edit, following the [shared rule for proof and owner questions](../_shared/VIDEO-RULES.md#direct-response-video-editing).
@@ -75,7 +77,7 @@ Older text further down that disagrees with these loses. Each rule lives in `_sh
 - No watermark and no AbsByAI.com end mark ("No AbsByAI.com mark at the end of a video", 2026-10-01); the app call to action reuses the RO-06 tour ("The app feature tour beside Dan is approved for reuse", 2026-10-10).
 - Opening: plan 0:00 to 0:05 first; a camera open needs a stated reason ("The first 5 seconds get the most effort", 2026-10-08).
 - Clips: clip library first, in the order our B-roll, existing AI clip, stock, new AI clip ("Clip library first", 2026-09-29); every B-roll clip colour corrected ("All B-roll is colour corrected", 2026-10-11); never B0437, B0430 (unless showing the mistake), standing-around or between-takes shots (2026-10-11, 10-09, 10-14, 10-16).
-- Reviews: a fresh `frame-reviewer` on every AI frame pair and motion take; the full candidate goes to `ra-reviewer` (Opus 5.5), not Fable (AGENTS.md model routing, 2026-10-02).
+- Keep a fresh `frame-reviewer` on every AI frame pair and motion take. Use xreview for the full candidate.
 - Voice: start from the +3 dB lift at 120 Hz ("A subtle bass lift on his voice is the standard", 2026-10-12).
 - Review copies of 45 s or longer also go in `Videos to Review/`; pages are served with `review_server.py` ("Review videos also go in `Videos to Review/`", 2026-10-08).
 - Green screen: a long-form green-screen film is built the way Reacting To Celebrity Ozempic Transformations R5 was built; read `reference/longform-greenscreen-standard/README.md` first (Dan, 2026-10-30).
@@ -151,7 +153,7 @@ the upload. Procedure (one script call + one `Artifact write_db`): `.claude/skil
 
 ## Default staffing and asset approval
 
-One editor owns planning through self-QA. Besides the fresh `frame-reviewer` on every AI frame pair and motion take (VIDEO-RULES "AI clips that make no physical sense, or do not show the line, never reach Dan", 2026-10-13/14), use one independent `ra-reviewer` after a complete, placeholder-free candidate exists; do not keep a planner or supervisor active through the build. For clip records, follow [ASSET-APPROVAL.md](../_shared/ASSET-APPROVAL.md) within the complete pre-render approval workflow above. Keep pending slots in the plan or short auditions; do not render a full placeholder film.
+One editor owns planning through self-QA. Besides the fresh `frame-reviewer` on every AI frame pair and motion take (VIDEO-RULES "AI clips that make no physical sense, or do not show the line, never reach Dan", 2026-10-13/14), run one independent xreview round after a complete, placeholder-free candidate exists; do not keep a planner or supervisor active through the build. For clip records, follow [ASSET-APPROVAL.md](../_shared/ASSET-APPROVAL.md) within the complete pre-render approval workflow above. Keep pending slots in the plan or short auditions; do not render a full placeholder film.
 For an edit-queue run, schema-1 `placeholders.json` and the queue's `draft_review` → `frames_approved` states are the authority; do not invent a chat-only approval or keep the editor session alive while waiting.
 
 ## Square and vertical camera movement — updated 2026-09-16
@@ -1530,23 +1532,13 @@ that band out.
 
 ### ⚠ Step 8.6 — AN INDEPENDENT SUBAGENT AUDIT IS PART OF THIS SKILL (Dan, 2026-09-01)
 
-Reviewer: `ra-reviewer` (Opus 5.5, high) since 2026-09-24; Fable is escalation only (AGENTS.md model routing, 2026-10-02; memory `reviews-on-opus-5-5`).
+Use xreview for the delivered file.
 
 **"I think calling Fable to review should be a part of this skill going forward."** In `/shortad-from-longform` it
 has overturned the session's own "this is fixed" twice — once measuring a build just called centred at sd ~110 px,
 39 % of talking frames beyond 70 px and two multi-second stretches where his face was cut by the frame edge, and once
 catching that eyeball reads of "he is off to the left" were MIRRORED at three of four timestamps. So after the watch
-pass, before delivering, launch a **fresh `ra-reviewer` agent** on the exact delivered file. Give it the compiled
-`personmask` CLI (`shorts/reference/recentre/personmask`), the watch pass's sheets and strips, and the plan; tell it
-which beat kinds to judge (talk only); and demand the population statistics, every contiguous run beyond 60 px off
-centre or outside the framing bounds for ≥ 1 s, full-resolution verification of anything it flags (exact `-ss` grabs,
-never a sheet), **and an explicit opinion on whatever trade-off you just made** — a faster tracking crop can swap a
-centering problem for a visible pan, and you are the last person who will notice that in your own build. Ask it to
-be skeptical and to say plainly if one visible problem was traded for another. Relay its verdict to Dan rather than
-your own. The watch-pass judge above and this audit may be one subagent run when it is given the delivered file too.
-
-**Use a fresh reviewer for every re-audit** and restate the context: a reviewer that saw the earlier build
-is no longer independent.
+pass, complete the native-size framing check with the compiled personmask CLI and torso anchor. For talk beats, record population statistics, every run beyond 60 px for at least one second and native-resolution verification. Check for visible panning introduced by re-centering. Keep that self-check separate from the blind xreview round. Run a fresh review on changed deliveries.
 
 ## Step 9 — QC, automated  **the shared gate, every time**
 

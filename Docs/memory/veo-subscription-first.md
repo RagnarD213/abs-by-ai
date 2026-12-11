@@ -32,7 +32,7 @@ Veo Fast remains the default; use Quality only when Dan requests it by name. Kee
 
 ## Google Flow in Chrome: light, human-like pacing until moved to a separate Google account (Dan, 2026-11-29)
 
-Standing rule for Claude and Codex. **Driving Google Flow (`flow.google.com`) in Dan's already signed-in Chrome is allowed**, for video clips and images, under the limits below. Google subscription first still applies. The ban in [[no-google-subscription-from-third-party-apps]] on `agy`, the `gemini` CLI, `gemini.sh` and any Google OAuth token, proxy or wrapper is unchanged.
+Standing rule for Claude and Codex. **Driving Google Flow (`flow.google.com`) in Dan's already signed-in Chrome is allowed**, for video clips and images, under the limits below. Google subscription first still applies. Flow itself remains Chrome-only. Use the official unmodified `agy -p` on Dan's main subscription for one complete task at a time per Mac (2026-12-11). Stop on any warning, suspension, verification or unusual activity on either Mac and tell Dan. No separate Gemini CLI, gemini.sh, token reuse, proxies, wrappers, tiny-call loops, alternate accounts, paid Gemini API or Vertex. Dan starts interactive handoffs.
 
 - **One agent, one Flow tab at a time**, across Claude and Codex together. No parallel `flow-veo` agents or concurrent Flow browser sessions. If another is running, wait.
 - **Human-like pacing:** pause about 8 to 20 seconds, varied (never a fixed or zero delay), between clip or image submissions and between downloads. No rapid-fire submits or bulk download bursts.

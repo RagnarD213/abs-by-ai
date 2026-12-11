@@ -1,14 +1,11 @@
 # The fresh reviewer
 
-A new agent for every review: `Agent` with `model: "fable"` (Claude Fable 5.2, high effort; never max), run in the
-background. If Dan's Fable allowance is low, use `ra-reviewer` on Opus 5.5 high and say so. Joint Vigor ran seven: block
-1, A and B (halves), then C, D, E, F on the whole film. Each took 20 minutes to 1 h 45.
+Use critical xreview with the same approved brief and checks for all reviewers. Keep the separate continuous client verification.
 
 **Give it:** the delivered masters (captioned and clean at the locked pace) and the SRT, their sha256 (from `gates.json`),
 the master script, `STYLE-LOCK.md`, the "Visual rules" section of the blocks brief, `_shared/VIDEO-RULES.md` (headings
-plus the B-roll grading, cutaway, AI disclosure, AI clip fault and scene/freeze sections), and the previous review in
-full. **And the client's side:** his word-for-word source copies (`<job>/client/`) and the output of
-`client_ledger.py report <job> --for reviewer` (his words, where, our claimed film time; no fix notes). Joint Vigor's six
+plus the B-roll grading, cutaway, AI disclosure, AI clip fault and scene/freeze sections). **And the client's side:** his word-for-word source copies (`<job>/client/`) and the output of
+`client_ledger.py report <job> --for reviewer` (his words, where, original client time references only; no fix notes). Joint Vigor's six
 reviews never saw the client's feedback doc and passed a film that ignored it. For a narrow re-check (only after a clean whole-film review), also the previous master to diff against.
 
 **Never give it:** the editor's receipts, fix lists, STATUS.md, TIME-LOG.md, the editor's own check sheets, or your
@@ -19,8 +16,7 @@ opinion of what is fixed.
 > made, and you work from your own evidence only. Review the whole film: [captioned master path] (sha256 [..]),
 > [clean master path], [SRT path]. Rules: [STYLE-LOCK.md path], the "Visual rules" section of [BLOCKS-BRIEF path], the
 > master script [path], and from [VIDEO-RULES.md path] its headings plus the B-roll grading, cutaway, AI disclosure, AI
-> clip fault and scene/freeze sections. The previous review is [path]: verify every item in it against the new file and
-> say fixed, not fixed or new problem.
+> clip fault and scene/freeze sections. Do not read previous reviews.
 >
 > The client's own instructions are in [client/ folder] and listed in [ledger report path]. Read his documents
 > yourself first; then, for EVERY row of the report, find the place in the film and mark it PASS or FAIL with the exact
@@ -37,11 +33,7 @@ opinion of what is fixed.
 > across the whole film; reuse of any shot within 90 s; captions against the SRT and a Whisper transcript of the opening;
 > sound offline only (EBU R128, dropouts, the stem at every edit). Do not play audio aloud.
 >
-> Write [job]/asm/REVIEW-[letter].md: how you checked, what passed, every earlier item, findings as MUST (breaks a rule
-> or would embarrass Dan with the client), SHOULD and NIT, each with the exact time at the locked pace, frame number,
-> what is wrong and a concrete fix, then "Not verified" (everything you could not check, including that nobody
-> listened), then a defect list, then a table "Client ledger" with every row id, PASS or FAIL, the film time and one
-> line of evidence, then one line: VERDICT: SHIP or VERDICT: DOES NOT SHIP. SHIP means zero MUST and zero ledger FAIL.
+> Return only the shared xreview JSON. Map MUST to blocker, SHOULD to should-fix and NIT to nit. Include time, visible evidence, client row ID where applicable, and the concrete fix. Put limitations in evidence. Keep the separate continuous playback and row verification in the exact-file client gate. Do not sign either from samples.
 
 ## After the review
 - Any MUST: fix every MUST and SHOULD (or record why a SHOULD stays, for Dan), run the whole-film sweeps again

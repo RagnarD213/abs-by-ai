@@ -9,6 +9,10 @@ python3 .claude/skills/client-vsl/tools/client_ledger.py gate JOB --stage delive
 
 The gate writes `FILE.delivery-gate.json` next to the movie, with the results and exact SHA-256. Keep the source files and evidence referenced by that receipt available to the page builder and delivery ledger. R5 builders accept `--video FILE --captions SRT --job JOB` after their existing `ROWS.json OUTDIR` arguments. R4's full-film builder requires `--rows ROWS.json`. Pass `--file` again for each additional client delivery variant.
 
+## Independent review
+
+Run `xreview.py run` as documented in [xreview](../../_shared/xreview/README.md) with `--tier critical --kind client`. Use the original client direction with the approved plan. Resolve findings before the final gate. In inputs.json set `xreview` to the absolute path of merged.json and `editor_model` to opus, fable, sol, astra or neon. Retain the underlying reports and any answers. This is separate from the uninterrupted synchronized row verification below.
+
 ## Export evidence
 
 Under `JOB/delivery/<video-sha256>/`, save the following.
@@ -27,5 +31,5 @@ The default check uses local Whisper on the actual export. An independently reme
 
 1. Local Whisper decodes the final audio, checks the captions and supplies transcript timestamps.
 2. The saved render plan and dialogue edit list check the picture and audio source times within one source frame on every declared speaking segment.
-3. Codex, on the ChatGPT subscription, compares one still per second with the final-file transcript in one-minute parts and timecodes picture-versus-speech problems. No paid API, and never Gemini or Antigravity on Dan's Google subscription (AGENTS.md, 2026-11-29). The receipt and files still call this check `gemini` so earlier receipts stay valid. Codex cannot hear audio or see motion, so it does not check lip sync: the source-frame comparison and the separate blind review cover that and remain required.
+3. The gate checks the critical xreview reports and editor responses against the exact file. A separate Astra High stills and transcript comparison retains the legacy `gemini` receipt key. Keep source sync and the continuous synchronized client verification. Sampled evidence alone cannot sign that verification.
 4. Evaluate these findings against the exact export. Use `--gemini-adjudication FILE` with the exact-file `sha256`, `audit` fingerprint and `decisions` keyed by the original `flag`. Each decision records `verdict` (`CONFIRMED` or `NOT CONFIRMED`), specific `observed` evidence and its `{path, sha256}` fingerprints in `evidence`. Confirmed defects fail the receipt. Unconfirmed findings and incomplete segments are recorded as advisory. Source sync, captions, a passing blind review, and transcript evidence for every Done or Can't do row are required for delivery.

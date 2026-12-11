@@ -253,6 +253,8 @@ def resolve_binary(executor, cfg):
 
 def build_command(executor, cfg, workdir, role="edit"):
     """The exact argv that ran (Codex) or is expected to run (Claude) with no human prompt. Prompt goes on stdin."""
+    if role.startswith("review") and role != "review-canary":
+        return [sys.executable, os.path.join(CODE_ROOT, ".claude/skills/_shared/xreview/queue_review.py")]
     ex = cfg["executors"][executor]
     binary = resolve_binary(executor, cfg)
     if not binary:
@@ -266,10 +268,10 @@ def build_command(executor, cfg, workdir, role="edit"):
             if os.path.isdir(d):
                 cmd += ["--add-dir", d]
         if ex.get("model"):
-            cmd += ["-m", ex["model"]]
+            cmd += ["-m", "gpt-6.3-astra" if role == "review-canary" else ex["model"]]
         if ex.get("effort"):
             cmd += ["-c", f'model_reasoning_effort="{ex["effort"]}"']
-        return cmd + ["-"]
+        return cmd + ["-c", 'service_tier="default"', "-"]
     cmd = [binary, "-p", "--permission-mode", ex.get("permission_mode", "bypassPermissions"),
            "--add-dir", workdir, "--output-format", "text"]
     if ex.get("model"):
@@ -280,8 +282,6 @@ def build_command(executor, cfg, workdir, role="edit"):
         cmd += ["--strict-mcp-config"]     # no connectors at all: nothing to post, send or upload with
     if ex.get("disallowed_tools"):
         cmd += ["--disallowedTools", ",".join(ex["disallowed_tools"])]
-    if role.startswith("review") and ex.get("reviewer_agent"):
-        cmd += ["--agent", ex["reviewer_agent"]]
     return cmd
 
 
@@ -391,7 +391,7 @@ def new_run_row(job, executor, cfg, now=None, budget_doc=None):
     return {
         "run_id": f"{job['id']}-{now.strftime('%Y%m%d-%H%M%S')}", "job": job["id"], "group": group_of(job["id"]),
         "title": job.get("title", ""), "size": job.get("size", ""), "executor": executor,
-        "reviewer": cfg["review"]["reviewer_for"].get(executor, ""), "started": now.isoformat(timespec="seconds"),
+        "reviewer": "xreview", "started": now.isoformat(timespec="seconds"),
         "ended": None, "wall_hours": None, "outcome": "running", "reviewer_verdicts": [],
         "first_pass_gate": None, "revision_number": revision_number, "revision_rounds": revision_number,
         "model_usage": [], "paid_provider_costs": None, "generation_spend_usd": None,

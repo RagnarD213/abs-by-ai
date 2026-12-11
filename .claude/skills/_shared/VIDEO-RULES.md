@@ -1,3 +1,7 @@
+## Cross-family video review (December 11, 2026)
+
+After the editor's self bake-off, existing gates and asset checks, use [xreview](xreview/README.md) for the independent review of each exact delivered file. Follow the explicit reviewer table in AGENTS.md. A new blind session for each reviewer gets the approved plan, rules, applicable skill checks and the same verified delivery. Never send editor notes, previous findings or other reviewers' reports. At least one successful audiovisual reviewer is mandatory. The editor fixes or answers every merged finding before Dan sees the cut. Run the documented check command. Preserve separate client verification requirements. This supersedes single-reviewer instructions and the Fable trial.
+
 ## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
 
 Standing rule across Antigravity, Claude and Codex for every video edit (Shorts, long-form, ads, website videos, and VSLs). Dan, reviewing DS-82 Round 1: *"There's no reason to ever just use a clip of sitting in the machine unless I'm specifically talking about that. We basically always want to use clips of active reps unless there's a very strong reason to not do that."*

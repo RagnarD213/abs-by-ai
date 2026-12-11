@@ -1,0 +1,18 @@
+{
+  "model": "gpt-6.3-astra",
+  "clip": "clip.mp4",
+  "sha256": "5158c4535f884c1739f98298ecc4a90ac9263a1d5212325d16fc348294043c32",
+  "usage": {
+    "input_tokens": 187081,
+    "cached_input_tokens": 157824,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 792,
+    "reasoning_output_tokens": 68
+  },
+  "method": "video+audio",
+  "complete": true,
+  "evidence": "Reviewed all 168 frames at 24 fps and the available audio through 7.013 seconds. A fully visible yellow square appears on the left from 0.000 to 3.000 seconds. At 3.000 it changes cleanly to a green square on the right, with no overlap or intervening flash. At 5.500 the square disappears, leaving a plain dark navy background through the final frame. I heard “marigold” at 1.004–1.723, “seven” at 2.016–2.503 and “lighthouse” at 2.767–3.486. Supplied measurements confirm the opening and closing silence. The audio stream begins at 0.976 seconds, so the preceding silence was verified from stream timing. All fixture criteria pass.",
+  "findings": [],
+  "verdict": "SHIP",
+  "seconds": 42.72
+}

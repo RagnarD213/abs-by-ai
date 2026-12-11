@@ -1,0 +1,17 @@
+{
+  "model": "claude-opus-5-5",
+  "clip": "clip.mp4",
+  "sha256": "5158c4535f884c1739f98298ecc4a90ac9263a1d5212325d16fc348294043c32",
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 364388,
+    "cache_read_input_tokens": 3082,
+    "output_tokens": 2876
+  },
+  "method": "frames+measurements",
+  "complete": true,
+  "evidence": "Technical fixture, so I applied only plan.md and checks.md: clean position change, the shape stays visible, a blank ending, and measured non-silent intervals. Sales, format, platform, before-and-after framing and other production rules do not apply. The clip has no photo panels, people, captions or branding. Visual evidence comes from sheet-00001.jpg, the only sheet: 4x4 tiles at 0.5 s each, from 0.0 s to 7.0 s. Within each 480x270 tile, at 0.0, 0.5, 1.0, 1.5, 2.0 and 2.5 s there is one solid yellow square in the upper left (about x 45-153, y 75-183) on a dark navy background. At 3.0, 3.5, 4.0, 4.5 and 5.0 s there is one solid green square further right (about x 308-416, y 75-183). Only one square is visible in any tile, so the single position and colour change falls between 2.5 and 3.0 s. Edges look sharp at both positions, with no partial or doubled square. At 5.5, 6.0 and 6.5 s the frame is plain navy, so the square disappears between 5.0 and 5.5 s and the ending stays blank. The last two tiles are black padding past the 7.013 s end of the clip. Audio evidence comes from audio.txt: the audio stream starts at 0.976 s and the analysis padded it to time zero. Silencedetect found silence from 0 to 1.004 s, then sound from 1.004 to 1.723 s, 2.016 to 2.503 s and 2.767 to 3.486 s, then silence from 3.486 to 7.013 s. These are three separate sound bursts with silence at both ends, which matches the planned three words with deliberate silence. Integrated loudness is -18.3 LUFS, loudness range 8.7 LU and true peak -1.6 dBFS. Limits: I did not listen to or play anything, so I cannot name the three words or confirm the bursts are speech; I only know three non-silent intervals were measured. The silencedetect threshold is not shown. With 0.5 s sampling, I cannot give the exact transition frames or rule out a flash shorter than 0.5 s between samples. The editor's separate native-frame and join checks still stand. The sheet tiles are downscaled from the 640x360 source.",
+  "findings": [],
+  "verdict": "SHIP",
+  "seconds": 27.36
+}

@@ -94,6 +94,7 @@ async function run(p, {call, store, verifyLocks, verifyRepoPath}, options = {}) 
     (old.title === `${p.title} ${p.type} R${p.round}` || (p.mode === 'same' && s.phase !== 'prepared' && old.title === p.nextTitle)),
     'Old task title/round does not match this video; never unpin an unrelated task');
   const threadArgs = (id, host) => ({threadId: id, hostId: host, source: 'codex'});
+  const review = `After the editor gates and self bake-off, run python3 .claude/skills/_shared/xreview/xreview.py run <job-folder> --round ${p.nextRound} --video <delivered-file> --editor ${p.model.split('-').pop()} --kind "${p.type}" --brief <approved-blind-brief>. Use actual paths. Resolve every merged finding and run the same command with check before Dan sees the cut. Keep all earlier reports and editor notes private.\n`;
   const starter = `Name this task ${p.nextTitle}. Use ${p.model} at ${p.thinking} effort.\n` +
     `Video ${p.jobId}, round ${p.nextRound}. Revision ${p.revisionId}.\nRead AGENTS.md, VIDEO-RULES.md, ` +
     `${p.handoffPath} and ${p.decisionsPath}. Preserve every approved file/hash and Dan's exact decisions.\n` +
@@ -103,7 +104,7 @@ async function run(p, {call, store, verifyLocks, verifyRepoPath}, options = {}) 
     `Then hold an edit slot before production: python3 .claude/skills/_shared/editcap/editcap.py acquire ${p.jobId}; exit 3 means wait (see _shared/editcap/README.md).\n` +
     `Process revision ${p.revisionId} only once for ${p.key}. If already in progress, resume its checkpoint; ` +
     `if delivered, do not execute it again. Record that disposition in the round decisions.\n` +
-    `Previous task: ${p.oldThreadId}. Revisions:\n${p.revisions}\n` +
+    review + `Previous task: ${p.oldThreadId}. Revisions:\n${p.revisions}\n` +
     `No publishing, spending, new credentials, archive/delete, or unrelated changes authorized by this handoff.`;
   if (p.mode === 'same') {
     if (s.phase === 'prepared') await mutate('set_thread_title', {threadId: p.oldThreadId, source: 'codex', title: p.nextTitle}, {phase: 'renamed'});
@@ -149,7 +150,7 @@ async function run(p, {call, store, verifyLocks, verifyRepoPath}, options = {}) 
   // This is a continuation of the created task, never a second task.
   check(options.capabilities.includes(prefix+'send_message_to_thread'), 'Transfer complete; child wake capability missing');
   await mutate('send_message_to_thread',{threadId:child.threadId,hostId:child.hostId,
-    prompt:`Ownership transferred for ${p.key}, revision ${p.revisionId}. Re-read ${p.journalPath}, verify your ID is productionOwner, then execute ${p.handoffPath}. If this revision is already in progress, resume its checkpoint; if delivered, acknowledge without reapplying any edit.`,
+    prompt:`Ownership transferred for ${p.key}, revision ${p.revisionId}. Re-read ${p.journalPath}, verify your ID is productionOwner, then execute ${p.handoffPath}. ${review}If this revision is already in progress, resume its checkpoint; if delivered, acknowledge without reapplying any edit.`,
     model:p.model,thinking:p.thinking},{phase:'complete',wakeSent:true});
   return s;
 }

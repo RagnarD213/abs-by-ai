@@ -116,7 +116,7 @@ for timestamped revisions from the captioned version, the number of included rev
   the same mechanism `assemble_film.py` uses for the testimonial-length change and the false-start cut. On-camera cuts
   get their planned cutaway or punch-in. Re-lint for stills over 5 s and 90 s reuse across the new joins.
 - Re-run the finish once on the whole film (music re-flowed over the new dialogue in one pass), re-align captions,
-  re-run every gate, a fresh Fable review on the whole cut film, then Dan.
+  re-run every gate, a fresh critical xreview round on the whole cut film, then Dan.
 - Give the new reveal time. Joint Vigor projection: about 51:30, reveal about 24:05 (1,039 words at 128 wpm).
 
 ## Round 6: upsells and the vertical (updated 2026-12-09)

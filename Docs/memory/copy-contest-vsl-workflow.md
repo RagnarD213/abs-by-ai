@@ -13,7 +13,7 @@ Dan established `/copy-contest` on 2026-12-01 after stitching the All American G
 1. **Research brief first** (`/vsl-outline` research + verified product facts/label + competitor VSL transcripts).
 2. **Dan writes the outline and the opening section (roughly the first minute) verbatim.**
 3. **Break everything after Dan's intro into ordered sections** and run **four contestants blind**: **Fable**, **Opus**, **Neon**, and **Astra**.
-   - Obey `no-google-subscription-from-third-party-apps` (2026-11-29): Claude/Codex NEVER call `agy` or `gemini` CLI. Claude/Codex produces Fable, Opus, and Astra entries and gives Dan a ready-to-paste Neon packet to launch natively in Antigravity.
+   - Use the official unmodified `agy -p` on Dan's main subscription for one complete task at a time per Mac (2026-12-11). Stop on any warning, suspension, verification or unusual activity on either Mac and tell Dan. No separate Gemini CLI, gemini.sh, token reuse, proxies, wrappers, tiny-call loops, alternate accounts, paid Gemini API or Vertex. Dan starts interactive handoffs. Codex remains excluded from marketing writing, copy contests and outline contests, including coordination and handoffs.
 4. **Interactive blind review page** (`.claude/skills/copy-contest/scripts/build_review.py` served via `_shared/review_server.py`):
    - Per-section randomized blind labels (`Entry A`, `Entry B`, `Entry C`, `Entry D`) with zero model names exposed.
    - On each section, Dan picks the winning entry (with optional light notes) OR clicks `"None of these - revise all"` and writes the exact changes he wants all four contestants to make.

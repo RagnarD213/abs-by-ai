@@ -137,6 +137,18 @@ def update_budget_file(workdir, edit_hours, review_hours, exceeded):
     return doc
 
 
+def review_request(workdir, job, executor, cfg, info, brief, report, number):
+    model = cfg["executors"][executor]["model"]
+    editor = next((n for n in ("opus", "fable", "astra", "sol", "neon") if n in model), None)
+    if not editor:
+        raise ValueError("Unknown editor " + model)
+    files = dict.fromkeys([*info["files"], info["review_copy"]])
+    return json.dumps(dict(directory=str(workdir), round=number, editor=editor,
+                           brief=str(brief), report=str(report), title=job.get("title") or job["id"],
+                           kind=job["id"] + " " + job.get("kind", ""),
+                           videos={str(p):sha256(p) for p in files if Path(p).suffix.lower() in (".mp4",".mov",".m4v")}))
+
+
 def read_verdict(workdir, n):
     """A review that did not leave a verdict did not run, and a check that did not run is a failure."""
     path = os.path.join(workdir, f"QUEUE-REVIEW-{n}.md")
@@ -624,23 +636,29 @@ def main():
                     outcome,state,note='auth_failed','needs','Cross-reviewer unavailable; completed candidate retained, no model substitution: '+reviewer_why
                     eq.scoreboard_update(run_id,reviewer=reviewer,reviewer_readiness=reviewer_why)
                 else:
-                    brief = (open(eq.REVIEWER_BRIEF).read().replace("{WORKDIR}", workdir).replace("{JOB}", job_id)
-                             .replace("{N}", "1").replace("{JOBDOC}", "Handoffs/video-editing/" + job.get("file", "")))
+                    report = Path(workdir)/"QUEUE-REVIEW-1.md"
+                    if report.exists():
+                        report.rename(report.with_name(f"prior-{time.time_ns()}.md"))
+                    brief = review_request(workdir, job, executor, cfg, info,
+                                           Path(eq.ROOT)/"Handoffs/video-editing"/job.get("file",""),
+                                           report, int(job.get('round') or (job.get('queue_revision') or {}).get('round') or 1))
                     review_timeout = min(float(cfg["claims"]["max_job_hours"]),
                                          float(budget_doc["review_hours_allowed"]))
                     _review_code, review_tail, review_hours = run_session(
                         reviewer, cfg, workdir, brief, log_path, "review-1", review_timeout,
                         budget_enforced=budget_doc.get("enabled", True))
-                    usage.append(eq.model_usage_record(reviewer, cfg, "independent reviewer", review_tail))
+                    usage.append(dict(role="independent reviewer", executor="xreview", model="cross-family",
+                                      effort="high", measurement="per reviewer in round<N>/xreview/merged.json",
+                                      total_tokens=None, input_tokens=None, output_tokens=None, cached_input_tokens=None))
                     if _review_code == BUDGET_EXCEEDED_CODE:
                         budget_hit = True
                         outcome, state, note = "budget_exceeded", "needs", budget_note(review_hours, workdir, "review")
                     else:
-                        verdict, vpath = read_verdict(workdir, 1)
+                        verdict, vpath = read_verdict(workdir, 1) if _review_code == 0 else ("NO VERDICT", str(report))
                         verdicts.append(verdict)
                         eq.scoreboard_update(run_id, reviewer_verdicts=verdicts, model_usage=usage)
                         if verdict == "SHIP":
-                            outcome, state, note = "delivered", "delivered", f"Queue run {run_id}: independent reviewer ({reviewer}) says SHIP. Review copy in DELIVERY.json."
+                            outcome, state, note = "delivered", "delivered", f"Queue run {run_id}: cross-family reviewers say SHIP. Review copy in DELIVERY.json."
                         else:
                             outcome, state = "parked", "needs"
                             note = f"Reviewer: {verdict}. One consolidated review is attached at {vpath}; no automatic supervision/fix loop ran."

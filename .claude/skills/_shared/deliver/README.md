@@ -1,5 +1,7 @@
 # `_shared/deliver` — the one delivery gate
 
+For an interactive edit append `--xreview JOB --round N --editor MODEL --brief APPROVED_PLAN` to the full gate command. The independent [xreview round](../xreview/README.md) starts only after the technical PASS and release of the render slot. Use `xreview.py check` before showing the file. Queue runners start xreview themselves and use the unchanged technical gate command.
+
 One gate. All six video skills. Run on the **delivered file**, never on the build plan.
 
 ```bash

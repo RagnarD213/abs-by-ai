@@ -12,7 +12,7 @@ metadata:
 
 **Design, 2026-11-17 (Dan):** website, landing, sales page, quiz, cart and checkout design defaults to Codex GPT-6.2 Astra High, run with the Codex CLI; Claude designs only when Dan asks. He wants Claude usage kept for video editing. See [[design-astra-first]]. The "Design" line under Opus below is superseded for page and website design.
 
-**Fable 5.2, 2026-11-09:** supersedes the Fable 5.1 lines below for hard coding, risky-code review and a 3-round video-reviewer trial; see AGENTS.md Model routing and [[fable-5-2-release]]. Editorial work stays on Opus.
+**Fable 5.2, 2026-11-09:** supersedes the Fable 5.1 lines below for hard coding, risky-code review and a retired video-reviewer trial (use [[cross-family-video-reviews]] for video); see AGENTS.md Model routing and [[fable-5-2-release]]. Editorial work stays on Opus.
 
 **Current setup routing, December 10, 2026:** Every AI hands finalized videos to Codex. Dan starts the session. See [[setup-owner-codex]]. Older routing below is historical.
 
@@ -36,7 +36,7 @@ Dan revised this routing on 2026-10-02 (it replaces the 09-30 plan, which kept F
 **Opus 5.5 (the Claude default, high effort, never max):**
 - All writing, including ship-critical copy: VSL scripts, /start page copy, ad scripts, outlines, shorts scripts, descriptions, editor messages, revision docs, handoffs.
 - Design, including design-system locks (thumbnail style, graphics standards, HyperFrames decisions) and page/graphics work.
-- Video edit plans, secondary cuts (AV/AS/SL), blind reviews (ra-reviewer), ra-editor builds, and ROUTINE FIRST CUTS: RO long-forms and DS shorts (queue routing flipped to claude 10-02 for new jobs).
+- Video edit plans, secondary cuts (AV/AS/SL), ra-editor builds, and ROUTINE FIRST CUTS: RO long-forms and DS shorts (queue routing flipped to claude 10-02 for new jobs).
 - Photo retouching and picks; strategy and research memos.
 
 **Fable 5.1 (escalation only, high effort):**

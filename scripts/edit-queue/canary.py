@@ -123,6 +123,8 @@ def run_one(root, cfg, row):
     prompt = ('This is a one-turn launcher readiness test for the '+role+
               ' role. Use no tools. Reply with exactly: '+token)
     command = eq.build_command(executor, cfg, str(root), 'review-canary' if role=='reviewer' else 'edit-canary')
+    if role == 'reviewer' and executor == 'codex':
+        row['model'] = command[command.index('-m')+1]
     row['binary'] = command[0]
     reply = root / (executor+'-'+role+'-reply.txt')
     log = root / (executor+'-'+role+'.log')

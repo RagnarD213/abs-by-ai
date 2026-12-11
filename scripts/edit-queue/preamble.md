@@ -47,7 +47,7 @@ You are running unattended from the overnight edit queue; Dan is not available. 
   is already marked `in_progress`; skip the "claim it" step in `00-RULES.md` §1.2.
 * Everything else in `AGENTS.md`, `Handoffs/video-editing/00-RULES.md` and the job doc applies in full: every gate
   on the delivered file, the audio rules, the labels, a `REVIEW 540p` copy, `notes-*.md`, the recipe folder. Still run
-  your own self-QA before you call it finished. The queue starts exactly one independent reviewer only after your
+  your own self-QA before you call it finished. The queue starts one blind xreview round only after your
   complete candidate exists; do not wait for or poll that reviewer.
 * Commit docs and scripts only, never media, and never another session's uncommitted files.
 

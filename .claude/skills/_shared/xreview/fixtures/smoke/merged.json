@@ -1,0 +1,75 @@
+{
+  "reviewers": [
+    "opus",
+    "fable",
+    "astra",
+    "neon"
+  ],
+  "failures": {},
+  "findings": [],
+  "verdict": "SHIP",
+  "title": "Square and speech probe",
+  "round": 1,
+  "editor": "sol",
+  "tier": "routine",
+  "duration": 7.013197,
+  "sha256": "5158c4535f884c1739f98298ecc4a90ac9263a1d5212325d16fc348294043c32",
+  "inputs": {
+    "plan.md": "59520a3740d9b7b14e06a7e708b5b6cf8c855bb8b36ea062c36b429cc962b45f",
+    "VIDEO-RULES.md": "fc5dac49f96aa0dd7e51ff58a6ae6421826762c726b4283e1ff709ab14fae050",
+    "checks.md": "da04d089e78c40a068163e9b9cd675b19818d0fd836994df217ef8f722ead973"
+  },
+  "test_only": true,
+  "short": false,
+  "reviewed_at": "2026-12-11T21:22:50.534656+00:00",
+  "stats": {
+    "opus": {
+      "seconds": 27.36,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 364388,
+        "cache_read_input_tokens": 3082,
+        "output_tokens": 2876
+      },
+      "verdict": "SHIP"
+    },
+    "fable": {
+      "seconds": 44.27,
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 364599,
+        "cache_read_input_tokens": 3082,
+        "output_tokens": 4570
+      },
+      "verdict": "SHIP"
+    },
+    "astra": {
+      "seconds": 42.72,
+      "usage": {
+        "input_tokens": 187081,
+        "cached_input_tokens": 157824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 792,
+        "reasoning_output_tokens": 68
+      },
+      "verdict": "SHIP"
+    },
+    "neon": {
+      "seconds": 49.68,
+      "usage": {
+        "input_tokens": 73043,
+        "output_tokens": 4511,
+        "thinking_tokens": 3440,
+        "cache_read_tokens": 77882,
+        "total_tokens": 77554
+      },
+      "verdict": "SHIP"
+    }
+  },
+  "hashes": {
+    "opus": "2a0339eddca0837255fe33cac1f4dd362152fcccecbe4df52ad1be11d14889f0",
+    "fable": "8cca09eeb9a6e21c00bae9a0984f78796caa949ca1eea6a34e5dfa7d16b6633b",
+    "astra": "a2acbb7a5313aa87003a068f9fc700035c67fc395bcbe566fd569192c98df8a4",
+    "neon": "6766b6ca155215e0e1b29b9357974b3c26872a941f86a7d64539d8cbefce8afb"
+  }
+}

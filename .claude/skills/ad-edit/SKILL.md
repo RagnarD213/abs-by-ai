@@ -10,6 +10,8 @@ description: >
   /longform-edit; for writing the script itself use /scriptwriting.
 ---
 
+Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.
+
 Before delivering before-and-after cards, apply the shared “Verify the original photo, not an inherited crop” check. Record original/crop/reference data and inspect every panel for centering and intact arms in the final film; inherited derivative crops do not count as approved framing.
 
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
@@ -75,7 +77,7 @@ Older text in this file that disagrees with these loses. Section titles are in `
 - Formats and verticals: "Categorize every video before editing it" (2026-10-04); "Verticals: the camera lands on Dan, then holds" (2026-10-03).
 - Review delivery: "Review videos also go in `Videos to Review/`, for VLC" (2026-10-08, `review_server.py`); "Later-round delivery always includes revisions and review timestamps" (2026-10-10).
 - Belly framing: "No fat pinching or belly close-ups, above all in the first 30 seconds" (2026-10-04).
-- Independent audit: a fresh `ra-reviewer` agent (Opus 5.5, high), not Fable (model routing, AGENTS.md 2026-10-02).
+- Independent review follows the shared xreview rule above.
 
 ## Scene-content and freeze review (Dan, 2026-10-09)
 
@@ -118,7 +120,7 @@ the upload. Procedure (one script call + one `Artifact write_db`): `.claude/skil
 
 ## Default staffing and asset approval
 
-One editor owns planning through self-QA. Use one independent reviewer only after a complete, placeholder-free candidate exists (AI frames and takes still get their own fresh `frame-reviewer`, Step 4.5); do not use a recurring planner/reviewer supervision loop. For clip records, follow [ASSET-APPROVAL.md](../_shared/ASSET-APPROVAL.md) within the complete pre-render approval workflow above. Keep pending slots in the plan or short auditions; do not render a full placeholder film.
+One editor owns planning through self-QA. Run one independent xreview round only after a complete, placeholder-free candidate exists (AI frames and takes still get their own fresh `frame-reviewer`, Step 4.5); do not use a recurring planner/reviewer supervision loop. For clip records, follow [ASSET-APPROVAL.md](../_shared/ASSET-APPROVAL.md) within the complete pre-render approval workflow above. Keep pending slots in the plan or short auditions; do not render a full placeholder film.
 For an edit-queue run, schema-1 `placeholders.json` and the queue's `draft_review` → `frames_approved` states are the authority; do not invent a chat-only approval or keep the editor session alive while waiting.
 
 ## Square and vertical camera movement — updated 2026-09-16
@@ -599,22 +601,11 @@ note — never by editing the log. There is no skip flag. A log from one of the 
 ### ⚠ Step 9.9b — AN INDEPENDENT SUBAGENT AUDIT IS PART OF THIS SKILL (Dan, 2026-09-01)
 
 **"I think calling Fable to review should be a part of this skill going forward."** (Dan, 2026-09-01; the reviewer is now
-the `ra-reviewer` agent, see below.) In `/shortad-from-longform` it
+the xreview team, see below.) In `/shortad-from-longform` it
 has overturned the session's own "this is fixed" twice — once measuring a build just called centred at sd ~110 px,
 39 % of talking frames beyond 70 px and two multi-second stretches where his face was cut by the frame edge, and once
 catching that eyeball reads of "he is off to the left" were MIRRORED at three of four timestamps. So after the watch
-pass, before delivering, launch a **fresh `ra-reviewer` agent** (Opus 5.5, high effort; model routing, AGENTS.md 2026-10-02: Fable is escalation only)
-on the exact delivered file. Give it the compiled
-`personmask` CLI (`shorts/reference/recentre/personmask`), the watch pass's sheets and strips, and the plan; tell it
-which beat kinds to judge (talk only); and demand the population statistics, every contiguous run beyond 60 px off
-centre or outside the framing bounds for ≥ 1 s, full-resolution verification of anything it flags (exact `-ss` grabs,
-never a sheet), **and an explicit opinion on whatever trade-off you just made** — a faster tracking crop can swap a
-centering problem for a visible pan, and you are the last person who will notice that in your own build. Ask it to
-be skeptical and to say plainly if one visible problem was traded for another. Relay its verdict to Dan rather than
-your own. The watch-pass judge above and this audit may be one subagent run when it is given the delivered file too.
-
-⚠ **A subagent that has completed cannot be resumed** — its transcript is gone and `SendMessage` fails. Launch a
-fresh one for the re-audit and restate the context.
+pass, complete the native-size framing check with the compiled personmask CLI and torso anchor. For talk beats, record population statistics, every run beyond 60 px for at least one second and native-resolution verification. Check for visible panning introduced by re-centering. Keep that self-check separate from the blind xreview round. Run a fresh review on changed deliveries.
 
 ## Step 10 — QC, review loop, delivery
 

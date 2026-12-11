@@ -144,7 +144,7 @@ film is at g * 1001 / 30000 s (29.97 fps); renders are frame exact so chunks con
 - `client_ledger.py done` for every item with a frame pulled from the master, then `gate --stage review`.
 - `asm/make_review_r2.py --port <PORT>` builds Dan's page (first section: `client_ledger.py report <job>`, each row a
   chapter link); serve with `_shared/review_server.py <PORT> <DIR>`; release
-  the slot `--review`; start a fresh Fable reviewer ([REVIEWER-BRIEF.md](REVIEWER-BRIEF.md)). Loop until SHIP.
+  the slot `--review`; run critical xreview ([REVIEWER-BRIEF.md](REVIEWER-BRIEF.md)). Loop until SHIP.
 
 ## 12. Deliver
 - `client_ledger.py gate <job> --stage deliver --file FILE --rows ROWS.json` PASSED, pasted into the receipt and the message draft.

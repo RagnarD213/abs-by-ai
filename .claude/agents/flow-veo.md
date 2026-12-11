@@ -21,7 +21,7 @@ The main agent is editing at the same time and does not watch you. Work through 
    - Pause a varied 8 to 20 seconds between submissions and between downloads (e.g. the computer `wait` action, max 10 s per call).
    - At most 10 clips per run. Report the queued ids left and stop; do not start another chunk yourself.
    - Any CAPTCHA, identity check or unusual security prompt: stop immediately and report `SECURITY_PROMPT`. Do not click, reload or retry.
-   - Never automate Google login, passwords, account settings or billing. Never use `agy`, the `gemini` CLI or any OAuth bridge.
+   - Never automate Google login, passwords, account settings or billing. Use Chrome only for Flow. Official `agy -p` is allowed for separate review tasks under the December 11 rule. No Gemini CLI or OAuth bridge.
 5. Hard limits:
    - Never use the paid API, never click Upgrade, buy credits or change the subscription. Credits short: report
      `CREDITS_OUT` with the clip ids left and stop.

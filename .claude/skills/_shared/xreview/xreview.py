@@ -1,0 +1,554 @@
+#!/usr/bin/env python3
+"""Blind subscription reviews. No publishing, editor changes or automatic retry."""
+import argparse
+import concurrent.futures
+import contextlib
+import datetime as dt
+import difflib
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import selectors
+import subprocess as sp
+import sys
+import tempfile
+import time
+import uuid
+
+HERE = Path(__file__).resolve().parent
+ROOT = Path(os.environ.get('EDIT_QUEUE_PROJECT_ROOT', HERE.parents[3]))
+SKILLS = ROOT/'.claude/skills'
+MODELS = dict(opus='claude-opus-5-5', fable='claude-fable-5-2',
+              astra='gpt-6.3-astra', neon='gemini-4-neon-high')
+WATCH = {'astra', 'neon'}
+PAIRS = dict(opus=['astra', 'neon'], fable=['astra', 'neon'],
+             neon=['opus', 'astra'], astra=['opus', 'neon'], sol=['opus', 'neon'])
+LOCK = Path.home() / '.absbyai-editroute' / 'agy.lock'
+ALERT = re.compile(r'\bwarn(?:ing)?\b|⚠|suspend(?:ed)?|suspension|unusual activity|verify your|verification (?:required|prompt)|identity check|captcha', re.I)
+
+
+def route(editor, tier, only=None, short=False):
+    if only:
+        names = only.split(',')
+        if len(set(names)) != len(names) or set(names) - MODELS.keys():
+            raise ValueError('Expected unique reviewer names from ' + ','.join(MODELS))
+        return names
+    names = PAIRS[editor].copy()
+    # The explicit critical Opus row includes Fable. Never ask Fable to review itself.
+    if tier == 'critical' and editor != 'fable':
+        names.insert(0, 'fable')
+    elif tier == 'routine' and short and 'opus' in names:
+        names.remove('opus')
+    return names
+
+
+def classify(job, kind=''):
+    label = re.sub(r'[^A-Z0-9]+', ' ', (job + ' ' + kind).upper())
+    if re.search(r'\b(CLIENT|SRM|JV|JOINT VIGOR|VSL|UPSELLS?|OTO|WEBSITE|WEB VIDEO|WV|RA|AV|AS|SA|AD|ADS|PAID ADVERTISING|SHORTAD)(?=\d|\b)', label):
+        return 'critical'
+    return 'routine'
+
+
+def skill(job, kind):
+    label = (job + ' ' + kind).lower()
+    if re.search(r'client|srm|joint vigor|^jv|vsl|upsell|\boto\b', label):
+        return 'client-vsl'
+    if re.search(r'\bwv|web', label):
+        return 'website-video'
+    if re.search('shortad|^(av|as|sa)-', label):
+        return 'shortad-from-longform'
+    if classify(job, kind) == 'critical':
+        return 'ad-edit'
+    return 'shorts' if re.search('^(ds|sl|sfc|sfl)-|short', label) else 'longform-edit'
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for block in iter(lambda: f.read(2**20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def save(path, obj):
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
+    tmp.replace(path)
+
+
+@contextlib.contextmanager
+def exclusive(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('a') as handle:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+@contextlib.contextmanager
+def neon_slot(path=LOCK):
+    with exclusive(path):
+        if path.with_suffix('.STOP').exists():
+            raise ValueError('Antigravity stopped. Tell Dan and check both Macs.')
+        # Also respect an independently launched official CLI job.
+        if sp.run(['pgrep', '-x', 'agy'], stdout=sp.DEVNULL).returncode != 1:
+            raise ValueError('Another agy session is active or process check failed. Retry after it ends.')
+        yield
+
+
+def validate(value, spec, key='report'):
+    t = spec['type']
+    if t == 'object':
+        if type(value) != dict or set(value) != set(spec['required']):
+            raise ValueError('Missing or unexpected fields in ' + key)
+        for k, sub in spec['properties'].items():
+            validate(value[k], sub, k)
+    elif t == 'array':
+        if type(value) != list:
+            raise ValueError('Invalid ' + key)
+        for item in value:
+            validate(item, spec['items'], key)
+    elif t == 'number':
+        if type(value) not in (int, float) or not spec['minimum'] <= value <= spec.get('maximum', sys.float_info.max):
+            raise ValueError('Invalid ' + key)
+    elif t == 'boolean':
+        if type(value) != bool:
+            raise ValueError('Invalid ' + key)
+    elif not isinstance(value, str) or not value.strip() or value not in spec.get('enum', [value]):
+        raise ValueError('Invalid ' + key)
+
+
+def verify(r, model, duration):
+    validate(r, read(HERE / 'schema.json'))
+    if not r['complete'] or r['method'] != ('video+audio' if model in WATCH else 'frames+measurements'):
+        raise ValueError('Incomplete review or missing required modality: ' + r['evidence'][:500])
+    for f in r['findings']:
+        ts = f['timestamp']
+        if not ts['start'] <= ts['end'] <= duration + 0.1:
+            raise ValueError('Timestamp outside delivery')
+        if f['severity'] != 'nit' and r['verdict'] == 'SHIP':
+            raise ValueError('Unresolved required fix marked SHIP')
+    if not r['findings'] and r['verdict'] != 'SHIP':
+        raise ValueError('Rejection missing timecoded evidence')
+
+
+def duplicate(a, b):
+    x, y = a['timestamp'], b['timestamp']
+    if (a['category'] != b['category'] or
+            max(x['start'], y['start']) > min(x['end'], y['end']) + .25):
+        return False
+    def normalize(s):
+        return ' '.join(sorted(re.findall(r'\w+', s.lower())))
+    return difflib.SequenceMatcher(None, normalize(a['finding']), normalize(b['finding'])).ratio() >= .81
+
+
+def merge(reports, expected):
+    findings, failures = [], {}
+    ranks = ['nit', 'should-fix', 'blocker']
+    for name in expected:
+        r = reports.get(name)
+        if not r or r.get('error'):
+            failures[name] = (r or {}).get('error', 'Missing review')
+            continue
+        for f in r['findings']:
+            group = next((g for g in findings if duplicate(g, f) and name not in g['reviewers']), None)
+            if not group:
+                group = dict(f, reviewers=[], id='F%d' % (len(findings)+1))
+                findings.append(group)
+            group['reviewers'].append(name)
+            if ranks.index(f['severity']) > ranks.index(group['severity']):
+                group.update(f)
+    if not (WATCH.intersection(expected) - failures.keys()):
+        failures['watch'] = 'No completed review with both picture and sound'
+    verdict = 'INCOMPLETE' if failures else ('DOES NOT SHIP' if any(
+        reports[n]['verdict'] != 'SHIP' for n in expected) else 'SHIP')
+    return dict(reviewers=expected, failures=failures, findings=findings, verdict=verdict)
+
+
+def markdown(m):
+    lines = ['VERDICT: ' + m['verdict'], '', '# ' + m['title'], m['sha256'], '']
+    for n, v in m['stats'].items():
+        lines.append(f"- {n} · {v['verdict']} · {v['seconds']} s · usage {v['usage'] or 'unavailable'}")
+    for n, reason in m['failures'].items():
+        lines.append(f'- FAILED {n} · {reason}')
+    for f in m['findings']:
+        t = f['timestamp']
+        stamp = f"{int(t['start']//60)}:{int(t['start']%60):02d}"
+        lines += ['', f"## {f['id']} · {stamp} · {t['start']}–{t['end']} s · {f['category']} · {f['severity']}",
+                  ', '.join(f['reviewers']) + f" · confidence {f['confidence']}", '',
+                  f['finding'], '', f['suggested_fix'], 'Reference: plan.md and VIDEO-RULES.md']
+    if m['findings']:
+        lines += ['', 'Hold for editor responses. Fixes that change the file require a new exact-file review.']
+    if m['test_only']:
+        lines += ['', 'Test run only. Cannot authorize delivery.']
+    return '\n'.join(lines) + '\n'
+
+
+def prepare(video, packet, brief, checks, digest, frames):
+    sys.path.insert(0, str(HERE.parent))
+    from deliver.common import FF, FP
+    clip = packet / ('clip' + video.suffix.lower())
+    clone(video, clip)
+    if sha(clip) != digest:
+        raise ValueError('Video changed while copying')
+    info = json.loads(sp.check_output([FP, '-v', 'error', '-show_entries',
+        'format=duration:stream=codec_type,start_time', '-of', 'json', str(clip)]))
+    if not {'video', 'audio'} <= {s['codec_type'] for s in info['streams']}:
+        raise ValueError('Both video and audio tracks required')
+    duration = float(info['format']['duration'])
+    for source, dest in [(brief, 'plan.md'), (checks, 'checks.md'),
+                         (SKILLS/'_shared/VIDEO-RULES.md', 'VIDEO-RULES.md'), (HERE/'schema.json', 'schema.json')]:
+        shutil.copyfile(source, packet / dest)
+    if frames:
+        cmd = [FF, '-nostdin', '-hide_banner', '-nostats', '-i', str(clip)]
+        audio = sp.run(cmd + ['-vn', '-af', 'aresample=async=1:first_pts=0,ebur128=peak=true:framelog=verbose,silencedetect=n=-40dB:d=0.1',
+                              '-f', 'null', '-'], check=True, capture_output=True, text=True).stderr
+        (packet/'audio.txt').write_text('Stream timing before padding leading silence to video time zero: ' + json.dumps(info) + '\n' + audio.replace(str(clip), clip.name))
+        sp.run(cmd + ['-v', 'error', '-an', '-vf', 'fps=2:start_time=0,scale=480:-2,tile=4x4',
+                      '-q:v', '2', str(packet/'sheet-%05d.jpg')], check=True)
+        if not list(packet.glob('sheet-*.jpg')):
+            raise ValueError('No frame sheets')
+    return clip.name, duration
+
+
+def clean_env():
+    env = {k:v for k,v in os.environ.items() if not k.startswith(
+        ('OPENAI_', 'CODEX_API_', 'ANTHROPIC_', 'CLAUDE_CODE_USE_', 'GEMINI_', 'GOOGLE_', 'VERTEX_'))}
+
+
+    # launchd and ssh do not inherit the interactive PATH.
+    env['PATH'] = os.pathsep.join([str(Path.home()/'.local/bin'),
+        '/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS',
+        '/Applications/Codex.app/Contents/Resources', env.get('PATH', os.defpath)])
+    return env
+
+
+def command(name, folder, prompt, env):
+    model = MODELS[name]
+    def status(*cmd):
+        p = sp.run(cmd, env=env, capture_output=True, text=True, timeout=30, check=True)
+        return p.stdout + p.stderr
+    if name == 'astra':
+        if 'Logged in using ChatGPT' not in status('codex', 'login', 'status'):
+            raise ValueError('ChatGPT subscription login required')
+        return ['codex','exec','-m',model,'-c','service_tier="default"','-c','model_reasoning_effort="high"',
+                '-c','model_provider="openai"','-s','read-only','--skip-git-repo-check','--ephemeral',
+                '--json','--output-schema','schema.json',prompt]
+    if name == 'neon':
+        return ['agy','--model',model,'--disable-slash-commands','--output-format','json',
+                '--json-schema',str(folder/'schema.json'),'--print-timeout','90m','--add-dir',str(folder),'-p',prompt]
+    auth = json.loads(status('claude','auth','status'))
+    if not auth.get('loggedIn') or auth.get('authMethod') != 'claude.ai' or auth.get('subscriptionType') != 'max':
+        raise ValueError('Claude Max login required')
+    agents = folder/'.claude/agents'
+    agents.mkdir(parents=True)
+    shutil.copyfile(SKILLS.parent/'agents/ra-reviewer.md', agents/'ra-reviewer.md')
+    return ['claude','-p','--model',model,'--agent','ra-reviewer','--effort','high','--tools','Read',
+            '--allowedTools','Read','--no-session-persistence','--output-format','json','--',prompt]
+
+
+def response(name, file, record):
+    if name == 'astra':
+        media, refs, text = set(), set(), ''
+        for line in file:
+            event = json.loads(line)
+            if event['type'] == 'turn.completed':
+                record['usage'] = event['usage']
+            if event['type'] == 'turn.failed':
+                raise ValueError(str(event.get('error'))[:400])
+            if event['type'] != 'item.completed':
+                continue
+            it = event['item']
+            if it['type'] == 'agent_message':
+                text = it['text']
+            if it.get('status') == 'completed' and it.get('type') == 'mcp_tool_call':
+                result = it.get('result') or {}
+                if it['tool'].endswith('video_understanding.get_metadata'):
+                    meta = result.get('structured_content') or {}
+                    if Path(it['arguments'].get('path','')).name == record['clip'] and meta.get('has_audio'):
+                        refs.add(meta['source_ref'])
+                if it['tool'].endswith('video_understanding.video_view') and it['arguments'].get('source_ref') in refs:
+                    media.update(o['type'] for o in result.get('content', []))
+        if not {'image','audio'} <= media:
+            raise ValueError('Missing actual video frames or audio from Video Understanding')
+    else:
+        event = json.load(file)
+        record['usage'] = {k:v for k,v in (event.get('usage') or {}).items() if 'tokens' in k and type(v) == int}
+        if name == 'neon':
+            if event.get('status') != 'SUCCESS':
+                raise ValueError(str(event.get('error', event.get('status')))[:400])
+            text = event['response']
+        else:
+            if event.get('is_error') or MODELS[name] not in event.get('modelUsage', {}):
+                raise ValueError('Claude review failed or wrong model: ' + str(event.get('result'))[:300])
+            text = event['result']
+    if isinstance(text, dict):
+        return text
+    return json.loads(re.sub(r'^\s*```(?:json)?\s*|\s*```\s*$', '', text))
+
+
+def clone(src, dest):
+    # Local copy-on-write keeps large private exports independent without extra full copies.
+    if sys.platform == 'darwin' and sp.run(['/bin/cp','-c',src,dest], stderr=sp.DEVNULL).returncode == 0:
+        return dest
+    return shutil.copyfile(src, dest)
+
+
+def stop_neon():
+    message = 'ANTIGRAVITY ALERT. Stop all agy calls on both Macs and tell Dan immediately.'
+    LOCK.with_suffix('.STOP').write_text(message + '\n')
+    print(message, file=sys.stderr, flush=True)
+    # The exclusive local job has already stopped. Propagate a failure latch to the paired Mac.
+    import socket
+    peer = {'m2':'m6','m6':'m2'}.get(socket.gethostname().split('.')[0].lower())
+    if peer:
+        try:
+            sp.run(['ssh','-oBatchMode=yes','-oConnectTimeout=4',peer,
+                    'mkdir -p ~/.absbyai-editroute && touch ~/.absbyai-editroute/agy.STOP && '
+                    'pkill -TERM -x agy; test -f ~/.absbyai-editroute/agy.STOP'],
+                   timeout=8, check=True, stdin=sp.DEVNULL)
+        except (OSError, sp.SubprocessError):
+            message += ' Remote stop unconfirmed.'
+    raise ValueError(message)
+
+
+def neon_process(args, folder, env, out, timeout):
+    # Read the official CLI streams as they arrive, including warnings before the final JSON.
+    deadline = time.monotonic() + timeout
+    streams = {'out':bytearray(), 'err':bytearray()}
+    with sp.Popen(args, cwd=folder, env=env, stdin=sp.DEVNULL, stdout=sp.PIPE, stderr=sp.PIPE) as proc, selectors.DefaultSelector() as sel:
+        sel.register(proc.stdout, selectors.EVENT_READ, 'out')
+        sel.register(proc.stderr, selectors.EVENT_READ, 'err')
+        try:
+            while sel.get_map():
+                events = sel.select(max(0, deadline-time.monotonic()))
+                if not events:
+                    raise TimeoutError('Antigravity review timed out')
+                for key, _ in events:
+                    chunk = os.read(key.fd, 65536)
+                    if not chunk:
+                        sel.unregister(key.fileobj)
+                        continue
+                    data = streams[key.data]
+                    data.extend(chunk)
+                    if ALERT.search(data.decode(errors='replace')):
+                        proc.kill()
+                        proc.wait()
+                        stop_neon()
+            code = proc.wait(timeout=max(0, deadline-time.monotonic()))
+        except BaseException:
+            if proc.poll() is None:
+                proc.kill()
+            raise
+    out.write(streams['out'].decode())
+    return sp.CompletedProcess(args, code, stderr=streams['err'].decode(errors='replace'))
+
+
+def review(name, packet, clip, duration, digest, timeout):
+    start = time.monotonic()
+    rec = dict(model=MODELS[name], clip=clip, sha256=digest, usage=None)
+    try:
+        with tempfile.TemporaryDirectory(prefix='blind-') as tmp:
+            folder = Path(tmp).resolve()
+            shutil.copytree(packet, folder, dirs_exist_ok=True, copy_function=clone)
+            if sha(folder/clip) != digest:
+                raise ValueError('Review copy hash mismatch')
+            prompt = (HERE/'BRIEF.md').read_text() + f'\nFile {clip}, {duration:.3f} seconds. SHA256 {digest}. '
+            if name in WATCH:
+                prompt += ('Use actual moving video and sound, method video+audio. Ignore the still sheets. ' +
+                    ('Use video_understanding.get_metadata on the local file then video_view with frames AND audio. Cover the full timeline in windows. '
+                     if name == 'astra' else 'Use native read_file directly on the local MP4 with audio. ') +
+                    'Report actual words heard and timed actions. No ASR or transcript substitute.')
+            else:
+                prompt += ('Use frames+measurements only. Read all sheet-*.jpg files (4 columns by 4 rows in time order, '
+                           '0.5s per tile from 0s, black padding at end), plus audio.txt. '
+                           'Last sheet: ' + sorted(folder.glob('sheet-*.jpg'))[-1].name)
+            env = clean_env()
+            with (neon_slot() if name == 'neon' else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
+                args = command(name, folder, prompt, env)
+                if name == 'neon':
+                    proc = neon_process(args, folder, env, out, timeout)
+                else:
+                    proc = sp.run(args, cwd=folder, env=env, stdin=sp.DEVNULL, stdout=out, stderr=sp.PIPE,
+                                  timeout=timeout, text=True)
+                out.seek(0)
+                if proc.returncode:
+                    raise ValueError(f'Exit {proc.returncode}: {proc.stderr[-350:]} {out.read(300)}')
+                report = response(name, out, rec)
+            verify(report, name, duration)
+            if sha(folder/clip) != digest:
+                raise ValueError('Review copy changed during review')
+            rec.update(report)
+    except Exception as exc:
+        rec.update(error=str(exc)[:800], verdict='INCOMPLETE')
+    rec['seconds'] = round(time.monotonic()-start, 2)
+    return rec
+
+
+def resolve_job(job, video):
+    path = Path(job).expanduser()
+    if path.is_dir():
+        return path.resolve()
+    if path.name == job:
+        for parent in video.parents:
+            if parent.name == job:
+                return parent
+    raise ValueError('Use the job directory or its ID in the video path')
+
+
+def plan_path(job, n, explicit):
+    choices = [Path(explicit)] if explicit else [
+        folder / file for folder in (job/f'round{n}', job/f'r{n}', job)
+        for file in (f'{job.name}-R{n}-BRIEF.md', f'ROUND-{n}-PLAN.md', f'R{n}-BRIEF.md')]
+    path = next((p.resolve() for p in choices if p.is_file()), None)
+    if not path or not path.stat().st_size:
+        raise ValueError('Provide the approved plan with --brief')
+    if (re.search(r'(?:^|[-_. ])(editor|decisions|review|notes|answers|findings)(?:[-_. ]|$)', path.name, re.I)
+            or any(p.lower() == 'xreview' for p in path.parts)
+            or re.search(r'(?im)^#{1,5} +(editor.s notes|editor notes|reviewer findings|answer key|previous review)\b',path.read_text())
+            or any(int(r) != n for r in re.findall(r'(?:^|[-_])R(?:OUND-?)?(\d+)\b', path.name, re.I))):
+        raise ValueError('Use only the corresponding approved round brief')
+    return path
+
+
+def job_kind(job, kind):
+    if (job/'job.json').is_file():
+        meta = read(job/'job.json')
+        kind += ' ' + str(meta.get('kind', '')) + (' client' if meta.get('critical') is True else '')
+    return kind
+
+
+def run(a):
+    video = Path(a.video).resolve(strict=True)
+    job = resolve_job(a.job, video)
+    out = job/f'round{a.round}'/'xreview'
+    out.mkdir(parents=True, exist_ok=True)
+    with exclusive(out/'.lock'):
+        # Invalidate old clearance even if a new preflight subsequently fails.
+        prior = [p for p in out.iterdir() if p.name in {*(n+'.json' for n in MODELS), 'merged.json','merged.md','answers.json'}]
+        if prior:
+            history = out/'history'/uuid.uuid4().hex
+            history.mkdir(parents=True)
+            for p in prior:
+                p.rename(history/p.name)
+        digest = sha(video)
+        if a.sha256 and digest != a.sha256.lower():
+            raise ValueError('Expected delivery SHA256 does not match')
+        brief = plan_path(job, a.round, a.brief)
+        kind = job_kind(job, a.kind)
+        tier = a.tier or classify(job.name, kind)
+        names = route(a.editor, tier, a.only, a.skip_opus_if_short)
+        checks = Path(a.checks) if a.checks else SKILLS/skill(job.name, kind)/'SKILL.md'
+        reports = {}
+        with tempfile.TemporaryDirectory(prefix='candidate-') as tmp:
+            packet = Path(tmp)
+            clip, duration = prepare(video, packet, brief, checks, digest, set(names)-WATCH)
+            inputs = {p.name:sha(p) for p in packet.glob('*.md')}
+            def group(models):
+                for model in models:
+                    r = review(model, packet, clip, duration, digest, a.timeout)
+                    save(out/(model+'.json'), r)
+                    reports[model] = r
+                    print(model, r['seconds'], r['verdict'], r.get('error',''), flush=True)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+                jobs = [pool.submit(group, [n]) for n in names if n in WATCH]
+                jobs.append(pool.submit(group, [n for n in names if n not in WATCH]))
+                for future in jobs:
+                    future.result()
+        merged = merge(reports, names)
+        if sha(video) != digest:
+            merged['failures']['delivery'] = 'Video changed during review'
+            merged['verdict'] = 'INCOMPLETE'
+        merged.update(title=a.title or job.name, round=a.round, editor=a.editor, tier=tier,
+                      duration=duration, sha256=digest, inputs=inputs, test_only=bool(a.only),
+                      short=a.skip_opus_if_short, reviewed_at=dt.datetime.now(dt.timezone.utc).isoformat(),
+                      stats={n:{k:reports[n][k] for k in ('seconds','usage','verdict')} for n in names},
+                      hashes={n:sha(out/(n+'.json')) for n in names})
+        save(out/'merged.json', merged)
+        (out/'merged.md').write_text(markdown(merged))
+        print(out/'merged.md')
+        return 2 if merged['failures'] else int(bool(merged['findings']) or merged['verdict'] != 'SHIP')
+
+
+def clearance(path, digest, editor, critical=False):
+    path = Path(path)
+    m = read(path)
+    if m['tier'] not in ('routine','critical') or m['test_only'] or m['sha256'] != digest or m['editor'] != editor or m['failures']:
+        raise ValueError('Test, failed, or mismatched review')
+    if critical and m['tier'] != 'critical':
+        raise ValueError('Critical review required')
+    expected = route(editor, m['tier'], short=m['short'])
+    reports = {}
+    for n in expected:
+        file = path.parent/(n+'.json')
+        if sha(file) != m['hashes'][n]:
+            raise ValueError('Review changed: ' + n)
+        r = read(file)
+        if r['sha256'] != digest or r['model'] != MODELS[n]:
+            raise ValueError('Reviewer or video mismatch')
+        verify({k:r[k] for k in read(HERE/'schema.json')['required']}, n, m['duration'])
+        reports[n] = r
+    if any(m[k] != v for k,v in merge(reports, expected).items()):
+        raise ValueError('Merged review does not match individual reports')
+    evidence = [path] + [path.parent/(n+'.json') for n in expected]
+    if m['findings']:
+        answers = path.parent/'answers.json'
+        data = read(answers)
+        if data['merged_sha256'] != sha(path):
+            raise ValueError('Stale responses')
+        for f in m['findings']:
+            answer = data['answers'].get(f['id'])
+            if not isinstance(answer, str) or not answer.strip():
+                raise ValueError('Unanswered finding ' + f['id'])
+        evidence.append(answers)
+    return evidence
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('action', choices=('run','check'))
+    ap.add_argument('job')
+    ap.add_argument('--round', type=int, required=True)
+    ap.add_argument('--editor', choices=PAIRS, required=True)
+    ap.add_argument('--video', required=True)
+    ap.add_argument('--tier', choices=('routine','critical'))
+    ap.add_argument('--kind', default='')
+    ap.add_argument('--only')
+    ap.add_argument('--skip-opus-if-short', action='store_true')
+    ap.add_argument('--brief')
+    ap.add_argument('--checks')
+    ap.add_argument('--title')
+    ap.add_argument('--sha256')
+    ap.add_argument('--timeout', type=int, default=5500)
+    a = ap.parse_args()
+    if a.round < 1 or a.timeout < 1:
+        ap.error('Round and timeout must be positive')
+    if a.action == 'run':
+        return run(a)
+    video = Path(a.video).resolve(strict=True)
+    job = resolve_job(a.job, video)
+    path = job/f'round{a.round}'/'xreview'/'merged.json'
+    digest = sha(video)
+    if a.sha256 and digest != a.sha256.lower():
+        raise ValueError('Wrong video')
+    if read(path)['round'] != a.round:
+        raise ValueError('Wrong review round')
+    if a.brief and sha(a.brief) != read(path)['inputs']['plan.md']:
+        raise ValueError('Plan changed since review')
+    clearance(path, digest, a.editor, (a.tier or classify(job.name, job_kind(job, a.kind))) == 'critical')
+    print('All reviews accounted for and findings addressed:', path)
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (ValueError, OSError, KeyError, sp.SubprocessError) as e:
+        sys.exit('Review unavailable: ' + str(e))

@@ -28,8 +28,7 @@ models in two different styles swapped every contest, block picking and a join c
    the format in "Outline format" below. Dan approves it.
 2. **Set up** with `init_contest.py`: writers, styles (swapped automatically from the last contest), locked text,
    blocks, word range, banned patterns. It writes the shared brief, one STYLE file and one starter prompt per writer.
-3. **Writers work blind:** Claude writers as subagents (Agent tool, `model` set, never a fork); Neon in Antigravity,
-   launched by Dan with its starter prompt; Astra through the Codex CLI. Each runs `contest_check.py entry`.
+3. **Writers work blind:** Claude writers as subagents (Agent tool, `model` set, never a fork); Neon via official `agy -p`; Astra through the Codex CLI. Each runs `contest_check.py entry`.
 4. **Coordinator checks** every entry with the same `contest_check.py entry` command, then
    `contest_check.py diffs`. Near-identical gate below.
 5. **Build and serve** the review page (`build_review.py`, then `review_server.py`), write blind diff notes,
@@ -42,7 +41,7 @@ models in two different styles swapped every contest, block picking and a join c
 ## Writers and styles (Dan, 2026-12-03)
 
 - **Two writers on two different models**, default **Fable 5.2 High** (Claude subagent) and **Gemini 4 Neon High**
-  (Antigravity, Dan starts it). Different models give different word choice and rhythm; neither model has won
+  (official Antigravity CLI). Different models give different word choice and rhythm; neither model has won
   everything (Neon ~70% of the greens VSL, Opus 6 to 3 on Upsell 1, Fable 5 to 3 on Upsell 2).
 - **Each writer gets a different style** from `references/styles/` (TestoGreens, V Shred; Healthy Back as a third
   option). A style changes the selling moves, never Dan's voice: his voice rules apply to every style.
@@ -82,7 +81,7 @@ copy that must stay word for word is `locked` or `slots`, never an open section 
 - A contested section is near-identical at 85% alike or 8 or fewer differing words. If **three or more** contested
   sections are near-identical, send those sections back before building: a Claude writer gets a new subagent with
   its style restated and "write this section fresh in your style, do not follow the outline's sentence order"; Neon
-  gets a one-line note for Dan to paste. Otherwise build and let the badge mark them.
+  gets one complete revision task via official `agy -p`. Otherwise build and let the badge mark them.
 - Never fix or merge a writer's copy yourself to create a difference.
 
 ## Review page (Dan's standard, 2026-12-02 and 12-03)
@@ -125,16 +124,14 @@ ports are taken; check with `lsof` first).
 - Reveal only after Dan's picks: a table of section, winner, writer, style, words; the tally (ties and identical
   sections are not wins); the share of the final script by writer.
 - Write `FEEDBACK-rN.md` in the contest folder: what won each section and why, what each writer should do next time.
-  Send it to the Claude writer (SendMessage to its agent, ask for a 3-line reply) and give Dan a one-paragraph prompt
-  to paste into the Neon chat.
+  Send it to the Claude writer (SendMessage to its agent, ask for a 3-line reply) and use one complete Neon feedback task if needed.
 - Add a dated entry to `references/contestant-learning.md` and a memory entry; run `scripts/sync-memory-to-repo.sh`;
   push shared files with `scripts/git/safe-push.sh`. Mark the contest handoffs executed in `Handoffs/README.md`.
 - `/copy-edit` comes after Dan has read the stitched Doc, never in the same turn as the reveal.
 
 ## Standing safety and orchestration rules (non-negotiable)
 
-- **Never call Gemini or Antigravity from Claude or Codex** (memory `no-google-subscription-from-third-party-apps`):
-  no `agy`, `gemini` CLI or Google OAuth bridge for the Neon entry. Dan launches Neon in the official Antigravity app.
+- Use the official unmodified `agy -p` on Dan's main subscription for one complete task at a time per Mac (2026-12-11). Stop on any warning, suspension, verification or unusual activity on either Mac and tell Dan. No separate Gemini CLI, gemini.sh, token reuse, proxies, wrappers, tiny-call loops, alternate accounts, paid Gemini API or Vertex. Dan starts interactive handoffs. Codex remains excluded from marketing writing, copy contests and outline contests, including coordination and handoffs.
 - **Never start handoffs yourself** (memory `never-start-handoffs-yourself`) unless Dan authorized it in the request.
   Calling a Claude writer subagent from inside the coordinator chat is part of the contest, not a handoff.
 - **Contest chat names** (Dan, 2026-12-03): every contest chat is named `<BRIEF DESCRIPTION> - <MODEL>` in caps

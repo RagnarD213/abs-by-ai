@@ -3,6 +3,8 @@ name: client-vsl
 description: "Edit a CLIENT's long-form direct-response VSL (front-end or upsell/OTO) for the Social Response Marketing agency from the client's spokesperson footage, voice-over and master script, to the Joint Vigor standard Dan approved 2026-11-18. Covers the whole job: $5 trial lead, style-options page, key-visuals and script-cuts page, full uncut build with parallel block agents, recommended-cut split-test render, upsells and the mobile vertical, plus the review gates that took Joint Vigor to SHIP and the numbers for quoting. Use it whenever anyone mentions a client VSL, an agency, Upwork or SRM video edit, a sales video for a client's product, a trial edit of a lead, a style-options or key-visuals page for a client, a client upsell or OTO video, or any Goldenroots / Joint Vigor round, even without \"/client-vsl\". Not for Dan-on-camera Abs By AI work (/ad-edit, /website-video, /longform-edit); sales copy is /dan-copywriting."
 ---
 
+Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.
+
 **Client unhappy with a full edit? Run [the micro-approval round](reference/RECOVERY-ROUND.md) (Dan's standard since 2026-12-10).** The next thing the client sees is a page with every change as a short clip in context, our recommendation pre-picked, one "Skip To A Clip" menu and a "My Picks" button. It is never another full render.
 
 **Before any client revision round, read [Difficult revisions and micro-approvals](reference/REVISION-SAFETY.md).** Check the full instruction history. When acceptance is uncertain, prepare one short packet with each difficult clip in context. Get the client's explicit choice on every item before full assembly or render. Carry those exact choices into each export. Routine corrections can proceed. This applies on resume and overrides older round examples.
@@ -162,12 +164,7 @@ found its defect class:
   any remaining serious defect with its exact time and proposed next-round fix in his paste-ready message;
 - every B-roll insert colour corrected and checked as a frame pulled from the final master.
 
-**Reviewer:** a fresh Claude Fable 5.2 high-effort agent (`Agent`, `model: "fable"`) on the WHOLE film every round
-until it returns SHIP, given the delivered files, the master script, `STYLE-LOCK.md`, the visual rules, the previous
-review, **the client's own source copies and `client_ledger.py report --for reviewer`** (his words and our claimed film
-times, no fix notes). It marks every ledger row PASS or FAIL with a time; any FAIL is a MUST. Never the editor's
-receipts. Brief: [reference/REVIEWER-BRIEF.md](reference/REVIEWER-BRIEF.md). Dan sees
-the film only after a SHIP and a passing exact-file delivery receipt. If continuous synchronized review is unavailable, report what remains unchecked and keep the verdict pending.
+**Reviewers.** Use the critical xreview route on the whole film. Include the client's original instructions and approved plan without prior reviews, editor notes or claimed fixes. Keep the ledger check and whole-film verification below. Require an exact-file passing delivery receipt.
 
 **Second blind reviewer before full-film delivery (Joint Vigor, 2026-11-19).** The R5 head passed the reviewer
 above after three rounds (ALL PASS); a second fresh agent that saw ONLY the client's source files, the final film and the
@@ -189,7 +186,7 @@ input was. So:
 - **Ledger completeness audit: a fresh Fable 5.2 agent at medium effort** every time a client doc or long message has
   been itemized. Give it ONLY the client's source copies and `client_ledger.py report --for reviewer`; it lists every
   instruction that has no item. Minutes of work, and it covers the one thing the gate cannot see (a note never logged).
-- **Whole-film review: Fable 5.2 high**, with the client's sources ([reference/REVIEWER-BRIEF.md](reference/REVIEWER-BRIEF.md)).
+- **Whole-film review via critical xreview**, with the client's sources ([reference/REVIEWER-BRIEF.md](reference/REVIEWER-BRIEF.md)).
 - Never add rounds or effort to make up for a missing input. A round that does not have the client's words cannot find
   what the client asked for, at any model or effort.
 
@@ -215,7 +212,7 @@ on the next job; Joint Vigor did not.
 | [reference/PIPELINE.md](reference/PIPELINE.md) | Every build step with the tool that does it (Joint Vigor kit paths) |
 | [reference/BLOCKS-BRIEF-TEMPLATE.md](reference/BLOCKS-BRIEF-TEMPLATE.md) | The shared brief for parallel block planners |
 | [reference/GATES.md](reference/GATES.md) | Every gate, and every defect class reviews A to F found with the check that now catches it |
-| [reference/REVIEWER-BRIEF.md](reference/REVIEWER-BRIEF.md) | The fresh Fable reviewer prompt |
+| [reference/REVIEWER-BRIEF.md](reference/REVIEWER-BRIEF.md) | Client checks for the blind review |
 | [reference/QUOTING.md](reference/QUOTING.md) | Hours, AI credits, render time, storage |
 | [reference/QUALITY-BAR.md](reference/QUALITY-BAR.md) | The approved Joint Vigor R4 masters, paths and sha256 |
 

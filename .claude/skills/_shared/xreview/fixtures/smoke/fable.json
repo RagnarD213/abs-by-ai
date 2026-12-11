@@ -1,0 +1,17 @@
+{
+  "model": "claude-fable-5-2",
+  "clip": "clip.mp4",
+  "sha256": "5158c4535f884c1739f98298ecc4a90ac9263a1d5212325d16fc348294043c32",
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 364599,
+    "cache_read_input_tokens": 3082,
+    "output_tokens": 4570
+  },
+  "method": "frames+measurements",
+  "complete": true,
+  "evidence": "Technical fixture, reviewed against plan.md and checks.md only; sales, format and production rules were not applied. I read plan.md, checks.md, VIDEO-RULES.md (reference only, first 327 lines), schema.json, audio.txt and sheet-00001.jpg. sheet-00000.jpg does not exist; sheet-00001.jpg is the only and stated last sheet, holding 14 picture tiles (0.0-6.5 s at 0.5 s steps) plus 2 black padding tiles. Nothing was listened to or played back.\n\nPICTURE (640x360, 24 fps, h264):\n- 0.0, 0.5, 1.0, 1.5, 2.0, 2.5 s: one solid yellow square on a flat dark navy background, left side of frame (about x 60-205, y 100-245 native, roughly 145 px square). It is fully inside the frame, with unclipped edges and high contrast.\n- 3.0, 3.5, 4.0, 4.5, 5.0 s: one solid green square of the same size at the same height, right of centre (about x 410-555). The yellow square is gone.\n- 5.5, 6.0, 6.5 s: plain dark navy background with no shape.\n- There is exactly one position-and-colour change, between the 2.5 s and 3.0 s tiles. The square is removed between the 5.0 s and 5.5 s tiles.\n- No sampled tile shows two squares, a partial or blended square, a caption, text, a logo or branding. The background colour is the same in all 14 tiles.\n\nAUDIO (AAC-LC mono, 44.1 kHz; silencedetect and ebur128 from audio.txt):\n- Silence 0.000-1.004 s.\n- Non-silent 1.004-1.723 s (0.72 s).\n- Silence 1.723-2.016 s.\n- Non-silent 2.016-2.503 s (0.49 s).\n- Silence 2.503-2.767 s.\n- Non-silent 2.767-3.486 s (0.72 s).\n- Silence 3.486-7.013 s (3.53 s).\n- Three separate non-silent intervals match the planned three spoken words, with silence at both ends.\n- Integrated loudness is -18.3 LUFS, loudness range 8.7 LU, true peak -1.6 dBFS, so no clipping is indicated.\n- The audio stream's container start_time is 0.976 s; the measurements were taken after padding the lead to video time zero. The opening silence is therefore partly a stream offset rather than encoded silent samples.\n\nLIMITS:\n- The three spoken words cannot be identified: no transcript was supplied and stills plus level measurements do not reveal speech content. That the non-silent intervals are speech rather than other sound is also not established.\n- The exact frames of the yellow-to-green change (within 2.5-3.0 s) and of the square's removal (within 5.0-5.5 s) are not established at 0.5 s sampling. Nor is the absence of a one-frame flash, overlap or blend between tiles.\n- No tile exists after 6.5 s, so the final ~0.5 s of picture rests on the 6.5 s tile.\n- The editor's separate native-frame and join checks remain required and are not replaced by this review.",
+  "findings": [],
+  "verdict": "SHIP",
+  "seconds": 44.27
+}

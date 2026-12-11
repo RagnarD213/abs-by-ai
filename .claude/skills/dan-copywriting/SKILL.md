@@ -273,7 +273,7 @@ After Dan stitched his All American Greens VSL from independent Neon, Fable, and
 
 ## Model
 
-For VSLs, run `/copy-contest` with **Fable, Opus, Neon, and Astra** (respecting the 2026-11-29 rule: Claude/Codex never invoke Gemini/Antigravity CLI; Dan launches Neon natively in Antigravity from the handoff packet). For single-model fenced section jobs and copy edits, Fable 5.2 and Neon (in Antigravity) are top performers, with Opus 5.5 next.
+For VSLs, run `/copy-contest` with **Fable, Opus, Neon, and Astra**. Use the official unmodified `agy -p` on Dan's main subscription for one complete task at a time per Mac (2026-12-11). Stop on any warning, suspension, verification or unusual activity on either Mac and tell Dan. No separate Gemini CLI, gemini.sh, token reuse, proxies, wrappers, tiny-call loops, alternate accounts, paid Gemini API or Vertex. Dan starts interactive handoffs. Codex remains excluded from marketing writing, copy contests and outline contests, including coordination and handoffs. For single-model fenced section jobs and copy edits, Fable 5.2 and Neon (in Antigravity) are top performers, with Opus 5.5 next.
 
 ## Blind testing and more training
 

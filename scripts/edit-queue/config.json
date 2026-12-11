@@ -87,7 +87,7 @@
   },
   "review": {
     "reviews_per_candidate": 1,
-    "_why": "One editor owns the candidate, then one independent reviewer returns one consolidated verdict. Rejected candidates park for a separately scoped revision; there is no automatic supervisor/fix/re-review loop.",
+    "_why": "One editor owns the candidate, then xreview returns a consolidated verdict. reviewer_for identifies the first non-Gemini login check only. Rejected candidates park for a separately scoped revision; there is no automatic supervisor/fix/re-review loop.",
     "_unfrozen": "Dan, 2026-09-24: freeze lifted with the routing change above. Cross-review restored, so an edit is never reviewed by the model that made it.",
     "reviewer_for": {
       "codex": "claude",
@@ -151,7 +151,6 @@
         "Bash(python3 scripts/blotato/*)",
         "Bash(node scripts/ads/*)"
       ],
-      "reviewer_agent": "ra-reviewer",
       "auth_check": [
         "auth",
         "status"

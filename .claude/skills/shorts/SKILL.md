@@ -10,6 +10,8 @@ description: >
   use /youtube-packaging. For a fully AI-generated video ad use /make-ad.
 ---
 
+Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.
+
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 
 Keep the viewer’s reason for watching in focus. Handle routine study details within the edit, following the [shared rule for proof and owner questions](../_shared/VIDEO-RULES.md#direct-response-video-editing).
@@ -84,7 +86,7 @@ Older text further down that disagrees with these loses. Section titles are in `
 - Pickups: "Pickups are recorded on the studio set at a shoot, not on the desk mic" (2026-10-13).
 - Graphics: "All new or revised video graphics move in Soft Blue Light HyperFrames" (2026-10-17); "New shorts batches" (2026-10-01).
 - Rounds: PRE-RENDER-APPROVAL.md; "Round 1 always reviews every graphic, stock item and clip" (2026-10-08); "Organic content approval budget" (2026-09-29); "Short-form and ads: build the whole video" (2026-10-14); "Video rounds start automatically" (2026-10-20).
-- Independent review: `ra-reviewer` on Opus 5.5, Fable only as escalation (AGENTS.md, "Model routing", 2026-10-02).
+- Independent review follows the shared xreview rule above.
 - Claims and drug names: "Scripted claim lines are already approved" (2026-10-14); "Organic videos may name the drug" (2026-09-30).
 - Builds and transcription: "Video builds: the render queue" (2026-10-20). Work in the folder `renderq.py workdir <job>` prints (`/Volumes/<drive>/_edit_work/<job>/`), not the iCloud project folder; frame dumps in `renderq.py scratch <job>`.
 - Framing: "Verticals: the camera lands on Dan, then holds" (2026-10-03); "Head and hair clearance blocks review delivery" (2026-10-20).
@@ -1111,17 +1113,7 @@ note — never by editing the log. There is no skip flag. A log from one of the 
 has overturned the session's own "this is fixed" twice — once measuring a build just called centred at sd ~110 px,
 39 % of talking frames beyond 70 px and two multi-second stretches where his face was cut by the frame edge, and once
 catching that eyeball reads of "he is off to the left" were MIRRORED at three of four timestamps. So after the watch
-pass, before delivering, launch a **fresh independent reviewer** (the `ra-reviewer` agent, Opus 5.5 high; Fable is escalation only, AGENTS.md "Model routing", 2026-10-02) on the exact delivered file. Give it the compiled
-`personmask` CLI (`shorts/reference/recentre/personmask`), the watch pass's sheets and strips, and the plan; tell it
-which beat kinds to judge (talk only); and demand the population statistics, every contiguous run beyond 60 px off
-centre or outside the framing bounds for ≥ 1 s, full-resolution verification of anything it flags (exact `-ss` grabs,
-never a sheet), **and an explicit opinion on whatever trade-off you just made** — a faster tracking crop can swap a
-centering problem for a visible pan, and you are the last person who will notice that in your own build. Ask it to
-be skeptical and to say plainly if one visible problem was traded for another. Relay its verdict to Dan rather than
-your own. The watch-pass judge above and this audit may be one subagent run when it is given the delivered file too.
-
-⚠ **A subagent that has completed cannot be resumed** — its transcript is gone and `SendMessage` fails. Launch a
-fresh one for the re-audit and restate the context.
+pass, complete the native-size framing check with the compiled personmask CLI and torso anchor. For talk beats, record population statistics, every run beyond 60 px for at least one second and native-resolution verification. Check for visible panning introduced by re-centering. Keep that self-check separate from the blind xreview round. Run a fresh review on changed deliveries.
 
 ## ⚠ Step 10.5 — a built cover is worthless until it's actually INSTALLED on the live Short (found 2026-09-15)
 

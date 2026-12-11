@@ -46,7 +46,7 @@ not the way it is built.
 2. Script and clip windows: clean full-source windows only, no burned quote boxes behind his head.
 3. Facts file, then `planner.py` per section, then override with a written why. `ro24/round4/README.md` lists the traps.
 4. AI frames through the frame gate and a fresh `frame-reviewer`, then motion in Flow. Regenerate; never ship a Flow-altered frame.
-5. Full render only (`assemble --reuse` darkens frames), then audio gate, watch judge, negative-events judge, delivery gate and a fresh `ra-reviewer` until SHIP.
+5. Full render only (`assemble --reuse` darkens frames), then audio gate, watch judge, negative-events judge, delivery gate and xreview with every finding addressed.
 
 Recipe by round: `ro24/README.md` (key), `ro24/round2` to `ro24/round5`; `round5/README.md` carries the newest traps (background
 windows must outlast a lengthened segment, no switch sliver before an insert, pin subtitle wording against the prior round).

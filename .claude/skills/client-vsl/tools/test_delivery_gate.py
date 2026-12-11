@@ -162,7 +162,7 @@ class DeliveryGateTests(unittest.TestCase):
         write_json(self.rows, data)
         evidence = self.job / "sample.json"
         write_json(evidence, {})
-        inputs = {name: fingerprint(evidence) for name in ("manifest", "source_map", "blind_review", "transcript", "gemini")}
+        inputs = {name: fingerprint(evidence) for name in ("manifest", "source_map", "blind_review", "transcript", "gemini", "xreview")}
         inputs.update(rows=fingerprint(self.rows), captions=fingerprint(self.captions))
         checks = {check: {"result": "PASS"} for check in CHECKS}
         checks["rows"] = verify_rows(data, self.review, self.words, 4)
@@ -221,6 +221,8 @@ class DeliveryGateTests(unittest.TestCase):
         cut = types.ModuleType("_shared.cut")
         cut.speech = speech
         with patch.dict(sys.modules, {"_shared": shared, "_shared.cut": cut}), \
+                patch.object(delivery_gate, "check_cross_family", side_effect=lambda e,c,d,i: (
+                    i.update(xreview=fingerprint(source)) or {"result":"PASS"})), \
                 patch.object(delivery_gate, "probe", return_value=(4, 30)), \
                 patch.object(delivery_gate, "gemini_review", return_value={"result": "PASS", "parts": []}):
             self.assertEqual(delivery_gate.run_gate(self.video, self.job.resolve(), self.rows), 0)

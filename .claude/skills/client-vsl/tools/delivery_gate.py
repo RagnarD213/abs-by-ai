@@ -20,10 +20,10 @@ from delivery_sync import (
     probe, srt_cues, tokens, transcript_words,
 )
 
-VERSION = 1
+VERSION = 3
 TOOLS = Path(__file__).resolve().parent
 SKILLS = TOOLS.parents[1]
-CHECKS = ("captions", "source_sync", "gemini", "blind_review", "rows")
+CHECKS = ("captions", "source_sync", "gemini", "blind_review", "xreview", "rows")
 CANT_DO = "Can't do"
 INPUT_ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, ZeroDivisionError,
                 subprocess.SubprocessError, SystemExit)
@@ -80,7 +80,7 @@ def require_receipt(video, rows, job=None, captions=None):
         receipt = load_json(receipt_path(video))
         if (receipt["version"] != VERSION or receipt["result"] != "PASS"
                 or any(receipt["checks"][key]["result"] != "PASS" for key in CHECKS)
-                or not {"manifest", "source_map", "captions", "rows", "blind_review", "transcript", "gemini"}
+                or not {"manifest", "source_map", "captions", "rows", "blind_review", "transcript", "gemini", "xreview"}
                 <= receipt["inputs"].keys()):
             raise ValueError("receipt does not pass every required check")
         if not isinstance(receipt["checks"]["rows"]["verified"], dict):
@@ -240,10 +240,9 @@ def verify_rows(data, review, words, duration):
             "verified": verified, "exceptions": exceptions, "correspondence": correspondence, "problems": problems}
 
 
-# The check keeps its old "gemini" key so earlier receipts stay valid, but Codex runs it on the
-# ChatGPT subscription. No paid API and never Dan's Google subscription (AGENTS.md, 2026-11-29).
+# This legacy advisory picture/transcript comparison is separate from blind xreview.
 CODEX_APP = Path("/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex")
-CODEX_MODEL = "gpt-6.2-sol"
+CODEX_MODEL = "gpt-6.3-astra"
 PART_SECONDS = 60
 SHEET_FRAMES = 12
 
@@ -288,7 +287,7 @@ def codex_review_part(video, start, end, ffmpeg, words, folder):
     program, env = codex_command()
     output = folder / "reply.txt"
     command = [program, "exec", "--ignore-user-config", "--skip-git-repo-check", "--ephemeral", "-s", "read-only",
-               "-C", str(folder), "-m", CODEX_MODEL, "-c", 'model_reasoning_effort="medium"',
+               "-C", str(folder), "-m", CODEX_MODEL, "-c", 'model_reasoning_effort="high"', "-c", 'service_tier="default"',
                "-o", str(output), *[f"--image={sheet}" for sheet in sheets], "-"]
     try:
         process = subprocess.run(command, input=prompt, env=env, capture_output=True, text=True, timeout=600)
@@ -465,6 +464,17 @@ def run_gate(video, job, rows, gemini_adjudication=None, caption_evidence=None):
         return run_checks(video, job, rows, digest, evidence, gemini_adjudication, caption_evidence)
 
 
+def check_cross_family(evidence, config, digest, inputs):
+    # Consume the review once. A gate recheck must never spend another reviewer session.
+    sys.path.insert(0, str(SKILLS / "_shared" / "xreview"))
+    from xreview import clearance
+    merged = evidence / config["xreview"]
+    files = clearance(merged, digest, config.get("editor_model", config["editor"]).lower(), critical=True)
+    for i, path in enumerate(files):
+        inputs["xreview" if not i else f"xreview_{i}"] = fingerprint(path)
+    return {"result": "PASS", "reviewers": load_json(merged)["reviewers"]}
+
+
 def run_checks(video, job, rows, digest, evidence, gemini_adjudication=None, caption_evidence=None):
     inputs = {"rows": fingerprint(rows)}
     checks = {check: {"result": "FAIL", "error": "required evidence unavailable"} for check in CHECKS}
@@ -509,6 +519,7 @@ def run_checks(video, job, rows, digest, evidence, gemini_adjudication=None, cap
             return blind_review(review_path, digest, config["editor"], duration)
 
         checks["source_sync"] = checked_call(source_sync)
+        checks["xreview"] = checked_call(lambda: check_cross_family(evidence, config, digest, inputs))
         checks["blind_review"] = checked_call(get_review)
         print(f"{video.name}: source sync {checks['source_sync']['result']}, "
               f"blind review {checks['blind_review']['result']}. Checking the final audio and video.", flush=True)

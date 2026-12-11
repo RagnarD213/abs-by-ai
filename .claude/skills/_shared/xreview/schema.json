@@ -1,0 +1,101 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "method",
+    "complete",
+    "evidence",
+    "findings",
+    "verdict"
+  ],
+  "properties": {
+    "method": {
+      "type": "string",
+      "enum": [
+        "frames+measurements",
+        "video+audio"
+      ]
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "evidence": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "timestamp",
+          "category",
+          "severity",
+          "finding",
+          "suggested_fix",
+          "confidence"
+        ],
+        "properties": {
+          "timestamp": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {
+                "type": "number",
+                "minimum": 0
+              },
+              "end": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "picture",
+              "colour",
+              "audio",
+              "captions",
+              "graphics",
+              "B-roll",
+              "pacing",
+              "rules",
+              "other"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "blocker",
+              "should-fix",
+              "nit"
+            ]
+          },
+          "finding": {
+            "type": "string"
+          },
+          "suggested_fix": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "SHIP",
+        "DOES NOT SHIP"
+      ]
+    }
+  }
+}

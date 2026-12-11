@@ -7,8 +7,8 @@ Built 2026-09-17–18 (Phases 0–2), including the two-stage asset-approval flo
 ## For Dan, in plain language
 
 * **What runs on its own:** every 15 minutes a small script (not an AI, costs nothing) looks at the job list. If a
-  build slot is free and nothing says stop, it starts the next job with the right tool (the table below), lets a
-  *different* AI review the completed candidate once, then either puts the video on your review page or parks it
+  build slot is free and nothing says stop, it starts the next job with the right tool (the table below), lets independent
+  reviewers check the completed candidate once, then either puts the video on your review page or parks it
   with one consolidated correction list. There is no automatic fix/re-review supervision loop.
 * **Your review page:** http://127.0.0.1:8830 (on the Mac mini). Watch, then Approve, Send back, or Reject. Your words
   are saved exactly as you say them. While a first edit is still running, the same page can show one early batch of
@@ -29,24 +29,8 @@ While you are using the Mac (keyboard or mouse in the last 10 minutes) it uses o
 
 ## Who edits what (`config.json` → `routing`; Dan, 2026-09-17)
 
-**FROZEN 2026-09-18 → 2026-09-24 11:00 CT: every group below routes to Codex for both edit and review** (Dan's
-Claude allowance freeze — `Handoffs/handoff-20260918-claude-video-freeze-and-codex-routing.md`). The table's
-"normal" tool/reviewer columns are what to restore after the reset; until then `config.json` → `routing` sends
-`AV`/`AS`/`SL` to `codex` too, and `review.reviewer_for` maps both `codex` and `claude` to `codex` — so a `codex`
-edit is reviewed by a **fresh, separate `codex exec` process** (never the editor's own session; see
-`build_command` in `eq_common.py`), not by Claude. No code path can select `claude` as editor or reviewer while
-frozen; the only way to run Claude on a job is a human passing `dispatcher.py launch-one <ID> --executor claude`
-by hand, which is not something the queue does on its own.
+The editor routing stays in config.json. Both queue runners start one [cross-family review](../../.claude/skills/_shared/xreview/README.md) after self-QA. The reviewer's login preflight does not choose the roster. The adapter passes only the approved brief, checks and hash-verified delivery. Failed runs or unresolved findings stay with the editor.
 
-| jobs | tool (normal, resumes 2026-09-24) | reviewer (normal) |
-|---|---|---|
-| `RA` raw ads, `RO` organic long-form, `DS` dedicated shorts (all raw-footage first cuts) | **Codex · Sol / high** | Claude `ra-reviewer` |
-| `AV` ad verticals, `AS` ad squares, `SL` shorts from a long-form (all secondary cuts) | **Claude · Opus / high** | a fresh Codex session |
-| `RX` | never queued | |
-
-Models (Dan, 2026-09-17): edits run Opus / high and Sol / high. A review session uses the reviewing tool's same
-`model` / `effort` (there are no separate review keys); a Claude review runs as the `ra-reviewer` agent.
-Flip a row by editing `config.json`. Nothing re-routes itself; the scoreboard only records.
 **Pilot limits (`config.json` → `unattended`):** groups `AV/AS/SL`, size `S`, 3 launches a night. Phase 2 now supports
 raw cuts' approval needs; expanding the pilot groups remains an explicit operating decision, not an automatic code change.
 
@@ -114,7 +98,7 @@ Work in the folder selected for the job by the storage router. The runner writes
 approved elements that must survive. The editor records fingerprint-backed reuse in `REUSE_REPORT.json`, and checks
 risky source choices with short moving previews in `PRE_RENDER_CHECK.json`, then runs `pre_render_check.py` before a
 full render. Finish by writing `DELIVERY.json` there, or `BLOCKED.md` for a real blocker. Do **not** set `delivered`:
-the runner does that only after the single independent reviewer writes `QUEUE-REVIEW-1.md` with `VERDICT: SHIP`.
+the runner does that only after the xreview adapter writes `QUEUE-REVIEW-1.md` with `VERDICT: SHIP`.
 `DOES NOT SHIP` parks the candidate as `needs` with one consolidated review attached; Dan's later revision request
 starts a new bounded candidate.
 
@@ -190,7 +174,7 @@ The flags, proven on that launch and the 2026-09-18 03:13 re-run:
 <newest claude-code/*/claude.app/Contents/MacOS/claude> -p --permission-mode bypassPermissions \
   --add-dir <work dir> --model fable --effort high --strict-mcp-config \
   --disallowedTools "Bash(node scripts/youtube/*),Bash(python3 scripts/blotato/*),Bash(node scripts/ads/*)"
-  [--agent ra-reviewer for a review]                                     # prompt on stdin
+  # Editor only. Reviews use xreview/queue_review.py with a local job descriptor on stdin.
 ```
 `bypassPermissions` is what this project's `.claude/settings.local.json` already grants. `--strict-mcp-config` with
 no MCP config means no connectors at all (no Blotato, Gmail or Drive tools to post or send with). The versioned

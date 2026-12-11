@@ -15,6 +15,10 @@ if sys.argv[1:3]==['login','status']:
 if sys.argv[1:3]==['auth','status']:
     print(json.dumps({'loggedIn':True}));sys.exit(0)
 prompt = sys.stdin.read()
+if prompt.startswith('{'):
+    request=json.loads(prompt)
+    assert request["editor"]=="opus" and request["videos"]
+    prompt="INDEPENDENT REVIEW review 1 work directory is `"+request["directory"]+"`"
 mode = os.environ.get("FAKE_MODE", "ok")
 wd = re.search(r"work directory is `([^`]+)`|`([^`]+)/DELIVERY.json`", prompt)
 wd = wd.group(1) or wd.group(2)
@@ -94,6 +98,14 @@ class EndToEnd(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="eq-e2e-")
         fake = os.path.join(self.tmp, "fake-exec"); open(fake, "w").write(FAKE); os.chmod(fake, os.stat(fake).st_mode | stat.S_IEXEC)
+        import shutil
+        self.pkg = os.path.join(self.tmp,"scripts","edit-queue")
+        shutil.copytree(PKG, self.pkg, ignore=shutil.ignore_patterns("tests","__pycache__","runtime-bin"))
+        review_dir = os.path.join(self.tmp,".claude","skills","_shared","xreview")
+        os.makedirs(review_dir)
+        for component in ("deliver", "editroute", "editcap", "renderq", "audio"):
+            os.symlink(os.path.join(os.path.dirname(os.path.dirname(PKG)), ".claude/skills/_shared", component), os.path.join(os.path.dirname(review_dir), component))
+        shutil.copy(fake, os.path.join(review_dir,"queue_review.py"))
         cfg = json.load(open(os.path.join(PKG, "config.json")))
         cfg["paused_groups"] = []  # This file uses fake ads to exercise the runner, not live production.
         cfg["work_root"] = os.path.join(self.tmp, "work"); os.makedirs(cfg["work_root"])
@@ -104,8 +116,8 @@ class EndToEnd(unittest.TestCase):
                   open(os.path.join(self.tmp, "jobs.json"), "w"))
         router=os.path.join(self.tmp,'fixture-router.py')
         open(router,'w').write("import sys,json;print('m6' if 'whoami' in sys.argv else json.dumps({'host':'m6','why':['isolated fake owner']}))")
-        self.env = dict(os.environ, EDIT_QUEUE_DIR=self.tmp, EDIT_QUEUE_NO_DRIVE="1", EDIT_QUEUE_CONFIG=os.path.join(self.tmp, "config.json"),
-                        EDIT_QUEUE_SCOREBOARD=os.path.join(self.tmp, "scoreboard.json"), EDIT_QUEUE_PKG=PKG,
+        self.env = dict(os.environ, EDIT_QUEUE_PROJECT_ROOT=os.path.dirname(os.path.dirname(PKG)), EDIT_QUEUE_DIR=self.tmp, EDIT_QUEUE_NO_DRIVE="1", EDIT_QUEUE_CONFIG=os.path.join(self.tmp, "config.json"),
+                        EDIT_QUEUE_SCOREBOARD=os.path.join(self.tmp, "scoreboard.json"), EDIT_QUEUE_PKG=self.pkg,
                         EDIT_QUEUE_PAUSE_FILE=os.path.join(self.tmp, "PAUSE"),
                         EDIT_QUEUE_SNAPSHOT=os.path.join(self.tmp,"review-snapshot.html"),EDIT_QUEUE_ROUTER=router)
         gate_file = os.path.join(PKG, "..", "..", ".claude", "skills", "_shared", "deliver", "gate.py")
@@ -120,7 +132,7 @@ class EndToEnd(unittest.TestCase):
                 "import time\n"
                 "for _ in range(200):\n"
                 "    time.sleep(0.1)\n"
-                "    if 'claim' not in q.find(q.load(),'AV-01'): break\n") % (PKG, no_budget)
+                "    if 'claim' not in q.find(q.load(),'AV-01'): break\n") % (self.pkg, no_budget)
         subprocess.run([sys.executable, "-c", code], env=env, check=True, capture_output=True, timeout=60)
         job = json.load(open(os.path.join(self.tmp, "jobs.json")))["jobs"][0]
         row = json.load(open(os.path.join(self.tmp, "scoreboard.json")))["runs"][-1]
@@ -218,14 +230,14 @@ class EndToEnd(unittest.TestCase):
     def test_phase2_approval_while_running_then_one_finishing_and_one_review(self):
         env = dict(self.env, FAKE_MODE="phase2_wait")
         launch = ("import sys;sys.path.insert(0,%r);import eq_common as eq;eq.unshadow();"
-                  "d=eq.sibling('dispatcher');print(d.launch('AV-01','claude',eq.load_config()))") % PKG
+                  "d=eq.sibling('dispatcher');print(d.launch('AV-01','claude',eq.load_config()))") % self.pkg
         subprocess.run([sys.executable, "-c", launch], env=env, check=True, capture_output=True)
         wd = os.path.join(self.tmp, "work", "AV-01")
         for _ in range(100):
             if os.path.exists(os.path.join(wd, "placeholders.json")): break
             __import__("time").sleep(.05)
         decide = ("import sys;sys.path.insert(0,%r);import eq_common as eq;eq.unshadow();"
-                  "r=eq.sibling('review_page');print(r.record_asset_decisions('AV-01',[{'id':'AI-1','status':'approved','words':'Use these exact frames.'}]))") % PKG
+                  "r=eq.sibling('review_page');print(r.record_asset_decisions('AV-01',[{'id':'AI-1','status':'approved','words':'Use these exact frames.'}]))") % self.pkg
         subprocess.run([sys.executable, "-c", decide], env=env, check=True, capture_output=True)
         live = json.load(open(os.path.join(self.tmp, "jobs.json")))["jobs"][0]
         self.assertEqual(live["state"], "in_progress"); self.assertIn("claim", live)
@@ -262,7 +274,7 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(row["reviewer_verdicts"], [])
         self.assertEqual([x["role"] for x in row["model_usage"]], ["stage-one editor"])
         decide = ("import sys;sys.path.insert(0,%r);import eq_common as eq;eq.unshadow();"
-                  "r=eq.sibling('review_page');print(r.record_asset_decisions('AV-01',[{'id':'AI-1','status':'rejected','words':'The motion is too artificial.'}]))") % PKG
+                  "r=eq.sibling('review_page');print(r.record_asset_decisions('AV-01',[{'id':'AI-1','status':'rejected','words':'The motion is too artificial.'}]))") % self.pkg
         subprocess.run([sys.executable, "-c", decide], env=dict(self.env, FAKE_MODE="phase2"), check=True, capture_output=True)
         parked = json.load(open(os.path.join(self.tmp, "jobs.json")))["jobs"][0]
         self.assertEqual(parked["state"], "draft_review")
@@ -278,7 +290,7 @@ class EndToEnd(unittest.TestCase):
                 "d.gather=lambda _cfg,_data:facts;print(d.tick(False));"
                 "\nfor _ in range(200):\n time.sleep(.05)\n"
                 " if 'claim' not in q.find(q.load(),'AV-01'): break\n"
-                "print(d.tick(True))") % PKG
+                "print(d.tick(True))") % self.pkg
         ran = subprocess.run([sys.executable, "-c", tick], env=dict(self.env, FAKE_MODE="phase2"),
                              check=True, capture_output=True, text=True, timeout=60)
         self.assertIn("LAUNCH: AV-01 ->", ran.stdout)

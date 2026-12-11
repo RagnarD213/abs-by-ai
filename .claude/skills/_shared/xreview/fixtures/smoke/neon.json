@@ -1,0 +1,18 @@
+{
+  "model": "gemini-4-neon-high",
+  "clip": "clip.mp4",
+  "sha256": "5158c4535f884c1739f98298ecc4a90ac9263a1d5212325d16fc348294043c32",
+  "usage": {
+    "input_tokens": 73043,
+    "output_tokens": 4511,
+    "thinking_tokens": 3440,
+    "cache_read_tokens": 77882,
+    "total_tokens": 77554
+  },
+  "complete": true,
+  "evidence": "Reviewed clip.mp4 (7.013 s, 640x360, 24 fps H.264, mono AAC 44.1 kHz) directly via native read_file with video and audio, plus supplied audio.txt measurements; ignored sheet-00001.jpg per instructions. Applied only the technical fixture criteria in plan.md and checks.md. Visuals: 0.0-2.0 s (observed at 00:00, 00:01, 00:02) shows a single crisp bright yellow square on the left side of a plain dark navy-blue background; between 2.0 s and 3.0 s it makes one clean position and color change to a single crisp bright green square on the right side of the same background, held across 3.0-5.0 s (observed at 00:03, 00:04, 00:05); between 5.0 s and 6.0 s it clears to a plain dark navy-blue blank ending (observed at 00:06 through 7.013 s). No captions, branding, overlapping shapes, or visible defects. Audio: three distinct spoken words heard directly in playback -- \"Marigold\" (1.004-1.723 s), \"Seven\" (2.016-2.503 s), and \"Lighthouse\" (2.767-3.486 s) -- separated by brief clean pauses (1.723-2.016 s and 2.503-2.767 s). Deliberate silence at both ends verified by listening and audio.txt: leading silence 0.000-1.004 s (audio stream start_time 0.976 s before padding) and trailing silence 3.486-7.013 s (3.528 s). Supplied loudness measurements are clean (-18.3 LUFS integrated, 8.7 LU LRA, -1.6 dBFS true peak, no clipping). Limit: native read_file video playback displays visual frames at 1-second intervals (00:00-00:06), so exact single-frame transition instants within 2.0-3.0 s and 5.0-6.0 s are bounded to those windows. All fixture acceptance criteria pass.",
+  "findings": [],
+  "method": "video+audio",
+  "verdict": "SHIP",
+  "seconds": 49.68
+}

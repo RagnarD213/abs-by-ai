@@ -389,19 +389,15 @@ Then rewrite BATCH-OUTCOME.json with token "{token}" and status "candidate". Do 
             if report_path.exists():report_path.replace(report_path.with_suffix('.before-session.md'))
             review_started_ns=time.time_ns()
             expected_hashes=[file['sha256'] for file in checkpoint['files']]
-            prompt=f'''Read AGENTS.md and .claude/skills/_shared/VIDEO-RULES.md. Independently review only the exact
-candidate files in {wd}/DELIVERY.json and the scope in {wd}/{k}-BRIEF.md and WORK_PACKET.json.
-Do not read editor notes/logs or earlier review reports. Do not edit, render, publish, send, or ask Dan for a new gate.
-Use existing checks and silent non-speaker inspection. Do not claim an audible listen from numbers.
-Candidate SHA-256 values: {', '.join(expected_hashes)}. Echo every value in your report to identify the reviewed files.
-Write {report_path}. First line exactly VERDICT: SHIP, VERDICT: DOES NOT SHIP, or
-VERDICT: SHIP WITH DISCLOSED UNCERTAINTY. Cite the existing rule and a timestamp for every rejection.
-Disclose unsupported checks and genuine uncertainty. Return one consolidated review; no fix loop or additional reviewers.'''
+            prompt=r.review_request(wd,row,executor,cfg,info,wd/(k+'-BRIEF.md'),report_path,int(row['round']))
             progress(phase='reviewer')
             code,tail,hours=session(reviewer,prompt,'review-batch-'+str(attempt+1),float(budget['review_hours_allowed']))
             review_h+=hours
             verdict=review_verdict(report_path,expected_hashes,review_started_ns) if code==0 else None
-            if verdict:break
+            if 'ANTIGRAVITY ALERT' in tail:
+                reason='Antigravity warning. Stop agy on both Macs and alert Dan immediately.'
+                break
+            if verdict or 'Incomplete cross-family review' in tail:break
             if code!=0 and r.classify_failure(code,tail,cfg)=='usage_limited':
                 checkpoint['review_attempts']=attempt;b.write(checkpoint_path,checkpoint)
                 outcome=dict(status='paused-for-allowance',reason='reviewer usage limit',executor=reviewer);return 0
@@ -416,6 +412,11 @@ Disclose unsupported checks and genuine uncertainty. Return one consolidated rev
         elif verdict in ('SHIP','SHIP WITH DISCLOSED UNCERTAINTY'):
             outcome=dict(status='delivered',verdict=verdict,link=link,report=str(report_path),files=checkpoint['files'])
         else:outcome=dict(status='delivered-unreviewed',reason=reason,link=link,files=checkpoint['files'])
+        if outcome['status']!='delivered':
+            outcome.pop('link',None)
+            outcome['status']='blocked'
+            outcome['next_action']='Editor must resolve all findings and complete missing reviews before sharing.'
+            return 0
         if report_path and report_path.exists():info['review_report']=str(report_path)
         try:outcome['link']=review_link(info)
         except (OSError,RuntimeError,subprocess.SubprocessError):

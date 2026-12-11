@@ -359,7 +359,14 @@ def main():
     ap.add_argument("--audit", action="store_true", help="every format answers for every row")
     ap.add_argument("--formats", action="store_true")
     ap.add_argument("--plan-keys", action="store_true")
+    ap.add_argument("--xreview", metavar="JOB", help="run independent review after a complete stamped PASS")
+    ap.add_argument("--round", type=int)
+    ap.add_argument("--editor", choices=("opus","fable","neon","astra","sol"))
+    ap.add_argument("--brief", help="approved blind brief, never the editor working plan")
+    ap.add_argument("--tier", choices=("critical","routine"))
     A_ = ap.parse_args()
+    if A_.xreview and (A_.no_stamp or A_.row or not A_.round or not A_.editor or not A_.brief):
+        ap.error("--xreview requires a complete stamped gate, --round, --editor and --brief")
 
     if A_.plan_keys:
         print(PLAN_KEYS)
@@ -411,6 +418,14 @@ def main():
                                   na=r.na_reason, review=r.review_reason) for r in rows]),
                   open(A_.json, "w"), indent=1)
     print(f"\nDELIVERY GATE {v}   ({time.time()-t0:.0f}s)\n")
+    if v == "PASS" and A_.xreview:
+        from pathlib import Path
+        command = [sys.executable, str(Path(__file__).resolve().parents[1]/"xreview/xreview.py"),
+                   "run", A_.xreview, "--round", str(A_.round), "--video", A_.video, "--editor", A_.editor,
+                   "--brief", A_.brief, "--kind", A_.fmt, "--sha256", require_stamp(A_.video)["sha256"]]
+        if A_.tier:
+            command += ["--tier", A_.tier]
+        return command
     return 0 if v == "PASS" else 1
 
 
@@ -422,4 +437,8 @@ if __name__ == "__main__":
         from contextlib import nullcontext
         _queue = lambda *a, **k: nullcontext()               # noqa: E731
     with _queue("delivery gate " + os.path.basename(sys.argv[1] if len(sys.argv) > 1 else ""), pool="light"):
-        sys.exit(main())
+        result = main()
+    if isinstance(result, list):
+        import subprocess
+        result = subprocess.call(result)
+    sys.exit(result)

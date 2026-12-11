@@ -439,11 +439,8 @@ class Runner(unittest.TestCase):
         self.assertIn('approval_policy="never"', cx); self.assertEqual(cx[-1], "-"); self.assertIn("/w/AV-01", cx)
         # Dan, 2026-09-17: edits run Sol / high; the queue's own review sessions use review_effort
         self.assertIn("gpt-6.2-sol", cx); self.assertIn('model_reasoning_effort="high"', cx)
-        if eq.resolve_binary("claude", CFG):
-            cl = eq.build_command("claude", CFG, "/w/AV-01", "review-1")
-            self.assertIn("-p", cl); self.assertIn("bypassPermissions", cl); self.assertIn("--strict-mcp-config", cl)
-            self.assertIn("ra-reviewer", cl)
-            self.assertNotIn("ra-reviewer", eq.build_command("claude", CFG, "/w/AV-01", "edit"))
+        for executor in ("claude","codex"):
+            self.assertTrue(eq.build_command(executor, CFG, "/w/AV-01", "review-1")[-1].endswith("xreview/queue_review.py"))
 
     def test_newest_claude_version_wins(self):
         self.assertLess(eq._version_key("/claude-code/2.1.260/x"), eq._version_key("/claude-code/2.1.270/x"))

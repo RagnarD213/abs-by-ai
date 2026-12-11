@@ -3,6 +3,8 @@ name: shortad-from-longform
 description: ADS ONLY. Rebuild a FINISHED, approved AD as its vertical 9:16, its 1:1 square and its ≤0:59 cutdown, reproducing the finished ad's style: first verify the editor's HD export is the draft Dan approved with no new errors (so Dan never has to watch the export), then recover its edit, measure its grade and graphics, and re-lay them out for a phone or a square feed. Use whenever Dan asks for a vertical, 9:16, square, 1:1 or 1-minute version of a finished ad, to "make a short ad from" an ad cut, or for a square and its ≤0:59 cutdown for Google Ads Demand Gen / Meta feed, even if he doesn't say "/shortad-from-longform". Never for content videos (LFC, SFC, SFL): their Shorts come from /shorts. For editing an ad from raw shoot footage use /ad-edit.
 ---
 
+Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.
+
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
@@ -68,7 +70,7 @@ This file used to contradict these; where older text below disagrees, the rule n
 - Real-photo label: VIDEO-RULES "Real-photo labels include touched-up photographs" (2026-10-17).
 - AI clips: VIDEO-RULES "AI video clips: Google Flow subscription first" (2026-10-17) and "AI clips that make no physical sense, or do not show the line, never reach Dan" (2026-10-13/14).
 - Hair: VIDEO-RULES "Head and hair clearance blocks review delivery" (2026-10-20).
-- Reviewer model: AGENTS.md "Model routing" (2026-10-02): reviews on Opus 5.5, Fable escalation only.
+- Independent review follows the shared xreview rule above.
 - Review copies: VIDEO-RULES "Review videos also go in `Videos to Review/`, for VLC" (2026-10-08).
 - B-roll: VIDEO-RULES "All B-roll is colour corrected before it goes in a video" (2026-10-11) and "Clip library first" (2026-09-29).
 - Thumbnails: VIDEO-RULES "Thumbnails: the five, each its own design, always made by Codex" (2026-10-13), via `/ad-setup`.
@@ -329,19 +331,9 @@ declared the thing fixed:
 * it caught that **my own eyeball reads of "he is off to the left" were MIRRORED** at three
   of four timestamps, which is what broke that bug open.
 
-Model: AGENTS.md "Model routing" (2026-10-02): reviews run on Opus 5.5; Fable is escalation only. One complete-candidate review; after a fix, re-review only what changed (PRE-RENDER-APPROVAL.md, approval order step 6).
+Use xreview for the delivered file.
 
-So after the watch pass, before delivering, launch a **fresh `ra-reviewer` agent (Opus 5.5, high)** on the exact
-delivered file. Give it the compiled `personmask` CLI and the torso anchor, tell it which
-beat kinds to judge (talk only), and demand: the population statistics, every contiguous
-run beyond 60 px for >= 1 s, full-resolution verification of anything it flags, **and an
-explicit opinion on whatever trade-off you just made** — a faster tracking crop can swap a
-centering problem for a visible pan, and you are the last person who will notice that in
-your own build. Ask it to be skeptical and to say plainly if you have traded one visible
-problem for another. Relay its verdict to Dan rather than your own.
-
-⚠ **A subagent that has completed cannot be resumed** — its transcript is gone and
-`SendMessage` fails. Launch a fresh one for the re-audit and restate the context.
+After the watch pass, complete the native-size framing check with the compiled personmask CLI and torso anchor. For talk beats, record population statistics, every run beyond 60 px for at least one second and native-resolution verification. Check for visible panning introduced by re-centering. Keep that self-check separate from the blind xreview round. Run a fresh review on changed deliveries.
 
 ## Step 8 — THE ≤0:59 CUTDOWN
 

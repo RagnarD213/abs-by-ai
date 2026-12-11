@@ -115,7 +115,7 @@ class WorkerTests(unittest.TestCase):
             return 0,'Example note: rate limit was handled; session limit is discussed in the script',.01
         if self.mode in ('no-verdict','timeout'):
             return (r.BUDGET_EXCEEDED_CODE if self.mode=='timeout' else 0),'no report',.01
-        report=Path(prompt.split('Write ',1)[1].split('. First line',1)[0])
+        report=Path(json.loads(prompt)['report'])
         digest=r.sha256(self.video)
         verdict='DOES NOT SHIP' if self.mode in ('reject','uncited','unbound-reject') else 'SHIP'
         text='VERDICT: '+verdict+'\nCandidate SHA-256: '+digest+'\n'
@@ -131,13 +131,13 @@ class WorkerTests(unittest.TestCase):
         code,row=self.execute();self.assertEqual(row['status'],'delivered');self.assertEqual(len(self.sessions),2);self.assertEqual(self.released,1)
     def test_old_review_cannot_ship_a_new_candidate_without_a_verdict(self):
         (self.wd/'BATCH-REVIEW-1.md').write_text('VERDICT: SHIP\nold candidate')
-        self.mode='no-verdict';_,row=self.execute();self.assertEqual(row['status'],'delivered-unreviewed');self.assertEqual(len(self.sessions),3)
+        self.mode='no-verdict';_,row=self.execute();self.assertEqual(row['status'],'blocked');self.assertNotIn('link',row['outcome']);self.assertEqual(len(self.sessions),3)
     def test_reviewer_timeout_gets_only_one_retry(self):
-        self.mode='timeout';_,row=self.execute();self.assertEqual(row['status'],'delivered-unreviewed');self.assertEqual(len(self.sessions),3)
+        self.mode='timeout';_,row=self.execute();self.assertEqual(row['status'],'blocked');self.assertNotIn('link',row['outcome']);self.assertEqual(len(self.sessions),3)
     def test_uncited_rejection_does_not_get_a_second_opinion(self):
-        self.mode='uncited';_,row=self.execute();self.assertEqual(row['status'],'delivered-unreviewed');self.assertEqual(len(self.sessions),2);self.assertIn('rejected without',row['outcome']['reason'])
+        self.mode='uncited';_,row=self.execute();self.assertEqual(row['status'],'blocked');self.assertNotIn('link',row['outcome']);self.assertEqual(len(self.sessions),2);self.assertIn('rejected without',row['outcome']['reason'])
     def test_rejection_missing_candidate_identity_is_not_a_second_opinion(self):
-        self.mode='unbound-reject';_,row=self.execute();self.assertEqual(row['status'],'delivered-unreviewed');self.assertEqual(len(self.sessions),2)
+        self.mode='unbound-reject';_,row=self.execute();self.assertEqual(row['status'],'blocked');self.assertNotIn('link',row['outcome']);self.assertEqual(len(self.sessions),2)
     def test_valid_rejection_parks_without_a_fix_loop(self):
         self.mode='reject';_,row=self.execute();self.assertEqual(row['status'],'blocked');self.assertEqual(len(self.sessions),2)
     def test_temporary_slot_wait_is_queued_and_releases_registration(self):
