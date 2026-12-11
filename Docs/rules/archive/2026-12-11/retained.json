@@ -18,16 +18,6 @@
   }
  ],
  [
-  "A026",
-  0,
-  null,
-  {
-   "AGENTS.md": 1,
-   "CLAUDE.md@.claude": 1,
-   "AGENTS.md@.codex": 1
-  }
- ],
- [
   "C004",
   0,
   null,
@@ -41,16 +31,6 @@
   null,
   {
    "Docs/rules/video-editing.md": 1
-  }
- ],
- [
-  "C014",
-  0,
-  null,
-  {
-   "AGENTS.md": 1,
-   "CLAUDE.md@.claude": 1,
-   "AGENTS.md@.codex": 1
   }
  ],
  [
@@ -123,14 +103,6 @@
   null,
   {
    "Docs/rules/video-editing.md": 1
-  }
- ],
- [
-  "C015",
-  0,
-  null,
-  {
-   "Docs/rules/ai-generation.md": 1
   }
  ],
  [
@@ -495,7 +467,9 @@
   13,
   {
    "AI_COORDINATION.md": 1
-  }
+  },
+  3,
+  8
  ],
  [
   "B003",
@@ -1842,5 +1816,97 @@
   },
   316,
   2568
+ ],
+ [
+  "A005",
+  2,
+  3,
+  {
+   "Docs/rules/ai-generation.md": 1
+  }
+ ],
+ [
+  "A005",
+  5,
+  7,
+  {
+   "Docs/rules/ai-generation.md": 1
+  }
+ ],
+ [
+  "A005",
+  7,
+  8,
+  {
+   "Docs/rules/ai-generation.md": 1
+  },
+  96,
+  null
+ ],
+ [
+  "A005",
+  4,
+  5,
+  {
+   "Docs/rules/ai-generation.md": 1
+  },
+  0,
+  38
+ ],
+ [
+  "A005",
+  4,
+  5,
+  {
+   "Docs/rules/ai-generation.md": 1
+  },
+  43,
+  397
+ ],
+ [
+  "A005",
+  4,
+  5,
+  {
+   "Docs/rules/ai-generation.md": 1
+  },
+  411,
+  523
+ ],
+ [
+  "A005",
+  4,
+  5,
+  {
+   "Docs/rules/ai-generation.md": 1
+  },
+  564,
+  699
+ ],
+ [
+  "A026",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md@.claude": 1,
+   "AGENTS.md@.codex": 1,
+   "Docs/rules/ai-generation.md": 1
+  },
+  1825,
+  1916
+ ],
+ [
+  "C014",
+  0,
+  null,
+  {
+   "AGENTS.md": 1,
+   "CLAUDE.md@.claude": 1,
+   "AGENTS.md@.codex": 1,
+   "Docs/rules/ai-generation.md": 1
+  },
+  1825,
+  1916
  ]
 ]
