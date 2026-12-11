@@ -47,7 +47,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **RA-34:R2-REVIEW:2026-12-04:Codex:M2.** [S13 food graphics, reversal and close](http://127.0.0.1:12534/). R2 ready for Dan. Full 9:16 render waits on visual approval.
 **DS-85:IN-PROGRESS:2026-12-10:Codex:M2.**
 
-**WV-10:IN-PROGRESS:2026-12-10:Claude:M2.** R1 underway.
+**WV-10:REVIEW:2026-12-10:Claude:M2.** [AAG Upsell 2 R1](http://127.0.0.1:11010/).
 
 **WV-12:IN-PROGRESS:2026-12-10:Claude:M2.**
 
