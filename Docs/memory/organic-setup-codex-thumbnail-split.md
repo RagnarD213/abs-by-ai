@@ -1,11 +1,11 @@
 ---
 name: organic-setup-codex-thumbnail-split
-description: "Historical setup routing. The current default is a Gemini handoff in official Antigravity."
+description: "Historical setup routing. The current setup owner is Codex."
 metadata:
   type: feedback
 ---
 
-**Current setup routing, November 29, 2026:** Claude and Codex write video setup handoffs for Gemini in the official Antigravity app. Dan starts the session. See [[video-setup-handoffs-antigravity]]. Older setup-owner instructions below are historical.
+**Current setup routing, December 10, 2026:** Every AI hands finalized videos to Codex. Dan starts the session. See [[setup-owner-codex]]. Older routing below is historical.
 
 
 Dan, 2026-10-01: "we now have the ability to generate Codex images on my subscription within Claude. Stop making a separate handoff or Codex. Just make it for Claude to do everything, and make sure, in the handoff or starter prompt, it says, 'Use the Codex subscription to generate the images.'"

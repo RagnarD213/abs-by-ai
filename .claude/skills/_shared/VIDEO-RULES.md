@@ -186,9 +186,9 @@ chains. Quick jobs over two minutes are flagged in status. RENDERQ_CORES is an a
 OS-enforced limit: nested pools and native-library/encoder threads still require compliant sizing.
 Status skips filesystem job scans and reports budget blocks instead of misleading zero-second ETAs.
 
-## Video setup handoffs go to Gemini in Antigravity (Dan, 2026-11-29)
+## Video setup handoffs go to Codex (Dan, 2026-12-10)
 
-Claude and Codex write one setup handoff and ready-to-paste starter prompt for Gemini in the official Antigravity app for every finalized video. This covers organic long-form, Shorts/Reels, paid ads, websites, VSLs and checkout upsells. Dan starts the app session himself. Follow the setup ownership, device access and blind thumbnail rules in [AGENTS.md](../../../AGENTS.md). This supersedes the November 7 Codex setup-owner rule. Preserve existing approvals and active setup work.
+All AIs, including Claude, Codex and Gemini in Antigravity, address every new video setup handoff to Codex. This covers paid ads, organic long-form videos, Shorts/Reels, website videos, VSLs and checkout upsells. Give Dan the verified handoff path and a ready-to-paste Codex starter. Dan starts the setup chat himself. Reuse existing assets, approvals and cover picks, and follow the publishing rules for the video’s category. For setups requiring eight blind thumbnail choices, Codex makes five designs and uses Google Flow in signed-in Chrome for the three Google designs under the existing Flow rules. Codex uses approved marketing wording verbatim and flags missing wording for Dan while continuing technical setup.
 
 
 ## AI clip frames: show START and END together from the first step (Dan, 2026-11-05, RO-15)
@@ -941,7 +941,7 @@ Dan: “Remember to always do this whenever we finalize a video because if we fi
 
 - In the same turn that records Dan's final approval, write or update one complete setup handoff. Include exact approved files/hash, his approval words/date, preserved edit choices and honest QA limits, existing covers/configs/uploads, and the exact next action. Reuse an existing setup task/handoff; never duplicate an active setup owner.
 - The handoff owns thumbnail/cover generation, Dan's pick, verified media backups, title/description/captions/pinned-comment metadata, platform-specific media and cover preparation, then scheduling through the correct category workflow. If capacity is full, use the existing shared waiting list/top-up routine and record its actual slot/state. A local finished film alone is not setup completion.
-- Address the setup handoff to Gemini in the official Antigravity app. Use `/video-setup` for organic releases, `/ad-setup` for paid ads, and the specific website or checkout setup workflow for VSLs and upsells. Preserve each category’s publishing rules and include the blind thumbnail review.
+- Address the setup handoff to Codex. Use `/video-setup` for organic releases, `/ad-setup` for paid ads, and the specific website or checkout setup workflow for VSLs and upsells. Preserve each category’s publishing rules and include the blind thumbnail review.
 - Register unexecuted setup work in `Handoffs/README.md` OPEN. The finalization reply gives the linked handoff, a ready-to-paste starter prompt, recommended model plus effort, and says to start now. Do this automatically, never only offer to prepare it. Creating or messaging a task still follows the user's authorization requirements.
 - The setup handoff stops for required cover picks, then continues through verified queue/waitlist placement and a saved setup receipt. Report finalized, cover-approved, uploaded, queued/waitlisted and scheduled as distinct states. Mark `uploaded` only under the existing verified setup-completion rule; finalization or handing off never implies scheduling. Keep post-release cover and pinned-comment checks with their existing shared monitors, never invent a per-video automation.
 
@@ -1883,3 +1883,19 @@ Every new video edit and revision runs [CUT-CONTINUITY-QC.md](CUT-CONTINUITY-QC.
 - Reuse existing approved VSL/app assets first. Verify the actual image, dish and provenance before choosing; match displayed food, recipe, calories and macros to the same verified source. Never place a salmon photo over the old chicken’s 363-calorie result or mix different salmon results. Keep food photos, captions and key points readable in the final native frame.
 
 Memory and asset details: `Docs/memory/meal-showcases-appetizing-photo-first.md`.
+
+## Client revisions: short in-context clips first, then the full render (Dan, 2026-12-11)
+Standing rule for Claude, Codex and Antigravity on every client video: front-end VSL, upsell, ad or vertical.
+
+Dan, after the Joint Vigor Upsell 1 follow-up page: "a fairly successful round where we didn't get any major negative feedback from the client, and we got clear directions on what should be changed. A lot of the rounds where we didn't do review pages like this, the feedback was ambiguous, and then he wasn't happy with how we implemented it later."
+
+- **Show the changes as clips first.**
+  - Use a micro-approval page whenever a client's notes call for new footage, new graphics, or any change with more than one reading.
+  - Always use one after a client is unhappy with a full edit.
+  - Each change is a short clip in context: real narration, real speed, the surrounding shots.
+  - Quote the client's note and add one plain line on what changed. The recommended option is pre-picked.
+  - Hold the full render until the client has picked. Method: `.claude/skills/client-vsl/reference/RECOVERY-ROUND.md`.
+- **Make requested changes obvious.**
+  - A client who asks for bigger, louder or slower must see it at a glance: at least 1.5 times the size, about 3 dB or more.
+  - Measure it against the version they watched, and apply it everywhere that element appears. A 14% bump came back twice as "Looks the same to me."
+- **Pin down the exact shot.** When a note names footage loosely ("the warehouse b-roll"), identify every shot in that window. Then replace all of them, or ask which one with stills. Never keep the likely culprit in the recommended option.

@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-**Current setup routing, November 29, 2026:** Claude and Codex write video setup handoffs for Gemini in the official Antigravity app. Dan starts the session. See [[video-setup-handoffs-antigravity]]. Older setup-owner instructions below are historical.
+**Current setup routing, December 10, 2026:** Every AI hands finalized videos to Codex. Dan starts the session. See [[setup-owner-codex]]. Older routing below is historical.
 
 
 **Current mix (Dan, 2026-10-25, replaces the mix below):** two distinct AI images of Dan acting out the topic, one real photo from EITHER the pool OR studio shoot, two concepts at Codex's discretion guided by his approved-cover history. Thumbnail and cover sets add three unlabeled Google options (2026-10-30, [[blind-google-vs-codex-images]]). Rule text: `AGENTS.md`, "Thumbnail and cover mix". Everything below stays true except the slot mix.

@@ -13,6 +13,10 @@ Read the latest client message, relevant prior replies, project status and revis
 
 For a client VSL, also follow the project's client ledger instructions. Record incoming requests and outgoing promises there. Keep private correspondence, addresses, job IDs and links in the private client job folder, never in a public skill or memory.
 
+## Route incoming client notes
+
+For active client video edits, classify each new message before drafting a reply. Route actual edit instructions to the current production owner via the [live feedback workflow](../client-vsl/reference/CLIENT-LEDGER.md#live-feedback-during-an-active-edit). An access request or a status question does not change the edit; handle it here without interrupting the render. If a message does both, separate the notes and route each once. The feedback check does not authorize a reply or a Drive permission change.
+
 ## Dan's voice and delivery framing
 
 - Use “Hi <first name>,” and sign “Dan”. Answer a personal greeting naturally without inventing facts about Dan's day or holiday.
@@ -20,12 +24,29 @@ For a client VSL, also follow the project's client ledger instructions. Record i
 - Lead with what has been done and the useful link. For a substantially completed revision, explain the scope covered before the small remaining list. Do not make a nearly finished draft sound like a failed delivery. Remain explicit about outstanding work; never imply all feedback is finished when it is not.
 - Substantiate progress with useful specifics, such as the feedback documents covered, a revision table and timestamps. Include a revision count or page total only when supported for that job; never reuse another client's number or inflate a page count into a completed-change count.
 - When sending a draft with known corrections, name those corrections and explain the business reason for sharing now: the client can review the completed work and send any further notes while the remaining fixes proceed. Do not silently postpone a promised finished delivery or skip its release requirements.
+- Keep client recording requests rare. For a video edit, request new footage or voiceover only after production has
+  identified a defect that makes the video unusable or severely threatens conversion, exhausted workable edits with
+  existing material, and Dan has approved the ask. Minor wording, rounding and polish stay with the editor. For delivery notes and “anything left?” replies, use the current editorial decisions. An accepted line stays closed even when an older review mentioned it. A request
+  for an already-recorded file agreed in intake can follow the normal approval path.
 - Say what happens next. “I'm working on those final fixes now” is appropriate only when work is actually underway. Ask for additional feedback as soon as the client is able when that helps the current round; do not invent urgency or a deadline.
 - Use a committed delivery date when Dan has authorized it and the schedule supports it. Otherwise show Dan a proposed date separately if one is needed. Do not force a new delivery promise into a simple access reply or invent a date because a template expects one.
 - When asked for a choice, recommend an option with a concrete business reason, then offer to follow the client's preference. Ask only for information this round needs; do not repeat an earlier unanswered ask unnecessarily.
 - Edit grammar and repetition while preserving Dan's meaning and emphasis. His sent messages are evidence of his voice, not instructions to reproduce accidental typos.
 
+## Sound like Dan typed it, not like a report (Dan, 2026-12-11)
+
+Dan rejected a short reply to a client's numbered notes as reading "a little weird" and AI-written, then approved the rewrite as "significantly more human." What changed:
+
+- **No number-led fragments.** Don't open a paragraph with the client's item number ("8 and 11. You're right." / "9. Agreed, ..."). For a handful of notes, write one short paragraph per topic and name the thing in plain words: "On the bottles for the CTA and the end card, ..." / "On the warehouse shot, ...". A numbered list is fine only when the message really is a list of many parallel items, such as what's on a review page. Then every item uses the same format. Never mix prose with one stray numbered or indented line.
+- **Vary the acknowledgement, and make it specific.** Don't repeat one formula per note ("You're right." "Agreed." "Good catch."). Own a miss plainly in your own words ("I only bumped them up a little last time, so it's hard to see the difference"). Show you understood a point by restating it ("It does look more like a factory than a fulfillment center").
+- **Write the way Dan talks.** Use contractions and everyday verbs: "bumped them up," "a lot bigger," "really stand out," "As for the full VSL." Plain, warm and short. Don't use stiff summary lines like "I've got them all, and X is next."
+- **Read it aloud before handing it to Dan.** If it sounds like a status report or a checklist, rewrite it as a person typing to a client they know.
+
+The approved version, in outline: thanks plus what's starting now, one paragraph per note led by its topic, the committed delivery day, a separate short paragraph for any other open delivery, then "Dan".
+
 A useful delivery flow is greeting, verified access fix if relevant, completed scope, revision-table link, remaining corrections and why this draft is being shared now, files link, current next action and feedback request, sign-off. Adapt to the message; this is not a mandatory template for every reply.
+
+For a video review or revision delivery, put a direct, client-accessible link to the exact current cut near the top of the message. Include the revision table as a separate link. Verify the video version, recipient access and logged-out playback or download before handing Dan the draft. A request to add or replace a supporting document keeps the video link in the message.
 
 ## ALWAYS verify Drive access before handover and send
 
