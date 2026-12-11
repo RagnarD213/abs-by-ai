@@ -75,6 +75,35 @@ def signins(now):
     save(path,result)
     return result
 
+def cpu_tree():
+    """Compare actual processing with a held slot, including child processes."""
+    children={}; seconds={}
+    listing=subprocess.check_output(['/bin/ps','-A','-o','pid=,ppid=,time='],timeout=8,text=True)
+    for line in listing.splitlines():
+        try:
+            pid,parent,clock=line.split()
+            parts=clock.replace('-',':').split(':')
+            value=sum(float(x)*factor for x,factor in zip(reversed(parts),(1,60,3600,86400)))
+            children.setdefault(int(parent),[]).append(int(pid))
+            seconds[int(pid)]=value
+        except ValueError:continue
+    def total(pid):
+        todo=[pid];seen=set()
+        while todo:
+            item=todo.pop()
+            if item in seen:continue
+            seen.add(item)
+            todo.extend(children.get(item,()))
+        return round(sum(seconds.get(i,0) for i in seen),2)
+    return total
+
+def track_renders(observed,previous,now):
+    for job,x in observed.items():
+        signature=x.get('work')
+        if not signature:continue
+        prev=previous.get(job,{})
+        x['progress_at']=prev.get('progress_at',now) if signature==prev.get('work') else now
+
 def capture(now):
     import importlib
     sys.path.insert(0,str(REPO/'.claude/skills/_shared/editcap'))
@@ -91,6 +120,8 @@ def capture(now):
                 ec._save(registry)
     if reboot:registry=read(ROOT/'owners.json',{'edits':{}})
     observed={}
+    cpu=cpu_tree()
+    previous=read(ROOT/'snapshot.json',{})
     def slot(j):
         return observed.setdefault(ec.job_code(j) or ec.job_priority.job_id(j),dict(running=0,queued=0,oldest=now,finished=0))
     for p in (RQ/'slots').glob('*.json'):
@@ -99,6 +130,7 @@ def capture(now):
         x=slot(s['group'])
         if locked(p.with_suffix('.lock')):
             x['running']+=1
+            x.setdefault('work',{})[p.stem]=[s.get('start'),s.get('pid'),cpu(s.get('pid'))]
         else:x['finished']=max(x['finished'],s.get('ended') or 0)
     for p in (RQ/'queue').glob('*.json'):
         if p.name.startswith('.') or not locked(p):continue
@@ -112,6 +144,7 @@ def capture(now):
         if s.get('end') and s.get('job'):
             x=slot(s['job'])
             if s['end']>x.get('exit_time',0):x.update(exit_time=s['end'],code=s.get('exit'))
+    track_renders(observed,previous.get('render',{}),now)
     edits={}
     for job,e in registry['edits'].items():
         if e['state'] not in ACTIVE+REVIEW:continue
@@ -119,7 +152,7 @@ def capture(now):
         request=e.get('request_at') or (e.get('waiting_since') if e['state'] in ('waiting','promoted') else None) or e.get('active_since') or e['since']
         edits[job]=dict(host=HOST,job=job,request=request,state=e['state'],title=e.get('title',''),
                         thread=identity(e.get('wake')) if e.get('ai')=='codex' else '',ai=e.get('ai',''),
-                        since=e['since'],last=e.get('last_seen',0),link=e.get('link') or '',
+                        since=e['since'],started=e.get('active_since',0),last=e.get('last_seen',0),link=e.get('link') or '',
                         review=e.get('review_event',e['since']),reboot=reboot,**observed.get(job,{}))
     gate=read(BATCH/'start-block.json',{})
     canary=read(BATCH/'canary-latest.json',{})
@@ -146,29 +179,57 @@ def verified(checks,thread,job,now):
             return True
     return False
 
-def posted(thread,link,since):
+def recent_lines(f,since):
+    # Find the first relevant portion of a timestamp-ordered transcript. Image-heavy
+    # tool results alone can be larger than 16 MB. Never drop a final post by size.
+    lo,hi=0,os.fstat(f.fileno()).st_size
+    while hi-lo>1048576:
+        mid=(lo+hi)//2
+        f.seek(mid)
+        f.readline()
+        offset=f.tell()
+        prefix=f.read(100)
+        match=re.match(rb'\s*\{\s*"timestamp"\s*:\s*"([^"]+)"',prefix)
+        if not match or offset>=hi:
+            hi=mid
+            continue
+        try:stamp=datetime.datetime.fromisoformat(match[1].decode().replace('Z','+00:00')).timestamp()
+        except ValueError:break
+        if stamp<since:lo=offset
+        else:hi=mid
+    f.seek(lo)
+    yield from f
+
+def posted(thread,link,since,metrics=None):
     """Only an actual assistant post after readiness counts. No transcript content is copied."""
     if not link or not thread:return 0
     with contextlib.closing(sqlite3.connect((HOME/'.codex/state_5.sqlite').as_uri()+'?mode=ro',uri=True,timeout=3)) as db:
         row=db.execute('select rollout_path from threads where id=?',(thread,)).fetchone()
     if not row or not Path(row[0]).is_file():return 0
     with open(row[0],'rb') as f:
-        f.seek(max(0,os.fstat(f.fileno()).st_size-16000000))
-        for line in f:
-            if link.encode() not in line:continue
+        prompts=0;last_prompt=0
+        for line in recent_lines(f,since):
+            if link.encode() not in line and b'user' not in line:continue
             try:
                 event=json.loads(line)
                 p=event['payload']
                 stamp=datetime.datetime.fromisoformat(event['timestamp'].replace('Z','+00:00')).timestamp()
             except (ValueError,KeyError):continue
             if stamp<since:continue
+            if p.get('type')=='user_message' or p.get('role')=='user':
+                msg=(p.get('message') or ' '.join(c.get('text','') for c in p.get('content',[]))).strip()
+                if stamp-last_prompt>1 and len(msg)<600 and not msg.startswith(('<','#')) and re.search(r'(?i)\b(?:link|where is|where.s|ready|review|still waiting|finished|stalled|update|done yet)\b',msg):
+                    prompts+=1;last_prompt=stamp
+                continue
             if event['type']=='event_msg' and p.get('type')=='task_complete':
                 text=p.get('last_agent_message') or ''
             elif event['type']=='response_item' and p.get('role')=='assistant' and p.get('phase')=='final_answer':
                 text=' '.join(c.get('text','') for c in p.get('content',[]))
             else:continue
-            if link in text and not any(k in text.lower() for k in ('not ready','isn’t ready',"isn't ready",'broken link','previous round','still pending')):
+            if re.search(re.escape(link)+r'(?=$|[\s)>\]"]|[.,!](?:\s|$))',text) and not any(k in text.lower() for k in ('not ready','isn’t ready',"isn't ready",'broken link','previous round','still pending')):
+                if metrics is not None:metrics['possible_reminders']=prompts
                 return stamp
+        if metrics is not None:metrics['possible_reminders']=prompts
     return 0
 
 def combine(local,remote,batches,catalog,config,now):
@@ -239,6 +300,7 @@ def classify(e,now,active,checked):
         if e.get('posted'):return 'posted'
         if now-e['review']<60:return 'posting'
         return 'check-delivery' if state!='blocked' else 'report-blocker'
+    if e.get('running') and now-e.get('progress_at',now)>=1200:return 'inspect-render'
     if state=='claimed':
         return 'check-worker' if now-e['last']>600 else 'worker'
     if state=='queued':return 'batch-wait'
@@ -247,7 +309,7 @@ def classify(e,now,active,checked):
     if state=='waiting':
         return 'waiting' if active or checked else 'restore-check'
     if state=='promoted':
-        return 'verify-start' if now-e['since']>=300 else 'starting'
+        return 'verify-start' if now-e['since']>=180 else 'starting'
     if state=='stalled':return 'verify-start'
     if state=='active':
         done=max(e.get('finished',0),e.get('exit_time',0))
@@ -256,18 +318,26 @@ def classify(e,now,active,checked):
         if now-max(e['since'],e['last'],done)>1200:return 'check-progress'
     return 'editing'
 
-ACTIONS={'restore-check','verify-start','check-progress','verify-owner','check-result','check-delivery','report-blocker','check-worker'}
+ACTIONS={'inspect-render','restore-check','verify-start','check-progress','verify-owner','check-result','check-delivery','report-blocker','check-worker'}
 
 def assess(e,now,active,checked,records,system):
     key=e['key']
     row=records.setdefault(key,dict(job=e['job'],thread=e['thread'],request=e['request'],first_seen=now,events={}))
     row.update(last_seen=now,host=e['host'],batch=e.get('batch'),title=e.get('title'))
+    if e.get('visible'):row['visible']=e['visible']
+    if e['state']=='promoted' or (e['state']=='active' and e.get('started',0)>e['since']>=e['request']):
+        row['promoted']=e['since']
+    if e['state']=='active' and e.get('started',0)>=e['request']:
+        row['started']=e['started']
+    if row.get('promoted') and e['state'] in ('promoted','active','stalled'):
+        delay=round((row.get('started') or now)-row['promoted'])
+        row['start_delay_seconds']=max(0,delay)
     if e['state'] in REVIEW:
         stamp=e['review']
         if row.get('review')!=stamp or row.get('link')!=e['link']:
             row.update(review=stamp,link=e['link'],posted=0)
             row.pop('delay_seconds',None)
-        if not row.get('posted'):row['posted']=posted(e['thread'],e['link'],stamp)
+        if not row.get('posted'):row['posted']=posted(e['thread'],e['link'],stamp,row)
         e['posted']=row.get('posted')
         if e['posted']:row['delay_seconds']=round(e['posted']-stamp)
     decision=classify(e,now,active,checked)
@@ -279,13 +349,20 @@ def assess(e,now,active,checked,records,system):
                    'requesting chat active' if active else
                    'queue worker confirmed' if decision=='worker' else
                    'two-Mac follow-up verified' if system else 'restart unverified')
+    if e['state'] in ('waiting','queued','promoted') or e.get('queued'):
+        row['wait_through']=now
     row['max_wait']=max(row.get('max_wait',0),e['edit_wait_minutes'])
     row['max_render_wait']=max(row.get('max_render_wait',0),e['render_wait_minutes'])
     if e['state']=='stalled':row['expired']=True
+    if decision=='inspect-render':
+        row['max_quiet']=max(row.get('max_quiet',0),round((now-e['progress_at'])/60,1))
     if decision=='check-progress':
         row['max_quiet']=max(row.get('max_quiet',0),round((now-max(e['last'],e['since'],e.get('finished',0)))/60,1))
     if decision not in ACTIONS:return None
     episode=str(e.get('review') if decision=='check-delivery' else e['since'])
+    if decision=='inspect-render':episode=str(e['progress_at'])
+    if decision=='check-result':episode=str(max(e.get('finished',0),e.get('exit_time',0)))
+    if decision=='check-progress':episode=str(e.get('last',0))
     action=decision+'-'+episode
     entry=row['events'].setdefault(action,dict(first=now))
     if entry.get('resolved'):return None
@@ -293,9 +370,10 @@ def assess(e,now,active,checked,records,system):
         if now-entry['sent']<600:return None
         return 'escalate'
     if entry.get('claim_until',0)>now:return None
+    if entry.get('token'):return 'escalate'  # crash after claim, unknown delivery
     e['action']=action
     if active and now-entry['first']<300:return None
-    return 'inspect' if active or decision in ('verify-owner','check-worker') else 'follow-up'
+    return 'inspect' if active or decision in ('verify-owner','check-worker','inspect-render') else 'follow-up'
 
 def health(hosts,now):
     alerts=[]
@@ -324,18 +402,22 @@ def trial(records,start,now):
     rounds=sorted([r for r in records.values() if r['request']>=start],key=lambda r:r['request'])
     # Do not select only fast successes. Keep misses and incomplete work in the first ten.
     sample=rounds[:10]
-    crosses=lambda r: datetime.date.fromtimestamp(r['request'])<datetime.date.fromtimestamp(r.get('posted') or r['last_seen'])
+    crosses=lambda r: datetime.date.fromtimestamp(r['request'])<datetime.date.fromtimestamp(r.get('wait_through') or r['request'])
     overnight=next((r for r in rounds if crosses(r)),None)
     def summarize(r):
         delay=r.get('delay_seconds')
         return dict(job=r['job'],host=r['host'],request=r['request'],state=r['state'],
+                    round=r.get('visible'),attempt=r.get('batch'),start_delay_seconds=r.get('start_delay_seconds'),
+                    possible_reminders=r.get('possible_reminders',0),misses=r.get('misses',[]),
                     delivery_seconds=delay,over_target=delay>600 if delay is not None else None,
                     max_wait_minutes=r.get('max_wait',0),max_render_wait_minutes=r.get('max_render_wait',0),
                     max_unexplained_minutes=r.get('max_quiet',0),followups=sum(1 for v in r['events'].values() if v.get('sent')),
                     expired=r.get('expired',False))
+    complete=bool(len(sample)==10 and overnight and all(r.get('posted') for r in sample+[overnight]))
     return dict(at=now,since=start,rounds=[summarize(r) for r in sample],
                 overnight=summarize(overnight) if overnight else None,
-                completed=bool(len(sample)==10 and overnight and all(r.get('posted') for r in sample+[overnight])))
+                completed=complete,within_targets=bool(complete and not any(r.get('misses') or r.get('expired')
+                    or r.get('delay_seconds',0)>600 or r.get('start_delay_seconds',0)>600 for r in sample+[overnight])))
 
 def scan(config,now,live):
     local=capture(now)
@@ -355,6 +437,12 @@ def scan(config,now,live):
         catalog={r['id']:r for r in path_data(REPO/'Handoffs/video-editing/jobs.json')['jobs']}
         jobs,problems=combine(local,remote,snap['batches'],catalog,config,now)
         alerts+=problems
+        for notice in problems:
+            if 'has two owners' in notice:
+                for r in records.values():
+                    if r['job']==notice.split()[0] and now-r['last_seen']<360:
+                        misses=r.setdefault('misses',[])
+                        if 'ownership conflict' not in misses:misses.append('ownership conflict')
         active,checks=chats()
         system=verified(checks,config['thread'],'',now)
         if live and not system:alerts.append('Codex recovery check missing or overdue')
@@ -363,9 +451,19 @@ def scan(config,now,live):
             busy=now-active.get(tid,0)<180
             checked=verified(checks,tid,j,now)
             result=assess(e,now,busy,checked,records,system)
+            record=records[e['key']]
+            misses=record.setdefault('misses',[])
+            for missed,reason in (
+                (record.get('expired'),'slot expired'),
+                (record.get('start_delay_seconds',0)>600,'over ten minutes to start'),
+                (e['state'] in REVIEW and (e.get('posted') or now)-e['review']>600,'review post over ten minutes'),
+                (e['decision'] in ('inspect-render','check-progress'),'no observed progress for twenty minutes')):
+                if missed and reason not in misses:
+                    misses.append(reason)
+                    alerts.append(j+' '+reason)
             proof['jobs'][j]={k:e[k] for k in ('thread','coverage','request')}
             if result=='escalate':
-                alerts.append(j+' still needs attention after one follow-up')
+                alerts.append(j+' needs verification after a missed or uncertain follow-up')
             elif result:
                 if not snap['control'].get('enabled') and e['state'] not in REVIEW:
                     alerts.append(j+' cannot resume while starts are off')
@@ -380,7 +478,7 @@ def scan(config,now,live):
         save(ROOT/'records.json',records)
         metrics=trial(records,config['since'],now)
         save(ROOT/'trial.json',metrics)
-        if metrics['completed']:alerts.append('First ten Codex edit rounds checked. See the trial report.')
+        if metrics['completed']:alerts.append('Ten rounds plus overnight checked. See the trial report.')
     board=dict(at=now,jobs=jobs,actions=actions,alerts=alerts)
     save(ROOT/('board.json' if live else 'preview.json'),board)
     if live:

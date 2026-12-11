@@ -68,7 +68,7 @@ class Continuity(unittest.TestCase):
             self.assertFalse(result['actions'])
             self.assertIn('Recovery paused',result['alerts'][0])
     def test_trial_keeps_slow_rounds(self):
-        results={i:dict(row(),request=i+100,last_seen=90000,posted=i+90000,delay_seconds=620,events={}) for i in range(12)}
+        results={i:dict(row(),request=i+100,wait_through=90000,last_seen=90000,posted=i+90000,delay_seconds=620,events={}) for i in range(12)}
         results[2].pop("posted")
         audit=w.trial(results,10,100000)
         self.assertFalse(audit['completed'])
@@ -76,6 +76,44 @@ class Continuity(unittest.TestCase):
         self.assertTrue(audit['rounds'][0]['over_target'])
         results[2]['posted']=90200
         self.assertTrue(w.trial(results,10,100000)['completed'])
+        self.assertFalse(w.trial(results,10,100000)['within_targets'])
+        for r in results.values():r.pop('wait_through')
+        self.assertFalse(w.trial(results,10,100000)['completed'])
+    def test_still_render(self):
+        sample={'RO-42':dict(work={'slot':[1,2,300]})}
+        w.track_renders(sample,{},100)
+        w.track_renders(sample,sample,1301)
+        e=row('claimed',running=1,progress_at=sample['RO-42']['progress_at'])
+        self.assertEqual(w.assess(e,1301,False,False,{},True),'inspect')
+        changed={'RO-42':dict(work={'slot':[1,2,301]})}
+        w.track_renders(changed,sample,1302)
+        self.assertEqual(changed['RO-42']['progress_at'],1302)
+    def test_abandoned_claim(self):
+        records={};e=row('promoted')
+        self.assertEqual(w.assess(e,700,False,False,records,True),'follow-up')
+        records['test']['events'][e['action']].update(token='unknown',claim_until=900)
+        self.assertEqual(w.assess(e,901,False,False,records,True),'escalate')
+    def test_large_transcript(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory() as folder,patch.object(w,'HOME',Path(folder)):
+            root=Path(folder)/'.codex'
+            root.mkdir()
+            with sqlite3.connect(root/'state_5.sqlite') as db:
+                db.execute('create table threads(id text,rollout_path text)')
+                db.execute('insert into threads values(?,?)',(tid,str(root/'log')))
+            db.close()
+            with (root/'log').open('w') as f:
+                def append(second,**payload):
+                    print(json.dumps(dict(timestamp='1970-01-01T00:00:%02dZ'%second,type='event_msg',payload=payload)),file=f)
+                for i in range(25):append(i,type='tool',value='a'*85000)
+                append(25,type='task_complete',last_agent_message='http://localhost/old')
+                append(26,type='user_message',message='Where is my review link?')
+                append(27,type='task_complete',last_agent_message='[Watch](http://localhost/)')
+                append(28,type='tool',value='x'*16500000)
+            metrics={}
+            self.assertEqual(w.posted(tid,'http://localhost/',20,metrics),27)
+            self.assertEqual(metrics['possible_reminders'],1)
+            self.assertFalse(w.posted(tid,'http://localhost/',28))
     def test_low_disk_and_gate(self):
         host=dict(host='m6',free=10,external=100,failed=['claude reviewer'],gate_at=100)
         self.assertEqual(len(w.health([host],105)),2)
