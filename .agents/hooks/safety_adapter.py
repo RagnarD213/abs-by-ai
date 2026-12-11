@@ -112,11 +112,12 @@ def handle_blotato_ad_guard(tc: dict) -> int:
 
 def handle_board_check(tc: dict) -> int:
     path = (tc.get("args") or {}).get("Path", "")
-    if path.endswith("AI_COORDINATION.md"):
+    if path.endswith(("AI_COORDINATION.md", "Docs/RELEASE_LEDGER.md")):
         script = ROOT / "scripts/board-check.sh"
+        target = "Docs/RELEASE_LEDGER.md" if path.endswith("RELEASE_LEDGER.md") else "AI_COORDINATION.md"
         if script.is_file():
             proc = subprocess.run(
-                [str(script)],
+                [str(script), str(ROOT / target)],
                 text=True,
                 capture_output=True,
                 cwd=str(ROOT),

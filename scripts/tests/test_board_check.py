@@ -19,7 +19,7 @@ class BoardCheckTest(unittest.TestCase):
         for name in ('board-check.sh', 'board-check.py'):
             shutil.copy2(ROOT / 'scripts' / name, self.root / 'scripts' / name)
         self.board = self.root / 'AI_COORDINATION.md'
-        self.command = json.loads((ROOT / '.claude/settings.json').read_text())['hooks']['PostToolUse'][-1]['hooks'][0]['command']
+        self.command = json.loads((ROOT / '.claude/settings.json').read_text())['hooks']['PostToolUse'][0]['hooks'][0]['command']
 
     def run_check(self, text):
         self.board.write_text(text)
@@ -27,6 +27,8 @@ class BoardCheckTest(unittest.TestCase):
 
     def hook(self, tool, path):
         payload = {'tool_name': tool, 'cwd': str(self.root), 'tool_input': {'file_path': str(path)}}
+        if tool == 'Bash':
+            payload['tool_input'] = {'command': 'echo example >> AI_COORDINATION.md'}
         return subprocess.run(self.command, shell=True, input=json.dumps(payload), capture_output=True, text=True,
                               env={**os.environ, 'CLAUDE_PROJECT_DIR': str(self.root)}, cwd='/tmp')
 
@@ -34,9 +36,17 @@ class BoardCheckTest(unittest.TestCase):
         entry = '**Task** 2026-09-15 ' + 'word ' * 78
         self.assertEqual(self.run_check(entry).returncode, 0)  # exactly 80
         self.assertIn('81 words', self.run_check(entry + 'extra').stderr)
-        text = '# Header\n' + 'word ' * 2498
-        self.assertEqual(self.run_check(text).returncode, 0)  # exactly 2,500
-        self.assertIn('BOARD: 2501', self.run_check(text + 'extra').stderr)
+        text = '# Header\n' + 'word ' * 1198
+        self.assertEqual(self.run_check(text).returncode, 0)  # exactly 1,200
+        self.assertIn('BOARD: 1201', self.run_check(text + 'extra').stderr)
+
+    def test_release_entries(self):
+        release = self.root / 'Docs/RELEASE_LEDGER.md'
+        release.parent.mkdir()
+        release.write_text('# Releases\n' + 'word ' * 1300 + '\n**Queued** 2026-12-11')
+        self.assertEqual(self.hook('Edit', release).returncode, 0)
+        release.write_text('**Undated release**')
+        self.assertEqual(self.hook('Edit', release).returncode, 2)
 
     def test_entries_and_dates(self):
         text = '# Active\n**Missing** needs a date.\n\n- **Oversized** 2026-09-15 ' + 'word ' * 81
@@ -50,16 +60,16 @@ class BoardCheckTest(unittest.TestCase):
         self.assertEqual(self.run_check('**Task** 2026-09-15\n  **Inline emphasis** is a continuation.').returncode, 0)
 
     def test_over_budget_edit_through_configured_hook(self):
-        original = (ROOT / 'AI_COORDINATION.md').read_text()
+        original = '# ACTIVE\n**A dated test entry** 2026-12-11'
         self.board.write_text(original)
         self.assertEqual(self.hook('Edit', self.board).returncode, 0)
         # Test edit of an isolated board copy; never overwrite another session's live board.
-        self.board.write_text(original + '\n# Temporary budget test\n' + 'overflow ' * 2501)
+        self.board.write_text(original + '\n# Temporary budget test\n' + 'overflow ' * 1201)
         for tool in ('Edit', 'Write', 'MultiEdit', 'Bash'):
             result = self.hook(tool, self.board)
             self.assertEqual(result.returncode, 2, result.stderr)
             self.assertIn('BOARD:', result.stderr)
-            self.assertIn('limit 2,500', result.stderr)
+            self.assertIn('limit 1,200', result.stderr)
         self.assertEqual(self.hook('Edit', self.root / 'other.md').returncode, 0)
         self.board.write_text(original)
         self.assertEqual(self.hook('Edit', 'AI_COORDINATION.md').returncode, 0)

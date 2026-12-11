@@ -1,49 +1,62 @@
 # Startup section accounting, 2026-12-11
 
-The frozen files in [2026-12-11](2026-12-11/) are evidence only. IDs use the source letter and a zero-based heading number. A, C, G and B identify the project instructions for Codex, Claude, Gemini and the board. M, U and X identify local memory, global Claude and global Codex. Only the owner machine keeps private text, headings and manifests. Each retained range uses zero-based line offsets with an exclusive end and expected occurrences by file.
+The frozen files in [2026-12-11](2026-12-11/) are evidence only. IDs use the source letter and a zero-based heading number. A, C, G and B identify the project instructions for Codex, Claude, Gemini and the board. M, U and X identify local memory, global Claude and global Codex. Only the owner machine keeps private text, headings and manifests. Each retained range uses zero-based line offsets with an exclusive end and expected occurrences by file. Optional final offsets select the exact characters retained from a line. Where two existing files both need the same rule during Stage 1, the two IDs identify each other and the verifier checks every named copy.
 
 Restore an archived rule only when Dan reactivates it. Copy the complete section from its frozen file using the original heading and byte offsets in sections.json, replace the corresponding pause line if needed, and review any newer instructions. Revert the stage commits for a full rollback. Never import this archive at startup.
 
 - A003 duplicate of X000 (pre-existing startup overlap)
 - A004 duplicate of X001 (pre-existing startup overlap)
-- A011 duplicate of C004 (pre-existing startup overlap)
-- A013 duplicate of C005 (pre-existing startup overlap)
-- A014 duplicate of C006 (pre-existing startup overlap)
+- A011 duplicate of G003 (pre-existing startup overlap)
+- A014 duplicate of G004 (pre-existing startup overlap)
 - A017 duplicate of G006 (pre-existing startup overlap)
-- A020 duplicate of C009 (pre-existing startup overlap)
-- A021 duplicate of C010 (pre-existing startup overlap)
-- A023 duplicate of C011 (pre-existing startup overlap)
-- A026 duplicate of C014 (pre-existing startup overlap)
-- A027 duplicate of C015 (pre-existing startup overlap)
-- A034 duplicate of C022 (pre-existing startup overlap)
-- A035 duplicate of C023 (pre-existing startup overlap)
-- A036 duplicate of C025 (pre-existing startup overlap)
-- A039 duplicate of C026 (pre-existing startup overlap)
-- A045 duplicate of C028 (pre-existing startup overlap)
-- A046 duplicate of C030 (pre-existing startup overlap)
-- A094 duplicate of C027 (pre-existing startup overlap)
-- A105 duplicate of C041 (pre-existing startup overlap)
-- A106 duplicate of C042 (pre-existing startup overlap)
-- A107 duplicate of C043 (pre-existing startup overlap)
-- C004 duplicate of A011 (pre-existing startup overlap)
-- C005 duplicate of A013 (pre-existing startup overlap)
-- C006 duplicate of A014 (pre-existing startup overlap)
-- C009 duplicate of A020 (pre-existing startup overlap)
-- C010 duplicate of A021 (pre-existing startup overlap)
-- C011 duplicate of A023 (pre-existing startup overlap)
-- C014 duplicate of A026 (pre-existing startup overlap)
-- C015 duplicate of A027 (pre-existing startup overlap)
-- C018 duplicate of A031 (pre-existing startup overlap)
-- C022 duplicate of A034 (pre-existing startup overlap)
-- C023 duplicate of A035 (pre-existing startup overlap)
-- C025 duplicate of A036 (pre-existing startup overlap)
-- C026 duplicate of A039 (pre-existing startup overlap)
-- C027 duplicate of A094 (pre-existing startup overlap)
-- C028 duplicate of A045 (pre-existing startup overlap)
-- C030 duplicate of A046 (pre-existing startup overlap)
-- C041 duplicate of A105 (pre-existing startup overlap)
-- C042 duplicate of A106 (pre-existing startup overlap)
-- C043 duplicate of A107 (pre-existing startup overlap)
+- A026 duplicate of U000 (pre-existing startup overlap)
+- A056 archived, phone-first heading merged into A046. Both paragraphs remain verbatim.
+- A071 archived, 2,500-word budget replaced with 1,200. Remaining coordination text retained.
+- A079 archived, permission superseded 2026-11-29. Do not restore without new authorization.
+- A081 archived, Victory Dashboard paused 2026-10-05. Pause remains live.
+- A094 duplicate of G000 (pre-existing startup overlap)
+- B000 archived, original board layout before release routing and budget change. Check retained lines individually.
+- B001 archived, original board layout before release routing and budget change. Check retained lines individually.
+- B002 archived, original board layout before release routing and budget change. Check retained lines individually.
+- B003 archived, original board layout before release routing and budget change. Check retained lines individually.
+- B005 archived, original board layout before release routing and budget change. Check retained lines individually.
+- C000 duplicate of A000 (fuller shared rule)
+- C001 duplicate of A002 (fuller shared rule)
+- C002 duplicate of A005 (fuller shared rule)
+- C003 duplicate of A007 (fuller shared rule)
+- C004 duplicate of A011
+- C005 duplicate of A013
+- C006 duplicate of A014
+- C007 duplicate of A017 (fuller shared rule)
+- C008 duplicate of A018 (fuller shared rule)
+- C009 duplicate of A020
+- C010 duplicate of A021
+- C011 duplicate of A023
+- C012 duplicate of A024 (fuller shared rule)
+- C013 duplicate of A025 (fuller shared rule)
+- C014 duplicate of A026
+- C015 duplicate of A027
+- C016 duplicate of A029 (fuller shared rule)
+- C017 duplicate of A030 (fuller shared rule)
+- C018 duplicate of A031 (fuller shared rule)
+- C019 duplicate of A032 (fuller shared rule)
+- C020 duplicate of A033 (fuller shared rule)
+- C021 duplicate of A054 (fuller shared rule)
+- C022 duplicate of A034
+- C023 duplicate of A035
+- C024 duplicate of A038 (fuller shared rule)
+- C025 duplicate of A036
+- C026 duplicate of A039
+- C027 duplicate of A094
+- C028 duplicate of A045
+- C030 duplicate of A046
+- C034 archived, enforcement history only. Template and step limit retained.
+- C036 archived, coordination merged into A071. Existing shared-file instructions remain in Delivery and deployment.
+- C037 archived, Victory Dashboard paused 2026-10-05. See A081.
+- C040 duplicate of A104 (fuller shared rule)
+- C041 duplicate of A105
+- C042 duplicate of A106
+- C043 duplicate of A107
 - G000 duplicate of A094 (pre-existing startup overlap)
 - G003 duplicate of A011 (pre-existing startup overlap)
 - G004 duplicate of A014 (pre-existing startup overlap)
@@ -54,4 +67,3 @@ Restore an archived rule only when Dan reactivates it. Copy the complete section
 - X001 duplicate of A004 (pre-existing startup overlap)
 - X002 duplicate of A026 (pre-existing startup overlap)
 - X011 duplicate of U002 (pre-existing startup overlap)
-- B003 archived, original active heading before adding the Stage 1 owner. All entries retained.

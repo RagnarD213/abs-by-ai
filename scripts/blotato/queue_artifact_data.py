@@ -36,8 +36,9 @@ waiting = [{"batch": "Studio posts", "platform": o["platform"], "post": o["post"
             "planned": o["scheduledTime"], "slides": len(o["media"]),
             "kind": "Carousel" if len(o["media"]) > 1 else "Photo"}
            for o in plan if f"{o['account']}|{o['post']}" not in state]
-PIPELINE = [  # hand-kept from AI_COORDINATION.md; edit here, rerun
-    {"name": "RO-11 long-form", "state": "Round 1 with Dan", "note": "Waiting on Dan's review before any edit finishes."},
+PIPELINE = [  # Live work from AI_COORDINATION.md. Check Docs/RELEASE_LEDGER.md for release-only items.
+    {"name": "Release-only setups", "state": "See release ledger",
+     "note": f"{sum(line.startswith('**') for line in open(os.path.join(ROOT, 'Docs', 'RELEASE_LEDGER.md')))} setup records. Verify against live schedules."},
     {"name": "RO-13 long-form", "state": "Round 1 with Dan", "note": "Waiting on Dan's review before any edit finishes."},
     {"name": "SL-03 shorts", "state": "Building", "note": "Round 2 render in progress."},
     {"name": "SL-06 to SL-09 shorts", "state": "Ready to cut", "note": "Shorts from RO-12, RO-16, RO-10 and the Oura review. Not cut yet."},

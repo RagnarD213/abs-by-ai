@@ -246,6 +246,9 @@ def main() -> int:
         missing += 0 if ok else 1
         print(f"  {'OK  ' if ok else 'FAIL'} {platform:9} {when}  {hit[0]['id'] if hit else '—'}")
     print(f"\nverified: queue {len(after)} of {QUEUE_CAP}, {missing} problem(s)")
+    if not missing:
+        from release_ledger import note_queue
+        note_queue(v)
     return 1 if missing else 0
 
 

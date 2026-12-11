@@ -49,7 +49,7 @@ stop to ask. The one thing Claude never does here: enable a paused campaign (`AD
   finalization of a file. If the exact finalized reference cannot be identified, say that the HD export is unverified
   rather than judging it against an earlier draft. Drive `get_file_metadata` on the delivery link: `video/mp4`, hundreds
   of MB, 1080p-class. A 30 MB file is normally a review proxy, not the high-quality upload master.
-- **Nobody else owns it.** Grep `AI_COORDINATION.md` for the ad. Another session building the ad's VERTICAL
+- **Nobody else owns it.** Grep `AI_COORDINATION.md` and `Docs/RELEASE_LEDGER.md` for the ad. Another session building the ad's VERTICAL
   (e.g. `/Volumes/Extreme/_edit_work/ad3-vert/`) is not a conflict — uploads and the campaign are separate.
 - **What version is this?** A first 16:9 for an ad → the full run. A new version of an ad already in the campaign
   (a vertical, a re-cut) → steps 1, 3–5, then step 6 with one more `videos` entry (the builder reuses the groups).
@@ -216,7 +216,7 @@ remove.
 
 - `Docs/AD_VIDEO_IDS.md`: a row per video (ad, version, aspect, length, link, approved, thumbnail).
 - `Docs/DGEN_CONVERSION_CAMPAIGN.md`: a dated section — ad group ids, ad ids, asset, audience, copy.
-- `state.json` filed row (step 1). Coordination board: update your own entry only.
+- `state.json` filed row (step 1). Update your own entry only. Keep live ad work and blockers on `AI_COORDINATION.md`. Consult `Docs/RELEASE_LEDGER.md` for scheduled releases. Never add an ad to the organic queue.
 - Commit the scripts/configs/docs (videos and thumbnails are git-ignored), push to `main`.
 - Dashboard: the row *"Add the new finished ads to the Google Ads campaigns…"* lists several ads — check it off only
   when every ad it names is in; otherwise say which part remains.

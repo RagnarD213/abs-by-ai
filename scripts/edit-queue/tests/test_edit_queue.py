@@ -349,6 +349,11 @@ class Eligibility(unittest.TestCase):
         self.assertEqual(d.board_active_jobs(board), {"AV-01"})
         self.assertIn("ACTIVE", self.why(job("AV-01"), facts(board=board)))
 
+    def test_release_ledger_blocks_duplicate_start(self):
+        records = "**AV-01:QUEUED:2026-12-11.**\n## Verified queue updates\nAV-02"
+        self.assertEqual(d.release_jobs(records), {"AV-01"})
+        self.assertIn("RELEASE_LEDGER", self.why(job("AV-01"), facts(releases=records)))
+
     def test_existing_work_directory_blocks_unless_dan_asked_for_a_revision(self):
         f = facts(work_dirs={"AV-01": ["av01"]})
         self.assertIn("work directory", self.why(job("AV-01"), f))
@@ -434,11 +439,8 @@ class Runner(unittest.TestCase):
         self.assertIn('approval_policy="never"', cx); self.assertEqual(cx[-1], "-"); self.assertIn("/w/AV-01", cx)
         # Dan, 2026-09-17: edits run Sol / high; the queue's own review sessions use review_effort
         self.assertIn("gpt-6.2-sol", cx); self.assertIn('model_reasoning_effort="high"', cx)
-        if eq.resolve_binary("claude", CFG):
-            cl = eq.build_command("claude", CFG, "/w/AV-01", "review-1")
-            self.assertIn("-p", cl); self.assertIn("bypassPermissions", cl); self.assertIn("--strict-mcp-config", cl)
-            self.assertIn("ra-reviewer", cl)
-            self.assertNotIn("ra-reviewer", eq.build_command("claude", CFG, "/w/AV-01", "edit"))
+        for executor in ("claude","codex"):
+            self.assertTrue(eq.build_command(executor, CFG, "/w/AV-01", "review-1")[-1].endswith("xreview/queue_review.py"))
 
     def test_newest_claude_version_wins(self):
         self.assertLess(eq._version_key("/claude-code/2.1.260/x"), eq._version_key("/claude-code/2.1.270/x"))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Daily video top-up: queue every finished video that is waiting for Blotato room (Dan, 2026-10-11).
 
-ONE routine queues all waiting videos. Never make a scheduled task for a single video.
+ONE routine queues all waiting videos. Verified schedules go to Docs/RELEASE_LEDGER.md via the queue helpers. Never make a scheduled task for a single video.
 
 The waiting list is scripts/blotato/video_waitlist.json, in release order:
     [{"config": "scripts/blotato/configs/<slug>.json", "kind": "longform" | "short",
@@ -138,6 +138,9 @@ def main() -> int:
         need = NEED - (1 if v.get("tiktok_direct") else 0)  # TikTok uploaded by hand for that film
         if have >= need:
             e["queued"] = {"found": str(today), "main": v["main"]}
+            if apply:
+                from release_ledger import note_queue
+                note_queue(v)
             print(f"  already queued  {e['job']} {e['label']}"); continue
         if have:
             problem = f"{e['job']} is partly queued ({have} of {need} posts): finish it by hand"; break

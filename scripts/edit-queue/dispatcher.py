@@ -93,6 +93,7 @@ def gather(cfg, data):
         "pid_alive": q.pid_alive,
         "master": read(q.MASTER),
         "board": read(os.path.join(eq.ROOT, "AI_COORDINATION.md")),
+        "releases": read(os.path.join(eq.ROOT, "Docs", "RELEASE_LEDGER.md")),
         "work_dirs": {j["id"]: eq.existing_work_dirs(cfg, j["id"]) for j in data["jobs"]
                       if j["state"] in cfg["unattended"]["launch_states"]},
         "missing_sources": {j["id"]: missing_sources(j, cfg) for j in data["jobs"]
@@ -144,6 +145,12 @@ def board_active_jobs(board_text):
     return set(re.findall(r"\b[A-Z]{2}-\d{2}\b", m.group(1) if m else ""))
 
 
+def release_jobs(text):
+    # Preserve the duplicate-start protection once setup entries leave ACTIVE.
+    entries = text.partition("## Verified queue updates")[0]
+    return set(re.findall(r"\b[A-Z]{2}-\d{2,}\b", entries))
+
+
 def night_start(now, rollover_hour):
     d = now.replace(hour=rollover_hour, minute=0, second=0, microsecond=0)
     return d if now >= d else d - datetime.timedelta(days=1)
@@ -170,6 +177,8 @@ def ineligible_reason(job, cfg, facts, calls, active):
         return "open 'Your calls' row in 00-MASTER.md"
     if jid in active:
         return "named in AI_COORDINATION.md ACTIVE (another session owns it)"
+    if jid in release_jobs(facts.get("releases", "")):
+        return "already set up in Docs/RELEASE_LEDGER.md"
     if job["state"] == "ready" and facts["work_dirs"].get(jid) and not job.get("queue_revision"):
         return f"work directory already exists ({facts['work_dirs'][jid][0]}): in flight or half-built, needs a look"
     why = eq.paused_reason(jid, ex, cfg)

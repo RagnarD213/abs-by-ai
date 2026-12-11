@@ -72,7 +72,7 @@ saved slot or the next free Short slot of the dated phase (`scripts/blotato/rele
 - **Instagram rejects files over about 300 MB.** For a long-form, upload a smaller copy (1.8 Mbps video, audio copied)
   and put its URL in the config as `instagram_video_url`; `longform_queue.py` uses it for the Instagram post only, and
   `video_topup.py` refuses a long-form whose Instagram file is larger.
-- The board entry says HOLD with the receipt path; the routine replaces it when the video is queued.
+- The `Docs/RELEASE_LEDGER.md` entry says HOLD with the receipt path. The routine appends verified queue updates there. Keep the shared waitlist entry.
 
 ## Step 0 — before anything
 
@@ -87,7 +87,7 @@ saved slot or the next free Short slot of the dated phase (`scripts/blotato/rele
 - Every config this skill writes carries `"content_type": "organic"` and a `"source"` path.
   `scripts/blotato/ad_guard.py` blocks the queue without them. Run `python3 scripts/blotato/ad_guard.py --scan`
   before and after the Blotato write.
-- `git status`; add an entry to `AI_COORDINATION.md` → ACTIVE TASK.
+- `git status`; read `AI_COORDINATION.md` and `Docs/RELEASE_LEDGER.md` before setup. Add an entry to `AI_COORDINATION.md` → ACTIVE TASK.
 - ffmpeg is NOT on PATH. Use `Media/video_edit/bin/ffmpeg` / `ffprobe` (absolute path from the project root).
 - Heavy ffmpeg steps queue themselves in the render queue (`_shared/renderq/`, 2026-10-20): just start them, no `ps` check, no wait loop.
 - **The Blotato copy and the TikTok cover-first copy never wait (Dan, 2026-09-30):** `nice -n 20`, `-hwaccel videotoolbox`, `-c:v h264_videotoolbox`, audio
@@ -302,8 +302,7 @@ After a new schedule initially reads back with the uploaded media URL, Blotato m
   the four Blotato schedule ids, keyword, UTM, anything unusual).
 - Commit the config, the build script and any doc changes (media stays out — `photos/`, thumbnails and videos are
   git-ignored or must not be committed; the repo is public). Push to `main`.
-- Re-read `AI_COORDINATION.md` from disk; replace the entry with a one-liner "scheduled, nothing blocked, delete once
-  it posts" (or delete it if Dan has nothing left to do). No dashboard row unless Dan asks.
+- Re-read `AI_COORDINATION.md` and `Docs/RELEASE_LEDGER.md` from disk. Move your setup entry word for word to the ledger under Setup records when only scheduled release or automatic top-up remains. Verify the move before removing your board entry. Keep approvals, blockers and active work on the board. No dashboard row unless Dan asks.
 - Tell Dan in plain words: when it goes live where, which thumbnail(s), and anything he might want to do in Studio.
 
 ## Edit queue: always update it (not optional, Dan 2026-09-29)

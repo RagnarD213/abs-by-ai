@@ -44,15 +44,15 @@ def has_date(text):
     return False
 
 
-def check(path):
+def check(path, release=False):
     try:
         text = path.read_text()
     except OSError as error:
         return [str(error)], 0
     count = len(text.split())
     errors = []
-    if count > 2500:
-        errors.append(f'BOARD: {count} words; limit 2,500 (remove {count - 2500}).')
+    if not release and count > 1200:
+        errors.append(f'BOARD: {count} words; limit 1,200 (remove {count - 1200}).')
     for line, title, body in entries(text):
         words = len(body.split())
         if words > 80:
@@ -75,11 +75,15 @@ def main():
             edited = Path(tool_input.get('file_path', ''))
             if not edited.is_absolute():
                 edited = Path(payload.get('cwd', str(ROOT))) / edited
+            if edited.resolve() == ROOT / 'Docs/RELEASE_LEDGER.md':
+                path = edited.resolve()
             if edited.resolve() != path:
                 return 0
         elif tool == 'Bash':
-            if 'AI_COORDINATION.md' not in str(tool_input.get('command', '')):
+            if not any(name in str(tool_input.get('command', '')) for name in ('AI_COORDINATION.md', 'RELEASE_LEDGER.md')):
                 return 0
+            if 'AI_COORDINATION.md' not in tool_input.get('command', ''):
+                path = ROOT / 'Docs/RELEASE_LEDGER.md'
         else:
             return 0
     elif len(sys.argv) == 2:
@@ -87,7 +91,8 @@ def main():
     elif len(sys.argv) != 1:
         print(__doc__, file=sys.stderr)
         return 2
-    errors, words = check(path)
+    release = path.name == 'RELEASE_LEDGER.md'
+    errors, words = check(path, release)
     if errors:
         print('Board check FAILED:\n' + '\n'.join(errors), file=sys.stderr)
         if hook:
@@ -97,7 +102,10 @@ def main():
             print('Compress or archive finished work, fix dates, then rerun scripts/board-check.sh.', file=sys.stderr)
         return 2 if hook else 1  # PostToolUse exit 2 feeds stderr back to Claude.
     if not hook:
-        print(f'Board check PASS: {words}/2,500 words; dated entries all <=80 words.')
+        if release:
+            print('Release ledger PASS: dated entries all <=80 words.')
+            return 0
+        print(f'Board check PASS: {words}/1,200 words; dated entries all <=80 words.')
     return 0
 
 

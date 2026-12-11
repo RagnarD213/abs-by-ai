@@ -110,16 +110,19 @@ def verify():
     for root in (OLD, LOCAL):
         pins = json.loads((root / 'retained.json').read_text())
         for pin in pins:
-            key, start, end, expected = pin
+            key, start, end, expected, *span = pin
             if key not in notes:
                 raise ValueError('Unexpected retention record ' + key)
             fragment = '\n'.join(blocks[key].split('\n')[start:end])
+            if span:
+                lo, hi = span
+                fragment = fragment[lo:hi]
             if not fragment:
                 raise ValueError('Empty retention record ' + key)
             found = {str(p.relative_to(ROOT)) if ROOT in p.parents else p.name + '@' + p.parent.name: t.count(fragment)
                      for p, t in files.items() if fragment in t}
             if found != expected:
-                problems.append(f'{key} lines {start+1}-{end}: expected {expected}, found {found}')
+                problems.append(f'{key} lines {start+1}-{end}: retained locations or copy counts changed')
     print(f'{len(blocks)} sections, {totals["unique"]} unique, {totals["duplicate"]} duplicate, '
           f'{totals["archived"]} archived, {len(problems)} unaccounted sections or fragments')
     for issue in problems:

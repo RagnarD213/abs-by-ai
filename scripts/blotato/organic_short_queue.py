@@ -225,6 +225,9 @@ def main() -> int:
         print(f"  {'OK  ' if ok else 'FAIL'} {p['platform']:9} {p['when']}  {matches[0]['id'] if matches else '—'}")
 
     print(f"\nverified: queue {len(after)} of {QUEUE_CAP}, {failures} problem(s)")
+    if not failures:
+        from release_ledger import note_queue
+        note_queue(v)
     return 1 if failures else 0
 
 

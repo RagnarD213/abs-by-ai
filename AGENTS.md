@@ -226,6 +226,8 @@ Preserve the full take when clean. Remove only obvious junk or visible AI/physic
 
 Target 10–15 seconds for every new or revised narrated exercise demo, never under 10 seconds. Avoid dead air at the beginning, between instructions and at the end. Keep only natural brief phrasing pauses, with cues aligned to the visible movement. End the picture when the final complete spoken word and its natural decay finish. Never pad the length with silent reps, a hold or room tone; add useful setup, movement, tempo, breathing or mistake explanation when needed. Existing approved demos stay approved. The new rule in `.claude/skills/_shared/VIDEO-RULES.md` supersedes the old1-second tail recipe. Batch9 real side lateral footage B0450 was accepted by Dan for use; do not hold that source again for the previously alleged pour-form problem. Batch9's reviewed curl is Hammer Curl (`db-hammer-curl`), not supinated Dumbbell Curl (`db-curl`); keep those exercise identities separate.
 
+Full shared policy: `.claude/skills/_shared/VIDEO-RULES.md`, "Narrated exercise demos end with the last spoken word". This supersedes older 15-second-only, 15–25-second and silent-tail recipes.
+
 ## Google AI subscription first for video and images (Dan, 2026-11-08)
 
 Applies to both Claude and Codex, including exercise demos, editing, marketing and ad hoc generation.
@@ -262,6 +264,8 @@ Prefer messages when a meeting is unnecessary. Offer or schedule meetings only e
 ## Mobile-first website design (Dan, 2026-11-04)
 
 For every website concept, page and shopping flow, design the phone version first. Dan expects more than 80% of visitors to use phones. At phone width, settle the first screen, content order, product imagery, navigation and primary action. Then adapt that design to desktop. Every review opens with the phone design, or shows phone and desktop together with the phone first and readable. Apply this to all entrants, future briefs and revisions.
+
+Dan expects over 80% of visitors on mobile. For every website brief and design, every AI designs each page on the phone first: settle the first screen, product image, order of information, navigation and main action at phone width (390px for SixPackAbs), then adapt that design to desktop (1440px). Review galleries, exports and copy maps open on the phone design, or show phone and desktop together with phone first and large enough to read. A board composed desktop first is revisited at phone width before delivery. Memory: `website-phone-first`.
 
 ## Editing drive order (Dan, 2026-11-30)
 
@@ -309,10 +313,6 @@ I am a non-technical user. Explain all tasks in simple terms that a non-technica
 
 - Opus 5.5 (high effort, never max) is the Claude default for everything editorial: writing, scripts including ship-critical copy (VSL, /start page, ad scripts), edit plans, reviews, photo work, design-system locks, and routine first cuts (RO long-forms, DS shorts). Sonnet 5 runs mechanical checklist work. Fable 5.1 is escalation only: an edit or review Opus has failed twice, or a one-off second opinion on copy where a rewrite costs a filming day; never a category default. Codex Astra owns flagship first cuts (VSL, website video), image and thumbnail generation, and GUI-driven work; Codex Sol handles routine Codex work under the GPT-6.2 routing above. Every handoff recommends model + effort from memory `model-routing-plan`.
 - **Fable 5.2 (Dan, 2026-11-09):** high effort (extra-high only for the hardest coding problem, never max) for hard coding: multi-file app, payment, shop or video-pipeline builds and bugs Opus missed; and for reviewing risky code before it ships (security audits stay on Opus, Fable's safeguards block them). Superseded 2026-12-11 by "Video reviews: cross-family reviewers" (Fable reviews critical videos). Former trial: the next 3 independent video reviews (`ra-reviewer`, `frame-reviewer`) run on Fable 5.2 high (Agent `model: "fable"`); log each in memory `fable-5-2-release` with what it caught versus what Dan later flagged; keep it if it catches more. Writing, photo work and edits stay on Opus 5.5 (page and website design: Codex Astra, see "Design work: Astra first"); Fable stays the escalation when Opus fails twice. Allowance low: drop the reviewer trial first. Evidence: memory `fable-5-2-release`.
-
-## Website design: phone first (Dan, 2026-11-04)
-
-Dan expects over 80% of visitors on mobile. For every website brief and design, every AI designs each page on the phone first: settle the first screen, product image, order of information, navigation and main action at phone width (390px for SixPackAbs), then adapt that design to desktop (1440px). Review galleries, exports and copy maps open on the phone design, or show phone and desktop together with phone first and large enough to read. A board composed desktop first is revisited at phone width before delivery. Memory: `website-phone-first`.
 
 ## Design work: Astra first (Dan, 2026-11-17, replaces the 2026-10-02 Opus-first line)
 
@@ -419,7 +419,7 @@ sessions (and any other assistant, if one is in use).
   session owns unless the user requests a review or the file records an explicit handoff.
 - Re-read it from disk before finishing, not just before starting — a concurrent session may
   have written to it. Edit only your own entry.
-- **Board budget: at most 2,500 words; each bold-titled entry at most 80 words and dated.**
+- **Board budget: at most 1,200 words; each bold-titled entry at most 80 words and dated.**
   Run `scripts/board-check.sh` after editing the board; compress before finishing if it fails.
   The hook fails only the session that edited the board; that session trims its own entry, never another's.
 - **The board holds open coordination only (Dan, 2026-10-16).** Decisions only Dan can make go in
@@ -431,6 +431,10 @@ sessions (and any other assistant, if one is in use).
   anything durable where it belongs: techniques and traps in the relevant skill, code history
   in Git, unexecuted work in `Handoffs/` + `Handoffs/README.md`, Dan's open decisions in
   `Docs/DAN_DECISIONS.md`, lasting facts in memory, standing rules here.
+- Before doing project work, inspect the current Git state.
+- The table at the top of `AI_COORDINATION.md` is the routing guide.
+- Follow the delivery, deployment, security, and communication requirements imported from `AGENTS.md`.
+- Set-up videos that are only waiting for a scheduled release or the automatic top-up move word for word to `Docs/RELEASE_LEDGER.md`. Read it for setup, release and top-up. Keep in progress, review, blocked and waiting on Dan on `AI_COORDINATION.md`.
 
 ## Checkout and purchases: do every step up to payment (Dan, 2026-11-05)
 
@@ -475,14 +479,6 @@ When Dan asks to check out or buy something, do every step available before paym
 - Any tracking-code change to production follows the normal delivery rules: commit, push, deploy, live-verify, and flag native-retest triggers.
 - This authorization does not permit deleting historical analytics data, changing feature flags that alter app behavior for users, granting other people access to analytics accounts, or purchasing paid analytics plans.
 
-## Standing authorization for Gemini quality review
-
-**Superseded 2026-11-29 (Dan: "Use Codex instead, don't use any paid API"):** quality reviews run on Codex. The lines below are history.
-
-- Dan authorizes sending project materials, including raw footage, rendered previews, and processed or untreated audio, to Gemini for quality review without asking each time (2026-09-12).
-- Ask for permission only when the estimated cost of a Gemini quality-review run or batch exceeds **$5**. State the estimate before running and record actual usage; do not split a batch to avoid the limit.
-- This authorization is for quality review; it does not authorize unrelated sharing or public publishing.
-
 ## Standing authorization for small AI-generation spend
 
 - You are authorized to spend up to **$25 per work session** on AI generation calls (Replicate, Gemini, MiniMax, Anthropic, and similar metered providers) for testing, evals, bake-offs, marketing assets, and ad production, without asking for confirmation each time. (Raised from $10 on 2026-08-18 at Dan's instruction to cut unnecessary permission stops.)
@@ -490,12 +486,9 @@ When Dan asks to check out or buy something, do every step available before paym
 - Spend above $25 in a session, or any single batch estimated over $15, still requires an explicit go-ahead with a stated budget.
 - This authorization does not permit topping up provider balances, adding payment methods, or upgrading plans.
 
-## Standing authorization for dashboard and task-board updates
+## Victory Dashboard
 
-**PAUSED 2026-10-05 (Dan): do not read, write or check off anything on the Victory Dashboard.** Dan called it unusable and is rebuilding it with Codex. Until he says the new one is ready, skip every dashboard step below and report finished work in chat only.
-
-- You are authorized to read and write the Victory Dashboard's task data (`/api/todos`, `/api/task-checks`, `/api/plan`) without asking for confirmation each time: adding a handoff row only when Dan explicitly asks for one (never automatically — Dan's rule 2026-09-08), checking off completed tasks, and updating the focus list, per the rules in AI_COORDINATION.md.
-- This authorization does not permit deleting tasks Dan created or rewriting task text he wrote.
+**PAUSED 2026-10-05 (Dan): do not read, write or check off anything on the Victory Dashboard.**
 
 ## Marketing advice: proven direct response only (Dan, 2026-09-24)
 
