@@ -11,14 +11,19 @@ bands / floor / EDT / LUFS), and `resolve()` refuses to run on anything that doe
   python3 reference.py pin [<path to the .mp4>]   # (re)build the FLAC + fingerprint
   python3 reference.py                            # resolve + print the fingerprint
 """
-import glob, json, os, subprocess, sys
+import glob, json, os, shutil, subprocess, sys, tempfile
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
 RDIR = os.path.join(C.HERE, "reference")
-FLAC = os.path.join(RDIR, "muhammad_16x9_voice.flac")
 META = os.path.join(RDIR, "reference.json")
+# Installed code and its pinned fingerprint are immutable. Audio is runtime data.
+# Keep interactive edits on their existing path and isolate each installed version.
+RELEASE = os.environ.get("EDIT_QUEUE_RELEASE")
+DATA_DIR = (os.path.expanduser(os.path.join("~/.cache/absbyai/audio-reference", RELEASE))
+            if RELEASE else RDIR)
+FLAC = os.path.join(DATA_DIR, "muhammad_16x9_voice.flac")
 # ⚠ The editor-deliveries rename on 2026-09-08 moved this into "<title> - ad 1/" and appended
 # "| ad 1" to the filename, which broke find_mp4() silently - gating kept working only because
 # the pinned FLAC is self-contained. Match either name.
@@ -46,6 +51,8 @@ def measure(path, amap=None):
 
 
 def pin(src=None):
+    if RELEASE:
+        raise SystemExit("pin the reference in the project, not an installed queue release")
     src = src or find_mp4()
     if not src: raise SystemExit(f"cannot find '{NAME}' under Muhammad Ad Videos/ -- pass the path")
     os.makedirs(RDIR, exist_ok=True)
@@ -68,12 +75,31 @@ def resolve(strict=True):
     the .mp4 if it is missing; refuses if what it finds does not match the pinned fingerprint."""
     if not os.path.exists(META):
         raise SystemExit("reference/reference.json missing -- run `python3 reference.py pin`")
-    meta = json.load(open(META))
+    with open(META) as file:
+        meta = json.load(file)
     if os.path.exists(FLAC) and C.sha256(FLAC) == meta["sha256"]:
         return FLAC, meta
+    os.makedirs(DATA_DIR, exist_ok=True)
+    if RELEASE:
+        # Reuse the existing project reference only when its bytes match this
+        # release's pinned fingerprint. Do not replace or repin the live source.
+        live = os.path.join(C.REPO, ".claude/skills/_shared/audio/reference",
+                            "muhammad_16x9_voice.flac")
+        if os.path.isfile(live) and C.sha256(live) == meta["sha256"]:
+            fd, copied = tempfile.mkstemp(prefix=".reference-", suffix=".flac", dir=DATA_DIR)
+            os.close(fd)
+            try:
+                shutil.copyfile(live, copied)
+                if C.sha256(copied) == meta["sha256"]:
+                    os.replace(copied, FLAC)
+                    return FLAC, meta
+            finally:
+                if os.path.exists(copied):
+                    os.remove(copied)
     src = find_mp4()
     if not src: raise SystemExit("reference FLAC missing/changed and the .mp4 is not on disk")
-    tmp = FLAC + ".regen.flac"
+    fd, tmp = tempfile.mkstemp(prefix=".reference-regen-", suffix=".flac", dir=DATA_DIR)
+    os.close(fd)
     subprocess.run([C.FF, "-nostdin", "-y", "-v", "error", "-i", src, "-map", "0:a:0", "-ac", "1",
                     "-ar", str(C.SR), "-c:a", "flac", "-compression_level", "8", tmp], check=True)
     m = measure(tmp)
