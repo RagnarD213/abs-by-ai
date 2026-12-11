@@ -51,7 +51,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **WV-12:IN-PROGRESS:2026-12-10:Claude:M2.**
 
-**WV-11:REVIEW:2026-12-10:Claude:M6.** [R1](http://127.0.0.1:11011/)
+**WV-11:REVIEW:2026-12-11:Claude:M6.** [R2](http://127.0.0.1:11011/)
 
 **WV-08:REVIEW:2026-12-10:Claude:M6.** [R3](http://127.0.0.1:9813/).
 
