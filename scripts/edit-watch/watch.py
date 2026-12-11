@@ -55,6 +55,26 @@ def identity(t):
     try:return str(uuid.UUID(str(t)))
     except ValueError:return ''
 
+def signins(now):
+    path=ROOT/'logins.json'
+    recent=read(path,{})
+    if 0<=now-recent.get('at',0)<600:return recent
+    base=HOME/'.absbyai-edit-runtime'
+    release=base/'releases'/path_data(base/'current.json')['commit']
+    sys.path.insert(0,str(release/'scripts/edit-queue'))
+    import eq_common as eq
+    eq.unshadow()
+    cfg=eq.load_config()
+    def run(argv,**kw):
+        kw['timeout']=10
+        return subprocess.run(argv,**kw)
+    status={}
+    for key,command in [('claude',['auth','status']),('codex',['login','status'])]:
+        status[key]=(cfg['executors'][key].get('auth_check')==command and eq.auth_ok(key,cfg,run)[0])
+    result=dict(at=now,checks=status)
+    save(path,result)
+    return result
+
 def capture(now):
     import importlib
     sys.path.insert(0,str(REPO/'.claude/skills/_shared/editcap'))
@@ -108,7 +128,7 @@ def capture(now):
     return dict(at=now,host=HOST,edits=edits,render=observed,free=round(shutil.disk_usage(HOME).free/2**30,1),
                 external=round(shutil.disk_usage(physical).free/2**30,1) if physical.is_mount() else None,
                 gate=gate.get('start_block'),gate_at=gate.get('at',0),launcher=canary.get('finished',0),
-                failed=failures,rotation=(ROOT/'fairness.enabled').exists())
+                failed=failures,logins=signins(now),rotation=(ROOT/'fairness.enabled').exists())
 
 def chats():
     with contextlib.closing(sqlite3.connect((HOME/'.codex/sqlite/codex.db').as_uri()+'?mode=ro',uri=True,timeout=3)) as db:
@@ -246,6 +266,7 @@ def assess(e,now,active,checked,records,system):
         stamp=e['review']
         if row.get('review')!=stamp or row.get('link')!=e['link']:
             row.update(review=stamp,link=e['link'],posted=0)
+            row.pop('delay_seconds',None)
         if not row.get('posted'):row['posted']=posted(e['thread'],e['link'],stamp)
         e['posted']=row.get('posted')
         if e['posted']:row['delay_seconds']=round(e['posted']-stamp)
@@ -258,6 +279,11 @@ def assess(e,now,active,checked,records,system):
                    'requesting chat active' if active else
                    'queue worker confirmed' if decision=='worker' else
                    'two-Mac follow-up verified' if system else 'restart unverified')
+    row['max_wait']=max(row.get('max_wait',0),e['edit_wait_minutes'])
+    row['max_render_wait']=max(row.get('max_render_wait',0),e['render_wait_minutes'])
+    if e['state']=='stalled':row['expired']=True
+    if decision=='check-progress':
+        row['max_quiet']=max(row.get('max_quiet',0),round((now-max(e['last'],e['since'],e.get('finished',0)))/60,1))
     if decision not in ACTIONS:return None
     episode=str(e.get('review') if decision=='check-delivery' else e['since'])
     action=decision+'-'+episode
@@ -278,6 +304,8 @@ def health(hosts,now):
         if s.get('gate'):alerts.append(h+'cannot start edits: '+s['gate'])
         if now-s['gate_at']>600:alerts.append(h+'dispatcher has not checked in for ten minutes')
         if s['failed']:alerts.append(h+'launcher check failed: '+', '.join(s['failed']))
+        for editor,ok in s.get('logins',{}).get('checks',{}).items():
+            if not ok:alerts.append(h+editor+' sign-in check failed')
         if s['free']<20:alerts.append(h+'internal drive below 20 GiB')
         if s['external'] is None or s['external']<30:alerts.append(h+'editing drive missing or below reserve')
     return alerts
@@ -291,6 +319,23 @@ def notify(lines):
     title='Edit queue needs attention'
     script='on run argv\ndisplay notification (item 1 of argv) with title (item 2 of argv)\nend run'
     subprocess.run(['/usr/bin/osascript','-e',script,'--',' · '.join(lines)[:230],title],check=True,timeout=8)
+
+def trial(records,start,now):
+    rounds=sorted([r for r in records.values() if r['request']>=start],key=lambda r:r['request'])
+    # Do not select only fast successes. Keep misses and incomplete work in the first ten.
+    sample=rounds[:10]
+    crosses=lambda r: datetime.date.fromtimestamp(r['request'])<datetime.date.fromtimestamp(r.get('posted') or r['last_seen'])
+    overnight=next((r for r in rounds if crosses(r)),None)
+    def summarize(r):
+        delay=r.get('delay_seconds')
+        return dict(job=r['job'],host=r['host'],request=r['request'],state=r['state'],
+                    delivery_seconds=delay,over_target=delay>600 if delay is not None else None,
+                    max_wait_minutes=r.get('max_wait',0),max_render_wait_minutes=r.get('max_render_wait',0),
+                    max_unexplained_minutes=r.get('max_quiet',0),followups=sum(1 for v in r['events'].values() if v.get('sent')),
+                    expired=r.get('expired',False))
+    return dict(at=now,since=start,rounds=[summarize(r) for r in sample],
+                overnight=summarize(overnight) if overnight else None,
+                completed=bool(len(sample)==10 and overnight and all(r.get('posted') for r in sample+[overnight])))
 
 def scan(config,now,live):
     local=capture(now)
@@ -331,7 +376,11 @@ def scan(config,now,live):
     except Exception as error:
         actions=[]
         alerts.append('Recovery paused until ownership is verified: '+str(error)[:150])
-    if live:save(ROOT/'records.json',records)
+    if live:
+        save(ROOT/'records.json',records)
+        metrics=trial(records,config['since'],now)
+        save(ROOT/'trial.json',metrics)
+        if metrics['completed']:alerts.append('First ten Codex edit rounds checked. See the trial report.')
     board=dict(at=now,jobs=jobs,actions=actions,alerts=alerts)
     save(ROOT/('board.json' if live else 'preview.json'),board)
     if live:
@@ -363,7 +412,11 @@ def main():
         if a.command=='status':
             print(json.dumps(board,indent=2));return
         if a.command=='actions':
-            print(json.dumps(dict(actions=board['actions'],alerts=board['alerts'])));return
+            pending=[]
+            for action in board['actions']:
+                event=records.get(action['key'],{}).get('events',{}).get(action['action'],{})
+                if not event.get('sent') and not event.get('resolved') and event.get('claim_until',0)<now:pending.append(action)
+            print(json.dumps(dict(actions=pending,alerts=board['alerts'])));return
         if not a.key or a.key not in records:p.error('unknown attempt')
         row=records[a.key]
         if a.command=='claim':

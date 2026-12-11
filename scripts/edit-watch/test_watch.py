@@ -67,6 +67,15 @@ class Continuity(unittest.TestCase):
             result=w.scan(config,800,False)
             self.assertFalse(result['actions'])
             self.assertIn('Recovery paused',result['alerts'][0])
+    def test_trial_keeps_slow_rounds(self):
+        results={i:dict(row(),request=i+100,last_seen=90000,posted=i+90000,delay_seconds=620,events={}) for i in range(12)}
+        results[2].pop("posted")
+        audit=w.trial(results,10,100000)
+        self.assertFalse(audit['completed'])
+        self.assertEqual(len(audit['rounds']),10)
+        self.assertTrue(audit['rounds'][0]['over_target'])
+        results[2]['posted']=90200
+        self.assertTrue(w.trial(results,10,100000)['completed'])
     def test_low_disk_and_gate(self):
         host=dict(host='m6',free=10,external=100,failed=['claude reviewer'],gate_at=100)
         self.assertEqual(len(w.health([host],105)),2)

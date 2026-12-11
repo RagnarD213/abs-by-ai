@@ -63,6 +63,7 @@ The key was half of all render time on 10-21, and two thirds of that was re-keyi
    recipe code, plate, boxes and piece times; a matching stamp is skipped, so no round re-keys an approved piece.
    Change one piece's inputs and only that piece is keyed again. Pass the piece's cache folders with `--clear`
    (stage 1 resumes by skipping frames already on disk, so a re-key would otherwise keep old frames).
+   **Long keys (Dec 11).** For new splittable long keys call `keypieces.run(job, folder, first, count, inputs, params, build, verify)` after acquiring edit capacity, outside any outer render slot. It uses the keyonce fingerprint and releases the heavy slot every 150 frames. Pass the recipe, calibration and watch data as inputs and the source identity and all settings as params. The build callback receives a range and empty cache path. Process the padded absolute first frame and count, using absolute tracking coordinates. The verify callback must confirm all expected files and frame counts. Join only each returned cache's offset through offset + length (exclusive). Three overlap frames each side are for the temporal filter. Increase pad if the recipe needs more. Compare the seams against the continuous recipe before adopting it. Keep existing valid caches and unsplittable temporal passes intact.
 3. **Gate the one full run** with `mcflicker.py` and `measure_r2.py` (adapted to the source, as before). **Re-key only
    a failing piece** (or only its failing frames: `ONLY=f1,f2,... stage15_temporal.py ...`).
 
