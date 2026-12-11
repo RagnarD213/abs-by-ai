@@ -61,7 +61,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **WV-08:REVIEW:2026-12-10:Claude:M6.** [R3](http://127.0.0.1:9813/).
 
-**Joint Vigor F6:SENT:2026-12-11:Claude:M6.** Full draft sent to Eric 1:21 PM CT (page jv-f6-9tq4wz). Awaiting his notes; 13:23 ice alternatives ready to swap.
+**Joint Vigor F6:SENT:2026-12-11:Claude:M6.** Awaiting Eric.
 
 **DS-83:HOLD:2026-12-07:Gemini.** Setup complete (R2-X3 approved, 4 uploads verified); waitlist Sat Feb 27 9 AM CT. [Receipt](Docs/DS83_SETUP_RECEIPT_20261207.md).
 
