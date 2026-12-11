@@ -1,7 +1,9 @@
 import io
 from datetime import datetime, timedelta, timezone
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
+import tempfile
+from pathlib import Path
 from PIL import Image
 import shorts_publish as m
 
@@ -60,6 +62,26 @@ class PrepublishTests(unittest.TestCase):
     def test_standing_rule_exception_required_before_any_write(self):
         with patch.object(m,'enabled',return_value=False),self.assertRaisesRegex(ValueError,'not approved'):
             m.require_approval('/project')
+
+    def test_processing_incomplete_never_arms_release(self):
+        video={**self.video,'id':'private123','processingDetails':{'processingStatus':'processing'}}
+        post={'accountId':'46963','content':{'platform':'youtube','text':'https://absbyai.com/?utm_medium=short&utm_content=test','mediaUrls':['https://example.com/video.mp4']},
+              'target':{'targetType':'youtube','title':'Approved Short','thumbnailUrl':'https://example.com/cover.jpg'}}
+        video['snippet']={**video['snippet'],'description':post['content']['text']}
+        client=MagicMock();client.recent.return_value=[video];client.video.return_value=video
+        with tempfile.TemporaryDirectory() as directory, patch.object(m,'STATE_DIR',Path(directory)),patch.object(m,'require_approval'):
+            result=m.prepare('/project',client,{'shorts':{}},'test',post,self.when,'config.json',processing_wait=0)
+        self.assertEqual(result['status'],'processing');client.put_status.assert_not_called();client.set_cover.assert_not_called()
+
+    def test_wrong_portrait_never_arms_release(self):
+        post={'accountId':'46963','content':{'platform':'youtube','text':'https://absbyai.com/?utm_medium=short&utm_content=test','mediaUrls':['https://example.com/video.mp4']},
+              'target':{'targetType':'youtube','title':'Approved Short','thumbnailUrl':'https://example.com/cover.jpg'}}
+        video={**self.video,'id':'private123','snippet':{**self.video['snippet'],'description':post['content']['text'],'thumbnails':{'shortsAspectRatio':{'url':'https://example.com/readback.jpg'}}}}
+        client=MagicMock();client.recent.return_value=[video];client.video.return_value=video
+        with tempfile.TemporaryDirectory() as directory,patch.object(m,'STATE_DIR',Path(directory)),patch.object(m,'require_approval'),patch.object(m.cover,'read_url',side_effect=lambda u:png('blue') if 'readback' in u else png('red')),patch.object(m.time,'monotonic',side_effect=[0,0,100]):
+            with self.assertRaisesRegex(ValueError,'not been verified'):
+                m.prepare('/project',client,{'shorts':{}},'test',post,self.when,'config.json')
+        client.set_cover.assert_called_once();client.put_status.assert_not_called()
 
     def test_same_instant_with_different_formats_matches(self):
         self.assertTrue(m.same_time('2027-01-01T15:00:00.000Z','2027-01-01T09:00:00-06:00'))
