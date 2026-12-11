@@ -4,6 +4,17 @@ Type: internal ops (not a video, not a contest). Owner: one Claude session per s
 
 Sidebar names: `Startup Slimdown Stage 1`, `Startup Slimdown Stage 2`, `Startup Slimdown Stage 3`.
 
+## Owner option B: Codex GPT-6.2 Astra, High (added 2026-12-11)
+
+Dan has far more Astra usage than Claude usage and asked whether Astra can run this. It can. One owner for all three stages, either Claude Opus or Codex Astra, never both: Dan picks by which starter he pastes. Everything below in this file applies unchanged, plus these six points when Codex is the owner.
+
+1. **Main project folder, not a worktree:** `/Users/danrrose/Projects/Claude/Projects/Abs By AI` on the M6. The job clears pending edits there and edits files outside the repo (`~/.claude`, `~/.codex`, `~/.gemini`). Push with `scripts/git/safe-push.sh`.
+2. **Read the full `AGENTS.md` and `CLAUDE.md` from disk before anything else.** Your own startup copy of `AGENTS.md` stops at about 32 KiB (section 30 of 108).
+3. **Tripwires and routing lines reuse the rule's own key words.** Quote the operative phrase from the section; do not paraphrase it into new wording. Rule 2 (move, never rewrite) and the ledger apply to you exactly as written.
+4. **Grader independence:** the exam grader is a fresh read-only Codex Sol session that sees only question, key and answer, never this session's context. Do not grade in the owner session.
+5. **Claude-only pieces are tested by running Claude, not assumed.** After changing the `UserPromptSubmit` hook, `.claude/settings.json`, skill headers or the memory index, run a short headless check from the project folder (`claude -p ... --permission-mode plan`, Sonnet is enough): the hook's line appears for a video request and is absent for an unrelated one, every skill shows a description, the startup token count is recorded. Check each feature against the current Claude Code docs first (rule 11). The exam's Claude batches still run on Opus 5.5, since that is the model being measured.
+6. **Connector defaults** live in the Claude desktop app. Give Dan the exact clicks in the Stage 3 receipt; do not try to drive the app.
+
 ## Goal and approval
 
 Cut the tokens every AI loads before it starts a task, with no drop in quality.
@@ -112,3 +123,4 @@ Each stage is its own commit or small set of commits: `git revert` restores the 
 ## Status
 
 - 2026-12-11: plan approved, handoff written, nothing executed.
+- 2026-12-11: owner option B (Codex Astra High) added at Dan's question. Owner not yet chosen; still nothing executed.
