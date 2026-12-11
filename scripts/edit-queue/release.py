@@ -15,9 +15,9 @@ BASE = Path.home() / '.absbyai-edit-runtime'
 BOOTSTRAP = BASE / 'launch.py'
 SHARED = '.claude/skills/_shared/'
 QUEUE = 'scripts/edit-queue/'
-ROOTS = [QUEUE, *(SHARED + n for n in ('editroute', 'editcap', 'renderq', 'deliver', 'audio', 'xreview')),
+ROOTS = [QUEUE, '.claude/agents/ra-reviewer.md', *(SHARED + n for n in ('editroute', 'editcap', 'renderq', 'deliver', 'audio', 'xreview')),
          *(SHARED + n for n in ('review_server.py', 'review_player.js', 'review_hub.py', 'notify_review.py', '__init__.py'))]
-PROMPTS = {QUEUE + 'preamble.md', QUEUE + 'reviewer-brief.md', SHARED + 'xreview/BRIEF.md'}
+PROMPTS = {'.claude/agents/ra-reviewer.md', QUEUE + 'preamble.md', QUEUE + 'reviewer-brief.md', SHARED + 'xreview/BRIEF.md'}
 ENTRIES = {'batch': 'batch.py', 'dispatcher': 'dispatcher.py', 'review': 'review_page.py', 'canary': 'canary.py'}
 HELPERS = {'route': 'editroute/editroute.py', 'mirror': 'editroute/mirror_accept.py'}
 

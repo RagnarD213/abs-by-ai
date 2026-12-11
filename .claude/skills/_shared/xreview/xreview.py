@@ -249,7 +249,7 @@ def command(name, folder, prompt, env):
         raise ValueError('Claude Max login required')
     agents = folder/'.claude/agents'
     agents.mkdir(parents=True)
-    shutil.copyfile(SKILLS.parent/'agents/ra-reviewer.md', agents/'ra-reviewer.md')
+    shutil.copyfile(HERE.parents[2]/'agents/ra-reviewer.md', agents/'ra-reviewer.md')
     return ['claude','-p','--model',model,'--agent','ra-reviewer','--effort','high','--tools','Read',
             '--allowedTools','Read','--no-session-persistence','--output-format','json','--',prompt]
 
@@ -351,11 +351,21 @@ def neon_process(args, folder, env, out, timeout):
     return sp.CompletedProcess(args, code, stderr=streams['err'].decode(errors='replace'))
 
 
+def workspace(job):
+    # Use the job drive for large exports. Each session sees only its own private copy.
+    if str(job).startswith('/Volumes/'):
+        # Stay outside the job tree so local agent discovery cannot ingest job instructions.
+        scratch = Path('/Volumes') / job.parts[2] / '.xreview-tmp'
+        scratch.mkdir(mode=0o700, exist_ok=True)
+        return str(scratch)
+    return None
+
+
 def review(name, packet, clip, duration, digest, timeout):
     start = time.monotonic()
     rec = dict(model=MODELS[name], clip=clip, sha256=digest, usage=None)
     try:
-        with tempfile.TemporaryDirectory(prefix='blind-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='blind-', dir=workspace(packet.parent)) as tmp:
             folder = Path(tmp).resolve()
             shutil.copytree(packet, folder, dirs_exist_ok=True, copy_function=clone)
             if sha(folder/clip) != digest:
@@ -447,7 +457,7 @@ def run(a):
         names = route(a.editor, tier, a.only, a.skip_opus_if_short)
         checks = Path(a.checks) if a.checks else SKILLS/skill(job.name, kind)/'SKILL.md'
         reports = {}
-        with tempfile.TemporaryDirectory(prefix='candidate-') as tmp:
+        with tempfile.TemporaryDirectory(prefix='candidate-', dir=workspace(job)) as tmp:
             packet = Path(tmp)
             clip, duration = prepare(video, packet, brief, checks, digest, set(names)-WATCH)
             inputs = {p.name:sha(p) for p in packet.glob('*.md')}
