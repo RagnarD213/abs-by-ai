@@ -8,6 +8,8 @@ description: >
   sales video outline, a funnel to model, "what are the winners doing", or a VSL contest between AIs, even if he
   doesn't say "/vsl-outline". For ads use /ad-outlines and /scriptwriting; for organic videos /scriptfromoutline.
 ---
+For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
 
 # /vsl-outline
 

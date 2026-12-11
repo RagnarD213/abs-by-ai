@@ -2,6 +2,8 @@
 name: prioritize
 description: Brainstorm and rank what Dan should work on next — "what should I use my limit for", "what's the priority", "help me plan my hour/day". Reads the dashboard, coordination file and open handoffs, then delivers a ranked recommendation with a ready-to-paste starter prompt per item. NEVER executes the recommended work — Dan runs execution in separate sessions to preserve tokens and context.
 ---
+For Abs By AI, first read `Docs/rules/handoffs-and-models.md`, `Docs/rules/personal-ops.md` from the project root.
+
 
 ## Night-before board and calendar (Dan, 2026-11-16)
 

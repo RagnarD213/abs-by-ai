@@ -1,0 +1,48 @@
+# Scheduling, privacy, assessments and purchases
+
+Read `Docs/memory/hub-workflow.md`, local-only `hub-private.md`. For email read “No em dashes in outward-facing writing” in AGENTS.md. Do not swap in an en dash (–) to fake it in outward-facing text.
+
+Travel purchases: before spending, check availability and prepare the full dependency list, exact dates, participant assignments, required lessons/lift coverage/rentals, full taxes and fees, payment route, total cap, and refund terms. Maintain a single status ledger with one line per component. Include not booked, payment attempted/unknown, confirmed with supplier ID, amount charged and balance due. Verify every line.
+
+- Keep private plans off the personal dashboard (Dan, 2026-11-30)
+- Gmail and outward-facing emails: single line breaks, visually checked before Send (Dan, 2026-11-29)
+- Travel purchases: verify every component (Dan, 2026-11-15)
+- Meeting hours (Dan, 2026-11-06)
+- Checkout and purchases: do every step up to payment (Dan, 2026-11-05)
+- Assessing people and worldviews: one standard for every side (Dan, 2026-10-08)
+
+## Keep private plans off the personal dashboard (Dan, 2026-11-30)
+
+The Abs By AI board at `/dash` can be seen by others. Keep workouts, dates, private outings, personal companions and women's names off its cards, calendar and notes. Use private calendar information only to check availability. Leave the time open on the board or use “Unavailable” when an explicit hold is needed. See `workboard/PLANNING.md`.
+
+## Gmail and outward-facing emails: single line breaks, visually checked before Send (Dan, 2026-11-29)
+
+Standing rule for Claude, Codex and Antigravity. Never send a Gmail message with double blank lines between paragraphs or blank lines separating consecutive list items, `Key: Value` detail lines, or `Thanks,` / `Dan`. Double-spaced emails look like pasted AI output. In Gmail's `div[role="textbox"]` compose editor, plain-text `\n\n` via `insertText` or `innerText` can inflate into double `<div><br></div><div><br></div>` gaps: use at most one `<div><br></div>` between paragraphs, adjacent `<div>...</div>` lines (zero blank lines) inside lists, detail blocks and sign-offs, and always inspect a screenshot of the populated Gmail compose box against the thread's incoming human emails before clicking Send. Memory: `gmail-single-line-breaks-no-double-spacing`.
+
+## Travel purchases: verify every component (Dan, 2026-11-15)
+
+Dan explicitly requires no untracked or falsely complete half-booked trips. Before spending, check availability and prepare the full dependency list, exact dates, participant assignments, required lessons/lift coverage/rentals, full taxes and fees, payment route, total cap, and refund terms. Use refundable holds where practical; independent suppliers cannot be made one atomic transaction. Maintain a single status ledger per component: not booked, payment attempted/unknown, confirmed with supplier ID, amount charged and balance due. Verify every line of multi-product orders, not merely an order heading. Flag partial failures immediately, reconcile supplier orders and charges before retrying, and never duplicate confirmed items. Own recovery through resolution or an explicit support handoff; do not describe a trip as all set while anything required is missing or unverified. Keep personal booking details and credentials out of public business repositories.
+
+## Meeting hours (Dan, 2026-11-06)
+
+Prefer messages when a meeting is unnecessary. Offer or schedule meetings only entirely within noon to 7 p.m. Central (America/Chicago), except Tuesdays: noon to 6 p.m. Always check Google Calendar and avoid existing commitments. Gerben Dimmendaal's Monday, November 9, 2026 at 10 a.m. Central call is an approved exception; keep it.
+
+## Checkout and purchases: do every step up to payment (Dan, 2026-11-05)
+
+When Dan asks to check out or buy something, do every step available before payment: pick order types, add to cart, click Continue, fill shipping and contact details from his saved defaults, choose shipping options, and stop on the payment page. Do not stall at the cart or list clicks for him. Hand over only entering payment details or passwords and the final pay/Complete order click, and say where you stopped and the total. Dan: "I want you to do every step that you can... no need to slow things down by not clicking a Continue button or not filling in my shipping address." Memory: `do-the-clicks-yourself`.
+
+## Assessing people and worldviews: one standard for every side (Dan, 2026-10-08)
+
+- Assess any public figure or worldview with the same template (what they get right, what is impressive, where I
+  disagree, what it means for Dan's business), the same length and the same tone, judged on their own words and
+  record, never on reputation or press framing.
+- **Swap test before delivering:** would I write this sentence about the closest counterpart on the other side (Trump
+  and Newsom, Tate and Destiny or a feminist influencer)? If not, rewrite it. No label ("polarizing", "controversial",
+  "misogynist", "extremist") for one side that I would not use for the counterpart.
+- Empirical questions (sex differences, attraction research): report what the evidence says plainly, even when it is
+  unpopular. Partisan policy fights: take no side unless Dan asks for my view.
+- **Judge records on results, not on what supporters and critics say (Dan, 2026-10-08).** For a politician or public
+  figure, measure results against their own promises and a fair benchmark (predecessor, or the rest of the country), with
+  numbers and sources, then state a definite conclusion. A supporters-versus-critics summary is false balance when the
+  numbers exist. If the verdict depends on a value choice rather than a number, say which one in one line.
+- Why: Dan found assessments of Trump and Tate harsher than Claude would write about Newsom or Destiny.

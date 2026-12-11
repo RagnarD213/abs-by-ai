@@ -75,6 +75,9 @@ finish() { # finish <exit code> <stopped-on text>
   exit "$1"
 }
 
+echo "RULES: read Docs/rules/code-and-deploy.md if you have not this session" >&2
+python3 "$top/scripts/rules/size-check.py" "${paths[@]}" || exit 1
+
 # --- step 2: commit only the named paths -------------------------------------------------
 git add -- "${paths[@]}" || { echo "safe-push: git add failed, nothing committed" >&2; exit 1; }
 if git diff --cached --quiet HEAD -- "${paths[@]}"; then
@@ -179,6 +182,7 @@ adopt_stale() {
     }
   done
   echo "safe-push: backed up ${#stale_paths[@]} stale file(s) to $dir/"
+  python3 "$top/scripts/rules/size-check.py" "${stale_paths[@]}" || finish 2 "size check failed"
   git add -- "${stale_paths[@]}" && git commit -q -m "$ADOPT_MSG" -- "${stale_paths[@]}" || {
     echo "safe-push: could not commit the stale files, nothing merged"
     finish 2 "adopt commit failed"

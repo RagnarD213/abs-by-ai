@@ -24,7 +24,8 @@ setup() {
   git clone -q "$w/origin.git" "$w/main" 2>/dev/null
   cd "$w/main" || exit 1
   git config user.email t@example.com; git config user.name test
-  mkdir -p scripts/git
+  mkdir -p scripts/git scripts/rules
+  cp "$here/../rules/size-check.py" scripts/rules/
   cp "$here/safe-push.sh" "$here/drift-check.sh" scripts/git/
   printf 'line %s\n' 1 2 3 4 5 6 7 8 9 10 > shared.txt
   printf 'line %s\n' 1 2 3 4 5 6 7 8 9 10 > shared2.txt
@@ -78,6 +79,19 @@ setup mixed; upstream_edit shared.txt shared2.txt; local_edit shared.txt; local_
 push_mine --adopt-stale
 check "stops with exit 2" $([ $rc -eq 2 ]; echo $?) "$out"
 check "adopts nothing" $(git diff --quiet HEAD -- shared.txt; [ $? -eq 1 ] && [ ! -d tmp ]; echo $?)
+
+echo "safe-push: startup size guard"
+setup size
+before=$(git rev-parse HEAD)
+mkdir -p Docs/memory
+python3 -c 'print("x"*23000)' > AGENTS.md
+python3 -c 'print("x"*9000)' > Docs/memory/MEMORY.md
+out=$(scripts/git/safe-push.sh -m oversized -- AGENTS.md 2>&1); rc=$?
+check "oversized core refused before staging" $([ "$rc" -eq 1 ] && git diff --cached --quiet && [ "$before" = "$(git rev-parse HEAD)" ]; echo $?) "$out"
+out=$(scripts/git/safe-push.sh -m oversized -- Docs/memory 2>&1); rc=$?
+check "folder cannot bypass index guard" $([ "$rc" -eq 1 ] && [ "$before" = "$(git rev-parse HEAD)" ]; echo $?) "$out"
+push_mine
+check "unrelated files still push" $([ "$rc" -eq 0 ]; echo $?) "$out"
 
 echo "drift-check: age of the oldest unpushed commit"
 setup drift

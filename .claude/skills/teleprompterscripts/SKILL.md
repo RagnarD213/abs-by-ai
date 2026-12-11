@@ -10,6 +10,8 @@ description: >
   "/teleprompterscripts". Writing the script itself is /scriptwriting; placing the
   images and clips is /imagesandclips.
 ---
+For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
 
 > **Shared writing rules (2026-10-06):** before writing, read `.claude/skills/_shared/WRITING-RULES.md`. It holds the rules every writing skill follows and the list of memory entries (`Docs/memory/`) to read. Where it and this skill disagree, the newer dated line wins.
 

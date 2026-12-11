@@ -8,6 +8,8 @@ description: >
   /scriptwriting skill and the scripting step of /vsl-outline (2026-11-10). Content video scripts are
   /scriptfromoutline; polishing finished copy is /copy-edit; finding what the winners do is /vsl-outline research.
 ---
+For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
 
 # Dan Copywriting
 

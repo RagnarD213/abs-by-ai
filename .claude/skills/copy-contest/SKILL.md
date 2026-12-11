@@ -9,6 +9,8 @@ description: >
   writers or models to compete on a VSL or upsell script, or wants contest winners stitched. For the outline itself
   use /vsl-outline (or the upsell outline step in /dan-copywriting); for final polish use /copy-edit.
 ---
+For Abs By AI, first read `Docs/rules/copy-and-scripts.md`, `Docs/rules/handoffs-and-models.md` from the project root.
+
 
 # Copy Contest (/copy-contest)
 

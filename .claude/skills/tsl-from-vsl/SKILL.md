@@ -2,6 +2,8 @@
 name: tsl-from-vsl
 description: Turn one of Dan's finished VSL scripts into a text sales letter (TSL), the read-it-instead version that sits under the video on the sales page, delivered as a Google Doc he hands to the design task. Every paragraph of the letter is a line of his script, word for word; the skill only makes the spoken-to-written changes, lifts his own lines into subheads, writes the top-of-page words, the layout and image directions, the study list, and the lists of what changed. Use whenever Dan asks to adapt, convert or turn a VSL, video script or upsell script into a sales letter, asks for the "letter version", "text version", "TSL", "written version" or "prefer to read" copy of a video, or wants a sales letter for a new product page that already has a VSL script, even if he doesn't say "/tsl-from-vsl". Not for writing new sales copy (/dan-copywriting or /copy-contest), polishing copy (/copy-edit), or designing the page (/design-sales-page, which installs this skill's Doc).
 ---
+For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
 
 > **Shared writing rules:** read `.claude/skills/_shared/WRITING-RULES.md` first. Where it and this skill disagree, the
 > newer dated line wins.

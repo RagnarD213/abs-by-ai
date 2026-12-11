@@ -2,6 +2,8 @@
 name: client-message
 description: "Draft and revise Dan's client messages, delivery notes, revision replies, access fixes and follow-ups for Upwork or email. Learn from his sent edits. Use for client communication, including client VSL deliveries; proposal sourcing and pricing stay in their existing skills."
 ---
+For Abs By AI, first read `Docs/rules/client-work.md` from the project root.
+
 
 # Client message
 

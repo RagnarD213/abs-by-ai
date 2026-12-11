@@ -2,6 +2,8 @@
 name: eta
 description: Quick ETA for a running task. Use when Dan types /eta, or asks "how long", "when will this be done", "ETA?" about this chat's task, a render or build in progress, or another session (/eta <session or video name>). Answers from measured progress, in two or three plain sentences, and never starts or changes other work, but resumes this chat's own stalled work.
 ---
+For Abs By AI, first read `Docs/rules/personal-ops.md` from the project root.
+
 
 # /eta: how long until this task is done
 

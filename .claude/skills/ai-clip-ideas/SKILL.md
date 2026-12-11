@@ -2,6 +2,8 @@
 name: ai-clip-ideas
 description: Brainstorm AI-generated concept-clip ideas to illustrate a specific line or moment in one of Dan's videos, generate START and END keyframes for EVERY idea up front, then — after Dan picks — generate the keyframe-locked video clip. Use whenever Dan asks for "AI clip ideas", "an AI-generated clip for this line", a visual gag to open a video, or to illustrate a concept in an ad or content video — even if he doesn't say "/ai-clip-ideas". For exercise demos use /exercisegeneration; for full AI-generated ads use /make-ad; for finding EXISTING footage use /findassets.
 ---
+For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ai-generation.md` from the project root.
+
 
 > **Image generation: Codex only (Dan, 2026-10-01).** Every still image this skill generates (backgrounds, plates, AI frames, thumbnails, covers, posts, retouch passes) is made with `.claude/skills/_shared/codex-image.sh` on the ChatGPT subscription. Where the steps below name Nano Banana Pro, Gemini, Seedream, FLUX, `gemini-image.js`, `rep-t2i.js` or `replicate-edit.js` for a still image, use the helper instead. Read `.claude/skills/_shared/IMAGE-GENERATION.md` first. Video generation is unchanged.
 # /ai-clip-ideas — concept clips for a line in a video

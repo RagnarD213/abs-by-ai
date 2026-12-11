@@ -1516,6 +1516,8 @@ def bad_job_name(rest, cmd):
 
 
 def main(argv):
+    if argv[:1] == ["pick"]:
+        print("RULES: read Docs/rules/video-editing.md if you have not this session", file=sys.stderr)
     if not argv or argv[0] in ("-h", "--help", "help"):
         print(__doc__)
         return 0

@@ -332,6 +332,7 @@ def cmd_picks(a):
 
 
 if __name__ == "__main__":
+    print("RULES: read Docs/rules/ai-generation.md if you have not this session", file=sys.stderr)
     P = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     S = P.add_subparsers(dest="cmd", required=True)
     s = S.add_parser("route"); s.add_argument("--said")

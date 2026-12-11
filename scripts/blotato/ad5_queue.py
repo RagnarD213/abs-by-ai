@@ -30,6 +30,8 @@ import argparse
 import json
 import os
 import sys
+if __name__ == "__main__":
+    print("RULES: read Docs/rules/publishing.md if you have not this session", file=sys.stderr)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from danrosefit_migration import api_key, call, fetch_schedules  # noqa: E402

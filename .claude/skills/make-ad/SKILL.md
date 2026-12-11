@@ -8,6 +8,8 @@ description: >
   character sheet, voiceover, clips, assembly, variants) — even if he doesn't say
   "/make-ad". Also use when reviewing or revising a previously produced ad.
 ---
+For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md`, `Docs/rules/copy-and-scripts.md` from the project root.
+
 
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 

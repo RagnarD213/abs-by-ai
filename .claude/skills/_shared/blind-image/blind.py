@@ -132,5 +132,6 @@ s.add_argument("--comparison-unavailable", metavar="EVIDENCE_FILE", help="Allow 
 s = S.add_parser("pick"); s.add_argument("setdir"); s.add_argument("--chose", required=True); s.add_argument("--words", default="")
 s = S.add_parser("scorecard"); s.add_argument("--since"); s.add_argument("--kind")
 s = S.add_parser("reveal"); s.add_argument("setdir"); s.add_argument("--label", required=True)
+print("RULES: read Docs/rules/ai-generation.md if you have not this session", file=sys.stderr)
 a = p.parse_args()
 {"add": cmd_add, "build": cmd_build, "pick": cmd_pick, "scorecard": cmd_scorecard, "reveal": cmd_reveal}[a.c](a)

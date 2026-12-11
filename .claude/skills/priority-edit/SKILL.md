@@ -2,6 +2,8 @@
 name: priority-edit
 description: Prioritize an Abs By AI video edit on the two Macs when Dan marks it urgent, asks for the next editing slot, or requests dedicated M6 editing time through a milestone.
 ---
+For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/handoffs-and-models.md` from the project root.
+
 
 Resolve the video from the current edit, title or job ID. Keep its original chat, AI, Mac, folder, approvals and outputs. Read `.claude/skills/_shared/VIDEO-RULES.md` and `editroute/README.md`. Continue the normal editing skill and checks. Priority never approves media, authorizes spending or resumes the overnight dispatcher.
 

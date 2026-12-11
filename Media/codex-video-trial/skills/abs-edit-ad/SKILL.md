@@ -2,6 +2,8 @@
 name: abs-edit-ad
 description: Edit or revise filmed Abs By AI ads from raw camera footage and a spoken script, using the accepted ad treatment and shared video standards. Use for original ad editing; an approved master needing new dimensions or a shorter cut uses the existing adaptation workflow.
 ---
+For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md` from the project root.
+
 
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 

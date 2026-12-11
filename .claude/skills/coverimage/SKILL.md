@@ -9,6 +9,8 @@ description: >
   YouTube thumbnails use /youtube-packaging. For retouching Dan's personal photos
   use /photo-edit.
 ---
+For Abs By AI, first read `Docs/rules/ai-generation.md`, `Docs/rules/thumbnails-covers.md`, `Docs/rules/publishing.md` from the project root.
+
 
 > **Image generation: Codex only (Dan, 2026-10-01).** Every still image this skill generates (backgrounds, plates, AI frames, thumbnails, covers, posts, retouch passes) is made with `.claude/skills/_shared/codex-image.sh` on the ChatGPT subscription. Where the steps below name Nano Banana Pro, Gemini, Seedream, FLUX, `gemini-image.js`, `rep-t2i.js` or `replicate-edit.js` for a still image, use the helper instead. Read `.claude/skills/_shared/IMAGE-GENERATION.md` first. Video generation is unchanged.
 

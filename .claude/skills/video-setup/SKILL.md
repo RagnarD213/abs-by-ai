@@ -3,6 +3,8 @@ name: video-setup
 description: >
   Take a FINISHED organic/content video, long-form or a dedicated Short (usually an editor's final shared as a Google Drive link) all the way to scheduled on every platform: download and file it (project folder, Extreme drive and Google Drive), add it to the Edit Queue, prepare eight blind thumbnail choices with the shared Codex and Gemini mix and stop for Dan's pick, write the title, description with chapters and tags, and queue YouTube, Facebook, Instagram @danrosefit, and TikTok for release through Blotato. Use whenever Dan says a content video is "finished", "done", "final", sends a Drive link and asks to "queue it up", "set it up on all platforms", "put it in Blotato", "schedule it", or "get it on YouTube and everything else", even if he doesn't say "/video-setup". Paid ads go through /ad-setup; reviewing a cut is /revisions; thumbnails alone are /youtube-packaging; cutting Shorts is /shorts.
 ---
+For Abs By AI, first read `Docs/rules/thumbnails-covers.md`, `Docs/rules/publishing.md`, `Docs/rules/ads.md` from the project root.
+
 
 ## Setup handoff (Dan, 2026-11-29)
 

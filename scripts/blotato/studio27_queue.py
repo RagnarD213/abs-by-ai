@@ -16,6 +16,8 @@ import hashlib
 import json
 import os
 import sys
+if __name__ == "__main__":
+    print("RULES: read Docs/rules/publishing.md if you have not this session", file=sys.stderr)
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone

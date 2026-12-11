@@ -2,6 +2,8 @@
 name: editor-deliveries
 description: File a freelance editor's FINAL high-quality video into the project folder under the fixed naming convention — and decide, from the Upwork thread, whether a delivery is final or a draft. Used by the daily `editor-deliveries-daily` scheduled task and whenever Dan says "file Muhammad's / Zeeshan's / Waleed's ad", "organize the ads folder", or "download the HD version". Reviewing a cut is /revisions; this skill only files finished ones.
 ---
+For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/client-work.md` from the project root.
+
 
 ## Video editing task names (Dan, 2026-10-16)
 

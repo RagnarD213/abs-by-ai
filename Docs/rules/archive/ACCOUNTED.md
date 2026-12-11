@@ -6,19 +6,15 @@ Restore an archived rule only when Dan reactivates it. Copy the complete section
 
 - A003 duplicate of X000 (pre-existing startup overlap)
 - A004 duplicate of X001 (pre-existing startup overlap)
-- A011 duplicate of G003 (pre-existing startup overlap)
-- A014 duplicate of G004 (pre-existing startup overlap)
-- A017 duplicate of G006 (pre-existing startup overlap)
 - A026 duplicate of U000 (pre-existing startup overlap)
 - A056 archived, phone-first heading merged into A046. Both paragraphs remain verbatim.
 - A071 archived, 2,500-word budget replaced with 1,200. Remaining coordination text retained.
 - A079 archived, permission superseded 2026-11-29. Do not restore without new authorization.
 - A081 archived, Victory Dashboard paused 2026-10-05. Pause remains live.
-- A094 duplicate of G000 (pre-existing startup overlap)
 - B000 archived, original board layout before release routing and budget change. Check retained lines individually.
 - B001 archived, original board layout before release routing and budget change. Check retained lines individually.
 - B002 archived, original board layout before release routing and budget change. Check retained lines individually.
-- B003 archived, original active layout before release routing. Line 55 was preserved verbatim in 94d51f83. The owner then advanced RA-25 from IN_PROGRESS to REVIEW. Keep its job identifier and the updated status. Check the other lines individually.
+- B003 archived, original active layout before release routing. Line 55 was preserved verbatim in 94d51f83. The owner then advanced RA-25 from IN_PROGRESS to REVIEW. Keep its job identifier and the updated status. Line 11 also advanced from WAIT-SLOT to REVIEW in 45b56d42. Keep its job identifier. The DS-80 owner replaced the two cover reviews on lines 3 and 6 with a single Round 3 review on December 11. Retain their shared job and cover heading. The full previous reviews remain in the snapshot. Check the other lines individually.
 - B005 archived, original board layout before release routing and budget change. Check retained lines individually.
 - C000 duplicate of A000 (fuller shared rule)
 - C001 duplicate of A002 (fuller shared rule)
@@ -67,3 +63,29 @@ Restore an archived rule only when Dan reactivates it. Copy the complete section
 - X001 duplicate of A004 (pre-existing startup overlap)
 - X002 duplicate of A026 (pre-existing startup overlap)
 - X011 duplicate of U002 (pre-existing startup overlap)
+
+## Stage 2
+
+The original snapshots remain frozen. The retention ranges now point to the new homes. Project and global safety rules with separate startup scopes retain both copies.
+
+- C031 archived, split imports and memory instructions remain in CLAUDE.md, October23 in video-editing, long-form summary superseded by A088 and A089.
+- G001 duplicate of A002
+- G002 duplicate of A007
+- G005 archived, introductory text retained without separator.
+- G007 archived, obsolete overflow instructions replaced by native routing and fallback in GEMINI.md.
+- G008 archived, memory locations and preflight retained. Shared routing moved to the core.
+- G009 archived, only the former mirroring instruction and separator removed. The core directs new rules.
+- G010 archived, task-wrapup plugin and C034 supply the template.
+- G011 duplicate of A030
+- G012 duplicate of A029 (additional approved recipe retained in video-editing)
+- G013 archived, machine protection and privacy retained. Shared communication and push rules in A051, A052 and A102.
+- M000 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
+- M001 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
+- M002 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
+- M003 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
+- M004 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
+- M005 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
+- M006 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
+- M007 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
+- M008 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.
+- M009 archived, index layout replaced. Local retention checks cover links in the index, topic hubs or rule citations.

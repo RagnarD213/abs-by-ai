@@ -2,6 +2,8 @@
 name: dashboard-tasks
 description: Read or write the Victory Dashboard task board — check a finished task off, add a handoff row when Dan explicitly asks for one, or inspect /api/todos, /api/task-checks and /api/plan. Use at the end of any completed task (committed, pushed, deployed, verified) so its dashboard row gets struck through, and when Dan explicitly asks for a handoff to go on the board (never automatically — Dan's rule 2026-09-08).
 ---
+For Abs By AI, first read `Docs/rules/personal-ops.md`, `Docs/rules/code-and-deploy.md` from the project root.
+
 
 # Victory Dashboard task mechanics
 

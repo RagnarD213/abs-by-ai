@@ -135,6 +135,7 @@ async function whoami() {
 // traps) and changes nothing; that is the preview the Ads Script editor used to give.
 // Every call, dry or live, OK or failed, is written to ytads_events.
 async function mutate(ops, { cid = CID, dryRun = false, partialFailure = false, note = null, reason = 'api', log = true, tries } = {}) {
+  if (!dryRun) console.error('RULES: read Docs/rules/ads.md if you have not this session');
   if (!Array.isArray(ops) || !ops.length) throw new Error('mutate needs a non-empty array of operations');
   const problems = lintOps(ops);
   if (problems.length) throw new Error('refused before sending (known Google Ads traps):\n  - ' + problems.join('\n  - '));

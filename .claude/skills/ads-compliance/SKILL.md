@@ -10,6 +10,8 @@ description: >
   a disapproved or limited Google Ad, a Google Ads policy warning, Compromised Site, Unreliable Claims, an appeal,
   Policy Manager, or a Google Ads support email thread, even if he does not say "/ads-compliance".
 ---
+For Abs By AI, first read `Docs/rules/ads.md` from the project root.
+
 
 # /ads-compliance: Google Ads Policy Diagnosis, Remediation & Support Escalation
 

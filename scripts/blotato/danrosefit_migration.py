@@ -29,6 +29,9 @@ import json
 import os
 import re
 import sys
+
+if os.path.basename(sys.argv[0]) == "igtemplate_queue.py":
+    print("RULES: read Docs/rules/publishing.md if you have not this session", file=sys.stderr)
 import time
 import urllib.error
 import urllib.request

@@ -11,6 +11,8 @@ the previous item placed for that account.
     python3 scripts/blotato/queue_topup.py --apply    # create posts
 """
 import json, os, sys, time
+if __name__ == "__main__":
+    print("RULES: read Docs/rules/publishing.md if you have not this session", file=sys.stderr)
 from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import studio27_queue as s27  # noqa: E402

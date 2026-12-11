@@ -2,6 +2,8 @@
 name: away
 description: Dan is leaving his Mac now. Give video edits the full away core budget at once (M6: 10 cores instead of 6) instead of waiting 30 idle minutes. Use when Dan types /away, says he is stepping away, going out, going to bed, or asks edits to use all the cores; "/away off" or "I'm back" turns it off.
 ---
+For Abs By AI, first read `Docs/rules/handoffs-and-models.md`, `Docs/rules/personal-ops.md` from the project root.
+
 
 # /away: use all the cores while Dan is gone
 

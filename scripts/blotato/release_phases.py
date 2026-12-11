@@ -17,6 +17,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date, timedelta
+import os
+import sys
+
+if os.path.basename(sys.argv[0]) in ('longform_queue.py', 'organic_short_queue.py', 'video_topup.py'):
+    print("RULES: read Docs/rules/publishing.md if you have not this session", file=sys.stderr)
 
 NO_LONGFORM_DATES = {date(2026, 12, 25)}  # Christmas Day: Shorts only
 # Kitchen material that may air in phase 1 (Dan, 2026-10-28): How I Make My Daily Salad and its six Shorts.

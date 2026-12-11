@@ -11,6 +11,8 @@ description: >
   outlines use /ad-outlines; for cutting shorts out of an existing longform use
   /shorts.
 ---
+For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/copy-and-scripts.md` from the project root.
+
 
 > **Film the unfilmed scripts first (Dan, 2026-11-14).** Before brainstorming anything new, remind Dan in one line that the Unfilmed Content And Ads doc exists (link at the top of `Docs/NEXT_SHOOT_LIST.md`), with how many scripts are still open. New ideas only fill what is left after those are on the filming plan. Memory: `shoot-unfilmed-first`.
 

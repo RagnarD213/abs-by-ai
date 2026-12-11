@@ -1,0 +1,283 @@
+# Video production, footage, reviews and final approval
+
+Read `Docs/memory/hub-editing.md`, `Docs/memory/hub-clips.md`, `Docs/memory/hub-graphics.md`, `Docs/memory/hub-workflow.md`. Read `.claude/skills/_shared/VIDEO-RULES.md` in full before video, photo, thumbnail, cover, audio or publishing work. For finalization read publishing.md, thumbnails-covers.md and ads.md. For client jobs read client-work.md. For AI shots read ai-generation.md. December photo labels and “Never start a handoff yourself” in the core take precedence over earlier wording. Memory: `exercise-demos-real-broll-first`, `broll-always-colour-corrected`, `setup-owner-codex`.
+
+Before acquiring an edit slot, building graphics or rendering any cut, check for spoken narration on the drives, shoot footage reports or Google Drive. If missing, mark the job `blocked` in the Edit Queue and stop immediately to ask Dan. For remote reviews use `notify_review.py` on the M6 and notify in chat.
+
+Exercise demos: search the clip library for real footage of that movement. Generate an AI demo only for a movement with no real footage, and add it to the next-shoot pickup list.
+
+Active edit cap checklist, from routing through release: at most 5 video edits, M6 (2 slots) and M2 Pro (3 slots). Run `editroute.py pick`, then `editcap.py acquire` on the selected Mac. Exit 3 means wait (arm the auto-start, tell Dan, stop). Stopping for Dan’s review releases the slot. Setup and thumbnail tasks are exempt.
+
+For reviews, follow the cross-family table below. Astra or Neon must actually watch and listen. Opus and Fable judge from frames and audio measurements. For the Google subscription, see the core and ai-generation.md.
+
+Before spending on cutdowns or pipeline tests read “Categorize every video before editing it”. An ad (`AD`) gets its vertical, square and 1-minute versions and nothing else. Long-form content (`LFC`) gets Shorts cut from it and nothing else. Stop a wrong-kind request and tell Dan in one line. Only his own words naming that video and that format override this.
+
+- Video reviews: cross-family reviewers (Dan, 2026-12-11)
+- Sales-video editing priorities
+- AI-extended real photos keep the real-photo label (Dan, 2026-12-10)
+- Quizzes in video edits use an iPhone frame (Dan, 2026-12-10)
+- Great Again T end screens (Dan, 2026-12-10)
+- Video setup handoffs go to Codex (Dan, 2026-12-10)
+- Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
+- Past-channel credibility
+- AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)
+- Transformation photos in every video edit (Dan, December 2, 2026)
+- Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
+- First review for every new Great Again T ad (Dan, 2026-11-30)
+- The editor chooses takes (Dan, 2026-11-30)
+- Never produce a silent video when narration is missing (Dan, 2026-11-30)
+- Editing drive order (Dan, 2026-11-30)
+- Benchmark every video against approved Claude/Codex masters before Dan's review (Dan, 2026-11-29)
+- Always notify Dan when a video is ready for review (Dan, 2026-11-29)
+- Shorts from long-form: review vertical drafts first (Dan, 2026-11-16)
+- Every B-roll insert is corrected and checked in the finished film (Dan, 2026-11-16)
+- Narrated exercise demo timing (Dan, 2026-11-16)
+- Source footage length (Dan, 2026-11-15)
+- AI imagery disclosures depend on deception risk (Dan, 2026-11-15)
+- Active edit cap: 5 edits at once (Dan, 2026-10-21)
+- Meal showcases: appetizing food and visible photos (Dan, 2026-11-14)
+- Exercise demos: real B-roll first, AI only without it (Dan, 2026-11-13)
+- Empty gym backgrounds stay still (Dan, 2026-11-08)
+- Review export default (Dan, 2026-11-02)
+- Finalizing a video always includes its setup handoff (Dan, 2026-11-02)
+- Tier-list long-form standard (Dan, 2026-11-01)
+- Silent checks, sound-ready owner handoff (Dan, 2026-10-28)
+- Green-screen editing and reaction format (Dan, 2026-10-25; routing changed 2026-10-27)
+- Approved chroma key for all green-screen videos (Dan, 2026-10-21, replaces 2026-10-20)
+- Video rounds: automatically start, verify and transfer pins (Dan, 2026-10-20)
+- Standing authorization for render-queue checks (Dan, 2026-10-20)
+- Real-photo disclosure wording (Dan, 2026-10-17)
+- Video graphics use Soft Blue Light HyperFrames motion (Dan, 2026-10-17)
+- Always name videos by title when talking to Dan (Dan, 2026-10-17)
+- Video task names in the sidebar (Dan, 2026-10-16)
+- Later-round video review timestamps (Dan, 2026-10-10)
+- Categorize every video before editing it (Dan, 2026-10-04)
+
+## Video reviews: cross-family reviewers (Dan, 2026-12-11)
+
+Standing rule for Claude, Codex and Antigravity. Every video's independent review runs on model families other than the one that edited it, because a model reviewing its own family's work shares its blind spots. Families: **Claude** (Opus, Fable), **GPT** (Sol, Astra), **Gemini** (Neon). The editor's own gates and self bake-off still run; the editor's family never writes the independent review.
+
+| Editor | Routine video | Critical video |
+|---|---|---|
+| Opus | Astra + Neon | Fable + Astra + Neon |
+| Neon | Opus + Astra | Fable + Opus + Astra |
+| Astra or Sol | Opus + Neon | Fable + Opus + Neon |
+
+- **Critical:** client videos (Joint Vigor and other SRM jobs), VSLs and upsells, website videos, paid ads, and anything Dan marks critical. Everything else is routine.
+- At least one reviewer must actually watch and listen (Astra or Neon). Opus and Fable judge from frames and audio measurements.
+- If Claude usage is short, drop the Opus review on routine videos first, never the only watching reviewer.
+- Reviewers work blind: no editor notes, no other reviewer's report. The editor fixes or answers every finding before Dan sees the cut.
+- Neon runs through official `agy -p` (rule above); Astra through Codex on the ChatGPT subscription; Opus and Fable through the `ra-reviewer` agent. This replaces the three-review Fable trial. Build: `Handoffs/handoff-20261211-cross-family-review-build.md`; two-video test: `Handoffs/handoff-20261211-cross-family-review-test.md`. Memory: `cross-family-video-reviews`.
+
+## Sales-video editing priorities
+
+For every client video, the client’s latest explicit editorial direction takes precedence over an internal handoff. Editors and reviewers follow the [shared client-direction rule](.claude/skills/_shared/VIDEO-RULES.md#client-direction-takes-precedence-over-the-handoff).
+
+For sales-video work, follow the [direct-response editing rule](.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion. In handoffs and status replies, carry forward [settled editorial decisions](.claude/skills/_shared/VIDEO-RULES.md#study-details-do-not-hold-up-approved-edits).
+
+## AI-extended real photos keep the real-photo label (Dan, 2026-12-10)
+
+Standing rule for Claude, Codex and Antigravity. A real photo enhanced with AI, such as an extended background or a body edge the frame cut off filled in so the person is whole, is still a real photo when it accurately depicts reality. It keeps **Real Photo of Me** / **Real Photos of Me** and gets no AI-generated label. The AI label is for images that are wholly or fundamentally AI-generated. Do not swap such an image for a cropped original that cuts Dan off, and do not flag it in reviews. Dan, on the gray-shirt before photo with his daughter: "This is the real image." Memory: `ai-extended-real-photos-keep-real-label`.
+
+## Quizzes in video edits use an iPhone frame (Dan, 2026-12-10)
+
+Standing rule for Claude, Codex and Antigravity. Whenever a new or revised video shows a quiz interface, present it inside a realistic iPhone frame. Apply this to quiz inserts beside Dan and to standalone quiz shots. Keep the quiz screen legible and preserve the approved quiz content, interactions and edit timing. Follow the [shared graphics standard](.claude/skills/_shared/GRAPHICS-STANDARDS.md#quiz-interfaces-in-video).
+
+## Great Again T end screens (Dan, 2026-12-10)
+
+Use GAT S05 Round 10, Mirrored B, as the standard vertical end screen for Great Again T. Use the horizontal adaptation of that same design for landscape ads. Keep the moving flag with stars on the left, bold white headline, realistic iPhone and down arrow. Match the phone content and exact headline to the ad's destination. Follow the [shared graphics standard](.claude/skills/_shared/GRAPHICS-STANDARDS.md#great-again-t-end-screens).
+
+## Video setup handoffs go to Codex (Dan, 2026-12-10)
+
+All AIs, including Claude, Codex and Gemini in Antigravity, address every new video setup handoff to Codex. This covers paid ads, organic long-form videos, Shorts/Reels, website videos, VSLs and checkout upsells. Give Dan the verified handoff path and a ready-to-paste Codex starter. Dan starts the setup chat himself. Reuse existing assets, approvals and cover picks, and follow the publishing rules for the video’s category. For setups requiring eight blind thumbnail choices, Codex makes five designs and uses Google Flow in signed-in Chrome for the three Google designs under the existing Flow rules. Codex uses approved marketing wording verbatim and flags missing wording for Dan while continuing technical setup.
+
+## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
+
+Standing rule for Antigravity, Claude and Codex across all video editing formats (Shorts, long-form, ads, website videos, and VSLs). Always choose exercise B-roll windows showing Dan actively performing reps throughout the clip, never sitting, resting, or pausing in a machine unless he is specifically talking about sitting/setting up or there is a very strong editorial reason. Verify candidate clip trim ranges with dense frame strips (0.5-1.0 s spacing) before locking the cut so pauses between sets never slip in. Full standard: `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `exercise-broll-active-reps-only`.
+
+## Past-channel credibility
+
+When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
+
+## AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)
+
+For moving AI scenes that require disclosure, use **Dramatization - AI-generated animation** (`scene_text(motion=True)` from `.claude/skills/_shared/scene_disclosure.py`) in small phone-readable light-gray (`#C8CDD1`) Poppins Medium text with a dark edge and subtle shadow, horizontally centered near the bottom of the finished frame for its full duration (clear of captions and watermarks). Never use old top-left `AI-GENERATED` corner pills on any format (including Shorts). Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
+## Transformation photos in every video edit (Dan, December 2, 2026)
+
+Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
+
+Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
+
+## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
+
+Standing rule for Claude, Codex and Antigravity across every video editing workflow (dedicated Shorts, Shorts from long-form, short ad cutdowns, long-form content, filmed ads, website videos, and VSLs). Whenever proposing spoken-line cuts, trims, or cutdowns (such as trimming a Short under 66 s / 60 s, tightening a Short extracted from long-form, or cutting down an ad or VSL), **always show the full continuous word-for-word transcript with strikethrough (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages) directly on the exact parts proposed for removal**, never only timestamp bullets or isolated snippets. Put the concise runtime math (current length, seconds removed, `1.0x` length, and accelerated length if speeding up) right below the transcript so Dan can read straight through in one pass and judge the exact flow. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `proposed-cuts-full-transcript-strikethrough`.
+
+## First review for every new Great Again T ad (Dan, 2026-11-30)
+
+Before building the longer cut, show Dan the first few seconds of the ad side by side in the RA-20 white kitchen and the Great Again T VSL wood kitchen. Use the same opening take, timing, framing, presenter color, voice, captions and graphics in both samples so Dan can judge the background. Record his choice for that ad. Dan preferred the white kitchen for RA-20.
+
+## The editor chooses takes (Dan, 2026-11-30)
+
+For all video edits, use the editor’s recommended take for every non-hook line and for hooks by default. Bring Dan only a genuinely difficult hook choice where strong reads compete, such as a delivery that sounds better versus a gesture that lands better with the food graphics. Compare the gestures with the intended graphics first. If a choice still warrants his judgment, show only the competing hooks in context and recommend one. When Dan delegates the hook, choose it and proceed. Routine take reels and first-minute take approval stops are retired.
+
+## Never produce a silent video when narration is missing (Dan, 2026-11-30)
+
+Standing rule for Claude, Codex and Antigravity. Dan (rejecting Pushup Masterclass `RO-09` LFC R2): *"We can't ship a video like this. You shouldn't have edited it without any narration. It doesn't even make sense. Let's make a standing rule in the future where, if you can't find the narration, don't ever produce any silent videos like this."*
+
+- **Check for spoken narration before any production:** Before acquiring an edit slot, building graphics or rendering any cut (long-form, Short, ad, website video or exercise demo), confirm that spoken narration exists (filmed talking A-roll, recorded voiceover, or an explicitly approved voiceover track).
+- **Stop and block if narration is missing:** If you cannot find the spoken narration on the drives, shoot footage reports or Google Drive, **do not** assemble a silent, music-only or title-card-only video. Mark the job `blocked` in the Edit Queue with what is missing, and stop immediately to ask Dan (film it, record/generate voiceover, or drop it).
+- **Exception:** Only build a silent or music-only finished video if Dan explicitly asks for a silent video in the current request (reusable raw B-roll / clip-library exports are source assets, not finished videos). Older handoff notes such as "demonstration only" do not authorize shipping a narration-free video. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `no-silent-videos-without-narration`.
+
+## Editing drive order (Dan, 2026-11-30)
+
+Prefer the assigned Mac’s directly attached editing SSD (SSK SSD on the M6, Extreme on the M2), then its internal SSD when the work leaves at least 80 GB free. If neither fits, check both fast drives on the other Mac and run on the drive’s owner when the job can move. Expansion is for originals and checksummed archives. Use it for edits only when fresh owner checks confirm all four faster drives lack room for that specific job and the M2 can reserve enough room on Expansion. Busy slots, missing volumes, permission failures, cached readings and unreachable Macs do not count as shortages. Give `renderq.py workdir JOB --need GB` the peak additional space for staged media, scratch, intermediates and exports. Keep running rounds in place. Move older work between rounds using a verified copy, a small local render and an updated owner path. Keep the original and review links. Never rely on Expansion as the only copy. See `.claude/skills/_shared/jobarchive/README.md` for nightly archiving.
+
+## Benchmark every video against approved Claude/Codex masters before Dan's review (Dan, 2026-11-29)
+
+Standing rule for Antigravity/Gemini, Claude and Codex. Before presenting any video cut or review page to Dan, benchmark the rendered video side-by-side against an approved Claude or Codex master from the same shoot/format across **colour, voice, B-roll continuity, framing, graphics, and pacing** (by measurement and by eye at native size). Reuse Claude/Codex's proven pipelines rather than simplified substitutes (for example, 8/28 outdoor pool rolls use Claude's 65-point `ra14/round2/colour/lab.py` LUT with highlight knee, vibrance, S-curve contrast, and skin-only golden hue rotation + bright daylight-matched B-roll; voice fits EQ with `voice_chain.py` first and **appends** Dan's Oct-12 bass lift onto the fitted EQ instead of replacing it). If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan. Full checklist: `.claude/skills/_shared/VIDEO-RULES.md`. Memory: `benchmark-against-claude-codex-before-review`.
+
+## Always notify Dan when a video is ready for review (Dan, 2026-11-29)
+
+Standing rule for Claude, Codex and Antigravity. Whenever any video edit, cut or reviewable round is ready for Dan's review, actively notify him right away: post the review link and two-box wrap-up in chat AND send a macOS notification on his M6 via `python3 .claude/skills/_shared/notify_review.py <JOB> --title "<Title>" --url "<Review URL>"` (also fired automatically by `queue.py set <ID> delivered|draft_review` and `editcap.py release <ID> --review`, including over SSH from the M2). When a chat launches a video edit in the background or remotely on the M2 (for example via SSH), do not leave it silent: monitor or schedule a wake-up check so the chat itself alerts Dan as soon as the review page is live. Memory: `notify-when-video-ready-for-review`.
+
+Follow the [review handoff](.claude/skills/_shared/VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) for every reviewable round, including a separate worker on either Mac.
+
+## Shorts from long-form: review vertical drafts first (Dan, 2026-11-16)
+
+No separate horizontal selection previews for Shorts cut from long-form. The first review goes directly to actual 1080x1920 vertical drafts with colour-correction options, playable level-matched voice choices, normal captions/graphics/clip treatment, and each title with its full word-for-word transcript. The approved parent's look and voice may be the recommended baseline, but do not hide the alternatives. This supersedes the October 20 exemption from new look/voice choices. Segment selection can happen on the vertical review; the old Step 2 wording is not a mandatory stop before proposed vertical drafts.
+
+Keep the locked graphic family and safe geometry, later-round choices, and final-approved masters. Horizontal source footage and essential-action panels inside a vertical remain allowed. New AI start/end-frame and motion approval gates still apply. Applies to Claude and Codex. SL-36's three segments were approved November 16 and now proceed to actual vertical reviews.
+
+## Every B-roll insert is corrected and checked in the finished film (Dan, 2026-11-16)
+
+Every inserted B-roll clip must be colour corrected and optimized before review. Preserve its source and correction recipe, compare it with the surrounding presenter and appropriate approved references, then inspect its actual final rendered appearance. A library flag or recipe labelled "graded" is not proof. Flat, washed-out, crushed or neon footage is a defect to fix before delivery. This reinforces the existing rule without changing gates or thresholds. DS-51 R1's curls near 0:30 and seated press near 0:37 were rejected on appearance and must be visibly corrected.
+
+## Narrated exercise demo timing (Dan, 2026-11-16)
+
+Target 10–15 seconds for every new or revised narrated exercise demo, never under 10 seconds. Avoid dead air at the beginning, between instructions and at the end. Keep only natural brief phrasing pauses, with cues aligned to the visible movement. End the picture when the final complete spoken word and its natural decay finish. Never pad the length with silent reps, a hold or room tone; add useful setup, movement, tempo, breathing or mistake explanation when needed. Existing approved demos stay approved. The new rule in `.claude/skills/_shared/VIDEO-RULES.md` supersedes the old1-second tail recipe. Batch9 real side lateral footage B0450 was accepted by Dan for use; do not hold that source again for the previously alleged pour-form problem. Batch9's reviewed curl is Hammer Curl (`db-hammer-curl`), not supinated Dumbbell Curl (`db-curl`); keep those exercise identities separate.
+
+Full shared policy: `.claude/skills/_shared/VIDEO-RULES.md`, "Narrated exercise demos end with the last spoken word". This supersedes older 15-second-only, 15–25-second and silent-tail recipes.
+
+## Source footage length (Dan, 2026-11-15)
+
+Preserve the full take when clean. Remove only obvious junk or visible AI/physics/text faults, with exact excluded frame ranges and reasons. Keep every usable clean section, separately when a fault interrupts the shot; do not concatenate a fake continuous take or impose an arbitrary 2–5 second crop. The final editor chooses length in context. This applies to new/revised source-clip reviews and clip-library filing, including Flow batches; preserve existing approvals. Full policy: `.claude/skills/_shared/VIDEO-RULES.md`, "Preserve clean source footage".
+
+## AI imagery disclosures depend on deception risk (Dan, 2026-11-15)
+
+Applies to every new or revised video made by Claude or Codex. Disclose AI imagery when viewers could reasonably feel deceived if they mistook it for a real image. Images of people almost always need disclosure, especially fabricated physiques, transformations, before/after pictures or apparent real-world proof. Ordinary illustrative food, landscapes and other non-person shots usually do not need an on-screen AI disclaimer when they are not deceptive. Non-person imagery still needs disclosure when its presentation could mislead viewers about actual evidence, events or results. Do not add blanket AI labels to harmless food or landscape illustrations.
+
+Keep internal source/provenance records even when no on-screen label is needed. Preserve the real-physique-photo wording “Real photo(s) of me, not AI-generated”, existing thumbnail/moving-footage exceptions, and safe placement for labels that are needed. Apply this risk-based rule before older blanket instructions to label every AI image or clip. Previously approved exports stay unchanged unless Dan requests revision. DS-39's ending food labels are explicitly removed at his request.
+
+## Active edit cap: 5 edits at once (Dan, 2026-10-21)
+
+- At most 5 video edits (Claude and Codex together) do production work at once. Every edit runs `python3 .claude/skills/_shared/editcap/editcap.py acquire <JOB>` before its first render, generation or build; exit 3 means wait (arm the auto-start, tell Dan, stop). Stopping for Dan's review releases the slot (`release <JOB> --review`); waiters start by release date, automatically. Setup and thumbnail tasks are exempt. `editcap.py status` shows the line. Rule: `.claude/skills/_shared/VIDEO-RULES.md`, "Active edit cap".
+- **Two Macs (2026-11-14): the M6 (Dan's Mac, 2 slots) and the M2 Pro (headless, 3 slots, has the drives).** Before the first `acquire` of a new edit, run `python3 .claude/skills/_shared/editroute/editroute.py pick <JOB> --kind <SFC|SFL|LFC|AD|ADCUT|VSL|EXDEMO> --round <N>`; it prints `m6`, `m2` or `wait` and why. Start an edit for the other Mac there (Claude: the app's SSH connection `m2`; Codex: `ssh m2 codex exec`) and `acquire` on that Mac. Review pages made on the M2 open on the M6 at the same `http://127.0.0.1:PORT/` link; give Dan that link. Footage for an M6 edit: `editroute.py fetch`; finals from an M2 edit: `editroute.py push`. `editroute.py status` shows both Macs. Rule: VIDEO-RULES.md, "Two Macs".
+- **Dan names a Mac (2026-11-14):** honor his choice. Before starting production, compare it with the normal routing recommendation using current load and job needs. If the other Mac has a clear advantage, explain that advantage briefly and wait for Dan to choose; never silently switch or treat silence as agreement. If he confirms his original Mac, use it and wait there if full. If there is no useful alternative recommendation, proceed without asking. A job already underway stays where it is unless Dan explicitly requests a move. Details: VIDEO-RULES.md, "Two Macs".
+- **Existing edits resume automatically in the original chat (Dan, 2026-11-14):** on every resume, locate the Mac holding the job with `.claude/skills/_shared/editroute/resume.py check <JOB>`. Keep the original chat as the sole editor and run its commands on that Mac with `resume.py run <JOB> -- <command>`, including editcap/renderq and build-file reads/writes. Do not ask Dan to add a routing prompt, open another chat or restate prior approvals. `editcap.py acquire/heartbeat/wait` also checks ownership before local acquisition: exit 5 means execute remotely, exit 6 means ownership could not be checked and production must wait. Details: editroute/README.md, "Continuing in the original chat".
+
+## Meal showcases: appetizing food and visible photos (Dan, 2026-11-14)
+
+- Do not use the rejected chicken-and-broccoli plate in any new or revised meal showcase. This includes B0035_app-meal-photo-macro-analysis-chicken-broccoli_660x1434_9s.mp4, its macro-short/macro-results sources and stills or crops of the same plate. Dan: “It looks like dog food.” Prefer salmon with Brussels sprouts, or another genuinely appetizing meal. This rejects that specific plate, not every chicken recipe. Preserve historical approved exports unless Dan requests a revision.
+- Never showcase a meal or recipe with text alone. Show an existing app/VSL screenshot or recording with a clear, prominent image of the food, as in the AbsByAI VSL. Keep a food image visible when showcasing meal or recipe choices; recipe names, ingredients, calories and macros support it. For a calorie-tracking walkthrough, show the real app action and its matching calorie result after the meal photo. A static meal photo alone does not demonstrate tracking. Do not spend a recipe-variety beat on a text-only list or a single recipe: show multiple distinct recipe photos when that is the spoken point.
+- Reuse existing approved VSL/app assets first. Verify the actual image, dish and provenance before choosing; match displayed food, recipe, calories and macros to the same verified source. Never place a salmon photo over the old chicken’s 363-calorie result or mix different salmon results. Keep food photos, captions and key points readable in the final native frame.
+
+Memory and asset details: `Docs/memory/meal-showcases-appetizing-photo-first.md`.
+
+## Exercise demos: real B-roll first, AI only without it (Dan, 2026-11-13)
+
+For Claude and Codex. Dan, approving the real-footage pilot (cable crunch, leg press, pull-up): "This is definitely better than the AI versions... Let's redo everything that we have B-roll with, with real stuff, and only things we don't have B-roll with will be done with AI." Before building any exercise demo, search the clip library for real footage of that movement; if it exists, cut a real demo (format, tools and traps: `Handoffs/handoff-20261109-real-broll-exercise-demos.md`, gate format `exercise-demo-real`). Generate an AI demo only for a movement with no real footage, and add it to the next-shoot pickup list. Real demos replace installed AI demos wherever both exist, gym and home footage alike. Batch handoffs: `Handoffs/real-demos/`. **Length (Dan, 2026-11-16):** target 10–15 seconds, never under 10, with no dead air. End with the final complete spoken word and natural decay. Show enough reps and narrate more cues (pace of the reps, tempo, breathing, a common mistake) to fill it; when the clean footage runs short, chain more angles or reps rather than ship a short demo, and say so in the review.
+
+## Empty gym backgrounds stay still (Dan, 2026-11-08)
+
+For Claude and Codex: in an empty gym, no unused weight stack, machine, cable, bench or other background object may move by itself. A stack linked to the exercise being demonstrated may move only with that exercise. For locked shots, check every native frame outside a narrowly reviewed per-frame person/prop mask with `.claude/skills/exercisegeneration/reference/background.py`; a few tracker boxes or a contact sheet are insufficient. Recheck the final narrated review file too. The independent reviewer inspects the masks and all visible unused equipment, including areas briefly hidden by the bar. Fix any unexplained movement before review.
+
+## Review export default (Dan, 2026-11-02)
+
+Use 1080p by default for every video review. Make a smaller copy only if actual 1080p playback struggles. Do not routinely build both 540p and 1080p or defer 1080p until approval. See `.claude/skills/_shared/VIDEO-RULES.md` for the shared rule. Preserve exact-file checks and sound-ready handoff.
+
+## Finalizing a video always includes its setup handoff (Dan, 2026-11-02)
+
+Every video finalization includes a complete setup handoff for Codex in the same reply. Include the approved master/hash and approval, thumbnail or cover choices and Dan's pick, backup, metadata, platform setup, queue or shared waiting-list placement, verification and a setup receipt. Add it to `Handoffs/README.md` OPEN, and give the ready-to-paste starter prompt, recommended model/effort and “start now” instruction directly in chat. Never wait for Dan to ask. An edit being finalized is not a video being set up, uploaded or scheduled. Reuse an existing setup task/handoff instead of duplicating it; include any remaining approved revision in that handoff. Follow the full rule in `.claude/skills/_shared/VIDEO-RULES.md`, “Final approval always hands off to setup.” Existing cover-pick and publication approvals still apply; a handoff request alone does not create or message a task.
+
+## Tier-list long-form standard (Dan, 2026-11-01)
+
+Ab Exercise Ranking R3 is the approved format for tier-list/ranking instructional films, with its close, vivid real moving B-roll, enlarged readable ranking panels, Soft Blue Light motion and teaching/recap structure. Exact master/hash and method: `.claude/skills/longform-edit/reference/tier-list-standard/README.md`. Two source corrections remain: ab wheel must show slow controlled full extension with arms locked; the too-fast example is mistake-only. Vacuum clips must show the stomach unobstructed, usually starting on the clear portion; a blocked lead-in is allowed only when the full useful clear action follows. Audit all reuses, including tiny panels/backgrounds. Format approval is not final-film or upload approval.
+
+## Silent checks, sound-ready owner handoff (Dan, 2026-10-28)
+
+- Automated video/audio checks stay silent. On managed review pages, use **Start silent checks** before any play, audition, seek, source switch or recovery test (or open with `?review_mode=automation`). Verify the actual media is muted. Browser input cannot distinguish a task's trusted click from Dan's, so tasks must explicitly enter check mode.
+- After checks, use **Finish checks for owner**. Cancel queued recovery/play callbacks, pause every player, verify every player is actually paused, then enable normal audio WITHOUT playing. Preserve the chosen per-player volume, including zero. If pause or recovery verification fails, keep everything muted and report the failure; never unmute playing media or autoplay audible media.
+- Hand the page to Dan paused with sound ready: his next deliberate native Play or context/audition Play click includes audio without a separate unmute click. Play/source/reset hooks must respect owner mode. Background play calls after handoff must not autoplay or re-mute the owner player. Re-enter silent check mode before any later automated testing.
+- Shared helper: `.claude/skills/_shared/review_player.js`; buttons call `window.AbsReviewAudio.beginChecks()` / `.handoff()`. A normal owner URL starts paused/sound-ready after the same safe pause verification; the automation query keeps it muted until handoff, which removes that query. Playback readiness is not a QA pass or content approval.
+- Use offline audio decoding, waveforms, loudness/true-peak/clipping/silence measurements and supported non-speaker model/file inspection. Say what actually ran; numerical results and silent playback are not an audible listening pass. Keep unsupported perceptual checks incomplete.
+- Do not alter Mac volume, Wispr Flow, microphone permissions, audio routing, exported audio or scheduled media. Other native/external players follow the same mute-for-checks, pause/verify, enable-audio-for-owner sequence where supported. This is a workflow, not a new permission rule or verified app-wide switch. Existing open pages/tasks need to reload/read the update. This supersedes leaving owner players permanently muted.
+
+## Green-screen editing and reaction format (Dan, 2026-10-25; routing changed 2026-10-27)
+
+**Bill Maher Fat 90-Year-Old Codex R5 is the standard format for all reaction Shorts.** Dan chose it over the finalized Claude version: smooth full-screen vertical → horizontal speaking clip → silent clip behind Dan, title ABOVE the horizontal video, and Codex's colour on both Dan and the clip. Start with the real 0.40-scale lower-left reaction, flush left/bottom with laptop; introduce the titled horizontal panel while the clip is still speaking; hand over to Dan with that clip silently moving behind his foreground hair; then the moving Soft Blue Light field. Fit the timing to each source, preserving R5's sequence and visible look. Exact approved master/hash, recipe and geometry: `.claude/skills/shorts/reference/ds40-codex-r5-reaction-format/README.md`. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`.
+
+This replaces the Hormozi Fat Guy Claude R2 and earlier Bill Maher Claude format defaults. R5 uses the existing house Claude R2 key algorithm; source calibration and exact-file QA remain required. Existing approved masters and the setup handoff are preserved; this lock does not launch production or upload. Other editing categories and setup keep their recorded routing.
+
+**No AI owns green-screen editing (Dan, 2026-10-27, replaces the 10-25 "Codex owns green-screen" rule).** Dan: "I've changed my mind about that rule of doing green screen on Codex because this edit was so good... let's not have any rule for which one. Codex is untested, but I think Claude is our likely champion for long-form green screen, probably Codex for the short form." A video stays with the AI it started on (the 2026-10-20 rule). For new green-screen long-form, recommend Claude Opus 5.5 High. Route the next new reaction Short to the one-job Astra 6.2 High trial above. After that trial, the normal lean is Codex Sol High for new reaction Shorts pending Dan’s decision.
+
+**Long-form green-screen backgrounds are locked (Dan, 2026-10-27).** Every long-form green-screen commentary video uses the shared template `.claude/skills/_shared/greenscreen-bg/` as built in RO-24 round 3: the background is never plain and changes on cuts with what Dan is saying. Dan: "I want to lock this as our permanent format." Do not reopen the style. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`.
+
+**Reacting To Celebrity Ozempic Transformations R5 is the long-form green-screen standard (Dan, 2026-10-30).** Dan: "Let's lock this in as our standard way to do the long-form green screen videos." It widens the background lock to the whole film, Claude and Codex: AI hook, person-by-person clips with Dan reacting in the corner, backgrounds matched to his words, full-screen real photos on the exact line, study cards to scale, recap, close. A new film changes facts, script, photos and clip windows, not the build. Exact master, hash and build order: `.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`. Reaction Shorts keep Codex R5.
+
+## Approved chroma key for all green-screen videos (Dan, 2026-10-21, replaces 2026-10-20)
+
+Every green-screen video is keyed with Claude's Bill Maher Fat 90-Year-Old R2 key, Claude and Codex alike. Dan: "let's lock this chroma key as our default way to chroma key things. I want all green screen videos keyed out like this" and "Let's make all our future chroma keys this clean and make this a standard." It replaces the Codex R3 key locked the day before. The bar: edges steadier than the camera's own picture with motion removed, dark rim no worse than the source, nothing see-through over saturated pink (watch, glasses), no specks, strands and motion blur kept, measured with the shared scripts before Dan sees it. Method, exact code and hashes: `.claude/skills/_shared/chroma-key/README.md`. Calibrate plate, crop and hold-out boxes to each source; never average across a cut. Do not reopen the accepted style. This locks keying only; grade and audio stay per video, and already approved exports stay as they are.
+
+## Video rounds: automatically start, verify and transfer pins (Dan, 2026-10-20)
+
+- Dan's revisions start the next round automatically. The editor decides same task versus fresh handoff from stage, remaining work and context; never ask Dan to start a card or manage pins. Small, recent, contained work under about 40% context can stay here: advance the round/title and folder, keep it pinned. A fresh task gets the next round, starts in this project, is pinned and verified started before only its recorded predecessor is unpinned. Never unpin unrelated tasks, archive/delete the old task, or interrupt another editor.
+- **Model default (Dan, 2026-10-20, evening; replaces the Sol-for-everything default of the same morning):** a video stays with the AI it started on. Every round of a video started on Claude defaults to Opus 5.5 at high effort; every round of a video started on Codex defaults to the newest available stable Sol at high effort, currently `gpt-6.2-sol`. The next new reaction Short has an explicit Astra 6.2 High trial exception for its first cut. Only Dan's explicit request moves a video to the other AI. Dan: *"default to Opus High for things that we started on Claude and Sol High for things that we started on Codex, unless I explicitly request different."* Why: his Claude limit was nearly burned up. Resolve Sol against the supported destination/client catalog; never invent future IDs. Starting a prior round with Astra is not an override for later rounds. This takes precedence over older routing and saved handoff model pins. A model change queued in an active task applies to the next turn; stop the current turn before production under the new setting.
+- Execute with `.claude/skills/_shared/video-rounds/README.md` and its controller on an actual revision. It reserves one round journal, preserves approval hashes, prevents duplicate child creation, records one production owner and superseded pointers, and verifies pin transfer. Use only available supported tools. If create/start/pin is unavailable or uncertain, keep the old pin, report the exact limitation and reconcile before retrying. Installing or testing this workflow does not authorize launching a real edit. Full policy: `.claude/skills/_shared/VIDEO-RULES.md`.
+
+## Standing authorization for render-queue checks (Dan, 2026-10-20)
+
+- Always check active render jobs and the render queue without asking Dan for permission, in every task. This includes reading queue state (`python3 .claude/skills/_shared/renderq/renderq.py status`) and running the shared build-cap/process checks before rendering or quality checks.
+- **The render queue enforces the build cap in code (2026-10-20).** Start any number of video jobs; heavy steps (encodes, renders, Whisper, checks) wait their turn in one first-come line shared by Claude and Codex. Never hold a job back or write a wait loop because other builds are running. Rule and commands: `.claude/skills/_shared/VIDEO-RULES.md`, "Video builds: the render queue".
+- Dan: "Going forward you are always authorized to check the queue for active render jobs. Do not ask me for permission to do this again in any task."
+- This is a standing read-only authorization across tasks, not permission to cancel or modify another session's jobs.
+
+## Real-photo disclosure wording (Dan, 2026-10-17)
+
+Real photographs remain labelled “Real photo(s) of me, not AI-generated” even if retouched or touched up. Do not label them “retouched photos.” AI imagery follows the November 15, 2026 deception-risk rule below; images of people almost always need the AI label. Preserve internal provenance and existing thumbnail/real-moving-footage exceptions. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`.
+
+## Video graphics use Soft Blue Light HyperFrames motion (Dan, 2026-10-17)
+
+Every new or revised video graphic uses the Soft Blue Light theme and real HyperFrames motion throughout its screen time. A full-screen graphic keeps its Soft Blue Light field moving, with appropriate continuing accent or bar motion; a static image with only word reveals or an entrance is not enough. Preserve approved copy and layout when Dan requests motion only. Existing approved graphics stay locked unless he asks to revise them. Full rule and moving references: `.claude/skills/_shared/VIDEO-RULES.md`.
+
+## Always name videos by title when talking to Dan (Dan, 2026-10-17)
+
+- Whenever you mention a video to Dan (chat, wrap-up boxes, recommendations, handoff summaries, review pages), give its recognizable title, e.g. "Calories: The Reason You're Not Losing Weight (RO-10)". A code like RO-10, SL-15 or RA-07 may follow the title, never stand alone. Why: Dan cannot tell which video a code means.
+
+## Video task names in the sidebar (Dan, 2026-10-16)
+
+- On creation or resume, replace any code-based sidebar title or suggested handoff title with the recognizable video title. This includes offer and script shorthand such as `GAT L04`.
+
+- Every video editing task uses `<Recognizable Video Title> <Type> R<round>`: a few words that identify the video, then its type, then `R1`, `R2`, etc. Examples: `Top 1% LFC R2`, `I'm 41 Wasted Life LFC R2`, `Stop Deadlifting SFC R1`, `Top 1% SFL R1`.
+- `LFC` means long-form content; `SFC` means dedicated short-form content; `SFL` means shorts extracted from long-form. Existing paid-ad labels remain `AD` (with existing V/S/Sh format markers where applicable). This is a sidebar naming rule, not a change to job IDs or internal content schemas.
+- Rename at the start, preserve the actual round on resume of the same task (a handoff to a new task always takes the next round number), and use the same format in recommended task names and handoff starter prompts. Never put queue IDs in the chat title or lead with `Prepare`, `Edit`, `Continue` or an editor's name. The video title comes first. Use the condensed `R2`, not `Round 2`.
+- Upload/setup tasks retain their `Setup` suffix. Full editing naming rule: `.claude/skills/_shared/VIDEO-RULES.md`, "Video editing task names".
+
+## Later-round video review timestamps (Dan, 2026-10-10)
+
+- When a video is mostly finished and a later round changes only a few things, always deliver a concise revision list in chat with exact timestamps in the new full film and short watch ranges around each change. Link available repair clips. Dan should not need to watch the whole film again to find a few revisions. This applies to all video workflows and both Claude and Codex. Full procedure: `.claude/skills/_shared/VIDEO-RULES.md`.
+
+## Categorize every video before editing it (Dan, 2026-10-04)
+
+- **Every video is CONTENT or an AD. Decide which before any edit work and state it on the first line of the task and of every handoff** (the sidebar type already carries it: `LFC`, `SFC`, `AD`).
+- **Long-form content (`LFC`) gets Shorts cut from it (`/shorts`) and nothing else.** No full vertical, no square, no 1-minute version of the whole video.
+- **An ad (`AD`) gets its vertical, square and 1-minute versions (`/shortad-from-longform`) and nothing else.** No batch of organic Shorts cut out of an ad.
+- A dedicated Short (`SFC`) is already the short: nothing is derived from it.
+- **A task, handoff, queue job or test run that asks for the wrong kind: stop before spending anything and tell Dan in one line.** Only his own words naming that video and that format override this. A pipeline proof run uses a video of the right category.
+- Why: on 2026-10-03 a session spent about seven hours and 1.6 million judge tokens on a vertical and a 1-minute cut of the Calories long-form that nobody needed.
+
+Full rule: read `.claude/skills/_shared/VIDEO-RULES.md`.
+
+**October23 footage:** Read `Docs/OCTOBER23_SHARED_EDITOR_ACCESS.md` before using this shoot. Both editors share159 finished Color C B-roll clips,26 favorites and32 filmed-content queue maps. Search the shared catalog before raw footage. Exercise names and Color C are finalized.
+
+- Always reuse Claude and Codex's proven shoot recipes (for example, on 8/28 pool rolls: Claude's 65-point `ra14/round2/colour/lab.py` LUT with highlight knee, vibrance, S-curve contrast, and skin-only golden hue rotation, plus daylight-matched B-roll, as approved in DS-25 R2 Look A; for voice: `voice_chain.py` fitted EQ first with Dan's October 12 bass lift + smooth mid/treble polish **appended**, never replacing the fitted EQ, verified 12/12 on `audio_gate.py`, as approved in DS-25 R2 Voice A).

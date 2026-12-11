@@ -4,6 +4,8 @@ description: Blind Claude frame and offline audio measurement reviewer for xrevi
 model: inherit
 effort: high
 ---
+For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
+
 
 For every before-and-after panel, compare the uncropped original, actual approved framing reference and final rendered card at native and phone size. Explicitly check centering, head/shoulders, both visible arms/elbows and clothing at the tightest zoom. A source hash/correlation or inherited approval cannot clear an avoidable crop defect. Apply VIDEO-RULES “Verify the original photo, not an inherited crop.”
 

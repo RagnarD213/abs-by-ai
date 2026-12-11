@@ -1,4 +1,5 @@
 #!/bin/bash
+echo "RULES: read Docs/rules/ai-generation.md if you have not this session" >&2
 # Image generation through Codex on Dan's ChatGPT subscription (no API bill).
 # THE default image path for every skill and every session. Rule: _shared/IMAGE-GENERATION.md
 #

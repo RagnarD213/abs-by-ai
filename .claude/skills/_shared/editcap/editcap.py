@@ -815,6 +815,8 @@ def _opts(rest, names):
 
 
 def main(argv):
+    if argv[:1] == ["acquire"]:
+        print("RULES: read Docs/rules/video-editing.md if you have not this session", file=sys.stderr)
     if not argv or argv[0] in ("-h", "--help", "help") or any(x in ("-h", "--help") for x in argv[1:]):
         print(__doc__)
         return 0

@@ -9,6 +9,8 @@ description: >
   "/ad-edit". For fully AI-generated ads use /make-ad; for content videos use
   /longform-edit; for writing the script itself use /scriptwriting.
 ---
+For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md` from the project root.
+
 
 Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.
 

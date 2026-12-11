@@ -4,6 +4,8 @@ description: >
   RETIRED 2026-11-10 (Dan: it "produces slop"). For writing any sales copy or sales script (ads, VSLs, sales letters,
   emails) use /dan-copywriting instead. For content video scripts use /scriptfromoutline; for polishing use /copy-edit.
 ---
+For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
 
 # Retired: use /dan-copywriting
 

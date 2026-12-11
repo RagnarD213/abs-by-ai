@@ -9,6 +9,8 @@ description: >
   "/shorts". For packaging a longform for upload (titles, description, thumbnails)
   use /youtube-packaging. For a fully AI-generated video ad use /make-ad.
 ---
+For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
+
 
 Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.
 

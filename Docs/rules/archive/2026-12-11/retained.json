@@ -18,33 +18,6 @@
   }
  ],
  [
-  "A011",
-  0,
-  null,
-  {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
-  }
- ],
- [
-  "A014",
-  0,
-  null,
-  {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
-  }
- ],
- [
-  "A017",
-  0,
-  null,
-  {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
-  }
- ],
- [
   "A026",
   0,
   null,
@@ -55,21 +28,11 @@
   }
  ],
  [
-  "A094",
-  0,
-  null,
-  {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
-  }
- ],
- [
   "C004",
   0,
   null,
   {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -77,8 +40,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -96,8 +58,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -105,8 +66,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -114,8 +74,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -123,8 +82,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -132,8 +90,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1,
-   "GEMINI.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -141,7 +98,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -149,7 +106,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/copy-and-scripts.md": 1
   }
  ],
  [
@@ -157,7 +114,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/personal-ops.md": 1
   }
  ],
  [
@@ -165,7 +122,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -173,7 +130,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/ai-generation.md": 1
   }
  ],
  [
@@ -181,7 +138,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -189,7 +146,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -197,7 +154,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/ai-generation.md": 1
   }
  ],
  [
@@ -205,7 +162,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/ai-generation.md": 1
   }
  ],
  [
@@ -213,7 +170,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/personal-ops.md": 1
   }
  ],
  [
@@ -221,7 +178,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/design.md": 1
   }
  ],
  [
@@ -229,7 +186,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -237,7 +194,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/ads.md": 1
   }
  ],
  [
@@ -245,7 +202,7 @@
   0,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -253,7 +210,7 @@
   2,
   null,
   {
-   "AGENTS.md": 1
+   "Docs/rules/design.md": 1
   }
  ],
  [
@@ -277,7 +234,7 @@
   0,
   11,
   {
-   "CLAUDE.md": 1
+   "AGENTS.md": 1
   }
  ],
  [
@@ -342,7 +299,8 @@
   6,
   {
    "AGENTS.md": 1,
-   "AI_COORDINATION.md": 1
+   "AI_COORDINATION.md": 1,
+   "Docs/rules/video-editing.md": 1
   }
  ],
  [
@@ -454,9 +412,10 @@
   9,
   10,
   {
-   "AGENTS.md": 3,
-   "GEMINI.md": 10,
+   "AGENTS.md": 2,
+   "GEMINI.md": 3,
    "AI_COORDINATION.md": 3,
+   "Docs/rules/video-editing.md": 3,
    "hub-clips.md@memory": 2,
    "hub-ads.md@memory": 2,
    "hub-private.md@memory": 2,
@@ -482,7 +441,9 @@
   3,
   {
    "AI_COORDINATION.md": 1
-  }
+  },
+  0,
+  17
  ],
  [
   "B003",
@@ -506,7 +467,9 @@
   6,
   {
    "AI_COORDINATION.md": 1
-  }
+  },
+  0,
+  17
  ],
  [
   "B003",
@@ -522,7 +485,9 @@
   11,
   {
    "AI_COORDINATION.md": 1
-  }
+  },
+  2,
+  7
  ],
  [
   "B003",
@@ -1725,7 +1690,7 @@
   2,
   3,
   {
-   "AGENTS.md": 1
+   "Docs/rules/video-editing.md": 1
   },
   510,
   703
@@ -1759,5 +1724,101 @@
   },
   0,
   102
+ ],
+ [
+  "C031",
+  0,
+  4,
+  {
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "C031",
+  5,
+  6,
+  {
+   "Docs/rules/video-editing.md": 1
+  }
+ ],
+ [
+  "C031",
+  9,
+  11,
+  {
+   "CLAUDE.md": 1
+  }
+ ],
+ [
+  "G005",
+  0,
+  3,
+  {
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "G008",
+  0,
+  6,
+  {
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "G008",
+  11,
+  15,
+  {
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "G009",
+  0,
+  6,
+  {
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "G009",
+  7,
+  14,
+  {
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "G012",
+  3,
+  4,
+  {
+   "Docs/rules/video-editing.md": 1
+  }
+ ],
+ [
+  "G013",
+  0,
+  1,
+  {
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "G013",
+  3,
+  4,
+  {
+   "GEMINI.md": 1
+  }
+ ],
+ [
+  "G013",
+  5,
+  6,
+  {
+   "GEMINI.md": 1
+  }
  ]
 ]

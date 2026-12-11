@@ -2,6 +2,8 @@
 name: instagram-posts
 description: Make @danrosefit Instagram/Facebook image posts (carousels and single cheat sheets) in Dan's approved template - The Fix, Receipts, Steal My Workout, cheat sheet - from a JSON content file and one render command, then queue picks in the Mon/Wed/Fri 5 PM image slots. Use whenever Dan asks for Instagram posts, carousels, image posts, photo posts, cheat sheets, "more like C1/C2/C3", or to queue image posts, even if he doesn't say "/instagram-posts". Reels and Shorts are /shorts; video covers are /coverimage.
 ---
+For Abs By AI, first read `Docs/rules/publishing.md` from the project root.
+
 
 # Instagram posts (@danrosefit image posts)
 

@@ -33,6 +33,8 @@ import argparse
 import json
 import os
 import sys
+if __name__ == "__main__":
+    print("RULES: read Docs/rules/publishing.md if you have not this session", file=sys.stderr)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ad_guard import AdGuardError, assert_organic  # noqa: E402

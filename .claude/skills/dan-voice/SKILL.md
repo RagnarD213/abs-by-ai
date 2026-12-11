@@ -11,6 +11,8 @@ description: >
   /ad-copy, /copy-edit, /ad-outlines, /shortsideas, /youtube-packaging) decide WHAT a piece says; this skill and its
   agents decide how it sounds.
 ---
+For Abs By AI, first read `Docs/rules/copy-and-scripts.md` from the project root.
+
 
 # /dan-voice
 

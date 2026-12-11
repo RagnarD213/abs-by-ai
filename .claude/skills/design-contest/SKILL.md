@@ -2,6 +2,8 @@
 name: design-contest
 description: Run a blind visual design contest for packaging, branding, websites or other design work. Use when Dan asks for competing designs from multiple models, a blind review, or subsequent rounds of an existing design contest.
 ---
+For Abs By AI, first read `Docs/rules/design.md`, `Docs/rules/handoffs-and-models.md` from the project root.
+
 
 # Design contest
 

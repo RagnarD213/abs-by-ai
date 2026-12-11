@@ -7,6 +7,8 @@ the page fetches. Refresh = run this, then republish the artifact with the same 
     python3 scripts/blotato/queue_artifact_data.py
 """
 import json, os, sys
+if __name__ == "__main__":
+    print("RULES: read Docs/rules/publishing.md if you have not this session", file=sys.stderr)
 from datetime import datetime, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from danrosefit_migration import api_key, fetch_schedules  # noqa: E402

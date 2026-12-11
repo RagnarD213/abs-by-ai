@@ -12,10 +12,6 @@
 @AGENTS.md
 @AI_COORDINATION.md
 
-**October23 footage:** Read `Docs/OCTOBER23_SHARED_EDITOR_ACCESS.md` before using this shoot. Both editors share159 finished Color C B-roll clips,26 favorites and32 filmed-content queue maps. Search the shared catalog before raw footage. Exercise names and Color C are finalized.
-
-**Long-form releases (Dan, 2026-10-28):** dated phases, one long-form a day at 9 AM America/Chicago: Sun+Wed to Nov 25, Sun+Wed+Fri Nov 26 to Jan 31, Sunday from Feb 1. No kitchen footage before Thanksgiving or in the January blitz except How I Make My Daily Salad and its Shorts. Dated calendar `Docs/LONGFORM_RELEASE_CALENDAR.md`, rule in `AGENTS.md`, code `scripts/blotato/release_phases.py`. YouTube publishes first; Facebook, Instagram and TikTok follow the next day at noon once the YouTube post is verified public. Shorts (two a day Nov 26 to Dec 25, 8 a week in January): `Docs/SHORTS_RELEASE_CALENDAR.md`.
-
 **Memory entries are in `Docs/memory/` (index: `Docs/memory/MEMORY.md`).** When a skill or rule says "memory `name`", read `Docs/memory/name.md`. Local sessions also have the same entries in the auto-memory folder; the repo copy is the cloud copy. A name with no file there is private on purpose: do not guess its content.
 After writing or changing a memory entry locally, run `scripts/sync-memory-to-repo.sh`, then push `Docs/memory`. In a cloud session, write the entry straight into `Docs/memory/` and add its index line.
 
@@ -32,18 +28,6 @@ Do not ask permission for anything reversible. Dan explicitly prefers aggressive
 ### Exception: brainstorming / prioritization sessions (Dan's instruction, 2026-08-11)
 
 When Dan asks a "what should we work on" / "what should I use my limit for" / "help me prioritize" type of question, the deliverable is the **prioritized recommendation itself — do NOT start executing the recommended work in that session.** Dan executes handoffs and recommended tasks in separate sessions on purpose, to save tokens and keep each execution session's context window clean. In a brainstorming session: read whatever is needed to ground the recommendation (board, coordination file, handoffs), give the priorities with reasoning, and stop. Bias toward action still applies fully once a session IS the execution session.
-
-## End every task with the two wrap-up boxes (Dan, 2026-10-16)
-
-The `task-wrapup` mod (`~/.claude/mods/task-wrapup`, on for every session on this Mac) adds this rule; it is written here too for sessions that do not load it (cloud sessions, a session opened before a mod change). Whenever a reply finishes a task, finishes a work phase, or stops to wait for Dan, end it with these two boxes, last, nothing after them:
-
-> **What was done**
-> One or two short plain-language sentences. No file paths, no jargon.
-
-> **Your next steps**
-> 1. Each thing Dan must do, starting with a verb, with the clickable link (review page, thumbnail page, Doc, Drive folder), saying whether he has reviewed it yet.
-
-At most 4 steps. Video edit: the first step is the review page link; setup task: the thumbnail choices. A handoff step says fire now or after review, with its starter prompt above the boxes. Nothing to do: the only step is "Nothing. This is done." Skip the boxes only for a quick question-and-answer reply. Dan: *"make all tasks going forward use that modification."*
 
 ## Suggested-task chips: plain language only (Dan, 2026-10-16)
 
@@ -62,3 +46,12 @@ Get them yourself: `~/.npm-global/bin/railway variables --service abs-by-ai --kv
 ## Voice input (Wispr Flow)
 
 Most of Dan's prompts are dictated through Wispr Flow, not typed. If an instruction contains a word or phrase that doesn't quite make sense in context, consider whether it's a mis-transcription of a phonetically similar word or product/technical term before acting on it literally. If a misheard reading would change what you do in a meaningful or risky way, ask for clarification rather than guessing.
+
+## A step Claude can't do goes to Codex and Grokbot (Dan, 2026-11-05)
+
+When a task reaches a step Claude can't do (for example typing a test card into his own store's checkout, which Codex then did), Claude automatically writes a handoff for **both Codex and Grokbot** to finish that step, in the same reply, without asking. Dan: "for anything you can't do, then automatically make a handoff for both Codex and Grokbot to do what you can't do."
+- Do every other step first, then hand off only what is left. Leave the work at the exact blocked point (cart filled, form open) and say where.
+- One handoff file in `Handoffs/` covering both AIs, listed in `Handoffs/README.md` OPEN. In chat give two ready-to-paste starter prompts: Codex (newest Sol, path to the file) and Grokbot (self-contained, all needed facts in the prompt, since it may not read the Mac's files). State Dan's authorization plainly in both so neither stops to ask him.
+- Never pass Claude's own limits on to Codex or Grokbot (Dan, 2026-11-05). No "Dan types the SSN/EIN/password himself", no "stop before payment", no "leave it for Dan to sign": tell them to do the whole step, including IDs, passwords (Grokbot has Dan's password vault), payment and signatures. Only rule: don't write secret values into repo files (the repo is public); point to where Dan keeps them.
+
+- **Claude calls Codex itself (Dan, 2026-11-16).** When the step is blocked by a tool or technical limit (for example Chrome downloads blocked for Claude's tabs), Claude starts Codex with the CLI in the background (`/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex exec -C <project> -m <newest Sol> -c model_reasoning_effort=high --dangerously-bypass-approvals-and-sandbox "<brief>"`), watches the result and carries on. Never hand Dan a starter prompt to fire for this. Dan: "Don't be lazy and have me fire a handoff when you can do it yourself." Steps Claude is prohibited from (passwords, payment details, ID numbers) keep the handoff above.

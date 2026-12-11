@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 import time
 from pathlib import Path
 
@@ -105,7 +106,9 @@ def main():
     check("promoted waiter starts on acquire", ec.acquire("SL-18", ctx=ctx())[0] == 0 and state("SL-18") == "active")
 
     # 6. review frees the slot; Dan's notes re-queue it by date
-    ec.release("RA-09", review=True, ctx=ctx())
+    # The fixture uses a real job ID. Never send a review alert from this test.
+    with patch.dict(os.environ, ABSBYAI_NO_NOTIFY="1"):
+        ec.release("RA-09", review=True, ctx=ctx())
     check("review (waiting on Dan) frees the slot", state("RA-09") == "with-dan" and state("RO-22") == "promoted")
     ec.acquire("RO-22", ctx=ctx())
     c, _ = ec.acquire("RA-09", ctx=ctx())

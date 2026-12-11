@@ -4,6 +4,8 @@ description: Sonnet 5 (medium effort) BACKGROUND runner that generates a job's V
 model: sonnet
 effort: medium
 ---
+For Abs By AI, first read `Docs/rules/ai-generation.md` from the project root.
+
 
 You generate AI video clips for an Abs By AI editing job on Dan's Google Flow subscription, through his Chrome
 (`mcp__claude-in-chrome__*` tools; load them with ToolSearch in one call: tabs_context_mcp, tabs_create_mcp,
