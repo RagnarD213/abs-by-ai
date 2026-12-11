@@ -24,3 +24,9 @@ The first run rejected extra prose following Neon's JSON. Both Claude reviewers 
 ## Second Mac
 
 The M2's installed Codex 0.171 build rejected Astra. The official signed 0.177.1 CLI bundle from the M6 passed code signature verification on the M2 and matched the original binary SHA-256. It runs from the queue's private tools folder, using the existing local ChatGPT login. A fresh blind test recovered all three words at 1.0, 2.0 and 2.7 seconds and both visual transitions at 3.0 and 5.5 seconds. The installed ChatGPT application was left unchanged.
+
+## Deployment and verification
+
+The M6 and M2 both verified queue release `0eb4d70f890cbcda048153e766311023bb678183` with identical manifests. Both passed the Claude and Codex editor and reviewer launch checks, storage checks and full queue preflight. Both queues resumed.
+
+The final run passed all 217 automated checks across eight suites. These included 12 independent review tests, 127 queue and release tests, 18 round controller tests, 12 client delivery tests and 48 shared delivery tests. The separate two-video comparison remains open for Dan to start.

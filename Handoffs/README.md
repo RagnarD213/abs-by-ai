@@ -11,8 +11,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [Build the cross-family video review (Opus, Fable, Astra, Neon)](handoff-20261211-cross-family-review-build.md), 2026-12-11. **OPEN: Dan starts it. Codex GPT-6.2 Sol High, M6.** Router + reviewer runners + pipeline wiring; agy now allowed. Nothing built yet.
-
 - [Two-video test of the cross-family reviewers](handoff-20261211-cross-family-review-test.md), 2026-12-11. **OPEN: Dan starts it only after the build handoff is done. Codex GPT-6.2 Sol High, M6.** All four reviewers on RO-40 R6 and DS-51 R1, scored against Dan's notes.
 
 - [How To Do Cable Crunches dedicated Short setup](handoff-20261211-ds80-cable-crunches-setup.md), December 11. Dan approved the exact Round 1 export. Dan starts Codex on the M6 for the blind cover review. Final delivery clearance is open before upload or scheduling.
