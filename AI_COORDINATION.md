@@ -55,7 +55,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **WV-08:REVIEW:2026-12-10:Claude:M6.** [R3](http://127.0.0.1:9813/).
 
-**Joint Vigor F6 R31h:GATE-OVERNIGHT:2026-12-10:Claude:M6.** Final masters built and checked; Eric page live (jv-f6-9tq4wz), Drive upload running; Codex delivery gate auto-starts when a slot frees. Next: Dan sees page + message Fri morning, sends after gate PASS. `STATUS-R27.md` in v72-feedback6.
+**Joint Vigor F6:GATE:2026-12-10:Claude:M6.** Page jv-f6-9tq4wz; send Fri after gate.
 
 **DS-83:HOLD:2026-12-07:Gemini.** Setup complete (R2-X3 approved, 4 uploads verified); waitlist Sat Feb 27 9 AM CT. [Receipt](Docs/DS83_SETUP_RECEIPT_20261207.md).
 
