@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Greens test transactions](handoff-20261211-greens-transaction-tests.md), 2026-12-11. **OPEN. Dan starts Codex on M6.** Physical iPhone and Android, four desktop browsers, sandbox payments now and real video paths after installation.
+
 - [SixPackAbs Google Shopping warm-up](handoff-20261211-sixpackabs-shopping.md), 2026-12-11. **OPEN. Dan starts in Codex.** All Shopify feed products, $10/day total, regular store first.
 - [SixPackAbs compliance reversions](handoff-20261211-sixpackabs-reversions.md), 2026-12-11. **OPEN. Dan starts in Codex.** Full itemized comparison for approval before any change.
 
