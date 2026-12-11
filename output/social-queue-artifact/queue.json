@@ -1,97 +1,7 @@
 {
-"generated": "2026-12-10T12:21:32+00:00",
+"generated": "2026-12-11T12:21:25+00:00",
 "cap": 200,
 "scheduled": [
-{
-"id": "7294502",
-"platform": "facebook",
-"when": "2026-12-10T15:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Here are the five levels of pushups and how to figure out which one is right for you.",
-"batch": ""
-},
-{
-"id": "7294503",
-"platform": "instagram",
-"when": "2026-12-10T15:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Here are the five levels of pushups and how to figure out which one is right for you.",
-"batch": ""
-},
-{
-"id": "7294504",
-"platform": "tiktok",
-"when": "2026-12-10T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Here are the five levels of pushups and how to figure out which one is right for you.",
-"batch": ""
-},
-{
-"id": "7294505",
-"platform": "youtube",
-"when": "2026-12-10T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Here are the five levels of pushups and how to figure out which one is right for you.",
-"batch": ""
-},
-{
-"id": "7243398",
-"platform": "facebook",
-"when": "2026-12-10T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Money does you no good if you're dead.",
-"batch": ""
-},
-{
-"id": "7243400",
-"platform": "instagram",
-"when": "2026-12-10T18:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Money does you no good if you're dead.",
-"batch": ""
-},
-{
-"id": "6161575",
-"platform": "facebook",
-"when": "2026-12-10T23:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Having six-pack abs is way better than being a millionaire. I'm a multi-millionaire with six-pack abs, and I c",
-"batch": ""
-},
-{
-"id": "6161577",
-"platform": "instagram",
-"when": "2026-12-10T23:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Having six-pack abs is way better than being a millionaire. I'm a multi-millionaire with six-pack abs, and I c",
-"batch": ""
-},
-{
-"id": "6161579",
-"platform": "tiktok",
-"when": "2026-12-10T23:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Having six-pack abs is way better than being a millionaire. I'm a multi-millionaire with six-pack abs, and I c",
-"batch": ""
-},
-{
-"id": "6161581",
-"platform": "youtube",
-"when": "2026-12-10T23:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Having six-pack abs is way better than being a millionaire. I'm a multi-millionaire with six-pack abs, and I c",
-"batch": ""
-},
 {
 "id": "7342642",
 "platform": "youtube",
@@ -115,15 +25,6 @@
 "platform": "instagram",
 "when": "2026-12-12T15:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "You're probably not sleeping as well as you think. You've got to buy a sleep tracker, even if it's not the Our",
-"batch": ""
-},
-{
-"id": "5867704",
-"platform": "tiktok",
-"when": "2026-12-12T15:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "You're probably not sleeping as well as you think. You've got to buy a sleep tracker, even if it's not the Our",
 "batch": ""
@@ -156,15 +57,6 @@
 "batch": ""
 },
 {
-"id": "7342641",
-"platform": "tiktok",
-"when": "2026-12-12T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "You're not broke. You're spending your money on the wrong things.",
-"batch": ""
-},
-{
 "id": "7398798",
 "platform": "facebook",
 "when": "2026-12-13T00:00:00.000Z",
@@ -178,15 +70,6 @@
 "platform": "instagram",
 "when": "2026-12-13T00:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "Mike Tyson once said everybody has a plan until they get punched in the face, and when you're dieting, life is",
-"batch": ""
-},
-{
-"id": "7398802",
-"platform": "tiktok",
-"when": "2026-12-13T00:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "Mike Tyson once said everybody has a plan until they get punched in the face, and when you're dieting, life is",
 "batch": ""
@@ -228,15 +111,6 @@
 "batch": ""
 },
 {
-"id": "7723676",
-"platform": "tiktok",
-"when": "2026-12-14T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Coconut water is sold as a natural, healthy way to hydrate. But really, it's sugar water.",
-"batch": ""
-},
-{
 "id": "7723678",
 "platform": "youtube",
 "when": "2026-12-14T15:00:00.000Z",
@@ -264,15 +138,6 @@
 "batch": ""
 },
 {
-"id": "7631641",
-"platform": "tiktok",
-"when": "2026-12-14T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "One cup of trail mix is about 700 calories. That's more than a Big Mac.",
-"batch": ""
-},
-{
 "id": "5867711",
 "platform": "facebook",
 "when": "2026-12-15T00:00:00.000Z",
@@ -286,15 +151,6 @@
 "platform": "instagram",
 "when": "2026-12-15T00:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "Should you buy the Oura Ring? In my opinion yes, for most people, and absolutely everybody needs a sleep track",
-"batch": ""
-},
-{
-"id": "5867715",
-"platform": "tiktok",
-"when": "2026-12-15T00:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "Should you buy the Oura Ring? In my opinion yes, for most people, and absolutely everybody needs a sleep track",
 "batch": ""
@@ -327,15 +183,6 @@
 "batch": ""
 },
 {
-"id": "7723685",
-"platform": "tiktok",
-"when": "2026-12-15T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Trail mix has a great reputation because it's nuts and fruit. But one cup of trail mix has more calories than ",
-"batch": ""
-},
-{
 "id": "7723687",
 "platform": "youtube",
 "when": "2026-12-15T15:00:00.000Z",
@@ -358,15 +205,6 @@
 "platform": "instagram",
 "when": "2026-12-16T00:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "Getting abs makes your face look way better, and I'll prove it to you.",
-"batch": ""
-},
-{
-"id": "7723694",
-"platform": "tiktok",
-"when": "2026-12-16T00:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "Getting abs makes your face look way better, and I'll prove it to you.",
 "batch": ""
@@ -435,15 +273,6 @@
 "batch": ""
 },
 {
-"id": "7919635",
-"platform": "tiktok",
-"when": "2026-12-19T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "I crashed my Tesla on the highway because I didn't trust Full Self-Driving.",
-"batch": ""
-},
-{
 "id": "6530261",
 "platform": "facebook",
 "when": "2026-12-22T15:00:00.000Z",
@@ -457,15 +286,6 @@
 "platform": "instagram",
 "when": "2026-12-22T15:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "Bill Maher is right. Fat shaming can be good. But fat shaming other people is cruel and there's no point to do",
-"batch": ""
-},
-{
-"id": "6530263",
-"platform": "tiktok",
-"when": "2026-12-22T15:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "Bill Maher is right. Fat shaming can be good. But fat shaming other people is cruel and there's no point to do",
 "batch": ""
@@ -493,15 +313,6 @@
 "platform": "instagram",
 "when": "2026-12-26T15:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "Pull-ups are the king of back exercises. If you want a wide back and a V-taper physique, this is the exercise ",
-"batch": ""
-},
-{
-"id": "6205658",
-"platform": "tiktok",
-"when": "2026-12-26T15:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "Pull-ups are the king of back exercises. If you want a wide back and a V-taper physique, this is the exercise ",
 "batch": ""
@@ -543,15 +354,6 @@
 "batch": ""
 },
 {
-"id": "5090108",
-"platform": "tiktok",
-"when": "2026-12-28T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "If I woke up 30 pounds heavier tomorrow, I'm confident I could lose it all and get my abs back in 3 months. He",
-"batch": ""
-},
-{
 "id": "6389292",
 "platform": "youtube",
 "when": "2027-01-01T15:00:00.000Z",
@@ -574,15 +376,6 @@
 "platform": "instagram",
 "when": "2027-01-02T18:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "If I walked into a gym for the first time today, I wouldn't bench press, I wouldn't squat, and I wouldn't do a",
-"batch": ""
-},
-{
-"id": "6389291",
-"platform": "tiktok",
-"when": "2027-01-02T18:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "If I walked into a gym for the first time today, I wouldn't bench press, I wouldn't squat, and I wouldn't do a",
 "batch": ""
@@ -615,15 +408,6 @@
 "batch": ""
 },
 {
-"id": "5910478",
-"platform": "tiktok",
-"when": "2027-01-04T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "You eat healthy. You work out. The scale won't move. And it's not your metabolism.",
-"batch": ""
-},
-{
 "id": "6569388",
 "platform": "facebook",
 "when": "2027-01-05T15:00:00.000Z",
@@ -637,15 +421,6 @@
 "platform": "instagram",
 "when": "2027-01-05T15:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "T-bar rows are one of my favorite back exercises. Here's how to do them the right way.",
-"batch": ""
-},
-{
-"id": "6569390",
-"platform": "tiktok",
-"when": "2027-01-05T15:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "T-bar rows are one of my favorite back exercises. Here's how to do them the right way.",
 "batch": ""
@@ -687,15 +462,6 @@
 "batch": ""
 },
 {
-"id": "6424361",
-"platform": "tiktok",
-"when": "2027-01-09T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "These are the five muscles that are the most important for attracting women, and how to build each one.",
-"batch": ""
-},
-{
 "id": "6951260",
 "platform": "facebook",
 "when": "2027-01-10T00:00:00.000Z",
@@ -709,15 +475,6 @@
 "platform": "instagram",
 "when": "2027-01-10T00:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "Post Malone told Joe Rogan he cut out soda.",
-"batch": ""
-},
-{
-"id": "6951262",
-"platform": "tiktok",
-"when": "2027-01-10T00:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "Post Malone told Joe Rogan he cut out soda.",
 "batch": ""
@@ -750,15 +507,6 @@
 "batch": ""
 },
 {
-"id": "6716682",
-"platform": "tiktok",
-"when": "2027-01-12T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Chest flies are far superior to bench press for building your chest. Here's how to do them on the machine.",
-"batch": ""
-},
-{
 "id": "6716683",
 "platform": "youtube",
 "when": "2027-01-12T15:00:00.000Z",
@@ -781,15 +529,6 @@
 "platform": "instagram",
 "when": "2027-01-15T00:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "Alex Hormozi, as usual, is right. Real hunger will eat protein. Boredom wants chips. Most of what you call hun",
-"batch": ""
-},
-{
-"id": "7055959",
-"platform": "tiktok",
-"when": "2027-01-15T00:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "Alex Hormozi, as usual, is right. Real hunger will eat protein. Boredom wants chips. Most of what you call hun",
 "batch": ""
@@ -831,15 +570,6 @@
 "batch": ""
 },
 {
-"id": "5211310",
-"platform": "tiktok",
-"when": "2027-01-16T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "If you have belly fat, stop doing crunches. The one ab exercise that can shrink your waist is the stomach vacu",
-"batch": ""
-},
-{
 "id": "5287937",
 "platform": "youtube",
 "when": "2027-01-17T15:00:00.000Z",
@@ -876,15 +606,6 @@
 "batch": ""
 },
 {
-"id": "6489207",
-"platform": "tiktok",
-"when": "2027-01-21T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Cortisol belly is real, but the TikTok fixes for it, like the cortisol cocktail, won't take an inch off your w",
-"batch": ""
-},
-{
 "id": "5415566",
 "platform": "youtube",
 "when": "2027-01-22T15:00:00.000Z",
@@ -912,15 +633,6 @@
 "batch": ""
 },
 {
-"id": "5415565",
-"platform": "tiktok",
-"when": "2027-01-23T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Do the stomach vacuum with me: three sets of 20 seconds.",
-"batch": ""
-},
-{
 "id": "7058491",
 "platform": "facebook",
 "when": "2027-01-24T00:00:00.000Z",
@@ -934,15 +646,6 @@
 "platform": "instagram",
 "when": "2027-01-24T00:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "Buying smaller plates will make you eat less, and it's the easiest change you'll ever make.",
-"batch": ""
-},
-{
-"id": "7058493",
-"platform": "tiktok",
-"when": "2027-01-24T00:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "Buying smaller plates will make you eat less, and it's the easiest change you'll ever make.",
 "batch": ""
@@ -984,15 +687,6 @@
 "batch": ""
 },
 {
-"id": "6535766",
-"platform": "tiktok",
-"when": "2027-01-25T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "You think you have man boobs, but you probably just have chest fat, and it comes off the same way your belly f",
-"batch": ""
-},
-{
 "id": "7747021",
 "platform": "facebook",
 "when": "2027-01-26T00:00:00.000Z",
@@ -1006,15 +700,6 @@
 "platform": "instagram",
 "when": "2027-01-26T00:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "Here are the only five machines you need at the gym if you want to lose your belly fat, build muscle, and get ",
-"batch": ""
-},
-{
-"id": "7747024",
-"platform": "tiktok",
-"when": "2027-01-26T00:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "Here are the only five machines you need at the gym if you want to lose your belly fat, build muscle, and get ",
 "batch": ""
@@ -1047,15 +732,6 @@
 "batch": ""
 },
 {
-"id": "7748216",
-"platform": "tiktok",
-"when": "2027-01-26T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "M100s: 3 minutes of home cardio that beats 20 minutes of jogging. Zero equipment.",
-"batch": ""
-},
-{
 "id": "7748217",
 "platform": "youtube",
 "when": "2027-01-26T15:00:00.000Z",
@@ -1078,15 +754,6 @@
 "platform": "instagram",
 "when": "2027-01-27T00:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "If you're too busy to get in shape, try talking instead of typing.",
-"batch": ""
-},
-{
-"id": "7806925",
-"platform": "tiktok",
-"when": "2027-01-27T00:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "If you're too busy to get in shape, try talking instead of typing.",
 "batch": ""
@@ -1128,15 +795,6 @@
 "batch": ""
 },
 {
-"id": "5365811",
-"platform": "tiktok",
-"when": "2027-01-28T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "You can still hold onto belly fat even if you're eating in a calorie deficit. Here are the 7 things outside of",
-"batch": ""
-},
-{
 "id": "6913482",
 "platform": "youtube",
 "when": "2027-01-29T15:00:00.000Z",
@@ -1164,15 +822,6 @@
 "batch": ""
 },
 {
-"id": "6913481",
-"platform": "tiktok",
-"when": "2027-01-30T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "I was fat at 38. Now I have six pack abs at 41.",
-"batch": ""
-},
-{
 "id": "7810008",
 "platform": "facebook",
 "when": "2027-02-02T15:00:00.000Z",
@@ -1186,15 +835,6 @@
 "platform": "instagram",
 "when": "2027-02-02T15:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "You think that you have man boobs, but you don't. You probably just have chest fat, and it comes off the same ",
-"batch": ""
-},
-{
-"id": "7810011",
-"platform": "tiktok",
-"when": "2027-02-02T15:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "You think that you have man boobs, but you don't. You probably just have chest fat, and it comes off the same ",
 "batch": ""
@@ -1227,15 +867,6 @@
 "batch": ""
 },
 {
-"id": "7809994",
-"platform": "tiktok",
-"when": "2027-02-04T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Your chest leans out with the rest of you, and you can't spot reduce it any more than you can spot reduce your",
-"batch": ""
-},
-{
 "id": "7809996",
 "platform": "youtube",
 "when": "2027-02-04T15:00:00.000Z",
@@ -1258,15 +889,6 @@
 "platform": "instagram",
 "when": "2027-02-06T15:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "No time to work out? It might be your lawn mower's fault.",
-"batch": ""
-},
-{
-"id": "7810683",
-"platform": "tiktok",
-"when": "2027-02-06T15:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "No time to work out? It might be your lawn mower's fault.",
 "batch": ""
@@ -1299,15 +921,6 @@
 "batch": ""
 },
 {
-"id": "7919219",
-"platform": "tiktok",
-"when": "2027-02-09T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "First, you need to know there are two kinds of man boobs: chest fat, and true gynecomastia, which is a firm, r",
-"batch": ""
-},
-{
 "id": "7919222",
 "platform": "youtube",
 "when": "2027-02-09T15:00:00.000Z",
@@ -1335,15 +948,6 @@
 "batch": ""
 },
 {
-"id": "7919080",
-"platform": "tiktok",
-"when": "2027-02-11T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Most guys who diet lose a quarter of the weight as muscle. Here are three ways to make sure yours comes off as",
-"batch": ""
-},
-{
 "id": "7919082",
 "platform": "youtube",
 "when": "2027-02-11T15:00:00.000Z",
@@ -1366,15 +970,6 @@
 "platform": "instagram",
 "when": "2027-02-13T15:00:00.000Z",
 "kind": "Reel",
-"slides": 1,
-"text": "Crank your AC down to 63 degrees every night. Don't care about what the AC haters say. Making your bedroom sup",
-"batch": ""
-},
-{
-"id": "7919623",
-"platform": "tiktok",
-"when": "2027-02-13T15:00:00.000Z",
-"kind": "Video",
 "slides": 1,
 "text": "Crank your AC down to 63 degrees every night. Don't care about what the AC haters say. Making your bedroom sup",
 "batch": ""
