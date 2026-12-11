@@ -1,0 +1,20 @@
+# Great Again T S13 paid-ad setup
+
+Dan starts a new Codex chat on the M6 named **GAT S13 AD Setup**. Recommended model: **GPT-6.2 Sol, High**. Use the [paid-ad setup skill](../.claude/skills/ad-setup/SKILL.md). The first deliverable is the blind vertical thumbnail review.
+
+## Approved master
+
+On December 11, 2026, Dan approved the exact Round 11 review: “Approved. Give me a handoff for setup”.
+
+- [Exact M6 master](</Users/danrrose/Projects/Claude/Projects/Abs By AI/Codex Ad Videos/Great Again T S13 - How To Keep Your Gut After 40 - RA-34/R11 Full Cut/Great Again T S13 - How To Keep Your Gut After 40 | codex | 9x16 | RA-34.mp4>) · [Approved Round 11 review](http://127.0.0.1:21534/).
+- SHA-256 `4a75ced24572e26d408dc5b1f0fb4633d1eaa67cf87e1d4df064a6c8be7a3953`. H.264, 1080 × 1920, 1,509 frames at 29.97 fps, 50.3503 seconds, 54,498,647 bytes. The M6 file matches the exact approved M2 render byte for byte. Original stereo AAC measures −14.20 LUFS and −2.10 dBTP.
+- [English captions from the reviewed cut](</Users/danrrose/Projects/Claude/Projects/Abs By AI/Codex Ad Videos/Great Again T S13 - How To Keep Your Gut After 40 - RA-34/R11 Full Cut/RA-34 English captions.srt>) · SHA-256 `6791f5570f7b4929a9ad22e75fbd6c98734821c6167e1d70f45b99215b4bf124`. Spot-check the separate caption track before upload. Dan approved after the 14 earlier caption timing flags were disclosed. Independent review found zero open visual defects. Preserve the approved picture and audio.
+- The Mirrored B ending starts at 0:45.345 and shows the real Great Again T food-swap sales video playing silently inside the iPhone. It uses the approved moving flag, bold white type, and down arrow. The closing words are “Best of all, no email is needed. Tap the button below to watch the video right now.”
+
+## Setup sequence
+
+1. Verify the master hash. Check for an existing setup owner, cover, private backup, Unlisted upload, or paid draft before creating any. No RA-34 cover, YouTube ID, or paid draft was found in the local handoff index, ad register, or paid drafts at handoff. Back up the exact master and captions with verified owner-only access.
+2. Prepare eight distinct **9:16** thumbnail choices, five Codex designs and three Google Flow designs in Dan’s signed-in Chrome. Follow the [blind thumbnail rules](../.claude/skills/_shared/VIDEO-RULES.md#thumbnail-rules-for-video-setups-blind-options-for-clickable-videos-one-backup-thumbnail-without-approval-for-autoplay-website-videos-dan-2026-11-29) and the standing one-tab, slow pacing and included-credit rules. Use approved headline wording. Present X1–X8 together with phone-size previews, send the review link and M6 notification, and wait for Dan’s pick.
+3. Use the recorded title **Great Again T S13: How To Keep Your Gut After 40** and Dan’s approved marketing wording verbatim. Bring any required missing wording to Dan while continuing technical setup. Verify the disclosure for the realistic AI dramatization in the approved cut. After the cover pick, upload or reuse one **Unlisted** YouTube copy on channel `UC236gjadarHAhEhOMYNGJ9g`. Verify HD processing, embedding, visibility, served cover, and English captions. Keep the ad off organic publishing and scheduling.
+4. Verify the [direct Great Again T sales-video page](https://shop.sixpackabs.com/pages/great-again-t) on desktop and mobile. Check that the buyer can watch the food-swap video without submitting an email. Check S13 tracking through the click and downstream checkout. Verify the Great Again T Google Ads account, campaign, budget and launch state. Save a local paid draft if placement details, approved text, or attribution are unresolved. Preserve existing serving states and budgets.
+5. Save an RA-34 setup receipt with the picked cover, verified backup, approved metadata, Unlisted upload readback, destination and tracking checks, and Google Ads placement state. Add the YouTube ID to the ad register and organic guard. RA-34 is **Finalized**. Mark it **Uploaded** only after verifying both the Unlisted upload and the Great Again T Ads entry.

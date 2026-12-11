@@ -1,0 +1,32 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "job": "RA-34",
+  "key": "ra34-gat-s13",
+  "label": "Great Again T S13: How To Keep Your Gut After 40",
+  "accountId": null,
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "authorizedBudget": null,
+  "requestedStatusWhenPlaced": null,
+  "videos": [
+    {
+      "youtubeId": "N36HQt874qM",
+      "version": "Round 11",
+      "utm": "9x16-r11"
+    }
+  ],
+  "masterSha256": "4a75ced24572e26d408dc5b1f0fb4633d1eaa67cf87e1d4df064a6c8be7a3953",
+  "thumbnailChoice": "Round 3 X2",
+  "thumbnailApprovedSha256": "a6aff231b390d1076f46e45ae34d28717e03fd57f33c7b2e448840c6d4ec4ca4",
+  "entryRoute": "https://shop.sixpackabs.com/pages/great-again-t",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t?utm_source=google&utm_medium=video_ad&utm_campaign=gat-s13&utm_content=9x16-r11",
+  "salesVideoId": "WRg1qdaf3UA",
+  "pending": [
+    "Confirm the Great Again T account, campaign, daily budget and launch decision",
+    "Identify approved S13 paid ad text",
+    "Verify completed purchase attribution"
+  ],
+  "actualServing": false,
+  "paidSpendChanged": false
+}

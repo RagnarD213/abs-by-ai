@@ -12,6 +12,7 @@ goal images of Dan). Every video was read back after upload: processed, HD, embe
 
 | Ad | Version | Aspect | Length | Link | Approved? | Thumbnail |
 |---|---|---|---|---|---|---|
+| Great Again T S13: How To Keep Your Gut After 40 | RA-34 Round 11 | 9:16 | 0:50.35 | [Unlisted HD](https://youtu.be/N36HQt874qM) | yes (2026-12-11) | [Round 3 X2 installed and verified](RA34_GAT_S13_AD_SETUP_RECEIPT_20261211.md) |
 | Ad 2 Stop Wasting Money On Nutritionists | Claude vertical of Muhammad's V2 | 9:16 | 4:37 | https://youtu.be/7XgHxn59Tsg | yes (09-08) | `ad2-vertical-7XgHxn59Tsg_C-jeans-black-9x16-FINAL.jpg` (set + read back 09-10) |
 | Ad 2 Stop Wasting Money On Nutritionists | Muhammad V2 HD | 16:9 | 4:37 | https://youtu.be/Dtk5knWM7c8 | editor final | `ad2-muhammad-16x9-Dtk5knWM7c8_C-jeans-black-FINAL.jpg` (set + read back 09-10) |
 | Ad 2 Stop Wasting Money On Nutritionists | Claude 1:1 square re-layout of Muhammad's V2 | 1:1 | 4:36 | https://youtu.be/hHiPzQKTzrg | yes (approved + finalized 09-12) | `ad2-square-hHiPzQKTzrg_C-jeans-black-1x1-FINAL.jpg` (built + set + read back 09-12) |
