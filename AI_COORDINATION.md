@@ -37,7 +37,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-36:IN-PROGRESS:2026-12-11:Claude:M2.** AAG L01 R1 first review in prep.
 
-**RA-44:WAIT-SLOT:2026-12-11:Claude:M6.**
+**[RA-44:REVIEW:2026-12-11:Claude:M6.](http://127.0.0.1:11444/)**
 
 **[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
 
