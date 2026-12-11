@@ -31,7 +31,7 @@ class ReleaseTest(unittest.TestCase):
         self.git('init', '--bare', str(self.root / 'remote'))
         self.git('remote', 'add', 'origin', str(self.root / 'remote'))
         for name in [release.QUEUE + p for p in release.ENTRIES.values()] + [
-            *release.PROMPTS, release.QUEUE + 'release.py'
+            *release.PROMPTS, release.QUEUE + 'release.py', release.SHARED + 'buildcap.py'
         ]:
             path = self.project / name
             path.parent.mkdir(parents=True, exist_ok=True)

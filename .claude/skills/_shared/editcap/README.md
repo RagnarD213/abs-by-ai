@@ -17,13 +17,7 @@ on 8, ~7.8 GB swap), heavy waiters sat 3-5 hours and no video finished all day.
    `python3 $E acquire RO-27 --title "Boring Abs At 40" --type LFC`
    - exit 0: go. Calling it again later is a harmless heartbeat; do so at each new production stage.
    - exit 3: **waiting.** Do not render, generate, build or spend. Read-only prep (reading the handoff, planning) is
-     fine. Arm the auto-start, tell Dan your place in line in one line, and end the turn:
-     - **Claude:** run `python3 $E wait RO-27` with `run_in_background`. It exits when the slot is yours and the
-       session is re-invoked automatically; then continue the edit.
-     - **Codex:** create a heartbeat automation on this thread (like those in `~/.codex/automations/`), every 10
-       minutes, prompt: "Run `python3 .claude/skills/_shared/editcap/editcap.py acquire RO-27`. Exit 3: end the turn
-       silently. Exit 0: pause this heartbeat, then continue the edit from its handoff." A Codex shell cannot hold a
-       background waiter across turns, so the heartbeat is its auto-start.
+     fine. Tell Dan the place in line and wait for the existing job. Follow the [review handoff](../VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) through delivery in the requesting chat.
 2. **Review page up, awaiting picks, stopping for Dan:** `python3 $E release RO-27 --review --question "Approve the revised opening or list changes." --link http://127.0.0.1:PORT/`. The slot goes to the
    next edit. When Dan's notes arrive, `acquire` again: you go now if a slot is free, otherwise you wait in
    release-date order (front of the line only if your release is soonest).

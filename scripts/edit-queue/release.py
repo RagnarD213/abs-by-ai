@@ -16,7 +16,7 @@ BOOTSTRAP = BASE / 'launch.py'
 SHARED = '.claude/skills/_shared/'
 QUEUE = 'scripts/edit-queue/'
 ROOTS = [QUEUE, '.claude/agents/ra-reviewer.md', *(SHARED + n for n in ('editroute', 'editcap', 'renderq', 'deliver', 'audio', 'xreview')),
-         *(SHARED + n for n in ('review_server.py', 'review_player.js', 'review_hub.py', 'notify_review.py', '__init__.py'))]
+         *(SHARED + n for n in ('review_server.py', 'review_player.js', 'review_hub.py', 'notify_review.py', 'buildcap.py', '__init__.py'))]
 PROMPTS = {'.claude/agents/ra-reviewer.md', QUEUE + 'preamble.md', QUEUE + 'reviewer-brief.md', SHARED + 'xreview/BRIEF.md'}
 ENTRIES = {'batch': 'batch.py', 'dispatcher': 'dispatcher.py', 'review': 'review_page.py', 'canary': 'canary.py'}
 HELPERS = {'route': 'editroute/editroute.py', 'mirror': 'editroute/mirror_accept.py'}
@@ -75,7 +75,7 @@ def tree(repo, commit):
             if kind != 'blob' or mode not in ('100644', '100755'):
                 raise ValueError('release dependency must be a regular file: ' + path)
             files[path] = (mode, blob)
-    for req in [QUEUE + script for script in ENTRIES.values()] + [QUEUE + 'release.py', *PROMPTS]:
+    for req in [QUEUE + script for script in ENTRIES.values()] + [QUEUE + 'release.py', SHARED + 'buildcap.py', *PROMPTS]:
         if req not in files:
             raise ValueError('release dependency missing from Git: ' + req)
     return files

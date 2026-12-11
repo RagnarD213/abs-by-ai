@@ -120,7 +120,7 @@ def chats():
 def verified(checks,thread,job,now):
     for tid,name,prompt,rule,due,last in checks:
         if tid!=thread or not due or not (-180<=due/1000-now<=660):continue
-        if job and not re.search(r'(?<![A-Z0-9-])'+re.escape(job)+r'(?![A-Z0-9])',(prompt+' '+name).upper()):continue
+        if job and not re.search(r'(?<![A-Z0-9])'+re.escape(job).replace(r'\-',r'-?')+r'(?![A-Z0-9])',(prompt+' '+name).upper()):continue
         if not job and 'edit-watch' not in prompt:continue
         if 'FREQ=MINUTELY' in rule and re.search(r'INTERVAL=(?:[1-9]|10)(?:;|$)',rule):
             return True

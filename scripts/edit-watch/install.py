@@ -17,9 +17,17 @@ def main():
         (ROOT/'live').touch()
         subprocess.run(['launchctl','kickstart',DOMAIN+'/'+LABEL],check=True)
         return
-    if sys.argv[1:]==['disable']:
+    if sys.argv[1:] in (['disable'],['unrotate']):
+        sys.path.insert(0,str(REPO/'.claude/skills/_shared/renderq'))
+        import renderq as rq
+        with rq._mutex():
+            flags=rq._read(rq.DIR/'features.json')
+            if flags.pop('edit_watch_rotation',False):
+                flags.pop('fairness',None)
+                rq._write(rq.DIR/'features.json',flags)
+            (ROOT/'fairness.enabled').unlink(missing_ok=True)
+        if sys.argv[1]=='unrotate':return
         (ROOT/'live').unlink(missing_ok=True)
-        (ROOT/'fairness.enabled').unlink(missing_ok=True)
         subprocess.run(['launchctl','bootout',DOMAIN+'/'+LABEL],check=False)
         PLIST.unlink(missing_ok=True)
         return
@@ -30,6 +38,11 @@ def main():
             if any(s['held'] and s['info'].get('scheduler_version',0)<5 for s in rq.slot_states()) or any(
                     t.get('scheduler_version',0)<5 for t in rq._tickets()):
                 sys.exit('Wait for pre-v5 renderers to drain.')
+            flags=rq._read(rq.DIR/'features.json')
+            if 'fairness' not in flags:
+                # Pre-upgrade waiters also consult this file every admission.
+                flags.update(fairness=True,edit_watch_rotation=True)
+                rq._write(rq.DIR/'features.json',flags)
             (ROOT/'fairness.enabled').touch()
             if not rq.feature('fairness'):sys.exit('Explicit site override, no change')
         return
