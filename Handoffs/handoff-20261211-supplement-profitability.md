@@ -1,0 +1,50 @@
+# Greens and Great Again T profitability
+
+Dan starts this in Codex, M6, GPT-6.3 Astra High. December 11, 2026.
+
+## The decision
+
+Work out how much Dan can afford to pay for one new customer for All American Greens and Great Again T, which direct-response funnel to test first and when to hold, stop or scale. Deliver an editable, formula-driven workbook and a short recommendation in plain English. Answer separately for each funnel, for each entry offer, and for a realistic mix per 100 new paying customers. Quantify the loss or gain today, what has to happen for renewals to cover it, how much cash is at risk and what would reverse your recommendation.
+
+Analysis only. Read AGENTS.md, Docs/rules/ads.md and personal-ops.md, Git status and AI_COORDINATION.md. Check the current owners of transaction testing and store setup. Use the spreadsheet skill and read-only connected sources as relevant. No ad changes, spend, test transactions, customer or supplier contacts, store edits, new marketing writing, deployment of app changes, scheduling or delegation. Leave the $10/day all-products Google Shopping warm-up separate. Its spend and order mix cannot establish direct-response acquisition costs. This assignment does not authorize a pilot.
+
+## Work from the actual offers
+
+Recheck deployed terms, prices, checkout behavior and the latest transaction findings before modeling. On Dec 11 the project source in aag-checkout.js, gat-checkout.js, aag-offers.js and gat-offers.js indicated these USD amounts.
+
+| Stage | All American Greens | Great Again T |
+|---|---|---|
+| Trial | $9.99 collected for shipping now, one unit sent. $67 shipped every 30 days starting day 30 if retained and paid. | Same terms |
+| One-time | $97 shipped, no automatic refills | Same terms |
+| Upsell 1 | 3, 6 or 9 additional tubs for $177, $199 or $299 | Same prices in bottles |
+| Upsell 2 | 1, 3 or 6 Eternal Burn AM + PM pairs for $97, $147 or $247 | Same, two physical units per pair |
+| Upsell 3 | 1, 3 or 6 ACV Detox Gummies for $39, $89 or $149 | 1, 3 or 6 Electro Creatine for $47, $99 or $177 |
+| Upsell 4 | Abs By AI lifetime access, $67 once | Same |
+
+Treat pack prices as totals. The starter ships in addition to any prepaid pack. A trial buyer taking a prepaid pack can replace the monthly plan or keep it. Follow each checkout's actual rules and model those branches separately. Do not give automatic renewal revenue to one-time buyers or replaced plans. A pack purchase may change retention even when monthly billing stays on. Separate today's collected money from new future shipments and avoid counting the starter twice.
+
+Check Docs/AAG_FUNNEL_LIVE_BUILD_RECEIPT_20261209.md, Docs/GAT_SALES_PAGE_BUILD_RECEIPT_20261117.md, gat-invoice-tax.js and the latest private results under /Users/danrrose/Projects/Codex/2026-12-11/greens-transaction-tests/ and /Users/danrrose/Projects/Codex/2026-12-09/great-again-t-transaction-tests/. Do not wait for unfinished tests. Check whether card-update and renewal issues remain open. Test payments establish mechanics only. Exclude sandbox, staff, sample, comped, duplicate and internal orders from all measured performance. Reconcile results to actual settled payments, not event counts or the Google Ads conversion value alone.
+
+## Find real costs first
+
+- Look for existing pricing sheets, recent supplier quotes and invoices in connected Gmail, Drive, project files and authorized supplier accounts. Verify actual current tiers, fulfillment terms, weight, geography and bundle charges. Give a clickable source, date, applicable quantity, basis and confidence for each material input. Classify as verified, historical, assumed or missing. Flag conflicts and show a range for unknowns. Never silently treat missing costs as zero. Complete a provisional model even when data is missing. Ask Dan at the end for only the few facts that could change the decision.
+- Rocktomic supplies Greens ROC937 and Gummies ROC930. Locate invoice 108994, order BO16865, and the Dec 8–11 sample and shipping thread in Gmail (message 1a266047b1ecd77e). Docs/memory/january-2027-launch-plan.md and Docs/greens-funnels-20261129/GREENS_FUNNEL_RESEARCH_BRIEF.md are historical leads. The $18.72 and $12.72 sample costs, earlier postage estimates and fee schedule require verification for commercial orders.
+- Supliful supplies Great Again T and the other physical offers as currently understood. Verify per SKU. Inspect Docs/SUPLIFUL_AUTOMATIC_FULFILLMENT_RECEIPT_20261116.md, SPL1261472 and invoice XFKB3RBH-0004. A six-product express sample cannot establish standard single-unit shipping. The older Handoffs/great-again-t-20261105/offer-brief.md and pilot-test-plan.md used different store pricing. Do not import their old acquisition ceiling or execute those plans.
+- Price each basket with product, label, pick/pack, per-unit and per-order fees, postage and split shipment costs. Verify whether separate paid upsells actually consolidate. Model separate dispatch by default where uncertain and quantify consolidation savings. A customer paying no extra shipping does not make shipping free to Dan. Account for multiple suppliers. Separate supplier processing from customer payment fees and charge the correct percentage and fixed fee on every applicable payment. Check actual Stripe, billing, Shopify and other applicable fees. Do not assume a checkout incurs Shopify Payments charges simply because it creates a Shopify order.
+- Exclude pass-through tax from revenue. Include refunds, disputes, reships, failed collections, recovery, variable support, digital delivery and ongoing costs of lifetime app access. Avoid double-counting refunded and disputed orders. Show variable contribution separately from net profit after allocated recurring overhead and the volume required to cover fixed costs.
+
+## Build the decision model
+
+1. Show a dollar breakdown for the trial without upgrades, the $97 purchase, every pack and upsell, and a paid renewal. Show cash collected, cost and incremental contribution. For each upgrade calculate expected added revenue AND margin per original customer using offer reach, conditional acceptance and package mix. Include the future contribution lost when a prepaid pack replaces refills. Flag options that add revenue but reduce profit and show the minimum margin or price needed to fix them, without changing a price.
+2. Follow one cohort of 100 first-time paying customers through day 0, 30, 60 and 90, inclusive of successfully settled refills on each date. Show before/after each renewal, remaining eligible buyers, skips, cancellations, collections, failures and recoveries. Separate subscription survival from successful payment. Account for timing of refunds and delays. Show day-0 cash needed, peak funding gap, payout timing, first payback date or no payback within 90 days. Never project early results as observed 90-day data.
+3. For each horizon divide cumulative contribution before ads by the original customer count to get the break-even acquisition cost. Show negative values plainly when even free traffic loses money. Calculate profit after ads at editable acquisition costs, plus a recommended lower target with a stated profit cushion and acceptable payback period. Use actual spend divided by unique new paying customers, never upsell orders. Show break-even cost per click at plausible conversion rates and required purchase conversion at different click costs.
+4. Present conservative, base and upside scenarios, plus a no-upsells/no-renewals stress case. Use actual first-party data where credible. Label estimates clearly and show the effect of limited samples. Vary shipping, acceptance, monthly retention, card failures, refunds and trial versus one-time mix. Solve for the minimum paid first-refill rate and required upgrade contribution at each candidate acquisition cost. Flag impossible thresholds over 100%. Show which three inputs move the decision most, including what happens if the renewal problem persists.
+5. Recommend which funnel to pilot first, the proposed initial spend cap and maximum downside, and specific rules for pausing, continuing or scaling. Use realistic sample requirements, conversion lag and mature cohort dates. Separate immediate stop conditions such as broken checkout or attribution from economic conclusions needing more paid orders. Explain what to record after the first 10, 25, 50 and 100 buyers and how to replace estimates with observed data. If no profitable spend is supported yet, identify the smallest evidence-gathering test and its loss limit.
+
+## Deliver and verify
+
+Save privately on the M6 in /Users/danrrose/Projects/Codex/2026-12-11/supplement-profitability/ as Profitability.xlsx and Decision.md. No public links or raw customer data. Link both directly in chat. Make the first sheet readable by Dan with both funnels side by side, adjustable inputs clearly distinguished, scenario selector, margins, acquisition ceilings, targets, payback and cash at risk. Include source notes, editable assumptions, package calculations, cohort math and a blank pilot tracker. Keep formulas live and show unresolved high-impact costs prominently.
+
+Recalculate, reopen and inspect the workbook. Check probabilities and units, cohort totals, no false recurring revenue, revenue versus collected tax, and sensitivity when inputs change. Cross-check a no-upsell trial, a one-time sale, a pack replacing monthly delivery and a retained plan with three paid refills independently. Before tax or refunds, $9.99 + $199 + $247 + $149 + $67 must equal $671.99, and a retained trial with no upgrades and all three refills collects $210.99 through day 90. Confirm a break-even spend produces zero contribution after ads and zero orders do not generate spreadsheet errors.
+
+Lead the reply with a plain-English ranking, side-by-side dollar table, biggest uncertainty and the next decision Dan needs to make. State what is measured versus estimated. End with Dan's two wrap-up boxes. Close only this handoff’s OPEN entry when taken.
