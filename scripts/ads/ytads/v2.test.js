@@ -13,7 +13,7 @@ assert.strictEqual(v2.SPEND_LIMIT, 10);
 assert.strictEqual(v2.MAX_AGE_DAYS, 60);
 assert.strictEqual(v2.TOP_N, 3);
 
-// 2. Auto-add routing: long-form -> all 5; Short -> only subs-us & subs-tier1; GLP-1 skipped
+// 2. Auto-add routing: long-form -> all 4 active (Tier 2 paused 2026-12-11); Short -> only subs-us & subs-tier1; GLP-1 skipped
 {
   const videos = [
     { id: 'long1111111', title: 'Best Ab Routine', description: 'Workouts', published: new Date(NOW - 2 * H).toISOString(), isShort: false },
@@ -22,14 +22,14 @@ assert.strictEqual(v2.TOP_N, 3);
   ];
   const adds = v2.planAdds({ videos, existing: new Set(['views-us:long1111111']), now: NOW, startDate: '2026-12-01', skiplist: { videoIds: [], titlePatterns: [] } });
   assert.strictEqual(adds.length, 2);
-  assert.deepStrictEqual(adds[0].keys, ['views-tier1', 'views-tier2', 'subs-us', 'subs-tier1']);
+  assert.deepStrictEqual(adds[0].keys, ['views-tier1', 'subs-us', 'subs-tier1']);
   assert.deepStrictEqual(adds[1].keys, ['subs-us', 'subs-tier1']);
-  assert.strictEqual(v2.TARGETS['views-tier2'].startPaused, true);
+  assert.strictEqual(v2.TARGETS['views-tier2'], undefined);
   assert.strictEqual(v2.finalUrlFor('views-us', 'long1111111'),
     'https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-views-us&utm_content=yt-long1111111');
 }
 
-// 3. Video Views — Newest-First Spotlight (1 video at a time per campaign, 1,200 pause, 48h Tier 2)
+// 3. Video Views — Newest-First Spotlight (1 video at a time per campaign, 1,200 pause, US & Tier 1 only)
 {
   const ads = [
     // views-us: newest under-1200 (v_young, 24h) should be sole enabled; v_hit1200 and older v_old paused; disapproved skipped
@@ -37,10 +37,9 @@ assert.strictEqual(v2.TOP_N, 3);
     { key: 'views-us',    adGroupId: 'g1', adId: '2', name: 'Old',     status: 'ENABLED', approval: 'APPROVED',    videoId: 'v_old' },
     { key: 'views-us',    adGroupId: 'g1', adId: '3', name: 'Young',   status: 'PAUSED',  approval: 'APPROVED',    videoId: 'v_young' },
     { key: 'views-us',    adGroupId: 'g1', adId: '4', name: 'Disapp',  status: 'ENABLED', approval: 'DISAPPROVED', videoId: 'v_newest_disapp' },
-    // views-tier2: v_young (<48h) ineligible, v_old (>=48h, <1200) takes Tier 2 spotlight, v_older paused
-    { key: 'views-tier2', adGroupId: 'g3', adId: '5', name: 'Young',   status: 'PAUSED',  approval: 'APPROVED',    videoId: 'v_young' },
-    { key: 'views-tier2', adGroupId: 'g3', adId: '6', name: 'Old',     status: 'PAUSED',  approval: 'APPROVED',    videoId: 'v_old' },
-    { key: 'views-tier2', adGroupId: 'g3', adId: '7', name: 'Older',   status: 'ENABLED', approval: 'APPROVED',    videoId: 'v_older' },
+    // views-tier1: v_young takes spotlight, v_older paused
+    { key: 'views-tier1', adGroupId: 'g2', adId: '5', name: 'Young',   status: 'PAUSED',  approval: 'APPROVED',    videoId: 'v_young' },
+    { key: 'views-tier1', adGroupId: 'g2', adId: '7', name: 'Older',   status: 'ENABLED', approval: 'APPROVED',    videoId: 'v_older' },
   ];
   const ytStats = new Map([
     ['v_newest_disapp', { viewCount: 50,   publishedAt: new Date(NOW - 2 * H).toISOString() }],
@@ -51,25 +50,9 @@ assert.strictEqual(v2.TOP_N, 3);
   ]);
   const res = v2.planViews({ ads, ytStats, now: NOW, earlyRescueIds: new Set() });
   assert.strictEqual(res.spotlight['views-us'].videoId, 'v_young');
-  assert.strictEqual(res.spotlight['views-tier2'].videoId, 'v_old');
-  assert.deepStrictEqual(res.enable.map(a => a.adId).sort(), ['3', '6']);
+  assert.strictEqual(res.spotlight['views-tier1'].videoId, 'v_young');
+  assert.deepStrictEqual(res.enable.map(a => a.adId).sort(), ['3', '5']);
   assert.deepStrictEqual(res.pause.map(a => a.adId).sort(), ['1', '2', '4', '7']);
-}
-
-// 3b. Early rescue override puts a <48h video straight into views-tier2 spotlight
-{
-  const ads = [
-    { key: 'views-tier2', adGroupId: 'g3', adId: '10', name: 'Early', status: 'PAUSED',  approval: 'APPROVED', videoId: 'JcHZYuqyn0M' },
-    { key: 'views-tier2', adGroupId: 'g3', adId: '11', name: 'Older', status: 'ENABLED', approval: 'APPROVED', videoId: 'v_older' },
-  ];
-  const ytStats = new Map([
-    ['JcHZYuqyn0M', { viewCount: 33,  publishedAt: new Date(NOW - 33 * H).toISOString() }],
-    ['v_older',     { viewCount: 500, publishedAt: new Date(NOW - 96 * H).toISOString() }],
-  ]);
-  const res = v2.planViews({ ads, ytStats, now: NOW });
-  assert.strictEqual(res.spotlight['views-tier2'].videoId, 'JcHZYuqyn0M');
-  assert.deepStrictEqual(res.enable.map(a => a.adId), ['10']);
-  assert.deepStrictEqual(res.pause.map(a => a.adId), ['11']);
 }
 
 // 4. Subscriber Acquisition: Top 3 lowest CPA (>= $10) stay on; #4 (>= $10) paused;

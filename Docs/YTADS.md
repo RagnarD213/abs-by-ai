@@ -1,16 +1,16 @@
-# YouTube engagement automation: V2 (5 Demand Gen campaigns, Dan 2026-12-09)
+# YouTube engagement automation: V2 (4 active Demand Gen campaigns, updated Dan 2026-12-11)
 
 **ACTIVE BEHAVIOR (`YTADS_V2=1` on Railway `abs-by-ai`, replacing `instant.js` + `sunday.js`):**
 
-Both engagement remarketing campaigns (`24316408288`, `24437265255`) are **PAUSED**. Traffic runs across **5 clean `sixpackabs.com`-only Demand Gen ad groups** ($60/day total, all optimized for YouTube channel subscriptions `ENGAGEMENT/YOUTUBE_HOSTED`):
+Both engagement remarketing campaigns (`24316408288`, `24437265255`) AND **Geo Tier 2 (`24122099676`, $5/day)** are **PAUSED** (Geo Tier 2 paused permanently by Dan 2026-12-11 to stop non-watching Tier 2 subscribers from hurting organic Browse CTR). Traffic runs across **4 clean `sixpackabs.com`-only Demand Gen ad groups** ($55/day total):
 
-| Key | Campaign ID | Active Ad Group ID | Daily Budget | Role & Rules |
-|---|---|---|---:|---|
-| `views-us` | `24611435493` | `202408687363` | $25/day | `[1.2K VIEWS]` US ONLY (new): Long-form ONLY, in-feed only; Newest-First Spotlight (1 video at a time), auto-pauses at **1,200 YouTube views** and rotates to next newest |
-| `views-tier1` | `24611435691` | `208402008888` | $10/day | `[1.2K VIEWS]` Geo Tier 1 (new): Long-form ONLY, in-feed only; Newest-First Spotlight (1 video at a time), auto-pauses at **1,200 YouTube views** and rotates to next newest |
-| `views-tier2` | `24122099676` | `205816771194` | $5/day | `[1.2K VIEWS] [EMERGENCY]` Geo Tier 2 (existing, $0.05 tCPA): Newest-First Spotlight (1 video at a time among >= 48h old & < 1,200 views), auto-pauses at **1,200 views** and rotates |
-| `subs-us` | `24422704023` | `200521202857` | $10/day | `[SUBSCRIBERS]` US ONLY (existing): All new long-form + Shorts; keeps **Top 3** lowest cost/sub (>= $10 spend) + any ad < $10 spend & < 60 days; pauses everything else |
-| `subs-tier1` | `24163535721` | `199955027502` | $10/day | `[SUBSCRIBERS]` Geo Tier 1 (existing): Same Top 3 + $10 / 60-day rules independently |
+| Key | Campaign ID | Active Ad Group ID | Daily Budget | Optimization Goal | Role & Rules |
+|---|---|---|---:|---|---|
+| `views-us` | `24611435493` | `202408687363` | $25/day | **YouTube follow-on views** (`YOUTUBE_FOLLOW_ON_VIEWS`, no tCPA cap; switched 2026-12-11) | `[1.2K VIEWS]` US ONLY: Long-form ONLY, in-feed only; Newest-First Spotlight (1 video at a time), auto-pauses at **1,200 YouTube views** and rotates to next newest |
+| `views-tier1` | `24611435691` | `208402008888` | $10/day | **YouTube follow-on views** (`YOUTUBE_FOLLOW_ON_VIEWS`, no tCPA cap; switched 2026-12-11) | `[1.2K VIEWS]` Geo Tier 1: Long-form ONLY, in-feed only; Newest-First Spotlight (1 video at a time), auto-pauses at **1,200 YouTube views** and rotates to next newest |
+| `subs-us` | `24422704023` | `200521202857` | $10/day | YouTube channel subscriptions (`ENGAGEMENT`) | `[SUBSCRIBERS]` US ONLY: All new long-form + Shorts; keeps **Top 3** lowest cost/sub (>= $10 spend) + any ad < $10 spend & < 60 days; pauses everything else |
+| `subs-tier1` | `24163535721` | `199955027502` | $10/day | YouTube channel subscriptions (`ENGAGEMENT`) | `[SUBSCRIBERS]` Geo Tier 1: Same Top 3 + $10 / 60-day rules independently |
+| *(paused)* `views-tier2` | `24122099676` | `205816771194` | $0 (PAUSED) | *(paused permanently 2026-12-11)* | Removed from `v2.js` automation so Tier 2 no longer adds non-watching subscribers |
 
 - Code: `scripts/ads/ytads/v2.js` (`v2.test.js`), mounted from `routes.js` when `YTADS_V2=1`.
 - Cutover receipt: `scripts/ads/api/dgen-ads/engagement-v2-cutover-20261209.result.json`.

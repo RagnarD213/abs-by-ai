@@ -38,7 +38,7 @@ Phase 3 weekly themes: Dec 26 to Jan 3 starting a plan; Jan 4 to 10 technique an
 | Wed Dec 9 | 2 | Why You Should Invest More In Your Health | Waitlist |
 | Fri Dec 11 | 2 | What To Cut To Afford Getting In Shape | Waitlist |
 | Sun Dec 13 | 2 | 3 Healthy Foods That Made Me Fat | Waitlist |
-| Wed Dec 16 | 2 | What To Buy For Your Health At Every Income Level | Waitlist |
+| Wed Dec 16 | 2 | ~~What To Buy For Your Health At Every Income Level~~ (RO-20C pulled by Dan 2026-12-11; Blotato 7723705/7723700/7723704 deleted, waitlist `release_hold`) | Pulled (held) |
 | Fri Dec 18 | 2 | RO-39 I Crashed My Tesla Because I Didn't Trust FSD (approved Dec 2, studio green screen, no kitchen; takes open slot after RO-09 was rejected Nov 30) | QUEUED, verified Dec 2: YouTube 7919637 Dec 18 9 AM Central; FB 7919631 / IG 7919634 / TikTok 7919635 Dec 19 noon Central. Verify YouTube public first, postpone socials if not. Receipt: Docs/RO39_SETUP_RECEIPT_20261202.md |
 | Sun Dec 20 | 2 | Can You Drink Alcohol And Still Have Abs? (My 6 Rules) | Waitlist |
 | Wed Dec 23 | 2 | RO-15 Sleep Better With Glycine (studio, approved R2, thumbnail A) | Waitlist; Dec 23 reserved, four slots needed |
