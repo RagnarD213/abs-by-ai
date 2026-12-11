@@ -224,7 +224,9 @@ def clean_env():
 
 
     # launchd and ssh do not inherit the interactive PATH.
-    env['PATH'] = os.pathsep.join([str(Path.home()/'.local/bin'),
+    env['PATH'] = os.pathsep.join([
+        str(Path.home()/'.absbyai-edit-runtime/tools/0.177.1/bin'),
+        str(Path.home()/'.local/bin'),
         '/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS',
         '/Applications/Codex.app/Contents/Resources', env.get('PATH', os.defpath)])
     return env

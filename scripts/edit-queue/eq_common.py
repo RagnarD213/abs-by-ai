@@ -260,6 +260,10 @@ def build_command(executor, cfg, workdir, role="edit"):
     if not binary:
         raise FileNotFoundError(f"no {executor} binary found")
     if executor == "codex":
+        if role == "review-canary":
+            reviewer_cli = os.path.expanduser("~/.absbyai-edit-runtime/tools/0.177.1/bin/codex")
+            if os.path.isfile(reviewer_cli):
+                binary = reviewer_cli
         cmd = [binary, "exec", "-C", ROOT, "-s", ex.get("sandbox", "workspace-write"),
                "-c", 'approval_policy="never"', "-c", "sandbox_workspace_write.network_access=true",
                "--add-dir", workdir]

@@ -249,7 +249,8 @@ SHEET_FRAMES = 12
 
 def codex_command():
     """Return the Codex CLI and an environment that can only bill the ChatGPT subscription."""
-    program = str(CODEX_APP) if CODEX_APP.exists() else shutil.which("codex")
+    reviewer_cli = Path.home()/".absbyai-edit-runtime/tools/0.177.1/bin/codex"
+    program = next((str(p) for p in (reviewer_cli, CODEX_APP) if p.is_file()), None) or shutil.which("codex")
     if not program:
         raise ValueError("Codex CLI is not installed on this Mac")
     env = {key: value for key, value in os.environ.items() if key not in ("OPENAI_API_KEY", "CODEX_API_KEY")}

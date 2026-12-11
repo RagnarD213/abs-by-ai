@@ -20,3 +20,7 @@ The first run rejected extra prose following Neon's JSON. Both Claude reviewers 
 | Neon | 49.68 | Local MP4 via native read_file | SHIP |
 
 [Raw evidence and provider usage](fixtures/smoke/merged.json) · [Consolidated result](fixtures/smoke/merged.md). Individual JSON files sit alongside the merge. This is a technical fixture. Neither production comparison film was used. No client playback certification or production approval is implied.
+
+## Second Mac
+
+The M2's installed Codex 0.171 build rejected Astra. The official signed 0.177.1 CLI bundle from the M6 passed code signature verification on the M2 and matched the original binary SHA-256. It runs from the queue's private tools folder, using the existing local ChatGPT login. A fresh blind test recovered all three words at 1.0, 2.0 and 2.7 seconds and both visual transitions at 3.0 and 5.5 seconds. The installed ChatGPT application was left unchanged.
