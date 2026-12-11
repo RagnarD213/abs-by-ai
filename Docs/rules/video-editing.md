@@ -1,5 +1,9 @@
 # Video production, footage, reviews and final approval
 
+## Private library search for all new AI edits (2026-12-11)
+
+CONTENT and AD, every AI, every format and revision. Use the [private library workflow](../../.claude/skills/_shared/assetsearch/README.md) at intake and for every planned insert, before sourcing and at delivery. Keep locked approvals, inspect the actual range, and never count an unavailable search as a miss. Existing in-flight rounds keep their original checks.
+
 Read `Docs/memory/hub-editing.md`, `Docs/memory/hub-clips.md`, `Docs/memory/hub-graphics.md`, `Docs/memory/hub-workflow.md`. Read `.claude/skills/_shared/VIDEO-RULES.md` in full before video, photo, thumbnail, cover, audio or publishing work. For finalization read publishing.md, thumbnails-covers.md and ads.md. For client jobs read client-work.md. For AI shots read ai-generation.md. December photo labels and “Never start a handoff yourself” in the core take precedence over earlier wording. Memory: `exercise-demos-real-broll-first`, `broll-always-colour-corrected`, `setup-owner-codex`.
 
 Before acquiring an edit slot, building graphics or rendering any cut, check for spoken narration on the drives, shoot footage reports or Google Drive. If missing, mark the job `blocked` in the Edit Queue and stop immediately to ask Dan. For remote reviews use `notify_review.py` on the M6 and notify in chat.

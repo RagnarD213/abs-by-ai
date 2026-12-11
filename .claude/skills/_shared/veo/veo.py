@@ -126,6 +126,10 @@ def cmd_flow_agent_prompt(a):
         raise SystemExit("No matching queued clips in job.json (pass --ids A1,A2 to select specific clip IDs)")
     max_n = max(1, min(int(a.max or 5), 5))
     batch = clips[:max_n]
+    from pathlib import Path as _AssetPath
+    import runpy as _asset_runpy
+    _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[4] / '.claude/skills/_shared/deliver/assetbridge.py'))
+    _assets['run']('source', a.jobdir, *(item['id'] for item in batch))
     skipped = [c["id"] for c in clips[max_n:]]
 
     model_names = {"fast": "Veo 3.1 - Fast", "lite": "Veo 3.1 - Lite", "omni": "Omni 1.2 Flash", "quality": "Veo 3.1 - Quality"}
@@ -179,6 +183,10 @@ def cmd_flow_agent_prompt(a):
 
 
 def cmd_add(a):
+    from pathlib import Path as _AssetPath
+    import runpy as _asset_runpy
+    _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[4] / '.claude/skills/_shared/deliver/assetbridge.py'))
+    _assets['run']('source', a.jobdir, a.id)
     J = load(a.jobdir)
     if any(c["id"] == a.id for c in J["clips"]):
         raise SystemExit(f"{a.id} is already in the job; pick a new id (A1b) for a materially different clip")
@@ -277,6 +285,13 @@ def cmd_collect(a):
     c["outputs"].append({"file": out, "sha256": sha(out), "collected": now(), "frames": fc, **meta})
     c["status"] = ("done" if len(c["outputs"]) >= c["takes"] else "submitted") if fc["ok"] else "wrong-frames"
     save(a.jobdir, J); _credits(J, c, a.credits_left, "collected")
+    try:
+        from pathlib import Path as _AssetPath
+        import runpy as _asset_runpy
+        _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[4] / '.claude/skills/_shared/deliver/assetbridge.py'))
+        _assets['event']('asset', out, 'ai')
+    except Exception as _asset_error:
+        print("Library update pending:", _asset_error, file=__import__("sys").stderr)
     print(f"{a.id} take {n}: {out}  {meta['w']}x{meta['h']} {meta['fps']}fps {meta['seconds']}s  frames {fc}")
     if not fc["ok"]:
         raise SystemExit(f"{a.id}: the take does not open on START / close on END. Wrong frame picked in Flow: resubmit with "

@@ -726,6 +726,13 @@ def save_sidecar(data, paths, words):
     atomic_write(paths["mirror_json"], rendered_json)
     atomic_write(paths["mirror_md"], rendered_md)
     atomic_write(paths["mirror_words"], rendered_words)
+    try:
+        from pathlib import Path as _AssetPath
+        import runpy as _asset_runpy
+        _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[4] / '.claude/skills/_shared/deliver/assetbridge.py'))
+        _assets['event']('sidecar', paths['mirror_json'])
+    except Exception as _asset_error:
+        print("Library update pending:", _asset_error, file=__import__("sys").stderr)
 
 
 def resolve_clips(target):

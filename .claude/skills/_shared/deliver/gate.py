@@ -250,6 +250,11 @@ def load_plan(path, video):
 # ---------------------------------------------------------------------------- running
 def run(video, fmt, plan_path=None, only=None):
     plan = load_plan(plan_path, video)
+    from pathlib import Path as _AssetPath
+    import runpy as _asset_runpy
+    _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[4] / '.claude/skills/_shared/deliver/assetbridge.py'))
+    if not only:
+        _assets['run']('delivery', plan['_dir'], plan['_sha256'], os.path.abspath(video))
     F = FMT.config_for(fmt, plan.get("caption_mode"))
     rows_cfg, na = F["rows"], F.get("not_applicable", {})
     declared = plan.get("declare") or {}

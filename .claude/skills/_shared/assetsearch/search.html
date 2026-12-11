@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Private footage library</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:22px;max-width:1100px;font:16px/1.5 system-ui;color:#142838;background:#f4f6f9}header{position:sticky;top:0;background:#f4f6f9;padding:12px 0}h1{margin:0;font-size:26px}small,#stamp{color:#426174}input,select,textarea{padding:10px;font:inherit;border:1px solid #98afba;border-radius:6px;max-width:100%}input,textarea{width:100%;margin:8px 0}select{margin:2px}article{background:white;border-left:4px solid #277d72;padding:14px 18px;margin:12px 0;border-radius:6px;overflow-wrap:anywhere}article.hold{border-color:#c0872e}textarea{font:14px/1.4 ui-monospace,monospace;background:#eff4f7}h2{font-size:17px;margin:4px 0}details{font-size:14px}button{font:inherit;padding:9px 18px}
+</style>
+<header><h1>Private footage library</h1><div id="stamp">No index loaded</div>
+<input type="search" id="q" placeholder='Try cable crunch, vertical pool, B0573 or “stop eating egg whites”' aria-label="Search">
+<select id="field" aria-label="Evidence"><option value="">All evidence</option><option value="action">Visible action</option><option value="take">Speech</option></select>
+<select id="kind" aria-label="Category"><option value="">All categories</option></select>
+<select id="shape" aria-label="Orientation"><option value="">Any orientation</option><option>portrait</option><option>landscape</option></select>
+<select id="state" aria-label="Review status"><option value="">Candidates and leads</option><option value="ready">Catalog candidates</option><option value="pending">Needs verification</option><option value="excluded">Excluded and restricted</option></select>
+<div id="count"></div></header><main></main><button id="more">More results</button>
+<script src="data.js"></script><script>
+const el=id=>document.getElementById(id), out=document.querySelector('main'), put=(p,t,s)=>{const a=document.createElement(t);a.textContent=s;p.append(a);return a}
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const synonyms={roller:'wheel',crunches:'crunch',curls:'curl',abs:'ab',poolside:'pool',skipping:'jump',vertical:'portrait',horizontal:'landscape',dumbbells:'dumbbell',squats:'squat',whoosh:'swoosh'}
+const tok=s=>norm(s).split(' ').filter(x=>x&&!['in','on','a','an','doing','the','of','with','for','clip','footage','video'].includes(x)).map(x=>synonyms[x]||x)
+const list=catalog.rows.map(r=>[r,new Set(tok([r.name,r.tags,r.file,r.kind,r.id,r.provider,r.shoot,r.shape].join(' ')))])
+el('stamp').textContent='Offline · '+catalog.built+' · '+catalog.version+' · Search never grants approval.'+(Date.now()-Date.parse(catalog.built)>21600000?' Check freshness before use.':'')
+for(const k of [...new Set(list.map(x=>x[0].kind))].sort())put(el('kind'),'option',k)
+let n=25
+function show(){
+let s=el('q').value,q=norm(s),ts=tok(s),hits=[]
+for(const [x,t] of list){
+ if(el('state').value?x.state!==el('state').value:x.state==='excluded')continue
+ if(['kind','shape'].some(k=>el(k).value&&x[k]!==el(k).value))continue
+ let f=el('field').value
+ if(f==='action'&&!['shot','clip','cut'].includes(x.precision)||f==='take'&&x.precision!=='take')continue
+ const exact=q&&[x.id,x.provider].some(v=>norm(v)===q)
+ if(!exact&&(!ts.every(v=>t.has(v))||/["“”]/.test(s)&&!norm(x.name).includes(q)))continue
+ hits.push([x,exact?1000:(norm(x.name).includes(q)?50:0)+(x.state==='ready'?30:0)+(x.kind==='real'?20:x.kind==='ai'?10:0)])
+}
+hits.sort((a,b)=>b[1]-a[1]);el('count').textContent=hits.length+' matches · Select a reference to copy';out.replaceChildren()
+for(const [x] of hits.slice(0,n)){
+ const a=put(out,'article','');if(x.state!=='ready')a.className='hold'
+ put(a,'small',[x.id,x.provider,x.kind,x.precision,x.shape,x.shoot,x.format,x.state,x.availability].filter(Boolean).join(' · '))
+ put(a,'h2',x.name); if(x.reason)put(a,'div',x.reason)
+ const t=put(a,'textarea','');t.readOnly=true;t.rows=2;t.value=[x.ref,x.path].filter(Boolean).join('\n');t.onclick=()=>t.select()
+ const d=put(a,'details','');put(d,'summary','Evidence and past uses');put(d,'div',[x.tags,x.notes,JSON.stringify(x.uses||[])].filter(Boolean).join(' · '))
+}
+el('more').hidden=hits.length<=n
+}
+document.querySelectorAll('input,select').forEach(x=>x.oninput=()=>{n=25;show()});el('more').onclick=()=>{n+=25;show()};show()
+</script></html>

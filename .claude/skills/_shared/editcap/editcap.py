@@ -481,6 +481,14 @@ def _entry(reg, job, now, args):
 
 def acquire(job, title=None, type_=None, release=None, today=None, ctx=None, priority=False):
     """(exit code, message). 0 = go, 3 = waiting."""
+    try:
+        from pathlib import Path as _AssetPath
+        import runpy as _asset_runpy
+        _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[4] / '.claude/skills/_shared/deliver/assetbridge.py'))
+        if ctx is None and not os.environ.get('EDITCAP_DIR'):
+            _assets['event']('intake', job_code(job) or job, title or '')
+    except Exception as _asset_error:
+        print("Library update pending:", _asset_error, file=__import__("sys").stderr)
     job = job_code(job) or job
     if not os.environ.get('EDITCAP_DIR'):
         try:

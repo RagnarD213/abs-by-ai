@@ -228,11 +228,27 @@ def write_work_packet(job, workdir, run_id, prior_delivery=None):
         },
     }
     packet_path.write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n")
+    try:
+        from pathlib import Path as _AssetPath
+        import runpy as _asset_runpy
+        _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[2] / '.claude/skills/_shared/deliver/assetbridge.py'))
+        if not os.environ.get('EDIT_QUEUE_DIR'):
+            _assets['event']('queue', job['id'], job.get('title') or '')
+    except Exception as _asset_error:
+        print("Library update pending:", _asset_error, file=__import__("sys").stderr)
     return packet
 
 
 def validate_pre_render(workdir):
     """Require honest source/preview evidence before the queue spends a reviewer session."""
+    from pathlib import Path as _AssetPath
+    import runpy as _asset_runpy
+    _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[2] / '.claude/skills/_shared/deliver/assetbridge.py'))
+    if not os.environ.get('EDIT_QUEUE_DIR') and (Path(workdir)/'WORK_PACKET.json').exists():
+        try:
+            _assets['run']('check', workdir)
+        except RuntimeError as exc:
+            return [str(exc)]
     path = Path(workdir) / "PRE_RENDER_CHECK.json"
     if not path.exists():
         return ["PRE_RENDER_CHECK.json is missing"]
@@ -291,6 +307,14 @@ def _json(path, label):
 
 def validate_draft_delivery(workdir, work_packet, approval_packet):
     errors = []
+    from pathlib import Path as _AssetPath
+    import runpy as _asset_runpy
+    _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[2] / '.claude/skills/_shared/deliver/assetbridge.py'))
+    if not os.environ.get('EDIT_QUEUE_DIR') and (Path(workdir)/'WORK_PACKET.json').exists():
+        try:
+            _assets['run']('check', workdir)
+        except RuntimeError as exc:
+            return [str(exc)]
     path = Path(workdir) / "DRAFT-DELIVERY.json"
     if not path.exists():
         return ["DRAFT-DELIVERY.json is missing for a packet with approval items"]

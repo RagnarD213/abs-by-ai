@@ -314,6 +314,14 @@ def run(args):
         link = getattr(args,"review_url",None)
         if bool(question) != bool(link) or (question and args.state not in REVIEW_STATES):
             sys.exit("Use --question and --review-url together on a review handoff.")
+        from pathlib import Path as _AssetPath
+        import runpy as _asset_runpy
+        _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[2] / '.claude/skills/_shared/deliver/assetbridge.py'))
+        if not os.environ.get('EDIT_QUEUE_DIR'):
+            if args.state == 'in_progress':
+                _assets['event']('resume', args.id, find(data,args.id).get('title',''))
+            if args.state in ('delivered', 'finalized') and str(args.by or '').lower() in ('claude','codex','gemini','antigravity','grokbot'):
+                _assets['run']('finalize' if args.state=='finalized' else 'handoff', args.id)
         j = set_state(data, args.id, args.state, args.by, args.note, args.editor, args.needs)
         if question:
             j.update(review_question=question,review_url=link)

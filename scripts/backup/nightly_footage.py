@@ -446,6 +446,14 @@ def main():
     deadline = night_deadline(datetime.now(TZ))
     if not args.dry_run and not deadline:
         return 0
+    try:
+        from pathlib import Path as _AssetPath
+        import runpy as _asset_runpy
+        _assets = _asset_runpy.run_path(str(_AssetPath(__file__).resolve().parents[2] / '.claude/skills/_shared/deliver/assetbridge.py'))
+        if not args.dry_run:
+            _assets['event']('close')
+    except Exception as _asset_error:
+        print("Library update pending:", _asset_error, file=__import__("sys").stderr)
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     with LOCK_FILE.open("w") as lock:
         try:
