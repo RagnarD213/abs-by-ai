@@ -1,30 +1,30 @@
-# Shared rules for every task
+# Shared rules
 
-Read matching `Docs/rules/` packs first. Newest dated rule wins. For rule questions quote the full matching bullet below before applying it. Include every branch even if ruled out. Add details from its section. Keep response and wrap-up together. Watch week: name loaded packs in the first reply.
+Read matching `Docs/rules/` packs first. Newest dated rule wins. For rule questions quote the full matching bullet below before applying it. Include every branch even if ruled out. Add details from its section. Keep response and wrap-up together. Watch week: name loaded packs in the first reply. Log misses in Docs/rules/MISSES.md.
 
-| Task | Read first |
+|Task|Read first|
 |---|---|
-| Video, photos, reviews, demos, audio, footage | video-editing.md |
-| AI clips, Flow, frames, images, clip library | ai-generation.md |
-| Thumbnails, packaging, covers | thumbnails-covers.md + ai-generation.md |
-| Video setup, final approval, upload, queue, release, privacy, Blotato | publishing.md + thumbnails-covers.md + ads.md |
-| Ads, campaigns, engagement, final URLs | ads.md + publishing.md |
-| Scripts, sales videos, marketing, copy, naming, PromptSmart | copy-and-scripts.md |
-| Website, cart, phone design, design contests | design.md |
-| Handoffs, model routing, contests, context preservation, major decisions | handoffs-and-models.md |
-| Git, deploy, app, provider configuration, analytics, SixPackAbs.com | code-and-deploy.md |
-| Client work, SRM, Drive, revisions | client-work.md |
-| Purchases, travel, /dash, Gmail, meetings, assessing people | personal-ops.md |
+|Video, photos, reviews, demos, audio, footage|video-editing.md|
+|AI clips, Flow, frames, images, clip library|ai-generation.md|
+|Thumbnails, packaging, covers|thumbnails-covers.md + ai-generation.md|
+|Video setup, final approval, upload, queue, release, privacy, Blotato|publishing.md + thumbnails-covers.md + ads.md|
+|Ads, campaigns, engagement, final URLs|ads.md + publishing.md|
+|Scripts, sales videos, marketing, copy, naming, PromptSmart|copy-and-scripts.md|
+|Website, cart, phone design, design contests|design.md|
+|Handoffs, model routing, contests, context preservation, major decisions|handoffs-and-models.md|
+|Git, deploy, app, provider configuration, analytics, SixPackAbs.com|code-and-deploy.md|
+|Client work, SRM, Drive, revisions|client-work.md|
+|Purchases, travel, /dash, Gmail, meetings, assessing people|personal-ops.md|
 
-New rules: one dated home, core if universal, else pack and heading list. Add one tripwire here only when a miss is expensive. Do not mirror into CLAUDE.md or GEMINI.md. Create memory only for extra detail, cite its slug and index it in the relevant hub.
+For SixPackAbs site work, turn the WordPress.com connector on first.
+
+New rules: one dated home (core if universal, else pack + headings). One core tripwire only for costly misses. Never mirror into CLAUDE.md or GEMINI.md. Memory only for extra detail. Cite its slug and index in its hub.
 
 ## Before acting
 
 - Paid Gemini reviews superseded 2026-11-29. December 11 permits only the subscription CLI. Victory stays paused. Report in chat.
 
-
 **video-editing.md**
-
 - Every video is CONTENT or an AD. Decide which before editing. State it on the first line of tasks and handoffs. Long-form content gets Shorts cut from it and nothing else. An ad gets its vertical, square and 1-minute versions. Wrong kind? Stop before spending anything and tell Dan in one line. Only his own words naming that video and that format override this.
 - Before production check for spoken narration on the drives, shoot footage reports or Google Drive. **Mark the job `blocked` in the Edit Queue** if missing and ask Dan. Silent only on explicit current request.
 - At most 5 video edits (M6: 2 slots, M2: 3 slots). Run `editroute.py pick` then `editcap.py acquire` on that Mac. Exit 3 means wait (verify the restart, tell Dan, and follow through to chat delivery). Stopping for Dan's review releases the slot. Setup and thumbnail tasks are exempt. On every resume locate the Mac holding the job.
@@ -39,57 +39,46 @@ New rules: one dated home, core if universal, else pack and heading list. Add on
 - Every video finalization includes a complete setup handoff for Codex in the same reply. Give a ready-to-paste Codex starter with the verified M6 handoff path, model/effort and “start now”. Dan starts the setup chat himself.
 
 **ai-generation.md**
-
 - Google AI subscription first for video and images. Keep required Codex subscription comparisons and blind picks. Video uses included Flow credits only via slow Flow Agent batching. Verify the live balance and displayed cost before submitting. Do not use a paid fallback, even for a rush.
 - One agent, one Flow tab at a time. Pause about 8 to 20 seconds, varied. Small batches. On any CAPTCHA, identity check or unusual security prompt, stop immediately and tell Dan.
 - START and END together from the first step. Before pausing for review, archive all outputs in `07 AI Generation Source Archive`, including unused, rejected and unreviewed takes.
 
 **thumbnails-covers.md**
-
 - Muted autoplay + "Tap for sound" intro gets one clean backup thumbnail without waiting for Dan's approval. All other video setups use the blind 8-option Codex + Gemini mix. Wait for Dan's pick before installing.
 
 **publishing.md**
-
 - An ad video never goes out on an organic channel. UNLISTED YouTube upload that Google Ads points at (`/ad-setup`), and nowhere else.
 - The upload-time visibility must always be non-public. Never upload Public or use YouTube's native scheduling/publish-at path.
 - Organic long-forms release through Blotato at 9 AM America/Chicago, one per day, on the weekdays of the dated phase. Inspect the live Blotato YouTube queue. YouTube goes first. Verify public before the others release the next day at noon or postpone those posts. Re-read every saved schedule after a move.
 - Private, unlisted or deleted on YouTube? Take its page off sixpackabs.com in the same step. Draft, never delete. Confirm the page returns 404 or is gone.
 
 **ads.md**
-
 - Stop new Abs By AI ad production, including raw ad cuts and vertical/square ad adaptations. Use organic content for future new work. SixPackAbs and client work keep their own instructions.
 - Advertised videos use a neutral title and thumbnail from the start. No drug names, needles, syringes, pens, vials or pharmacy imagery in title, description, thumbnail, ad text or final-URL page text we control.
 - New engagement ads go in all five engagement campaigns, every ad group, seven ads in all. Check the live account for missing instances. Match the ad group's existing URLs.
 
 **copy-and-scripts.md**
-
 - Sales videos: outline first. Only Dan can explicitly ask to skip the outline. Codex must not write or rewrite marketing copy.
 
 **design.md**
-
 - Design the phone version first. Default to Codex GPT-6.2 Astra at High (a newer Astra when one ships). Read `Docs/DESIGN_QUALITY_LESSONS.md`. Verify the current entry flow and critique mobile and desktop visually before delivery.
 
 **client-work.md**
-
 - Client-facing pages: socialresponsemarketing.com only. Never send a client a claude.ai artifact link. The client picks before the full render. Google Drive sharing: anyone with the link can view at creation. Client work additionally shared with the client as a viewer. Personal or sensitive documents are the only exception.
 
 **personal-ops.md**
-
 - Keep private plans off the personal dashboard. Use private calendar information only to check availability.
 - Assess any public figure or worldview with the same template, the same length and the same tone, judged on their own words and record. Swap test before delivering. Judge records on results, with numbers and sources.
 - Travel purchases: verify every component. Before spending, check availability, full dependency list, exact dates, participant assignments, full taxes and fees, payment route, total cap, and refund terms. Maintain a single status ledger (one row per component, including balance due). Reconcile supplier orders and charges before retrying.
 - Always inspect a screenshot of the populated Gmail compose box before clicking Send. Always check Google Calendar and avoid existing commitments.
 
 **handoffs-and-models.md**
-
 - Suggest a handoff at half context. Give a ready-to-paste starter prompt and recommended model + effort. Default to the newest available GPT.
 
 **CLAUDE.md**
-
 - A step Claude can't do goes to Codex and Grokbot. Do every other step first.
 
 **code-and-deploy.md**
-
 - Main folder: push only with `scripts/git/safe-push.sh`. Commit, push, deploy, live-verify, and flag native-retest triggers.
 
 ## Codex responsibility for contests and marketing writing (Dan, 2026-12-06)
