@@ -332,7 +332,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | DRAFT: asset choices waiting for Dan | M |
 | [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | DRAFT: asset choices waiting for Dan | M |
 | [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | IN PROGRESS | M |
-| [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | BLOCKED | M |
+| [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | READY | M |
 | [RA-38](RA-38-all-american-greens-l03-are-vegans-and-vegetarians-healthy.md) | All American Greens L03: Are Vegans And Vegetarians Healthy? | C1997 | READY | M |
 | [RA-39](RA-39-all-american-greens-l04-gummy-bears-vs-greens-powder.md) | All American Greens L04: Gummy Bears vs. Greens Powder | C1997 | READY | M |
 | [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | READY | M |
