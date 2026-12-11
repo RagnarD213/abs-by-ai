@@ -1,11 +1,19 @@
 ---
 name: eta
-description: Quick ETA for a running task. Use when Dan types /eta, or asks "how long", "when will this be done", "ETA?" about this chat's task, a render or build in progress, or another session (/eta <session or video name>). Answers from measured progress, in two or three plain sentences, and never starts or changes any work.
+description: Quick ETA for a running task. Use when Dan types /eta, or asks "how long", "when will this be done", "ETA?" about this chat's task, a render or build in progress, or another session (/eta <session or video name>). Answers from measured progress, in two or three plain sentences, and never starts or changes other work, but resumes this chat's own stalled work.
 ---
 
 # /eta: how long until this task is done
 
 Dan wants one fast answer: when will it finish. **Read-only.** Do not start, stop, re-prioritize or "help along" any work while answering. No wrap-up boxes: this is a quick question-and-answer reply.
+
+## Never let /eta stall this chat's own work (Dan, 2026-12-11)
+
+Read-only applies to OTHER tasks and to work that is already running. It never means this chat stops its own pipeline. On WV-08 a background agent's "finished" notice arrived with an /eta; the chat answered the ETA, ended the turn and sat idle for an hour while Dan thought his review page was being built. Worse, the agent had not actually finished: its frame check failed on a missing flag, and it ended with "still waiting".
+
+- **Before quoting a step as done, open its result.** "Finished" in a notice only means the agent stopped. Read its final report and the files or logs it was meant to produce (gate stamps, review files, renders). "Still waiting", a placeholder or an error means it is not done; say so.
+- **Look for idle gaps.** If no command, agent or render of this chat is running and the next step is not waiting on Dan, the honest ETA is "stalled". Say that in one line.
+- **Then resume in the same turn.** After the ETA lines, restart the stalled step (or re-run the failed one), say in one line what you started, and finish with the wrap-up as for any work turn. This is the only case where /eta does work.
 
 ## Which task
 

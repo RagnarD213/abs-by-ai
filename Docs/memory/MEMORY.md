@@ -155,6 +155,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Copy contest: two styles process](copy-contest-two-styles-process.md): 12-03 approved: job-style outlines, locked text out, two models in two winner styles swapped each contest, block picks, join check
 - [All American Greens Upsell 3 contest lessons](aag-upsell-3-copy-contest-lessons.md): 12-03: Fable/V Shred 6, Neon/TestoGreens 6; styles made 11 of 12 sections clearly different; never brief a story where Dan uses the rival form instead of the product
 - [No usage pause for edits](no-usage-pause-for-edits.md): 12-10: the 90%-weekly-usage stop for edits is lifted; keep editing regardless of usage
+- [Never stall; verify agent results](never-stall-verify-agent-results.md): 12-11: "finished" agent notice is not proof, open its output; /eta resumes own stalled work; agents never end on "waiting"; no self-matching pgrep loops
 - [Breaking News studio for fear-based hooks](gat-breaking-news-fear-hooks.md): 12-05: Dan approved the Great Again T L23 newsroom and wants the perspective-matched video-wall graphics used again for future fear-based hooks.
 - [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert
