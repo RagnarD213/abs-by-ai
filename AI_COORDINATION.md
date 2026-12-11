@@ -33,11 +33,11 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**[DS-80 — COVER R2 2026-12-11, Codex M6.](http://127.0.0.1:23981/)** Five real-footage revisions ready. Awaiting the cover pick and delivery clearance.
 **RA-43:ACTIVE:2026-12-11:Codex:M2.** Dan requested the approved AAG VSL and upsell voice. Queued for Voice E opening, full ad awaits approvals.
-**RA-37:BLOCKED:2026-12-11:Codex:M6.** Both Macs full; queue registration blocked by M2 installed-release audio-reference verification failure. No render or queued worker. Next: Codex repairs queue then resumes. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
+**RA-37:QUEUED:2026-12-11:Codex.** AAG L02 R1 confirmed by both Macs. Waiting for a slot. No render yet. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
 **[DS-80 — COVER REVIEW 2026-12-11, Codex M6.](http://127.0.0.1:23980/)** Eight covers ready. The byte-matched approved Round 1 and backup are verified. Awaiting the cover pick and delivery clearance.
 
-**RA-37:BLOCKED:2026-12-11:Codex.** Queue storage repaired; M2 Claude login expired. Dan signs in, then Codex resumes R1. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
 
 **RA-36:IN-PROGRESS:2026-12-11:Claude:M2.** AAG L01 R1 first review in prep.
 
@@ -62,7 +62,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **[WV-12:REVIEW:2026-12-11:Claude:M2.](http://127.0.0.1:11012/)**
 
-**WV-11:REVIEW:2026-12-11:Claude:M6.** [R2](http://127.0.0.1:11011/)
+**WV-11:IN-PROGRESS:2026-12-11:Claude:M6.** R3 full render.
 
 **WV-08:REVIEW:2026-12-11:Claude:M6.** [R3b choices](http://127.0.0.1:9827/).
 
