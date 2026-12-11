@@ -65,6 +65,34 @@ def route(action,*args):
     directory=args[0]
     packet=read(Path(directory)/'WORK_PACKET.json',{})
     job=packet.get('job') or job_at(directory) or (job_at(args[2]) if action in ('delivery','preflight') and len(args)>2 else '')
+    if action=='exports':
+        require(job==args[1] and str(packet.get('revision_number'))==args[2],'work packet missing or changed')
+        if exempt(job,directory):return
+        files=json.load(sys.stdin)
+        require(isinstance(files,list) and files,'missing exports')
+        db=fresh()
+        d=locate(directory)
+        plan=read(d/'ASSET_PLAN.json')
+        edl=read(d/'ASSET_EDL.json')
+        require(plan['job']==job and str(plan['round'])==args[2],'unexpected queue job or round')
+        primary=False
+        for f in files:
+            require(isinstance(f,str) and Path(f).is_file(),'missing output')
+            stamp=read(f+'.deliver_gate.json')
+            sha=stamp['sha256']
+            require(stamp.get('verdict')=='PASS' and re.fullmatch('[a-f0-9]{64}',sha),'missing passing gate')
+            receipt=checked(safe(job)/(sha+'.delivery.json'))
+            rp=receipt['plan']
+            require(rp['job']==job and str(rp['round'])==args[2],'different export job or round')
+            if receipt['body']['catalog']!=db['version']:plan_search(rp,db)
+            validate(rp,receipt['edl'],db,sha)
+            primary=primary or (rp==plan and edl==receipt['edl'])
+            stat=Path(f).stat()
+            require(stat.st_size==stamp['bytes'],'export size changed')
+            proof=receipt['body'].get('output')
+            require(proof and proof['path']==str(Path(f).resolve()) and proof['modified']==stat.st_mtime_ns and proof['inode']==stat.st_ino,'export changed, re-run the delivery gate')
+        require(primary,'no exported timeline matches the current choices')
+        return
     if exempt(job,directory):return
     if not job and action in ('delivery','preflight') and len(args)>2 and Path(args[2]).stat().st_mtime<read(HOME/'rollout.json')['at']:return
     if action=='source':
@@ -74,8 +102,14 @@ def route(action,*args):
         body=gate(directory,action,job,sha=sha,expected_round=packet.get('revision_number'),decision_path=args[3] if len(args)>3 else None)
         if action=='preflight':return
         if len(args)>2:
-            x=file_row(Path(args[2]),'export','events',scope=scope_for(body['job']))
-            x.update(state='excluded',reason='draft reference only',sha256=sha,uses=body['uses'],job=body['job'],round=body['round'])
+            export=Path(args[2]).resolve()
+            stat=export.stat()
+            receipt=safe(body['job'])/(sha+'.delivery.json')
+            doc=checked(receipt)
+            doc['body']['output']=dict(path=str(export),modified=stat.st_mtime_ns,inode=stat.st_ino)
+            write_receipt(receipt,doc)
+            x=file_row(export,'export','events',scope=scope_for(body['job']))
+            x.update(state='excluded',reason='draft reference only',sha256=sha,uses=body['uses'],job=body['job'],round=body['round'],variant=body['variant'])
             queue(dict(type='asset',data=x))
             sync()
             plan_search(read(locate(directory)/'ASSET_PLAN.json'),current())

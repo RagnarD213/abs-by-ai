@@ -404,11 +404,6 @@ def main():
         runpy.run_path(os.path.join(HERE, 'assetbridge.py'))['run'](
             'delivery', plan['_dir'], plan['_sha256'], os.path.abspath(A_.video),
             os.path.abspath(A_.plan) if A_.plan else '')
-    if v == 'PASS' and not A_.row and not A_.no_stamp:
-        import runpy
-        runpy.run_path(os.path.join(HERE, 'assetbridge.py'))['run'](
-            'delivery', plan['_dir'], plan['_sha256'], os.path.abspath(A_.video),
-            os.path.abspath(A_.plan) if A_.plan else '')
 
     print(f"\nDELIVERY GATE {GATE_VERSION}   {os.path.basename(A_.video)}")
     print(f"  format {A_.fmt}   {pr['size']} @ {pr['fps_str']}   {C.mmss(pr['vdur'])}"

@@ -211,6 +211,7 @@ def write_work_packet(job, workdir, run_id, prior_delivery=None):
     )
     packet = {
         "schema": 1,
+        "asset_workflow": "Use .claude/skills/_shared/assetsearch/README.md for each need. Match ASSET_PLAN.json and ASSET_EDL.json to this job and revision_number, including 0. Keep existing approvals.",
         "job": job["id"],
         "run_id": run_id,
         "revision_number": int(revision.get("round", 0)),
@@ -395,6 +396,15 @@ def validate_delivery(info, workdir, packet, cfg=None, launch_state="ready"):
     """Require a real gated candidate plus complete efficiency evidence before review."""
     errors = validate_pre_render(workdir)
     files = info.get("files")
+    if not errors and not os.environ.get('EDIT_QUEUE_DIR') and packet.get("job") and isinstance(files, list) and files:
+        import runpy
+        bridge = runpy.run_path(str(Path(__file__).resolve().parents[2] / '.claude/skills/_shared/deliver/assetbridge.py'))
+        try:
+            # Match the packet in memory as well as the delivery bytes. A missing
+            # work packet or an unrelated gate stamp cannot stand in for a search.
+            bridge['run']('exports', workdir, packet['job'], packet['revision_number'], payload=files)
+        except RuntimeError as exc:
+            errors.append(str(exc))
     if not isinstance(files, list) or not files:
         errors.append("DELIVERY files must list at least one delivered video")
     else:

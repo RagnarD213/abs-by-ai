@@ -139,6 +139,31 @@ class LibraryTests(unittest.TestCase):
         self.call('hook','handoff','DS-777',fail=True)
         self.call('hook','resume','DS-777','sample narration')
 
+    def test_queue_first_round_and_export(self):
+        import hashlib
+        self.plan['round']=self.edl['round']=0
+        packet=self.d/'WORK_PACKET.json'
+        self.put(packet,dict(job='DS-777',revision_number=0))
+        out=self.d/'clip.mp4'
+        out.write_bytes(b'text fixture')
+        sha=hashlib.sha256(out.read_bytes()).hexdigest()
+        self.edl['video_sha256']=sha
+        self.save()
+        self.call('workflow','plan',self.d)
+        self.call('hook','check',self.d)
+        self.put(Path(str(out)+'.deliver_gate.json'),dict(sha256=sha,verdict='PASS',bytes=out.stat().st_size))
+        args=('hook','exports',self.d,'DS-777','0')
+        self.call(*args,data=[str(out)],fail=True)
+        self.call('hook','delivery',self.d,sha,out)
+        self.call(*args,data=[str(out)])
+        out.write_bytes(b'changed')
+        self.call(*args,data=[str(out)],fail=True)
+        packet.unlink()
+        self.call(*args,data=[str(out)],fail=True)
+        self.plan['round']=-1
+        self.save()
+        self.call('workflow','plan',self.d,fail=True)
+
     def test_peer_enrichment(self):
         a=dict(status='extreme_pending',size=4,verified='date',seagate=str(self.h/'roll1'),card_hash='3'*64)
         self.call('hook','offload',data=dict(shoot='test',clips={'remote.mov':a}))

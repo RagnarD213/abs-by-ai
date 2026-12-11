@@ -53,7 +53,7 @@ def intake(job,title='',route='direct',db=None):
     return body
 
 def check_plan(plan):
-    require(plan['round'] and plan['version'] and plan['source'].strip(),'job, round, source and plan version required')
+    require(type(plan['round']) is int and plan['round']>=0 and plan['version'] and plan['source'].strip(),'job, round, source and plan version required')
     safe(plan['job'])
     needs=plan['needs']
     require(isinstance(needs,list) and (needs or len(plan.get('no_inserts','').strip())>=12),'explain why this is a source-only edit')
