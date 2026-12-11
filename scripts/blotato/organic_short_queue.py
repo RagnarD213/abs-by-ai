@@ -143,11 +143,33 @@ def main() -> int:
         print(f"REFUSING - ad_guard: {exc}")
         return 1
 
+    from pathlib import Path
+    project_root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(project_root / 'scripts/youtube'))
+    from shorts_publish import enabled, ensure_config
+    use_native = enabled(project_root)
+    planned_posts = post_plan(v)
+    if use_native:
+        youtube_post = next(p for p in planned_posts if p['platform'] == 'youtube')
+        if args.apply:
+            prepared = ensure_config(project_root, args.config, {
+                'accountId': youtube_post['account'],
+                'content': {'platform': 'youtube', 'text': youtube_post['text'], 'mediaUrls': [youtube_post['media']]},
+                'target': youtube_post['target'],
+            }, youtube_post['when'])
+            if prepared.get('status') != 'scheduled':
+                print('YouTube Short remains private until processing and cover verification finish. Retry this setup; do not create another upload.')
+                return 1
+            print(f"  verified native YouTube release {prepared['videoId']} at {prepared['releaseAt']}")
+        else:
+            print(f"  native YouTube: private upload, cover verification, then release at {youtube_post['when']}")
+        planned_posts = [p for p in planned_posts if p['platform'] != 'youtube']
+
     key = api_key()
     items = fetch_schedules(key)
     marker = f"utm_content={v['slug']}"
     plan, problems = [], 0
-    for p in post_plan(v):
+    for p in planned_posts:
         same_time = [
             item for item in items
             if account_id(item) == p["account"]
@@ -186,7 +208,7 @@ def main() -> int:
 
     after = fetch_schedules(key)
     failures = 0
-    for p in post_plan(v):
+    for p in planned_posts:
         matches = [
             item for item in after
             if account_id(item) == p["account"]

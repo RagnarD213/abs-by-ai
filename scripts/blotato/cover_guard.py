@@ -31,6 +31,10 @@ def assert_video_cover(body):
     if not urls or all(u.split('?')[0].lower().endswith(('.jpg', '.jpeg', '.png', '.webp', '.gif')) for u in urls):
         return
     if platform == 'youtube':
+        policy = HERE.parents[1] / 'scripts/youtube/shorts-publishing-policy.json'
+        if ('utm_medium=short' in content.get('text', '') and policy.is_file()
+                and json.loads(policy.read_text()).get('nativeShortsApproved') is True):
+            raise ValueError('YouTube Shorts require private preparation and verified cover before native scheduling; use organic_short_queue.py')
         check_image(target.get('thumbnailUrl'), youtube=True)
     elif platform == 'instagram':
         check_image(target.get('coverImageUrl'))

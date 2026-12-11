@@ -102,8 +102,12 @@ def main() -> int:
 
     from danrosefit_migration import api_key, fetch_schedules
     items = fetch_schedules(api_key())
-    blob = [json.dumps(i) for i in items]
     free = CAP - len(items)
+    # Native Shorts retain their real approved slots in the shared cadence planner.
+    sys.path.insert(0, os.path.join(ROOT, 'scripts', 'youtube'))
+    from shorts_publish import native_schedules
+    items = items + native_schedules(ROOT)
+    blob = [json.dumps(i) for i in items]
     if not apply and "--assume-free" in sys.argv:  # test the slotting on a full queue; dry run only
         free = int(sys.argv[sys.argv.index("--assume-free") + 1])
     now = datetime.now(timezone.utc); today = now.astimezone(CT).date()

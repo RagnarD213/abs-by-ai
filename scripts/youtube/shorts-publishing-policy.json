@@ -1,0 +1,6 @@
+{
+  "nativeShortsApproved": false,
+  "scope": "Organic YouTube Shorts only",
+  "status": "Awaiting Dan's explicit exception to the existing Blotato-only and no-native-scheduling rules",
+  "requiredSequence": ["upload private", "processing succeeded", "approved portrait cover pixels verified", "old Blotato upload schedule removed and verified", "native publishAt saved at the existing approved time"]
+}

@@ -32,3 +32,35 @@ Tests: `python3 -m unittest discover -s scripts/youtube -p 'test_cover_release.p
 Sources:
 - https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set
 - https://developers.google.com/youtube/data/reference/rest/v3/thumbnails
+
+## Prepublication replacement, awaiting the Shorts-only policy exception
+
+`shorts_publish.py` prepares the **existing approved video and exact live caption**
+privately, waits for processing, sets the approved cover, and compares the served
+`shortsAspectRatio` pixels. Only after that succeeds does it remove the original
+Blotato YouTube upload schedule and arm native `publishAt` for the same existing
+release time. Facebook and Instagram schedules are preserved. A failed check
+leaves the replacement private. A failed final check revokes its publication timer.
+Uploads are resumable and their session/video IDs are recorded before proceeding.
+The exact original Blotato record is backed up in the migration ledger.
+
+This path is **disabled** until `shorts-publishing-policy.json` records Dan's
+explicit exception to the older Blotato-only/private-holding/native-scheduling ban.
+No exception is inferred from a draft or generated plan. The 2026-12-11 request
+requires approval of that conflict before the first private upload or schedule move.
+
+Read-only migration preview:
+
+    python3 scripts/youtube/shorts_publish.py --root '/Users/danrrose/Projects/Claude/Projects/Abs By AI'
+
+After the policy exception is approved and recorded, `--apply` migrates the live
+Shorts schedules. `organic_short_queue.py` prepares future Shorts with the same
+sequence; `cover_guard.py` blocks accidentally queueing a public Shorts upload
+through Blotato. `video_topup.py` includes native Shorts in occupied release slots.
+The existing native YouTube snapshot adds them to the queue dashboard.
+
+`install-short-publish.py --root PROJECT` installs a 15-minute M6 retry for unfinished
+private preparation. Once a verified native timer is saved, YouTube releases it
+without requiring the M6 to be online. No background AI session is launched.
+State and original payload receipts: `~/.absbyai/shorts-publish/state.json` (private).
+Tests: `python3 -m unittest discover -s scripts/youtube -p 'test_*.py'`.

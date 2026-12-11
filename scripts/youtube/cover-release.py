@@ -72,7 +72,7 @@ def eligible(video):
 
 
 class YouTube:
-    def __init__(self):
+    def __init__(self, refresh_key='YOUTUBE_REFRESH_TOKEN'):
         settings = {}
         for line in (Path.home() / '.absbyai-secrets.env').read_text().splitlines():
             key, sep, value = line.partition('=')
@@ -80,7 +80,7 @@ class YouTube:
                 settings[key] = value.strip().strip('\"\'')
         body = urlencode({'client_id': settings['GOOGLE_CLIENT_ID'],
                           'client_secret': settings['GOOGLE_CLIENT_SECRET'],
-                          'refresh_token': settings['YOUTUBE_REFRESH_TOKEN'],
+                          'refresh_token': settings[refresh_key],
                           'grant_type': 'refresh_token'}).encode()
         with urlopen(Request('https://oauth2.googleapis.com/token', data=body), timeout=25) as r:
             self.token = json.load(r)['access_token']
