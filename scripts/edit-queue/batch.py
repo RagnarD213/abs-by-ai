@@ -46,6 +46,23 @@ HEARTBEAT_S = 60
 STALE_S = 600
 
 
+def batch_pause_reason(name, job):
+    """A pause can exempt an explicitly requested chat round with its exact brief.
+    Each separate pause still applies. Backlog discovery never uses this path.
+    """
+    cfg = eq.load_config()
+    executor = job.get('next_executor', job['executor'])
+    digest = job.get('brief_sha256', '')
+    if (name == 'chat-' + key(job) and re.fullmatch(r'[0-9a-f]{64}', digest)
+            and executor == job['executor']):
+        permit = dict(batch=name, executor=executor, brief_sha256=digest)
+        cfg = dict(cfg, paused_groups=[
+            pause for pause in cfg.get('paused_groups', [])
+            if permit not in pause.get('approved_chat_rounds', [])
+        ])
+    return eq.paused_reason(job['id'], executor, cfg)
+
+
 def read(path, default=None):
     try:
         return json.loads(Path(path).read_text())
@@ -179,7 +196,7 @@ def handle(req):
                 return dict(registered=True,batch=name,duplicate=True)
             all_rows=[r for d in snapshot()['batches'].values() for r in d['jobs'].values()]
             for job in req['jobs']:
-                reason=eq.paused_reason(job['id'],job['executor'],eq.load_config())
+                reason=batch_pause_reason(name, job)
                 if reason:raise ValueError(reason)
                 for prior in all_rows:
                     if prior['id']==job['id'] and (prior['status'] not in TERMINAL or prior['round']==job['round']):
@@ -237,7 +254,7 @@ def handle(req):
                 for k,r in state['jobs'].items():
                     if (r['status']=='queued' and r['not_before']<=now and not r.get('held')
                             and (k in routed if routed is not None else r['placement'] in ('any',req['host']))):
-                        if eq.paused_reason(r['id'],r['executor'],eq.load_config()):continue
+                        if batch_pause_reason(p.name, r):continue
                         if r['id'] in req.get('unavailable',[]):continue
                         if r.get('host_defer',{}).get(req['host'],0)>now:continue
                         next_executor=r.get('next_executor',r['executor'])
@@ -885,7 +902,7 @@ def start_blockers(snap, start_block=None, batch=None, error=None, local=None):
         blocked_hosts=[h for h in eligible if gates.get(h)]
         if global_block:stuck.append((n,k,r));continue
         if not snap['batches'][n].get('enabled'):stuck.append((n,k,r));off.add(n);continue
-        paused=eq.paused_reason(r['id'],r.get('next_executor',r['executor']),eq.load_config())
+        paused=batch_pause_reason(n, r)
         if paused:stuck.append((n,k,r));host_reasons['group pause']=r['id']+' is in a paused group ('+paused+')';continue
         if blocked_hosts and len(blocked_hosts)==len(eligible):
             stuck.append((n,k,r))

@@ -276,6 +276,31 @@ class BatchTests(unittest.TestCase):
         with patch.object(b,'alive',return_value=False),patch.object(b.subprocess,'run',return_value=clear):b.reconcile(snapshot())
         self.assertEqual(self.row()['status'],'queued');self.assertEqual(self.row()['resumes'],1)
 
+    def test_explicit_chat_exception_is_bound_to_one_brief_and_pause(self):
+        name = 'chat-RA-37-R1'
+        digest = hashlib.sha256(b'CONTENT SFL: use approved source; stop for real choices.').hexdigest()
+        permit = dict(batch=name, executor='claude', brief_sha256=digest)
+        pause = dict(group='RA', executor='any', reason='held', approved_chat_rounds=[permit])
+        self.cfg['paused_groups'] = [pause]
+        self.assertEqual(eq.paused_reason('RA-37', 'claude', self.cfg), 'held')
+        for bad_name, jid, rnd in [('night','RA-37',1),('chat-RA-37-R2','RA-37',2),
+                                    ('chat-RA-38-R1','RA-38',1)]:
+            with self.assertRaisesRegex(ValueError,'held'):
+                self.enqueue(bad_name, ids=(jid,), round_=rnd)
+        permit['brief_sha256'] = 'f'*64
+        with self.assertRaisesRegex(ValueError,'held'):
+            self.enqueue(name,ids=('RA-37',))
+        permit['brief_sha256'] = digest
+        self.enqueue(name,ids=('RA-37',))
+        self.start(name)
+        self.cfg['paused_groups'].append(dict(group='RA',executor='any',reason='new pause'))
+        self.assertIsNone(self.claim())
+        self.cfg['paused_groups'].pop()
+        permit['executor'] = 'codex'
+        self.assertIsNone(self.claim())
+        permit['executor'] = 'claude'
+        self.assertEqual(self.claim()['key'],'RA-37-R1')
+
     def test_stopped_ad_production_blocks_enqueue_and_existing_queued_claim(self):
         self.enqueue(ids=('RA-02',));self.start()
         self.cfg['paused_groups']=[{'group':'RA','executor':'any','reason':'Dan stopped new Abs By AI ads'}]
