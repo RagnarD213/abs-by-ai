@@ -95,3 +95,23 @@ Only after every item is decided:
 - Run every gate and the independent whole-film review.
 - Compare each exported beat with the clip the client approved.
 - Dan's private review comes first, then delivery.
+
+## 6. Proof it works, and what the follow-up page taught (Dan, 2026-12-11)
+The Joint Vigor Upsell 1 follow-up page covered just the 11 new or changed pieces from the client's 14 notes. The client approved all 11 the next morning. He took "Recommended" on every item that had options (four of them), and sent three short notes, each naming one exact fix.
+
+Dan: "a fairly successful round where we didn't get any major negative feedback from the client, and we got clear directions on what should be changed. A lot of the rounds where we didn't do review pages like this, the feedback was ambiguous, and then he wasn't happy with how we implemented it later."
+
+Do the same on every client round. Also apply these lessons:
+
+- **A visible change has to be obvious.**
+  - Twice the client asked for a larger product image. Twice a 14% increase came back as "Looks the same to me."
+  - When a note asks for bigger, louder, slower or brighter, make a change a viewer notices at a glance: at least 1.5 times the size, about 3 dB or more for level.
+  - Measure it against the version the client watched, in pixels or in dB, and put the before and after numbers in the round's notes.
+  - Apply it everywhere that graphic appears (every CTA and the end card share one graphic).
+- **Pin down the exact shot.**
+  - "I'm not sure about the warehouse b-roll" meant one shot, a worker in a hard hat. The recommended option kept that worker and replaced only the shot after it.
+  - When a note names footage loosely, list every shot in that window with a still and its time. Then either cut every candidate or ask which one, in one line, with the stills.
+- **Each item says in one plain line what changed,** next to the client's quoted note. The client can answer item by item without rewatching anything.
+- **Late items join the same page.** When one fix needs longer (the joint animation), add it to the live page as soon as it passes. Don't start a second page. The client reviews everything in one pass.
+- **Map the client's numbers to item titles.** He numbers his picks in page order (1 to 11), which doesn't match the earlier page's item numbers.
+- **Give real choices on new footage.** For each new footage item, give three or four options: stock, an AI take and the current footage. Pre-pick the strongest. The client chose the recommended option every time, so a careful pre-pick saves a round.

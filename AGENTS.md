@@ -43,6 +43,10 @@ Standing rule for Antigravity, Claude and Codex. Whenever a task or handoff expl
 - **Include in every contest handoff:** Every contest handoff and ready-to-paste starter prompt (`/design-contest`, `/copy-contest`, and any other contest handoff) must explicitly state the exact title to set (e.g. `Name this chat "FUNNEL DESIGN - NEON".`).
 - **Keep blind reviews blind:** This title is only for Dan's local sidebar so he can tell parallel model chats apart; never leak model names into blind review pages, filenames, URLs, metadata, or blind summaries. Memory: `contest-task-sidebar-naming`.
 
+## Client revisions: clips first, then the full render (Dan, 2026-12-11)
+
+For every client video, Claude, Codex and Antigravity show new footage, new graphics and any note with more than one reading as short in-context clips on a micro-approval page. The client picks before the full render. Make requested size or level changes obvious: at least 1.5 times the size, measured against what the client saw. Follow the [shared client-revision rule](.claude/skills/_shared/VIDEO-RULES.md#client-revisions-short-in-context-clips-first-then-the-full-render-dan-2026-12-11) and `.claude/skills/client-vsl/reference/RECOVERY-ROUND.md`.
+
 ## Sales-video editing priorities
 
 For every client video, the client’s latest explicit editorial direction takes precedence over an internal handoff. Editors and reviewers follow the [shared client-direction rule](.claude/skills/_shared/VIDEO-RULES.md#client-direction-takes-precedence-over-the-handoff).
@@ -76,6 +80,10 @@ Standing rule for Claude, Codex and Antigravity. A real photo enhanced with AI, 
 Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
 
 Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
+
+## Quizzes in video edits use an iPhone frame (Dan, 2026-12-10)
+
+Standing rule for Claude, Codex and Antigravity. Whenever a new or revised video shows a quiz interface, present it inside a realistic iPhone frame. Apply this to quiz inserts beside Dan and to standalone quiz shots. Keep the quiz screen legible and preserve the approved quiz content, interactions and edit timing. Follow the [shared graphics standard](.claude/skills/_shared/GRAPHICS-STANDARDS.md#quiz-interfaces-in-video).
 
 ## Great Again T end screens (Dan, 2026-12-10)
 
@@ -566,14 +574,11 @@ Choose one specific question or reason to follow for each post. Use the post's t
 
 ## Finalizing a video always includes its setup handoff (Dan, 2026-11-02)
 
-Every video finalization includes a complete setup handoff for Gemini in the official Antigravity app in the same reply. Include the approved master/hash and approval, thumbnail or cover choices and Dan's pick, backup, metadata, platform setup, queue or shared waiting-list placement, verification and a setup receipt. Add it to `Handoffs/README.md` OPEN, and give the ready-to-paste starter prompt, recommended model/effort and “start now” instruction directly in chat. Never wait for Dan to ask. An edit being finalized is not a video being set up, uploaded or scheduled. Reuse an existing setup task/handoff instead of duplicating it; include any remaining approved revision in that handoff. Follow the full rule in `.claude/skills/_shared/VIDEO-RULES.md`, “Final approval always hands off to setup.” Existing cover-pick and publication approvals still apply; a handoff request alone does not create or message a task.
+Every video finalization includes a complete setup handoff for Codex in the same reply. Include the approved master/hash and approval, thumbnail or cover choices and Dan's pick, backup, metadata, platform setup, queue or shared waiting-list placement, verification and a setup receipt. Add it to `Handoffs/README.md` OPEN, and give the ready-to-paste starter prompt, recommended model/effort and “start now” instruction directly in chat. Never wait for Dan to ask. An edit being finalized is not a video being set up, uploaded or scheduled. Reuse an existing setup task/handoff instead of duplicating it; include any remaining approved revision in that handoff. Follow the full rule in `.claude/skills/_shared/VIDEO-RULES.md`, “Final approval always hands off to setup.” Existing cover-pick and publication approvals still apply; a handoff request alone does not create or message a task.
 
-## Video setup handoffs go to Gemini in Antigravity (Dan, 2026-11-29)
+## Video setup handoffs go to Codex (Dan, 2026-12-10)
 
-- Claude and Codex write every new video setup handoff for Gemini in the official Antigravity app. This covers organic long-form, Shorts/Reels, paid ads, and website videos including VSLs and post-purchase upsells, regardless of who edited the video.
-- Give Dan one setup brief and a ready-to-paste starter prompt for Antigravity. Dan starts the session himself. Follow the standing restriction on Gemini and Antigravity CLIs, paid APIs, consumer OAuth bridges, proxies and wrappers.
-- Antigravity owns setup. Follow the blind thumbnail rule for the five Codex designs and the three native Antigravity designs, and wait for Dan's pick. Follow each video's existing upload, scheduling and release workflow.
-- This supersedes the November 7 Codex setup-owner rule and older default routing. Reuse existing work and preserve approvals. Dan's explicit direction for a specific job takes precedence.
+All AIs, including Claude, Codex and Gemini in Antigravity, address every new video setup handoff to Codex. This covers paid ads, organic long-form videos, Shorts/Reels, website videos, VSLs and checkout upsells. Give Dan the verified handoff path and a ready-to-paste Codex starter. Dan starts the setup chat himself. Reuse existing assets, approvals and cover picks, and follow the publishing rules for the video’s category. For setups requiring eight blind thumbnail choices, Codex makes five designs and uses Google Flow in signed-in Chrome for the three Google designs under the existing Flow rules. Codex uses approved marketing wording verbatim and flags missing wording for Dan while continuing technical setup.
 
 
 ## Categorize every video before editing it (Dan, 2026-10-04)
