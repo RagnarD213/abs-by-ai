@@ -11,6 +11,9 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [SixPackAbs Google Shopping warm-up](handoff-20261211-sixpackabs-shopping.md), 2026-12-11. **OPEN. Dan starts in Codex.** All Shopify feed products, $10/day total, regular store first.
+- [SixPackAbs compliance reversions](handoff-20261211-sixpackabs-reversions.md), 2026-12-11. **OPEN. Dan starts in Codex.** Full itemized comparison for approval before any change.
+
 - [Historical video revision analysis](handoff-20261211-historical-video-revisions.md), 2026-12-11. **OPEN. Dan starts in Codex on M6.** Written feedback only. Zero edit or render slots.
 - [Searchable footage library](handoff-20261211-searchable-footage-library.md), 2026-12-11. **OPEN. Dan starts in Codex on M6.** Existing text metadata only. Zero edit or render slots.
 - [Competitive intelligence database](handoff-20261211-competitive-intelligence-database.md), 2026-12-11. **OPEN. Dan starts in Codex on M6.** Hosted web research only. Zero edit or render slots.
