@@ -22,7 +22,7 @@ class Optimization(unittest.TestCase):
         self.tmp=tempfile.TemporaryDirectory(prefix='optimization-fixture-');self.d=Path(self.tmp.name)
         self.env=patch.dict(os.environ,{'EDITROUTE_HOST':'m6','EDIT_PRIORITY_DIR':str(self.d/'priority'),
           'EDIT_STORAGE_DIR':str(self.d/'storage'),'EDITROUTE_DIR':str(self.d/'route'),
-          'EDITCAP_DIR':str(self.d/'cap'),'GATE_DIR':str(self.d/'rq'),'GATE_FAIRNESS':'1','EDITCAP_FAIRNESS':'1',
+          'EDITCAP_MAX':'2','EDITCAP_DIR':str(self.d/'cap'),'GATE_DIR':str(self.d/'rq'),'GATE_FAIRNESS':'1','EDITCAP_FAIRNESS':'1',
           'GATE_BORROWING':'1','GATE_BUDGET':'6','GATE_UNMANAGED':'0','GATE_MEM':'20,0',
           'GATE_HEADROOM_S':'0','GATE_SETTLE':'0'})
         self.env.start();self.attrs=patch.multiple(ec,DIR=self.d/'cap',CAP=2);self.attrs.start()
