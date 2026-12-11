@@ -5,7 +5,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Never run Gemini/Antigravity from Claude or Codex](no-google-subscription-from-third-party-apps.md): 11-29 account-ban risk: no agy, gemini CLI, gemini.sh or OAuth bridge on his subscription, no auto-launch; use Codex instead, no paid API; Dan starts Antigravity himself
 - Agency (SRM) work: 11-02: Upwork, outreach, no-calls rule and SRM email memory live in the Social Response Marketing project (`~/Projects/Claude/Projects/Social Response Marketing`)
 - [Client ledger gates client work](client-ledger-gates-client-work.md): 11-19: every client instruction itemized in his exact words the turn it arrives; client_ledger.py gate before build, review and any send; never 'approved by client' without his quote
-- [Client message lessons](client-message-lessons.md): 11-27 greet back by name, recommend with a business reason, commit a delivery day; never invent facts about Dan
+- [Client message lessons](client-message-lessons.md): 11-27 greet back by name, recommend with a reason, commit a day; 12-11 no number-led fragments or stray bullets, vary acknowledgements, sound like Dan typing
 - [Client messages: review in chat first](client-messages-review-in-chat-first.md): 12-09: paste every client message word for word in chat and wait for Dan's OK before sending; only very routine acknowledgements skip
 - [Client micro-approvals](client-micro-approvals-for-uncertain-edits.md): 12-07/12-10: client unhappy with a full edit = micro-approval page of every change (pre-picked clips, Skip To A Clip + My Picks), never another full render; RECOVERY-ROUND.md
 - [Client VSL motion graphics and upsell tone](client-vsl-no-verdict-cards-upsell-tone.md): 12-09: ban text-heavy static verdict cards (use product shots + animated motion graphics), use positive reassuring upsell music, inherit exact latest FE assets, scan FE rejected clips, and micro-approve before full re-renders
@@ -139,7 +139,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [Ads and marketing](hub-ads.md): Ads rules and research: never organic, all-campaign engagement ads, Ads API, proven direct response, VSL, cart teardown, funnels
 - [App and site internals](hub-app.md): The product: trainer, nutritionist, Sleep Coach, native apps, Stripe, Railway, email, SixPackAbs site, deploy traps
 
-- [Video setup handoffs](video-setup-handoffs-antigravity.md): 11-29: Claude and Codex write them for Gemini in the official Antigravity app. Dan starts the session.
+- [Video setup handoffs](setup-owner-codex.md): 12-10: Every AI writes them for Codex. Dan starts the session.
 - [Ads: no drug terms in metadata](ads-no-drug-terms-in-metadata.md): 11-18 advertised videos never show Zepbound/GLP-1/needle/vial in title, description, thumbnail, ad text; neutral title until ads end
 - [Private video off the site](private-video-comes-off-the-site.md): 11-18 video made private/unlisted/deleted = its sixpackabs.com page to draft same day, verify home page + /videos/
 - [Real demos + down-arrow CTA](real-demos-and-down-arrow-cta.md): 11-19 exercise demos in any video = real B-roll (gym + home); funnel video CTA = "Click the button below" + down arrows, no in-video button
@@ -154,6 +154,7 @@ Rules also live in AGENTS.md and CLAUDE.md. Entries not listed here are in the h
 - [All American Greens Upsell 4 contest lessons](aag-upsell-4-copy-contest-lessons.md): 12-03: Neon/V Shred 6, Fable/TestoGreens 4; two styled contests Neon 12-10, V Shred 12-10; no callbacks across blocks; 'revise all' note that is a mix = coordinator edit
 - [Copy contest: two styles process](copy-contest-two-styles-process.md): 12-03 approved: job-style outlines, locked text out, two models in two winner styles swapped each contest, block picks, join check
 - [All American Greens Upsell 3 contest lessons](aag-upsell-3-copy-contest-lessons.md): 12-03: Fable/V Shred 6, Neon/TestoGreens 6; styles made 11 of 12 sections clearly different; never brief a story where Dan uses the rival form instead of the product
+- [No usage pause for edits](no-usage-pause-for-edits.md): 12-10: the 90%-weekly-usage stop for edits is lifted; keep editing regardless of usage
 - [Breaking News studio for fear-based hooks](gat-breaking-news-fear-hooks.md): 12-05: Dan approved the Great Again T L23 newsroom and wants the perspective-matched video-wall graphics used again for future fear-based hooks.
 - [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert
