@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [How To Do Cable Crunches dedicated Short setup](handoff-20261211-ds80-cable-crunches-setup.md), December 11. Dan approved the exact Round 1 export. Dan starts Codex on the M6 for the blind cover review. Final delivery clearance is open before upload or scheduling.
+
 - [Slim the startup instructions for Claude, Codex and Gemini](handoff-20261211-startup-instructions-slimdown.md), 2026-12-11. **OPEN: Dan starts it. Claude Opus 5.5 high, M6, main project folder.** Plan approved by Dan, all phases. Three stages run one after another in separate sessions; Stage 1 first (baseline exam, remove copies, slim the board). Nothing executed yet.
 
 - [Great Again T L30 paid ad setup](handoff-20261211-ra27-gat-l30-ad-setup.md), December 11. Dan approved the exact Round 4 landscape master and horizontal end screen. Dan starts Codex on the M6. First deliverable is the landscape thumbnail selection page.

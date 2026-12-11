@@ -3,30 +3,27 @@
 // YTADS V2 (Dan, 2026-12-09): Automated Engagement & Subscriber Acquisition Engine
 //
 // Replaces instant.js + sunday.js once YTADS_V2=1 is enabled on Railway (abs-by-ai).
-// Works across 5 clean sixpackabs.com Demand Gen ad groups:
-//   [1.2K VIEWS] (Long-Form ONLY, in-feed only):
-//     - views-us:    24611435493 / ag 202408687363 ($25/day, US ONLY, new campaign)
-//     - views-tier1: 24611435691 / ag 208402008888 ($10/day, Tier 1, new campaign)
-//     - views-tier2: 24122099676 / ag 205816771194 ($5/day,  Tier 2 emergency, $0.05 tCPA, 48h rescue)
-//   [SUBSCRIBERS] (Long-Form + Shorts, existing trained US & Tier 1 campaigns):
+// Works across 4 clean sixpackabs.com Demand Gen ad groups ($55/day; Geo Tier 2 paused 2026-12-11):
+//   [1.2K VIEWS] (Long-Form ONLY, in-feed only, optimized for YouTube follow-on views since 2026-12-11):
+//     - views-us:    24611435493 / ag 202408687363 ($25/day, US ONLY)
+//     - views-tier1: 24611435691 / ag 208402008888 ($10/day, Tier 1)
+//     - (views-tier2 24122099676 PAUSED permanently by Dan on 2026-12-11)
+//   [SUBSCRIBERS] (Long-Form + Shorts, YouTube channel subscriptions, existing US & Tier 1 campaigns):
 //     - subs-us:     24422704023 / ag 200521202857 ($10/day, US ONLY)
 //     - subs-tier1:  24163535721 / ag 199955027502 ($10/day, Tier 1)
 //
-// Rules (Dan, 2026-12-09):
+// Rules (Dan, 2026-12-09 / 2026-12-11):
 //   1. New-Video Auto-Add (every 60s):
-//      - Long-form: add ENABLED to views-us, views-tier1, subs-us, subs-tier1; add PAUSED to views-tier2.
+//      - Long-form: add ENABLED to views-us, views-tier1, subs-us, subs-tier1.
 //      - Short-form: add ENABLED to subs-us and subs-tier1 only.
 //      - Honors skiplist.json and standing no-drug-terms metadata rule.
-//   2. Video Views Manager — Newest-First Spotlight (every 15m, Dan 2026-12-10):
+//   2. Video Views Manager — Newest-First Spotlight (every 15m, Dan 2026-12-10 / 2026-12-11):
 //      - Pull live public YouTube view counts and publish dates.
-//      - Pause any video across all 3 [1.2K VIEWS] campaigns once YouTube viewCount >= 1,200.
+//      - Pause any video across views-us & views-tier1 once YouTube viewCount >= 1,200.
 //        (Never pauses it in Subscriber Acquisition campaigns.)
 //      - In views-us and views-tier1: run ONLY the #1 newest eligible (non-disapproved)
 //        under-1,200 long-form video at a time (auto-pausing older backlog ads and rotating
 //        to the next newest as soon as the current spotlight hits 1,200 views).
-//      - In views-tier2 (Emergency): run ONLY the #1 newest eligible under-1,200 long-form
-//        video that is >= 48 hours old (or in EARLY_RESCUE_IDS), rotating automatically
-//        as each video hits 1,200 views.
 //   3. Subscriber Acquisition Pruner (every 60m, independently per campaign):
 //      - Top 3 lowest cost-per-subscriber videos that have spent >= $10 (with >= 1 conversion)
 //        stay ENABLED permanently while in the Top 3.
@@ -44,12 +41,11 @@ const { createOp } = require('./instant.js');
 const TARGETS = {
   'views-us':    { campaign: '24611435493', adGroup: '202408687363', kind: 'views', longFormOnly: true },
   'views-tier1': { campaign: '24611435691', adGroup: '208402008888', kind: 'views', longFormOnly: true },
-  'views-tier2': { campaign: '24122099676', adGroup: '205816771194', kind: 'views', longFormOnly: true, startPaused: true },
   'subs-us':     { campaign: '24422704023', adGroup: '200521202857', kind: 'subs',  longFormOnly: false },
   'subs-tier1':  { campaign: '24163535721', adGroup: '199955027502', kind: 'subs',  longFormOnly: false },
 };
 
-const VIEW_KEYS = ['views-us', 'views-tier1', 'views-tier2'];
+const VIEW_KEYS = ['views-us', 'views-tier1'];
 const SUB_KEYS = ['subs-us', 'subs-tier1'];
 
 const VIEW_THRESHOLD = 1200;     // Dan 2026-12-09: pause [1.2K VIEWS] & stop Tier 2 rescue at 1,200 YouTube views

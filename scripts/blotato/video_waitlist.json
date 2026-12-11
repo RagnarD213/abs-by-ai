@@ -502,10 +502,7 @@
     "label": "What To Buy For Your Health At Every Income Level",
     "added": "2026-10-21",
     "kitchen": true,
-    "queued": {
-      "date": "2026-11-29",
-      "main": "2026-12-16T15:00:00.000Z"
-    }
+    "release_hold": "Pulled by Dan 2026-12-11 (off-niche Phase 2 kitchen video removed ahead of Dec 26 blitz; Blotato 7723705/7723700/7723704 deleted)"
   },
   {
     "config": "scripts/blotato/configs/ds03-3-most-important-supplements-for-men.json",
@@ -1374,5 +1371,20 @@
     "planned": "2027-03-02 09:00 America/Chicago",
     "planned_utc": "2027-03-02T15:00:00.000Z",
     "note": "Approved Round 3 (Colour F Deep And Vivid + Voice B Fuller Bass, 3-way split intro, active-reps audit, ai_generated false, Cover R3-A). All 4 Blotato media URLs full-download SHA-256 verified, lossless TikTok frame-0 + VideoToolbox hardware and software decode verified, Facebook cover synced on M6 and M2, backed up across Project, Extreme, and public Google Drive. Planned via shared top-up behind earlier waiting entries."
+  },
+  {
+    "config": "scripts/blotato/configs/ds106-the-best-protein-snack-costs-2-and-comes-in-a-can.json",
+    "kind": "short",
+    "job": "DS-106",
+    "label": "The Best Protein Snack Costs $2 And Comes In A Can",
+    "added": "2026-12-08",
+    "kitchen": false,
+    "gym": false,
+    "filming_set": "green screen (Nov 13, Option I sardine school background)",
+    "cover_pick": "X7",
+    "receipt": "Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md",
+    "planned": "2027-03-03 09:00 America/Chicago",
+    "planned_utc": "2027-03-03T15:00:00.000Z",
+    "note": "Approved Round 3 (Option I bright blue tiny sardine school background, approved R2 audio -14.2 LUFS, bottom-centered 'Dramatization - AI-generated animation' disclosure on A0188, ai_generated true, Cover X7). All 4 Blotato media URLs full-download SHA-256 verified, lossless TikTok frame-0 + VideoToolbox hardware and software decode verified, Facebook cover synced on M6 and M2, backed up across Expansion, Extreme, and public Google Drive. Planned via shared top-up behind earlier waiting entries."
   }
 ]
