@@ -2,9 +2,9 @@
 
 Read `Docs/memory/hub-clips.md`, `Docs/memory/hub-graphics.md`. Read `.claude/skills/_shared/VIDEO-RULES.md` in full before video, photo, thumbnail, cover, audio or publishing work. The December 6 video rule overrides November paid fallback. For client film masters read client-work.md. Memory: `ai-frames-start-and-end-first`, `blind-google-vs-codex-images`.
 
-Flow Agent: one locked batch prompt for 3 to 5 clips (`--max 5`). One agent, one Flow tab at a time. The 5 to 10 clips or frames per run guidance does not increase the batch size. Verify the live balance and displayed cost before submitting.
+Flow Agent: one locked batch prompt for 3 to 5 clips (`--max 5`). For each shot specify “Veo 3.1 Fast, exact START/END filenames, x1, silent video”. One agent, one Flow tab at a time. The 5 to 10 clips or frames per run guidance does not increase the batch size. Verify the live balance and displayed cost before submitting.
 
-For source filing read “Every generated AI clip is filed before the job closes”. Use the M2 `clip_library.catalog_lock()` for the complete register read/merge/atomic-write transaction.
+For source filing read “Every generated AI clip is filed before the job closes”. Use the M2 `clip_library.catalog_lock()` for the complete register read/merge/atomic-write transaction. At close register every clean used or unused keeper after approval, then refresh `clip_library.py sheet` and put usable IDs in the job docs.
 
 For every image keep internal source/provenance records even when no on-screen label is needed. For deception risk, real photos and exact moving-scene disclosures read video-editing.md.
 

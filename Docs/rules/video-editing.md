@@ -1,5 +1,7 @@
 # Video production, footage, reviews and final approval
 
+Before review read “Every B-roll insert is corrected and checked in the finished film” and “Benchmark every video against approved Claude/Codex masters”. Inspect the actual final rendered appearance. If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan.
+
 ## Private library search for all new AI edits (2026-12-11)
 
 CONTENT and AD, every AI, every format and revision. Use the [private library workflow](../../.claude/skills/_shared/assetsearch/README.md) at intake and for every planned insert, before sourcing and at delivery. Keep locked approvals, inspect the actual range, and never count an unavailable search as a miss. Existing in-flight rounds keep their original checks.
