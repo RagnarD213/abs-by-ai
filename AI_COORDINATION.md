@@ -43,7 +43,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 [**DS-85:REVIEW:2026-12-10:Codex:M2.**](http://127.0.0.1:11085/)
 **WV-09:WAIT-SLOT:2026-12-11:Claude:M2.** White kitchen, forest graphics; auto-start armed.
-[**DS-85:R2-REVIEW:2026-12-11:Codex:M2.**](http://127.0.0.1:11086/)
+**DS-85:R3-WAITING:2026-12-11:Codex:M2.** Dan approved the transition and gym colour. Full Short queued for review.
 **WV-09:HOLD:2026-12-10:Claude:M2.** R2 prepped; awaits WV-08 kitchen/graphics pick.
 
 **DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
