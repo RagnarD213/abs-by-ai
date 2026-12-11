@@ -57,3 +57,5 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Work drive order](work-drive-order.md): 11-06: internal first, then Extreme, Seagate last; Seagate corrupts copies, checksum always
 - [Delegate to Codex until Nov 26](delegate-to-codex-until-nov-26.md): 11-20: Claude usage low; until Thu 11-26 delegate as much as possible to Codex, incl. Claude-owned edits
 - [Claude schedules stopped](claude-scheduled-tasks-stopped.md): 11-29: all moved to Gemini/Antigravity; queue top-up and other routines don't run in Claude; don't recreate
+
+- [Startup rules](startup-core-packs.md) Local checks, rule placement, skill descriptions and the one-week watch.
