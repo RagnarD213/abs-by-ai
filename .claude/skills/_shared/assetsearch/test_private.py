@@ -139,6 +139,36 @@ class LibraryTests(unittest.TestCase):
         self.call('hook','handoff','DS-777',fail=True)
         self.call('hook','resume','DS-777','sample narration')
 
+    def test_peer_enrichment(self):
+        a=dict(status='extreme_pending',size=4,verified='date',seagate=str(self.h/'roll1'),card_hash='3'*64)
+        self.call('hook','offload',data=dict(shoot='test',clips={'remote.mov':a}))
+        rid=self.results('remote.mov')[0]['id']
+        record=dict(identity=dict(file_name='remote.mov',current_path=a['seagate'],shoot='test',size_bytes=4,content_key='roll-key'),takes=[dict(text='spoken example',start=1,end=3)])
+        self.event(dict(type='sidecar',record=record))
+        self.assertEqual(self.results('spoken example')[0]['roll'],rid)
+        self.event(dict(type='sidecar',record=record,words=[dict(word='spoken',start=1,end=2),dict(word='example',start=2,end=3)]))
+        self.assertEqual(self.results('"spoken example"')[0]['id'],rid)
+        self.assertIn("'pending': []",(self.base/'coverage.md').read_text())
+        self.assertIn('1 rolls, 1 with text, 1 with word timings',(self.base/'coverage.md').read_text())
+
+    def test_peer_intake(self):
+        f=self.h/'incoming/shot.mov'
+        self.put(f,{})
+        program="""import events as e,json,sys
+e.CFG['folders']=[[sys.argv[1],'raw',0]]
+inv,x=e.local_intake()
+e.sync(False,True,[],x)
+print(x[0]['id'])"""
+        cmd=[sys.executable,'-B','-c',program,str(f.parent)]
+        key=subprocess.check_output(cmd,cwd=self.live,text=True).strip()
+        self.assertFalse(self.results(key))
+        self.assertEqual(len(json.loads(self.call('library',key,'--history'))['results']),1)
+        self.assertEqual(subprocess.check_output(cmd,cwd=self.live,text=True).strip(),key)
+        self.assertEqual(len(json.loads(self.call('library',key,'--history'))['results']),1)
+        f.unlink()
+        subprocess.check_call([sys.executable,'-B','-c','import events as e; e.sync(False,True,[],[])'],cwd=self.live)
+        self.assertFalse(json.loads(self.call('library',key,'--history'))['results'])
+
     def test_concurrent_events(self):
         processes=[]
         for i,kind in enumerate('photo graphic music sound animation screen image template ai stock export demo'.split()):

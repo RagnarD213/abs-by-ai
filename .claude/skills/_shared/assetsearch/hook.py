@@ -34,8 +34,8 @@ def route(action,*args):
         if action=='sidecar' and not MASTER:
             p=Path(args[0])
             remote_roll=read(p)
-            rs,track,stats=roll(remote_roll,read(p.with_suffix('')/'words.json',{}).get('words',[]))
-            queue(dict(type='sidecar',rows=rs,track=track,stats=stats,changed=info(p)[0]))
+            ws=read(p.with_suffix('')/'words.json',{}).get('words',[])
+            queue(dict(type='sidecar',record=remote_roll,words=ws,changed=info(p)[0]))
         sync(action=='close')
         if action=='close':print('Library coverage',json.dumps(current()['offloads']))
         return

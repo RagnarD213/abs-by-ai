@@ -54,16 +54,29 @@ def inventory(roots,old):
                 if kind=='stock':
                     r.update(scope='restricted',state='excluded',reason='confirm project and provider')
                 if kind=='raw':r.update(shoot=shoot(p.name))
+                if kind in ('ai','sound','music','animation','logo'):r.update(state='excluded',reason='unreviewed intake')
                 if kind=='export':r.update(state='excluded',reason='edited reference only, status unknown')
                 items.append(r)
             result[str(d)]=dict(stat=stat,rows=items)
     return result
 
+def local_intake():
+    # Reuse the last inventory for unchanged directories. Send names and sizes only.
+    prior=read(HOME/'local-inventory.json',{})
+    inv=inventory(CFG.get('folders',[]),prior)
+    rows=[]
+    for group in inv.values():
+        for original in group['rows']:
+            item=dict(original,origin='M6 intake',state='excluded',reason='unreviewed local copy')
+            if item['kind']=='stock':item.update(scope='restricted',reason='confirm project and provider')
+            rows.append(item)
+    return inv,clean(sorted(rows,key=lambda x:x['id']))
+
 def private_records():
     return [x for p in sorted((HOME/'intake').glob('*.json')) for x in read(p)['rows']]
 
 def inputs():
-    files=[HOME/'copies.json',HOME/'reports.json',HOME/'checks.json',HOME/'filing.json',CAT/'catalog.json',CAT/'broll-cut-list.json',Path(CFG['register'])]
+    files=[HOME/'peer-files.json',HOME/'copies.json',HOME/'reports.json',HOME/'checks.json',HOME/'filing.json',CAT/'catalog.json',CAT/'broll-cut-list.json',Path(CFG['register'])]
     files+=list(INDEX.glob('*/*.roll.json'))+list(INDEX.glob('*/*.roll/words.json'))
     files+=list(INDEX.glob('shoot-*/*.transcript.json'))+list(INDEX.glob('shoot-*/queue-jobs/*.json'))
     files+=list((HOME/'intake').glob('*.json'))+list((HOME/'changes').glob('*.json'))
@@ -89,8 +102,9 @@ def update(db,events):
                 if not any(x.get('correction') for x in ev['rows']):continue
             for k in [k for k,x in lookup.items() if x.get('roll')==rid]:del lookup[k]
             for x in ev['rows']:lookup[x['id']]=x
-            db['words'][rid]=ev['track']
-            if not old:db['rolls'][ev['rows'][0]['shoot']].append(ev['stats'])
+            if ev['track'].get('times'):db['words'][rid]=ev['track']
+            elif not ev['stats'][1]:db['words'].pop(rid,None)
+            if not old or old['origin']=='offload':db['rolls'][ev['rows'][0]['shoot']].append(ev['stats'])
             continue
         if typ=='usage':
             credits[(ev['job'],ev['variant'])]=ev
@@ -170,6 +184,13 @@ def build(files,inv,changes):
             for a in d.get('source_ranges',[]):
                 add([row(sid('J',p.stem,a['file'],a.get('in')),join(p.stem,d.get('title')),'report','job maps','report',
                     (a.get('lav') or {}).get('file',''),shoot=datetime.datetime.strptime(p.parents[1].name[6:],'%Y%m%d').date().isoformat(),file=a['file'],start=a.get('in'),end=a.get('out'),notes=str(p))])
+    # Resolve incoming M6 records against the authoritative card paths, including late fills.
+    for ev in changes:
+        if ev['type']!='sidecar' or 'record' not in ev:continue
+        ident=ev['record']['identity']
+        link=paths.get((ident['current_path'],ident.get('size_bytes')))
+        rs,track,stats=roll(ev['record'],ev.get('words',[]),link)
+        ev.update(rows=rs,track=track,stats=stats)
     add([x for i,x in cards.items() if i not in seen])
     copies=read(HOME/'copies.json',{})
     for x in db['rows']:
@@ -187,6 +208,9 @@ def build(files,inv,changes):
                 if item['kind'] in ('raw','demo','image','photo','graphic','animation','screen'):
                     item.update(state='excluded',reason='inventory only, review status unknown')
                 add([item])
+    known={x.get('path') for x in db['rows']}
+    for item in read(HOME/'peer-files.json',[]):
+        if item['path'] not in known:add([item])
     bypath={x.get('path'):x for x in db['rows'] if x['origin']=='intake' and x['kind']=='raw'}
     for x in db['rows']:
         if x['origin']=='sidecars':
@@ -210,6 +234,14 @@ def build(files,inv,changes):
             unique.append(x)
     db['rows']=unique
     update(db,changes)
+    # Recompute after overlays, including late word timings and peer-only transfers.
+    db['rolls']=defaultdict(list)
+    text={x.get('roll') for x in db['rows'] if x['precision']=='take'}
+    for x in db['rows']:
+        if x['origin']!='sidecars' or x['precision']!='roll':continue
+        rid=x['id']
+        seen.add(rid)
+        db['rolls'][x['shoot']].append([x['file'],rid in text or rid in db['words'],rid in db['words']])
     db['reports_without_sidecars']=sorted({x['file'] for x in db['rows'] if x['origin']=='reports'}-
                                       {x['file'] for x in db['rows'] if x['origin']=='sidecars'})
     db['size_mismatches']=[x['id'] for x in db['rows'] if x.get('availability')=='changed size']
@@ -270,17 +302,25 @@ def accept(events):
             atomic(HOME/'changes'/(digest(e)+'.json'),e)
         elif e['type'] not in ('sync','full'):raise ValueError('unknown event')
 
-def sync(full=False,remote=False,incoming=None):
+def sync(full=False,remote=False,incoming=None,peer_files=None):
     with lock('sync'):
         batch=sorted(PENDING.glob('*.json'))
         events=[read(p) for p in batch]+(incoming or [])
         full=full or any(e['type']=='full' for e in events)
         if MASTER:
+            if peer_files is not None:
+                for x in peer_files:
+                    if x['origin']!='M6 intake' or x['state']!='excluded' or x['id']!=sid('F',x['path']):
+                        raise ValueError('invalid peer intake')
+                if peer_files!=read(HOME/'peer-files.json',[]):atomic(HOME/'peer-files.json',peer_files)
             accept(events)
             blob=publish(full)
         else:
             req=dict(events=events,full=full,digest=read(HOME/'version.json',{}).get('digest'))
+            if full and CFG.get('folders'):
+                inv,req['peer_files']=local_intake()
             blob=ssh('m2','receive',encode(req))
+            if 'peer_files' in req:atomic(HOME/'local-inventory.json',inv)
             if blob:install(blob)
             else:
                 meta=read(HOME/'version.json')
@@ -314,7 +354,7 @@ def main():
     if cmd=='receive':
         if not MASTER:raise RuntimeError('wrong authority')
         req=json.load(sys.stdin)
-        blob=sync(req['full'],True,req['events'])
+        blob=sync(req['full'],True,req['events'],req.get('peer_files'))
         if digest(blob)!=req.get('digest'):sys.stdout.buffer.write(blob)
         return
     if cmd=='event':queue(json.load(sys.stdin))

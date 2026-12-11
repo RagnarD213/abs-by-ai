@@ -138,13 +138,17 @@ def validate(plan,edl,db,video_hash=None):
         allowed={'photo':{'photo'},'music':{'music'},'sound':{'sound'},'screen':{'screen','screenshot'},'template':{'template'},'graphic':{'template','graphic','logo','animation'},'animation':{'ai','animation','template'},'image':{'image','screenshot','graphic','photo','logo'},'footage':{'raw','real','ai','screen','stock','demo'},'demo':{'real','raw','ai','demo'},'source':{'raw','screen','real'}}
         require(x['kind'] in allowed[n['type']],'asset category mismatch: '+k)
         require(x['scope']==r['scope'] and x['state']!='excluded','excluded or wrong collection: '+k)
-        require(x['kind'] not in ('report','export') and x.get('path') and u['path']==x['path'],'wrong source path: '+k)
-        require(available([dict(x)])[0].get('accessible'),'unavailable source: '+k)
+        require(x['kind'] not in ('report','export') and x.get('path') and u['path'] in [x['path'],*x.get('copies',[])],'wrong source path: '+k)
+        require(available([dict(x,path=u['path'],copies=[])])[0].get('accessible'),'unavailable source: '+k)
         require(len(u.get('inspection','').strip())>=12,'range-specific inspection required')
         if x['kind'] not in ('photo','graphic','screenshot','image','logo','template'):
             a,b=u['in'],u['out']
             lo,hi=x.get('range',[0,x.get('duration')])
             if x['precision'] in ('shot','take','cut','word'):lo,hi=x.get('start'),x.get('end')
+            if n.get('pick') and x['precision']=='roll':
+                returned=next(opt for opt in e['results'] if opt['id']==u['id'])
+                if returned.get('start') is not None and returned.get('end') is not None:
+                    lo,hi=returned['start'],returned['end']
             require(lo is not None and hi is not None and lo<=a<b<=hi,'range outside source: '+k)
             if x.get('frames'):
                 require(x['frames'][0]<=u['first_frame']<=u['last_frame']<=x['frames'][1],'frame outside cleared span')
