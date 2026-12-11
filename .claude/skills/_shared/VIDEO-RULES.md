@@ -1,5 +1,10 @@
 ## Three checks before Dan sees a draft (Dan, 2026-12-11)
 
+## Private asset search before every AI edit (2026-12-11)
+
+All editors and formats, including clients, adaptations and resumed rounds, follow [asset search](assetsearch/README.md). Run the per-need plan search at selection time, check before all sourcing, then bind actual placements to the delivered timeline. Existing active rounds retain their prior checks. Never publish private search records or treat a result as approval.
+
+
 For new CONTENT and AD edit jobs on either Mac, every editor (Claude, Codex, Gemini) and independent reviewer must apply these checks to each cut proposed for Dan, including revised cuts. Keep active jobs, approved masters, approval stages, budgets and client instructions intact. Check what exists at this stage. Do not render an unapproved full film, add a review for Dan or start another reviewer just for this checklist.
 
 1. **Scenes.** Compare the spoken point and approved plan to the visible action, object, result and source trim at every insert, including repeats. Check for missing examples, wrong or raw versions, idle frames and obstructions through the whole movement. A deliberate mistake example must show the named mistake. A complete teaching demonstration may include necessary setup if the teaching action remains clear.
