@@ -14,6 +14,7 @@ For reviews, follow the cross-family table below. Astra or Neon must actually wa
 
 Before spending on cutdowns or pipeline tests read “Categorize every video before editing it”. An ad (`AD`) gets its vertical, square and 1-minute versions and nothing else. Long-form content (`LFC`) gets Shorts cut from it and nothing else. Stop a wrong-kind request and tell Dan in one line. Only his own words naming that video and that format override this.
 
+- [Three checks before Dan sees a draft and the 20-edit trial](../../.claude/skills/_shared/VIDEO-RULES.md#three-checks-before-dan-sees-a-draft-dan-2026-12-11). For every new edit, [register the film at start, record feedback and close at final approval](../../.claude/skills/_shared/revision_trial/README.md).
 - Video reviews: cross-family reviewers (Dan, 2026-12-11)
 - Sales-video editing priorities
 - AI-extended real photos keep the real-photo label (Dan, 2026-12-10)
