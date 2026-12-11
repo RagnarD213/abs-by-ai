@@ -1,14 +1,14 @@
 # Shared rules
 
-Read matching `Docs/rules/` packs first. Newest dated rule wins. For rule questions quote the full matching bullet below before applying it. Include every branch even if ruled out. Add details from its section. Keep response and wrap-up together. Watch week: name loaded packs in the first reply. Log misses in Docs/rules/MISSES.md.
+Read matching `Docs/rules/` packs first. Newest dated rule wins. For rule questions quote the full matching bullet below before applying it. Include all branches, even ruled-out ones, and section details. Keep response and wrap-up together. Watch week: name loaded packs in the first reply. Log misses in Docs/rules/MISSES.md.
 
 |Task|Read first|
 |---|---|
 |Video, photos, reviews, demos, audio, footage|video-editing.md|
 |AI clips, Flow, frames, images, clip library|ai-generation.md|
-|Thumbnails, packaging, covers|thumbnails-covers.md + ai-generation.md|
-|Video setup, final approval, upload, queue, release, privacy, Blotato|publishing.md + thumbnails-covers.md + ads.md|
-|Ads, campaigns, engagement, final URLs|ads.md + publishing.md|
+|Thumbnails, packaging, covers|thumbnails-covers.md+ai-generation.md|
+|Video setup, final approval, upload, queue, release, privacy, Blotato|publishing.md+thumbnails-covers.md+ads.md|
+|Ads, campaigns, engagement, final URLs|ads.md+publishing.md|
 |Scripts, sales videos, marketing, copy, naming, PromptSmart|copy-and-scripts.md|
 |Website, cart, phone design, design contests|design.md|
 |Handoffs, model routing, contests, context preservation, major decisions|handoffs-and-models.md|
@@ -73,13 +73,13 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - Always inspect a screenshot of the populated Gmail compose box before clicking Send. Always check Google Calendar and avoid existing commitments.
 
 **handoffs-and-models.md**
-- Suggest a handoff at half context. Give a ready-to-paste starter prompt and recommended model + effort. Default to the newest available GPT.
+- Suggest a handoff at half context. Give a ready-to-paste starter prompt, verified M6 path and recommended model + effort. Default to the newest available GPT.
 
 **CLAUDE.md**
 - A step Claude can't do goes to Codex and Grokbot. Do every other step first.
 
 **code-and-deploy.md**
-- Main folder: push only with `scripts/git/safe-push.sh`. Commit, push, deploy, live-verify, and flag native-retest triggers.
+- Main folder: push only with `scripts/git/safe-push.sh`. Verify main, Railway deployment and live site. Flag native-retest triggers.
 
 ## Codex responsibility for contests and marketing writing (Dan, 2026-12-06)
 

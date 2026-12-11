@@ -1,5 +1,7 @@
 # Script and marketing workflows for authorized writers
 
+For selected-copy handoffs, check “Codex responsibility for contests and marketing writing” first. Codex must not write or rewrite marketing copy. Read “Marketing reviews and selected-copy handoffs” for selections and missing deliverables.
+
 Read `Docs/memory/hub-scripts.md`, `Docs/memory/hub-ads.md`. The December 6 Codex exclusion and December 11 Antigravity rule in AGENTS.md override older assignments. For contests read handoffs-and-models.md.
 
 For PromptSmart, upload and verify the imported cards without asking first. Stop and ask Dan to sign in only if the browser session is logged out. Never enter passwords. Read “Codex responsibility for contests and marketing writing” in the core before following any older assignment.

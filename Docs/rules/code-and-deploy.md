@@ -1,5 +1,7 @@
 # Project delivery and standing provider permissions
 
+After a push blocker, finish “Delivery and deployment” through verification. Confirm the commit reached main, the automatic Railway deployment completed successfully and the finished change works on the live site.
+
 Read `Docs/memory/hub-app.md`, `Docs/memory/hub-workflow.md`. Memory: `auto-commit-push`.
 
 - Delivery and deployment

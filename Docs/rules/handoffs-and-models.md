@@ -1,5 +1,7 @@
 # Task ownership, contests and model choice
 
+For every handoff, include the verified M6 path, ready-to-paste starter prompt and recommended model + effort in chat. Read “Never start a handoff yourself” for the queue exception.
+
 Read `Docs/memory/hub-workflow.md`. Read “Never start a handoff yourself” in AGENTS.md first. That rule overrides older auto-start wording. Read video-editing.md for cross-family reviews. Memory: `claude-codex-major-decision-template`.
 
 For session coordination, read the core before closing work. Unexecuted handoffs are listed only in the OPEN section of `Handoffs/README.md`. Re-read the board from disk and edit only your own entry.

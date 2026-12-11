@@ -1,5 +1,7 @@
 # Paid campaigns, ad restrictions and destinations
 
+For an advertised video, check “pharmacy imagery” as well as drug names on each surface, including the final-URL page we control. Read “Advertised videos” before setup and every revision.
+
 Read `Docs/memory/hub-ads.md`, `Docs/memory/hub-publishing.md`. Read `.claude/skills/_shared/VIDEO-RULES.md` in full before video, photo, thumbnail, cover, audio or publishing work. Read publishing.md for the organic prohibition. For editing read video-editing.md.
 
 “No new Abs By AI ads” includes adaptations. Use organic content for future new work. SixPackAbs and client work keep their own instructions. Existing campaigns, published posts and approved schedules keep their recorded state unless Dan requests a change.
