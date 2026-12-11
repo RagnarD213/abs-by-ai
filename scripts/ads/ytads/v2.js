@@ -17,12 +17,16 @@
 //      - Long-form: add ENABLED to views-us, views-tier1, subs-us, subs-tier1; add PAUSED to views-tier2.
 //      - Short-form: add ENABLED to subs-us and subs-tier1 only.
 //      - Honors skiplist.json and standing no-drug-terms metadata rule.
-//   2. Video Views Manager (every 15m):
-//      - Pull live public YouTube view counts.
-//      - Pause video across all 3 Video Views campaigns once YouTube viewCount >= 1,200.
+//   2. Video Views Manager — Newest-First Spotlight (every 15m, Dan 2026-12-10):
+//      - Pull live public YouTube view counts and publish dates.
+//      - Pause any video across all 3 [1.2K VIEWS] campaigns once YouTube viewCount >= 1,200.
 //        (Never pauses it in Subscriber Acquisition campaigns.)
-//      - If a long-form video is >= 48 hours old (and < 14 days old) and still < 1,200 views,
-//        ENABLE its views-tier2 ad once to push it past 1,200 views.
+//      - In views-us and views-tier1: run ONLY the #1 newest eligible (non-disapproved)
+//        under-1,200 long-form video at a time (auto-pausing older backlog ads and rotating
+//        to the next newest as soon as the current spotlight hits 1,200 views).
+//      - In views-tier2 (Emergency): run ONLY the #1 newest eligible under-1,200 long-form
+//        video that is >= 48 hours old (or in EARLY_RESCUE_IDS), rotating automatically
+//        as each video hits 1,200 views.
 //   3. Subscriber Acquisition Pruner (every 60m, independently per campaign):
 //      - Top 3 lowest cost-per-subscriber videos that have spent >= $10 (with >= 1 conversion)
 //        stay ENABLED permanently while in the Top 3.
@@ -48,9 +52,9 @@ const TARGETS = {
 const VIEW_KEYS = ['views-us', 'views-tier1', 'views-tier2'];
 const SUB_KEYS = ['subs-us', 'subs-tier1'];
 
-const VIEW_THRESHOLD = 1200;     // Dan 2026-12-09: pause Video Views & stop Tier 2 rescue at 1,200 YouTube views
+const VIEW_THRESHOLD = 1200;     // Dan 2026-12-09: pause [1.2K VIEWS] & stop Tier 2 rescue at 1,200 YouTube views
 const RESCUE_HOURS = 48;         // Enable views-tier2 after 48h if still < 1,200 views
-const RESCUE_MAX_HOURS = 14 * 24;
+const EARLY_RESCUE_IDS = new Set(['JcHZYuqyn0M']); // Dan 2026-12-10: start Tier 2 immediately on JcHZYuqyn0M to clear 1,000+ by Saturday
 const SPEND_LIMIT = 10;          // $10 spend test cap in Subscriber Acquisition
 const MAX_AGE_DAYS = 60;         // 60-day max test window in Subscriber Acquisition
 const TOP_N = 3;                 // Keep top 3 lowest cost/sub ads running in each Subscriber Acquisition campaign
@@ -102,39 +106,66 @@ function planAdds({ videos, existing, now, startDate, skiplist }) {
   return out;
 }
 
-// Pure: plan Video Views pauses (>= 1,200 views) and 48h Tier 2 rescues (< 1,200 views).
-// ads: [{ key, adGroupId, adId, name, status, videoId }]
+// Pure: Newest-First Spotlight planner for all 3 [1.2K VIEWS] campaigns (Dan, 2026-12-10).
+// - Every video with viewCount >= 1,200 is PAUSED across all 3 campaigns.
+// - In views-us and views-tier1: ONLY the #1 newest non-disapproved under-1,200 video is ENABLED.
+// - In views-tier2: ONLY the #1 newest non-disapproved under-1,200 video with age >= 48h
+//   (or listed in earlyRescueIds) is ENABLED.
+// All other ads in each [1.2K VIEWS] campaign are PAUSED until their turn in the queue.
+// ads: [{ key, adGroupId, adId, name, status, approval, videoId }]
 // ytStats: Map<videoId, { viewCount: number, publishedAt: string }>
-// rescuedSet: Set<videoId> already enabled in views-tier2 once (so manual pauses aren't undone)
-function planViews({ ads, ytStats, rescuedSet = new Set(), now = new Date() }) {
+function planViews({ ads, ytStats, now = new Date(), earlyRescueIds = EARLY_RESCUE_IDS }) {
   const pause = [];
-  const enableTier2 = [];
+  const enable = [];
+  const spotlight = {};
   const warnings = [];
+  const nowMs = now.getTime();
 
-  for (const a of ads) {
-    if (!a.videoId) continue;
-    const st = ytStats.get(a.videoId);
-    if (!st) {
-      warnings.push(`${a.key}: no YouTube stats for ${a.videoId} (${a.adId})`);
-      continue;
-    }
-    if (st.viewCount >= VIEW_THRESHOLD) {
-      if (a.status === 'ENABLED') {
-        pause.push({ ...a, viewCount: st.viewCount, reason: `views>=${VIEW_THRESHOLD}` });
+  for (const key of VIEW_KEYS) {
+    const mine = ads.filter(a => a.key === key && a.videoId);
+    const eligible = [];
+
+    for (const a of mine) {
+      const st = ytStats.get(a.videoId);
+      if (!st) {
+        warnings.push(`${key}: no YouTube stats for ${a.videoId} (${a.adId})`);
+        continue;
       }
-      continue;
-    }
-    // Still under 1,200 views: check 48h Tier 2 rescue
-    if (a.key === 'views-tier2' && a.status === 'PAUSED' && !rescuedSet.has(a.videoId)) {
+      if (st.viewCount >= VIEW_THRESHOLD) {
+        if (a.status === 'ENABLED') {
+          pause.push({ ...a, viewCount: st.viewCount, reason: `views>=${VIEW_THRESHOLD}` });
+        }
+        continue;
+      }
+      if (a.approval === 'DISAPPROVED') continue;
       const pubMs = Date.parse(st.publishedAt);
-      if (!Number.isFinite(pubMs)) continue;
-      const ageHours = (now.getTime() - pubMs) / 3600e3;
-      if (ageHours >= RESCUE_HOURS && ageHours <= RESCUE_MAX_HOURS) {
-        enableTier2.push({ ...a, viewCount: st.viewCount, ageHours: +ageHours.toFixed(1), reason: `rescue_${RESCUE_HOURS}h` });
+      const ageHours = Number.isFinite(pubMs) ? (nowMs - pubMs) / 3600e3 : 0;
+
+      if (key === 'views-tier2') {
+        if (ageHours < RESCUE_HOURS && !earlyRescueIds.has(a.videoId)) continue;
+      }
+      eligible.push({ ...a, viewCount: st.viewCount, pubMs: Number.isFinite(pubMs) ? pubMs : 0, ageHours: +ageHours.toFixed(1) });
+    }
+
+    // Pick #1 newest published video (tie-breaker: newest adId)
+    eligible.sort((x, y) => (y.pubMs - x.pubMs) || (Number(y.adId) - Number(x.adId)));
+    const winner = eligible[0] || null;
+    spotlight[key] = winner ? { adId: winner.adId, videoId: winner.videoId, viewCount: winner.viewCount, ageHours: winner.ageHours, name: winner.name } : null;
+
+    for (const a of mine) {
+      const st = ytStats.get(a.videoId);
+      if (!st || st.viewCount >= VIEW_THRESHOLD) continue; // already handled above
+      if (winner && a.adId === winner.adId) {
+        if (a.status !== 'ENABLED') {
+          enable.push({ ...winner, reason: key === 'views-tier2' ? 'spotlight_tier2' : 'spotlight_newest' });
+        }
+      } else if (a.status === 'ENABLED') {
+        pause.push({ ...a, viewCount: st.viewCount, reason: 'spotlight_queued' });
       }
     }
   }
-  return { pause, enableTier2, warnings };
+
+  return { pause, enable, spotlight, warnings };
 }
 
 // Parse creation date stamped in ad name ("... · YYYY-MM-DD") if present.
@@ -262,34 +293,27 @@ async function readCampaignAds(ads, keys, { includeMetrics = false } = {}) {
   }).filter(a => a.key);
 }
 
-async function runViewsPass({ ads, db, pool, apply, now = new Date(), log = console.log, fetchImpl = fetch, env = process.env }) {
+async function runViewsPass({ ads, db, apply, now = new Date(), log = console.log, fetchImpl = fetch, env = process.env }) {
   const list = await readCampaignAds(ads, VIEW_KEYS, { includeMetrics: false });
   const ytStats = await fetchYouTubeStats(list.map(a => a.videoId), { fetchImpl, env });
-  const rescuedSet = new Set();
-  if (pool) {
-    const rows = (await pool.query("SELECT video_id FROM ytads_events WHERE event = 'v2:tier2_rescued'")).rows;
-    for (const r of rows) if (r.video_id) rescuedSet.add(r.video_id);
-  }
-  const p = planViews({ ads: list, ytStats, rescuedSet, now });
-  log(`YTADS v2 views: ${list.length} ad(s), pause ${p.pause.length}, rescue-tier2 ${p.enableTier2.length}${apply ? '' : ' (dry run)'}`);
-  for (const a of p.pause) log(`  PAUSE  ${a.key} ${a.adId} (${a.viewCount} views) ${a.name}`);
-  for (const a of p.enableTier2) log(`  RESCUE ${a.key} ${a.adId} (${a.viewCount} views, ${a.ageHours}h old) ${a.name}`);
+  const p = planViews({ ads: list, ytStats, now });
+  const spotStr = VIEW_KEYS.map(k => `${k}=${p.spotlight[k] ? `${p.spotlight[k].videoId}(${p.spotlight[k].viewCount})` : 'none'}`).join(' ');
+  log(`YTADS v2 views: ${list.length} ad(s), spotlight [${spotStr}], enable ${p.enable.length}, pause ${p.pause.length}${apply ? '' : ' (dry run)'}`);
+  for (const a of p.enable) log(`  ENABLE ${a.key} ${a.adId} (${a.reason}, ${a.viewCount} views, ${a.ageHours}h) ${a.name}`);
+  for (const a of p.pause) log(`  PAUSE  ${a.key} ${a.adId} (${a.reason}, ${a.viewCount} views) ${a.name}`);
   for (const w of p.warnings) log(`  WARN   ${w}`);
   if (!apply) return p;
 
-  if (p.pause.length) {
-    await ads.mutate(
-      p.pause.map(a => ({ adGroupAdOperation: { update: { resourceName: `customers/${ads.CID}/adGroupAds/${a.adGroupId}~${a.adId}`, status: 'PAUSED' }, updateMask: 'status' } })),
-      { note: `v2 views: pause ${p.pause.length} ad(s) >= ${VIEW_THRESHOLD} views`, reason: 'ytads-v2-views' }
-    );
-    if (db) for (const a of p.pause) await db.event(a.videoId, a.key, a.adId, 'v2:views_paused', { viewCount: a.viewCount, name: a.name });
-  }
-  if (p.enableTier2.length) {
-    await ads.mutate(
-      p.enableTier2.map(a => ({ adGroupAdOperation: { update: { resourceName: `customers/${ads.CID}/adGroupAds/${a.adGroupId}~${a.adId}`, status: 'ENABLED' }, updateMask: 'status' } })),
-      { note: `v2 views: rescue ${p.enableTier2.length} ad(s) in views-tier2 after ${RESCUE_HOURS}h`, reason: 'ytads-v2-views' }
-    );
-    if (db) for (const a of p.enableTier2) await db.event(a.videoId, a.key, a.adId, 'v2:tier2_rescued', { viewCount: a.viewCount, ageHours: a.ageHours, name: a.name });
+  const ops = [
+    ...p.enable.map(a => ({ adGroupAdOperation: { update: { resourceName: `customers/${ads.CID}/adGroupAds/${a.adGroupId}~${a.adId}`, status: 'ENABLED' }, updateMask: 'status' } })),
+    ...p.pause.map(a => ({ adGroupAdOperation: { update: { resourceName: `customers/${ads.CID}/adGroupAds/${a.adGroupId}~${a.adId}`, status: 'PAUSED' }, updateMask: 'status' } })),
+  ];
+  if (ops.length) {
+    await ads.mutate(ops, { note: `v2 views spotlight: enable ${p.enable.length}, pause ${p.pause.length}`, reason: 'ytads-v2-views' });
+    if (db) {
+      for (const a of p.enable) await db.event(a.videoId, a.key, a.adId, 'v2:spotlight_enabled', { reason: a.reason, viewCount: a.viewCount, ageHours: a.ageHours, name: a.name });
+      for (const a of p.pause) await db.event(a.videoId, a.key, a.adId, a.reason.startsWith('views>=') ? 'v2:views_paused' : 'v2:spotlight_queued', { reason: a.reason, viewCount: a.viewCount, name: a.name });
+    }
   }
   return p;
 }
@@ -467,14 +491,14 @@ function start({ pool, db, writeHeadlinesFor, config, ads = require('../api/clie
   setInterval(tickViews, VIEWS_POLL_MS).unref?.();
   setTimeout(tickSubs, 90 * 1000).unref?.();
   setInterval(tickSubs, SUBS_POLL_MS).unref?.();
-  console.log(`YTADS v2: active (views pause/rescue @ ${VIEW_THRESHOLD} views / ${RESCUE_HOURS}h; subs top ${TOP_N} / $${SPEND_LIMIT} / ${MAX_AGE_DAYS}d)`);
+  console.log(`YTADS v2: active (spotlight 1-at-a-time @ ${VIEW_THRESHOLD} views / ${RESCUE_HOURS}h tier2; subs top ${TOP_N} / $${SPEND_LIMIT} / ${MAX_AGE_DAYS}d)`);
   return { tickAdd, tickViews, tickSubs };
 }
 
 module.exports = {
   start, runViewsPass, runSubsPass,
   planAdds, planViews, planSubs, isDrugRestricted, finalUrlFor, keyFor, targetKeysForVideo,
-  TARGETS, VIEW_KEYS, SUB_KEYS, VIEW_THRESHOLD, RESCUE_HOURS, SPEND_LIMIT, MAX_AGE_DAYS, TOP_N,
+  TARGETS, VIEW_KEYS, SUB_KEYS, VIEW_THRESHOLD, RESCUE_HOURS, EARLY_RESCUE_IDS, SPEND_LIMIT, MAX_AGE_DAYS, TOP_N,
 };
 
 if (require.main === module) {
