@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Greens and Great Again T profitability](handoff-20261211-supplement-profitability.md), 2026-12-11. **OPEN. Dan starts Codex on M6.** Editable cost, renewal and advertising model. Analysis only.
+
 
 - [Greens test transactions](handoff-20261211-greens-transaction-tests.md), 2026-12-11. **OPEN. Dan starts Codex on M6.** Physical iPhone and Android, four desktop browsers, sandbox payments now and real video paths after installation.
 
