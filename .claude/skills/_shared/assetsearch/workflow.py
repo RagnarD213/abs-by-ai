@@ -224,6 +224,16 @@ def gate(directory,action,job='',sha='',key='',expected_round=None,decision_path
     if action=='source':return source(plan,key,db)
     edl=read(d/'ASSET_EDL.json')
     compare_decisions(edl,decision_path)
+    packet=read(d/'PRE_RENDER_CHECK.json',{})
+    for entry in packet.get('risky_selections',[]):
+        if not entry.get('library_id'):continue
+        def corresponds(u):
+            if u['id']!=entry['library_id']:return False
+            for field,source_key in [('in','source_in'),('out','source_out')]:
+                if source_key in entry and abs(u.get(field,-1)-entry[source_key])>.05:return False
+            if entry.get('source_sha256') and u.get('source_sha256')!=entry['source_sha256']:return False
+            return True
+        require(any(corresponds(u) for u in edl['uses']),'timeline differs from approved preview: '+entry['library_id'])
     if action=='delivery':return deliver(plan,edl,db,sha)
     if action=='preflight':return validate(plan,edl,db,sha)
     if action=='check':return validate(plan,edl,db)

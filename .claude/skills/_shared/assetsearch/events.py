@@ -33,6 +33,11 @@ def file_row(p,kind,origin='intake',**kw):
 def inventory(roots,old):
     result={}
     for root,kind,depth in roots:
+        if not Path(root).is_dir():
+            for name,v in old.items():
+                if name==root or name.startswith(root+'/'):
+                    result[name]=dict(stat=None,rows=[dict(x,availability='offline',state='excluded',reason='collection unavailable') for x in v['rows']])
+            continue
         p=Path(root)
         for d in folders(p,depth):
             if not d.is_dir():continue
@@ -225,7 +230,16 @@ def publish(full=False):
         states=keymap(files)
         old=read(HOME/'inputs.json',{})
         inv=read(HOME/'inventory.json',{})
-        if full:inv=inventory(CFG['folders'],inv)
+        if full:
+            roots=list(CFG['folders'])
+            known={x[0] for x in roots}
+            for root in CFG['shoot_roots']:
+                base=Path(root)
+                if base.is_dir():
+                    for f in base.iterdir():
+                        if str(f) not in known and re.search(r'(?i)\d[:/-]\d+.*shoot|shoot.*\d[:/-]\d+',f.name) and f.is_dir():
+                            roots.append([str(f),'raw',1])
+            inv=inventory(roots,inv)
         marker=digest([info(BASE/'sources.py'),info(BASE/'events.py'),info(CONFIG),states,[(k,v['stat']) for k,v in inv.items()]])
         if marker!=old.get('marker') or not (HOME/'current.gz').exists() or full and CFG.get('force'):
             changes=sorted([read(p) for p in files if p.parent==HOME/'changes'],key=lambda x:x['at'])
