@@ -11,6 +11,10 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Historical video revision analysis](handoff-20261211-historical-video-revisions.md), 2026-12-11. **OPEN. Dan starts in Codex on M6.** Written feedback only. Zero edit or render slots.
+- [Searchable footage library](handoff-20261211-searchable-footage-library.md), 2026-12-11. **OPEN. Dan starts in Codex on M6.** Existing text metadata only. Zero edit or render slots.
+- [Competitive intelligence database](handoff-20261211-competitive-intelligence-database.md), 2026-12-11. **OPEN. Dan starts in Codex on M6.** Hosted web research only. Zero edit or render slots.
+
 - [Two-video test of the cross-family reviewers](handoff-20261211-cross-family-review-test.md), 2026-12-11. **OPEN: Dan starts it only after the build handoff is done. Codex GPT-6.2 Sol High, M6.** All four reviewers on RO-40 R6 and DS-51 R1, scored against Dan's notes.
 
 - [How To Do Cable Crunches dedicated Short setup](handoff-20261211-ds80-cable-crunches-setup.md), December 11. Dan approved the exact Round 1 export. Dan starts Codex on the M6 for the blind cover review. Final delivery clearance is open before upload or scheduling.
