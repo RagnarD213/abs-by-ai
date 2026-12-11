@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Active edit cap: at most 5 video edits doing production work at once, Claude and Codex together (Dan, 2026-10-21).
+"""Active edit cap: per-Mac production limits in editroute/hosts.json, shared by Claude and Codex.
 
-The render queue (renderq) caps heavy STEPS; this caps how many EDITS feed it. An edit that is fired while 5 are
-active registers as waiting and starts on its own when a slot frees. Waiters start in release-date order
+The render queue (renderq) caps heavy STEPS; this caps how many EDITS feed it. An edit that is fired while all slots are
+in use registers as waiting and starts on its own when a slot frees. Waiters start in release-date order
 (Docs/LONGFORM_RELEASE_CALENDAR.md, Docs/SHORTS_RELEASE_CALENDAR.md), not firing order. Ads (RA-xx) rank with the
 nearest upcoming release. Undated and 2027 work goes last. Rule: VIDEO-RULES.md, "Active edit cap".
 
@@ -47,9 +47,8 @@ DIR = Path(os.environ.get("EDITCAP_DIR") or "/tmp/absbyai-editcap")
 
 
 def _host_slots():
-    """This Mac's edit slots from editroute/hosts.json (two Macs since 2026-11-14: M6 2, M2 3). None = keep 5."""
+    """This Mac's edit slots from editroute/hosts.json. None = keep 5."""
     try:
-        sys.path.insert(0, str(SHARED / "editroute"))
         import hostcfg                                          # noqa: E402
         return hostcfg.slots()
     except Exception:
@@ -394,12 +393,19 @@ def order(reg, cal):
 
 
 def occupancy(reg, rq):
-    held = {j for j, e in reg["edits"].items() if e["state"] in ("active", "promoted")}
+    # Pre-change waiters cached one extra slot. Only those processes need the
+    # temporary reservation. Real work with a live render still counts below.
+    held = {j for j, e in reg["edits"].items() if e["state"] in ("active", "promoted")
+            and not (j == "CAP-HOLD" and e.get("cap_transition"))}
     return held | {j for j, a in rq.items() if a["live"] > 0 and not (reg['edits'].get(j,{}).get('reservation_parked') and reg['edits'].get(j,{}).get('state') in ('parked','waiting') and not a.get('running'))}
 
 
 def settle(reg, now, rq, cal):
     """Reap stale slots, then promote waiters into free slots. Mutates reg; returns it."""
+    # A waiter may outlive a change to hosts.json. Keep the last known cap
+    # during a missing/partial read instead of granting extra slots.
+    global CAP
+    CAP = int(os.environ.get("EDITCAP_MAX") or _host_slots() or CAP)
     # Reconcile a committed handoff even if its caller exited before releasing.
     for job, entry in reg["edits"].items():
         if review_handoff.current(entry, review_handoff.handoff_time(cal.jobs.get(job))):
@@ -712,6 +718,8 @@ def view(today=None, ctx=None):
         reg = _empty()
     except (OSError, ValueError) as e:
         raise RuntimeError("registry unreadable; occupancy unknown ({})".format(e))
+    if reg.get("edits", {}).get("CAP-HOLD", {}).get("cap_transition"):
+        del reg["edits"]["CAP-HOLD"]  # Hide only the migration reservation in read-only views.
     return settle(reg, now, rq, cal), now, rq, cal
 
 

@@ -263,6 +263,10 @@ def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
             if r['version']!=1 or not isinstance(r['edits'],dict):raise ValueError()
             for j,e in r['edits'].items():
                 if e['state'] not in STATES or key(j)!=key(e['job']):raise ValueError()
+            # The old wait processes need this reservation during a limit reduction.
+            # It is administrative and has no video or production worker.
+            if r['edits'].get('CAP-HOLD', {}).get('cap_transition'):
+                del r['edits']['CAP-HOLD']
             return r['edits']
         reg=section('Edit register unavailable or unsupported',registry)
         if reg:

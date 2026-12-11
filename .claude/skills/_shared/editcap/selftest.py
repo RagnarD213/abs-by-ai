@@ -84,6 +84,26 @@ def main():
     check("ads rank with the nearest upcoming release", CAL.date("RA-09")[0] == n and n >= TODAY.isoformat(), n)
     check("explicit --release wins", CAL.date("DS-44", "2026-10-30")[0] == "2026-10-30")
 
+    # A long-lived process must respect a smaller cap without evicting work.
+    fresh()
+    with patch.dict(os.environ, EDITCAP_MAX=""), patch.object(ec, "_host_slots", return_value=2) as slots:
+        ec.acquire("RO-24", ctx=ctx())
+        ec.acquire("RO-27", ctx=ctx())
+        ec.acquire("DS-44", ctx=ctx())
+        slots.return_value = 1
+        ec.release("RO-24", ctx=ctx())
+        check("lower limit drains without refilling", state("RO-27") == "active" and state("DS-44") == "waiting")
+        slots.return_value = None
+        check("missing config retains last cap", ec.acquire("DS-44", ctx=ctx())[0] == ec.EXIT_WAIT)
+        reg = ec._load()
+        reg["edits"]["CAP-HOLD"] = dict(job="CAP-HOLD", state="active", cap_transition=20261211)
+        ec._save(reg)
+        ec.release("RO-27", ctx=ctx())
+        check("transition hold does not subtract twice", state("DS-44") == "promoted" and
+              "CAP-HOLD" in ec._load()["edits"] and "CAP-HOLD" not in ec.view(ctx=ctx())[0]["edits"])
+        slots.return_value = 2
+        check("limits can be restored in place", ec.acquire("RO-24", ctx=ctx())[0] == 0)
+
     # 3. five go, the sixth waits
     fresh()
     codes = [ec.acquire(j, ctx=ctx())[0] for j in ("RO-24", "RO-27", "SL-06", "RA-09", "RO-14")]

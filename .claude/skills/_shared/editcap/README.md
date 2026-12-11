@@ -1,10 +1,13 @@
 # Active edit cap (`editcap`)
 
-At most **5 video edits doing production work at once**, Claude and Codex together (Dan, 2026-10-21). The render
-queue (`../renderq/`) caps heavy STEPS; this caps how many EDITS feed it. Rule: `VIDEO-RULES.md`, "Active edit cap".
+**Temporary limit, December 11, 2026.** One active edit on M6 and two on M2, shared by Claude and Codex.
+Existing work finishes in place. There is no automatic reset. The previous limits were two and three.
+Use `../editroute/hosts.json` for the current values. Long-running waiters recheck them each time.
+`EDITCAP_MAX` still overrides. The render queue limits individual steps separately.
 
-**Two Macs (2026-11-14):** each Mac runs its own cap with its own slot count from `../editroute/hosts.json` (M6 2,
-M2 3; total still 5). `EDITCAP_MAX` still overrides. Which Mac an edit goes to: `../editroute/README.md`.
+During the switch, `~/.absbyai-editroute/cap-transition-20261211/transition.py` on each Mac holds one
+reservation for old wait processes that cached the previous limit. It removes that reservation and exits
+when those specific processes finish or the limits are restored. Current readers exclude this hold.
 
 Why: on 2026-10-21 about 12 edits ran at once on the 10-core Mac, the render queue was overbooked (16-18 cores of work
 on 8, ~7.8 GB swap), heavy waiters sat 3-5 hours and no video finished all day.
@@ -36,7 +39,7 @@ their render activity renews the lease even when no SFC/LFC/AD type applies.
 
 ## See it
 
-`python3 $E status` (read-only, no permission needed): the 5 slots and who holds them, the waiting list in start order
+`python3 $E status` (read-only, no permission needed): the current slots and who holds them, the waiting list in start order
 with each release date and where it came from, and edits that are with Dan or stalled. `renderq.py status` prints a
 one-line summary at the bottom.
 
