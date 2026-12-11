@@ -124,3 +124,4 @@ Each stage is its own commit or small set of commits: `git revert` restores the 
 
 - 2026-12-11: plan approved, handoff written, nothing executed.
 - 2026-12-11: owner option B (Codex Astra High) added at Dan's question. Owner not yet chosen; still nothing executed.
+- 2026-12-11: Option B, Stage 1 only. Baseline and independent scores recorded. Ledger verified, five-question check passed. See `Docs/STARTUP_SLIMDOWN_STAGE1_RECEIPT_20261211.md` for the board overage, measurements, local exam location and restore notes. Stage 2 awaits Dan.

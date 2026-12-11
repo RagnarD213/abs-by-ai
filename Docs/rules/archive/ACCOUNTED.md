@@ -18,7 +18,7 @@ Restore an archived rule only when Dan reactivates it. Copy the complete section
 - B000 archived, original board layout before release routing and budget change. Check retained lines individually.
 - B001 archived, original board layout before release routing and budget change. Check retained lines individually.
 - B002 archived, original board layout before release routing and budget change. Check retained lines individually.
-- B003 archived, original board layout before release routing and budget change. Check retained lines individually.
+- B003 archived, original active layout before release routing. Line 55 was preserved verbatim in 94d51f83. The owner then advanced RA-25 from IN_PROGRESS to REVIEW. Keep its job identifier and the updated status. Check the other lines individually.
 - B005 archived, original board layout before release routing and budget change. Check retained lines individually.
 - C000 duplicate of A000 (fuller shared rule)
 - C001 duplicate of A002 (fuller shared rule)

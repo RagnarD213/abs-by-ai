@@ -28,7 +28,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**Startup Slimdown:ACTIVE:2026-12-11:Codex:M6.** Stage 1. Next: verify ledger, spot check and receipt.
+**Startup Slimdown:WAITING:2026-12-11:Codex:M6.** Dan starts Stage 2.
 
 **[DS-80 — COVER R2 2026-12-11, Codex M6.](http://127.0.0.1:23981/)** Five real-footage revisions ready. Awaiting the cover pick and delivery clearance.
 **RA-43:ACTIVE:2026-12-11:Codex:M2.** Dan requested the approved AAG VSL and upsell voice. Queued for Voice E opening, full ad awaits approvals.
@@ -69,7 +69,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
-**RA-25:IN_PROGRESS:2026-12-11:Codex:M2.** Dan approved the [R17 opening and rewind](http://127.0.0.1:10553/) and authorized the R18 full render on the M2. His 4.34-second walk-in, both iPhone quiz inserts, the R15 1:03 lip-sync and the 2:24 motion are locked.
+**RA-25:REVIEW:2026-12-11:Codex:M2.** The [R18 full ad](http://127.0.0.1:10557/) was rendered on M2 and verified on Dan’s Mac. The cut includes the approved opening and rewind, the 4.34-second walk-in, both iPhone quiz inserts, the approved 1:03 lip-sync and the approved steak-and-eggs scene. Dan’s full-cut review is pending. The M2 slot was released.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
