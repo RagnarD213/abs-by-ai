@@ -670,7 +670,7 @@ a.spa-cue:hover { text-decoration: underline; }
 	.spa-supp .spa-wrap { padding-inline: 64px; }
 	.spa-supp__inner { gap: 18px; padding-block: 56px 8px; }
 	.spa-supp .spa-sec__head { padding-inline: 0; }
-	.spa-supp__rail { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; padding-inline: 0; overflow: visible; scroll-snap-type: none; }
+	.spa-supp__rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding-inline: 0; overflow: visible; scroll-snap-type: none; }
 	.spa-supp__body { padding: 12px 12px 13px; }
 	.spa-supp__name { font-size: 15px; }
 	.spa-supp__end { display: none; }

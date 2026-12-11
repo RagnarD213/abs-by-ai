@@ -211,7 +211,7 @@ function spa_render_supplements() {
 		$cards .= '<a class="spa-supp__card" href="' . esc_url( spa_url( 'shop' ) . '/products/' . $p['handle'] ) . '"' . spa_track( 'shop', 'supplements' ) . '>'
 			. '<span class="spa-supp__media">'
 			. sprintf(
-				'<img class="spa-supp__img" src="%1$s" srcset="%1$s 420w, %2$s 840w" sizes="(min-width: 1280px) 183px, (min-width: 1024px) calc((100vw - 188px) / 6), (min-width: 768px) 23vw, 42vw" width="420" height="345" alt="" loading="lazy" decoding="async">',
+				'<img class="spa-supp__img" src="%1$s" srcset="%1$s 420w, %2$s 840w" sizes="(min-width: 1280px) 279px, (min-width: 1024px) calc((100vw - 164px) / 4), (min-width: 768px) 23vw, 42vw" width="420" height="345" alt="" loading="lazy" decoding="async">',
 				esc_url( spa_img_uri( $base . '-420.jpg' ) ),
 				esc_url( spa_img_uri( $base . '-840.jpg' ) )
 			)

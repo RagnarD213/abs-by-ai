@@ -85,13 +85,15 @@ add_action( 'admin_init', function () {
 	}, 'reading' );
 } );
 
-/** The six products, in the order of the approved board (C01, Dan 2026-11-05). Copy is final. */
+/** Supplement cards in storefront order. */
 function spa_shop_products() {
 	return array(
+		array( 'handle' => 'all-american-greens', 'goal' => 'Greens powder', 'name' => 'All American Greens', 'price' => '$97' ),
+		array( 'handle' => 'acv-detox-gummies', 'goal' => 'Dietary supplement', 'name' => 'ACV Detox Gummies', 'price' => '$49' ),
 		array( 'handle' => 'electro-creatine', 'goal' => 'Strength & hydration', 'name' => 'Electro Creatine', 'price' => '$47' ),
-		array( 'handle' => 'great-again-t', 'goal' => 'Vitality, men 40+', 'name' => 'Great Again T', 'price' => '$47' ),
-		array( 'handle' => 'eternal-burn-am', 'goal' => 'Daytime fat burner', 'name' => 'Eternal Burn AM', 'price' => '$47' ),
-		array( 'handle' => 'eternal-burn-pm', 'goal' => 'Sleep', 'name' => 'Eternal Burn PM', 'price' => '$47' ),
+		array( 'handle' => 'great-again-t', 'goal' => 'Vitality, men 40+', 'name' => 'Great Again T', 'price' => '$97' ),
+		array( 'handle' => 'eternal-burn-am', 'goal' => 'Daytime fat burner', 'name' => 'Eternal Burn AM', 'price' => '$67' ),
+		array( 'handle' => 'eternal-burn-pm', 'goal' => 'Sleep', 'name' => 'Eternal Burn PM', 'price' => '$67' ),
 		array( 'handle' => 'carb-curber', 'goal' => 'Metabolic health', 'name' => 'Carb Curber', 'price' => '$47' ),
 		array( 'handle' => 'z-shred-support', 'goal' => 'GLP-1 support', 'name' => 'Z Shred Support', 'price' => '$47' ),
 	);
