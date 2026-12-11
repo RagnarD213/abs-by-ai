@@ -11,8 +11,15 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Slim the startup instructions for Claude, Codex and Gemini](handoff-20261211-startup-instructions-slimdown.md), 2026-12-11. **OPEN: Dan starts it. Claude Opus 5.5 high, M6, main project folder.** Plan approved by Dan, all phases. Three stages run one after another in separate sessions; Stage 1 first (baseline exam, remove copies, slim the board). Nothing executed yet.
+
 - [Great Again T L30 paid ad setup](handoff-20261211-ra27-gat-l30-ad-setup.md), December 11. Dan approved the exact Round 4 landscape master and horizontal end screen. Dan starts Codex on the M6. First deliverable is the landscape thumbnail selection page.
 
+- [Great Again T S05 · 3 Swaps, 10 Seconds paid ad setup](handoff-20261210-ra32-gat-s05-ad-setup.md), December 10. **YOUTUBE READY.** [Unlisted HD](https://youtu.be/8AAo_Kjr0ZA) with revised C and English captions. Paid placement awaits campaign settings, approved ad text and purchase attribution.
+
+- [Great Again T L17 paid ad setup](handoff-20261210-ra23-gat-l17-ad-setup.md), December 10. Dan approved the full R4 landscape ad. Dan starts Codex on the M6. First deliverable is the thumbnail selection page.
+
+- [Great Again T S21 paid ad setup](handoff-20261209-ra35-gat-s21-ad-setup.md), 2026-12-09. **YOUTUBE READY.** [Unlisted HD](https://youtu.be/V5attF4ZvVo) with approved revised Y1, English captions, the live quiz link and verified private backup. Paid placement awaits the individualized quiz result and campaign settings.
 - [Great Again T S05 · 3 Swaps, 10 Seconds paid ad setup](handoff-20261210-ra32-gat-s05-ad-setup.md), December 10. Round 10 is finalized and backed up privately. Dan starts Codex on the M6. First deliverable is the blind vertical thumbnail review.
 
 - [Great Again T S11 paid ad setup](handoff-20261209-ra33-gat-s11-ad-setup.md), 2026-12-09. **YOUTUBE READY.** [Unlisted R3](https://youtu.be/YinvfN_xFFE) with Dan-approved Y5 installed. English captions and owner-only backups verified. Paid placement awaits quiz fulfillment and campaign settings.

@@ -1,0 +1,15 @@
+idx	words	action	heading
+0	117	REMOVE (in AGENTS core or a pack)	## Video setup handoffs go to Codex (Dan, 2026-12-10)
+1	77	REMOVE (in AGENTS core or a pack)	## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
+2	128	KEEP 2 lines: the Antigravity rename mechanic only	## Contest task names in the sidebar (Dan, 2026-12-03)
+3	35	REMOVE (in AGENTS core or a pack)	## Past-channel credibility
+4	129	REMOVE (in AGENTS core or a pack)	## Transformation photos in every video edit (Dan, December 2, 2026)
+5	47	KEEP, condensed (Antigravity-only)	# Antigravity Persistent Memory & Improvement Loop (Abs By AI)
+6	85	REMOVE (in AGENTS core or a pack)	## AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)
+7	114	REWRITE: core now loads natively; hook overflow is only a safety net	## 1. Full Rules Coverage (Bypassing the 24 KB Per-File Cap)
+8	194	KEEP, condensed (Antigravity-only)	## 2. Where Shared Memory Lives (Read Before Acting)
+9	309	KEEP, condensed (Antigravity-only)	## 3. Continuous Improvement Loop (Write Back What You Learn)
+10	382	REMOVE (task-wrapup plugin supplies it)	## 4. End-of-Task Wrap-Up (Exact Copy of Claude & Codex, Dan's Preference)
+11	136	REMOVE (video-editing pack)	## 5. Always Notify Dan When a Video Is Ready for Review (Dan, 2026-11-29)
+12	176	REMOVE (video-editing pack)	## 6. Benchmark Every Video Against Approved Claude/Codex Masters Before Review (Dan, 2026-11-29)
+13	124	KEEP, condensed (Antigravity-only)	## 7. Core Guardrails (Always Active)

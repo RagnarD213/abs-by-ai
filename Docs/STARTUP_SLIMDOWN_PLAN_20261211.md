@@ -1,6 +1,6 @@
 # Startup instructions slim-down plan (2026-12-11)
 
-Status: DRAFT for Dan's review. Nothing has been changed yet. After approval this becomes a handoff for Opus.
+Status: APPROVED by Dan 2026-12-11, all phases and the recommended answer to each decision. Handoff: `Handoffs/handoff-20261211-startup-instructions-slimdown.md`. Nothing executed yet.
 
 Goal: cut the tokens every AI burns before it starts a task, with no drop in quality. Quality comes first: where the two conflict, the rule stays loaded.
 
