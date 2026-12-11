@@ -33,6 +33,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**RA-43:ACTIVE:2026-12-11:Codex:M2.** Dan requested the approved AAG VSL and upsell voice. Queued for Voice E opening, full ad awaits approvals.
+**RA-37:BLOCKED:2026-12-11:Codex:M6.** Both Macs full; queue registration blocked by M2 installed-release audio-reference verification failure. No render or queued worker. Next: Codex repairs queue then resumes. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
 **RA-37:BLOCKED:2026-12-11:Codex.** Queue storage repaired; M2 Claude login expired. Dan signs in, then Codex resumes R1. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
 
 **RA-36:IN-PROGRESS:2026-12-11:Claude:M2.** AAG L01 R1 first review in prep.
@@ -42,11 +44,10 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
 
 [**DS-85:REVIEW:2026-12-10:Codex:M2.**](http://127.0.0.1:11085/)
-**WV-09:HOLD:2026-12-10:Claude:M2.** R2 prepped; awaits WV-08 kitchen/graphics pick.
+**WV-09:WAIT-SLOT:2026-12-11:Claude:M2.** White kitchen, forest graphics; auto-start armed.
 
 **DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
 
-**DS-80:REVIEW:2026-12-06:Codex:M2.** [Round 1 vertical draft](http://127.0.0.1:10981/). Awaiting Dan’s colour, voice, framing and cutaway choices.
 
 **DS-79:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and graphics](http://127.0.0.1:10979/). Awaiting Dan's choices.
 
