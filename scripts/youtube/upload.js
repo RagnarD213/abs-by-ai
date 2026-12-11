@@ -219,17 +219,16 @@ async function main() {
   console.log(`embed:     https://www.youtube-nocookie.com/embed/${videoId}`);
   console.log(`studio:    https://studio.youtube.com/video/${videoId}/edit`);
 
-  // 3. Custom thumbnail (JPEG/PNG, max 2 MB). A failure here leaves a good upload
-  //    behind, so report it rather than exit non-zero and invite a duplicate re-run.
+  // Wait for processing and read back the actual Shorts portrait image.
+  // Preserve the video ID on failure: retry the cover command, never the upload.
   if (o.thumbnail) {
-    const type = /\.png$/i.test(o.thumbnail) ? 'image/png' : 'image/jpeg';
-    const r = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${videoId}&uploadType=media`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': type },
-      body: fs.readFileSync(o.thumbnail),
-    });
-    if (r.ok) console.log(`thumbnail: set from ${path.basename(o.thumbnail)}`);
-    else console.error(`thumbnail NOT set (${r.status}): ${await r.text()}`);
+    const { spawnSync } = require('child_process');
+    const result = spawnSync(process.execPath, [path.join(__dirname, 'set-thumbnail.js'),
+      '--video', videoId, '--file', path.resolve(o.thumbnail)], { stdio: 'inherit' });
+    if (result.status !== 0) {
+      console.error(`Video ${videoId} is uploaded, but its cover is NOT verified. Retry set-thumbnail.js for this ID; do not upload the video again.`);
+      process.exitCode = 1;
+    }
   }
 }
 

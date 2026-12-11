@@ -68,7 +68,7 @@ async function accessToken(s) {
 }
 
 async function thumbUrl(token, id) {
-  const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet&id=${id}`, {
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,processingDetails&id=${id}`, {
     headers: { Authorization: `Bearer ${token}` },
   });
   const d = await r.json();
@@ -77,8 +77,8 @@ async function thumbUrl(token, id) {
   // Right after a set, videos.list can already name a maxres URL that still 404s for a
   // while (seen 2026-09-10), so keep every size and let fetchBytes take the first that serves.
   const t = v.snippet.thumbnails;
-  const sizes = ['maxres', 'standard', 'high'].filter((k) => t[k]).map((k) => ({ key: k, ...t[k] }));
-  return { title: v.snippet.title, sizes };
+  const sizes = ['shortsAspectRatio', 'maxres', 'standard', 'high'].filter((k) => t[k]).map((k) => ({ key: k, ...t[k] }));
+  return { title: v.snippet.title, sizes, processing: v.processingDetails?.processingStatus, portrait: !!t.shortsAspectRatio };
 }
 
 async function fetchBytes(info) {
@@ -98,7 +98,18 @@ async function fetchBytes(info) {
 async function main() {
   const o = args();
   const token = await accessToken(loadSecrets());
-  const before = await thumbUrl(token, o.video);
+  let before = await thumbUrl(token, o.video);
+  if (!o.readOnly) {
+    // Shorts can silently lose a thumbnail sent before video processing succeeds.
+    for (let i = 0; before.processing !== 'succeeded' && i < 90; i++) {
+      if (['failed', 'terminated'].includes(before.processing)) throw new Error('video processing ' + before.processing);
+      if (!before.processing) throw new Error('cannot verify video processing; cover was not sent');
+      console.log('waiting for video processing: ' + before.processing);
+      await new Promise(resolve => setTimeout(resolve, 10000));
+      before = await thumbUrl(token, o.video);
+    }
+    if (before.processing !== 'succeeded') throw new Error('video still processing; rerun this cover command, do not upload another video');
+  }
   const old = await fetchBytes(before).catch(() => Buffer.alloc(0));
 
   if (!o.readOnly) {
@@ -126,7 +137,8 @@ async function main() {
   console.log(`video:     ${now.title}`);
   console.log(`read back: ${now.url} (${now.key} ${now.w}x${now.h}, ${bytes.length} bytes)${o.readOnly ? '' : changed ? ' — changed' : ' — UNCHANGED after 60 s'}`);
   if (o.out) { fs.writeFileSync(o.out, bytes); console.log(`saved:     ${o.out}`); }
-  if (!o.readOnly && !changed) process.exit(3);
+  if (!o.readOnly && !changed && !now.portrait) process.exit(3);
+  if (now.portrait) console.log('Shorts portrait thumbnail served; compare saved artwork with the approved source.');
 }
 
 main().catch((e) => { console.error('ERROR:', e.message); process.exit(1); });
