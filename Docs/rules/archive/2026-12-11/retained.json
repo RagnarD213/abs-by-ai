@@ -567,7 +567,9 @@
   34,
   {
    "AI_COORDINATION.md": 1
-  }
+  },
+  2,
+  8
  ],
  [
   "B003",
@@ -607,14 +609,6 @@
   44,
   {
    "Docs/RELEASE_LEDGER.md": 1
-  }
- ],
- [
-  "B003",
-  45,
-  46,
-  {
-   "AI_COORDINATION.md": 1
   }
  ],
  [
