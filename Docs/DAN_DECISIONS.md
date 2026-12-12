@@ -7,8 +7,6 @@ Read by the morning brief (`Docs/BOARD_MORNING_MAINTENANCE.md`, decide-or-drop a
 
 ---
 
-- **M6 storage, RO-41 (Decision since: 2026-12-12).** Choose whether to move 5,715 first-pass frames (106.7 GB) to SSK SSD with verified links or leave them on M6. The revision is paused. Reuse after moving requires SSK. Already asked once. Check batch 2de1d00a71b8 in M6 ~/.absbyai-space/approvals.json before acting. [Decision controls](../scripts/drive-cleanup/README.md).
-
 - **Startup slimdown, video rulebook (Decision since: 2026-12-11).** After seven clean days, December 18 at the earliest, check [the watch log](rules/MISSES.md) and decide whether to approve a separate plan to split VIDEO-RULES.md by format. Keep the complete rulebook in place until then.
 
 
