@@ -6,6 +6,8 @@
   var body = document.body;
   var page = body.getAttribute('data-gat') || '';
   var API = CFG.api || '';
+  /*RECEIPT_UI*/
+  var crossSell = typeof receiptCrossSell === 'function' ? receiptCrossSell('gat', function (name, props) { track(name, props); }) : null;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function track(name, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props || {}); } catch (e) {} }
@@ -175,6 +177,7 @@
       }).then(function (res) {
         if (res.error) { var ce = new Error(res.error.message || 'Your card was declined.'); ce.card = res.error.code || res.error.type; throw ce; }
         track('gat_payment_done', { option: o, flow: 'one-page' });
+        if (crossSell) crossSell.bind(orderId);
         window.location.href = CFG.links.thanks + (CFG.links.thanks.indexOf('?') < 0 ? '?' : '&') + 'o=' + encodeURIComponent(orderId);
       }).catch(function (x) {
         setBusy(false);
@@ -194,6 +197,7 @@
       /* once per order, ever: the server says whether this is the first time this order has been reported */
       api('/api/gat/order/' + id + '/tracked', {}).then(function (t) {
         if (!t.first) return;
+        if (crossSell) crossSell.converted(id, d);
         var props = { order_id: d.orderName || id, value: d.total, currency: d.currency, option: d.option, flow: 'one-page' };
         if (d.mode !== 'live') { track('gat_purchase_test', props); return; }
         track('gat_purchase', props);
@@ -217,6 +221,7 @@
       var up = $('#gat-upsell'); if (up) up.setAttribute('data-order', id);
       try { document.dispatchEvent(new CustomEvent('gat:order-confirmed', { detail: { order: id, option: d.option } })); } catch (e) {}
       report(d);
+      if (crossSell && id) crossSell.receipt(id, d, api).catch(function () {});
     };
     var poll = function () {
       api('/api/gat/order/' + id).then(function (d) {

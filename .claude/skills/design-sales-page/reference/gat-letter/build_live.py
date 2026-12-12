@@ -263,7 +263,8 @@ def build():
     css = re.sub(r'url\(assets/([^)]+)\)', lambda m: f'url({flat(m.group(1))})', css)
     quiz_css = re.sub(r'url\(assets/([^)]+)\)', lambda m: f'url({flat(m.group(1))})', quiz_css)
     js = (HERE / 'live/gat.js').read_text()
-    pay_js = (HERE / 'live/gat-pay.js').read_text()
+    receipt_ui = (HERE.parents[4] / 'scripts/checkout/receipt-cross-sell.js').read_text()
+    pay_js = (HERE / 'live/gat-pay.js').read_text().replace('/*RECEIPT_UI*/', receipt_ui)
     assert '/*CFG*/{}' in js and '/*CFG*/{}' in pay_js
 
     def cfg(links, src=None, **over):

@@ -54,6 +54,9 @@
     }
     extra.track(data);
     paint();
+    if (!preview && step === 5 && !data.status && Array.isArray(data.history)) {
+      document.dispatchEvent(new CustomEvent('gat:offers-complete', {detail:{order:id, history:data.history}}));
+    }
     window.scrollTo({top:0,behavior:'instant'});
   }
   function receiptLine(item){

@@ -6,6 +6,8 @@
   var body = document.body;
   var page = body.getAttribute('data-aag') || '';
   var API = CFG.api || '';
+  /*RECEIPT_UI*/
+  var crossSell = typeof receiptCrossSell === 'function' ? receiptCrossSell('aag', function (name, props) { track(name, props); }) : null;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var shared = window.__aag || {};
@@ -391,6 +393,7 @@
           throw ce;
         }
         if (!res.resumed) track('aag_payment_done', { option: o, flow: 'one-page' });
+        if (crossSell) crossSell.bind(orderId);
         var nextUrl = upsellsOn ? CFG.links['upsell-1'] : CFG.links.thanks;
         window.location.href = nextUrl + (nextUrl.indexOf('?') < 0 ? '?' : '&') + 'o=' + encodeURIComponent(orderId);
       }).catch(function (x) {
@@ -431,6 +434,7 @@
       if (previewMode || !id) return;
       api('/order/' + encodeURIComponent(id) + '/tracked', {}).then(function (t) {
         if (!t.first) return;
+        if (crossSell) crossSell.converted(id, d);
         if (t.chargedTodayCents != null) d.chargedTodayCents = t.chargedTodayCents;
         var valUsd = d.chargedTodayCents != null ? (d.chargedTodayCents / 100) : Number(d.total || 0);
         var props = {
@@ -527,6 +531,7 @@
       show($('#ty-miss'), false);
       show($('#ty-done'), true);
       report(d);
+      if (crossSell && id && !previewMode) crossSell.receipt(id, d, api).catch(function () {});
     };
 
     var poll = function () {
