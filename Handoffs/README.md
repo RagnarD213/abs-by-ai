@@ -16,7 +16,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - Joint Vigor Upsell 1 AD R4, 2026-12-12. **OPEN. Dan starts now in Codex.** Private SRM client folder, joint-vigor-vsl/HANDOFF-20261212-OTO1-AD-R4-CODEX.md. CTA spacing and whole-film review.
 
-- [AAG S03 AD R2](handoff-20261212-RA-45-round2-aag-s03.md), 2026-12-12. **OPEN.** Dan starts after [R1 review](http://127.0.0.1:18945/). Continue RA-45 on M2.
+- [All American Greens: Can This Green Powder Fight Hunger? Round 2](handoff-20261212-RA-45-round2-aag-s03.md), 2026-12-12. **OPEN.** Dan starts on M2. Brighter B and voice E locked. Replace the rejected powder setup.
 
 - [All American Greens VSL round 5](handoff-20261212-wv08-aag-vsl-round5-codex.md), 2026-12-12. **OPEN. Dan starts in Codex on M6, GPT-6.3 Astra Max.** Critical AD. Round 4 reviewed. Prioritize realistic wide and tight counter shots, Dan’s hand reveals and watermelon beside the tub. Includes Dan’s full notes and the timed options list.
 - [5. Both confirmation-page cross-sells](handoff-20261211-both-receipt-cross-sells.md), 2026-12-11. **OPEN. Dan starts after #4's code changes in Codex on M6.** Offer each product on the other receipt. Suppress repeats for buyers who already bought it.
