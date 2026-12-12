@@ -24,6 +24,13 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [Automatic drive cleanup for both Macs](handoff-20261211-automatic-drive-cleanup.md), 2026-12-11. **OPEN. Dan starts Codex on M6.** Check five drives every 15 minutes and ask only about uncertain items.
 
+- [Great Again T L07 paid ad setup](handoff-20261204-ra22-gat-l07-ad-setup.md), 2026-12-04. **YOUTUBE READY.** [Unlisted HD ad](https://youtu.be/L9cTsS4Pw8Y), approved R2 X1, captions and private backups verified. Paid draft awaits GAT campaign settings and quiz eating-plan result. [Receipt](../Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md). Setup executed in original Codex chat; do not launch the old handoff.
+
+- [I Crashed My Tesla LFC Setup](handoff-20261202-ro39-tesla-lfc-setup.md), 2026-12-02. **OPEN.** Dan approved the R2 visual pass. Dan starts Gemini 4 Neon High in Antigravity on the M6. First decision is the blind thumbnail pick.
+
+- [DS-29 Robot Lawn Mower Short setup](handoff-20261130-ds29-robot-lawn-mower-setup.md), 2026-11-30. **OPEN. Dan starts in the official Antigravity app on M6 with Gemini 4 Neon, High.** Brighter Warm Vivid and Full Bass are approved. Verify backups, review the blind covers, then queue the organic Short after Dan's pick.
+- [Build the cross-family video review (Opus, Fable, Astra, Neon)](handoff-20261211-cross-family-review-build.md), 2026-12-11. **OPEN: Dan starts it. Codex GPT-6.2 Sol High, M6.** Router + reviewer runners + pipeline wiring; agy now allowed. Nothing built yet.
+- [Clear space on the M6 and other low drives](handoff-20261211-drive-space.md), 2026-12-11. **OPEN. Dan starts Codex on M6 now.** M6 first, then M2 internal, Extreme and any other low drives.
 
 
 
@@ -47,7 +54,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [Great Again T S11 paid ad setup](handoff-20261209-ra33-gat-s11-ad-setup.md), 2026-12-09. **YOUTUBE READY.** [Unlisted R3](https://youtu.be/YinvfN_xFFE) with Dan-approved Y5 installed. English captions and owner-only backups verified. Paid placement awaits quiz fulfillment and campaign settings.
 
-- [All American Greens Upsell 1: Pre-Paid Packs R1 on the M2 (WV-09)](handoff-20261209-wv09-aag-upsell-1-r1-m2.md), 2026-12-09. **OPEN: Dan starts it. Claude Opus 5.5 high, new session on SSH `m2`.** Routed to the M2 (chroma key, M6 slots full); sidecar and approved WV-04 R5 model located; nothing claimed or rendered. Same usage guard as WV-08.
+- [All American Greens Upsell 1 (WV-09) round 3 on the M2](video-editing/WV-09-round-3-revisions.md), 2026-12-12. **OPEN: Dan starts it. Codex GPT-6.3 Astra, High, on the M2; Opus + Neon reviews.** Options page first (story clips S1-S18, counter variants, 365-Day guarantee, flag end screen), then the full R3 to Dan's picks. Dan's R2 notes: `/Volumes/Extreme/_edit_work/WV-09/r3/DAN_NOTES_R2.md`.
+- [All American Greens Upsell 1: Pre-Paid Packs R1 on the M2 (WV-09)](handoff-20261209-wv09-aag-upsell-1-r1-m2.md), 2026-12-09. **DONE (R1, R2 delivered). Claude Opus 5.5 high, new session on SSH `m2`.** Routed to the M2 (chroma key, M6 slots full); sidecar and approved WV-04 R5 model located; nothing claimed or rendered. Same usage guard as WV-08.
 
 - [All American Greens VSL R1 on the M2 (WV-08)](handoff-20261209-wv08-aag-vsl-r1-m2.md), 2026-12-09. **OPEN: Dan starts it. Claude Opus 5.5 high, new session on SSH `m2`.** Prep done on the M6 (routing, sidecar, approved WV-03 R16 model located); nothing claimed or rendered. Usage guard: stop at 90% weekly, Joint Vigor OTO1 first.
 
@@ -57,7 +65,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [Great Again T L23 paid ad setup](handoff-20261205-ra26-gat-l23-ad-setup.md), 2026-12-05. [Unlisted HD](https://youtu.be/YbgfXjzXO1s) with approved revised Y1. Paid placement remains a [local draft](../scripts/ads/api/dgen-ads/ra26-gat-l23.json).
 
-- [Great Again T L07 paid ad setup](handoff-20261204-ra22-gat-l07-ad-setup.md), 2026-12-04. **YOUTUBE READY.** [Unlisted HD ad](https://youtu.be/L9cTsS4Pw8Y), approved R2 X1, captions and private backups verified. Paid draft awaits GAT campaign settings and quiz eating-plan result. [Receipt](../Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md). Setup executed in original Codex chat; do not launch the old handoff.
 
 - [All American Greens Upsell 4 (Abs By AI) copy contest: coordinator](handoff-20261203-aag-upsell-4-copy-contest-coordinator.md), 2026-12-03. **EXECUTED 2026-12-03:** Neon (V Shred) 6, Fable (TestoGreens) 4, no ties; stitched Doc `1-78q0xkU9P8_YoCtrebQbSq5eeUInoAUld5sfomYono`. /copy-edit pending after Dan reads it. Outline approved by Dan 2026-12-03 ([outline](../Docs/ALL_AMERICAN_GREENS_UPSELL4_OUTLINE_20261203.md), Doc `18i5Rdejg8ucdlxY2SgiqnzyirozyTxEx3xhFxt0dg3k`). Two-writer blind contest, 10 sections in 4 blocks: calls a Fable subagent (High), checks both entries, builds the blind review page, stitches Dan's picks and reveals writer and style. Contest folder, brief and style files already built; styles reversed from Upsell 3 and kept private.
 - [All American Greens Upsell 4 (Abs By AI) copy contest: Neon entry](handoff-20261203-aag-upsell-4-copy-contest-neon.md), 2026-12-03. **EXECUTED 2026-12-03:** entry delivered. Writes `entries/neon.json` blind from the shared brief and its own style file, runs the check and stops.
@@ -91,6 +98,10 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [Make the overnight editing system stable](handoff-20261130-overnight-system-stability.md), 2026-11-30. **OPEN: Dan starts a new Codex chat, GPT-6.2 Sol High, Standard.** Install a verified runtime separate from shared project edits, fix the current release mismatch, diagnose the M2 background file-access timeout, and prove both Macs pass stability checks. No production batch or overnight pilot is authorized.
 
+- [Great Again T Upsell 1 AD Setup](handoff-20261121-wv04-upsell-1-setup.md), 2026-11-21. **OPEN: start now. GPT-6.2 Sol, high effort.** Final R5 approved. Verify private backup and stage the first post-purchase upsell.
+- [Joint Vigor R19 Storyblocks downloads](handoff-20261124-jv-r19-storyblocks-downloads.md), 2026-11-24. **OPEN: start now. Codex GPT-6.2 Sol medium, or Grokbot.** Download-only: save about 15 Storyblocks clips from Dan's signed-in account. Claude's Chrome is not signed in and the first Codex run saved 0 files.
+- [Joint Vigor R19 transfer to Codex](handoff-20261124-jv-r19-transfer-to-codex.md), 2026-11-24. **FIRED 13:00 ET: Codex GPT-6.2 Sol high is running it (started by Claude). Do not start another.**
+- [Joint Vigor R25: continue the edit](handoff-20261126-joint-vigor-r25-continue.md), 2026-11-26. **OPEN: start now. Claude Opus 5.5 high or Fable high for reviews, Sonnet medium to orchestrate Gemini.** R25 built and shared; two independent reviews and a possible R26 fix round remain.
 - [Claude's scheduled tasks moved to Gemini / Antigravity](gemini-scheduled-tasks-20261129/README.md), 2026-11-29. **OPEN: Dan starts it in Antigravity on the M6 (newest Gemini Pro, High).** All Claude schedules are stopped; nothing queues videos, writes articles or pins comments until set up.
 - [Clear space on the M6, M2 and Extreme](handoff-20261129-m6-m2-extreme-space-cleanup.md), 2026-11-29. **OPEN: Dan starts in Plan drive space cleanup. Codex GPT-6.2 Sol Medium, Standard.** Recover M6 headroom first, then Extreme and M2 internal. Protect active reviews and renders. Use this brief for a fresh three-drive pass.
 - Joint Vigor VSL AD R27 (client feedback round), 2026-11-27. **OPEN: start now. Claude Opus 5.5 high. Hard deadline Sat 11-28 9 AM ET (save and unplug).** Handoff is private: SRM job folder, `HANDOFF-20261127-FEEDBACK-3-R27.md`.
@@ -106,6 +117,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [AppleCare coverage check: M6 and M2 Mac minis](handoff-20261124-applecare-coverage-check.md), 2026-11-24. **OPEN: start now. Codex GPT-6.2 Sol medium, or Grokbot.** Read-only: which devices AppleCare One covers and whether the M6 is covered. Apple sign-in and CAPTCHA blocked Claude.
 - [Gemini Setup Test 1 (live): TikTok Says Blended Oats Work Like Ozempic. They Don't. (DS-38)](handoff-20261127-gemini-setup-test-1-ds38-blended-oats.md), 2026-11-27. **OPEN: Dan fires it. Gemini `agy` on the M6, `gemini-4-neon-high`.** Real setup through cover pick to shared waitlist; Codex only for the five blind-mix cover pictures (Dan, 11-27). Audition for the setup job.
 - [Gemini Setup Test 2 (practice run): Sleep Better With Glycine (RO-15)](handoff-20261127-gemini-setup-test-2-ro15-glycine-shadow.md), 2026-11-27. **OPEN: Dan fires it. Gemini `agy` on the M6, `gemini-4-neon-high`.** Blind rebuild of a long-form setup package in a test folder, graded against the approved one. Nothing live changes.
+- [Great Again T VSL travel checkpoint on the M6](handoff-20261123-wv-03-m6-travel.md), 2026-11-23. Use the M6 for the next revisions. [Watch Round 9 with jump times](http://127.0.0.1:9831/).
 - [Great Again T Upsell 2 Setup](handoff-20261129-wv05-upsell-2-setup.md), 2026-11-29. **OPEN: Dan starts Gemini 4 Neon High in the official Antigravity app.** Round 5 approved. Prepare the Unlisted checkout asset and carry forward the release checks.
 - [Great Again T Upsell 1 AD Setup](handoff-20261121-wv04-upsell-1-setup.md), 2026-11-29. **OPEN: Dan starts Gemini in the official Antigravity app.** Final R5 approved. Set up and verify the unlisted YouTube upload.
 - [Great Again T VSL Setup](handoff-20261130-wv03-vsl-setup.md), 2026-11-30. **OPEN. Dan starts Gemini 4 Neon High in the official Antigravity app.** Round 16 approved at 1.0×. Stage the main Shopify sales-page video, one backup poster and the 16:23.917 offer reveal. [Watch the approved cut](http://127.0.0.1:9848/).
