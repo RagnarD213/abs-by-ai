@@ -9,6 +9,8 @@
   const preview = !id && (host.dataset.preview === 'true' || params.get('preview')==='1');
   /*EXTRA_UI*/
   const cfg = JSON.parse(host.querySelector('[data-catalog]').textContent);
+  const GREENS='all-american-greens', APP='abs-by-ai-lifetime';
+  let fourth, mode;
   const receipt = document.getElementById('ty-done');
   let token, step = 1, monthly = true, busy = false, stripe, history = [];
   try { token = sessionStorage.getItem('gat-upgrades-' + id); } catch {}
@@ -22,7 +24,8 @@
   const api = async (action, extra={}) => {
     const res = await fetch('https://absbyai.com/api/gat/order/'+encodeURIComponent(id)+'/offers',{
       method:'POST',headers:{'Content-Type':'application/json'},referrerPolicy:'no-referrer',cache:'no-store',
-      body:JSON.stringify({action,step,token,supportsExtraUnit:true,...extra})
+      body:JSON.stringify({action,step,token,supportsExtraUnit:true,
+        ...(step!=='extra-unit' && cfg[GREENS]?{supportsGreens:true}:{}),...extra})
     });
     const data=await res.json();
     if (!res.ok) throw new Error(data.error || 'Please try again.');
@@ -39,6 +42,9 @@
   const extra=extraUnitUI({f:'gat',id,preview,request:api,getStripe,advance:apply});
   function apply(data){
     step=data.step;
+    mode=data.mode || mode;
+    fourth=data.offer || (step===4 && preview && params.get('legacy')!=='1' && cfg[GREENS]
+      ? {productId:GREENS,amount:3900} : null);
     history=data.history || history;
     monthly=data.monthly ?? monthly;
     addon=data.addon || addon;
@@ -71,11 +77,24 @@
       else receiptLine(addon);
     } else if (!paid.length) host.append(el('p','No upgrades added.'));
     for (const item of paid) {
+      if(item.product_id===GREENS){
+        host.append(el('p',(cfg[GREENS]?.receipt || 'All American Greens (1 extra tub)')+' · '+format(item.charged_cents)+
+          (item.sales_tax_cents?' (incl. '+format(item.sales_tax_cents)+' tax)':'')));
+        if(!preview && id && mode) try {
+          const event='gat_greens_upgrade_paid'+(mode==='live'?'':'_test'), key=event+'-'+id;
+          if(!localStorage.getItem(key) && window.posthog?.capture){
+            window.posthog.capture(event,{$insert_id:key,order_id:id,product_id:GREENS,quantity:1,
+              charged_cents:item.charged_cents,value:item.charged_cents/100,currency:'USD'});
+            localStorage.setItem(key,'1');
+          }
+        } catch {}
+        continue;
+      }
       const offer=cfg[item.step];
       const details = item.charged_cents == null ? format(offer.packages[item.quantity]) :
         format(item.charged_cents)+' charged, including '+format(item.sales_tax_cents)+' sales tax';
       host.append(el('p',offer.title+' · '+item.quantity+' · '+details));
-      if (item.step === 4 && !preview) {
+      if (item.step === 4 && (!item.product_id || item.product_id===APP) && !preview) {
         const link=el('a','Access Abs By AI'); link.href='https://absbyai.com/';
         host.append(link,el('p','Log in with your order email. Use Forgot password to set your password on your first visit.'));
       }
@@ -124,7 +143,57 @@
     box.append(sound);
     return box;
   }
+  function renderGreens(){
+    const product=cfg[GREENS], image=el('img',null,'gu-tub');
+    image.src=product.image; image.alt=product.title;
+    const title=el('h1',product.title,'gu-tub-heading');title.tabIndex=-1;
+    const note=el('p',preview?'Store preview · No charges or shipments':'Your original order is confirmed','gu-note');
+    const price=el('div',null,'gu-price'), amount=el('strong',format(fourth.amount));
+    price.append(el('span',product.labels[1]),amount);
+    const submit=el('button','Calculating total…','gu-buy'), skip=el('button',product.decline,'gu-skip');
+    const message=el('p',null,'gu-error');message.setAttribute('role','alert');
+    const detail=el('p',product.detail,'gu-charge');
+    host.hidden=false;if(receipt)receipt.hidden=true;
+    host.replaceChildren(note,title,image,price,detail,submit,skip,message);
+    title.focus({preventScroll:true});
+    const payload={quantity:1,productId:GREENS,amount:fourth.amount};
+    let quote;
+    async function choose(action){
+      if(submit.disabled || !submit.isConnected)return;
+      submit.disabled=skip.disabled=true;message.textContent='';
+      try{
+        if(preview && action!=='quote'){
+          if(action==='accept-greens')history.push({step:4,state:'done',product_id:GREENS,quantity:1,charged_cents:3900,sales_tax_cents:0});
+          return apply({step:5});
+        }
+        const data=preview?{step:4,quote:{base:3900,tax:0,total:3900}}:await api(action,{...payload,total:quote?.total});
+        if(data.step!==4)return apply(data);
+        if(data.processing)throw new Error('Your payment is processing. Retry to check its status.');
+        if(!data.quote || data.quote.base!==3900 || data.quote.total!==data.quote.base+data.quote.tax)
+          throw new Error('Please refresh to check your total.');
+        if(action==='quote'){
+          quote=data.quote;
+          amount.textContent=format(quote.base)+(quote.tax?' + '+format(quote.tax)+' tax':'');
+          submit.textContent=product.accept.replace('{total}',format(quote.total));
+          return;
+        }
+        if(!data.clientSecret || data.quote.total!==quote.total)throw new Error('Please refresh to check your total.');
+        const result=await (await getStripe()).confirmCardPayment(data.clientSecret,{payment_method:data.method});
+        if(result.error)throw new Error(result.error.message);
+        const final=await api('status');
+        if(final.step===4) throw new Error('Your payment is processing. Retry to check its status.');
+        apply(final);
+      }catch(e){
+        message.textContent=e.message || 'Please try again.';
+        submit.textContent=quote?product.accept.replace('{total}',format(quote.total)):'Retry total';
+      }finally{submit.disabled=skip.disabled=false;}
+    }
+    submit.onclick=()=>choose(quote?'accept-greens':'quote');
+    skip.onclick=()=>choose('decline');
+    choose('quote');
+  }
   function paint() {
+    if(step===4 && fourth?.productId===GREENS)return renderGreens();
     if (step>4) return showReceipt();
     const offer=cfg[step], keys=Object.keys(offer.packages);
     host.hidden=false; if (receipt) receipt.hidden=true;
@@ -157,13 +226,14 @@
           history.push({step,quantity,state:action==='accept'?'done':'declined',keep_monthly:keep.checked});
           apply({step:step+1});return;
         }
-        let data=await api(action,{quantity,keepMonthly:keep.checked});
+        const payload={quantity,keepMonthly:keep.checked,...(step===4?{productId:APP,amount:offer.packages[selected]}:{})};
+        let data=await api(action,payload);
         if(data.clientSecret){
           await getStripe();
           if(data.quote && !window.confirm('Subtotal '+format(data.quote.base)+' · Sales tax '+format(data.quote.tax)+' · Pay '+format(data.quote.total)+'?')) return;
           const result=await stripe.confirmCardPayment(data.clientSecret,{payment_method:data.method});
           if(result.error) throw new Error(result.error.message);
-          data=await api(action,{quantity,keepMonthly:keep.checked});
+          data=await api(action,payload);
         }
         if(data.step===step) throw new Error('Your upgrade is processing. Retry to check its status.');
         apply(data);
@@ -176,12 +246,13 @@
     if(preview){
       monthly=params.get('plan')!=='once';
       document.querySelector('.ty-in')?.setAttribute('hidden','');
-      return apply(params.get('show')==='extra-unit'?extra.sample():{step:1});
+      return apply(params.get('show')==='extra-unit'?extra.sample():{step:params.get('show')==='4' || host.dataset.previewStep==='4'?4:1});
     }
     if(!id) return;
     if(!token) {
       const data=await fetch('https://absbyai.com/api/gat/order/'+encodeURIComponent(id),{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
       monthly=data?.option==='trial';
+      if(data?.history?.length)return apply({...data,step:5,monthly});
       return receiptLine(data?.addon);
     }
     try {apply(await api('status'));}
@@ -189,6 +260,7 @@
       if(receipt) receipt.hidden=false;
       const data=await fetch('https://absbyai.com/api/gat/order/'+encodeURIComponent(id),{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
       monthly=data?.option==='trial';
+      if(data?.history?.length)return apply({...data,step:5,monthly});
       receiptLine(data?.addon);
       host.hidden=false;host.replaceChildren(el('p',e.message));
     }

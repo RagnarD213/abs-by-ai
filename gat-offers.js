@@ -1,5 +1,6 @@
 // Fixed totals and physical units from the final filmed offers. Amounts are in cents.
 'use strict';
+const fourth = require('./gat-greens');
 const extra = require('./single-addon');
 const crypto = require('crypto');
 const offers = {
@@ -11,7 +12,7 @@ const offers = {
 const schema = extra.schema('gat') + ';' + `CREATE TABLE IF NOT EXISTS gat_offer_choices (
   order_id TEXT NOT NULL REFERENCES gat_orders(id), step INTEGER NOT NULL, quantity INTEGER NOT NULL,
   keep_monthly BOOLEAN NOT NULL, state TEXT NOT NULL, invoice_id TEXT UNIQUE, shop_order TEXT,
-  PRIMARY KEY(order_id,step))`;
+  PRIMARY KEY(order_id,step))` + ';' + fourth.schema;
 
 function itemsFor(step, quantity, test) {
   const offer = offers[step], amount = offer.packages[quantity];
@@ -35,16 +36,36 @@ function itemsFor(step, quantity, test) {
   return lines;
 }
 
-function createOffers({db, stripe, env, mode, key, ready, makeOrder, grant, eligible, testTax = false, GatError}) {
+function createOffers({db, shopify, stripe, env, mode, key, ready, makeOrder, grant, eligible, testTax = false, GatError}) {
   // No supplied order number, emailed account link, or Stripe publishable key authorizes a charge.
   const token = id => crypto.createHmac('sha256',key).update('gat-checkout-offers:' + id).digest('hex');
   const enabled = () => Boolean(key && (mode === 'test' || (mode === 'live' && env.GAT_UPSELLS_OPEN === '1')));
   const session = id => enabled() ? {offerToken:token(id)} : {};
   const addon = extra.createAddon({f:'gat',db,mode,env,stripe,makeOrder,testTax,OrderError:GatError});
-  const progress = async (c,order) => {
-    const {rows} = await c.query('SELECT step,state,quantity,keep_monthly FROM gat_offer_choices WHERE order_id=$1 ORDER BY step',[order.id]);
+  const greens=fourth.createGreens({db,env,mode,shopify,stripe,makeOrder,GatError});
+  const choices=async (c,id)=>(await c.query(`SELECT step,state,quantity,keep_monthly,product_id,base_cents,
+    sales_tax_cents,charged_cents FROM gat_offer_choices WHERE order_id=$1 ORDER BY step`,[id])).rows;
+  function history(rows) {
+    return rows.filter(r=>r.state==='done').map(r=>r.step===4 ? {...r,
+      product_id:r.product_id || fourth.APP, base_cents:r.base_cents ?? 6700,
+      charged_cents:r.charged_cents ?? 6700, sales_tax_cents:r.sales_tax_cents ?? 0} : r);
+  }
+  const receipt=async id=>history(await choices(db,id));
+  const progress = async (c,order,modern=false) => {
+    const rows=await choices(c,order.id);
     const step = [1,2,3,4].find(n=>!rows.some(r=>r.step===n && ['done','declined'].includes(r.state))) || 5;
-    return addon.describe(c,order,{step,monthly:order.option==='trial',history:rows.filter(r=>r.state==='done')});
+    const state={step,mode,monthly:order.option==='trial',history:history(rows)};
+    let row=rows.find(r=>r.step===4);
+    if(step===4 && !row){
+      const physical=modern && await greens.available(order);
+      row={product_id:physical?fourth.GREENS:fourth.APP,base_cents:physical?fourth.base:6700};
+      await c.query(`INSERT INTO gat_offer_choices(order_id,step,quantity,keep_monthly,state,product_id,base_cents,variant_id)
+        VALUES($1,4,1,false,'presented',$2,$3,$4)`,[order.id,row.product_id,row.base_cents,physical?fourth.variant:null]);
+    }
+    if(row?.product_id===fourth.GREENS && !modern)
+      throw new GatError(409,'Please refresh to load your current order.');
+    if(step===4) state.offer={productId:row.product_id || fourth.APP,amount:row.base_cents ?? 6700};
+    return addon.describe(c,order,state);
   };
   async function locked(id, fn) {
     await ready();
@@ -59,6 +80,9 @@ function createOffers({db, stripe, env, mode, key, ready, makeOrder, grant, elig
     } catch (e) { await c.query('ROLLBACK'); throw e; } finally { c.release(); }
   }
   async function settle(c,order,row,invoice) {
+    if (row.product_id===fourth.GREENS) return greens.settle(c,order,row,invoice);
+    if (row.step===4 && ((row.product_id && row.product_id!==fourth.APP) || (row.base_cents ?? 6700)!==6700 ||
+        (invoice.metadata?.product_id && invoice.metadata.product_id!==fourth.APP))) throw new Error('Membership invoice mismatch');
     const offer = offers[row.step], amount = offer.packages[row.quantity];
     if (invoice.status !== 'paid' || invoice.amount_paid !== amount || invoice.currency !== 'usd' ||
         invoice.customer !== order.stripe_customer_id || invoice.id !== row.invoice_id) throw new Error('Paid upgrade does not match order');
@@ -69,7 +93,7 @@ function createOffers({db, stripe, env, mode, key, ready, makeOrder, grant, elig
     }
     if (row.step===4 && mode==='live') await grant(order.email);
     const shop = await makeOrder(order,'upgrade',invoice,{title:offer.title,lines:itemsFor(row.step,row.quantity,mode!=='live')});
-    await c.query("UPDATE gat_offer_choices SET state='done',shop_order=$3 WHERE order_id=$1 AND step=$2",[order.id,row.step,shop.name]);
+    await c.query("UPDATE gat_offer_choices SET state='done',shop_order=$3,charged_cents=$4,sales_tax_cents=0 WHERE order_id=$1 AND step=$2",[order.id,row.step,shop.name,invoice.amount_paid]);
     return shop.name;
   }
   async function paid(invoice) {
@@ -91,15 +115,25 @@ function createOffers({db, stripe, env, mode, key, ready, makeOrder, grant, elig
     return locked(id,async(c,o)=>{
       if (o.status!=='paid') throw new GatError(409,'Your original payment is still being confirmed.');
       if (!o.paid_at || Date.now()-new Date(o.paid_at).getTime()>60*60*1000) throw new GatError(410,'Your upgrade session has ended.');
-      const state=await progress(c,o), step=state.step;
-      if (step === extra.ID) return addon.handle(c,o,state,body,progress);
-      if (step===5 || body.action==='status' || body.step!==step) return state;
+      const next=(client,order)=>progress(client,order,body.supportsGreens===true);
+      const state=await next(c,o), step=state.step;
+      if (step === extra.ID) return addon.handle(c,o,state,body,next);
+      if (step===5 || (body.action!=='status' && body.step!==step)) return state;
+      if (step!==4 && body.action==='status') return state;
+      const row=(await c.query('SELECT * FROM gat_offer_choices WHERE order_id=$1 AND step=$2',[id,step])).rows[0];
+      if(step===4){
+        if(state.offer.productId===fourth.GREENS) return greens.handle(c,o,row,body,state,next);
+        if(body.action==='status') return state;
+        // Only pre-migration app pages may omit both fields.
+        if ((body.supportsGreens || body.productId!=null || body.amount!=null) &&
+            (body.productId!==fourth.APP || body.amount!==6700)) throw new GatError(409,'Offer changed. Refresh your order.');
+      }
       if (!['accept','decline'].includes(body.action)) throw new GatError(400,'Choose an offer or continue.');
-      const s=stripe(), row=(await c.query('SELECT * FROM gat_offer_choices WHERE order_id=$1 AND step=$2',[id,step])).rows[0];
+      const s=stripe();
       let inv = row?.invoice_id ? await s.invoices.retrieve(row.invoice_id,{expand:['payment_intent']}) : null;
       if (inv?.status==='paid') {
         await settle(c,o,row,inv);
-        return progress(c,o);
+        return next(c,o);
       }
       if (body.action === 'decline') {
         if (inv && inv.status !== 'void') {
@@ -110,7 +144,7 @@ function createOffers({db, stripe, env, mode, key, ready, makeOrder, grant, elig
         await c.query(`INSERT INTO gat_offer_choices(order_id,step,quantity,keep_monthly,state) VALUES($1,$2,0,false,'declined')
           ON CONFLICT (order_id,step) DO UPDATE SET state='declined'`,[id,step]);
         if (step === 1) await addon.begin(c,o,body);
-        return progress(c,o);
+        return next(c,o);
       }
       const quantity=body.quantity, amount=offers[step].packages[quantity];
       if (!Number.isInteger(quantity) || !amount) throw new GatError(400,'Select a valid package.');
@@ -121,7 +155,8 @@ function createOffers({db, stripe, env, mode, key, ready, makeOrder, grant, elig
       if (original.status!=='succeeded' || original.customer!==o.stripe_customer_id || !original.payment_method) throw new GatError(409,'Your payment method is unavailable.');
       if (!inv) {
         const idem='gat-upgrade-'+id+'-'+step;
-        const md={funnel:'gat-upgrade',gat_order:id,gat_step:String(step)};
+        const md={funnel:'gat-upgrade',gat_order:id,gat_step:String(step),
+          ...(step===4?{product_id:fourth.APP,base_cents:String(amount)}:{})};
         inv=await s.invoices.create({customer:o.stripe_customer_id,collection_method:'charge_automatically',auto_advance:false,
           pending_invoice_items_behavior:'exclude',default_payment_method:original.payment_method,statement_descriptor:'SIXPACKABS.COM',metadata:md},
           {idempotencyKey:idem+'-draft'});
@@ -129,11 +164,12 @@ function createOffers({db, stripe, env, mode, key, ready, makeOrder, grant, elig
           {idempotencyKey:idem+'-item'});
         inv=await s.invoices.finalizeInvoice(inv.id,{auto_advance:false,expand:['payment_intent']},{idempotencyKey:idem+'-final'});
         if (inv.amount_due!==amount || !inv.payment_intent?.client_secret) throw new Error('Unexpected upgrade invoice');
-        await c.query("INSERT INTO gat_offer_choices(order_id,step,quantity,keep_monthly,state,invoice_id) VALUES($1,$2,$3,$4,'open',$5)",[id,step,quantity,keep,inv.id]);
+        if(step===4) await c.query("UPDATE gat_offer_choices SET state='open',invoice_id=$2 WHERE order_id=$1 AND step=4",[id,inv.id]);
+        else await c.query("INSERT INTO gat_offer_choices(order_id,step,quantity,keep_monthly,state,invoice_id) VALUES($1,$2,$3,$4,'open',$5)",[id,step,quantity,keep,inv.id]);
       }
       return {...state,clientSecret:inv.payment_intent.client_secret,method:original.payment_method};
     });
   }
-  return {session,action,paid,addon,enabled};
+  return {session,action,paid,addon,enabled,receipt};
 }
 module.exports={createOffers,offers,itemsFor,schema};
