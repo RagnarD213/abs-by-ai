@@ -73,7 +73,7 @@ def install(blob):
         rows=[x for x in db['rows'] if x['scope']=='business']
         public={k:meta[k] for k in ('built','version')}
         public['gap_count']=len(db['gaps'])
-        public['rows']=[{k:x[k] for k in ('id','name','kind','origin','precision','start','end','frames','shoot','format','state','reason','notes','path','uses','tags','ref','shape','availability','provider','range','file') if k in x} for x in rows]
+        public['rows']=[{k:x[k] for k in ('id','name','kind','origin','precision','start','end','frames','shoot','format','state','reason','notes','path','uses','tags','ref','shape','availability','provider','range','file','speech_check','copies') if k in x} for x in rows]
         atomic(HOME/'data.js',b'const catalog='+encode(public).replace(b'<',b'\\u003c')+b';')
         atomic(HOME/'index.html',(BASE/'search.html').read_bytes())
         atomic(HOME/'version.json',meta)
@@ -92,11 +92,11 @@ def coverage(db):
             b[2+['ready','pending','excluded'].index(r['state'])]+=1
             b[5]+=r.get('duplicates',0)
             b[6]+=r.get('availability')=='missing'
-            b[7]+=r.get('availability') not in ('verified','receipt + size')
-        if r['state']!='ready' or r.get('availability') not in ('verified','receipt + size'):
+            b[7]+=r.get('availability') not in ('verified','receipt + size','fingerprint matched')
+        if r['state']!='ready' or r.get('availability') not in ('verified','receipt + size','fingerprint matched'):
             detail.append([r['id'],r.get('file'),r['state'],r.get('availability'),r.get('reason'),r.get('path')])
     lines=['# Private library coverage','',db['built']+' · '+db['version'],'',
-        'Counts are searchable records, including separate takes, actions and reports. Ready means catalog candidate only. Pending items require verification. Missing and unverified overlap those columns. A prior receipt is not a fresh checksum.','',
+        'Counts are searchable records, including separate takes, actions and reports. Ready means catalog candidate only. Pending items require verification. Missing and unverified overlap those columns. File verification uses original roll fingerprints or full checksums as indicated on each record. A prior receipt alone is not a fresh checksum.','',
         '| Source | Discovered | Indexed | Ready | Pending | Excluded | Duplicate | Missing | Unverified |','|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for k,v in sorted(buckets.items()): lines.append('| '+k.replace('|','/')+' | '+' | '.join(map(str,v))+' |')
     lines+=['','## Pending sources and errors']+['- '+str(x) for x in db['gaps']]
@@ -106,9 +106,15 @@ def coverage(db):
         lines+=['### '+key,'','%d rolls, %d with text, %d with word timings.'%(len(a),sum(bool(x[1]) for x in a),sum(bool(x[2]) for x in a)),
             'No transcript: '+(', '.join(x[0] for x in a if not x[1]) or 'none'),
             'Text without words: '+(', '.join(x[0] for x in a if x[1] and not x[2]) or 'none'),'']
-    lines+=['## Other gaps','Report rolls without a matching sidecar: '+(', '.join(db.get('reports_without_sidecars',[])) or 'none'),
+    lines+=['## Other gaps','Report rolls without a detailed record: '+(', '.join(db.get('reports_without_sidecars',[])) or 'none'),
             'Present but different size: '+(', '.join(db.get('size_mismatches',[])) or 'none')]+db.get('issues',[])
     lines+=['## Offload checks']+['- '+str(x) for x in db.get('offloads',[])]
+    checked=[r for r in db['rows'] if r.get('speech_check') and r.get('precision')=='roll']
+    if checked:
+        lines+=['','## Historical audio checks','']
+        for status in sorted(set(r['speech_check'] for r in checked)):
+            files=[r['file'] for r in checked if r['speech_check']==status]
+            lines.append('- '+status+' ('+str(len(files))+')'+(' · '+', '.join(sorted(files)) if status!='timed speech candidate' else ''))
     atomic(HOME/'coverage.md',('\n'.join(lines)+'\n').encode())
     atomic(HOME/'gaps.json',detail)
 
@@ -145,7 +151,7 @@ def search(db,query,scope='business',kind='',mode='',history=False,limit=15,audi
         if x.get('intended_use') in ('deliberate mistake','beginner variation','setup/detail') and not history and not ts.intersection({'mistake','beginner','setup'}) and q!=x['id'].lower():continue
         if scope!=x['scope'] or (kind and kind!=x['kind']): continue
         if x['state']=='excluded' and not history: continue
-        if mode=='action' and x['precision'] not in ('shot','clip','cut'): continue
+        if mode=='action' and x['precision'] not in ('shot','clip','cut','observation'): continue
         if mode=='speech' and x['precision'] not in ('take','speech'): continue
         if 'portrait' in ts and x.get('shape')!='portrait':continue
         if 'landscape' in ts and x.get('shape')!='landscape':continue
@@ -166,7 +172,7 @@ def search(db,query,scope='business',kind='',mode='',history=False,limit=15,audi
         if x['precision']=='take' and mode!='speech' and not exact:score-=35
         add(x,score,'phrase' if q in norm(raw) else 'terms')
     if exact and mode!='action' and not kind:
-        blocked_rolls={r.get('roll',r['id']) for r in db['rows'] if r['state']=='excluded' and r['origin']=='sidecars'}
+        blocked_rolls={r.get('roll',r['id']) for r in db['rows'] if r['state']=='excluded' and r['origin'] in ('sidecars','historical rolls')}
         for roll,track in db['words'].items():
             if roll in blocked_rolls and not history:continue
             if track['scope']!=scope or ((track.get('blocked') or track['base'].get('state')=='excluded') and not history): continue

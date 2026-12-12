@@ -138,7 +138,7 @@ def validate(plan,edl,db,video_hash=None):
         allowed={'photo':{'photo'},'music':{'music'},'sound':{'sound'},'screen':{'screen','screenshot'},'template':{'template'},'graphic':{'template','graphic','logo','animation'},'animation':{'ai','animation','template'},'image':{'image','screenshot','graphic','photo','logo'},'footage':{'raw','real','ai','screen','stock','demo'},'demo':{'real','raw','ai','demo'},'source':{'raw','screen','real'}}
         require(x['kind'] in allowed[n['type']],'asset category mismatch: '+k)
         require(x['scope']==r['scope'] and x['state']!='excluded','excluded or wrong collection: '+k)
-        require(x['kind'] not in ('report','export') and x.get('path') and u['path'] in [x['path'],*x.get('copies',[])],'wrong source path: '+k)
+        require(x['precision']!='observation' and x['kind'] not in ('report','export') and x.get('path') and u['path'] in [x['path'],*x.get('copies',[])],'wrong source path: '+k)
         require(available([dict(x,path=u['path'],copies=[])])[0].get('accessible'),'unavailable source: '+k)
         require(len(u.get('inspection','').strip())>=12,'range-specific inspection required')
         if x['kind'] not in ('photo','graphic','screenshot','image','logo','template'):

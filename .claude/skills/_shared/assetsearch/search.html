@@ -26,7 +26,7 @@ for(const [x,t] of list){
  if(el('state').value?x.state!==el('state').value:x.state==='excluded')continue
  if(['kind','shape'].some(k=>el(k).value&&x[k]!==el(k).value))continue
  let f=el('field').value
- if(f==='action'&&!['shot','clip','cut'].includes(x.precision)||f==='take'&&x.precision!=='take')continue
+ if(f==='action'&&!['shot','clip','cut','observation'].includes(x.precision)||f==='take'&&x.precision!=='take')continue
  const exact=q&&[x.id,x.provider].some(v=>norm(v)===q)
  if(!exact&&(!ts.every(v=>t.has(v))||/["“”]/.test(s)&&!norm(x.name).includes(q)))continue
  hits.push([x,exact?1000:(norm(x.name).includes(q)?50:0)+(x.state==='ready'?30:0)+(x.kind==='real'?20:x.kind==='ai'?10:0)])
@@ -37,7 +37,7 @@ for(const [x] of hits.slice(0,n)){
  put(a,'small',[x.id,x.provider,x.kind,x.precision,x.shape,x.shoot,x.format,x.state,x.availability].filter(Boolean).join(' · '))
  put(a,'h2',x.name); if(x.reason)put(a,'div',x.reason)
  const t=put(a,'textarea','');t.readOnly=true;t.rows=2;t.value=[x.ref,x.path].filter(Boolean).join('\n');t.onclick=()=>t.select()
- const d=put(a,'details','');put(d,'summary','Evidence and past uses');put(d,'div',[x.tags,x.notes,JSON.stringify(x.uses||[])].filter(Boolean).join(' · '))
+ const d=put(a,'details','');put(d,'summary','Evidence and past uses');put(d,'div',[x.tags,x.notes,x.speech_check,...(x.copies||[]),JSON.stringify(x.uses||[])].filter(Boolean).join(' · '))
 }
 el('more').hidden=hits.length<=n
 }

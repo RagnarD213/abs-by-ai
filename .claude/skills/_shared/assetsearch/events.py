@@ -76,7 +76,7 @@ def private_records():
     return [x for p in sorted((HOME/'intake').glob('*.json')) for x in read(p)['rows']]
 
 def inputs():
-    files=[HOME/'peer-files.json',HOME/'copies.json',HOME/'reports.json',HOME/'checks.json',HOME/'filing.json',CAT/'catalog.json',CAT/'broll-cut-list.json',Path(CFG['register'])]
+    files=[HOME/'history-results.json',HOME/'peer-files.json',HOME/'copies.json',HOME/'reports.json',HOME/'checks.json',HOME/'filing.json',CAT/'catalog.json',CAT/'broll-cut-list.json',Path(CFG['register'])]
     files+=list(INDEX.glob('*/*.roll.json'))+list(INDEX.glob('*/*.roll/words.json'))
     files+=list(INDEX.glob('shoot-*/*.transcript.json'))+list(INDEX.glob('shoot-*/queue-jobs/*.json'))
     files+=list((HOME/'intake').glob('*.json'))+list((HOME/'changes').glob('*.json'))
@@ -233,19 +233,20 @@ def build(files,inv,changes):
             seen_keys[token]=x
             unique.append(x)
     db['rows']=unique
+    supplement(db,read(HOME/'history-results.json',{}))
     update(db,changes)
     # Recompute after overlays, including late word timings and peer-only transfers.
     db['rolls']=defaultdict(list)
     text={x.get('roll') for x in db['rows'] if x['precision']=='take'}
     for x in db['rows']:
-        if x['origin']!='sidecars' or x['precision']!='roll':continue
+        if x['origin'] not in ('sidecars','historical rolls') or x['precision']!='roll':continue
         rid=x['id']
         seen.add(rid)
         db['rolls'][x['shoot']].append([x['file'],rid in text or rid in db['words'],rid in db['words']])
     db['reports_without_sidecars']=sorted({x['file'] for x in db['rows'] if x['origin']=='reports'}-
-                                      {x['file'] for x in db['rows'] if x['origin']=='sidecars'})
+                                      {x['file'] for x in db['rows'] if x['origin'] in ('sidecars','historical rolls')})
     db['size_mismatches']=[x['id'] for x in db['rows'] if x.get('availability')=='changed size']
-    db['issues']=list(CFG.get('issues',[]))
+    db['issues']=list(CFG.get('issues',[]))+db.get('history_notes',[])
     for shootname in sorted({x['shoot'] for x in cards.values()}):
         expected={k:x['file'] for k,x in cards.items() if x['shoot']==shootname}
         absent=set(expected)-{x['id'] for x in db['rows']}
@@ -262,7 +263,13 @@ def publish(full=False):
         states=keymap(files)
         old=read(HOME/'inputs.json',{})
         inv=read(HOME/'inventory.json',{})
+        history_stat=old.get('history_stat')
         if full:
+            proofs=read(HOME/'history-results.json',{})
+            # In-place changes need not change a folder's timestamp. Check only the
+            # paths that supplied supplemental evidence, during a bounded full check.
+            history_stat=digest([(r['path'],info(Path(r['path']))) for k in ('checks','aliases','rolls','repeats')
+                                 for r in proofs.get(k,[]) if r.get('path')])
             roots=list(CFG['folders'])
             known={x[0] for x in roots}
             for root in CFG['shoot_roots']:
@@ -272,7 +279,7 @@ def publish(full=False):
                         if str(f) not in known and re.search(r'(?i)\d[:/-]\d+.*shoot|shoot.*\d[:/-]\d+',f.name) and f.is_dir():
                             roots.append([str(f),'raw',1])
             inv=inventory(roots,inv)
-        marker=digest([info(BASE/'sources.py'),info(BASE/'events.py'),info(CONFIG),states,[(k,v['stat']) for k,v in inv.items()]])
+        marker=digest([info(BASE/'sources.py'),info(BASE/'events.py'),info(CONFIG),states,history_stat,[(k,v['stat']) for k,v in inv.items()]])
         if marker!=old.get('marker') or not (HOME/'current.gz').exists() or full and CFG.get('force'):
             changes=sorted([read(p) for p in files if p.parent==HOME/'changes'],key=lambda x:x['at'])
             db=build(files,inv,changes)
@@ -282,7 +289,7 @@ def publish(full=False):
             install(blob)
             atomic(HOME/'source.json',db['master'])
             atomic(HOME/'inventory.json',inv)
-            atomic(HOME/'inputs.json',dict(marker=marker))
+            atomic(HOME/'inputs.json',dict(marker=marker,history_stat=history_stat))
         else:
             meta=read(HOME/'version.json')
             blob=(HOME/'current.gz').read_bytes()

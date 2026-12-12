@@ -64,7 +64,7 @@ def catalog(d,checks,filing):
                 r['range']=[max(0,span['preferred_in']),min(span['preferred_out'],c['duration'])]
         if r['state']=='ready':
             if not path.is_file() or path.stat().st_size!=c.get('size_bytes'):
-                r.update(availability='changed size' if path.is_file() else 'missing',state='excluded',reason='file changed, needs verification' if path.is_file() else 'missing file')
+                r.update(precheck_state=r['state'],availability='changed size' if path.is_file() else 'missing',state='excluded',reason='file changed, needs verification' if path.is_file() else 'missing file')
             else:r['availability']='present'
         if kind=='export':r.update(state='excluded',reason='finished reference only')
         if provider.startswith('SBV-'):
@@ -163,6 +163,120 @@ def reports(records,cuts):
             start=x['in'],end=x['out'],tags=join(x.get('angle'),x.get('tags')),notes=join(x.get('why'),x.get('notes')),
             state='excluded' if veto(x) else 'pending',reason='cut list only')
 
+def supplement(db,history):
+    """Fold in offline verification without rewriting an original, approval or newer transcript."""
+    if not history:return
+    rows=db['rows']
+    byid={r['id']:r for r in rows}
+    groups=defaultdict(list)
+    for r in rows:
+        if r.get('roll'):groups[r['roll']].append(r)
+    def unchanged(v):
+        try:
+            st=Path(v['path']).stat()
+            return st.st_mtime_ns==v['modified'] and st.st_size==v['size']
+        except OSError:return False
+    for v in history.get('checks',[]):
+        x=byid.get(v['id'])
+        if not x or x['origin']!='catalog' or x.get('key')!=v.get('expected') or v.get('path')!=x.get('path'):continue
+        if not unchanged(v):continue
+        x['file_check']=fields(v,'sha256 key at receipt_match match')
+        replacement=v.get('replacement',{})
+        if (x.get('precheck_state')=='ready' and x.get('availability')=='changed size'
+                and replacement.get('sha256')==v.get('sha256') and v.get('sha256')
+                and replacement.get('bytes')==v.get('size') and replacement.get('correctName')
+                and replacement.get('drive_id')==x.get('drive_id') and x.get('drive_id')
+                and replacement.get('modified','')[:10] in x.get('notes','') and 'regraded' in x.get('notes','')
+                and replacement.get('observed') and replacement.get('matches_format')):
+            x.update(earlier_identity=x['key'],earlier_size=x['size'],key=v['key'],size=v['size'],
+                     availability='verified',state='ready',reason='',replacement=replacement)
+            if replacement.get('context_only'):
+                x.update(state='pending',intended_use='context only',reason=replacement['context_only'])
+            if replacement.get('corrected_action'):
+                x.update(history=x['name'],name=replacement['corrected_action'])
+        elif not v['match'] or v.get('receipt_match') is False:
+            x.update(state='excluded',reason='file differs from saved identity')
+        elif not x.get('receipt'):
+            x['availability']='verified'
+    for v in history.get('verified_files',[]):
+        x=byid.get(v['id'])
+        if not x or x['origin']!=v['origin'] or x['scope']!=v['scope']:continue
+        expected=x.get('key') if x['origin']=='sidecars' else x.get('sha256')
+        if not expected or v['expected']!=expected:continue
+        if v['status']!='matched':
+            # Do not resurface missing cuts on the strength of a filename.
+            if any(Path(p).is_file() for p in [x['path'],*x.get('copies',[])] if p) and v['status']=='unavailable':continue
+            for t in [x,*groups[x['id']]]:
+                t.update(state='excluded',availability='missing' if v['status']=='unavailable' else 'unverified',reason='historical check: '+v['status'])
+            continue
+        if v.get('actual')!=expected or not unchanged(v):continue
+        for t in [x,*groups[x['id']]]:
+            t['file_check']=fields(v,'at status expected')
+            if v['path']!=t['path'] and v['path'] not in t.setdefault('copies',[]):t['copies'].append(v['path'])
+            if t['availability']!='verified':
+                t['availability']='fingerprint matched' if x['origin']=='sidecars' else 'verified'
+    removed=set()
+    for v in history.get('aliases',[]):
+        x,a=byid.get(v['id']),byid.get(v['alias'])
+        if not x or not a or a['origin']!='intake' or a['scope']!=x['scope'] or a['path']!=v['path']:continue
+        if x.get('key')!=v['key'] or not unchanged(dict(v,size=x['size'])):continue
+        for t in [x,*groups[x['id']]]:
+            if v['path'] not in t.setdefault('copies',[]):t['copies'].append(v['path'])
+        x.setdefault('aliases',[]).append(a['id'])
+        x['duplicates']=x.get('duplicates',0)+1
+        removed.add(a['id'])
+    for v in history.get('rolls',[]):
+        rid=v['id']
+        x=byid.get(rid)
+        if not x or x['scope']!=v['scope'] or x.get('file')!=v['file'] or x.get('size')!=v['size']:continue
+        if not unchanged(v):continue
+        if x['origin']=='intake' and x['kind']=='raw' and x.get('path')==v['path']:
+            if x.get('reason')!='inventory only, review status unknown':continue
+            x.update(precision='roll',origin='historical rolls',key=v['key'],duration=v['duration'],shape=v['shape'],
+                     format=v['format'],state='pending',reason='inspect original and exact range')
+        if x.get('key')!=v['key'] or x['precision']!='roll':continue
+        for t in [x,*groups[rid]]:
+            if v['path']!=t['path'] and v['path'] not in t.setdefault('copies',[]):t['copies'].append(v['path'])
+            if t['availability']!='verified':t['availability']='fingerprint matched'
+        x['speech_check']=v['result']
+        if v.get('transcription'):x['transcription']=v['transcription']
+        if v.get('edited') and x['origin']=='historical rolls':x['kind']='export'
+        if v.get('hold'):
+            for t in [x,*groups[rid]]:t.update(state='excluded',reason=v['hold'])
+        if v.get('observation') and not any(t['precision']=='shot' for t in groups[rid]):
+            x.update(observation=v['observation'],tags=join(x.get('tags'),v['observation']),notes=join(x.get('notes'),v['evidence']))
+            if x['name'] in (x['file'],Path(x['file']).stem):x['name']=v['observation']
+            # A spot check is a lead. It cannot establish a clean action interval.
+            rows.append(dict(x,id=sid('V',rid,v['evidence']),roll=rid,precision='observation',name=v['observation'],
+                             reason=x['reason'] if x['state']=='excluded' else 'sampled frames only, verify motion and range'))
+        if rid in db['words'] or not v.get('segments'):continue
+        text,times=[],[]
+        for n,s in enumerate(v['segments']):
+            if not 0<=s['start']<s['end']<=v['duration']+.01:continue
+            w=s['words']
+            if not w:continue
+            for item in w:
+                for token in words(item['word']):
+                    text.append(token);times.append([item['start'],item['end']])
+            a=dict(x,id=sid('T',rid,'local',s['start'],s['end'],n),roll=rid,precision='take',name=s['text'],
+                   start=s['start'],end=s['end'],tags='local timed speech',notes='Local transcription, speaker unconfirmed. Check original audio.',
+                   reason=x['reason'] if x['state']=='excluded' else 'machine transcript, verify speech and timing')
+            rows.append(a)
+        if times:db['words'][rid]=dict(text=' '.join(text),times=times,scope=x['scope'],base=dict(x),blocked=x['state']=='excluded')
+    for v in history.get('repeats',[]):
+        x,a=byid.get(v['id']),byid.get(v['alias'])
+        if not x or not a or a['origin']!='intake' or x['scope']!=a['scope']:continue
+        if x['origin']=='catalog' and x.get('availability')!='verified':continue
+        if x.get('key')!=v['key'] or a['path']!=v['path'] or not unchanged(v):continue
+        for t in rows:
+            if t['id']==x['id'] or t.get('roll')==x['id']:
+                if v['path'] not in t.setdefault('copies',[]):t['copies'].append(v['path'])
+        x.setdefault('aliases',[]).append(a['id'])
+        x['duplicates']=x.get('duplicates',0)+1
+        removed.add(a['id'])
+    db['rows']=[x for x in rows if x['id'] not in removed]
+    db['history_notes']=history.get('notes',[])
+
 def reconcile(rows):
     blocked=defaultdict(list)
     keys=set()
@@ -173,7 +287,7 @@ def reconcile(rows):
             if x.get('start') is not None:blocked[x.get('shoot'),s.get('file',x.get('file'))].append(x)
     for x in rows:
         if x.get('key') in keys and x['state']!='excluded':x.update(state='excluded',reason='same content as excluded clip')
-        if x['origin'] in ('sidecars','cuts','reports','offload','intake','job maps'):
+        if x['origin'] in ('sidecars','historical rolls','cuts','reports','offload','intake','job maps'):
             for bad in blocked[x.get('shoot'),x.get('file')]:
                 if bad['id']==x['id']:continue
                 if x.get('start') is None or x.get('end') is None or bad.get('end') is None or (x['start']<bad['end'] and bad['start']<x['end']):

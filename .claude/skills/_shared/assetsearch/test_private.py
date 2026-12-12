@@ -194,6 +194,62 @@ print(x[0]['id'])"""
         subprocess.check_call([sys.executable,'-B','-c','import events as e; e.sync(False,True,[],[])'],cwd=self.live)
         self.assertFalse(json.loads(self.call('library',key,'--history'))['results'])
 
+    def test_revision_proof(self):
+        p=self.h/'clip.txt'
+        c=self.cat['clips'][0]
+        c.update(content_key='old',size_bytes=9,drive_id='original',notes='regraded 2026-01-02')
+        self.put(self.root/'Media/clip-library/catalog.json',self.cat)
+        proof=dict(id='B0001',expected='old',match=False,key='new',size=7,path=str(p),modified=p.stat().st_mtime_ns,sha256='a'*64)
+        v=dict(sha256='b'*64,bytes=7,correctName=True,drive_id='original',modified='2026-01-02',observed=True,matches_format=True)
+        proof['replacement']=v
+        def result():
+            self.put(self.base/'history-results.json',dict(checks=[proof]))
+            self.call('events','sync')
+            return self.results('B0001')
+        self.assertFalse(result())
+        v['sha256']='a'*64
+        self.assertEqual(result()[0]['earlier_identity'],'old')
+        v['context_only']='not a complete demonstration'
+        self.assertEqual(result()[0]['state'],'pending')
+        c['status']='rejected'
+        self.put(self.root/'Media/clip-library/catalog.json',self.cat)
+        self.assertFalse(result())
+
+    def test_historical_checks(self):
+        self.cat['clips'][0]['content_key']='saved'
+        self.put(self.root/'Media/clip-library/catalog.json',self.cat)
+        self.call('events','sync')
+        p=self.h/'clip.txt'
+        c=dict(id='B0001',expected='saved',path=str(p),size=p.stat().st_size,modified=p.stat().st_mtime_ns,match=False)
+        self.put(self.base/'history-results.json',dict(checks=[c]))
+        self.call('events','sync')
+        self.assertFalse(self.results('B0001'))
+        # A superseding record with a new identity cannot inherit the old check.
+        self.cat['clips'][0]['content_key']='new'
+        self.put(self.root/'Media/clip-library/catalog.json',self.cat)
+        self.call('events','sync')
+        self.assertTrue(self.results('B0001'))
+        folder=self.h/'shoot'
+        f=folder/'other.mp4'
+        self.put(f,dict(data='test'))
+        config=json.loads((self.base/'config.json').read_text())
+        config['folders']=[[str(folder),'raw',0]]
+        self.put(self.base/'config.json',config)
+        self.call('events','full')
+        detail=json.loads(self.call('library','other','--history'))['results'][0]
+        r=dict(id=detail['id'],file=f.name,path=str(f),scope='business',size=f.stat().st_size,
+            modified=f.stat().st_mtime_ns,key='test',shape='portrait',format='test',duration=5,
+            result='timed speech candidate',observation='blue skyline',evidence='sample at 1s',
+            segments=[dict(text='known phrase',start=1,end=3,words=[dict(word='known',start=1,end=2),dict(word='phrase',start=2,end=3)])])
+        self.put(self.base/'history-results.json',dict(rolls=[r]))
+        self.call('events','sync')
+        self.assertEqual(self.results('"known phrase"')[0]['start'],1)
+        self.assertEqual(json.loads(self.call('library','skyline','--mode','action'))['results'][0]['precision'],'observation')
+        self.assertFalse(json.loads(self.call('library','phrase','--mode','action'))['results'])
+        self.put(f,dict(data='different file'))
+        self.call('events','full')
+        self.assertFalse(self.results('"known phrase"'))
+
     def test_concurrent_events(self):
         processes=[]
         for i,kind in enumerate('photo graphic music sound animation screen image template ai stock export demo'.split()):
