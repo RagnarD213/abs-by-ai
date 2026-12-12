@@ -338,7 +338,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | READY | M |
 | [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | READY | M |
 | [RA-42](RA-42-all-american-greens-l07-why-90-of-americans-must-detox.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | READY | M |
-| [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | [R1 opening review](http://127.0.0.1:18943/) · Voice E, colour, framing and graphics awaiting Dan. Full ad pending. | S |
+| [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | R2 opening queued on M2 · Brighter B chosen. Full ad pending. | S |
 | [RA-44](RA-44-all-american-greens-s02-are-vegans-healthier.md) | All American Greens S02: Are Vegans Healthier? | C1994 | DRAFT: asset choices waiting for Dan | S |
 | [RA-45](RA-45-all-american-greens-s03-can-this-green-powder-fight-hunger.md) | All American Greens S03: Can This Green Powder Fight Hunger? | C1994 | R1 reviewed. Brighter B and voice E locked. [Round 2](../handoff-20261212-RA-45-round2-aag-s03.md) · Dan starts the counter and powder comparison on M2. | S |
 | [RA-46](RA-46-all-american-greens-s04-take-the-detox-quiz.md) | All American Greens S04: Take The Detox Quiz | C1994 | READY | S |
@@ -350,7 +350,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [RA-52](RA-52-all-american-greens-s10-the-bitter-leaf-you-throw-away-that.md) | All American Greens S10: The Bitter Leaf You Throw Away That Beats Bloating | C1995 | READY | S |
 | [RA-53](RA-53-all-american-greens-s11-need-all-that-coffee-just-to-make-it.md) | All American Greens S11: Need All That Coffee Just To Make It Through The Afternoon? | C1995 | READY | S |
 | [RA-54](RA-54-all-american-greens-s12-top-3-signs-you-need-to-detox.md) | All American Greens S12: Top 3 Signs You Need To Detox | C1995 | READY | S |
-| [RA-55](RA-55-all-american-greens-l08-does-your-soup-contain-toxins.md) | All American Greens L08: Does Your Soup Contain Toxins? | C2000 | IN PROGRESS | M |
+| [RA-55](RA-55-all-american-greens-l08-does-your-soup-contain-toxins.md) | All American Greens L08: Does Your Soup Contain Toxins? | C2000 | DRAFT: asset choices waiting for Dan | M |
 | [RA-56](RA-56-all-american-greens-l09-is-your-pan-poisoning-you.md) | All American Greens L09: Is Your Pan Poisoning You? | C2000 | READY | M |
 | [RA-57](RA-57-all-american-greens-l10-how-to-age-like-a-classic-corvette.md) | All American Greens L10: How To Age Like A Classic Corvette | C2000 | READY | M |
 | [RO-44](RO-44-you-dont-need-200-grams-of-protein-heres-the-real-number.md) | You Don't Need 200 Grams Of Protein. Here's The Real Number. | C2001 | READY | L |

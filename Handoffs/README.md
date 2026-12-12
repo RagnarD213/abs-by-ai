@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens L08: Does Your Soup Contain Toxins? Round 2](handoff-20261212-RA-55-round2-aag-l08.md), 2026-12-12. **OPEN.** Dan starts on M2 after the [opening review](http://127.0.0.1:18957/).
+
 
 - [AAG Upsell 4 AD R2](handoff-20261212-wv12-aag-upsell4-r2-codex.md), 2026-12-12. **OPEN. Dan starts in Codex (GPT-6.3 Astra, High) on M2.** WV-12 R1 reviewed; options page first: counter samples, 0:19 results clips, 0:39 and 0:53 options, taco/burger screen, VSL-style graphics, flag end screen.
 
