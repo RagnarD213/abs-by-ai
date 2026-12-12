@@ -228,7 +228,7 @@ Thirty dedicated Shorts and two long-form recordings. Working content sources: E
 | [DS-83](DS-83-how-to-use-the-leg-press-without-wrecking-your-knees.md) | How To Use The Leg Press Without Wrecking Your Knees | 10/23 C1886 | FINALIZED | S |
 | [DS-84](DS-84-how-to-do-hamstring-curls.md) | How To Do Hamstring Curls | 10/23 C1887 | UPLOADED | S |
 | [DS-85](DS-85-how-to-use-the-glute-bridge-machine.md) | How To Use The Glute Bridge Machine | 10/23 C1887 | DELIVERED: awaiting Dan | S |
-| [DS-86](DS-86-how-to-do-lat-pulldowns.md) | How To Do Lat Pulldowns | 10/23 C1887 | DRAFT: asset choices waiting for Dan | S |
+| [DS-86](DS-86-how-to-do-lat-pulldowns.md) | How To Do Lat Pulldowns | 10/23 C1887 | IN PROGRESS | S |
 | [DS-87](DS-87-how-to-do-seated-cable-rows.md) | How To Do Seated Cable Rows | 10/23 C1887 | READY | S |
 | [DS-88](DS-88-how-to-use-the-chest-press-machine.md) | How To Use The Chest Press Machine | 10/23 C1887, C1888 | READY | S |
 | [DS-89](DS-89-how-to-use-the-shoulder-press-machine.md) | How To Use The Shoulder Press Machine | 10/23 C1888 | READY | S |
@@ -298,7 +298,7 @@ Dan approved the RO-39 R2 visual pass and Round 2 thumbnail X1 on December 2, 20
 | [RA-22](RA-22-great-again-t-l07-your-low-fat-diet-is-lowering-your-testost.md) | Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone | C1911 | FINALIZED | M |
 | [RA-23](RA-23-great-again-t-l17-fix-this-hormone-that-helps-you-attract-wo.md) | Great Again T L17: Fix This Hormone (That Helps You Attract Women) | C1911 | FINALIZED · [Unlisted HD](https://youtu.be/FKqp3dn4ZnU) · Paid draft held · [Setup](../../Docs/RA23_GAT_L17_AD_SETUP_RECEIPT_20261210.md) | M |
 | [RA-24](RA-24-great-again-t-l20-men-over-40-fight-aging-and-lose-your-bell.md) | Great Again T L20: Men Over 40: Fight Aging And Lose Your Belly Fat | C1911 | FINALIZED · Dan approved December 4. [Master](https://drive.google.com/file/d/124KAA5wdkTRwQpzkt4SLpGxBU-NStFhN/view) · [Sol setup](../handoff-20261204-ra24-gat-l20-ad-setup.md) · [Unlisted](https://youtu.be/_pd1V3eEwc8) · Paid draft held | M |
-| [RA-25](RA-25-great-again-t-l22-the-scene-the-rewind-the-explanation.md) | Great Again T L22: The Scene, The Rewind, The Explanation | C1911 + C1912 | [R18 full ad awaiting Dan’s review](http://127.0.0.1:10557/) | M |
+| [RA-25](RA-25-great-again-t-l22-the-scene-the-rewind-the-explanation.md) | Great Again T L22: The Scene, The Rewind, The Explanation | C1911 + C1912 | [R19 full ad](http://127.0.0.1:10558/) · Transitions revised on M2, awaiting Dan’s review | M |
 | [RA-26](RA-26-great-again-t-l23-the-frog-study.md) | Great Again T L23: The Frog Study | C1912 | FINALIZED · [Unlisted HD](https://youtu.be/YbgfXjzXO1s) · Paid draft held · [Setup](../../Docs/RA26_GAT_L23_AD_SETUP_RECEIPT_20261205.md) | M |
 | [RA-27](RA-27-great-again-t-l30-3-roots-men-have-used-for-centuries.md) | Great Again T L30: 3 Roots Men Have Used For Centuries | C1913 | FINALIZED: Round 4 · [Codex ad setup](../handoff-20261211-ra27-gat-l30-ad-setup.md) | M |
 | [RA-28](RA-28-great-again-t-s01-stop-eating-egg-whites.md) | Great Again T S01: Stop Eating Egg Whites | C1906 | FINALIZED | S |
@@ -310,9 +310,9 @@ Dan approved the RO-39 R2 visual pass and Round 2 thumbnail X1 on December 2, 20
 | [RA-34](RA-34-great-again-t-s13-how-to-keep-your-gut-after-40.md) | Great Again T S13: How To Keep Your Gut After 40 | C1906 | FINALIZED | S |
 | [RA-35](RA-35-great-again-t-s21-the-frog-study-in-45-seconds.md) | Great Again T S21: The Frog Study In 45 Seconds | C1906 | FINALIZED | S |
 | [RO-39](RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md) | I Crashed My Tesla Because I Didn't Trust FSD | C1914 | UPLOADED | L |
-| [RO-40](RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. | C1914 + C1915 | R9 · full revision waiting for M2 · [R8 reference](http://127.0.0.1:10660/) | L |
+| [RO-40](RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. | C1914 + C1915 | R9 · [Background choices and checked repair reel](http://127.0.0.1:10749/) · waiting for Dan’s pick | L |
 | [RO-41](RO-41-i-ranked-15-healthy-foods-from-actually-healthy-to-basically.md) | I Ranked 15 "Healthy" Foods From Actually Healthy To Basically Candy | C1915 | BLOCKED | L |
-| [RO-42](RO-42-why-bulking-is-a-scam.md) | Why Bulking Is a Scam | C1915 | [R4 review](http://127.0.0.1:10914/) · R5 requeued on M6 Dec 11 | L |
+| [RO-42](RO-42-why-bulking-is-a-scam.md) | Why Bulking Is a Scam | C1915 | [R4 review](http://127.0.0.1:10914/) · R5 blocked by Flow Dec 11 | L |
 | [RO-43](RO-43-7-fitness-rules-that-are-completely-made-up.md) | 7 Fitness Rules That Are Completely Made Up | C1915 | READY | L |
 | [DS-106](DS-106-the-best-protein-snack-costs-2-and-comes-in-a-can.md) | The Best Protein Snack Costs $2 And Comes In A Can | C1908 + C1907 | FINALIZED | S |
 | [DS-107](DS-107-your-metabolism-is-not-the-reason-youre-fat.md) | Your Metabolism Is Not The Reason You're Fat | C1908 | FINALIZED | S |
@@ -327,10 +327,10 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | job | video | rolls | status | size |
 |---|---|---|---|---|
 | [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | DRAFT: asset choices waiting for Dan | L |
-| [WV-09](WV-09-all-american-greens-upsell-1-pre-paid-packs.md) | All American Greens Upsell 1: Pre-Paid Packs | C1990 | IN PROGRESS | M |
+| [WV-09](WV-09-all-american-greens-upsell-1-pre-paid-packs.md) | All American Greens Upsell 1: Pre-Paid Packs | C1990 | **NEEDS DAN** | M |
 | [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | DRAFT: asset choices waiting for Dan | M |
 | [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | IN PROGRESS | M |
-| [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | DRAFT: asset choices waiting for Dan | M |
+| [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | **NEEDS DAN** | M |
 | [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | DRAFT: asset choices waiting for Dan | M |
 | [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | IN PROGRESS | M |
 | [RA-38](RA-38-all-american-greens-l03-are-vegans-and-vegetarians-healthy.md) | All American Greens L03: Are Vegans And Vegetarians Healthy? | C1997 | READY | M |
@@ -350,7 +350,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [RA-52](RA-52-all-american-greens-s10-the-bitter-leaf-you-throw-away-that.md) | All American Greens S10: The Bitter Leaf You Throw Away That Beats Bloating | C1995 | READY | S |
 | [RA-53](RA-53-all-american-greens-s11-need-all-that-coffee-just-to-make-it.md) | All American Greens S11: Need All That Coffee Just To Make It Through The Afternoon? | C1995 | READY | S |
 | [RA-54](RA-54-all-american-greens-s12-top-3-signs-you-need-to-detox.md) | All American Greens S12: Top 3 Signs You Need To Detox | C1995 | READY | S |
-| [RA-55](RA-55-all-american-greens-l08-does-your-soup-contain-toxins.md) | All American Greens L08: Does Your Soup Contain Toxins? | C2000 | READY | M |
+| [RA-55](RA-55-all-american-greens-l08-does-your-soup-contain-toxins.md) | All American Greens L08: Does Your Soup Contain Toxins? | C2000 | IN PROGRESS | M |
 | [RA-56](RA-56-all-american-greens-l09-is-your-pan-poisoning-you.md) | All American Greens L09: Is Your Pan Poisoning You? | C2000 | READY | M |
 | [RA-57](RA-57-all-american-greens-l10-how-to-age-like-a-classic-corvette.md) | All American Greens L10: How To Age Like A Classic Corvette | C2000 | READY | M |
 | [RO-44](RO-44-you-dont-need-200-grams-of-protein-heres-the-real-number.md) | You Don't Need 200 Grams Of Protein. Here's The Real Number. | C2001 | READY | L |

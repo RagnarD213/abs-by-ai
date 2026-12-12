@@ -12,9 +12,13 @@ Anything not in the Open table is executed, superseded or dead — history only.
 ## OPEN — not yet executed
 
 
+- [AAG Upsell 4 AD R2](handoff-20261212-wv12-aag-upsell4-r2-codex.md), 2026-12-12. **OPEN. Dan starts in Codex (GPT-6.3 Astra, High) on M2.** WV-12 R1 reviewed; options page first: counter samples, 0:19 results clips, 0:39 and 0:53 options, taco/burger screen, VSL-style graphics, flag end screen.
+
+- Joint Vigor Upsell 1 AD R4, 2026-12-12. **OPEN. Dan starts now in Codex.** Private SRM client folder, joint-vigor-vsl/HANDOFF-20261212-OTO1-AD-R4-CODEX.md. CTA spacing and whole-film review.
+
 - [AAG S03 AD R2](handoff-20261212-RA-45-round2-aag-s03.md), 2026-12-12. **OPEN.** Dan starts after [R1 review](http://127.0.0.1:18945/). Continue RA-45 on M2.
 
-- [All American Greens VSL (WV-08) round 4](handoff-20261212-wv08-aag-vsl-round4-codex.md), 2026-12-12. **STARTED 2026-12-12 by Dan in Codex (gpt-6.3-astra, thread 01a26aaf) on M6.** Dan's full-draft notes: counter in, transition fixes, ingredient/drinking clips, graphics options, patriotic flag screens; Neon then Opus reviews.
+- [All American Greens VSL round 5](handoff-20261212-wv08-aag-vsl-round5-codex.md), 2026-12-12. **OPEN. Dan starts in Codex on M6, GPT-6.3 Astra Max.** Critical AD. Round 4 reviewed. Prioritize realistic wide and tight counter shots, Dan’s hand reveals and watermelon beside the tub. Includes Dan’s full notes and the timed options list.
 - [5. Both confirmation-page cross-sells](handoff-20261211-both-receipt-cross-sells.md), 2026-12-11. **OPEN. Dan starts after #4's code changes in Codex on M6.** Offer each product on the other receipt. Suppress repeats for buyers who already bought it.
 
 
@@ -54,7 +58,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [Great Again T S11 paid ad setup](handoff-20261209-ra33-gat-s11-ad-setup.md), 2026-12-09. **YOUTUBE READY.** [Unlisted R3](https://youtu.be/YinvfN_xFFE) with Dan-approved Y5 installed. English captions and owner-only backups verified. Paid placement awaits quiz fulfillment and campaign settings.
 
-- [All American Greens Upsell 1 (WV-09) round 3 on the M2](video-editing/WV-09-round-3-revisions.md), 2026-12-12. **OPEN: Dan starts it. Codex GPT-6.3 Astra, High, on the M2; Opus + Neon reviews.** Options page first (story clips S1-S18, counter variants, 365-Day guarantee, flag end screen), then the full R3 to Dan's picks. Dan's R2 notes: `/Volumes/Extreme/_edit_work/WV-09/r3/DAN_NOTES_R2.md`.
+- [All American Greens Upsell 1 (WV-09) round 3 on the M2](video-editing/WV-09-round-3-revisions.md), 2026-12-12. **STARTED 2026-12-12. Dan started the M2 edit. Codex GPT-6.3 Astra, High, on the M2; Opus + Neon reviews.** Options page first (story clips S1-S18, counter variants, 365-Day guarantee, flag end screen), then the full R3 to Dan's picks. Dan's R2 notes: `/Volumes/Extreme/_edit_work/WV-09/r3/DAN_NOTES_R2.md`.
 - [All American Greens Upsell 1: Pre-Paid Packs R1 on the M2 (WV-09)](handoff-20261209-wv09-aag-upsell-1-r1-m2.md), 2026-12-09. **DONE (R1, R2 delivered). Claude Opus 5.5 high, new session on SSH `m2`.** Routed to the M2 (chroma key, M6 slots full); sidecar and approved WV-04 R5 model located; nothing claimed or rendered. Same usage guard as WV-08.
 
 - [All American Greens VSL R1 on the M2 (WV-08)](handoff-20261209-wv08-aag-vsl-r1-m2.md), 2026-12-09. **OPEN: Dan starts it. Claude Opus 5.5 high, new session on SSH `m2`.** Prep done on the M6 (routing, sidecar, approved WV-03 R16 model located); nothing claimed or rendered. Usage guard: stop at 90% weekly, Joint Vigor OTO1 first.
