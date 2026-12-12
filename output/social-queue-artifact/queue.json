@@ -1,16 +1,7 @@
 {
-"generated": "2026-12-11T12:21:25+00:00",
+"generated": "2026-12-12T12:21:26+00:00",
 "cap": 200,
 "scheduled": [
-{
-"id": "7342642",
-"platform": "youtube",
-"when": "2026-12-11T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "You're not broke. You're spending your money on the wrong things. In part 2 of this series I show you exactly ",
-"batch": ""
-},
 {
 "id": "5867702",
 "platform": "facebook",
@@ -216,33 +207,6 @@
 "kind": "Video",
 "slides": 1,
 "text": "Getting abs makes your face look way better, and I'll prove it to you.",
-"batch": ""
-},
-{
-"id": "7723705",
-"platform": "youtube",
-"when": "2026-12-16T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Here's exactly what you should be buying for your health, whether you're dead broke, middle class, or making o",
-"batch": ""
-},
-{
-"id": "7723700",
-"platform": "facebook",
-"when": "2026-12-17T18:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Here's exactly what to buy for your health, whether you're dead broke, middle class or making over $10,000 a m",
-"batch": ""
-},
-{
-"id": "7723704",
-"platform": "instagram",
-"when": "2026-12-17T18:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Here's exactly what to buy for your health, whether you're dead broke, middle class or making over $10,000 a m",
 "batch": ""
 },
 {
@@ -987,9 +951,9 @@
 "waiting": [],
 "pipeline": [
 {
-"name": "RO-11 long-form",
-"state": "Round 1 with Dan",
-"note": "Waiting on Dan's review before any edit finishes."
+"name": "Release-only setups",
+"state": "See release ledger",
+"note": "51 setup records. Verify against live schedules."
 },
 {
 "name": "RO-13 long-form",
