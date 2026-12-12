@@ -6,6 +6,7 @@ Read `Docs/memory/hub-scripts.md`, `Docs/memory/hub-ads.md`. The December 6 Code
 
 For PromptSmart, upload and verify the imported cards without asking first. Stop and ask Dan to sign in only if the browser session is logged out. Never enter passwords. Read “Codex responsibility for contests and marketing writing” in the core before following any older assignment.
 
+- [Supplement upsells](design.md#supplement-upsells-dan-2026-12-12)
 - PromptSmart Pro uploads always authorized & teleprompter talent cues (Dan, 2026-12-06)
 - Marketing reviews and selected-copy handoffs (Dan, 2026-12-04)
 - Copy edit: minimal tracked diffs across all AIs (Dan, 2026-12-02)

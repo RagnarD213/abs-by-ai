@@ -16,6 +16,8 @@ Use charged_cents for the actual USD amount including sales_tax_cents. Quantity 
 
 ## Activation and rollback
 
+**Release hold.** Apply [Supplement upsells](rules/design.md#supplement-upsells-dan-2026-12-12) first. The original single-card preview is obsolete. Keep the membership in place until the long-form Greens page and its dedicated long-form video are in the buyer flow and verified. Only then can the other activation checks below qualify the replacement.
+
 1. Verify positive online stock and Rocktomic fulfillment of ROC937 to the original US delivery address. Check the store's automatic fulfillment setting and supplier routing independently of the checkout. Keep tests isolated.
 2. Verify live Stripe automatic tax setup and the supplement code for GAT_TAX_CODE_SUPPLEMENT. Test fixtures use a synthetic code.
 3. Coordinate with the separate downsell owner before installing the thank-you section and upgrade script and stylesheet. The current builder includes their controls. Back up the current files and preserve concurrent changes. Verify the new page before enabling.

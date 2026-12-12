@@ -6,10 +6,15 @@ Use the newest available Astra at High. Before cart or page design read `Docs/DE
 
 For contest design read “Contest task names in the sidebar” in handoffs-and-models.md. The title, including the separate coordinator title, is only for Dan’s local sidebar. Keep blind reviews blind.
 
+- Supplement upsells (Dan, 2026-12-12)
 - Design work: Astra first (Dan, 2026-11-17, replaces the 2026-10-02 Opus-first line)
 - Mobile-first website design (Dan, 2026-11-04)
 - Multi-AI design process and SixPackAbs lock (Dan, 2026-11-03)
 - Cart and page design quality (Dan, 2026-10-02)
+
+## Supplement upsells (Dan, 2026-12-12)
+
+- Every supplement upsell must have **both a long-form direct-response sales page and a long-form sales video** before it goes live. Explain what the supplement is, what it does, and why it belongs with the purchase before asking the buyer to add it. Match the existing supplement upsells in voice, structure and depth. The written page must stand on its own for anyone who reads instead of watching. A product photo, price and one-click purchase button alone never qualify. Verify both formats in the actual buyer flow before activation. If either is missing, keep the offer staged.
 
 ## Design work: Astra first (Dan, 2026-11-17, replaces the 2026-10-02 Opus-first line)
 

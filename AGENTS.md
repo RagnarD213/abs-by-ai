@@ -61,6 +61,7 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - Sales videos: outline first. Only Dan can explicitly ask to skip the outline. Codex must not write or rewrite marketing copy.
 
 **design.md**
+- Supplement upsells require both a long-form sales page and a long-form sales video. See “Supplement upsells” before building or enabling one.
 - Design the phone version first. Default to Codex GPT-6.2 Astra at High (a newer Astra when one ships). Read `Docs/DESIGN_QUALITY_LESSONS.md`. Verify the current entry flow and critique mobile and desktop visually before delivery.
 
 **client-work.md**
