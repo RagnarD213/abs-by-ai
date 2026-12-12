@@ -1,9 +1,12 @@
 ---
 name: manychat-comment-abs
-description: ManyChat comment-to-DM on @danrosefit — the six per-topic keywords, the plan gate, and the counters/quick-reply traps
+description: "CANCELED (Dan, 2026-12-11): ManyChat was canceled due to low IG/FB comment volume; do not recommend ManyChat comment-DM flows"
 metadata:
   type: project
+  modified: 2026-12-11T17:29:00-06:00
 ---
+
+**CANCELED (Dan, 2026-12-11):** Dan canceled ManyChat because IG/FB posts are not generating enough comments to justify comment-to-DM flows. Do not recommend ManyChat or IG/FB comment-keyword email capture. Historical setup notes kept below for reference only.
 
 ManyChat comment-to-DM went live 2026-09-02 on @danrosefit (ManyChat account `fb5531746`).
 Comment containing a keyword → rotating public reply → DM with a `[Send me the link]` button →
