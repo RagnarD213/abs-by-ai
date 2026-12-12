@@ -1,6 +1,6 @@
 # AD | All American Greens Upsell 4: Abs By AI (WV-12), Round 2 for Codex
 
-Category: **AD** (sales video, website upsell, native 9:16 1080x1920). Sidebar name: **"AAG Upsell 4 AD R2"**. Edit on the **M2** (`ssh m2`; work folder `/Volumes/Extreme/_edit_work/WV-12/`, start a new `r2/` beside `r1/`). Claude did Round 1; Dan moved the edit to Codex on 2026-12-12 ("Give me the handoff for Codex to continue the edit"). Dan starts this chat himself. Nothing is approved because this file exists.
+Category: **AD** (sales video, website upsell, native 9:16 1080x1920). Sidebar name: **"AAG WV-12 R2 Abs By AI"**. Edit on the **M2** (`ssh m2`; work folder `/Volumes/Extreme/_edit_work/WV-12/`, start a new `r2/` beside `r1/`). Claude did Round 1; Dan moved the edit to Codex on 2026-12-12 ("Give me the handoff for Codex to continue the edit"). Dan starts this chat himself. Nothing is approved because this file exists.
 
 ## Read first
 1. **Dan's Round 1 notes, word for word:** `/Volumes/Extreme/_edit_work/WV-12/r1/review/DAN_NOTES_R1.md` (M2). They are dictated, so read them aloud in your head; the interpretations below are Claude's and are marked.

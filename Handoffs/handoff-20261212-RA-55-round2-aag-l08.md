@@ -1,4 +1,4 @@
-AD | All American Greens L08: Does Your Soup Contain Toxins? | Round 2
+AAG L08 R2 Soup Toxins
 
 Dan starts this in Codex after reviewing the first round. Use GPT-6.2 Sol, High effort, the newest available Sol at preparation. Keep the existing M2 edit. Round 1 was delivered in the AAG L08 AD R1 chat. Send the next review in the chat Dan opens for round 2.
 
