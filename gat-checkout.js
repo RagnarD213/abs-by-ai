@@ -271,6 +271,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
       email: order.email,
       customer: { toUpsert: { email: order.email, firstName: order.first_name, lastName: order.last_name } },
       lineItems: upgrade ? upgrade.lines : [line],
+      ...(upgrade?.greensTaxLines?.length ? {taxLines:upgrade.greensTaxLines} : {}),
       shippingAddress: addr(ship, order.first_name, order.last_name),
       billingAddress: bill ? addr(bill, bill.firstName || order.first_name, bill.lastName || order.last_name) : addr(ship, order.first_name, order.last_name),
       shippingLines: [{ title: shipping ? 'Standard' : 'Standard (free)', code: 'Standard', priceSet: usd(shipping) }],
@@ -289,7 +290,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
     if (upgrade?.beforeCreate) await upgrade.beforeCreate();
     const data = await shopify(`mutation($order: OrderCreateOrderInput!, $options: OrderCreateOptionsInput) {
       orderCreate(order: $order, options: $options) { order { id name } userErrors { field message } } }`,
-      { order: input, options: { sendReceipt: !!upgrade && !testOrder, sendFulfillmentReceipt: false, inventoryBehaviour: 'BYPASS' } });
+      { order: input, options: { sendReceipt: !!upgrade && !testOrder, sendFulfillmentReceipt: false, inventoryBehaviour: upgrade?.greensTaxLines && !testOrder ? 'DECREMENT_OBEYING_POLICY' : 'BYPASS' } });
     const res = data.orderCreate;
     if (res.userErrors && res.userErrors.length) throw new Error('Shopify orderCreate: ' + JSON.stringify(res.userErrors).slice(0, 400));
     return res.order;
@@ -556,8 +557,9 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     }
     const sub = order.stripe_subscription_id ? await one('SELECT * FROM gat_subscriptions WHERE stripe_subscription_id=$1', [order.stripe_subscription_id]) : null;
     const addon = await upgrades.addon.receipt(id);
+    const history = await upgrades.receipt(id);
     return {
-      ...(addon ? {addon} : {}),
+      history, ...(addon ? {addon} : {}),
       mode: MODE, status: order.status, option: order.option, total: order.amount_cents / 100, currency: 'USD', firstName: order.first_name,
       orderName: charge && charge.shopify_order_name || null, tracked: !!order.tracked_at,
       subscriptionCanceled: Boolean(sub && sub.canceled_at),
@@ -660,7 +662,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
   }
 
   // ------------------------------------------------------------------ routes
-  const upgrades = createOffers({db, stripe, env, mode:MODE, key:LINK_SECRET, ready, makeOrder:createShopifyOrder,
+  const upgrades = createOffers({db, shopify, stripe, env, mode:MODE, key:LINK_SECRET, ready, makeOrder:createShopifyOrder,
     grant:grantLifetime, eligible:eligibleLifetime, GatError});
 
   function router() {
@@ -695,7 +697,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
 
     r.get('/api/gat/config', (req, res) => {
       res.set('Cache-Control', 'no-store');
-      res.json({ mode: MODE, offerVersion: 2, upsells: upgrades.enabled(), open: MODE !== 'off' && !!PK, publishableKey: PK || null,
+      res.json({ mode: MODE, offerVersion: 2, greensOfferSupported: true, upsells: upgrades.enabled(), open: MODE !== 'off' && !!PK, publishableKey: PK || null,
         prices: { single: PRICE.single, shipping: PRICE.ship, monthly: PRICE.monthly }, states: STATES });
     });
 

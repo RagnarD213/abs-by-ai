@@ -4,14 +4,18 @@ const {offers}=require('../../gat-offers');
 const folder=path.resolve(__dirname,'../../.claude/skills/design-sales-page/reference/gat-letter/live');
 const videos=JSON.parse(fs.readFileSync(path.join(folder,'upgrade-videos.json')));
 const captions=['Yes! Upgrade My Order','Yes! Add Eternal Burn','Yes! Add To Cart','Accept Offer'];
+const {APP,GREENS,offer:greens}=require('../../gat-greens');
 const catalog={};
 for(const [key,offer] of Object.entries(offers)){
   const labels={};
   for(const n of Object.keys(offer.packages)){
     labels[n]=key==='1'?n+' additional bottles':key==='2'?n+' AM + '+n+' PM bottles':key==='3'?n+(n==='1'?' tub':' tubs'):'Lifetime access';
   }
-  catalog[key]={title:offer.title,packages:offer.packages,labels,video:videos[key],cta:captions[key-1]};
+  catalog[key]={title:offer.title,packages:offer.packages,labels,video:key==='4'?videos[4][APP].video:videos[key],cta:captions[key-1]};
 }
+catalog[4].productId=APP;
+catalog[GREENS]={...require('../checkout/extra-unit.json').aag,title:greens.title,packages:greens.packages,
+  productId:GREENS,labels:{1:'1 tub'},image:videos[4][GREENS].image};
 function markup(preview){
   return `${preview ? '' : '<script defer src="https://js.stripe.com/v3/"></script>'}
 {{ 'gat-upgrades.css' | asset_url | stylesheet_tag }}
