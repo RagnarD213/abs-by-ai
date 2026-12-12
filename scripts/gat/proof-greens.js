@@ -45,7 +45,7 @@ async function proof(){
       assert.ok(query.includes(variant));
       return ok({data:{productVariant:{title:'1 tub',sku:'ROC937',product:{status:'ACTIVE',title:'All American Greens'},
         inventoryItem:{tracked:true,requiresShipping:true,inventoryLevels:{nodes:[
-          {location:{isActive:true,fulfillmentService:{serviceName}},quantities:[{quantity:stock}]}]}}}}}});
+          {location:{isActive:true,fulfillmentService:{serviceName}},quantities:[{quantity:stock}]}]}}}}});
     }
     if(query.includes('orders(first'))return ok({data:{orders:{nodes:[]}}});
     assert.ok(query.includes('orderCreate'));orders.push(variables);
