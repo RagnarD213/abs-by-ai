@@ -11,13 +11,21 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens VSL (WV-08) round 4](handoff-20261212-wv08-aag-vsl-round4-codex.md), 2026-12-12. **OPEN. Dan starts in Codex (gpt-6.3-astra, high) on M6.** Dan's full-draft notes: counter in, transition fixes, ingredient/drinking clips, graphics options, patriotic flag screens; Neon then Opus reviews.
+- [4. Great Again T Upsell 4 • one tub of Greens for $39](handoff-20261211-gat-upsell4-greens.md), 2026-12-11. **OPEN. Dan starts first in Codex on M6.** Replace Abs By AI for new Great Again T orders once Greens is available.
+- [5. Both confirmation-page cross-sells](handoff-20261211-both-receipt-cross-sells.md), 2026-12-11. **OPEN. Dan starts after #4's code changes in Codex on M6.** Offer each product on the other receipt. Suppress repeats for buyers who already bought it.
+
+
+- [All American Greens four-question quiz](handoff-20261211-aag-quiz.md), 2026-12-11. **LOCAL READY.** Original Codex thread owns installation from Dec 21 at 6:30 PM Central, once initial Google Ads review clears. No duplicate launch.
+
+- [90-Day Six-Pack Blueprint PDF lead magnet (local draft)](handoff-20261211-90-day-six-pack-blueprint-pdf.md), 2026-12-11. **OPEN. Dan starts now in Antigravity (Gemini 4 Neon, High) on M6.** Local only (no live site changes before Google Ads review); compiles 2-to-3 page PDF, approved opt-in copy for Codex Handoff 2, and two 10-second shoot plugs strictly from RO-16, RO-05, RO-32, RO-06, and RO-27.
+- [Lead magnet design and local capture build (SixPackAbs.com + AbsByAI.com)](handoff-20261211-lead-magnet-design-and-capture-build.md), 2026-12-11. **OPEN. Dan starts in Codex (GPT-6.3 Astra, High, Standard speed) on M6 AFTER approving the Blueprint PDF and opt-in copy from Handoff 1.** Phone-first (390px) and desktop (1440px) placement/design, then local code and Resend PDF delivery; live deploy held until after initial Google Ads review passes.
+- [Automated new long-form YouTube video email broadcaster (Railway + Resend)](handoff-20261211-youtube-longform-email-broadcaster.md), 2026-12-11. **OPEN. Dan starts now in Antigravity (Gemini 4 Neon, High) on M6.** Builds gated-OFF broadcaster on `absbyai.com` (Resend + Postgres `subscribers`/`users`, 63 real contacts) and shows Dan the rendered sample email for the newest long-form video for approval before enabling live sends.
+
 - [Automatic drive cleanup for both Macs](handoff-20261211-automatic-drive-cleanup.md), 2026-12-11. **OPEN. Dan starts Codex on M6.** Check five drives every 15 minutes and ask only about uncertain items.
-- [Greens and Great Again T profitability](handoff-20261211-supplement-profitability.md), 2026-12-11. **OPEN. Dan starts Codex on M6.** Editable cost, renewal and advertising model. Analysis only.
 
 
-- [Greens test transactions](handoff-20261211-greens-transaction-tests.md), 2026-12-11. **OPEN. Dan starts Codex on M6.** Physical iPhone and Android, four desktop browsers, sandbox payments now and real video paths after installation.
 
-- [SixPackAbs Google Shopping warm-up](handoff-20261211-sixpackabs-shopping.md), 2026-12-11. **OPEN. Dan starts in Codex.** All Shopify feed products, $10/day total, regular store first.
 
 - [Historical video revision analysis](handoff-20261211-historical-video-revisions.md), 2026-12-11. **OPEN. Dan starts in Codex on M6.** Written feedback only. Zero edit or render slots.
 - [Searchable footage library](handoff-20261211-searchable-footage-library.md), 2026-12-11. **OPEN. Dan starts in Codex on M6.** Existing text metadata only. Zero edit or render slots.
