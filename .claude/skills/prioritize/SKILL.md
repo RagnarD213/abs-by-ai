@@ -17,7 +17,7 @@ The planning deliverable is now tomorrow's proposed personal board and calendar 
 
 ## Video editing assignments
 
-Name proposed video editing chats `<Recognizable Video Title> <Type> R<round>`: LFC for long-form, SFC for dedicated shorts, SFL for shorts extracted from long-form. Retain existing paid-ad type labels. Use a brief recognizable video title first, no queue ID or generic action prefix, and preserve the actual round. Full rule: `/Users/danielrose/Documents/Claude/Projects/Abs By AI/.claude/skills/_shared/VIDEO-RULES.md`, "Video editing task names". This affects proposed editing chats, not this planning chat's own title.
+Name proposed video editing chats using the shared video editing sidebar naming rule in `/Users/danielrose/Documents/Claude/Projects/Abs By AI/.claude/skills/_shared/VIDEO-RULES.md`. This applies to the proposed editing chats, not this planning task's title.
 
 # /prioritize — brainstorming & prioritization session
 

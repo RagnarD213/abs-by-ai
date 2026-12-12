@@ -58,7 +58,7 @@ Before spending on cutdowns or pipeline tests read “Categorize every video bef
 - Real-photo disclosure wording (Dan, 2026-10-17)
 - Video graphics use Soft Blue Light HyperFrames motion (Dan, 2026-10-17)
 - Always name videos by title when talking to Dan (Dan, 2026-10-17)
-- Video task names in the sidebar (Dan, 2026-10-16)
+- Video task names in the sidebar (Dan, 2026-12-12)
 - Later-round video review timestamps (Dan, 2026-10-10)
 - Categorize every video before editing it (Dan, 2026-10-04)
 
@@ -263,14 +263,9 @@ Every new or revised video graphic uses the Soft Blue Light theme and real Hyper
 
 - Whenever you mention a video to Dan (chat, wrap-up boxes, recommendations, handoff summaries, review pages), give its recognizable title, e.g. "Calories: The Reason You're Not Losing Weight (RO-10)". A code like RO-10, SL-15 or RA-07 may follow the title, never stand alone. Why: Dan cannot tell which video a code means.
 
-## Video task names in the sidebar (Dan, 2026-10-16)
+## Video task names in the sidebar (Dan, 2026-12-12)
 
-- On creation or resume, replace any code-based sidebar title or suggested handoff title with the recognizable video title. This includes offer and script shorthand such as `GAT L04`.
-
-- Every video editing task uses `<Recognizable Video Title> <Type> R<round>`: a few words that identify the video, then its type, then `R1`, `R2`, etc. Examples: `Top 1% LFC R2`, `I'm 41 Wasted Life LFC R2`, `Stop Deadlifting SFC R1`, `Top 1% SFL R1`.
-- `LFC` means long-form content; `SFC` means dedicated short-form content; `SFL` means shorts extracted from long-form. Existing paid-ad labels remain `AD` (with existing V/S/Sh format markers where applicable). This is a sidebar naming rule, not a change to job IDs or internal content schemas.
-- Rename at the start, preserve the actual round on resume of the same task (a handoff to a new task always takes the next round number), and use the same format in recommended task names and handoff starter prompts. Never put queue IDs in the chat title or lead with `Prepare`, `Edit`, `Continue` or an editor's name. The video title comes first. Use the condensed `R2`, not `Round 2`.
-- Upload/setup tasks retain their `Setup` suffix. Full editing naming rule: `.claude/skills/_shared/VIDEO-RULES.md`, "Video editing task names".
+Use the [shared video editing sidebar naming rule](../../.claude/skills/_shared/VIDEO-RULES.md#video-editing-task-names-dan-2026-12-12) in every editing chat and starter prompt: offer + video code + round + brief recognizable name for ads and offer-owned VSLs/upsells; SFC/LFC + video code + round + brief recognizable name for organic content. This is not a change to job IDs, workflow classifications, publish titles, or who starts the next round. Setup and contest names stay on their own rules.
 
 ## Later-round video review timestamps (Dan, 2026-10-10)
 

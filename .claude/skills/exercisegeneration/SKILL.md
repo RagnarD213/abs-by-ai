@@ -13,9 +13,9 @@ For transformation photos, use the framing, live-camera break and first-person l
 > **Timing correction (Dan, 2026-11-16).** Target 10–15 seconds for every new or revised narrated exercise demo, never under 10 seconds. Avoid dead air at the beginning, between instructions and at the end. Keep only natural brief phrasing pauses, with cues aligned to the visible movement. End the picture when the final complete spoken word and its natural decay finish. Never pad the length with silent reps, a hold or room tone; add useful setup, movement, tempo, breathing or mistake explanation when needed. Existing approved demos stay approved. This overrides older duration, lead-in and tail instructions. Follow VIDEO-RULES and check actual delivered word/picture endings and every internal pause.
 
 
-## Video editing task names (Dan, 2026-10-16)
+## Video editing task names (Dan, 2026-12-12)
 
-At the start of a video editing/review task, name the chat `<Recognizable Video Title> <Type> R<round>` under the [shared naming rule](../_shared/VIDEO-RULES.md#video-editing-task-names-dan-2026-10-16). Use LFC for long-form, SFC for dedicated shorts, and SFL for shorts extracted from long-form; retain existing paid-ad type labels. Put the recognizable video title first, omit internal job codes and generic action prefixes, and use the same name in handoff prompts. Asset/brief work supporting an existing editing task keeps that task's name and round.
+Use the [shared video editing sidebar naming rule](../_shared/VIDEO-RULES.md#video-editing-task-names-dan-2026-12-12) at the start of an editing or review task. Support work within an existing edit keeps that task's name and round.
 
 > **Generation routing (Dan, 2026-11-08; Claude and Codex).** Try video on Dan's Google AI subscription through Flow first, and attempt START/END stills there too. Preserve required Codex subscription comparisons. Paid image/video APIs are fallback only after a recorded subscription failure or failed output quality check, within existing spending authorization. Historical paid/native-1080p recipes below do not bypass this attempt. Read `_shared/IMAGE-GENERATION.md` and `_shared/veo/README.md`; verify current export options and actual logo quality rather than assuming Flow's old limits.
 

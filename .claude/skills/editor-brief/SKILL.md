@@ -9,9 +9,9 @@ For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/client-work
 Write the job briefing document Dan sends to a freelance video editor for a BATCH of videos: the terms (never a price; the editor quotes first), links to every raw roll, the asset inventory, the scripts document, the quality standard stated as measurements, and the compliance rules. Use whenever Dan asks for a job brief, a project brief, an editor briefing, a "document for the editor", or to brief out the rest of a shoot, even if he doesn't say "/editor-brief". For reviewing a cut an editor has already delivered use /revisions; for cutting the video ourselves use /ad-edit or /longform-edit.
 
 
-## Video editing task names (Dan, 2026-10-16)
+## Video editing task names (Dan, 2026-12-12)
 
-At the start of a video editing/review task, name the chat `<Recognizable Video Title> <Type> R<round>` under the [shared naming rule](../_shared/VIDEO-RULES.md#video-editing-task-names-dan-2026-10-16). Use LFC for long-form, SFC for dedicated shorts, and SFL for shorts extracted from long-form; retain existing paid-ad type labels. Put the recognizable video title first, omit internal job codes and generic action prefixes, and use the same name in handoff prompts. Asset/brief work supporting an existing editing task keeps that task's name and round.
+Use the [shared video editing sidebar naming rule](../_shared/VIDEO-RULES.md#video-editing-task-names-dan-2026-12-12) at the start of an editing or review task. Support work within an existing edit keeps that task's name and round.
 
 ## Default cut and source cleanup requirements (Dan, 2026-09-29)
 

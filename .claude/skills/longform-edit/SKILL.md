@@ -57,9 +57,9 @@ If Dan names a Mac, follow that shared section's **Named Mac and recommendation 
 
 For tier-list/ranking long-forms, read [the RO-23 R3 standard](reference/tier-list-standard/README.md): its full layout and B-roll treatment are approved, with slow locked-arm full-extension ab-wheel action and unobstructed-stomach vacuum corrections mandatory. Audit every reused panel/background.
 
-## Video editing task names (Dan, 2026-10-16)
+## Video editing task names (Dan, 2026-12-12)
 
-At the start of a video editing/review task, name the chat `<Recognizable Video Title> <Type> R<round>` under the [shared naming rule](../_shared/VIDEO-RULES.md#video-editing-task-names-dan-2026-10-16). Use LFC for long-form, SFC for dedicated shorts, and SFL for shorts extracted from long-form; retain existing paid-ad type labels. Put the recognizable video title first, omit internal job codes and generic action prefixes, and use the same name in handoff prompts. Asset/brief work supporting an existing editing task keeps that task's name and round.
+Use the [shared video editing sidebar naming rule](../_shared/VIDEO-RULES.md#video-editing-task-names-dan-2026-12-12) at the start of an editing or review task. Support work within an existing edit keeps that task's name and round.
 
 > **Image generation: Codex only (Dan, 2026-10-01).** Every still image this skill generates (backgrounds, plates, AI frames, thumbnails, covers, posts, retouch passes) is made with `.claude/skills/_shared/codex-image.sh` on the ChatGPT subscription. Where the steps below name Nano Banana Pro, Gemini, Seedream, FLUX, `gemini-image.js`, `rep-t2i.js` or `replicate-edit.js` for a still image, use the helper instead. Read `.claude/skills/_shared/IMAGE-GENERATION.md` first. AI video motion: VIDEO-RULES "AI video clips: Google Flow subscription first" (2026-10-17), through the background `flow-veo` agent.
 

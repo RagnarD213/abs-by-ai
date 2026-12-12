@@ -163,7 +163,7 @@ Each step is its own round unless the items are ready together. Nothing later st
 
 ## How a round works
 
-Use the current [video editing task naming rule](VIDEO-RULES.md#video-editing-task-names-dan-2026-10-16) for the chat and every handoff starter: recognizable video title, content type (LFC/SFC/SFL as applicable), then R1/R2/etc. Keep job IDs inside the handoff, not in its proposed chat title.
+Use the [shared video editing sidebar naming rule](VIDEO-RULES.md#video-editing-task-names-dan-2026-12-12) for the chat and every handoff starter. Preserve the actual round, ownership, and all non-title fields.
 
 - **The editor chooses same task versus fresh task automatically** under VIDEO-RULES.md, automatic video rounds. A new round advances the round/title even when it stays in the same task; small follow-ups do not require a fresh session. A new session starts from the previous round's handoff, reads the decisions file, and re-hashes every locked file
   (record expected vs actual) before touching anything. It builds in a new `roundN/` folder and never overwrites a reviewed round.
