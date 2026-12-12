@@ -28,10 +28,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**Startup Slimdown:WAITING:2026-12-11:Codex:M6.** Dan starts Stage 2.
-
 **[DS-80 — COVER R2 2026-12-11, Codex M6.](http://127.0.0.1:23981/)** Five real-footage revisions ready. Awaiting the cover pick and delivery clearance.
-**RA-43:ACTIVE:2026-12-11:Codex:M2.** Dan requested the approved AAG VSL and upsell voice. Queued for Voice E opening, full ad awaits approvals.
+**RA-43:WAITING:2026-12-11:Codex:M2.** R1 Voice E opening ready at http://127.0.0.1:18943/ Full film awaits opening and asset choices.
 **RA-37:QUEUED:2026-12-11:Codex.** AAG L02 R1 confirmed by both Macs. Waiting for a slot. No render yet. `Docs/RA37_AAG_L02_R1_CHECKPOINT_20261211.json`.
 **[DS-80 — COVER REVIEW 2026-12-11, Codex M6.](http://127.0.0.1:23980/)** Eight covers ready. The byte-matched approved Round 1 and backup are verified. Awaiting the cover pick and delivery clearance.
 
@@ -42,9 +40,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
 
 [**DS-85:REVIEW:2026-12-10:Codex:M2.**](http://127.0.0.1:11085/)
-**WV-09:WAIT-SLOT:2026-12-11:Claude:M2.** White kitchen, forest graphics; auto-start armed.
+**[WV-09:REVIEW:2026-12-12:Claude:M2.](http://127.0.0.1:10919/)** AAG Upsell 1 R2 full cut. Slot released. Neon agy alert was a false positive, cleared (r2/gate/AGY_ALERT_20261212.md).
 **DS-85:R3-WAITING:2026-12-11:Codex:M2.** Dan approved the transition and gym colour. Full Short queued for review.
-**WV-09:HOLD:2026-12-10:Claude:M2.** R2 prepped; awaits WV-08 kitchen/graphics pick.
 
 **DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
 
