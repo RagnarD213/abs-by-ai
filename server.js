@@ -370,7 +370,7 @@ const DASH_APIS  = [
   '/api/ads-digest', '/api/ytads/state',
   '/api/health-debug', '/api/todos', '/api/plan', '/api/assign-priority',
   '/api/tasks-state', '/api/personal-lists', '/api/timesheet/mark-paid',
-  '/api/subscribers/status',
+  '/api/subscribers/status', '/api/yt-email-broadcast/status',
 ];
 
 const dashSign = (expMs) => crypto.createHmac('sha256', DASH_SECRET).update(String(expMs)).digest('hex');
@@ -4741,7 +4741,7 @@ function unsubscribePage(message) {
 <body style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#fafafa;color:#111;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0">
 <div style="max-width:440px;text-align:center;padding:32px">
 <h1 style="font-size:22px;margin:0 0 12px">${message}</h1>
-<p style="color:#666;font-size:15px;line-height:1.5">You can still use everything on <a href="${SITE_URL}" style="color:#111">absbyai.com</a> — this only affects the welcome emails.</p>
+<p style="color:#666;font-size:15px;line-height:1.5">You can still use everything on <a href="${SITE_URL}" style="color:#111">absbyai.com</a>. This only stops marketing and video emails.</p>
 </div></body></html>`;
 }
 
@@ -4751,12 +4751,25 @@ async function handleUnsubscribe(req, res) {
   if (!email || !unsubTokenValid(email, token)) {
     return res.status(400).send(unsubscribePage("That unsubscribe link isn't valid."));
   }
-  const entry = subscribersStore.emails[email];
-  if (entry && !entry.unsubscribed) {
+  const nowIso = new Date().toISOString();
+  let entry = subscribersStore.emails[email];
+  if (!entry) {
+    // Upsert a suppression row for users-only contacts so 1-click unsubscribe
+    // permanently opts them out of all broadcasts and marketing emails.
+    entry = {
+      source: 'unsubscribe',
+      welcomeStep: WELCOME_EMAILS.length,
+      unsubscribed: true,
+      unsubscribedAt: nowIso,
+    };
+    subscribersStore.emails[email] = entry;
+    await persistSubscribersStore([email]);
+    console.log(`Unsubscribed (upserted suppression row): ${email}`);
+  } else if (!entry.unsubscribed) {
     entry.unsubscribed = true;
-    entry.unsubscribedAt = new Date().toISOString();
-    persistSubscribersStore([email]);
-    console.log(`Unsubscribed from welcome sequence: ${email}`);
+    entry.unsubscribedAt = nowIso;
+    await persistSubscribersStore([email]);
+    console.log(`Unsubscribed from marketing emails: ${email}`);
   }
   res.status(200).send(unsubscribePage("You're unsubscribed."));
 }
@@ -5070,6 +5083,36 @@ app.all('/api/member-emails/unsubscribe', async (req, res) => {
     if (!await memberEmails.unsubscribe(req.query.id, req.query.token)) return res.status(400).send('This unsubscribe link is invalid.');
     res.type('html').send('<p>You have stopped Abs By AI member check-in emails. Account and payment messages will continue.</p>');
   } catch (error) { console.error('Member unsubscribe failed:', error.message); res.status(503).send('Please try again shortly.'); }
+});
+
+// ── New Long-Form YouTube Video Email Broadcaster ──
+// Polls public uploads every 5 minutes, verifies long-form (>180s) public videos via
+// YouTube Data API after a 20-minute delay, and broadcasts via Resend.
+// Master gate is OFF by default (`YT_EMAIL_BROADCAST_ENABLED === 'true'` required).
+const {
+  createYouTubeEmailBroadcaster,
+  POLL_INTERVAL_MS: YT_EMAIL_BROADCAST_POLL_MS,
+} = require('./scripts/email/yt-broadcast');
+const ytEmailBroadcaster = createYouTubeEmailBroadcaster({
+  pool: db,
+  fetch,
+  env: process.env,
+  from: MARKETING_FROM,
+  replyTo: MARKETING_REPLY_TO,
+  siteUrl: SITE_URL,
+  unsubSecret: UNSUB_SECRET,
+  address: MARKETING_ADDRESS,
+  apiKey: RESEND_API_KEY,
+});
+app.get('/api/yt-email-broadcast/status', async (req, res) => {
+  try {
+    await dbReady;
+    const data = await ytEmailBroadcaster.status();
+    res.json({ ok: true, ...data });
+  } catch (error) {
+    console.error('yt-email-broadcast status failed:', error.message);
+    res.status(500).json({ ok: false, error: error.message });
+  }
 });
 
 async function sendResetEmail(email, token) {
@@ -11931,6 +11974,15 @@ const WELCOME_SWEEP_MS = 60 * 60 * 1000;
 setTimeout(() => { welcomeSweep(); }, 45 * 1000).unref?.();
 setInterval(() => { welcomeSweep(); }, WELCOME_SWEEP_MS).unref?.();
 
+// New Long-Form YouTube Video email broadcaster — every 5 minutes, first pass
+// ~70s after boot. No-op unless YT_EMAIL_BROADCAST_ENABLED=true on Railway.
+setTimeout(() => {
+  dbReady.then(() => ytEmailBroadcaster.sweep()).catch(e => console.error('yt-email-broadcast sweep error:', e.message));
+}, 70 * 1000).unref?.();
+setInterval(() => {
+  dbReady.then(() => ytEmailBroadcaster.sweep()).catch(e => console.error('yt-email-broadcast sweep error:', e.message));
+}, YT_EMAIL_BROADCAST_POLL_MS).unref?.();
+
 // Paid-member onboarding and weekly check-ins. Billing failures stay with
 // Stripe recovery (or the existing lifetime flow), so no duplicate dunning.
 async function memberEmailSweep() {
@@ -11988,7 +12040,7 @@ setInterval(() => { spaRefreshAndSync().catch(() => {}); }, SPA_FEED_REFRESH_MS)
 // Exposed for tests. Requiring this module also starts the server; tests point
 // DATABASE_URL at pgmem:// and stub the stripe / node-fetch modules.
 module.exports = {
-  app, db, trialReminderSweep, welcomeSweep, memberEmails, memberEmailSweep, recordPaidInvoiceConversion, assistantDoneSweep, sweepOrphanedAuditJobs,
+  app, db, trialReminderSweep, welcomeSweep, memberEmails, memberEmailSweep, ytEmailBroadcaster, recordPaidInvoiceConversion, assistantDoneSweep, sweepOrphanedAuditJobs,
   fulfillMembershipSession, buildMembershipCheckout, sessionHash,
   lifetimeChargeSweep, chargeLifetimeRow, handleLifetimeIntentEvent,
   // Subscriber store internals, for scripts/subscribers/subscribers.test.js.
