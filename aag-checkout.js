@@ -9,8 +9,8 @@
 //                 first invoice. Charged today: $9.99. First $67 charge: 30 days later.
 //   one tub     = a single $97 invoice, card saved for the one-click offers.
 //
-// Every charge goes through a Stripe invoice so the card statement reads SIXPACKABS.COM. Every paid invoice becomes
-// one paid Shopify order through the Admin API so the warehouse ships it.
+// Every charge goes through a Stripe invoice so the card statement reads SIXPACKABS.COM. Live invoices create Shopify
+// orders. Test invoices stay inside the checkout database and cannot reach the warehouse.
 //
 // Configuration (Railway variables):
 //   AAG_STRIPE_SECRET_KEY, AAG_STRIPE_PUBLISHABLE_KEY, AAG_STRIPE_WEBHOOK_SECRET   test keys = test mode
@@ -25,7 +25,7 @@
 //   AAG_ALLOWED_ORIGINS            comma list, default https://shop.sixpackabs.com
 'use strict';
 const crypto = require('crypto');
-const { createOffers, offers: OFFERS, variantsReady, schema: offerSchema } = require('./aag-offers');
+const { createOffers, offers: OFFERS, itemsFor, variantsReady, schema: offerSchema } = require('./aag-offers');
 
 const PRICE = { single: 9700, ship: 999, monthly: 6700 };
 const TRIAL_DAYS = 30;
@@ -63,6 +63,7 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
   const SHOP = env.AAG_SHOPIFY_SHOP || env.GAT_SHOPIFY_SHOP || '';
   const SHOP_ID = env.AAG_SHOPIFY_CLIENT_ID || env.GAT_SHOPIFY_CLIENT_ID || '';
   const SHOP_SECRET = env.AAG_SHOPIFY_CLIENT_SECRET || env.GAT_SHOPIFY_CLIENT_SECRET || '';
+  const fixture = fetchImpl !== fetch && /[.](invalid|example)$/.test(SHOP);
   let packs = {};
   try { packs = env.AAG_PACK_VARIANTS ? JSON.parse(env.AAG_PACK_VARIANTS) : {}; } catch { log.error('AAG_PACK_VARIANTS is not valid JSON; ignored'); }
   const VARIANTS = { greens: env.AAG_SHOPIFY_VARIANT_ID || '', ebAm: env.AAG_UPSELL_EB_AM_VARIANT_ID || '', ebPm: env.AAG_UPSELL_EB_PM_VARIANT_ID || '',
@@ -95,6 +96,10 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
           ship JSONB NOT NULL, bill JSONB, agreed_at TIMESTAMPTZ, agreed_terms TEXT, ip TEXT, user_agent TEXT, attribution JSONB,
           stripe_customer_id TEXT, stripe_subscription_id TEXT, stripe_invoice_id TEXT, stripe_payment_intent_id TEXT,
           amount_cents INTEGER NOT NULL, tracked_at TIMESTAMPTZ, paid_at TIMESTAMPTZ, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+        CREATE TABLE IF NOT EXISTS aag_attempts (
+          digest TEXT PRIMARY KEY, order_id TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+        CREATE TABLE IF NOT EXISTS aag_dispatch (
+          invoice_id TEXT PRIMARY KEY, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
         CREATE TABLE IF NOT EXISTS aag_subscriptions (
           stripe_subscription_id TEXT PRIMARY KEY, order_id TEXT NOT NULL, mode TEXT NOT NULL, status TEXT NOT NULL,
           first_charge_at TIMESTAMPTZ, next_charge_at TIMESTAMPTZ, reminder_sent_at TIMESTAMPTZ, canceled_at TIMESTAMPTZ,
@@ -140,14 +145,16 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
 
   // ------------------------------------------------------------------ input
   function address(a, what) {
+    if (a && a.country && String(a.country).toUpperCase() !== 'US')
+      throw new AagError(400, 'Please enter a United States address.', what + '.address1');
     const out = {
       address1: clean(a && a.address1, 120), address2: clean(a && a.address2, 120), city: clean(a && a.city, 80),
-      state: clean(a && a.state, 2).toUpperCase(), zip: clean(a && a.zip, 10), country: 'US',
+      state: clean(a && a.state, 2).toUpperCase(), zip: clean(a && a.zip, 32), country: 'US',
     };
     if (out.address1.length < 3) throw new AagError(400, `Please enter your ${what} address.`, what + '.address1');
     if (out.city.length < 2) throw new AagError(400, `Please enter your ${what} city.`, what + '.city');
     if (!STATES.includes(out.state)) throw new AagError(400, `Please choose your ${what} state.`, what + '.state');
-    if (!/^\d{5}(-\d{4})?$/.test(out.zip)) throw new AagError(400, `Please enter a 5 digit ${what} ZIP code.`, what + '.zip');
+    if (!/^\d{5}(-\d{4})?$/.test(out.zip)) throw new AagError(400, `Please enter a valid ${what} ZIP code.`, what + '.zip');
     return out;
   }
   function parse(body) {
@@ -175,65 +182,121 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
   async function createOrder(body, meta) {
     await ready();
     const s = stripe(), p = parse(body), cat = await prices();
-    const name = `${p.firstName} ${p.lastName}`;
-    const customerFields = {
-      email: p.email, name, phone: p.phone,
-      shipping: { name, phone: p.phone, address: stripeAddress(p.ship) },
-      address: stripeAddress(p.bill || p.ship),
-    };
-    const amount = p.option === 'trial' ? PRICE.ship : PRICE.single;
-
-    // A second press after a declined card reuses the same order and payment instead of piling up new ones.
-    if (p.orderId) {
-      const row = await one('SELECT * FROM aag_orders WHERE id = $1 AND mode = $2', [p.orderId, MODE]);
-      if (row && row.status === 'pending' && row.option === p.option && row.stripe_payment_intent_id) {
+    // The browser creates the secret before its first POST. Store only its digest.
+    // Lock through invoice creation, including across workers. A retry after a
+    // rolled-back transaction uses the same provider keys and order identity.
+    const attempt = body.checkoutAttempt;
+    if (attempt != null && !/^[a-f0-9]{64}$/.test(attempt))
+      throw new AagError(400, 'Invalid checkout session.');
+    if (!attempt && !p.orderId) return prepare(db, crypto.randomBytes(12).toString('hex'));
+    const digest = attempt && crypto.createHash('sha256').update(MODE + ':' + attempt).digest('hex');
+    const c = await db.connect();
+    try {
+      await c.query('BEGIN');
+      let id = p.orderId;
+      if (digest) {
+        const initial = crypto.createHash('sha256').update('order:' + digest).digest('hex').slice(0,24);
+        await c.query('INSERT INTO aag_attempts(digest,order_id) VALUES($1,$2) ON CONFLICT DO NOTHING',[digest,initial]);
+        id = (await c.query('SELECT order_id FROM aag_attempts WHERE digest=$1 FOR UPDATE',[digest])).rows[0].order_id;
+        if (p.orderId && p.orderId !== id) throw new AagError(409,'Please reload your order.');
+      }
+      const row = (await c.query('SELECT * FROM aag_orders WHERE id=$1 AND mode=$2 FOR UPDATE',[id,MODE])).rows[0];
+      let result;
+      if (!row && (!digest || p.orderId)) throw new AagError(409,'Order unavailable.');
+      if (row) {
         const pi = await s.paymentIntents.retrieve(row.stripe_payment_intent_id);
-        if (['requires_payment_method', 'requires_confirmation', 'requires_action'].includes(pi.status)) {
-          await s.customers.update(row.stripe_customer_id, customerFields);
-          await db.query(`UPDATE aag_orders SET email=$2, first_name=$3, last_name=$4, phone=$5, sms_opt_in=$6, ship=$7, bill=$8,
-            agreed_at = CASE WHEN $9 THEN now() ELSE agreed_at END WHERE id=$1`,
-            [row.id, p.email, p.firstName, p.lastName, p.phone, p.sms, p.ship, p.bill, p.agree]);
-          return { orderId: row.id, clientSecret: pi.client_secret, amount, mode: MODE, ...upgrades.session(row.id) };
+        if (!pi || pi.customer !== row.stripe_customer_id) throw new AagError(409,'Payment unavailable.');
+        if (!digest && (await c.query('SELECT 1 FROM aag_attempts WHERE order_id=$1',[id])).rowCount)
+          throw new AagError(409,'Please return to your original checkout.');
+        if (row.status === 'paid' || ['succeeded','processing','requires_capture'].includes(pi.status)) {
+          // A public receipt ID alone never confers a new one-click credential.
+          if (!digest || row.email !== p.email) throw new AagError(409,'Please return to your order confirmation.');
+          result = { orderId:id, mode:MODE, resume:true, option:row.option,
+            processing:row.status !== 'paid' && pi.status !== 'succeeded', ...upgrades.session(id) };
+        } else if (row.status !== 'pending' || !['requires_payment_method','requires_confirmation','requires_action','canceled'].includes(pi.status)) {
+          throw new AagError(409,'This checkout session has ended.');
+        } else if (row.option !== p.option) {
+          if (!digest || !['requires_payment_method','canceled'].includes(pi.status)) throw new AagError(409,'Please check your original payment.');
+          const previous = await s.invoices.retrieve(row.stripe_invoice_id);
+          if (previous.customer !== row.stripe_customer_id) throw new AagError(409,'Payment unavailable.');
+          if (previous.status === 'open') await s.invoices.voidInvoice(previous.id);
+          if ((await s.invoices.retrieve(previous.id)).status !== 'void') throw new AagError(409,'Please check your original payment.');
+          if (row.stripe_subscription_id) {
+            const sub = await s.subscriptions.retrieve(row.stripe_subscription_id);
+            if (sub.customer !== row.stripe_customer_id || !['incomplete','incomplete_expired','trialing','canceled'].includes(sub.status))
+              throw new AagError(409,'Please check your original payment.');
+            if (['incomplete','trialing'].includes(sub.status)) await s.subscriptions.cancel(sub.id,{invoice_now:false,prorate:false});
+          }
+          await c.query("UPDATE aag_orders SET status='expired' WHERE id=$1",[id]);
+          id = crypto.createHash('sha256').update(digest + ':' + id).digest('hex').slice(0,24);
+          await c.query('UPDATE aag_attempts SET order_id=$2 WHERE digest=$1',[digest,id]);
+        } else {
+          if (pi.status === 'canceled' || (!digest && row.email !== p.email)) throw new AagError(409,'Please reload your order.');
+          result = await prepare(c, id, {row,pi});
         }
       }
-    }
+      if (!result) result = await prepare(c,id);
+      await c.query('COMMIT');
+      return result;
+    } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e; }
+    finally { c.release(); }
 
-    const id = crypto.randomBytes(12).toString('hex');
-    const md = { funnel: 'aag', aag_order: id, aag_option: p.option };
-    const clock = TEST_KEY && meta.testKey === TEST_KEY && body.testClock ? clean(body.testClock, 60) : undefined;
-    const customer = await s.customers.create(Object.assign({ metadata: md, test_clock: clock }, customerFields));
-    let subId = null, invoice;
-    if (p.option === 'trial') {
-      const sub = await s.subscriptions.create({
-        customer: customer.id,
-        items: [{ price: cat.monthly }],
-        trial_period_days: TRIAL_DAYS,
-        add_invoice_items: [{ price: cat.ship }],
-        payment_behavior: 'default_incomplete',
-        payment_settings: { save_default_payment_method: 'on_subscription', payment_method_types: ['card'] },
-        metadata: md,
-        expand: ['latest_invoice.payment_intent'],
-      });
-      // save_default_payment_method keeps the card on the subscription; the one-click offers reuse the paid
-      // intent's payment method, confirmed by the buyer on the offer page.
-      subId = sub.id; invoice = sub.latest_invoice;
-    } else {
-      const draft = await s.invoices.create({
-        customer: customer.id, collection_method: 'charge_automatically', auto_advance: false, statement_descriptor: DESCRIPTOR,
-        pending_invoice_items_behavior: 'exclude', payment_settings: { payment_method_types: ['card'] }, metadata: md,
-      });
-      await s.invoiceItems.create({ customer: customer.id, invoice: draft.id, price: cat.single });
-      invoice = await s.invoices.finalizeInvoice(draft.id, { auto_advance: false, expand: ['payment_intent'] });
-      await s.paymentIntents.update(invoice.payment_intent.id, { setup_future_usage: 'off_session' });
+    async function prepare(conn, id, retry) {
+      const key = stage => ({idempotencyKey:'aag-' + id + '-' + stage});
+      const name = `${p.firstName} ${p.lastName}`;
+      await available(0,1);
+      const customerFields = {
+        email: p.email, name, phone: p.phone,
+        shipping: { name, phone: p.phone, address: stripeAddress(p.ship) },
+        address: stripeAddress(p.bill || p.ship),
+      };
+      const amount = p.option === 'trial' ? PRICE.ship : PRICE.single;
+
+      if (retry) {
+        const {row,pi} = retry;
+        await s.customers.update(row.stripe_customer_id, customerFields);
+        await conn.query(`UPDATE aag_orders SET email=$2, first_name=$3, last_name=$4, phone=$5, sms_opt_in=$6, ship=$7, bill=$8,
+          agreed_at = CASE WHEN $9 THEN now() ELSE agreed_at END WHERE id=$1`,
+          [id, p.email, p.firstName, p.lastName, p.phone, p.sms, p.ship, p.bill, p.agree]);
+        return {orderId:id, clientSecret:pi.client_secret, amount, mode:MODE, ...upgrades.session(id)};
+      }
+
+      const md = { funnel: 'aag', aag_order: id, aag_option: p.option };
+      const clock = TEST_KEY && meta.testKey === TEST_KEY && body.testClock ? clean(body.testClock, 60) : undefined;
+      const customer = await s.customers.create(Object.assign({ metadata: md, test_clock: clock }, customerFields),key('customer'));
+      let subId = null, invoice;
+      if (p.option === 'trial') {
+        const sub = await s.subscriptions.create({
+          customer: customer.id,
+          items: [{ price: cat.monthly }],
+          trial_period_days: TRIAL_DAYS,
+          add_invoice_items: [{ price: cat.ship }],
+          payment_behavior: 'default_incomplete',
+          payment_settings: { save_default_payment_method: 'on_subscription', payment_method_types: ['card'] },
+          metadata: md,
+          expand: ['latest_invoice.payment_intent'],
+        }, key('trial'));
+        // save_default_payment_method keeps the card on the subscription; the one-click offers reuse the paid
+        // intent's payment method, confirmed by the buyer on the offer page.
+        subId = sub.id; invoice = sub.latest_invoice;
+      } else {
+        const draft = await s.invoices.create({
+          customer: customer.id, collection_method: 'charge_automatically', auto_advance: false, statement_descriptor: DESCRIPTOR,
+          pending_invoice_items_behavior: 'exclude', payment_settings: { payment_method_types: ['card'] }, metadata: md,
+        }, key('invoice'));
+        await s.invoiceItems.create({ customer: customer.id, invoice: draft.id, price: cat.single }, key('item'));
+        invoice = await s.invoices.finalizeInvoice(draft.id, { auto_advance: false, expand: ['payment_intent'] }, key('final'));
+        await s.paymentIntents.update(invoice.payment_intent.id, { setup_future_usage: 'off_session' });
+      }
+      const pi = invoice.payment_intent;
+      if (!pi || pi.amount !== amount) throw new Error('Invoice payment intent mismatch');
+      await conn.query(`INSERT INTO aag_orders (id, mode, option, email, first_name, last_name, phone, sms_opt_in, ship, bill, agreed_at, agreed_terms,
+          ip, user_agent, attribution, stripe_customer_id, stripe_subscription_id, stripe_invoice_id, stripe_payment_intent_id, amount_cents, addon_eligible)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, CASE WHEN $11 THEN now() END, $12,$13,$14,$15,$16,$17,$18,$19,$20,true)`,
+        [id, MODE, p.option, p.email, p.firstName, p.lastName, p.phone, p.sms, p.ship, p.bill, p.agree, p.agree ? TERMS_VERSION : null,
+          clean(meta.ip, 60), clean(meta.ua, 300), p.attribution, customer.id, subId, invoice.id, pi.id, amount]);
+      return { orderId: id, clientSecret: pi.client_secret, amount, mode: MODE, ...upgrades.session(id) };
     }
-    const pi = invoice.payment_intent;
-    if (!pi || pi.amount !== amount) throw new Error('Invoice payment intent mismatch');
-    await db.query(`INSERT INTO aag_orders (id, mode, option, email, first_name, last_name, phone, sms_opt_in, ship, bill, agreed_at, agreed_terms,
-        ip, user_agent, attribution, stripe_customer_id, stripe_subscription_id, stripe_invoice_id, stripe_payment_intent_id, amount_cents, addon_eligible)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, CASE WHEN $11 THEN now() END, $12,$13,$14,$15,$16,$17,$18,$19,$20,true)`,
-      [id, MODE, p.option, p.email, p.firstName, p.lastName, p.phone, p.sms, p.ship, p.bill, p.agree, p.agree ? TERMS_VERSION : null,
-        clean(meta.ip, 60), clean(meta.ua, 300), p.attribution, customer.id, subId, invoice.id, pi.id, amount]);
-    return { orderId: id, clientSecret: pi.client_secret, amount, mode: MODE, ...upgrades.session(id) };
   }
 
   // ------------------------------------------------------------------ Shopify
@@ -262,9 +325,37 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
   }
   const usd = cents => ({ shopMoney: { amount: (cents / 100).toFixed(2), currencyCode: 'USD' } });
 
+  // Stripe checkout bypasses the store cart. Check the actual pack variants
+  // before issuing a payable secret. Shopify also enforces inventory on write.
+  async function available(step, quantity) {
+    if (MODE !== 'live' || fixture || step === 4) return;
+    const lines = step === 0 || step === 'extra-unit'
+      ? [{variantId:'gid://shopify/ProductVariant/' + VARIANTS.greens, quantity:1}]
+      : itemsFor(step,quantity,false,VARIANTS);
+    const needed = new Map();
+    for (const line of lines) needed.set(line.variantId, (needed.get(line.variantId)||0)+line.quantity);
+    const ids = [...needed.keys()];
+    const data = await shopify(`query($ids:[ID!]!){nodes(ids:$ids){... on ProductVariant {
+      id availableForSale inventoryQuantity inventoryPolicy inventoryItem { tracked requiresShipping } product { status }
+    }}}`,{ids});
+    for (const id of ids) {
+      const v = data.nodes.find(item=>item?.id===id);
+      if (!v?.availableForSale || !v.inventoryItem?.requiresShipping || v.product?.status !== 'ACTIVE' ||
+          (v.inventoryItem.tracked && v.inventoryPolicy === 'DENY' && !(v.inventoryQuantity >= needed.get(id))))
+        throw new AagError(409,'This item is currently unavailable.');
+    }
+  }
+
   async function createShopifyOrder(order, kind, invoice, upgrade) {
     const tag = 'aag-inv-' + invoice.id;
-    const found = await shopify('query($q: String!) { orders(first: 1, query: $q) { nodes { id name } } }', { q: `tag:'${tag}'` });
+    // Never write storefront test records into a merchant shop. Offline QA
+    // injects an order collector at a reserved, non-routable fixture domain.
+    const capture = MODE === 'test' && !fixture;
+    if (order.mode !== MODE || invoice.customer !== order.stripe_customer_id ||
+        invoice.status !== 'paid' || invoice.currency !== 'usd' ||
+        (invoice.livemode != null && invoice.livemode !== (MODE === 'live')))
+      throw new Error('Invoice does not match this order');
+    const found = capture ? {orders:{nodes:[]}} : await shopify('query($q: String!) { orders(first: 1, query: $q) { nodes { id name } } }', { q: `tag:'${tag}'` });
     if (found.orders.nodes[0]) return found.orders.nodes[0];     // made on an earlier attempt whose database write failed
     const ship = order.ship, bill = order.bill;
     const product = upgrade ? upgrade.lines.reduce((sum, l) => sum + Math.round(Number(l.priceSet.shopMoney.amount) * 100) * l.quantity, 0)
@@ -274,7 +365,7 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
     if (total !== invoice.amount_paid) throw new Error(`invoice ${invoice.id} paid ${invoice.amount_paid}, order would be ${total}`);
     const testOrder = MODE !== 'live';
     const line = testOrder
-      ? { title: 'All American Greens (TEST ORDER, do not ship)', quantity: 1, priceSet: usd(product), requiresShipping: true }
+      ? { title: 'All American Greens (TEST ORDER, do not ship)', quantity: 1, priceSet: usd(product), requiresShipping: false }
       : { variantId: 'gid://shopify/ProductVariant/' + VARIANTS.greens, quantity: 1, priceSet: usd(product) };
     const addr = (a, first, last) => ({ firstName: first, lastName: last, address1: a.address1, address2: a.address2 || null, city: a.city,
       provinceCode: a.state, countryCode: 'US', zip: a.zip, phone: order.phone || null });
@@ -298,10 +389,19 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
         { key: 'Text updates', value: order.sms_opt_in ? 'yes' : 'no' },
       ],
     };
+    if (capture) {
+      if (input.lineItems.some(l => l.variantId || l.requiresShipping)) throw new Error('Unsafe test line');
+      return {id:'test-' + invoice.id, name:'#TEST-' + invoice.id};
+    }
     if (upgrade?.beforeCreate) await upgrade.beforeCreate();
+    else if (MODE === 'live' && !fixture) {
+      // A lost response or a lagging tag index must not dispatch another parcel.
+      const claimed = await db.query('INSERT INTO aag_dispatch(invoice_id) VALUES($1) ON CONFLICT DO NOTHING RETURNING invoice_id',[invoice.id]);
+      if (!claimed.rowCount) throw new Error('Awaiting Shopify invoice reconciliation');
+    }
     const data = await shopify(`mutation($order: OrderCreateOrderInput!, $options: OrderCreateOptionsInput) {
       orderCreate(order: $order, options: $options) { order { id name } userErrors { field message } } }`,
-      { order: input, options: { sendReceipt: false, sendFulfillmentReceipt: false, inventoryBehaviour: 'BYPASS' } });
+      { order: input, options: { sendReceipt: false, sendFulfillmentReceipt: false, inventoryBehaviour: testOrder ? 'BYPASS' : 'DECREMENT_OBEYING_POLICY' } });
     const res = data.orderCreate;
     if (res.userErrors && res.userErrors.length) throw new Error('Shopify orderCreate: ' + JSON.stringify(res.userErrors).slice(0, 400));
     return res.order;
@@ -309,6 +409,7 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
 
   // ------------------------------------------------------------------ email
   async function send(to, subject, html, from, dedup) {
+    if (MODE === 'test' && !fixture && !/^delivered(?:[+][a-z0-9._-]+)?@resend[.]dev$/i.test(to)) return true; // Deliberately suppressed. Do not enqueue another delivery.
     if (!RESEND) { log.warn('AAG email skipped (no key):', subject); return false; }
     const r = await fetchImpl('https://api.resend.com/emails', {
       method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json', ...(dedup ? {'Idempotency-Key':dedup} : {}) },
@@ -406,7 +507,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
   async function sendUpgradeEmail(o, row, invoice, shop) {
     const mail = upgradeEmail(o, row, invoice, shop);
     if (row.product) return send(o.email, mail[0], mail[1], null, 'aag-extra-'+invoice.id);
-    return send(o.email, mail[0], mail[1]);
+    return send(o.email, mail[0], mail[1], null, 'aag-upgrade-'+invoice.id);
   }
 
   // ------------------------------------------------------------------ a paid invoice becomes a Shopify order (once)
@@ -425,7 +526,14 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     const order = await orderForInvoice(invoice);
     if (!order) return { skipped: 'not an All American Greens invoice' };
     if (!(invoice.amount_paid > 0)) return { skipped: 'nothing paid' };
+    if (invoice.status !== 'paid' || invoice.customer !== order.stripe_customer_id ||
+        invoice.currency !== 'usd' || (invoice.livemode != null && invoice.livemode !== (MODE === 'live')) ||
+        (invoice.id !== order.stripe_invoice_id && (!order.stripe_subscription_id ||
+         invoiceSubId(invoice) !== order.stripe_subscription_id || invoice.billing_reason !== 'subscription_cycle')))
+      throw new Error('Unexpected checkout invoice');
     const kind = order.option === 'single' ? 'single' : invoice.id === order.stripe_invoice_id ? 'first' : 'renewal';
+    if (invoice.amount_paid !== (kind === 'renewal' ? PRICE.monthly : order.amount_cents))
+      throw new Error('Unexpected checkout amount');
     const claim = await db.query(`INSERT INTO aag_charges (stripe_invoice_id, order_id, kind, amount_cents) VALUES ($1,$2,$3,$4)
       ON CONFLICT (stripe_invoice_id) DO UPDATE SET state='creating', updated_at=now()
         WHERE aag_charges.state='error' OR (aag_charges.state='creating' AND aag_charges.updated_at < now() - interval '3 minutes')
@@ -497,6 +605,15 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     for (const r of unsent.rows) {
       try { if (await sendOrderEmail(r.stripe_invoice_id)) resent++; } catch (e) { log.error('AAG order email retry failed:', e.message); }
     }
+    // NULL on earlier numeric offers means sent before receipt tracking was installed.
+    const missing = await db.query(`SELECT x.invoice_id FROM aag_offer_choices x JOIN aag_orders o ON o.id=x.order_id
+      WHERE o.mode=$1 AND x.state='done' AND x.receipt_sent=false
+      UNION ALL SELECT x.invoice_id FROM aag_addon x JOIN aag_orders o ON o.id=x.order_id
+      WHERE o.mode=$1 AND x.state='done' AND x.receipt_sent IS NOT TRUE LIMIT 20`,[MODE]);
+    for (const item of missing.rows) {
+      try { await upgrades.paid(await stripe().invoices.retrieve(item.invoice_id)); }
+      catch(e) { log.error('AAG upgrade receipt retry failed',item.invoice_id,e.message); }
+    }
     // A one-tub invoice that was never paid stays open at Stripe for ever unless it is voided.
     const stale = await db.query(`UPDATE aag_orders SET status='expired' WHERE mode=$1 AND status='pending' AND created_at < now() - interval '24 hours'
       RETURNING option, stripe_invoice_id`, [MODE]);
@@ -556,7 +673,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       const inv = await s.invoices.retrieve(obj.id);
       const subId = invoiceSubId(inv);
       const row = subId && await one('SELECT * FROM aag_subscriptions WHERE stripe_subscription_id=$1', [subId]);
-      if (!row || inv.billing_reason !== 'subscription_cycle') return false;
+      if (!row || inv.status !== 'open' || inv.paid || inv.billing_reason !== 'subscription_cycle') return false;
       const claim = await db.query(`UPDATE aag_subscriptions SET failed_email_invoice=$2 WHERE stripe_subscription_id=$1
         AND failed_email_invoice IS DISTINCT FROM $2 RETURNING order_id`, [subId, inv.id]);
       if (!claim.rowCount) return false;
@@ -573,15 +690,29 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     let order = await one('SELECT * FROM aag_orders WHERE id=$1 AND mode=$2', [id, MODE]);
     if (!order) throw new AagError(404, 'We could not find that order.');
     let charge = await one(`SELECT * FROM aag_charges WHERE stripe_invoice_id=$1`, [order.stripe_invoice_id]);
+    let awaitingPayment = false;
     // The webhook normally gets here first. If it is late, the thank-you page finishes the order itself.
     if (allowFinish && (!charge || charge.state !== 'done')) {
-      const inv = await stripe().invoices.retrieve(order.stripe_invoice_id);
+      const inv = await stripe().invoices.retrieve(order.stripe_invoice_id,{expand:['payment_intent']});
+      awaitingPayment = ['processing','requires_capture','succeeded'].includes(inv.payment_intent?.status);
       if (inv.status === 'paid') {
         try { await processPaidInvoice(inv); } catch (e) { log.error('AAG finish on return failed:', e.message); }
         order = await one('SELECT * FROM aag_orders WHERE id=$1', [id]);
         charge = await one(`SELECT * FROM aag_charges WHERE stripe_invoice_id=$1`, [order.stripe_invoice_id]);
       }
     }
+    let pending = (awaitingPayment || order.status === 'paid') && (!charge || charge.state !== 'done');
+    // A browser return may outrun a webhook. Never draw or track a partial total.
+    const open = await db.query("SELECT invoice_id FROM aag_offer_choices WHERE order_id=$1 AND state='open' UNION ALL SELECT invoice_id FROM aag_addon WHERE order_id=$1 AND state='open'",[id]);
+    for (const item of open.rows) {
+      if (!allowFinish) { pending = true; break; }
+      const inv = await stripe().invoices.retrieve(item.invoice_id,{expand:['payment_intent']});
+      if (inv.status === 'paid') {
+        try { await upgrades.paid(inv); }
+        catch (e) { pending=true; log.error('AAG upgrade reconciliation', e.message); }
+      } else if (inv.status !== 'void' && inv.payment_intent?.status !== 'requires_payment_method') pending=true;
+    }
+    if (pending) return {mode:MODE,status:'processing',option:order.option};
     const sub = order.stripe_subscription_id ? await one('SELECT * FROM aag_subscriptions WHERE stripe_subscription_id=$1', [order.stripe_subscription_id]) : null;
     const { rows: done } = await db.query(`SELECT step, quantity, keep_monthly, charged_cents, shop_order FROM aag_offer_choices
       WHERE order_id=$1 AND state='done' ORDER BY step`, [id]);
@@ -638,7 +769,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
   }
 
   // ------------------------------------------------------------------ routes
-  const upgrades = createOffers({ db, stripe, env, mode: MODE, key: LINK_SECRET, ready, makeOrder: createShopifyOrder,
+  const upgrades = createOffers({ db, stripe, env, mode: MODE, key: LINK_SECRET, ready, available, makeOrder: createShopifyOrder,
     grant: grantLifetime || (async () => { throw new Error('Lifetime grant is not wired'); }),
     eligible: eligibleLifetime || (async () => false), onPaid: sendUpgradeEmail, variants: VARIANTS, AagError, log });
 
@@ -675,7 +806,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
 
     r.get('/api/aag/config', (req, res) => {
       res.set('Cache-Control', 'no-store');
-      res.json({ mode: MODE, offerVersion: 2, open: open(), publishableKey: PK || null, upsells: upgrades.enabled(),
+      res.json({ mode: MODE, checkoutVersion: 3, offerVersion: 2, open: open(), publishableKey: PK || null, upsells: upgrades.enabled(),
         prices: { single: PRICE.single, shipping: PRICE.ship, monthly: PRICE.monthly },
         offers: Object.fromEntries(Object.entries(OFFERS).map(([k, o]) => [k, { title: o.title, packages: o.packages }])), states: STATES });
     });
@@ -709,9 +840,11 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     r.post('/api/aag/order/:id/tracked', origin, limiter(60, 10), async (req, res) => {
       try {
         await ready();
+        const final = await summary(clean(req.params.id,40),true);
+        if (final.status !== 'paid' || !final.orderName) return res.json({first:false});
         const q = await db.query(`UPDATE aag_orders SET tracked_at=now() WHERE id=$1 AND mode=$2 AND status='paid' AND tracked_at IS NULL RETURNING id`,
           [clean(req.params.id, 40), MODE]);
-        res.json({ first: q.rowCount === 1 });
+        res.json({ first: q.rowCount === 1, chargedTodayCents:final.chargedTodayCents });
       } catch (e) { fail(res, e, 'tracked'); }
     });
 

@@ -23,9 +23,11 @@
   }
 
   /* Capture attribution params on EVERY page so /greens -> /pages/greens redirects preserve them. */
-  var ATTR_KEYS = ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var ATTR_KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   try {
     var seen = JSON.parse(store('aag_attr') || '{}') || {};
+    // A new tagged visit starts a new set of IDs. Untagged hops retain the set.
+    if (ATTR_KEYS.some(function (k) { return !!param(k); })) seen = {};
     var changed = false;
     ATTR_KEYS.forEach(function (k) {
       var v = param(k);

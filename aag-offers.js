@@ -19,7 +19,8 @@ const schema = extra.schema('aag') + ';' + `CREATE TABLE IF NOT EXISTS aag_offer
   order_id TEXT NOT NULL REFERENCES aag_orders(id), step INTEGER NOT NULL, quantity INTEGER NOT NULL,
   keep_monthly BOOLEAN NOT NULL, state TEXT NOT NULL, invoice_id TEXT UNIQUE, shop_order TEXT, charged_cents INTEGER,
   granted BOOLEAN NOT NULL DEFAULT false, created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  PRIMARY KEY(order_id, step))`;
+  PRIMARY KEY(order_id, step));
+  ALTER TABLE aag_offer_choices ADD COLUMN IF NOT EXISTS receipt_sent BOOLEAN`;
 
 // Split `amount` cents over `units` units as at most two Shopify lines whose unit prices differ by one cent.
 function spread(variantId, units, amount) {
@@ -58,7 +59,7 @@ function variantsReady(variants = {}) {
   catch { return false; }
 }
 
-function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eligible, onPaid, variants, AagError, log = console }) {
+function createOffers({ db, stripe, env, mode, key, ready, available, makeOrder, grant, eligible, onPaid, variants, AagError, log = console }) {
   // Only the token issued with the first order authorizes a one-click charge. No order id, emailed link or
   // publishable key does.
   const token = id => crypto.createHmac('sha256', key).update('aag-checkout-offers:' + id).digest('hex');
@@ -68,7 +69,7 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
   const progress = async (c, order) => {
     const { rows } = await c.query('SELECT step,state,quantity,keep_monthly,charged_cents,shop_order FROM aag_offer_choices WHERE order_id=$1 ORDER BY step', [order.id]);
     const step = [1, 2, 3, 4].find(n => !rows.some(r => r.step === n && ['done', 'declined'].includes(r.state))) || 5;
-    return addon.describe(c,order,{ step, monthly: order.option === 'trial', history: rows.filter(r => r.state === 'done') });
+    return addon.describe(c,order,{ mode, step, monthly: order.option === 'trial', history: rows.filter(r => r.state === 'done') });
   };
   async function locked(id, fn) {
     await ready();
@@ -82,10 +83,18 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
       return result;
     } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e; } finally { c.release(); }
   }
+  async function notify(c, order, row, invoice, shop) {
+    if (!onPaid || row.receipt_sent) return;
+    let sent = false;
+    try { sent = !!(await onPaid(order,row,invoice,shop)); }
+    catch(e) { log.error('AAG upgrade email failed:',e.message); }
+    await c.query('UPDATE aag_offer_choices SET receipt_sent=$2 WHERE invoice_id=$1',[invoice.id,sent]);
+  }
   async function settle(c, order, row, invoice) {
     const offer = offers[row.step], amount = offer.packages[row.quantity];
     if (invoice.status !== 'paid' || invoice.amount_paid !== amount || invoice.currency !== 'usd' ||
         invoice.customer !== order.stripe_customer_id || invoice.id !== row.invoice_id) throw new Error('Paid upgrade does not match order');
+    if (invoice.livemode != null && invoice.livemode !== (mode === 'live')) throw new Error('Upgrade mode mismatch');
     const s = stripe();
     // Upsell 1 on a free-month order: an unticked "keep my monthly shipments" box replaces the monthly plan.
     if (row.step === 1 && order.stripe_subscription_id && !row.keep_monthly) {
@@ -101,7 +110,7 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
     const shop = await makeOrder(order, 'upgrade', invoice, { title: offer.title + ' x ' + row.quantity, lines: itemsFor(row.step, row.quantity, mode !== 'live', variants) });
     await c.query("UPDATE aag_offer_choices SET state='done', shop_order=$3, charged_cents=$4, granted=$5 WHERE order_id=$1 AND step=$2",
       [order.id, row.step, shop.name, invoice.amount_paid, granted]);
-    if (onPaid) Promise.resolve(onPaid(order, row, invoice, shop)).catch(e => log.error('AAG upgrade email failed:', e.message));
+    await notify(c,order,row,invoice,shop);
     return shop.name;
   }
   async function paid(invoice) {
@@ -112,7 +121,10 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
       const { rows } = await c.query('SELECT * FROM aag_offer_choices WHERE order_id=$1 AND step=$2', [id, Number(step)]);
       const choice = rows[0];
       if (!choice || choice.invoice_id !== invoice.id) throw new Error('Waiting for upgrade checkout record');
-      if (choice.state === 'done') return;
+      if (choice.state === 'done') {
+        if (choice.receipt_sent === false) await notify(c,order,choice,invoice,{name:choice.shop_order});
+        return;
+      }
       await settle(c, order, choice, invoice);
     });
   }
@@ -124,19 +136,24 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
       if (o.status !== 'paid') throw new AagError(409, 'Your original payment is still being confirmed.');
       if (!o.paid_at || Date.now() - new Date(o.paid_at).getTime() > 2 * 60 * 60 * 1000) throw new AagError(410, 'Your upgrade session has ended.');
       const state = await progress(c, o), step = state.step;
-      if (step === extra.ID) return addon.handle(c,o,state,body,progress);
-      if (step === 5 || body.action === 'status' || body.step !== step) return state;
-      if (!['accept', 'decline'].includes(body.action)) throw new AagError(400, 'Choose an offer or continue.');
+      if (step === extra.ID) {
+        if (body.step === step && body.action === 'accept') await available(step,1);
+        return addon.handle(c,o,state,body,progress);
+      }
+      if (step === 5 || (body.action !== 'status' && body.step !== step)) return state;
+      if (!['accept', 'decline', 'status'].includes(body.action)) throw new AagError(400, 'Choose an offer or continue.');
       const s = stripe(), row = (await c.query('SELECT * FROM aag_offer_choices WHERE order_id=$1 AND step=$2', [id, step])).rows[0];
       let inv = row && row.invoice_id ? await s.invoices.retrieve(row.invoice_id, { expand: ['payment_intent'] }) : null;
       if (inv && inv.status === 'paid') {
         if (row.state !== 'done') await settle(c, o, row, inv);
         return progress(c, o);
       }
+      if (inv && inv.status !== 'void' && (inv.status !== 'open' ||
+          !['requires_payment_method','requires_confirmation','requires_action'].includes(inv.payment_intent?.status)))
+        return {...state,processing:true};
+      if (body.action === 'status') return state;
       if (body.action === 'decline') {
         if (inv && inv.status !== 'void') {
-          if (['processing','succeeded','requires_capture'].includes(inv.payment_intent?.status))
-            return {...state,processing:true};
           await s.invoices.voidInvoice(inv.id);
         }
         await c.query(`INSERT INTO aag_offer_choices(order_id,step,quantity,keep_monthly,state) VALUES($1,$2,0,false,'declined')
@@ -146,8 +163,9 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
       }
       const quantity = body.quantity, amount = offers[step].packages[quantity];
       if (!Number.isInteger(quantity) || !amount) throw new AagError(400, 'Select a valid package.');
+      await available(step,quantity);
       const keep = step === 1 && o.option === 'trial' && body.keepMonthly === true;
-      if (row && row.state === 'open' && (row.quantity !== quantity || row.keep_monthly !== keep)) {
+      if (row && row.state === 'open' && (inv?.status === 'void' || row.quantity !== quantity || row.keep_monthly !== keep)) {
         // The buyer changed the package before paying: void the unpaid invoice and start a fresh one.
         if (inv && inv.status !== 'void') await s.invoices.voidInvoice(inv.id);
         await c.query('DELETE FROM aag_offer_choices WHERE order_id=$1 AND step=$2', [id, step]);
