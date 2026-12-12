@@ -78,7 +78,9 @@ function extraUnitUI({f, id, preview, request, getStripe, advance}) {
     const story=make(card,'article','story');
     const opening=make(story,'div','lead');
     const headshot=make(opening,'img','portrait');
-    headshot.src=new URL('aag-dan-avatar.jpg',localPhoto).href;
+    const portrait='aag-dan-avatar.jpg';
+    headshot.onerror=()=>{headshot.onerror=null;headshot.src=new URL(portrait,localPhoto).href;};
+    headshot.src=new URL(portrait+'?v=99917761781153607661796865870',checkoutPhoto).href;
     headshot.alt='';
     content.lead.flatMap(s=>s.startsWith("Hey, it's Dan. ")?[s.slice(0,14),s.slice(15)]:[s]).forEach(s=>make(opening,'p','line',s));
     content.sections.forEach(part=>{
