@@ -23,9 +23,32 @@
   if (!metaEl) return;
   var META = JSON.parse(metaEl.textContent);
   var orderId = param('o');
-  var previewMode = /[?&]preview=1(&|$)/.test(window.location.search);
+  var previewMode = !orderId && /[?&]preview=1(&|$)/.test(window.location.search);
   var token = '';
   try { if (orderId) token = sessionStorage.getItem('aag-upgrades-' + orderId) || ''; } catch (e) {}
+
+  /*EXTRA_UI*/
+  var extra = extraUnitUI({f:'aag', id:orderId,preview:previewMode,request:apiOffers,getStripe:ensureStripe,advance:advance});
+  var previewPaid = previewMode && param('extra') === 'paid';
+  function advance(data) {
+    if (data.mode) testBar(data.mode);
+    if (data.step === 'extra-unit') {
+      var pin = $('#pinned-bar-mount');
+      if (pin) pin.replaceChildren();
+      var root = $('#upsell-root');
+      root.style.padding = '0 14px';
+      syncStickyHeight();
+      extra.render(root,data);
+      return;
+    }
+    if (previewMode && data.addon) previewPaid = data.addon.state === 'done';
+    extra.track(data);
+    if (data.step !== step || $('[data-extra-unit]')) {
+      window.location.replace(routeForStep(data.step));
+      return;
+    }
+    syncSelections();
+  }
 
   var selectedIdx = META.defaultIndex || 0;
   var keepMonthly = false;
@@ -54,6 +77,13 @@
     if (orderId) {
       return dest + (dest.indexOf('?') < 0 ? '?' : '&') + 'o=' + encodeURIComponent(orderId);
     }
+    if (previewMode) {
+      var url = new URL(dest,location.href);
+      url.searchParams.set('preview','1');
+      if (param('plan')==='once') url.searchParams.set('plan','once');
+      if (previewPaid) url.searchParams.set('extra','paid');
+      return url.href;
+    }
     var planParam = param('plan');
     if (planParam) {
       return dest + (dest.indexOf('?') < 0 ? '?' : '&') + 'plan=' + encodeURIComponent(planParam);
@@ -67,7 +97,7 @@
       headers: { 'Content-Type': 'application/json' },
       referrerPolicy: 'no-referrer',
       cache: 'no-store',
-      body: JSON.stringify(Object.assign({ token: token, action: action, step: step }, extra || {}))
+      body: JSON.stringify(Object.assign({ token: token, action: action, step: step, supportsExtraUnit:true }, extra || {}))
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok) throw new Error(j.error || 'We could not confirm your selection. Try again.');
@@ -182,16 +212,17 @@
   }
 
   function triggerReveal(source) {
-    if (revealed) return;
+    if (revealed || $('[data-extra-unit]')) return;
     revealed = true;
     renderTopReveal();
     track('aag_upsell_reveal', { step: step, source: source });
   }
 
   function act(action) {
-    if (busy) return;
+    if (busy || $('[data-extra-unit]')) return;
     setError('');
     var pkg = META.packages[selectedIdx] || META.packages[0];
+    if (previewMode && action==='decline' && step===1) return advance(extra.sample());
     if (!orderId || !token) {
       if (action === 'decline' || previewMode) {
         window.location.href = routeForStep(step + 1);
@@ -227,7 +258,7 @@
       if (data.step === step) {
         throw new Error('Your upgrade is processing. Please tap again to confirm its status.');
       }
-      window.location.href = routeForStep(data.step || (step + 1));
+      advance(data);
     }).catch(function (e) {
       setBusy(false);
       setError((e && e.message) || 'We could not confirm your selection. Please try again.');
@@ -272,6 +303,10 @@
     });
   }
 
+  if (previewMode && step===1 && param('show')==='extra-unit') return advance(extra.sample());
+  window.addEventListener('pageshow',function(e){
+    if(e.persisted && orderId && token) window.location.reload();
+  });
   /* Mount video player */
   var vidCfg = (CFG.videos && CFG.videos['upsell-' + step]) || {};
   if (shared.mountPlayer) {
@@ -290,13 +325,9 @@
   /* Sync live step & recurring status from backend when arriving from checkout */
   if (orderId && token) {
     apiOffers('status').then(function (res) {
-      if (res.mode) testBar(res.mode);
+      if (busy) return;
       if (typeof res.monthly === 'boolean') monthly = res.monthly;
-      if (res.step && res.step > step) {
-        window.location.replace(routeForStep(res.step));
-        return;
-      }
-      syncSelections();
+      advance(res);
     }).catch(function () {
       syncSelections();
     });

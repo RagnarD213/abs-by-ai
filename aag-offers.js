@@ -5,6 +5,7 @@
 // Self-contained on purpose: nothing here is shared with the live Great Again T funnel (gat-*.js).
 'use strict';
 const crypto = require('crypto');
+const extra = require('./single-addon');
 
 // Fixed totals in cents, from the locked upsell pages.
 const offers = {
@@ -14,7 +15,7 @@ const offers = {
   4: { title: 'Abs By AI lifetime access', unit: 'lifetime', packages: { 1: 6700 } },
 };
 
-const schema = `CREATE TABLE IF NOT EXISTS aag_offer_choices (
+const schema = extra.schema('aag') + ';' + `CREATE TABLE IF NOT EXISTS aag_offer_choices (
   order_id TEXT NOT NULL REFERENCES aag_orders(id), step INTEGER NOT NULL, quantity INTEGER NOT NULL,
   keep_monthly BOOLEAN NOT NULL, state TEXT NOT NULL, invoice_id TEXT UNIQUE, shop_order TEXT, charged_cents INTEGER,
   granted BOOLEAN NOT NULL DEFAULT false, created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -63,10 +64,11 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
   const token = id => crypto.createHmac('sha256', key).update('aag-checkout-offers:' + id).digest('hex');
   const enabled = () => Boolean(key && (mode === 'test' || (mode === 'live' && env.AAG_UPSELLS_OPEN === '1' && variantsReady(variants))));
   const session = id => enabled() ? { offerToken: token(id) } : {};
+  const addon = extra.createAddon({f:'aag',db,mode,env,stripe,makeOrder,onPaid,OrderError:AagError});
   const progress = async (c, order) => {
     const { rows } = await c.query('SELECT step,state,quantity,keep_monthly,charged_cents,shop_order FROM aag_offer_choices WHERE order_id=$1 ORDER BY step', [order.id]);
     const step = [1, 2, 3, 4].find(n => !rows.some(r => r.step === n && ['done', 'declined'].includes(r.state))) || 5;
-    return { step, monthly: order.option === 'trial', history: rows.filter(r => r.state === 'done') };
+    return addon.describe(c,order,{ step, monthly: order.option === 'trial', history: rows.filter(r => r.state === 'done') });
   };
   async function locked(id, fn) {
     await ready();
@@ -104,6 +106,7 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
   }
   async function paid(invoice) {
     const { aag_order: id, aag_step: step } = invoice.metadata || {};
+    if (id && step === extra.ID) return locked(id,(c,o)=>addon.settle(c,o,invoice));
     if (!id || !offers[step]) throw new Error('Invalid upgrade invoice');
     return locked(id, async (c, order) => {
       const { rows } = await c.query('SELECT * FROM aag_offer_choices WHERE order_id=$1 AND step=$2', [id, Number(step)]);
@@ -119,8 +122,9 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
       !crypto.timingSafeEqual(Buffer.from(body.token), Buffer.from(token(id)))) throw new AagError(403, 'Please return to your order confirmation.');
     return locked(id, async (c, o) => {
       if (o.status !== 'paid') throw new AagError(409, 'Your original payment is still being confirmed.');
-      if (Date.now() - new Date(o.paid_at).getTime() > 2 * 60 * 60 * 1000) throw new AagError(410, 'Your upgrade session has ended.');
+      if (!o.paid_at || Date.now() - new Date(o.paid_at).getTime() > 2 * 60 * 60 * 1000) throw new AagError(410, 'Your upgrade session has ended.');
       const state = await progress(c, o), step = state.step;
+      if (step === extra.ID) return addon.handle(c,o,state,body,progress);
       if (step === 5 || body.action === 'status' || body.step !== step) return state;
       if (!['accept', 'decline'].includes(body.action)) throw new AagError(400, 'Choose an offer or continue.');
       const s = stripe(), row = (await c.query('SELECT * FROM aag_offer_choices WHERE order_id=$1 AND step=$2', [id, step])).rows[0];
@@ -130,9 +134,14 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
         return progress(c, o);
       }
       if (body.action === 'decline') {
-        if (inv && inv.status !== 'void') await s.invoices.voidInvoice(inv.id).catch(e => { if (!/void/i.test(e.message)) throw e; });
+        if (inv && inv.status !== 'void') {
+          if (['processing','succeeded','requires_capture'].includes(inv.payment_intent?.status))
+            return {...state,processing:true};
+          await s.invoices.voidInvoice(inv.id);
+        }
         await c.query(`INSERT INTO aag_offer_choices(order_id,step,quantity,keep_monthly,state) VALUES($1,$2,0,false,'declined')
           ON CONFLICT (order_id,step) DO UPDATE SET state='declined'`, [id, step]);
+        if (step === 1) await addon.begin(c,o,body);
         return progress(c, o);
       }
       const quantity = body.quantity, amount = offers[step].packages[quantity];
@@ -162,7 +171,7 @@ function createOffers({ db, stripe, env, mode, key, ready, makeOrder, grant, eli
       return { ...state, clientSecret: inv.payment_intent.client_secret, method: original.payment_method };
     });
   }
-  return { session, action, paid, enabled };
+  return { session, action, paid, enabled, addon };
 }
 
 module.exports = { createOffers, offers, itemsFor, variantsReady, schema };

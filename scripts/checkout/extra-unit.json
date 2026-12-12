@@ -1,0 +1,16 @@
+{
+  "gat": {
+    "title": "Add 1 extra bottle of Great Again T",
+    "detail": "One-time $39 USD charge with no added shipping. Your original order and any monthly shipments stay unchanged.",
+    "accept": "Pay {total} and add 1 bottle",
+    "decline": "No thanks, keep my order as is",
+    "receipt": "Great Again T (1 extra bottle)"
+  },
+  "aag": {
+    "title": "Add 1 extra tub of All American Greens",
+    "detail": "One-time $39 USD charge with no added shipping. Your original order and any monthly shipments stay unchanged.",
+    "accept": "Pay {total} and add 1 tub",
+    "decline": "No thanks, keep my order as is",
+    "receipt": "All American Greens (1 extra tub)"
+  }
+}

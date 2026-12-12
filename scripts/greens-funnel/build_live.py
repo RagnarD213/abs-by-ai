@@ -235,6 +235,17 @@ def seal_svg(grad_id, cls='guarantee-seal-svg', w=None):
     )
 
 
+def upgrade_scripts():
+    checkout = HERE.parent / 'checkout'
+    copy = json.loads((checkout / 'extra-unit.json').read_text(encoding='utf-8'))['aag']
+    shared = (checkout / 'extra-unit-ui.js').read_text(encoding='utf-8')
+    shared = shared.replace('/*EXTRA_COPY*/{}', json.dumps(copy, ensure_ascii=False))
+    pay = (HERE / 'live/aag-pay.js').read_text(encoding='utf-8')
+    upgrades = (HERE / 'live/aag-upgrades.js').read_text(encoding='utf-8')
+    return (pay.replace('/*EXTRA_RECEIPT*/null', json.dumps(copy['receipt'])),
+            upgrades.replace('/*EXTRA_UI*/', shared))
+
+
 def a1_header(links, context_html='', questions_href=None, is_sales=False):
     q_href = questions_href or links['questions']
     brand_href = links['quiz'] if is_sales else links['sales']
@@ -2442,8 +2453,7 @@ def build():
 
     # Read JS sources
     js_main = (HERE / 'live/aag.js').read_text(encoding='utf-8')
-    js_pay = (HERE / 'live/aag-pay.js').read_text(encoding='utf-8')
-    js_up = (HERE / 'live/aag-upgrades.js').read_text(encoding='utf-8')
+    js_pay, js_up = upgrade_scripts()
     assert '/*CFG*/{}' in js_main and '/*CFG*/{}' in js_pay and '/*CFG*/{}' in js_up
 
     def inject_cfg(src, links_map, **overrides):

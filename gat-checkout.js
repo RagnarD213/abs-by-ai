@@ -93,6 +93,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
           stripe_invoice_id TEXT PRIMARY KEY, order_id TEXT NOT NULL, kind TEXT NOT NULL, amount_cents INTEGER NOT NULL,
           state TEXT NOT NULL DEFAULT 'creating', shopify_order_id TEXT, shopify_order_name TEXT, email_sent_at TIMESTAMPTZ,
           last_error TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+        ALTER TABLE gat_orders ADD COLUMN IF NOT EXISTS addon_eligible BOOLEAN;
         ${offerSchema};
         CREATE INDEX IF NOT EXISTS gat_orders_sub ON gat_orders (stripe_subscription_id);
         CREATE INDEX IF NOT EXISTS gat_orders_invoice ON gat_orders (stripe_invoice_id);
@@ -217,8 +218,8 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
     const pi = invoice.payment_intent;
     if (!pi || invoice.amount_due !== amount) throw new Error(`GAT first invoice is ${invoice.amount_due}, expected ${amount}`);
     await db.query(`INSERT INTO gat_orders (id, mode, option, email, first_name, last_name, phone, sms_opt_in, ship, bill, agreed_at, agreed_terms,
-        ip, user_agent, attribution, stripe_customer_id, stripe_subscription_id, stripe_invoice_id, stripe_payment_intent_id, amount_cents)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, CASE WHEN $11 THEN now() END, $12,$13,$14,$15,$16,$17,$18,$19,$20)`,
+        ip, user_agent, attribution, stripe_customer_id, stripe_subscription_id, stripe_invoice_id, stripe_payment_intent_id, amount_cents, addon_eligible)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, CASE WHEN $11 THEN now() END, $12,$13,$14,$15,$16,$17,$18,$19,$20,true)`,
       [id, MODE, p.option, p.email, p.firstName, p.lastName, p.phone, p.sms, p.ship, p.bill, p.agree, p.agree ? TERMS_VERSION : null,
         clean(meta.ip, 60), clean(meta.ua, 300), p.attribution, customer.id, subId, invoice.id, pi.id, amount]);
     return { orderId: id, clientSecret: pi.client_secret, amount, mode: MODE, ...upgrades.session(id) };
@@ -285,6 +286,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
         { key: 'Text updates', value: order.sms_opt_in ? 'yes' : 'no' },
       ],
     };
+    if (upgrade?.beforeCreate) await upgrade.beforeCreate();
     const data = await shopify(`mutation($order: OrderCreateOrderInput!, $options: OrderCreateOptionsInput) {
       orderCreate(order: $order, options: $options) { order { id name } userErrors { field message } } }`,
       { order: input, options: { sendReceipt: !!upgrade && !testOrder, sendFulfillmentReceipt: false, inventoryBehaviour: 'BYPASS' } });
@@ -553,7 +555,9 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       }
     }
     const sub = order.stripe_subscription_id ? await one('SELECT * FROM gat_subscriptions WHERE stripe_subscription_id=$1', [order.stripe_subscription_id]) : null;
+    const addon = await upgrades.addon.receipt(id);
     return {
+      ...(addon ? {addon} : {}),
       mode: MODE, status: order.status, option: order.option, total: order.amount_cents / 100, currency: 'USD', firstName: order.first_name,
       orderName: charge && charge.shopify_order_name || null, tracked: !!order.tracked_at,
       subscriptionCanceled: Boolean(sub && sub.canceled_at),
@@ -691,7 +695,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
 
     r.get('/api/gat/config', (req, res) => {
       res.set('Cache-Control', 'no-store');
-      res.json({ mode: MODE, open: MODE !== 'off' && !!PK, publishableKey: PK || null,
+      res.json({ mode: MODE, offerVersion: 2, upsells: upgrades.enabled(), open: MODE !== 'off' && !!PK, publishableKey: PK || null,
         prices: { single: PRICE.single, shipping: PRICE.ship, monthly: PRICE.monthly }, states: STATES });
     });
 
@@ -768,7 +772,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     return r;
   }
 
-  return { router, sweep, mode: MODE, internals: { createOrder, processPaidInvoice, handleEvent, summary, account, accountLink, prices, createShopifyOrder,
+  return { router, sweep, mode: MODE, internals: { upgrades, createOrder, processPaidInvoice, handleEvent, summary, account, accountLink, prices, createShopifyOrder,
     confirmationEmail, reminderEmail, renewalEmail, cancelEmail, failedEmail } };
 }
 

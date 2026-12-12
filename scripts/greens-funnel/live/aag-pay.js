@@ -384,7 +384,9 @@
     var previewMode = /[?&]preview=1(&|$)/.test(window.location.search);
     var miss = function () { show($('#ty-wait'), false); show($('#ty-done'), false); show($('#ty-miss'), true); };
 
+    var unitReceipt = /*EXTRA_RECEIPT*/null;
     var OFFER_META = {
+      'extra-unit': { title:unitReceipt, imgs:['aag-web-front.png'], label:function(){return '';} },
       1: { title: 'All American Greens Prepaid Packs', imgs: ['aag-web-front.png', 'aag-web-three-quarter.png'], label: function (q) { return q + ' Additional Tubs'; } },
       2: { title: 'Eternal Burn AM + PM', imgs: ['aag-eternal-burn-am.webp', 'aag-eternal-burn-pm.webp'], label: function (q) { return q + ' AM + ' + q + ' PM ' + (q === 1 ? 'Bottle' : 'Bottles') + ' (' + (q * 2) + ' Bottles Total)'; } },
       3: { title: 'ACV Detox Gummies', imgs: ['aag-acv-detox-gummies.png'], label: function (q) { return q + ' ' + (q === 1 ? 'Bottle' : 'Bottles') + ' (' + (q * 30) + '-Day Supply)'; } },
@@ -471,7 +473,7 @@
               : '';
             return '<div class="r-line add">'
               + '<div class="receipt-thumb-box' + (isDuo ? ' duo' : '') + '">' + imgsHtml + '</div>'
-              + '<div class="r-line-copy"><strong>' + esc(o.title || m.title) + '</strong>'
+              + '<div class="r-line-copy"><strong>' + esc(o.step==='extra-unit' ? unitReceipt : o.title || m.title) + '</strong>'
               + '<span>' + esc(m.label(o.quantity)) + '</span>' + appNote + '</div>'
               + '<b class="r-line-price">' + esc(priceStr) + '</b></div>';
           }).join('');
@@ -497,19 +499,20 @@
     };
 
     if (previewMode && !id) {
+      var extraPaid = param('extra')==='paid';
       var pSingle = /[?&]plan=once(&|$)/.test(window.location.search);
       draw({
         mode: 'live',
         status: 'paid',
         option: pSingle ? 'single' : 'trial',
         total: pSingle ? 97 : 9.99,
-        chargedTodayCents: pSingle ? 9700 : 999,
+        chargedTodayCents: (pSingle ? 9700 : 999)+(extraPaid ? 3900 : 0),
         currency: 'USD',
         firstName: 'Preview',
         orderName: '',
         monthly: !pSingle,
         monthlyReplaced: false,
-        offers: []
+        offers: extraPaid ? [{step:'extra-unit',quantity:1,chargedCents:3900}] : []
       });
     } else if (/^[a-zA-Z0-9_-]{8,64}$/.test(id)) {
       poll();

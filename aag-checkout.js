@@ -103,6 +103,7 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
           stripe_invoice_id TEXT PRIMARY KEY, order_id TEXT NOT NULL, kind TEXT NOT NULL, amount_cents INTEGER NOT NULL,
           state TEXT NOT NULL DEFAULT 'creating', shopify_order_id TEXT, shopify_order_name TEXT, email_sent_at TIMESTAMPTZ,
           last_error TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
+        ALTER TABLE aag_orders ADD COLUMN IF NOT EXISTS addon_eligible BOOLEAN;
         ${offerSchema};
         CREATE INDEX IF NOT EXISTS aag_orders_sub ON aag_orders (stripe_subscription_id);
         CREATE INDEX IF NOT EXISTS aag_orders_invoice ON aag_orders (stripe_invoice_id);
@@ -228,8 +229,8 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
     const pi = invoice.payment_intent;
     if (!pi || pi.amount !== amount) throw new Error('Invoice payment intent mismatch');
     await db.query(`INSERT INTO aag_orders (id, mode, option, email, first_name, last_name, phone, sms_opt_in, ship, bill, agreed_at, agreed_terms,
-        ip, user_agent, attribution, stripe_customer_id, stripe_subscription_id, stripe_invoice_id, stripe_payment_intent_id, amount_cents)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, CASE WHEN $11 THEN now() END, $12,$13,$14,$15,$16,$17,$18,$19,$20)`,
+        ip, user_agent, attribution, stripe_customer_id, stripe_subscription_id, stripe_invoice_id, stripe_payment_intent_id, amount_cents, addon_eligible)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, CASE WHEN $11 THEN now() END, $12,$13,$14,$15,$16,$17,$18,$19,$20,true)`,
       [id, MODE, p.option, p.email, p.firstName, p.lastName, p.phone, p.sms, p.ship, p.bill, p.agree, p.agree ? TERMS_VERSION : null,
         clean(meta.ip, 60), clean(meta.ua, 300), p.attribution, customer.id, subId, invoice.id, pi.id, amount]);
     return { orderId: id, clientSecret: pi.client_secret, amount, mode: MODE, ...upgrades.session(id) };
@@ -297,6 +298,7 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
         { key: 'Text updates', value: order.sms_opt_in ? 'yes' : 'no' },
       ],
     };
+    if (upgrade?.beforeCreate) await upgrade.beforeCreate();
     const data = await shopify(`mutation($order: OrderCreateOrderInput!, $options: OrderCreateOptionsInput) {
       orderCreate(order: $order, options: $options) { order { id name } userErrors { field message } } }`,
       { order: input, options: { sendReceipt: false, sendFulfillmentReceipt: false, inventoryBehaviour: 'BYPASS' } });
@@ -306,10 +308,10 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
   }
 
   // ------------------------------------------------------------------ email
-  async function send(to, subject, html, from) {
+  async function send(to, subject, html, from, dedup) {
     if (!RESEND) { log.warn('AAG email skipped (no key):', subject); return false; }
     const r = await fetchImpl('https://api.resend.com/emails', {
-      method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json' },
+      method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json', ...(dedup ? {'Idempotency-Key':dedup} : {}) },
       body: JSON.stringify({ from: from || FROM, to: [to], reply_to: SUPPORT, subject: (MODE === 'test' ? '[TEST] ' : '') + subject, html }),
     });
     if (!r.ok) { log.error('AAG email failed:', r.status, (await r.text()).slice(0, 200)); return false; }
@@ -385,7 +387,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       + button(accountLink(o.id), 'Update My Card') + `<p>If you would rather stop your monthly delivery, you can cancel on the same page.</p>`)];
   }
   function upgradeEmail(o, row, invoice, shop) {
-    const offer = OFFERS[row.step];
+    const offer = row.product || OFFERS[row.step];
     const replaced = row.step === 1 && o.option === 'trial' && !row.keep_monthly;
     if (row.step === 4) {
       return ['Your Abs By AI lifetime access is ready', shell(`${esc(o.first_name)}, your Abs By AI lifetime access is ready.`,
@@ -403,6 +405,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
   }
   async function sendUpgradeEmail(o, row, invoice, shop) {
     const mail = upgradeEmail(o, row, invoice, shop);
+    if (row.product) return send(o.email, mail[0], mail[1], null, 'aag-extra-'+invoice.id);
     return send(o.email, mail[0], mail[1]);
   }
 
@@ -584,6 +587,8 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       WHERE order_id=$1 AND state='done' ORDER BY step`, [id]);
     const offers = done.map(r => ({ step: r.step, title: OFFERS[r.step].title, quantity: r.quantity, unit: OFFERS[r.step].unit,
       chargedCents: r.charged_cents, keepMonthly: r.keep_monthly, orderName: r.shop_order || null }));
+    const addon = await upgrades.addon.receipt(id);
+    if (addon) offers.unshift(addon);
     const monthlyReplaced = Boolean(sub && sub.replaced_at);
     return {
       mode: MODE, status: order.status, option: order.option, total: order.amount_cents / 100, currency: 'USD', firstName: order.first_name,
@@ -670,7 +675,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
 
     r.get('/api/aag/config', (req, res) => {
       res.set('Cache-Control', 'no-store');
-      res.json({ mode: MODE, open: open(), publishableKey: PK || null, upsells: upgrades.enabled(),
+      res.json({ mode: MODE, offerVersion: 2, open: open(), publishableKey: PK || null, upsells: upgrades.enabled(),
         prices: { single: PRICE.single, shipping: PRICE.ship, monthly: PRICE.monthly },
         offers: Object.fromEntries(Object.entries(OFFERS).map(([k, o]) => [k, { title: o.title, packages: o.packages }])), states: STATES });
     });
