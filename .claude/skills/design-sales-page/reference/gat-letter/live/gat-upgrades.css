@@ -8,3 +8,4 @@
 .gu .gu-price{background:#eaf5ed;border:1px solid #27764e;border-radius:8px;padding:14px 16px;font-size:17px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
 .gu .gu-charge{line-height:1.45;margin:12px 0 18px}
 .gu .gu-buy:disabled{opacity:.65;cursor:wait}
+.gu .gu-tub-heading:focus{outline:none}

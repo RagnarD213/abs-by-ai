@@ -13,9 +13,14 @@ const html=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="
   const browser=await chromium.launch({channel:'chrome',args:['--mute-audio']});
   try{
     fs.mkdirSync('preview',{recursive:true});
-    fs.writeFileSync('preview/index.html',html.replace('data-preview="false"','data-preview="true"')
-      .replace('<script src="/gat-upgrades.js" defer></script>','<script>history.replaceState(null,"","?show=4");</script><script src="gat-upgrades.js" defer></script>'));
+    fs.writeFileSync('preview/index.html',html.replace('data-preview="false"','data-preview="true" data-preview-step="4"')
+      .replace('<script src="/gat-upgrades.js" defer></script>','<script src="gat-upgrades.js" defer></script>'));
     fs.writeFileSync('preview/gat-upgrades.js',upgradeScript());
+    const sample=await browser.newPage({viewport:{width:390,height:844}});
+    await sample.goto(require('node:url').pathToFileURL(require('node:path').resolve('preview/index.html')).href,{waitUntil:'domcontentloaded'});
+    await sample.getByText('Pay $39.00 and add 1 tub').click({timeout:5000});
+    await sample.getByText(/1 extra tub/).waitFor({timeout:5000});
+    await sample.close();
     for(const width of [390,1440]){
       const page=await browser.newPage({viewport:{width,height:width===390?844:900}});
       page.setDefaultTimeout(6000);

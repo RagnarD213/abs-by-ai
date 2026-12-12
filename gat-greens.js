@@ -14,12 +14,12 @@ const schema = `
   ALTER TABLE gat_offer_choices ADD COLUMN IF NOT EXISTS sales_tax_cents INTEGER;
   CREATE TABLE IF NOT EXISTS gat_greens_dispatch(invoice_id TEXT PRIMARY KEY)`;
 
+// The checkout app has read_products. Supplier routing is verified in
+// Shopify Admin before enabling the specific Rocktomic SKU for this mode.
 const inventoryQuery = `query {
   productVariant(id:"gid://shopify/ProductVariant/68915171754306"){
     title sku product{title status}
-    inventoryItem{requiresShipping tracked inventoryLevels(first:10){
-      nodes{location{isActive fulfillmentService{serviceName}} quantities(names:["available"]){quantity}}
-    }}
+    availableForSale sellableOnlineQuantity inventoryItem{requiresShipping tracked}
   }
 }`;
 
@@ -27,7 +27,7 @@ function createGreens({db,env,mode,shopify,stripe,makeOrder,GatError}) {
   const taxCode = env[mode==='live'?'GAT_TAX_CODE_SUPPLEMENT':'GAT_TEST_TAX_CODE_SUPPLEMENT'];
   async function available(order) {
     const a=order.ship;
-    if (env.GAT_GREENS_UPSELL !== mode || !['live','test'].includes(mode) ||
+    if (env.GAT_GREENS_UPSELL !== mode+':Rocktomic:ROC937' || !['live','test'].includes(mode) ||
         env.AAG_SHOPIFY_VARIANT_ID !== variant || env.GAT_SHOPIFY_SHOP !== '1yar3v-ie.myshopify.com' ||
         !/^txcd_[0-9]{8}$/.test(taxCode || '') || !a?.address1 || !a.city || !a.state || !a.zip || a.country!=='US')
       return false;
@@ -36,8 +36,7 @@ function createGreens({db,env,mode,shopify,stripe,makeOrder,GatError}) {
       const item=v.inventoryItem;
       return v.sku==='ROC937' && v.title==='1 tub' && v.product.title===offer.title &&
         v.product.status==='ACTIVE' && item.requiresShipping && item.tracked &&
-        item.inventoryLevels.nodes.some(({location,quantities})=>location.isActive &&
-          /rocktomic/i.test(location.fulfillmentService?.serviceName || '') && quantities[0]?.quantity>0);
+        v.availableForSale && v.sellableOnlineQuantity>0;
     } catch { return false; }
   }
 
@@ -50,7 +49,7 @@ function createGreens({db,env,mode,shopify,stripe,makeOrder,GatError}) {
         md.gat_step!=='4' || md.product_id!==GREENS || md.base_cents!==String(base) || md.variant_id!==variant)
       throw new Error('Greens invoice mismatch');
     const quote=invoiceAmounts(inv,base,true);
-    if (row.charged_cents!=null && row.charged_cents!==quote.total) throw new Error('Greens total changed');
+    if (row.charged_cents!=null && (row.charged_cents!==quote.total || row.sales_tax_cents!==quote.tax)) throw new Error('Greens total changed');
     return quote;
   }
 

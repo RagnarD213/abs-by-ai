@@ -78,7 +78,7 @@
     } else if (!paid.length) host.append(el('p','No upgrades added.'));
     for (const item of paid) {
       if(item.product_id===GREENS){
-        host.append(el('p',cfg[GREENS].receipt+' · '+format(item.charged_cents)+
+        host.append(el('p',(cfg[GREENS]?.receipt || 'All American Greens (1 extra tub)')+' · '+format(item.charged_cents)+
           (item.sales_tax_cents?' (incl. '+format(item.sales_tax_cents)+' tax)':'')));
         if(!preview && id && mode) try {
           const event='gat_greens_upgrade_paid'+(mode==='live'?'':'_test'), key=event+'-'+id;
@@ -146,7 +146,7 @@
   function renderGreens(){
     const product=cfg[GREENS], image=el('img',null,'gu-tub');
     image.src=product.image; image.alt=product.title;
-    const title=el('h1',product.title);title.tabIndex=-1;
+    const title=el('h1',product.title,'gu-tub-heading');title.tabIndex=-1;
     const note=el('p',preview?'Store preview · No charges or shipments':'Your original order is confirmed','gu-note');
     const price=el('div',null,'gu-price'), amount=el('strong',format(fourth.amount));
     price.append(el('span',product.labels[1]),amount);
@@ -246,7 +246,7 @@
     if(preview){
       monthly=params.get('plan')!=='once';
       document.querySelector('.ty-in')?.setAttribute('hidden','');
-      return apply(params.get('show')==='extra-unit'?extra.sample():{step:params.get('show')==='4'?4:1});
+      return apply(params.get('show')==='extra-unit'?extra.sample():{step:params.get('show')==='4' || host.dataset.previewStep==='4'?4:1});
     }
     if(!id) return;
     if(!token) {

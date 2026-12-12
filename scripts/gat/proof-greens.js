@@ -8,8 +8,8 @@ async function proof(){
   const db=new (newDb().adapters.createPg().Pool)();
   const invs=[],orders=[],env={GAT_STRIPE_SECRET_KEY:'sk_live_fixture',GAT_LINK_SECRET:'fixture',
     GAT_SHOPIFY_SHOP:'1yar3v-ie.myshopify.com',GAT_SHOPIFY_CLIENT_ID:'fixture',GAT_SHOPIFY_CLIENT_SECRET:'fixture',
-    GAT_TAX_CODE_SUPPLEMENT:'txcd_00000001',GAT_UPSELLS_OPEN:'1',GAT_GREENS_UPSELL:'live',AAG_SHOPIFY_VARIANT_ID:variant};
-  let grants=0,checks=0,stock=5,serviceName='Rocktomic',tax=312;
+    GAT_TAX_CODE_SUPPLEMENT:'txcd_00000001',GAT_UPSELLS_OPEN:'1',GAT_GREENS_UPSELL:'live:Rocktomic:ROC937',AAG_SHOPIFY_VARIANT_ID:variant};
+  let grants=0,checks=0,stock=5,tax=312;
   const stripe={
     paymentIntents:{retrieve:async()=>({status:'succeeded',customer:'cus',payment_method:'pm'})},
     invoices:{
@@ -44,8 +44,7 @@ async function proof(){
     if(query.includes('productVariant(')){
       assert.ok(query.includes(variant));
       return ok({data:{productVariant:{title:'1 tub',sku:'ROC937',product:{status:'ACTIVE',title:'All American Greens'},
-        inventoryItem:{tracked:true,requiresShipping:true,inventoryLevels:{nodes:[
-          {location:{isActive:true,fulfillmentService:{serviceName}},quantities:[{quantity:stock}]}]}}}}});
+        inventoryItem:{tracked:true,requiresShipping:true},availableForSale:stock>0,sellableOnlineQuantity:stock}}});
     }
     if(query.includes('orders(first'))return ok({data:{orders:{nodes:[]}}});
     assert.ok(query.includes('orderCreate'));orders.push(variables);
@@ -61,7 +60,7 @@ async function proof(){
     await db.query(`INSERT INTO gat_orders(id,mode,option,status,email,first_name,last_name,ship,paid_at,stripe_customer_id,
         stripe_payment_intent_id,stripe_subscription_id,amount_cents) VALUES($1,'live',$2,'paid','buyer@example.invalid','Test','Buyer',$3,now(),'cus','pi',$4,$5)`,
       [id,option,ship,option==='trial'?'sub':null,option==='trial'?999:9700]);
-    const act=(action,props={})=>u.action(id,{...u.session(id),token:u.session(id).offerToken,step:4,action,supportsGreens:modern,...props});
+    const act=(action,props={})=>u.action(id,{token:u.session(id).offerToken,step:4,action,supportsGreens:modern,...props});
     for(let step=1;step<=3;step++)await act('decline',{step});
     return {id,act};
   }
@@ -93,7 +92,7 @@ async function proof(){
     await assert.rejects(u.paid({...i,metadata:{...i.metadata,product_id:APP}}),/mismatch/);
     await assert.rejects(u.paid({...i,amount_paid:1}),/Unconfirmed/);
     env.GAT_GREENS_UPSELL='off';env.AAG_SHOPIFY_VARIANT_ID='';
-    if(option==='trial') await u.paid(i);
+    if(option==='trial') await app.handleEvent({type:'invoice.paid',data:{object:{id:i.id}}});
     assert.equal((await act('status')).step,5);
     await u.paid(i);await u.paid(i);
     assert.equal(orders.length,count+1);
@@ -112,18 +111,19 @@ async function proof(){
     assert.equal(receipt.history[0].charged_cents,quote.total);
     assert.equal(receipt.monthly,option==='trial'?67:null);
     assert.equal(grants+checks,0);
-    env.GAT_GREENS_UPSELL='live';env.AAG_SHOPIFY_VARIANT_ID=variant;
+    assert.equal((await db.query('SELECT stripe_subscription_id FROM gat_orders WHERE id=$1',[id])).rows[0].stripe_subscription_id,option==='trial'?'sub':null);
+    env.GAT_GREENS_UPSELL='live:Rocktomic:ROC937';env.AAG_SHOPIFY_VARIANT_ID=variant;
   }
   const skip=await buyer();
   await skip.act('quote',selection);
   assert.equal((await skip.act('decline',selection)).step,5);
   assert.equal(invs.at(-1).status,'void');assert.equal((await app.summary(skip.id,false)).history.length,0);
   for(const reason of ['stock','supplier','mapping','rollback','legacy']){
-    stock=reason==='stock'?0:5;serviceName=reason==='supplier'?'Other':'Rocktomic';
-    env.AAG_SHOPIFY_VARIANT_ID=reason==='mapping'?'':variant;env.GAT_GREENS_UPSELL=reason==='rollback'?'off':'live';
+    stock=reason==='stock'?0:5;
+    env.AAG_SHOPIFY_VARIANT_ID=reason==='mapping'?'':variant;env.GAT_GREENS_UPSELL=reason==='rollback'?'off':reason==='supplier'?'live:Other:ROC937':'live:Rocktomic:ROC937';
     const b=await buyer('single',reason!=='legacy');
     assert.equal((await b.act('status')).offer.productId,APP);
-    env.AAG_SHOPIFY_VARIANT_ID=variant;env.GAT_GREENS_UPSELL='live';
+    env.AAG_SHOPIFY_VARIANT_ID=variant;env.GAT_GREENS_UPSELL='live:Rocktomic:ROC937';
     await assert.rejects(b.act('accept-greens',selection),e=>e.status===409);
     if(reason!=='legacy')continue;
     await b.act('accept',{quantity:1});
