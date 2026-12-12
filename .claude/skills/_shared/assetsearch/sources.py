@@ -54,7 +54,7 @@ def catalog(d,checks,filing):
             tags=tags,start=s.get('in'),end=s.get('out'),frames=ch.get('source_frames'),uses=c.get('used_in'),
             shape={'9x16':'portrait','16x9':'landscape','1x1':'square'}.get(c.get('aspect')),
             format=join(c.get('aspect'),c.get('codec'),c.get('fps'),str(c.get('width'))+'x'+str(c.get('height'))),
-            preview='Media/clip-library/contact/'+i+'.jpg',history=c.get('description') if c.get('identity_note') else None,
+            preview='Media/clip-library/contact/'+i+'.jpg',history=c.get('description') if c.get('identity_note') else None,corrected=bool(c.get('identity_note')),
             **fields(c,'approval intended_use favorite added duration exercise grade usable_action drive_id status approved_demo_source_shots'))
         low=re.search(r'from clip ([0-9.]+) s or later',notes)
         if low:r['range']=[float(low[1]),c['duration']]
@@ -134,7 +134,7 @@ def roll(d,ws,link=None):
             h=c.get('human_locked') or {}
             fixed=val(h.get('exercise')) or (c.get('exercise') if c.get('confirmed') and review.get('locked') else '')
             title=val(a.get('text')) if typ=='take' else fixed or join(a.get('action'),a.get('description'))
-            if not title:continue
+            if not title or (typ=='take' and not any(ch.isalnum() for ch in str(title))):continue
             begin,end=a.get('start',a.get('in')),a.get('end',a.get('out'))
             r=dict(base,id=sid('T' if typ=='take' else 'S',rid,begin,end,a.get('candidate_id') or a.get('take',n)),roll=rid,
                 name=title,precision=typ,start=begin,end=end,
@@ -151,7 +151,7 @@ def roll(d,ws,link=None):
             text.append(t)
             times.append([w.get('start'),w.get('end')])
     track=dict(text=' '.join(text),times=times,scope=base['scope'],base=base,blocked=base['state']=='excluded')
-    return rows,track,[file,bool(takes or times),bool(times)]
+    return rows,track,[file,any(x['precision']=='take' for x in rows) or bool(times),bool(times)]
 
 def reports(records,cuts):
     for t in records:
@@ -193,7 +193,8 @@ def supplement(db,history):
             if replacement.get('context_only'):
                 x.update(state='pending',intended_use='context only',reason=replacement['context_only'])
             if replacement.get('corrected_action'):
-                x.update(history=x['name'],name=replacement['corrected_action'])
+                x.update(history=x['name'],name=replacement['corrected_action'],corrected=True)
+                x['tags']=join(x.get('source',{}).get('file'),replacement['observed'],x.get('intended_use'))
         elif not v['match'] or v.get('receipt_match') is False:
             x.update(state='excluded',reason='file differs from saved identity')
         elif not x.get('receipt'):

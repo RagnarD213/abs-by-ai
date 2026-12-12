@@ -16,7 +16,7 @@ const el=id=>document.getElementById(id), out=document.querySelector('main'), pu
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
 const synonyms={roller:'wheel',crunches:'crunch',curls:'curl',abs:'ab',poolside:'pool',skipping:'jump',vertical:'portrait',horizontal:'landscape',dumbbells:'dumbbell',squats:'squat',whoosh:'swoosh'}
 const tok=s=>norm(s).split(' ').filter(x=>x&&!['in','on','a','an','doing','the','of','with','for','clip','footage','video'].includes(x)).map(x=>synonyms[x]||x)
-const list=catalog.rows.map(r=>[r,new Set(tok([r.name,r.tags,r.file,r.kind,r.id,r.provider,r.shoot,r.shape].join(' ')))])
+const list=catalog.rows.map(r=>[r,new Set(tok([r.name,r.tags,r.corrected?'':r.file,r.kind,r.id,r.provider,r.shoot,r.shape].join(' ')))])
 el('stamp').textContent='Offline · '+catalog.built+' · '+catalog.version+' · Search never grants approval.'+(Date.now()-Date.parse(catalog.built)>21600000?' Check freshness before use.':'')
 for(const k of [...new Set(list.map(x=>x[0].kind))].sort())put(el('kind'),'option',k)
 let n=25

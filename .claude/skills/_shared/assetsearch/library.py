@@ -73,7 +73,7 @@ def install(blob):
         rows=[x for x in db['rows'] if x['scope']=='business']
         public={k:meta[k] for k in ('built','version')}
         public['gap_count']=len(db['gaps'])
-        public['rows']=[{k:x[k] for k in ('id','name','kind','origin','precision','start','end','frames','shoot','format','state','reason','notes','path','uses','tags','ref','shape','availability','provider','range','file','speech_check','copies') if k in x} for x in rows]
+        public['rows']=[{k:x[k] for k in ('id','name','kind','origin','precision','start','end','frames','shoot','format','state','reason','notes','path','uses','tags','ref','shape','availability','provider','range','file','speech_check','copies','corrected') if k in x} for x in rows]
         atomic(HOME/'data.js',b'const catalog='+encode(public).replace(b'<',b'\\u003c')+b';')
         atomic(HOME/'index.html',(BASE/'search.html').read_bytes())
         atomic(HOME/'version.json',meta)
@@ -160,7 +160,7 @@ def search(db,query,scope='business',kind='',mode='',history=False,limit=15,audi
             continue
         raw=x['name']
         if exact and q not in norm(raw):continue
-        hay=raw+' '+x.get('tags','')+' '+x.get('shape','')+' '+x.get('provider','')+' '+x.get('file','')+' '+x.get('shoot','')+' '+x['kind']
+        hay=raw+' '+x.get('tags','')+' '+x.get('shape','')+' '+x.get('provider','')+' '+('' if x.get('corrected') else x.get('file',''))+' '+x.get('shoot','')+' '+x['kind']
         if not ts.issubset(tokens(hay)):continue
         score=80 if q in norm(raw) else 42
         score+=dict(real=44,ai=18,stock=6).get(x['kind'],0)

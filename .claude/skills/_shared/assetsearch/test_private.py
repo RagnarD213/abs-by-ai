@@ -215,6 +215,16 @@ print(x[0]['id'])"""
         self.put(self.root/'Media/clip-library/catalog.json',self.cat)
         self.assertFalse(result())
 
+    def test_corrected_filename(self):
+        f=self.h/'old-action.txt'
+        f.write_text('fixture')
+        self.cat['clips'][0].update(exercise='New motion',description='Old action',identity_note='Checked by editor',library_path=f.name)
+        self.put(self.root/'Media/clip-library/catalog.json',self.cat)
+        self.call('events','sync')
+        self.assertEqual(self.results('new motion')[0]['id'],'B0001')
+        self.assertFalse(self.results('old'))
+        self.assertEqual(self.results('B0001')[0]['path'],str(f))
+
     def test_historical_checks(self):
         self.cat['clips'][0]['content_key']='saved'
         self.put(self.root/'Media/clip-library/catalog.json',self.cat)

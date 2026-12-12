@@ -268,7 +268,7 @@ def publish(full=False):
             proofs=read(HOME/'history-results.json',{})
             # In-place changes need not change a folder's timestamp. Check only the
             # paths that supplied supplemental evidence, during a bounded full check.
-            history_stat=digest([(r['path'],info(Path(r['path']))) for k in ('checks','aliases','rolls','repeats')
+            history_stat=digest([(r['path'],info(Path(r['path']))) for k in ('checks','aliases','rolls','repeats','verified_files')
                                  for r in proofs.get(k,[]) if r.get('path')])
             roots=list(CFG['folders'])
             known={x[0] for x in roots}
