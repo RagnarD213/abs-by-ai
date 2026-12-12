@@ -1,5 +1,7 @@
 # Handoff: All American Greens VSL (WV-08), round 4 (Codex Astra 6.3, M6)
 
+> **Ownership (2026-12-12 08:40):** Dan's own Codex chat (thread 01a26aaf) owns this round. A background Codex run Claude started by mistake (01a26aac) was stopped; it only read files and ran editcap acquire, which Claude released. Run editroute pick and editcap acquire yourself.
+
 Kind: AD (the All American Greens VSL). Dan marked this a critical edit.
 Written 2026-12-12 by Claude (Opus 5.5), the round 1 to 3 editor. Dan assigned round 4 to Codex `gpt-6.3-astra`, effort high: "make a handoff to continue this edit using Codex Astra 6.3 for the next round. This is a critical edit."
 

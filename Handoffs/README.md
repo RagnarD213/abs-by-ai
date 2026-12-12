@@ -11,7 +11,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [All American Greens VSL (WV-08) round 4](handoff-20261212-wv08-aag-vsl-round4-codex.md), 2026-12-12. **STARTED 2026-12-12 by Claude: Codex exec gpt-6.3-astra high on M6, session 01a26aac-840e-70f0-b15c-f48ad2d2028e, log ~/ew/WV-08/r4/logs/codex_r4.log.** Dan's full-draft notes: counter in, transition fixes, ingredient/drinking clips, graphics options, patriotic flag screens; Neon then Opus reviews.
+- [All American Greens VSL (WV-08) round 4](handoff-20261212-wv08-aag-vsl-round4-codex.md), 2026-12-12. **STARTED 2026-12-12 by Dan in Codex (gpt-6.3-astra, thread 01a26aaf) on M6.** Dan's full-draft notes: counter in, transition fixes, ingredient/drinking clips, graphics options, patriotic flag screens; Neon then Opus reviews.
 - [4. Great Again T Upsell 4 • one tub of Greens for $39](handoff-20261211-gat-upsell4-greens.md), 2026-12-11. **OPEN. Dan starts first in Codex on M6.** Replace Abs By AI for new Great Again T orders once Greens is available.
 - [5. Both confirmation-page cross-sells](handoff-20261211-both-receipt-cross-sells.md), 2026-12-11. **OPEN. Dan starts after #4's code changes in Codex on M6.** Offer each product on the other receipt. Suppress repeats for buyers who already bought it.
 
