@@ -21,7 +21,7 @@ def handoff_time(job):
 
 
 def current(entry, ready_at):
-    if entry.get("state") not in ("active", "stalled", "promoted", "waiting", "parked"):
+    if entry.get("state") not in ("active", "stalled", "promoted", "waiting", "parked", "review", "returning", "paused", "checked"):
         return False
     last_work = max(entry.get(field, 0) for field in
                     ("registered", "active_since", "last_seen", "waiting_since"))

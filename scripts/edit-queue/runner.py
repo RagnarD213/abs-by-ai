@@ -2,7 +2,7 @@
 """Run ONE queue job inside its slot: one editor -> one cross-review -> hand to Dan or park.
 
 Started detached by dispatcher.py, which has already claimed the job with this process's pid. The claim
-stays live for the whole run, so the review (a watch pass counts as a build) happens inside the same slot.
+stays live for the whole run. Internal review can release production capacity separately.
 The runner never edits video and never decides quality: it launches sessions, keeps the heartbeat, reads
 the files they leave behind, and records the result.
 
@@ -32,9 +32,18 @@ def qcmd(*args):
     return subprocess.run([sys.executable, QUEUE_PY, *args], capture_output=True, text=True)
 
 
+def cap(action,job):
+    path=Path(eq.CODE_ROOT)/'.claude/skills/_shared/editcap'
+    if not (path/'sharing.py').exists():
+        return 0
+    return subprocess.run([sys.executable,str(path/'editcap.py'),action,job]).returncode
+
+
 def heartbeat_loop(job_id, stop, minutes):
     while not stop.wait(minutes * 60):
         qcmd("heartbeat", job_id)
+        if os.getenv('EDIT_OWNER') and os.getenv('GATE_GROUP')==job_id:
+            cap('heartbeat',job_id)
 
 
 class SessionInterrupted(RuntimeError):
@@ -143,7 +152,7 @@ def review_request(workdir, job, executor, cfg, info, brief, report, number):
     if not editor:
         raise ValueError("Unknown editor " + model)
     files = dict.fromkeys([*info["files"], info["review_copy"]])
-    return json.dumps(dict(directory=str(workdir), round=number, editor=editor,
+    return json.dumps(dict(directory=str(workdir), id=job['id'], round=number, editor=editor,
                            brief=str(brief), report=str(report), title=job.get("title") or job["id"],
                            kind=job["id"] + " " + job.get("kind", ""),
                            videos={str(p):sha256(p) for p in files if Path(p).suffix.lower() in (".mp4",".mov",".m4v")}))
@@ -542,6 +551,7 @@ def main():
     if len(sys.argv) > 2 and sys.argv[1] == "--batch":
         return eq.sibling("batch_runner").main(sys.argv[2])
     job_id, executor, run_id = sys.argv[1:4]
+    os.environ.update(EDIT_OWNER='queue-'+run_id,GATE_GROUP=job_id)
     launch_state = sys.argv[4] if len(sys.argv) > 4 else "ready"
     no_budget = "--no-budget" in sys.argv[5:]
     cfg = eq.load_config()
@@ -575,6 +585,9 @@ def main():
     try:
         if cfg.get("review", {}).get("reviews_per_candidate") != 1:
             raise ValueError("review.reviews_per_candidate must remain 1; repeated supervisory loops are disabled")
+        result=cap('acquire',job_id)
+        if result and (result!=3 or cap('wait',job_id)!=0):
+            raise RuntimeError('No verified edit slot')
         prior_delivery = None
         for stale in ("DELIVERY.json", "BLOCKED.md"):          # a revision run must earn these again
             p = os.path.join(workdir, stale)
@@ -769,6 +782,8 @@ def main():
                 qcmd("stall", job_id, "--note", note)
             else:
                 qcmd("set", job_id, state, "--by", f"edit queue ({executor})", "--note", note)
+        if state not in ('delivered','draft_review'):
+            cap('release',job_id)
         qcmd("release", job_id)
         with q.locked():                       # a finished revision is no longer pending
             data = q.load(); j = q.find(data, job_id)

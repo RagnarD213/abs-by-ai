@@ -19,7 +19,7 @@ def ranges(first,count,limit=150,pad=3):
         low=max(first,start-pad)
         yield dict(first=low,count=min(stop+pad,end)-low,keep=start,offset=start-low,length=stop-start)
 
-def run(job,folder,first,count,inputs,params,build,verify,limit=150,pad=3):
+def run(job,folder,first,count,inputs,params,build,verify,limit=150,pad=3,unit_seconds=0):
     """build(range_dict, empty_directory) creates a padded cache. verify checks every expected output."""
     if renderq.held_by_me() or os.environ.get('GATE_OFF')=='1':
         raise RuntimeError('Call the piece runner outside a render slot with the queue enabled')
@@ -35,7 +35,7 @@ def run(job,folder,first,count,inputs,params,build,verify,limit=150,pad=3):
             except (FileNotFoundError,ValueError):old={}
             cache=root/old.get('cache','')
             if not (old.get('fingerprint')==digest and cache.parent==root and cache.is_dir() and verify(part,cache)):
-                with renderq.slot('%s key %s +%s'%(job,part['keep'],part['length']),group=job,drives=[str(root)]) as held:
+                with renderq.slot('%s key %s +%s'%(job,part['keep'],part['length']),group=job,drives=[str(root)],unit=unit_seconds) as held:
                     if held is None:raise RuntimeError('no verified render slot')
                     cache=Path(tempfile.mkdtemp(prefix='part-',dir=root))
                     build(part.copy(),cache)
@@ -43,5 +43,7 @@ def run(job,folder,first,count,inputs,params,build,verify,limit=150,pad=3):
                     tmp=stamp.with_suffix('.tmp')
                     tmp.write_text(json.dumps(dict(cache=cache.name,fingerprint=digest,part=part)))
                     tmp.replace(stamp)
+                    if unit_seconds and getattr(held,'info',{}).get('start') and __import__('time').time()-held.info['start']>unit_seconds:
+                        unit_seconds=0  # no more borrowing after a slow piece
             manifest.append(dict(part,cache=str(cache)))
     return manifest

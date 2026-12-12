@@ -11,7 +11,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [Share edit slots during AI review and update the Edit Desk](handoff-20261212-review-slot-borrowing.md), 2026-12-12. **OPEN. Dan starts now in Codex on M6.** Keep M6 at one and M2 at two. Return the slot at a safe stopping point and show both videos' status.
 
 - [AAG S03 AD R2](handoff-20261212-RA-45-round2-aag-s03.md), 2026-12-12. **OPEN.** Dan starts after [R1 review](http://127.0.0.1:18945/). Continue RA-45 on M2.
 

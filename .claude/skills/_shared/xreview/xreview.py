@@ -220,7 +220,7 @@ def prepare(video, packet, brief, checks, digest, frames):
 
 def clean_env():
     env = {k:v for k,v in os.environ.items() if not k.startswith(
-        ('OPENAI_', 'CODEX_API_', 'ANTHROPIC_', 'CLAUDE_CODE_USE_', 'GEMINI_', 'GOOGLE_', 'VERTEX_'))}
+        ('EDIT_OWNER','EDIT_BATCH_', 'GATE_', 'CODEX_THREAD_ID', 'CODEX_SESSION_ID', 'CLAUDE_CODE_SESSION_ID', 'CLAUDE_CODE_HOST_SESSION_ID', 'OPENAI_', 'CODEX_API_', 'ANTHROPIC_', 'CLAUDE_CODE_USE_', 'GEMINI_', 'GOOGLE_', 'VERTEX_'))}
 
 
     # launchd and ssh do not inherit the interactive PATH.
@@ -363,7 +363,7 @@ def workspace(job):
     return None
 
 
-def review(name, packet, clip, duration, digest, timeout):
+def review(name, packet, clip, duration, digest, timeout, signal=None):
     start = time.monotonic()
     rec = dict(model=MODELS[name], clip=clip, sha256=digest, usage=None)
     try:
@@ -385,6 +385,8 @@ def review(name, packet, clip, duration, digest, timeout):
             env = clean_env()
             with (neon_slot() if name == 'neon' else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
                 args = command(name, folder, prompt, env)
+                if signal:
+                    signal('start',model=name)
                 if name == 'neon':
                     proc = neon_process(args, folder, env, out, timeout)
                 else:
@@ -400,6 +402,9 @@ def review(name, packet, clip, duration, digest, timeout):
             rec.update(report)
     except Exception as exc:
         rec.update(error=str(exc)[:800], verdict='INCOMPLETE')
+    finally:
+        if signal:
+            signal('end',model=name)
     rec['seconds'] = round(time.monotonic()-start, 2)
     return rec
 
@@ -437,6 +442,23 @@ def job_kind(job, kind):
     return kind
 
 
+@contextlib.contextmanager
+def loan(job, number, digest, timeout):
+    sys.path.insert(0,str(HERE.parent/'editcap'))
+    import editcap as ec
+    attempt=uuid.uuid4().hex
+    def event(action,**kw):
+        return ec.sharing.signal(ec,job,action,attempt,**kw)
+    if event('begin',number=number,digest=digest,timeout=timeout*3+1200) is None:
+        yield None
+        return
+    print('Edit review attempt:',attempt,flush=True)
+    try:
+        yield event
+    finally:
+        event('incomplete')  # idempotent after a successful result
+
+
 def run(a):
     video = Path(a.video).resolve(strict=True)
     job = resolve_job(a.job, video)
@@ -458,35 +480,53 @@ def run(a):
         tier = a.tier or classify(job.name, kind)
         names = route(a.editor, tier, a.only, a.skip_opus_if_short)
         checks = Path(a.checks) if a.checks else SKILLS/skill(job.name, kind)/'SKILL.md'
-        reports = {}
-        with tempfile.TemporaryDirectory(prefix='candidate-', dir=workspace(job)) as tmp:
-            packet = Path(tmp)
-            clip, duration = prepare(video, packet, brief, checks, digest, set(names)-WATCH)
-            inputs = {p.name:sha(p) for p in packet.glob('*.md')}
-            def group(models):
-                for model in models:
-                    r = review(model, packet, clip, duration, digest, a.timeout)
-                    save(out/(model+'.json'), r)
-                    reports[model] = r
-                    print(model, r['seconds'], r['verdict'], r.get('error',''), flush=True)
-            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-                jobs = [pool.submit(group, [n]) for n in names if n in WATCH]
-                jobs.append(pool.submit(group, [n for n in names if n not in WATCH]))
-                for future in jobs:
-                    future.result()
-        merged = merge(reports, names)
-        if sha(video) != digest:
-            merged['failures']['delivery'] = 'Video changed during review'
-            merged['verdict'] = 'INCOMPLETE'
-        merged.update(title=a.title or job.name, round=a.round, editor=a.editor, tier=tier,
-                      duration=duration, sha256=digest, inputs=inputs, test_only=bool(a.only),
-                      short=a.skip_opus_if_short, reviewed_at=dt.datetime.now(dt.timezone.utc).isoformat(),
-                      stats={n:{k:reports[n][k] for k in ('seconds','usage','verdict')} for n in names},
-                      hashes={n:sha(out/(n+'.json')) for n in names})
-        save(out/'merged.json', merged)
-        (out/'merged.md').write_text(markdown(merged))
-        print(out/'merged.md')
-        return 2 if merged['failures'] else int(bool(merged['findings']) or merged['verdict'] != 'SHIP')
+        ident=os.getenv('EDIT_REVIEW_JOB') or os.getenv('EDIT_BATCH_JOB') or os.getenv('GATE_GROUP','').removeprefix('work:') or job.name
+        with loan(ident,a.round,digest,a.timeout) as event:
+            reports = {}
+            with tempfile.TemporaryDirectory(prefix='candidate-', dir=workspace(job)) as tmp:
+                packet = Path(tmp)
+                if event:
+                    sys.path.insert(0,str(HERE.parent/'renderq'))
+                    import renderq
+                    previous=os.environ.get('GATE_REVIEW_CHECK')
+                    os.environ['GATE_REVIEW_CHECK']='1'
+                    try:
+                        with renderq.slot('Review checks',pool='light',group=ident):
+                            clip, duration = prepare(video, packet, brief, checks, digest, set(names)-WATCH)
+                    finally:
+                        if previous is None:
+                            os.environ.pop('GATE_REVIEW_CHECK',None)
+                        else:
+                            os.environ['GATE_REVIEW_CHECK']=previous
+                else:
+                    clip, duration = prepare(video, packet, brief, checks, digest, set(names)-WATCH)
+                inputs = {p.name:sha(p) for p in packet.glob('*.md')}
+                def group(models):
+                    for model in models:
+                        r = review(model, packet, clip, duration, digest, a.timeout, event)
+                        save(out/(model+'.json'), r)
+                        reports[model] = r
+                        print(model, r['seconds'], r['verdict'], r.get('error',''), flush=True)
+                with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+                    jobs = [pool.submit(group, [n]) for n in names if n in WATCH]
+                    jobs.append(pool.submit(group, [n for n in names if n not in WATCH]))
+                    for future in jobs:
+                        future.result()
+            merged = merge(reports, names)
+            if sha(video) != digest:
+                merged['failures']['delivery'] = 'Video changed during review'
+                merged['verdict'] = 'INCOMPLETE'
+            merged.update(title=a.title or job.name, round=a.round, editor=a.editor, tier=tier,
+                          duration=duration, sha256=digest, inputs=inputs, test_only=bool(a.only),
+                          short=a.skip_opus_if_short, reviewed_at=dt.datetime.now(dt.timezone.utc).isoformat(),
+                          stats={n:{k:reports[n][k] for k in ('seconds','usage','verdict')} for n in names},
+                          hashes={n:sha(out/(n+'.json')) for n in names})
+            save(out/'merged.json', merged)
+            (out/'merged.md').write_text(markdown(merged))
+            print(out/'merged.md')
+            if event:
+                event('incomplete' if merged['failures'] else 'feedback')
+            return 2 if merged['failures'] else int(bool(merged['findings']) or merged['verdict'] != 'SHIP')
 
 
 def clearance(path, digest, editor, critical=False):

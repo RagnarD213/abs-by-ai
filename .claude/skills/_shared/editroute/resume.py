@@ -98,10 +98,11 @@ def command_for(info, command, config, cwd=None):
     if not Path(cwd).is_absolute():
         raise ValueError("--cwd must be an absolute path on the edit's Mac")
     # argv is JSON inside base64 so quotes, spaces, $() and newlines stay literal.
-    payload = base64.b64encode(json.dumps(dict(argv=command, cwd=cwd, job=info["job"], thread=os.environ.get("CODEX_THREAD_ID",""))).encode()).decode()
+    payload = base64.b64encode(json.dumps(dict(argv=command, cwd=cwd, job=info["job"], thread=os.environ.get("CODEX_THREAD_ID",""), owner=os.getenv("EDIT_OWNER") or os.getenv("CLAUDE_CODE_HOST_SESSION_ID") or os.getenv("CLAUDE_CODE_SESSION_ID") or os.getenv("CODEX_THREAD_ID") or os.getenv("CODEX_SESSION_ID"))).encode()).decode()
     worker = ("import base64,json,os,subprocess,sys; "
               "p=json.loads(base64.b64decode(sys.argv[1])); os.chdir(p['cwd']); "
               "os.environ['GATE_GROUP']=p['job']; "
+              "p['owner'] and os.environ.update(EDIT_OWNER=p['owner']); "
               "p['thread'] and os.environ.update(CODEX_THREAD_ID=p['thread']); "
               "sys.exit(subprocess.call(p['argv']))")
     runner = ["python3", "-u", "-c", worker, payload]

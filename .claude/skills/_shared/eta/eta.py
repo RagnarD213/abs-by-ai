@@ -296,7 +296,7 @@ def local_view(now=None):
         jobs[rec["job"]] = dict(estimate_job(rec, now, hist, render.get(rec["job"])), updated=rec.get("updated"))
     edits = {}
     for code, e in (cap.get("edits") or {}).items():
-        edits[code] = dict(state=e.get("state"), title=e.get("title", ""), ai=e.get("ai", ""),
+        edits[code] = dict(state=e.get("state"),share=dict(phase=e["share"]["phase"]) if e.get("share") else {},loan=bool(e.get("loan")), title=e.get("title", ""), ai=e.get("ai", ""),
                            last_seen=e.get("last_seen"), since=e.get("since"), reason=e.get("reason", ""))
     for code, a in (cap.get("renderq") or {}).items():
         if code in edits and a.get("last"):
@@ -375,6 +375,12 @@ def describe(job, macs, now):
             since = (e or {}).get("since")
             since_txt = " since " + _day(since, now) if since else ""
             return dict(base, kind="dan", text="Waiting on you" + since_txt, detail="your review or picks")
+        if state in ('review','returning','paused','checked') or (e or {}).get('share') or (e or {}).get('loan'):
+            phase=(e or {}).get('share',{}).get('phase',state)
+            return dict(base,kind='slot',text={'review':'AI review','feedback':'Checking review feedback',
+                'returning':'Next to resume','paused':'Paused with progress saved','checked':'Review finished',
+                'incomplete':'Review incomplete','resumed':'Resuming corrections'}.get(phase,'Temporary slot'),
+                detail='See Edit Desk for current steps')
         if state == "waiting":
             pos = (v.get("waiting_order") or []).index(job) + 1 if job in (v.get("waiting_order") or []) else None
             return dict(base, kind="slot", text="Waiting for an edit slot" + (" (#{} in line)".format(pos) if pos else ""))

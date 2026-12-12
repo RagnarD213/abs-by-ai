@@ -20,7 +20,7 @@ import review_handoff
 import desk_records
 
 HERE = Path(__file__).resolve().parent
-STATES = {'active','promoted','waiting','with-dan','stalled','parked','finished'}
+STATES = {'review','returning','paused','checked','active','promoted','waiting','with-dan','stalled','parked','finished'}
 POLICY = json.loads((HERE/'policy.json').read_text())
 _cache = {}
 
@@ -130,7 +130,7 @@ def render_rows(rq,k,resolve=key):
                 h=read(p.with_suffix('.json')); is_slot=sub=='slots'
                 t=h['start' if is_slot else 'created']
                 if h.get('ended') or not k.matches(int(h['pid']),float(t),fd) or not locked(fd):raise ValueError()
-                if h.get('scheduler_version',5) not in (1,2,3,4,5):raise ValueError()
+                if h.get('scheduler_version',5) not in (1,2,3,4,5,6):raise ValueError()
                 cores=(int(h.get('cores') or {'heavy':4,'light':2,'quick':2}[h['pool']])) if is_slot else 0
                 if is_slot and cores<=0:raise ValueError()
                 ident = resolve(h.get('display_job') or h['group'])
@@ -154,7 +154,7 @@ def render_rows(rq,k,resolve=key):
                     rounds = set(re.findall(r'/SRM-goldenroots-jointvigor/claude-r(\d+)(?:/|$)', where, re.I))
                     if len(rounds)==1:
                         ident = 'SRM-JV-R'+rounds.pop()
-                out.append((ident,is_slot,cores,bool(h.get('priority'))))
+                out.append((ident,is_slot,cores,bool(h.get('priority')),h.get('scheduler_version',5),bool(h.get('check'))))
             finally:os.close(fd)
     return out
 
@@ -185,7 +185,7 @@ def stamp(paths):
 
 def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
     now=clock(); home=home or Path.home()
-    repo=repo or home/'Projects/Claude/Projects/Abs By AI'
+    repo=repo or home/('Documents/Claude/Projects/Abs By AI' if host=='m2' else 'Projects/Claude/Projects/Abs By AI')
     shared=repo/'.claude/skills/_shared'
     rq=Path(os.getenv('GATE_DIR',tmp/'absbyai-renderq')); ec=Path(os.getenv('EDITCAP_DIR',tmp/'absbyai-editcap'))
     route=Path(os.getenv('EDITROUTE_DIR',home/'.absbyai-editroute'))
@@ -208,6 +208,18 @@ def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
     def verify():
         if any(version(shared/p) not in (v if isinstance(v,list) else [v]) for p,v in POLICY.items()):raise ValueError()
     section('Installed scheduler version needs checking',verify)
+    runtime=home/'.absbyai-edit-runtime'
+    out['sharing']=(home/'.absbyai-edit-watch/review-sharing.enabled').is_file()
+    def pinned():
+        ref=read(runtime/'current.json')
+        if not re.fullmatch('[a-f0-9]{40}',ref['commit']):raise ValueError()
+        root=runtime/'releases'/ref['commit']
+        if version(root/'manifest.json')!=ref['manifest_sha256']:raise ValueError()
+        for name in POLICY:
+            if version(root/'.claude/skills/_shared'/name)!=version(shared/name):raise ValueError()
+        return ref['commit'][:10]
+    if home==Path.home() or runtime.exists():
+        out['release']=section('Pinned scheduler differs or cannot be verified',pinned)
     k=section('Kernel observations unavailable',kernel)
     if hc and k:
         idle=k.idle_seconds() if host=='m6' else -1
@@ -226,8 +238,10 @@ def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
     out['loadGuard']=bool(hc.get('load_guard') and os.getloadavg()[1]>(os.cpu_count() or 1))
     def features():
         f=read(rq/'features.json')
-        if not all(type(f.get(x)) is bool for x in ('priority','fairness','borrowing')):raise ValueError()
-        return f['priority']
+        if not isinstance(f,dict) or not all(type(f.get(x,False)) is bool for x in ('priority','fairness','borrowing')):raise ValueError()
+        out['fairness']=f.get('fairness',(home/'.absbyai-edit-watch/fairness.enabled').exists())
+        out['stepLoans']=f.get('borrowing',False)
+        return f.get('priority',False)
     out['priorityEnabled']=section('Feature settings unknown',features)
     urgent=set()
     def reserve():
@@ -314,7 +328,27 @@ def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
             a.update(desk_records.review_fields(e.get('question') or record.get('review_question') or DEFAULT_QUESTION, link))
         a['lastWork']=max(e.get(k,0) for k in ('registered','active_since','last_seen','waiting_since'))
         a['states'].append(stage); a['parked']|=bool(e.get('reservation_parked')); a['urgent']|=bool(e.get('priority')) or j in urgent
-    for j,held,cores,urgent in rows or []:
+        if stage!='with-dan' and (e.get('share') or e.get('loan') or stage=='paused'):
+            s=e.get('share') or {}
+            phase='paused' if stage=='paused' else 'finishing' if e.get('stop_for') else 'borrowed' if e.get('loan') else s.get('phase')
+            if stage=='active' and phase in ('review','feedback','incomplete','checked'):phase='draining'
+            if phase=='resumed' and not s.get('work'):phase='granted'
+            if phase=='review' and (now>s.get('deadline',0) or not s.get('pid') or not s.get('birth') or
+                    not Path('/bin/ps').exists() or subprocess.run(['/bin/ps','-p',str(int(s['pid'])),'-o','lstart='],
+                    capture_output=True,text=True,timeout=1).stdout.strip()!=s.get('birth')):
+                phase='incomplete'
+            a.update(phase=phase,requested=s.get('requested'),models=[n.title() for n in s.get('models',[])
+                     if n in ('neon','astra','opus','fable')] if phase=='review' else [])
+            if e.get('loan'):a['fromJob']=resolve(e['loan'])
+            if e.get('stop_for'):a['returnTo']=resolve(e['stop_for'])
+            if s.get('work') and s.get('requested'):a['delay']=round(s['work']-s['requested'],1)
+    out['oldWorkers']=sum(1 for row in rows or [] if row[4]<6)
+    for e in (reg or {}).values():
+        if e.get('state')=='waiting' and e.get('waiter_pid') and e.get('waiter_scheduler_version',0)<6:
+            if subprocess.run(['/bin/ps','-p',str(int(e['waiter_pid'])),'-o','lstart='],capture_output=True,text=True,timeout=1).stdout.strip()==e.get('waiter_start'):
+                out['oldWorkers']+=1
+    for j,held,cores,urgent,version_id,check in rows or []:
+        if check:job(j)['helper']=True
         a=job(j);a['held' if held else 'tickets']+=1;a['urgent']|=urgent
     unknown=jobs.get('Unidentified project')
     if unknown:
@@ -329,6 +363,17 @@ def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
         a['occupies']=a['id'] not in ('Unidentified project','Unassigned render work') and bool(s&{'active','promoted'})
         a['auxiliary']=not a['occupies'] and bool(a['held'] or a['tickets'])
         a['workKind']='setup' if a['auxiliary'] and catalog.get(a['id'],{}).get('state') in ('finalized','uploaded') else 'helper'
+    for a in jobs.values():
+        if not a.get('fromJob'):continue
+        counterpart=jobs.get(a.get('returnTo',a['fromJob']))
+        if not counterpart or counterpart.get('using') or not a['occupies'] or counterpart.get('phase') not in ('review','feedback','incomplete','returning'):
+            out['issues'].append('Conflicting slot records')
+            a.update(phase='unknown')
+            if counterpart:counterpart.update(phase='unknown')
+            continue
+        a['peer']=counterpart['title']
+        a['requested']=counterpart.get('requested')
+        counterpart.update(using=a['id'],peer=a['title'])
     out['jobs']=list(jobs.values())
     if host=='m6' and out.get('route'):
         route_ids = out['route']['line'] + sum(out['route']['reserved'].values(),[])
@@ -352,7 +397,7 @@ def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
                     item['status']='completed'
                 item['title']=desk_records.title(ident,catalog,item['title']) or ident
                 out['batch'].append(item)
-        elif repo == Path.home()/'Projects/Claude/Projects/Abs By AI':
+        elif home==Path.home():
             out['issues'].append('Production queue unavailable')
     if rows is not None:
         out.update(renders=sum(r[1] for r in rows),tickets=sum(not r[1] for r in rows),assigned=sum(r[2] for r in rows if r[1]))

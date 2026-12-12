@@ -1,3 +1,7 @@
+## Review slot sharing (2026-12-12)
+
+Run outside a production wrapper. Set EDIT_REVIEW_JOB to the acquired job ID for subfolders. Keep the printed attempt ID for editcap.py corrections JOB ATTEMPT or clean JOB ATTEMPT after evaluation. See [the complete operating instructions](../editcap/README.md#review-slot-sharing-2026-12-12-both-macs). Never use an internal review as an owner handoff or clearance.
+
 # Independent video review
 
 Run after the editor's full gates and self bake-off. Keep the frame, motion, watch, benchmark and client checks. The overnight queue runs this step automatically. For interactive jobs use the full delivery gate with its xreview options, or run directly from the project root.

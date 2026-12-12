@@ -60,6 +60,9 @@ def suggest(hosts,now):
     reasons=[]
     for d in (b,a):
         h=d['host']; jobs=d['jobs']; existing={j['id'] for j in jobs if j['occupies']}
+        if any(j.get('phase') in ('review','incomplete','feedback','returning','paused','unknown') for j in jobs):
+            reasons.append('existing edits have first use of review openings')
+            continue
         extra=set(route['reserved'][h])-existing
         if d['used']+len(extra)>=d['cap']:reasons.append('its edit slots are occupied or reserved');continue
         if any(j.get('batchStage') or set(j['states'])&{'waiting','parked'} for j in jobs) or d['tickets'] or d['dedicated']:
@@ -103,7 +106,15 @@ class Store:
         with self.lock:
             x=self.items[h]
             if data is not None:
-                x.update(data=data,readMono=self.clock(),readAt=time.time())
+                if data.get('used') is None and x.get('lastGood'):
+                    # Preserve the verified card and its original time, not the failed scan's time.
+                    import copy
+                    previous=copy.deepcopy(x['lastGood'])
+                    previous['issues']=list(dict.fromkeys(previous['issues']+data['issues']))
+                    x['data']=previous
+                    err='Showing the last verified reading'
+                else:
+                    x.update(data=data,readMono=self.clock(),readAt=time.time())
                 if not (set(data['issues'])-{'One project identity unconfirmed'}):x.update(lastSuccess=x['readAt'],lastGood=data)
             x['error']=err;self.busy.discard(h)
             if (HERE/'measure').is_file():

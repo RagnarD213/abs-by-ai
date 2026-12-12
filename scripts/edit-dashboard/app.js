@@ -5,25 +5,51 @@ let ETA={jobs:{}};
 function etaLine(id){const e=ETA.jobs&&ETA.jobs[id];if(!e||e.kind==='dan')return null;
  const p=el('div','eta '+e.kind,(e.kind==='eta'?'ETA ':'')+e.text);if(e.confidence)p.append(el('span','conf',e.confidence));
  const w=el('div','etawrap');w.append(p);if(e.detail)w.append(el('div','etadetail',e.detail));return w}
-function job(a,stage){let r=el('div','job');r.append(el('strong','',a.title),el('div','',stage+(a.urgent?' · Priority':'')));const e=a.id&&etaLine(a.id);if(e)r.append(e);return r}
+function describe(a,now){
+ const waiting=a.requested?Math.max(0,Math.floor(now-a.requested)):0;
+ const elapsed=waiting+'s elapsed'+(waiting>120?' · Over 2 minutes, waiting for a safe opening':'');
+ const peer=a.peer;
+ const released=peer?peer+' is using its slot.':'Edit slot released.';
+ const stages={
+  review:'In AI review'+(a.models?.length?' with '+a.models.join(' and '):'')+' · '+released,
+  feedback:'Checking review feedback · '+released,
+  incomplete:'Review incomplete · '+released,
+  checked:'Review finished · Edit slot released.',
+  draining:'Review requested · Waiting for a safe stopping point.',
+  borrowed:'Using the '+peer+' slot temporarily.',
+  finishing:'Finishing this step, then pausing · '+elapsed,
+  returning:'Next to resume · '+(peer?'Waiting for '+peer+' to finish its current step.':'Waiting for capacity.')+' · '+elapsed,
+  granted:'Slot returned · Waiting for first correction step · '+elapsed,
+  resumed:'Resumed for corrections'+(a.delay!=null?' · First step after '+a.delay+'s':''),
+  paused:'Paused with progress saved · Waiting to resume.',
+  unknown:'Slot status unconfirmed. Check the latest reading.'
+ };
+ return (stages[a.phase]||stages.unknown)+(a.helper?(a.held?' · Review check running':' · Review check queued'):'');
+}
+function job(a,stage){let r=el('div','job');r.append(el('strong','',a.title),el('div','',stage+(a.urgent?' · Priority':'')));if(a.phase)r.className+=' share '+a.phase;
+ if(a.phase==='granted'||a.phase==='returning')r.append(el('div','etadetail','Timing depends on the next safe opening and available resources.'));
+ const e=a.id&&!a.phase&&!(a.occupies&&ETA.jobs?.[a.id]?.kind==='slot')&&etaLine(a.id);if(e)r.append(e);return r}
 function card(h,v,route,now,titles={}){
  const d=v.data||{}, box=el('article'),top=el('div','cardtop'),name=el('div'),c=el('div','slots',(d.lowerBound?'≥ ':'')+String(d.used??'?')+' / '+String(d.cap??'?'));c.append(el('span','','edit slots used'));name.append(el('h3','macname',h.toUpperCase()),el('div','role',h==='m6'?'Dan’s daily Mac':'Editing Mac'));top.append(name,c);box.append(top);
  if(d.cap){const bar=el('div','bar');for(let i=0;i<Math.min(d.cap,12);i++)bar.append(el('i',d.used!=null&&i<d.used?'on':''));box.append(bar)}
- box.append(el('p','muted','Last full reading: '+tm(v.lastSuccess)+(v.busy?' · Updating…':'')));
+ box.append(el('p','muted',(v.lastSuccess?'Last full reading: '+tm(v.lastSuccess):'No full reading yet')+' · Observed '+tm(v.readAt)+(v.busy?' · Updating…':'')));
  if(v.error||(v.age||0)>120)box.append(el('p','warn',(v.error||'Reading is stale')+'. Last attempt: '+tm(v.attempt)));
  if(d.note)box.append(el('p','muted',d.note));
  if((d.alerts||[]).length){const w=el('div','warn');for(const alert of d.alerts)w.append(el('p','','Overnight queue: '+alert));
   const a=el('a','','Open the full overnight report');a.href='/batch-report';a.target='_blank';w.append(a);box.append(w)}
  for(const issue of d.issues||[])box.append(el('p','warn',issue));
  if(!v.data)return box;
- const jobs=d.jobs,active=jobs.filter(j=>j.occupies),res=(route?.reserved[h]||[]).filter(id=>!active.some(j=>j.id===id));
+ const jobs=d.jobs,active=jobs.filter(j=>j.occupies),res=(route?.reserved[h]||[]).filter(id=>!jobs.some(j=>j.id===id&&(j.occupies||j.phase)));
  box.append(el('small','label','IN PRODUCTION'));
- for(const a of active){let stage=a.held?'Render slot held'+(a.held>1?' × '+a.held:''):a.tickets?'Waiting for a render step':a.states.includes('promoted')?'Slot reserved':'In production, current step unknown';box.append(job(a,stage))}
+ for(const a of active){let stage=a.held?'Render slot held'+(a.held>1?' × '+a.held:''):a.tickets?'Waiting for a render step':a.states.includes('promoted')?'Slot reserved':'In production, current step unknown';box.append(job(a,a.phase?describe(a,now)+(a.held&&!a.helper?' · Render step running':''):stage))}
  if(!active.length)box.append(el('p','muted',d.used==null?'Current edits unknown.':'No production edits recorded.'));
- const isWaiting = a => !a.occupies && (a.batchStage || res.includes(a.id) ||
+ const review=jobs.filter(a=>!a.occupies&&a.phase);
+ if(review.length)box.append(el('small','label','REVIEW AND RESUMPTION'));
+ for(const a of review)box.append(job(a,describe(a,now)));
+ const isWaiting = a => !a.phase && !a.occupies && (a.batchStage || res.includes(a.id) ||
    ((!a.auxiliary || a.workKind!=='setup') && a.states.some(s=>s==='waiting'||s==='parked')));
  const waiting=jobs.filter(isWaiting);
- const auxiliary=jobs.filter(j=>j.auxiliary && !isWaiting(j));
+ const auxiliary=jobs.filter(j=>!j.phase && j.auxiliary && !isWaiting(j));
  if(auxiliary.length){
    box.append(el('small','label','SETUP / HELPER WORK (NOT EDIT SLOTS)'));
    for(const a of auxiliary)box.append(job(a,(a.workKind==='setup'?'Setup':'Helper work')+' · '+(a.held?'Render step running':'Waiting for a render step')+(a.states.includes('stalled')?' · Edit slot released':'')));
@@ -43,10 +69,12 @@ function card(h,v,route,now,titles={}){
  box.append(el('div','health','Memory: '+(d.pressure||'unknown')+' · '+(d.renders??'?')+(d.renders===1?' render step running · ':' render steps running · ')+(d.tickets??'?')+' render steps queued'));
  const more=el('details');more.dataset.key=h+'info';more.append(el('summary','','Machine details'));
  const outside=d.outside?d.outside.count+' at '+tm(d.outside.at)+(now-d.outside.at>60?' (older reading)':''):'unknown';
- for(const text of ['Render allowance: '+(d.assigned??'?')+' assigned / '+(d.budget??'?')+' cores ('+(d.presence||'unknown')+'). This is a budget, not measured CPU use.','Work outside the render queue: '+outside+'.','New priority features: '+(d.priorityEnabled===true?'enabled':d.priorityEnabled===false?'off':'unknown')+'.','Last attempt: '+tm(v.attempt)+'.'])more.append(el('p','',text));
+ for(const text of ['Render allowance: '+(d.assigned??'?')+' assigned / '+(d.budget??'?')+' cores ('+(d.presence||'unknown')+'). This is a budget, not measured CPU use.','Work outside the render queue: '+outside+'.','Render priority setting: '+(d.priorityEnabled===true?'enabled':d.priorityEnabled===false?'off':'unknown')+'.','Last attempt: '+tm(v.attempt)+'.'])more.append(el('p','',text));
  for(const a of jobs.filter(j=>j.tickets))more.append(el('p','',a.title+': '+a.tickets+' render step(s) waiting.'));
  for(const a of jobs.filter(j=>!j.occupies&&j.held))more.append(el('p','',a.title+': '+a.held+' render step(s) observed.'));
- for(const a of jobs)more.append(el('p','',a.title+' · '+a.id));
+ more.append(el('p','','Review slot sharing '+(d.sharing?'enabled':'off')+' · Pinned version '+(d.release||'unverified')+' · '+(d.oldWorkers??'?')+' older workers'));
+ if(d.fairness!==undefined)more.append(el('p','','Fair ordering '+(d.fairness?'on':'off')+' · Render step borrowing '+(d.stepLoans?'on':'off')));
+ for(const a of jobs)more.append(el('p','',a.title+' · '+a.id+(a.phase?' · '+describe(a,now):'')));
  box.append(more);
  const stalled=jobs.filter(j=>!j.occupies&&!j.auxiliary&&j.states.includes('stalled'));if(stalled.length){const det=el('details');det.dataset.key=h+'stalled';det.append(el('summary','','Possible stalls ('+stalled.length+')'));for(const a of stalled)det.append(job(a,'Marked stalled in the edit register'));box.append(det)}
  return box

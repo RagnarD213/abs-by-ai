@@ -21,7 +21,10 @@ nearest upcoming release. Undated and 2027 work goes last. Rule: VIDEO-RULES.md,
     editcap.py selftest
 
 Production work = renderq jobs, AI generation, builds. Setup/upload tasks and thumbnail picks are exempt and never
-call this. Fail-open: if the registry cannot be read or locked, it warns and allows; it never blocks an edit forever.
+call this. On production hosts, wait when the registry cannot be read or locked.
+    editcap.py corrections JOB ATTEMPT   wait for same-round production
+    editcap.py clean JOB ATTEMPT         no further production, no owner notification
+    editcap.py sharing enable|disable    local switch (disable drains existing work)
 
 Slot accounting. In use = edits marked active, plus waiters promoted into a free slot (reserved until they start),
 plus any video that has a step holding or waiting in the render queue right now (registered or not: an edit that
@@ -59,8 +62,9 @@ sys.path.insert(0, str(SHARED / "editroute"))
 import priority as job_priority
 sys.path.insert(0, str(HERE))
 import review_handoff
+import sharing, hostcfg, uuid
 
-CAP = int(os.environ.get("EDITCAP_MAX") or _host_slots() or 5)
+CAP = int(os.environ.get("EDITCAP_MAX") or _host_slots() or (1 if (Path.home()/".absbyai-edit-watch/review-sharing.enabled").exists() else 5))
 LEASE_S = 3 * 3600          # an active edit with no acquire and no render-queue activity this long loses its slot
 RESERVE_S = 90 * 60         # a promoted waiter that has not started this long loses its reservation
 RECENT_RQ_S = 20 * 60       # a render-queue grant this recent refreshes an active edit's lease
@@ -240,25 +244,38 @@ def renderq_activity(now=None):
         states, tickets = renderq.slot_states(), renderq._tickets()
         rq_dir = renderq.DIR
     except Exception as e:                                      # fail-open: no queue info, no counting
+        if sharing.switch(sys.modules[__name__]).exists():
+            raise OSError("Cannot verify running steps") from e
         warn("render queue not readable ({}); counting registered edits only".format(e))
         return out
 
-    def bump(group, live, t, running=0):
+    def bump(group, live, t, running=0, info=None):
         j = job_code(group) or job_priority.job_id(group)
         if not j or j.startswith('PG:'):
             return
         o = out.setdefault(j, {"live": 0, "last": 0.0, "running": 0})
         o["live"] += live
         o["running"] += running
+        o.setdefault("production",0)
+        if info and not info.get("check"):
+            o["production"] += running
+        if info and info.get('scheduler_version',0)<6:
+            o['old']=True
+        if info and not running and not info.get('check'):
+            o['pending']=True
+            if not 0<info.get('unit',0)<=75:
+                o['indivisible']=True
         o["last"] = max(o["last"], t or 0.0)
     for s in states:
         info = s.get("info") or {}
         if s.get("held"):
-            bump(info.get("group"), 1, now, running=1)
+            if not info.get('group'):
+                out['?']=dict(live=1,unknown=True)
+            bump(info.get("display_job") or info.get("group"), 1, now, running=1, info=info)
         elif info.get("ended"):
             bump(info.get("group"), 0, info["ended"])
     for t in tickets:
-        bump(t.get("group"), 1, now)
+        bump(t.get("display_job") or t.get("group"), 1, now, info=t)
     try:
         with open(Path(rq_dir) / "events.log", "rb") as f:
             f.seek(0, os.SEEK_END)
@@ -293,6 +310,8 @@ def _load():
     except FileNotFoundError:
         return _empty()
     except (OSError, ValueError, AttributeError) as e:
+        if sharing.switch(sys.modules[__name__]).exists():
+            raise OSError('Registry corrupt, admission paused') from e
         bad = p.with_name("registry.corrupt-{}.json".format(int(time.time())))
         warn("registry unreadable ({}); set aside as {} and starting fresh".format(e, bad.name))
         try:
@@ -309,6 +328,8 @@ def _save(reg):
     with open(tmp, "w") as f:
         json.dump(reg, f, indent=1)
         f.write("\n")
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, p)
     # Preserve the last owner and the pending review across a reboot of /tmp.
     # Only the observer reads this copy. Never blindly restore production leases.
@@ -397,7 +418,7 @@ def occupancy(reg, rq):
     # temporary reservation. Real work with a live render still counts below.
     held = {j for j, e in reg["edits"].items() if e["state"] in ("active", "promoted")
             and not (j == "CAP-HOLD" and e.get("cap_transition"))}
-    return held | {j for j, a in rq.items() if a["live"] > 0 and not (reg['edits'].get(j,{}).get('reservation_parked') and reg['edits'].get(j,{}).get('state') in ('parked','waiting') and not a.get('running'))}
+    return held | {j for j, a in rq.items() if sharing.busy(reg["edits"].get(j,{"state":""}),a) and not (reg['edits'].get(j,{}).get('reservation_parked') and reg['edits'].get(j,{}).get('state') in ('parked','waiting') and not a.get('running'))}
 
 
 def settle(reg, now, rq, cal):
@@ -431,7 +452,7 @@ def settle(reg, now, rq, cal):
     for j, e in reg["edits"].items():
         a = rq.get(j, {})
         if e["state"] == "active":
-            if a.get("live") or a.get("last", 0) > e.get("last_seen", 0):
+            if sharing.busy(e,a) or a.get('last',0)>e.get('last_seen',0):
                 e["last_seen"] = now if a.get("live") else a["last"]
             if now - e.get("last_seen", now) > LEASE_S:
                 e.update(state="stalled", since=now, reason="no acquire or render-queue activity for 3 h; slot freed")
@@ -439,20 +460,7 @@ def settle(reg, now, rq, cal):
         elif e["state"] == "promoted" and now - e.get("since", now) > RESERVE_S and not a.get("live"):
             e.update(state="stalled", since=now, reason="was given a slot but did not start within 90 min")
             _note(reg, now, j, "reservation expired")
-    used = occupancy(reg, rq)
-    free = CAP - len(used)
-    for e in order(reg, cal):
-        if reservation and job_priority.job_id(e['job'])!=reservation['job']:
-            continue
-        if e["job"] not in used:                        # a waiter already running in the render queue is counted
-            if free <= 0:
-                continue
-            free -= 1
-        for other in reg['edits'].values():
-            if other['state']=='waiting' and other['job']!=e['job'] and not reservation:
-                other['skips']=other.get('skips',0)+1
-        e.update(state="promoted", since=now, wake_sent=0, skips=0, reason="a slot freed; starting")
-        _note(reg, now, e["job"], "promoted")
+    sharing.promote(sys.modules[__name__],reg,now,rq,cal,reservation)
     return reg
 
 
@@ -479,7 +487,7 @@ def _entry(reg, job, now, args):
     return e
 
 
-def acquire(job, title=None, type_=None, release=None, today=None, ctx=None, priority=False):
+def acquire(job, title=None, type_=None, release=None, today=None, ctx=None, priority=False, heartbeat=False):
     """(exit code, message). 0 = go, 3 = waiting."""
     try:
         from pathlib import Path as _AssetPath
@@ -502,12 +510,33 @@ def acquire(job, title=None, type_=None, release=None, today=None, ctx=None, pri
             reg = settle(_load(), now, rq, cal)
             previous = reg['edits'].get(job, {})
             ai, thread = _who()
+            ec=sys.modules[__name__]
+            ident=sharing.owner(ec)
+            if previous.get('owner') and previous['state'] not in ('with-dan','stalled') and previous['owner']!=ident:
+                return EXIT_WAIT,job+': different round owner'
+            if heartbeat and (not previous or previous['state'] in ('with-dan','stalled')):
+                return EXIT_WAIT,job+': no current owner to refresh'
+            if previous and (sharing.touched(previous) or heartbeat):
+                previous.update(last_seen=now,poll_at=now)
+                _save(reg)
+                if not heartbeat and previous.get('stop_for'):
+                    return EXIT_WAIT,job+': finish only the current safe step'
+                if heartbeat or (previous['state']=='active' and previous.get('share',{}).get('phase','resumed')=='resumed'):
+                    return EXIT_GO,job+': '+previous['state']+(' (bounded units only)' if previous.get('loan') else '')
+                return EXIT_WAIT,job+': '+previous['state']+'; use corrections JOB ATTEMPT when ready.'
             if (not ctx and not os.environ.get("EDIT_BATCH_TOKEN") and ai == "codex" and thread
                     and previous.get("state") in ("active", "waiting", "promoted", "parked")
                     and previous.get("ai") == "codex" and previous.get("wake")
                     and previous["wake"] != thread):
                 return EXIT_WAIT, job + ": already assigned to a different Codex chat. Do not start a second editor."
             e = _entry(reg, job, now, dict(title=title, type=type_, release=release))
+            if e['state'] in ('new','with-dan','stalled'):
+                sharing.clean(e)
+                for k in ('owner','protocol','attempts','round','epoch','host'):
+                    e.pop(k,None)
+                if ident and hostcfg.this_host() and sharing.switch(ec).is_file():
+                    e.update(owner=ident,protocol=6,epoch=uuid.uuid4().hex,host=hostcfg.this_host())
+            e['poll_at']=now
             if priority:e['priority']=True
             st = e.get("state")
             reservation=job_priority.current()
@@ -522,23 +551,22 @@ def acquire(job, title=None, type_=None, release=None, today=None, ctx=None, pri
                 e.setdefault("active_since", now)
                 if st == "promoted":
                     e["active_since"] = now
-            elif rq.get(job, {}).get("live"):
+            elif sharing.busy(e,rq.get(job,{})):
                 e.update(state="active", since=now, active_since=now, last_seen=now,
                          reason="already running in the render queue")
                 _note(reg, now, job, "active (already running)")
             else:
-                used = len(occupancy(reg, rq))
-                if used < CAP:
-                    e.update(state="active", since=now, active_since=now, last_seen=now, reason="")
-                    _note(reg, now, job, "active")
-                else:
-                    if st != "waiting":
-                        e.update(state="waiting", since=now, waiting_since=now, reason="all {} slots in use".format(CAP))
-                        _note(reg, now, job, "waiting")
+                if st!='waiting':
+                    e.update(state='waiting',since=now,waiting_since=now,reason='waiting for edit capacity')
+                    _note(reg,now,job,'waiting')
+                sharing.promote(ec,reg,now,rq,cal,reservation)
+                if e['state']=='promoted':
+                    e.update(state='active',since=now,active_since=now,last_seen=now,reason='')
+                    _note(reg,now,job,'active')
             if e['state']=='active':e.pop('reservation_parked',None)
             _save(reg)
             if e["state"] == "active":
-                return EXIT_GO, "{}: edit slot held. Go.".format(job)
+                return EXIT_GO, job+(": temporary slot. Run bounded units only." if e.get('loan') else ": edit slot held. Go.")
             line = [x["job"] for x in order(reg, cal)]
             d, why = cal.date(job, e.get("release"))
             return EXIT_WAIT, ("{}: WAITING, number {} of {} in line (release {}, {}). All {} edit slots are in use. "
@@ -548,8 +576,9 @@ def acquire(job, title=None, type_=None, release=None, today=None, ctx=None, pri
                                "See scripts/edit-watch/README.md before leaving."
                                .format(job, line.index(job) + 1, len(line), d if d != UNDATED else "undated", why, CAP, job))
     except (LockTimeout, OSError) as ex:
-        warn("registry not available ({}); allowing the edit (fail-open)".format(ex))
-        return EXIT_GO, "{}: edit cap unavailable, allowed.".format(job)
+        if not sharing.switch(sys.modules[__name__]).exists() and os.environ.get('EDITCAP_DIR') and not _host_slots():
+            return EXIT_GO,job+': legacy cap unavailable, allowed.'
+        return EXIT_WAIT,job+': cannot verify capacity: '+str(ex)
 
 
 def release(job, review=False, ctx=None, today=None, handoff_at=None, question=None, link=None):
@@ -559,6 +588,8 @@ def release(job, review=False, ctx=None, today=None, handoff_at=None, question=N
             now, rq, cal = ctx or _context(today)
             reg = _load()
             e = reg["edits"].get(job)
+            if e and e.get('owner') and handoff_at is None and sharing.owner(sys.modules[__name__])!=e['owner']:
+                return EXIT_WAIT,job+': different round owner'
             if handoff_at is not None:
                 if not e or not review_handoff.current(e, handoff_at):
                     return EXIT_GO, "{}: no current edit slot to release for this handoff.".format(job)
@@ -620,6 +651,10 @@ def wait(job, max_hours=24.0, poll=POLL_S, ctx_fn=None):
                 now, rq, cal = ctx_fn() if ctx_fn else _context()
                 reg = settle(_load(), now, rq, cal)
                 e = reg["edits"].get(job)
+                if e and e.get('owner') and e['owner']!=sharing.owner(sys.modules[__name__]):
+                    return EXIT_WAIT
+                if sharing.switch(sys.modules[__name__]).exists() and (not e or e['state'] in ('with-dan','stalled')):
+                    return EXIT_WAIT
                 if e is None or e["state"] in ("with-dan", "stalled"):
                     _save(reg)
                     code, msg = None, None
@@ -627,13 +662,13 @@ def wait(job, max_hours=24.0, poll=POLL_S, ctx_fn=None):
                     e["waiter_pid"] = os.getpid()
                     e["waiter_seen"] = now
                     e['waiter_start']=job_priority.pid_identity(os.getpid())
-                    e['waiter_scheduler_version']=5
+                    e['waiter_scheduler_version']=6
+                    e['poll_at']=now
                     _save(reg)
                     code = "go" if e["state"] in ("promoted", "active") else "wait"
         except (LockTimeout, OSError) as ex:
-            warn("registry not available ({}); allowing the edit (fail-open)".format(ex))
-            print("{}: edit cap unavailable, allowed. Go.".format(job))
-            return EXIT_GO
+            warn(str(ex))
+            return EXIT_WAIT
         if code is None:                       # not registered (or registry wiped): register now
             c, m = acquire(job, ctx=ctx_fn() if ctx_fn else None)
             if c == EXIT_GO:
@@ -646,7 +681,7 @@ def wait(job, max_hours=24.0, poll=POLL_S, ctx_fn=None):
         if time.time() - t0 > max_hours * 3600:
             print("{}: still waiting after {} h; run `editcap.py wait {}` again.".format(job, max_hours, job))
             return EXIT_TIMEOUT
-        time.sleep(poll)
+        time.sleep(min(poll,2) if sharing.switch(sys.modules[__name__]).exists() else poll)
 
 
 def pending_wakes(reg, ai=None):
@@ -760,6 +795,9 @@ def status(as_json=False, ctx=None):
     out = ["Edit slots: {} at once (Claude and Codex together). In use: {}. Free: {}.".format(
         CAP, len(used), max(0, CAP - len(used)))]
     out.append("")
+    for j,e in ed.items():
+        if sharing.touched(e):
+            out.append(j+" "+e.get("share",{}).get("phase",e["state"])+" "+e.get("loan","")+" "+e.get("share",{}).get("attempt",""))
     out.append("ACTIVE (doing production work)")
     n = 0
     for j in sorted(used, key=lambda j: ed.get(j, {}).get("active_since", ed.get(j, {}).get("since", now))):
@@ -837,6 +875,21 @@ def main(argv):
         print(__doc__)
         return 0
     cmd, rest = argv[0], argv[1:]
+    if cmd=="sharing" and rest in (["enable"],["disable"]):
+        ec=sys.modules[__name__]
+        with _locked():
+            flag=sharing.switch(ec)
+            flag.parent.mkdir(parents=True,exist_ok=True)
+            if rest==['enable']:
+                flag.touch()
+            else:
+                flag.unlink(missing_ok=True)
+                reg=_load()
+                for b in reg['edits'].values():
+                    if b.get('loan'):
+                        sharing.unlink(ec,reg,b,time.time())
+                _save(reg)
+        return 0
     if cmd == "selftest":
         sys.path.insert(0, str(HERE))
         import selftest                                       # noqa: E402
@@ -858,7 +911,7 @@ def main(argv):
         return 2
     job = pos[0]
     batch_owned = False
-    if cmd in ("acquire", "heartbeat", "wait") and not os.environ.get("EDITCAP_DIR"):
+    if cmd in ("acquire", "heartbeat", "wait", "corrections", "clean") and not os.environ.get("EDITCAP_DIR"):
         registry_path = Path.home()/".absbyai-batch/registrations.json"
         try:
             batch_row = json.loads(registry_path.read_text()).get(job)
@@ -870,7 +923,7 @@ def main(argv):
             if not batch_owned:
                 print("{}: owned by batch {}; use batch.py takeover before chat production.".format(job,batch_row["batch"]))
                 return EXIT_WAIT
-    if cmd in ("acquire", "heartbeat", "wait") and not batch_owned:
+    if cmd in ("acquire", "heartbeat", "wait", "corrections", "clean") and not batch_owned:
         # Old chats already call acquire on resume. Surface remote ownership here
         # before touching this Mac's registry, without asking Dan to add a prompt.
         try:
@@ -883,10 +936,19 @@ def main(argv):
             return 6
         if route_code:
             return route_code
+    if cmd in ('corrections','clean'):
+        if len(pos)!=2:
+            sys.exit('Supply JOB and exact review attempt')
+        while True:
+            st=sharing.signal(sys.modules[__name__],job,'return' if cmd=='corrections' else 'clean',pos[1])
+            if cmd=='clean' or st=='active':
+                print(job,st)
+                return 0
+            time.sleep(1)
     if cmd in ("acquire", "heartbeat"):
         if o.get("--release") and not re.match(r"\d{4}-\d{2}-\d{2}$", o["--release"]):
             sys.exit("--release must be YYYY-MM-DD")
-        code, msg = acquire(job, o.get("--title"), o.get("--type"), o.get("--release"), priority=bool(o.get("--priority")))
+        code, msg = acquire(job, o.get("--title"), o.get("--type"), o.get("--release"), priority=bool(o.get("--priority")),heartbeat=cmd=="heartbeat")
         print(msg)
         return code
     if cmd == "handoff":

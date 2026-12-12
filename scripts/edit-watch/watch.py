@@ -24,7 +24,8 @@ REPO = HOME/'Projects/Claude/Projects/Abs By AI'
 HOST = 'm2' if HOME.name == 'danielrose' else 'm6'
 CAP = Path('/tmp/absbyai-editcap')
 RQ = Path('/tmp/absbyai-renderq')
-ACTIVE = ('waiting','promoted','active','stalled')
+INTERNAL = ('review','returning','paused','checked')
+ACTIVE = ('waiting','promoted','active','stalled')+INTERNAL
 REVIEW = ('with-dan','delivered','delivered-unreviewed','needs-dan','draft_review')
 def read(path, default=None):
     try:
@@ -116,7 +117,7 @@ def capture(now):
     # Use the existing lock and ordering. An idle queue otherwise settles only on a new call.
     registry=read(CAP/'registry.json')
     reboot=registry is None
-    if registry and any(e['state'] in ('waiting','promoted','active') for e in registry['edits'].values()):
+    if registry and any(e['state'] in ('waiting','promoted','active')+INTERNAL for e in registry['edits'].values()):
         with ec._locked():
             registry=path_data(CAP/'registry.json')
             before=json.dumps(registry,sort_keys=True)
@@ -305,6 +306,7 @@ def combine(local,remote,batches,catalog,config,now):
 def classify(e,now,active,checked):
     if e.get('reboot'):return 'verify-owner'
     state=e['state']
+    if state in INTERNAL:return 'editing'
     if state in REVIEW+('blocked',):
         if e.get('posted'):return 'posted'
         if now-e['review']<60:return 'posting'

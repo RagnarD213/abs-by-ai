@@ -410,7 +410,7 @@ def local_status(job=None):
         ec = _editcap()
         reg, _, rq_act, cal = ec.view()
         used = sorted(ec.occupancy(reg, rq_act))
-        st["editcap"] = dict(cap=ec.CAP, in_use=used, waiting=[e["job"] for e in ec.order(reg, cal)],
+        st["editcap"] = dict(cap=ec.CAP, in_use=used, review_reserved=max(0,min(ec.CAP-len(used),sum(e['state'] in ('review','returning') for e in reg['edits'].values()))), waiting=[e["job"] for e in ec.order(reg, cal)],
                              edits={j: e.get("state") for j, e in reg["edits"].items()},
                              titles={j: e.get("title", "") for j, e in reg["edits"].items()})
     except Exception as e:                                           # report, do not guess
@@ -619,7 +619,7 @@ def _gather_live(job=None, c=None):
 # ------------------------------------------------------------------------------------------------ the rules
 def holder(job, statuses):
     """(host, why) of the Mac that already holds JOB (rule 1), or (None, '')."""
-    live = ("active", "promoted", "waiting")
+    live = ("active", "promoted", "waiting", "review", "returning", "paused", "checked")
     found = {}
     for h, st in statuses.items():
         j = st.get("job") or {}
@@ -673,7 +673,7 @@ def capacity(statuses, c, reserved=None):
             out[h]=dict(slots=slots,used=slots,free=0,why='edit occupancy unknown; counted as full')
             continue
         else:
-            used = len(ecs.get("in_use", [])) + len(ecs.get("waiting", []))
+            used = len(ecs.get("in_use", [])) + ecs.get("review_reserved",0) + len(ecs.get("waiting", []))
         res = [j for j in reserved.get(h, []) if j not in (ecs.get("edits") or {})]
         used += len(res)
         why = "{} of {} slots in use{}".format(min(used, slots), slots,
@@ -850,7 +850,7 @@ def work_plan(job, need, statuses, config, preferred, allowed=None):
     handover = ownership.get('local_handoff')
     if handover:
         existing = [f for f in existing if f['path'] == handover]
-    live = ownership.get('editcap') in ('active', 'promoted', 'waiting', 'parked')
+    live = ownership.get('editcap') in ('active', 'promoted', 'waiting', 'parked', 'review','returning','paused','checked')
     if existing and all(f.get('cached') for f in existing):
         return None, ['existing work is known only from a cached drive reading', *reasons]
 

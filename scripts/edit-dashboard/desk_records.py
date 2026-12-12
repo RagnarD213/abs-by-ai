@@ -78,6 +78,8 @@ def reconcile(hosts):
         for job in matching:
             if 'with-dan' in job['states'] and job.get('waitingSince',0) <= item['queued_at']:
                 job['states'].remove('with-dan')
+        if any(j.get('phase') for j in matching):
+            continue
         status = item['status']
         round_title = item['title'] + ' · Round ' + str(item['round'])
         if status=='completed':
@@ -110,6 +112,20 @@ def reconcile(hosts):
                     requests[j['id']] = j
                 else:
                     pending.append(j['title']+' ('+h.upper()+')')
-    assigned = {ident for jobs in lookup.values() for ident,j in jobs.items() if j.get('batchStage') or j['occupies']}
+    assigned = {ident for jobs in lookup.values() for ident,j in jobs.items() if j.get('batchStage') or j['occupies'] or j.get('phase')}
+    for h,jobs in lookup.items():
+        for ident,j in jobs.items():
+            if not j.get('phase'):continue
+            if any(peer.get(ident,{}).get('occupies') or peer.get(ident,{}).get('phase')
+                   for key,peer in lookup.items() if key!=h):
+                macs[h]['issues'].append('Conflicting ownership across Macs')
+                j['phase']='unknown'
+            if hosts[h].get('error') or hosts[h].get('age',0)>120 or macs[h].get('issues'):
+                j['phase']='unknown'
+            requests.pop(ident,None)
+            if j['phase'] in ('returning','paused','granted','unknown'):
+                status={'returning':'Next to resume','paused':'Paused with progress saved, waiting to resume',
+                        'granted':'Slot returned, waiting for first step','unknown':'Status unconfirmed'}[j['phase']]
+                shared.append(j['title']+' · '+h.upper()+' · '+status)
     shared.extend(titles.get(ident) or 'Project name needs checking' for ident in route.get('line',[]) if ident not in assigned)
     return hosts,list(requests.values()),pending,shared,titles

@@ -422,7 +422,7 @@ def assess(now=None, table=None, entries=None, live=None, run_list=None):
     rows = []
     for job in sorted(jobs):
         e = entries.get(job, {})
-        if e.get("state") in ("with-dan", "waiting"):
+        if e.get("state") in ("with-dan", "waiting", "review", "returning", "paused", "checked"):
             continue
         rs = sorted(by_job.get(job, []), key=lambda r: r.get("start", 0))
         last_run = rs[-1] if rs else None

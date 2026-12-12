@@ -152,7 +152,7 @@ class Optimization(unittest.TestCase):
             self.assertFalse((rq.DIR/'features.json').exists())
 
     def test_holder_version_survives_publication_and_finish(self):
-        h=rq.acquire('fixture',group='DS-701',quiet=True);h.publish();self.assertEqual(h.info['scheduler_version'],5)
-        h.release();history=json.loads((rq.DIR/'history.jsonl').read_text().splitlines()[-1]);self.assertEqual(history['scheduler_version'],5)
+        h=rq.acquire('fixture',group='DS-701',quiet=True);h.publish();self.assertEqual(h.info['scheduler_version'],rq.SCHEDULER_VERSION)
+        h.release();history=json.loads((rq.DIR/'history.jsonl').read_text().splitlines()[-1]);self.assertEqual(history['scheduler_version'],rq.SCHEDULER_VERSION)
 
 if __name__=='__main__':unittest.main()

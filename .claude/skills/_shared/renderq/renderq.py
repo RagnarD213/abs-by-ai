@@ -139,7 +139,59 @@ REAL_FFMPEG = BIN / "ffmpeg.real"
 sys.path.insert(0, str(SHARED / "editroute"))
 import priority as job_priority
 import storage as work_storage
-SCHEDULER_VERSION = 5
+SCHEDULER_VERSION = 6
+sys.path.insert(0,str(SHARED/'editcap'))
+import editcap as ec
+import sharing
+
+
+def fields(group, pool,unit=0):
+    j=project(display_job(group) or group)
+    e=_read(ec.DIR/'registry.json').get('edits',{}).get(j,{})
+    return dict(owner=sharing.owner(ec),epoch=e.get('epoch') if e.get('state') not in ('with-dan','stalled') else None,attempt=e.get('share',{}).get('attempt'),
+                check=pool!='heavy' and os.getenv('GATE_REVIEW_CHECK')=='1',
+                unit=float(unit or os.getenv('GATE_UNIT_SECONDS') or 0))
+
+
+def expired(t,e):
+    return t.get('epoch') and (not e or e.get('epoch')!=t['epoch'] or e['state'] in ('with-dan','stalled')
+        or (e.get('share',{}).get('attempt')!=t.get('attempt') and not t.get('check')))
+
+
+def valid(t, entries):
+    e=entries.get(project(t.get('display_job') or t['group']))
+    if expired(t,e):
+        return False
+    if e and e.get('protocol')==6 and e['state'] in ('waiting','parked','promoted'):
+        return False
+    if e and e.get('owner') and t.get('owner')!=e['owner'] and e['state'] not in ('with-dan','stalled'):
+        return False
+    return sharing.permitted(e,t)
+
+
+@contextmanager
+def admission(ticket):
+    # Lock order is always render mutex, then registry. No lock is held while
+    # waiting for work. Publish the starting holder before releasing either.
+    with _mutex():
+        if not (ec.DIR/'registry.json').exists() and not ticket.info.get('epoch') and not sharing.switch(ec).exists():
+            yield {}
+            return
+        with ec._locked():
+            reg=ec._load()
+            entries=reg['edits']
+            if any(sharing.touched(e) or e.get('reservation_parked') for e in entries.values()):
+                before=json.dumps(reg)
+                ec.settle(reg,*ec._context())
+                if before!=json.dumps(reg):
+                    ec._save(reg)
+            yield reg
+
+
+def guarded():
+    return sharing.switch(ec).exists() or any(sharing.touched(e) for e in
+        _read(ec.DIR/'registry.json').get('edits',{}).values())
+
 
 
 def feature(name):
@@ -260,7 +312,8 @@ def _borrow_reason(ticket, states, unmanaged):
     """Both small lanes share one loan per otherwise eligible heavy's core wait."""
     if ticket['pool']=='heavy':return ''
     if _starving(ticket):return ''                         # past the max wait: it only needs its own cores
-    heavy=[t for t in _tickets('heavy') if not job_priority.blocked(t.get('group'))
+    entries=_read(ec.DIR/'registry.json').get('edits',{})
+    heavy=[t for t in _tickets('heavy') if valid(t,entries) and not job_priority.blocked(t.get('group'))
            and not drive_full(info_drives(t),drive_load(states),drive_caps())]
     if not feature('borrowing'):
         # Compatible installation while old loaded processes drain: preserve the
@@ -381,13 +434,23 @@ def display_job(group):
 
 def default_group():
     """Which video a step belongs to: GATE_GROUP, else the _edit_work job folder it runs in, else its command."""
-    g = os.environ.get("GATE_GROUP")
+    g = os.environ.get("GATE_GROUP") or os.environ.get("EDIT_BATCH_JOB")
     if g:
         return g
     m = _JOB_IN_PATH.search(os.getcwd())
     if m:
         return "work:" + m.group(1)
-    return "pg:{}".format(os.getpgid(0))
+    fallback="pg:{}".format(os.getpgid(0))
+    visible=display_job(fallback)
+    if visible:
+        return visible
+    ident=sharing.owner(ec)
+    if ident:
+        hits=[j for j,e in _read(ec.DIR/'registry.json').get('edits',{}).items()
+              if e.get('owner')==ident and e.get('state') not in ('with-dan','stalled')]
+        if len(hits)==1:
+            return hits[0]
+    return fallback
 
 
 def _ps():
@@ -918,6 +981,8 @@ def _finish(info, info_path, end):
                dur=round(end - info["start"], 2), cores=info.get("cores"),
                scheduler_version=info.get('scheduler_version','unknown'), waited=info.get('waited'),
                project=project(info.get('group')), overrun_s=max(0,end-info['start']-120) if info.get('borrowed') else 0)
+    if info.get('unit'):
+        rec.update(unit=info['unit'],unit_overrun=max(0,rec['dur']-info['unit']))
     if rec['overrun_s'] and info.get('recipe'):
         bad=_read(DIR/'borrow-overruns.json');bad[info['recipe']]=rec['overrun_s'];_write(DIR/'borrow-overruns.json',bad)
         _log('borrow_overrun',group=info.get('group'),seconds=round(rec['overrun_s'],1),recipe=info['recipe'])
@@ -1135,7 +1200,7 @@ def _next_seq():
 
 
 class Ticket(object):
-    def __init__(self, pool, label, group, priority, pipe=False, drives=None):
+    def __init__(self, pool, label, group, priority, pipe=False, drives=None,unit=0):
         _ensure()
         with _mutex():
             self.seq = _next_seq()
@@ -1144,7 +1209,7 @@ class Ticket(object):
                          priority=bool(priority), seq=self.seq, created=time.time(), cwd=os.getcwd()[:200],
                          session=_session(), pipe=pipe, drives=self.drives, scheduler_version=SCHEDULER_VERSION,
                          display_job=display_job(group), project=project(group), expected_s=float(os.environ.get("GATE_EXPECT_S") or 0),
-                         recipe=os.environ.get("GATE_RECIPE", ""), max_wait=True)
+                         recipe=os.environ.get("GATE_RECIPE", ""), max_wait=True, **fields(group,pool,unit))
         name = "{}.{:010d}.{}.json".format(pool, self.seq, os.getpid())
         tmp = DIR / "queue" / (".tmp." + name)
         with open(tmp, "w") as f:
@@ -1203,27 +1268,27 @@ def _admit(ticket, pool, group, idle=None, pipe=False):          # idle: unused 
     its pipe now holds one, else (None, position). Under the mutex, so two ends of a pipe never both take slots.
     Heavy pool: a waiter whose drive already runs its cap does not count as ahead of anyone (it steps aside), and
     this waiter cannot start while one of its own drives is full."""
-    with _mutex():
+    with admission(ticket) as reg:
         states = slot_states()
-        # Expiry/crash recovery uses editcap's existing registry and lock. Parked
-        # jobs reacquire whole-edit capacity before their next production step.
-        cap_dir=Path(os.environ.get('EDITCAP_DIR') or '/tmp/absbyai-editcap')
-        reg=_read(cap_dir/'registry.json')
-        if any(e.get('reservation_parked') for e in reg.get('edits',{}).values()):
-            sys.path.insert(0,str(SHARED/'editcap'))
-            import editcap as ec
-            with ec._locked():
-                reg=ec.settle(ec._load(),*ec._context());ec._save(reg)
-            entry=reg.get('edits',{}).get(project(group),{})
-            if entry.get('reservation_parked') and entry.get('state') not in ('active','promoted'):
-                return None,0
+        entries=reg.get('edits',{})
+        e=entries.get(project(ticket.info.get('display_job') or group))
+        if not valid(ticket.info,entries):
+            if expired(ticket.info,e) or (e and e.get('owner') and ticket.info.get('owner')!=e['owner']):
+                raise RuntimeError("Production ticket belongs to an expired edit")
+            return None,0
+        if e and e.get('reservation_parked') and e['state'] not in ('active','promoted'):
+            return None,0
         if pipe and pipe_partner_holds(states):
             return RIDE, None
         unmanaged = _unmanaged(states)
         if job_priority.blocked(group):
             ticket.info['blocked'] = 'dedicated M6 reservation; current step finishes, new step parked'
             return None, 0
-        all_tickets = _tickets()
+        all_tickets = [t for t in _tickets() if valid(t,entries)]
+        for t in all_tickets:
+            s=entries.get(project(t['group']),{}).get('share',{})
+            if s.get('phase')=='resumed' and not s.get('work'):
+                t['priority']=True
         eligible = [t for t in all_tickets if _eligible(t, states, unmanaged)]
         candidates = [t for t in all_tickets if t['pool']==pool]
         if feature('fairness'):
@@ -1265,7 +1330,8 @@ def _admit(ticket, pool, group, idle=None, pipe=False):          # idle: unused 
                 continue
             # Say who holds it before the mutex opens: a pipe partner or a waiter on the same drive looking a
             # moment later must see this holder, not the last one (two pipe ends took two slots, 2026-10-20).
-            _write(s["path"], dict(pid=os.getpid(), ppid=os.getppid(), pgid=os.getpgid(0), pool=pool, i=s["i"],
+            sharing.started(ec,reg,e,ticket.info,now)
+            _write(s["path"], dict(check=ticket.info.get('check'),unit=ticket.info.get('unit'),pid=os.getpid(), ppid=os.getppid(), pgid=os.getpgid(0), pool=pool, i=s["i"],
                                    label=ticket.info["label"], group=group, start=now, cwd=ticket.info["cwd"],
                                    session=ticket.info["session"], drives=ticket.drives, pipe=pipe, kind="starting",
                                    display_job=display_job(group), cores=allowance(pool), scheduler_version=SCHEDULER_VERSION))
@@ -1324,7 +1390,7 @@ def _fmt(s):
     return "{} s".format(s) if s < 90 else "{} min".format(int(round(s / 60.0)))
 
 
-def acquire(label, pool="heavy", group=None, priority=None, quiet=False, pipe=False, passthrough=None, drives=None):
+def acquire(label, pool="heavy", group=None, priority=None, quiet=False, pipe=False, passthrough=None, drives=None,unit=0):
     """Wait in line for a slot in `pool`. Returns a Hold, or None if this caller is already inside a slot (or the
     queue is switched off). `passthrough()` is re-checked while waiting: True means run without a slot.
     `drives`: the drives this step reads and writes (default: its folder and any drive its command line names)."""
@@ -1335,7 +1401,7 @@ def acquire(label, pool="heavy", group=None, priority=None, quiet=False, pipe=Fa
     _ensure()
     if covered_by_holder(pipe=pipe):                      # a parent, ancestor or pipe partner holds a slot
         return None
-    ticket = Ticket(pool, label, group, priority, pipe=pipe, drives=drives)
+    ticket = Ticket(pool, label, group, priority, pipe=pipe, drives=drives,unit=unit)
     t0, told, said, head = time.time(), 0.0, False, False
     try:
         while True:
@@ -1346,7 +1412,7 @@ def acquire(label, pool="heavy", group=None, priority=None, quiet=False, pipe=Fa
             if fd is not None:
                 ticket.close()
                 hold = Hold(fd, got, pool, label, group, time.time() - t0, drives=ticket.drives)
-                hold.info.update(expected_s=ticket.info.get('expected_s'),recipe=ticket.info.get('recipe'),
+                hold.info.update(epoch=ticket.info.get('epoch'),check=ticket.info.get('check'),unit=ticket.info.get('unit'),expected_s=ticket.info.get('expected_s'),recipe=ticket.info.get('recipe'),
                                  borrowed=ticket.info.get('borrowed',False))
                 if said:
                     _say(quiet, "{} slot granted to {} after {}".format(pool, label, _fmt(time.time() - t0)))
@@ -1385,7 +1451,7 @@ def _as_drives(drives):
 
 
 @contextmanager
-def slot(label, pool="heavy", group=None, priority=None, quiet=False, drives=None):
+def slot(label, pool="heavy", group=None, priority=None, quiet=False, drives=None,unit=0):
     """Hold a slot for the body of a `with`. Inside it, GATE_HELD tells every gated step below to run through,
     and this process runs at nice 10. Already inside a slot (or GATE_OFF=1): runs straight through.
     `drives`: paths or drive names the step reads and writes (default: its folder and its command line's drives)."""
@@ -1394,8 +1460,9 @@ def slot(label, pool="heavy", group=None, priority=None, quiet=False, drives=Non
         try:
             if not held_by_me():
                 hold = acquire(label, pool=pool, group=group, priority=priority, quiet=quiet,
-                               drives=_as_drives(drives))
+                               drives=_as_drives(drives),unit=unit)
         except Exception as e:                              # a queue problem never stops a build
+            if guarded(): raise
             _log("slot_error", error=repr(e), label=label)
             hold = None
     if hold is None:
@@ -1432,6 +1499,7 @@ def hold_until_exit(label, pool="heavy", group=None, priority=None, quiet=False,
             return None
         hold = acquire(label, pool=pool, group=group, priority=priority, quiet=quiet, drives=_as_drives(drives))
     except Exception as e:                                  # a queue problem never stops a build
+        if guarded(): raise
         _log("hold_error", error=repr(e), label=label)
         return None
     if hold is None:
@@ -1479,10 +1547,12 @@ def run(cmd, label=None, pool="heavy", group=None, priority=None, quiet=False, d
                 drives = drives_in_text(" ".join(cmd), os.getcwd())
             hold = acquire(label, pool=pool, group=group, priority=priority, quiet=quiet, drives=_as_drives(drives))
     except Exception as e:                                  # a queue problem never stops a build
+        if guarded(): raise
         _log("run_error", error=repr(e), label=label)
         _say(quiet, "queue unavailable ({}); running without it".format(e))
         hold = None
     if hold is not None:
+        env['GATE_GROUP']=hold.info['group']
         hold.publish(kind="run", cmd=" ".join(cmd)[:300])
         env["GATE_HELD"] = "{}:{}".format(os.getpid(), hold.name)
         env["RENDERQ_CORES"] = str(hold.info["cores"])
@@ -1494,7 +1564,7 @@ def run(cmd, label=None, pool="heavy", group=None, priority=None, quiet=False, d
         except OSError:
             pass
     try:
-        child = subprocess.Popen(cmd, env=env, preexec_fn=lower)
+        child = subprocess.Popen(cmd, env=env, preexec_fn=lower,pass_fds=(hold.fd,) if hold and hold.info.get('epoch') else ())
     except OSError as e:
         if hold:
             hold.release()
@@ -1747,6 +1817,11 @@ def ffmpeg_main(real, args):
                 cores = int(env.get("RENDERQ_CORES") or 0)
         else:
             pool, why, pipe = classify(args)
+            if env.get('GATE_REVIEW_CHECK')=='1':
+                pool='light'
+            elif pool=='exempt' and guarded() and '-i' in args and sharing.touched(
+                    _read(ec.DIR/'registry.json').get('edits',{}).get(project(default_group()),{'state':''})):
+                pool='quick'
             if pool != "exempt":
                 label = "ffmpeg {} -> {}".format(
                     os.path.basename(args[args.index("-i") + 1]) if "-i" in args[:-1] else "?",
@@ -1773,6 +1848,7 @@ def ffmpeg_main(real, args):
         if cores and (env.get("GATE_THREADS") == "1" or (THREADS_DEFAULT and env.get("GATE_THREADS") != "0")):
             args = with_threads(args, cores, real)
     except Exception as e:                                  # the queue must never break a build
+        if guarded(): raise
         _log("shim_error", error=repr(e), args=" ".join(args)[:200])
     os.execv(str(real), [str(real)] + list(args))
 
@@ -1885,6 +1961,8 @@ def workdir(job, need_gb=20.0, source=None, create=True, why=None, *, required_p
         hit = find_workdir(job)
         paths = [hit] if hit else [root / '_edit_work' / job for drive, root in mounted_work_drives()
                                    if drive not in work_storage.ARCHIVE_DRIVES]
+        loads=drive_load(slot_states())
+        paths.sort(key=lambda path:loads.get(drive_of(str(path)),0))
         fixture_root = Path(tempfile.gettempdir()).resolve()
         for path in paths:
             if not path.resolve().is_relative_to(fixture_root) and not path.resolve().is_relative_to(Path('/private/tmp')):
@@ -1938,7 +2016,7 @@ def work_child(work, target, *, create=False):
 def _job_name(job=None):
     if job:
         return job
-    g = os.environ.get("GATE_GROUP")
+    g = os.environ.get("GATE_GROUP") or os.environ.get("EDIT_BATCH_JOB")
     if g:
         return g
     m = _JOB_IN_PATH.search(os.getcwd())
@@ -2326,6 +2404,14 @@ def main(argv):
                 opts["priority"] = True
             elif x == "--quiet":
                 opts["quiet"] = True
+            elif x=="--review-check":
+                opts["pool"]="light"
+                os.environ["GATE_REVIEW_CHECK"]="1"
+            elif x=="--unit-seconds":
+                k+=1
+                if not 0<float(rest[k])<=75:
+                    sys.exit('Bounded units must be at most 75 seconds')
+                os.environ["GATE_UNIT_SECONDS"]=rest[k]
             elif x in ("--group", "--label") and k + 1 < len(rest):
                 opts[x[2:]] = rest[k + 1]
                 k += 1
