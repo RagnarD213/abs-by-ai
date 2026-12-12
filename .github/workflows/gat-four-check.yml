@@ -1,0 +1,33 @@
+name: Isolated Great Again T checks
+on:
+  push:
+    branches: [codex/gat-four-greens]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /gat-*.js
+            /aag-*.js
+            /single-addon.js
+            /scripts/gat/
+            /scripts/checkout/
+            /.claude/skills/design-sales-page/reference/gat-letter/live/
+      - run: npm install --ignore-scripts --no-audit --no-fund pg-mem@3.0.14 express@4 express-rate-limit@7 playwright@1.55.1
+      - run: node scripts/gat/proof-upgrades.js
+      - if: always()
+        run: node scripts/checkout/proof-extra-unit.js
+      - if: always()
+        run: node scripts/gat/proof-greens-ui.js
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: greens-preview
+          path: preview/
