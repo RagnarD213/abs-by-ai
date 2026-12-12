@@ -1,9 +1,15 @@
-// Injected into the two theme assets by their builders. The current script
-// URL resolves the matching existing product photo on Shopify and in previews.
+// Injected by both builders. Keep the versioned checkout photos available
+// even when Shopify serves preview scripts from a different asset directory.
 function extraUnitUI({f, id, preview, request, getStripe, advance}) {
   const copy = /*EXTRA_COPY*/{};
   const gat = f === 'gat', decision = 'extra-unit';
-  const photo = new URL(gat ? 'gat-bottle-transparent.png' : 'aag-web-front.png',document.currentScript.src).href;
+  const filename = gat ? 'gat-bottle-transparent.png' : 'aag-web-front.png';
+  const checkoutPhoto = gat
+    ? 'https://shop.sixpackabs.com/cdn/shop/t/3/assets/gat-bottle-transparent.png?v=147164579662772497581796065913'
+    : 'https://shop.sixpackabs.com/cdn/shop/t/3/assets/aag-web-front.png?v=40095053112324693131796865870';
+  const localPhoto = new URL(filename,document.currentScript.src).href;
+  const photo = document.querySelector('img[src*="'+filename+'"]')?.src ||
+    (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? localPhoto : checkoutPhoto);
   const format = n => '$' + (n/100).toFixed(2);
   let active, timer;
   function track(state) {
@@ -46,6 +52,7 @@ function extraUnitUI({f, id, preview, request, getStripe, advance}) {
     title.textContent=copy.title.replace(' of ', ' of\n');
     title.style.whiteSpace='pre-line';
     const img=add('img',null,'width:100%;height:clamp(104px,20vh,166px);object-fit:contain;display:block;margin:0 auto');
+    img.onerror=()=>{img.onerror=null;img.src=photo===checkoutPhoto?localPhoto:checkoutPhoto;};
     img.src=photo;img.alt='';
     add('p',copy.detail,'margin:14px auto;max-width:340px;font:500 16px/1.4 Archivo,Arial,sans-serif;color:#31493d');
     if(q?.tax) add('p','Subtotal '+format(q.base)+' · Sales tax '+format(q.tax),'font-size:15px;margin:12px 0');
