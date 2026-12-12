@@ -340,7 +340,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [RA-42](RA-42-all-american-greens-l07-why-90-of-americans-must-detox.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | READY | M |
 | [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | [R1 opening review](http://127.0.0.1:18943/) · Voice E, colour, framing and graphics awaiting Dan. Full ad pending. | S |
 | [RA-44](RA-44-all-american-greens-s02-are-vegans-healthier.md) | All American Greens S02: Are Vegans Healthier? | C1994 | DRAFT: asset choices waiting for Dan | S |
-| [RA-45](RA-45-all-american-greens-s03-can-this-green-powder-fight-hunger.md) | All American Greens S03: Can This Green Powder Fight Hunger? | C1994 | READY | S |
+| [RA-45](RA-45-all-american-greens-s03-can-this-green-powder-fight-hunger.md) | All American Greens S03: Can This Green Powder Fight Hunger? | C1994 | IN PROGRESS | S |
 | [RA-46](RA-46-all-american-greens-s04-take-the-detox-quiz.md) | All American Greens S04: Take The Detox Quiz | C1994 | READY | S |
 | [RA-47](RA-47-all-american-greens-s05-top-3-superfoods.md) | All American Greens S05: Top 3 Superfoods | C1995 | READY | S |
 | [RA-48](RA-48-all-american-greens-s06-3-toxin-containing-foods-you-should.md) | All American Greens S06: 3 Toxin-Containing Foods You Should Avoid | C1995 | READY | S |
