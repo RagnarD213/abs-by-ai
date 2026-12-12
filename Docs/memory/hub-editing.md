@@ -7,6 +7,8 @@ metadata:
 
 # Editing detail
 
+- [Cross-family video reviews](cross-family-video-reviews.md) covers reviewer routing and the December 11 two-video blind test.
+
 Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loads whole. Same one-line pointers; open the entry before relying on it.
 
 - [Hide set changes behind a cutaway](hide-set-changes-behind-cutaway.md): 12-11: composited table/set changes never slide or drop in on screen; a real cutaway clip covers the change

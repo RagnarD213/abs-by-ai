@@ -23,8 +23,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [Searchable footage library](handoff-20261211-searchable-footage-library.md), 2026-12-11. **OPEN. Dan starts in Codex on M6.** Existing text metadata only. Zero edit or render slots.
 - [Competitive intelligence database](handoff-20261211-competitive-intelligence-database.md), 2026-12-11. **OPEN. Dan starts in Codex on M6.** Hosted web research only. Zero edit or render slots.
 
-- [Two-video test of the cross-family reviewers](handoff-20261211-cross-family-review-test.md), 2026-12-11. **OPEN: Dan starts it only after the build handoff is done. Codex GPT-6.2 Sol High, M6.** All four reviewers on RO-40 R6 and DS-51 R1, scored against Dan's notes.
-
 - [How To Do Cable Crunches dedicated Short setup](handoff-20261211-ds80-cable-crunches-setup.md), December 11. Dan approved the exact Round 1 export. Dan starts Codex on the M6 for the blind cover review. Final delivery clearance is open before upload or scheduling.
 
 - [Great Again T S13 paid-ad setup](handoff-20261211-ra34-gat-s13-ad-setup.md), December 11. **YouTube ready.** [Unlisted HD](https://youtu.be/N36HQt874qM) with X2 and English captions. [Paid placement](../Docs/RA34_GAT_S13_AD_SETUP_RECEIPT_20261211.md) awaits campaign settings, approved text and purchase attribution.
