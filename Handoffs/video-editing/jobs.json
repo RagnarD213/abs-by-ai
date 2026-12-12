@@ -7285,17 +7285,18 @@
    "claude": "AD (All American Greens long ad). Name this chat \"AAG L02 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md`: cut \"All American Greens L02: 3 Toxin-Containing Foods You Should Avoid\" from the 12/08 shoot, rolls C1996. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (All American Greens long ad). Name this chat \"AAG L02 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md`: cut \"All American Greens L02: 3 Toxin-Containing Foods You Should Avoid\" from the 12/08 shoot, rolls C1996. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key. Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "ready",
-   "note": "AAG L02 AD R1. Both Macs confirmed the Codex queue entry. Waiting for capacity. No review yet. Dan approves first-review samples before the full render.",
+   "state": "in_progress",
+   "note": "AAG L02 AD R1. M2 only, waiting for the first available slot. C1996 narration verified. Opening and asset approval before full render.",
    "order": 274,
-   "updated": "2026-12-11",
+   "updated": "2026-12-12",
    "by": "Codex",
-   "rev": 4,
+   "rev": 5,
    "syncedRev": 0,
    "hold": "",
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md` for RA-37 \"All American Greens L02: 3 Toxin-Containing Foods You Should Avoid\". Use `.claude/skills/ad-edit/SKILL.md` as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire RA-37`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set RA-37 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
-   "needs": ""
+   "needs": "",
+   "editor": "Codex"
   },
   {
    "id": "RA-38",
