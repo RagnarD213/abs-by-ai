@@ -109,7 +109,7 @@ Memory: `no-google-subscription-from-third-party-apps`.
 
 Dan: "Never start handoffs yourself by default going forward." "Only if I authorize." Write the handoff, give the ready-to-paste starter prompt and recommended model, and wait. Start it only when Dan says to, or asked for it in the same request. This covers new sessions, background CLI launches, scheduled auto-starts and automatic fresh-task video rounds, and overrides older auto-start wording. Continuing your own task in the same chat is not a handoff. Memory: `never-start-handoffs-yourself`.
 
-**Codex edit queue exception (Dan, 2026-12-03):** When an explicitly requested Codex video edit is waiting for an edit slot, Dan authorizes the existing edit queue to open a separate Codex session for that job. Register the requested round without asking again, respect any Mac Dan names, and verify that the queue accepted it. This permission applies to video edits waiting for capacity. The standing rule above still applies to other handoffs.
+**Video edit rounds: Dan starts every next round himself (Dan, 2026-12-12; replaces the 2026-12-03 Codex edit queue exception).** Dan: "I don't want you starting the next round on your own because a lot of times this task gets lost, and I don't know how to find it. Just give me the handoff, and I'll start those tasks from now on." For every video edit round, Claude, Codex and every other AI write the handoff, give the ready-to-paste starter prompt with the verified M6 path, model and effort, and stop. No AI starts it: no new session, no background `codex exec` or `claude -p`, no edit-queue auto-open, no scheduled start, even when a slot is free or a stop hook flags it. Memory: `never-start-handoffs-yourself`.
 
 ## Imported Claude Cowork project instructions
 
