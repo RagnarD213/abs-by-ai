@@ -101,7 +101,7 @@
       headers: { 'Content-Type': 'application/json' },
       referrerPolicy: 'no-referrer',
       cache: 'no-store',
-      body: JSON.stringify(Object.assign({ token: token, action: action, step: step, supportsExtraUnit:true }, extra || {}))
+      body: JSON.stringify(Object.assign({ token: token, action: action, step: step, supportsExtraUnit:4700 }, extra || {}))
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok) {

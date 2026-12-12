@@ -1,16 +1,75 @@
 {
   "gat": {
-    "title": "Add 1 extra bottle of Great Again T",
-    "detail": "One-time $39 USD charge with no added shipping. Your original order and any monthly shipments stay unchanged.",
-    "accept": "Pay {total} and add 1 bottle",
-    "decline": "No thanks, keep my order as is",
+    "kicker": "One smaller option from Dan",
+    "headline": "Add One Extra Bottle of **Great Again T** for Just $47",
+    "deck": "Skip the big stack and grab one backup bottle so busy weeks never break your daily routine.",
+    "product": "1 Extra 30-Day Bottle of Great Again T",
+    "regular": "Regular one-time price",
+    "savings": "Save $50",
+    "lead": [
+      "Hey, it's Dan. Totally fair passing on a big multi-bottle pack today. Your first order of Great Again T is already confirmed, and you don't need a whole cabinet full of bottles to start getting your muscle, strength, and drive back.",
+      "Before we head to the next step, here is one smaller offer. Add **one extra 30-day bottle of Great Again T** for just $47."
+    ],
+    "sections": [
+      {
+        "heading": "How One Busy Week Breaks Your Streak",
+        "paragraphs": [
+          "Picture yourself a month from now. You're sticking to your simple daily routine, and you're finally feeling like a man in his prime again.",
+          "Then real life hits. A work trip comes up, you head out for a long weekend, or you sprint out the door at six in the morning and leave your bottle sitting on the kitchen counter.",
+          "Even if you already have monthly shipments coming, a bottle back at home can't help you from a hotel room. Four missed days turn into a full week off. Just like drinking water every day, staying consistent is what keeps your momentum alive."
+        ]
+      },
+      {
+        "heading": "One for the Counter, One for Your Bag",
+        "paragraphs": [
+          "Tuck a spare bottle in your travel bag, gym bag, or desk drawer and that headache disappears.",
+          "You aren't taking extra doses or changing a thing about your daily routine. You're simply making sure work, travel, and stress never interrupt the lean, powerful body you're building.",
+          "At $47 instead of buying a single bottle separately later, this is the easiest backup plan you'll ever make. Keep one at home, stash one where you need it, and never miss a day."
+        ]
+      }
+    ],
+    "close": "Want a Spare Bottle Ready to Go?",
+    "pitch": "One tap adds one extra 30-day bottle of Great Again T for $47.",
+    "detail": "One-time $47 charge plus any applicable tax, with no added shipping. No new subscription. Your original order and any monthly shipments stay exactly as chosen, including timing.",
+    "accept": "Add 1 Extra Bottle for {total}",
+    "decline": "No thanks, skip the extra bottle and continue",
+    "price": "$47",
     "receipt": "Great Again T (1 extra bottle)"
   },
   "aag": {
-    "title": "Add 1 extra tub of All American Greens",
-    "detail": "One-time $39 USD charge with no added shipping. Your original order and any monthly shipments stay unchanged.",
-    "accept": "Pay {total} and add 1 tub",
-    "decline": "No thanks, keep my order as is",
+    "kicker": "Just one extra tub instead",
+    "headline": "Grab One Extra Tub of **All American Greens** for $47",
+    "deck": "Keep a spare 30-day tub on hand so sharing at home never drains your supply early.",
+    "product": "1 Extra 30-Day Tub of All American Greens",
+    "regular": "Regular one-time price",
+    "savings": "Save $50",
+    "lead": [
+      "Hey, it's Dan. No problem passing on the big multi-tub pack. Your first order of All American Greens is already confirmed, and you're on your way to getting daily nutrition in and everyday toxins out.",
+      "Before we move on, I wanted to give you a much simpler choice. Take **one extra 30-day tub of All American Greens** today for $47."
+    ],
+    "sections": [
+      {
+        "heading": "What Happens Once Someone Tries a Sip",
+        "paragraphs": [
+          "Picture your kitchen two weeks from now. Every morning, you mix one crisp watermelon scoop of 7,000 milligrams of organic wheatgrass and organic spirulina plus 29 superfoods in seven seconds.",
+          "The bloating is fading, your stomach feels flatter, and you're cruising past two in the afternoon with clear, steady energy.",
+          "Then your partner, spouse, or someone else in the house grabs a sip. Because it actually tastes like crisp watermelon instead of swamp water, they want a morning scoop too. Suddenly your 30-day tub is gone in fifteen days, even if you already have monthly shipments lined up."
+        ]
+      },
+      {
+        "heading": "Keep Your Routine Full Without Guarding Your Tub",
+        "paragraphs": [
+          "You aren't taking extra scoops or changing your normal one-a-day habit. You're just keeping a second tub on the counter so sharing at home, or keeping a backup at work, never leaves you scraping the bottom mid-month.",
+          "Buying a single extra tub later at the regular price stings. Adding one right now for $47 keeps your routine thriving every day without running short or scrambling to reorder."
+        ]
+      }
+    ],
+    "close": "Want a Second Tub on the Counter?",
+    "pitch": "One tap adds one extra 30-day tub of All American Greens for $47.",
+    "detail": "One-time $47 charge plus any applicable tax, with no added shipping. No new subscription. Your original order and any monthly shipments stay exactly as chosen, including timing.",
+    "accept": "Add 1 Extra Tub for {total}",
+    "decline": "No thanks, skip the extra tub and continue",
+    "price": "$47",
     "receipt": "All American Greens (1 extra tub)"
   }
 }

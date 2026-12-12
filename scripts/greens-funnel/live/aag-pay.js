@@ -579,13 +579,13 @@
         status: 'paid',
         option: pSingle ? 'single' : 'trial',
         total: pSingle ? 97 : 9.99,
-        chargedTodayCents: (pSingle ? 9700 : 999)+(extraPaid ? 3900 : 0),
+        chargedTodayCents: (pSingle ? 9700 : 999)+(extraPaid ? 4700 : 0),
         currency: 'USD',
         firstName: 'Preview',
         orderName: '',
         monthly: !pSingle,
         monthlyReplaced: false,
-        offers: extraPaid ? [{step:'extra-unit',quantity:1,chargedCents:3900}] : []
+        offers: extraPaid ? [{step:'extra-unit',quantity:1,chargedCents:4700}] : []
       });
     } else if (/^[a-zA-Z0-9_-]{8,64}$/.test(id)) {
       poll();

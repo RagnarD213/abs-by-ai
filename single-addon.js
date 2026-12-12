@@ -3,7 +3,14 @@
 // A separate decision between pack 1 and offer 2. All calls run under the
 // funnel's existing order lock. No numeric step, subscription or bundle code.
 const ID = 'extra-unit';
-const BASE = 3900;
+const PRICE = 4700;
+// Rows predating the price change were offered at $39. Never reprice one
+// of those sessions or its Stripe retries and webhook deliveries.
+function amountFor(row) {
+  if (row.base_cents == null) return 3900;
+  if (row.base_cents !== PRICE) throw new Error('Unexpected extra unit price');
+  return PRICE;
+}
 const products = {
   gat: { title:'Great Again T', unit:'bottle', variant:'68049477796162' },
   aag: { title:'All American Greens', unit:'tub', variant:'68915171754306' }
@@ -12,6 +19,7 @@ function schema(f) {
   return `CREATE TABLE IF NOT EXISTS ${f}_addon (
     order_id TEXT PRIMARY KEY REFERENCES ${f}_orders(id), state TEXT NOT NULL,
     invoice_id TEXT UNIQUE, charged_cents INTEGER, tax_cents INTEGER, shop_order TEXT, receipt_sent BOOLEAN);
+    ALTER TABLE ${f}_addon ADD COLUMN IF NOT EXISTS base_cents INTEGER;
     CREATE TABLE IF NOT EXISTS ${f}_addon_dispatch (invoice_id TEXT PRIMARY KEY)`;
 }
 
@@ -20,15 +28,15 @@ function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, t
   const variant = env[f.toUpperCase() + '_SHOPIFY_VARIANT_ID'] || (f === 'gat' ? product.variant : '');
   const mapped = mode === 'test' || variant === product.variant;
   const read = async (c,id) => (await c.query('SELECT * FROM '+table+' WHERE order_id=$1',[id])).rows[0];
-  const quote = inv => {
-    if (testTax) return require('./gat-invoice-tax').invoiceAmounts(inv, BASE, true);
-    if (inv && (inv.amount_due !== BASE || inv.total !== BASE || inv.subtotal !== BASE))
+  const quote = (inv, base) => {
+    if (testTax) return require('./gat-invoice-tax').invoiceAmounts(inv, base, true);
+    if (inv && (inv.amount_due !== base || inv.total !== base || inv.subtotal !== base))
       throw new Error('Unexpected extra unit total');
-    return {base:BASE, tax:0, total:BASE};
+    return {base, tax:0, total:base};
   };
   async function begin(c,o,body) {
-    if (!o.addon_eligible || !mapped || body.supportsExtraUnit !== true || !['trial','single'].includes(o.option)) return;
-    await c.query("INSERT INTO "+table+" (order_id,state) VALUES ($1,'pending') ON CONFLICT DO NOTHING",[o.id]);
+    if (!o.addon_eligible || !mapped || body.supportsExtraUnit !== PRICE || !['trial','single'].includes(o.option)) return;
+    await c.query("INSERT INTO "+table+" (order_id,state,base_cents) VALUES ($1,'pending',$2) ON CONFLICT DO NOTHING",[o.id,PRICE]);
   }
   async function describe(c,o,state) {
     if (state.step === 1) return state;
@@ -39,17 +47,19 @@ function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, t
       chargedCents:row.charged_cents, taxCents:row.tax_cents, orderName:row.shop_order};
     if (pending && state.step === 2) {
       state.step = ID;
-      if (!testTax) addon.quote = quote();
+      addon.base = amountFor(row);
+      if (!testTax) addon.quote = quote(null, addon.base);
     }
     return {...state, mode, addon};
   }
   async function settle(c,o,inv) {
     const row = await read(c,o.id);
     const md = inv.metadata || {};
+    const base = row && amountFor(row);
     if (o.status !== 'paid' || !o.addon_eligible || !row || row.invoice_id !== inv.id ||
         md.funnel !== f+'-upgrade' || md[f+'_order'] !== o.id || md[f+'_step'] !== ID ||
         inv.customer !== o.stripe_customer_id || inv.currency !== 'usd' || inv.status !== 'paid' ||
-        inv.amount_paid !== quote(inv).total || inv.livemode !== (mode === 'live'))
+        inv.amount_paid !== quote(inv,base).total || inv.livemode !== (mode === 'live'))
       throw new Error('Extra unit payment mismatch');
     // Retry an undelivered Greens receipt on replay without blocking the
     // buyer or repeating fulfillment. The email provider also keys by invoice.
@@ -65,7 +75,7 @@ function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, t
     if (!prior.rows.some(r=>r.step===1 && r.state==='declined') || prior.rows.some(r=>r.step>1))
       throw new Error('Extra unit no longer pending');
     if (!mapped || row.state !== 'open') throw new Error('Extra unit unavailable');
-    const line = {quantity:1, priceSet:{shopMoney:{amount:'39.00',currencyCode:'USD'}},
+    const line = {quantity:1, priceSet:{shopMoney:{amount:(base/100).toFixed(2),currencyCode:'USD'}},
       ...(mode === 'live' ? {variantId:'gid://shopify/ProductVariant/'+variant} :
         {title:product.title+' (TEST, do not ship)',requiresShipping:false})};
     // The checkout looks up the invoice tag first, including after a lost
@@ -77,17 +87,18 @@ function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, t
     }
     const shop = await makeOrder(o,'upgrade',inv,{title:product.title+' x 1',lines:[line],beforeCreate});
     await c.query("UPDATE "+table+" SET state='done',shop_order=$2,charged_cents=$3,tax_cents=$4 WHERE order_id=$1",
-      [o.id,shop.name,inv.amount_paid,quote(inv).tax]);
+      [o.id,shop.name,inv.amount_paid,quote(inv,base).tax]);
     await notify(shop);
   }
   async function handle(c,o,state,body,progress) {
     const s = stripe(), row = await read(c,o.id);
+    const base = amountFor(row);
     const current = body.step === ID && body.action !== 'status';
     const action = current ? body.action : 'status';
     if (current && (!['accept','decline','quote'].includes(action) ||
         Object.keys(body).some(k=>!['action','token','step','quantity','amount','total','supportsExtraUnit'].includes(k)) ||
-        (action === 'accept' && (body.quantity !== 1 || body.amount !== BASE || !Number.isInteger(body.total))) ||
-        (body.quantity != null && body.quantity !== 1) || (body.amount != null && body.amount !== BASE)))
+        (action === 'accept' && (body.quantity !== 1 || body.amount !== base || !Number.isInteger(body.total))) ||
+        (body.quantity != null && body.quantity !== 1) || (body.amount != null && body.amount !== base)))
       throw new OrderError(400,'Invalid order details.');
     let inv = row.invoice_id ? await s.invoices.retrieve(row.invoice_id,{expand:['payment_intent']}) : null;
     if (inv?.status === 'paid') {
@@ -108,7 +119,7 @@ function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, t
     }
     if (!inv && (action === 'status' || (action === 'quote' && !testTax))) return state;
     if (!mapped || inv?.status === 'void') throw new OrderError(409,'This offer is unavailable.');
-    if (!testTax && action === 'accept' && body.total !== BASE) throw new OrderError(400,'Invalid total.');
+    if (!testTax && action === 'accept' && body.total !== base) throw new OrderError(400,'Invalid total.');
     const original = await s.paymentIntents.retrieve(o.stripe_payment_intent_id);
     if (original.status !== 'succeeded' || original.customer !== o.stripe_customer_id || !original.payment_method)
       throw new OrderError(409,'Your payment method is unavailable.');
@@ -119,12 +130,12 @@ function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, t
       inv = await s.invoices.create({customer:o.stripe_customer_id,collection_method:'charge_automatically',
         auto_advance:false,pending_invoice_items_behavior:'exclude',default_payment_method:original.payment_method,
         statement_descriptor:'SIXPACKABS.COM',metadata,...(testTax ? {automatic_tax:{enabled:true}} : {})},key('draft'));
-      await s.invoiceItems.create({customer:o.stripe_customer_id,invoice:inv.id,currency:'usd',amount:BASE,
+      await s.invoiceItems.create({customer:o.stripe_customer_id,invoice:inv.id,currency:'usd',amount:base,
         ...tax,description:product.title+' x 1'},key('item'));
       inv = await s.invoices.finalizeInvoice(inv.id,{auto_advance:false,expand:['payment_intent']},key('final'));
       await c.query("UPDATE "+table+" SET state='open',invoice_id=$2 WHERE order_id=$1",[o.id,inv.id]);
     }
-    const price = quote(inv), pi = inv.payment_intent;
+    const price = quote(inv,base), pi = inv.payment_intent;
     if (inv.currency !== 'usd' || inv.customer !== o.stripe_customer_id || pi?.amount !== price.total ||
         !pi.client_secret || inv.livemode !== (mode === 'live')) throw new Error('Invalid extra unit invoice');
     state.addon.quote = price;

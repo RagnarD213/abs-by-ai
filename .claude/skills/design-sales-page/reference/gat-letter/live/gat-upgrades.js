@@ -24,7 +24,7 @@
   const api = async (action, extra={}) => {
     const res = await fetch('https://absbyai.com/api/gat/order/'+encodeURIComponent(id)+'/offers',{
       method:'POST',headers:{'Content-Type':'application/json'},referrerPolicy:'no-referrer',cache:'no-store',
-      body:JSON.stringify({action,step,token,supportsExtraUnit:true,
+      body:JSON.stringify({action,step,token,supportsExtraUnit:4700,
         ...(step!=='extra-unit' && cfg[GREENS]?{supportsGreens:true}:{}),...extra})
     });
     const data=await res.json();

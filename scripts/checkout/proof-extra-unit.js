@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const {newDb} = require('pg-mem');
 const real = process.argv.includes('--stripe-test');
 const ID = 'extra-unit';
-const accept = {amount:3900,quantity:1,total:3900};
+const accept = {amount:4700,quantity:1,total:4700};
 const mock = () => {
   const invoices = new Map();
   return {
@@ -93,7 +93,7 @@ async function run(f,option,path) {
       await db.query("INSERT INTO aag_charges(stripe_invoice_id,order_id,kind,amount_cents,state,shopify_order_name) VALUES('in_base',$1,$2,$3,'done','#BASE')",
         [id,option==='trial'?'first':'single',option==='trial'?999:9700]);
     }
-    const act=(step,action,extra={})=>I.upgrades.action(id,{step,token,action,supportsExtraUnit:path!=='legacy',...extra});
+    const act=(step,action,extra={})=>I.upgrades.action(id,{step,token,action,supportsExtraUnit:path==='legacy'?false:path==='card'?true:4700,...extra});
     const status=()=>act(1,'status');
     const pay=async out=>{
       const pid=out.clientSecret.split('_secret_')[0];
@@ -118,12 +118,12 @@ async function run(f,option,path) {
         await act(1,'accept',{quantity:6});assert.equal((await status()).step,1);
       }
       const first=await act(1,'decline');
-      if(!['old','legacy'].includes(path)){
+      if(!['old','legacy','card'].includes(path)){
         assert.equal(first.step,ID);
         assert.equal((await act(1,'decline')).step,ID);
         assert.equal((await act(2,'accept',{quantity:1})).step,ID);
-        assert.equal((await status()).addon.quote.total,3900);
-        for(const bad of [{amount:1},{quantity:2},{total:1},{keepMonthly:false},{product:'other'}])
+        assert.equal((await status()).addon.quote.total,4700);
+        for(const bad of [{amount:3900,total:3900},{amount:1},{quantity:2},{total:1},{keepMonthly:false},{product:'other'}])
           await assert.rejects(act(ID,'accept',{...accept,...bad}),e=>e.status===400);
         if(path==='skip') await act(ID,'decline');
         else {
@@ -149,10 +149,10 @@ async function run(f,option,path) {
             await I.upgrades.paid(paid);await I.upgrades.paid(paid);
             const order=captures.at(-1).order;
             assert.equal(order.lineItems.length,1);assert.equal(order.lineItems[0].quantity,1);
-            assert.equal(order.lineItems[0].priceSet.shopMoney.amount,'39.00');
+            assert.equal(order.lineItems[0].priceSet.shopMoney.amount,'47.00');
             assert.equal(order.lineItems[0].requiresShipping,false);
             assert.equal(order.shippingLines[0].priceSet.shopMoney.amount,'0.00');
-            assert.equal(order.transactions[0].amountSet.shopMoney.amount,'39.00');
+            assert.equal(order.transactions[0].amountSet.shopMoney.amount,'47.00');
             assert.equal(order.test,true);
             if(f==='aag'){assert.match(mails.at(-1).html,/1 tub/);assert.doesNotMatch(mails.at(-1).html,/replaces your monthly/);}
           }
@@ -168,8 +168,8 @@ async function run(f,option,path) {
     if(f==='aag'){
       assert.equal(mails.filter(m=>m.subject.includes('Added to your order: All American Greens (')).length,Number(added));
       assert.equal(end.offers.filter(x=>x.step===ID).length,Number(added));
-      assert.equal(end.chargedTodayCents,(option==='trial'?999:9700)+(added?3900:path==='pack'?17700:0));
-    }else assert.equal(end.addon?.chargedCents,added?3900:undefined);
+      assert.equal(end.chargedTodayCents,(option==='trial'?999:9700)+(added?4700:path==='pack'?17700:0));
+    }else assert.equal(end.addon?.chargedCents,added?4700:undefined);
     if(sub){
       const after=await s.subscriptions.retrieve(sub.id);
       assert.equal(after.status,sub.status);assert.equal(after.trial_end,sub.trial_end);
@@ -189,6 +189,6 @@ async function run(f,option,path) {
 }
 (async()=>{
   for(const f of ['gat','aag'])for(const option of ['trial','single'])
-    for(const path of real?['paid','pack','skip']:['paid','skip','pack','failedPack','void','legacy','old'])
+    for(const path of real?['paid','pack','skip']:['paid','skip','pack','failedPack','void','legacy','card','old'])
       await run(f,option,path);
 })().catch(e=>{console.error(e.message,e.stack?.split('\n').slice(1,5));process.exitCode=1;});

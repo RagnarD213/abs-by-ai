@@ -14,7 +14,13 @@ for(const [key,offer] of Object.entries(offers)){
   catalog[key]={title:offer.title,packages:offer.packages,labels,video:key==='4'?videos[4][APP].video:videos[key],cta:captions[key-1]};
 }
 catalog[4].productId=APP;
-catalog[GREENS]={...require('../checkout/extra-unit.json').aag,title:greens.title,packages:greens.packages,
+// This staged fourth-step offer is priced separately from the downsell.
+catalog[GREENS]={
+  detail:"One-time $39 USD charge with no added shipping. Your original order and any monthly shipments stay unchanged.",
+  accept:"Pay {total} and add 1 tub",
+  decline:"No thanks, keep my order as is",
+  receipt:"All American Greens (1 extra tub)",
+  title:greens.title,packages:greens.packages,
   productId:GREENS,labels:{1:'1 tub'},image:videos[4][GREENS].image};
 function markup(preview){
   return `${preview ? '' : '<script defer src="https://js.stripe.com/v3/"></script>'}
