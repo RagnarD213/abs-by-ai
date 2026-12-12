@@ -62,6 +62,7 @@
     };
     var say = function (msg) {
       if (!err) return;
+      if (!busy) { err.style.visibility = ''; err.style.minHeight = ''; }
       err.textContent = msg || '';
       err.hidden = !msg;
     };
@@ -140,6 +141,25 @@
     }
 
     var stripe = null, card = {}, state = { 'op-card-number': {}, 'op-card-exp': {}, 'op-card-cvc': {} };
+    // Store a random attempt secret before the POST, never address or card data.
+    // A reload after either network response was lost must still find that attempt.
+    var attemptKey = 'aag-checkout-attempt-v3';
+    var attempt = '';
+    function rememberAttempt() {
+      if (attempt) return attempt;
+      var saved;
+      try { saved = JSON.parse(sessionStorage.getItem(attemptKey)); } catch (e) {}
+      if (saved && /^[a-f0-9]{64}$/.test(saved.key) && Date.now()-saved.at < 24*3600000) {
+        attempt = saved.key;
+      } else {
+        attempt = Array.from(crypto.getRandomValues(new Uint8Array(32)), function(n) {
+          return ('0'+ n.toString(16)).slice(-2);
+        }).join('');
+        try { sessionStorage.setItem(attemptKey, JSON.stringify({key:attempt,at:Date.now()})); }
+        catch (e) { /* In-memory retries still reuse the same ID. */ }
+      }
+      return attempt;
+    }
     var orderId = null, busy = false, started = false, upsellsOn = true;
     var isPreview = /[?&]preview=1(&|$)/.test(window.location.search);
 
@@ -261,6 +281,7 @@
 
     var setBusy = function (on) {
       busy = on;
+      if (!on && err) { err.style.visibility = ''; err.style.minHeight = ''; }
       if (btn) { btn.disabled = on; btn.classList.toggle('busy', on); }
       if (label) label.textContent = on ? 'Placing Your Order' : 'Complete My Order';
     };
@@ -269,7 +290,8 @@
       e.preventDefault();
       if (busy) return;
       var o = option();
-      say('');
+      // Clearing the decline must not move Pay out from under the second tap.
+      var errorHeight = err && !err.hidden ? err.getBoundingClientRect().height : 0;
       var bad = validate();
       if (bad) {
         say(bad.msg);
@@ -285,6 +307,11 @@
         track('aag_checkout_error', { option: o, reason: 'terms-box', flow: 'one-page' });
         return;
       }
+      if (errorHeight) {
+        err.style.minHeight = errorHeight + 'px';
+        err.style.visibility = 'hidden';
+        err.textContent = '';
+      } else say('');
       setBusy(true);
       var value = o === 'trial' ? CFG.shipping / 100 : CFG.singlePrice / 100;
       track('aag_checkout_start', { option: o, value: value, currency: 'USD', flow: 'one-page' });
@@ -310,6 +337,7 @@
       ready.then(function () {
         return api('/order', {
           option: o,
+          checkoutAttempt: rememberAttempt(),
           orderId: orderId || undefined,
           firstName: val('op-first'),
           lastName: val('op-last'),
@@ -322,11 +350,17 @@
           attribution: attr
         });
       }).then(function (r) {
+        if (!r.orderId || (!r.resume && !r.clientSecret)) throw new Error('Missing payment response');
         orderId = r.orderId;
         try {
           if (r.offerToken) sessionStorage.setItem('aag-upgrades-' + orderId, r.offerToken);
-          sessionStorage.setItem('aag-option-' + orderId, o);
+          sessionStorage.setItem('aag-option-' + orderId, r.option || o);
+          sessionStorage.setItem('aag-attempt-' + orderId, attempt);
         } catch (errStore) {}
+        if (r.resume) {
+          if (r.processing) upsellsOn = false;
+          return { resumed: true };
+        }
         if (r.quote && !window.confirm('Subtotal ' + money(r.quote.base) + ' · Sales tax ' + money(r.quote.tax) + ' · Pay ' + money(r.quote.total) + ' today?')) {
           setBusy(false);
           return { cancelled: true };
@@ -356,7 +390,7 @@
           ce.card = res.error.code || res.error.type;
           throw ce;
         }
-        track('aag_payment_done', { option: o, flow: 'one-page' });
+        if (!res.resumed) track('aag_payment_done', { option: o, flow: 'one-page' });
         var nextUrl = upsellsOn ? CFG.links['upsell-1'] : CFG.links.thanks;
         window.location.href = nextUrl + (nextUrl.indexOf('?') < 0 ? '?' : '&') + 'o=' + encodeURIComponent(orderId);
       }).catch(function (x) {
@@ -366,8 +400,8 @@
           var el2 = $('#' + serverField[x.field]);
           if (el2) el2.focus();
         }
-        var known = x && (x.card || x.status === 400 || x.status === 402 || x.status === 429 || x.status === 503);
-        say(known ? x.message : 'Something went wrong and your order was not placed. Please try again, or email ' + CFG.support + '.');
+        var known = x && (x.card || x.status === 400 || x.status === 402 || x.status === 409 || x.status === 429 || x.status === 503);
+        say(known ? x.message : 'We could not confirm payment. Retry to check this order, or email ' + CFG.support + '.');
         track('aag_checkout_error', {
           option: o,
           reason: x && x.card ? 'card' : (x && x.status ? 'server-' + x.status : 'network'),
@@ -397,6 +431,7 @@
       if (previewMode || !id) return;
       api('/order/' + encodeURIComponent(id) + '/tracked', {}).then(function (t) {
         if (!t.first) return;
+        if (t.chargedTodayCents != null) d.chargedTodayCents = t.chargedTodayCents;
         var valUsd = d.chargedTodayCents != null ? (d.chargedTodayCents / 100) : Number(d.total || 0);
         var props = {
           order_id: d.orderName || id,
@@ -436,10 +471,18 @@
         : 'One tub. One payment. Free shipping and no monthly shipments.';
       var basePriceText = isTrial ? '$9.99' : '$97';
       var chargedCents = d.chargedTodayCents != null ? d.chargedTodayCents : Math.round(Number(d.total || (isTrial ? 9.99 : 97)) * 100);
-      var replaced = !!(d.monthlyReplaced || d.subscriptionCanceled);
+      try {
+        var saved = JSON.parse(sessionStorage.getItem('aag-checkout-attempt-v3'));
+        if (saved && saved.key === sessionStorage.getItem('aag-attempt-' + id)) {
+          sessionStorage.removeItem('aag-checkout-attempt-v3');
+          sessionStorage.removeItem('aag-attempt-' + id);
+        }
+      } catch (e) {}
+      var replaced = !!d.monthlyReplaced;
+      if (isTrial && (replaced || d.subscriptionCanceled)) planTerms = planTerms.split(' Then ')[0];
       var recurringText = !isTrial
         ? 'No'
-        : (replaced
+        : d.subscriptionCanceled && !replaced ? 'No' : (replaced
             ? 'Replaced by prepaid pack (no monthly charges)'
             : '$67 every 30 days' + (d.firstCharge ? ' (starting ' + d.firstCharge + ')' : ''));
 
@@ -488,8 +531,19 @@
 
     var poll = function () {
       api('/order/' + encodeURIComponent(id)).then(function (d) {
-        if (d.status === 'paid' && (d.orderName || tries >= 6)) return draw(d);
-        if (++tries > 14) return d.status === 'paid' ? draw(d) : miss();
+        if (d.status === 'paid' && d.orderName) return draw(d);
+        if (d.status === 'processing' && ++tries > 14) {
+          var wait = $('#ty-wait');
+          if (wait) {
+            wait.textContent = 'Still confirming your order. Do not pay again. ';
+            var refresh = document.createElement('button');
+            refresh.textContent = 'Check status';
+            refresh.onclick = function(){ refresh.disabled = true; tries = 0; poll(); };
+            wait.appendChild(refresh);
+          }
+          return;
+        }
+        if (d.status !== 'processing' && ++tries > 14) return miss();
         window.setTimeout(poll, 1500);
       }).catch(function (x) {
         if (x && x.status === 404) return miss();

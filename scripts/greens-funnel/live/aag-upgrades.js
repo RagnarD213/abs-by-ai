@@ -32,6 +32,8 @@
   var previewPaid = previewMode && param('extra') === 'paid';
   function advance(data) {
     if (data.mode) testBar(data.mode);
+    if (typeof data.monthly === 'boolean') monthly = data.monthly;
+    if (data.processing && data.step === step) return checkStatus();
     if (data.step === 'extra-unit') {
       var pin = $('#pinned-bar-mount');
       if (pin) pin.replaceChildren();
@@ -47,6 +49,8 @@
       window.location.replace(routeForStep(data.step));
       return;
     }
+    setBusy(false);
+    setError('');
     syncSelections();
   }
 
@@ -100,7 +104,11 @@
       body: JSON.stringify(Object.assign({ token: token, action: action, step: step, supportsExtraUnit:true }, extra || {}))
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error(j.error || 'We could not confirm your selection. Try again.');
+        if (!r.ok) {
+          var error = new Error(j.error || 'We could not confirm your selection. Try again.');
+          error.status = r.status;
+          throw error;
+        }
         return j;
       });
     });
@@ -124,6 +132,12 @@
   function syncKeepMonthlyVisibility() {
     var showCb = !!(META.replacesMonthly && monthly);
     $$('.keep-monthly-box').forEach(function (box) { box.hidden = !showCb; });
+    if (step === 1) {
+      $$('#U1-L6 .letter-p, #U1-L8 .subhead, #U1-L8 .letter-p').forEach(function(el) {
+        if (/your monthly tub|replaces your monthly|no monthly billing/i.test(el.textContent))
+          el.hidden = !showCb;
+      });
+    }
     $$('.checkbox-callout-visual').forEach(function (box) { box.hidden = !showCb; });
   }
 
@@ -209,6 +223,7 @@
     }
     renderPinnedBar();
     syncSelections();
+    if (busy) setBusy(true);
   }
 
   function triggerReveal(source) {
@@ -218,12 +233,29 @@
     track('aag_upsell_reveal', { step: step, source: source });
   }
 
+  // A delayed webhook is a status check, never a second purchase.
+  var checks = 0;
+  function checkStatus() {
+    setBusy(true);
+    setError('Checking your payment…');
+    if (++checks > 12) return receipt();
+    setTimeout(function(){ apiOffers('status').then(advance).catch(statusError); }, 1700);
+  }
+  function receipt() { window.location.replace(routeForStep(5)); }
+  function statusError(error) {
+    if (error.status === 410 || error.status === 403 || error.status === 404) return receipt();
+    if (error.status === 409 || !error.status || error.status >= 500) return checkStatus();
+    setBusy(false);
+    setError(error.message);
+  }
   function act(action) {
     if (busy || $('[data-extra-unit]')) return;
+    checks = 0;
     setError('');
     var pkg = META.packages[selectedIdx] || META.packages[0];
     if (previewMode && action==='decline' && step===1) return advance(extra.sample());
     if (!orderId || !token) {
+      if (orderId) return receipt();
       if (action === 'decline' || previewMode) {
         window.location.href = routeForStep(step + 1);
         return;
@@ -240,6 +272,7 @@
     track('aag_upsell_' + action, { step: step, quantity: payload.quantity, keepMonthly: payload.keepMonthly });
 
     apiOffers(action, payload).then(function (data) {
+      if (data.processing) return data;
       if (data.clientSecret) {
         return ensureStripe().then(function (st) {
           if (data.quote && !window.confirm('Subtotal ' + format(data.quote.base) + ' · Sales tax ' + format(data.quote.tax) + ' · Pay ' + format(data.quote.total) + '?')) {
@@ -248,18 +281,18 @@
           }
           return st.confirmCardPayment(data.clientSecret, { payment_method: data.method }).then(function (res) {
             if (res.error) throw new Error(res.error.message || 'Your card could not be confirmed.');
-            return apiOffers(action, payload);
+            return apiOffers('status');
           });
         });
       }
       return data;
     }).then(function (data) {
       if (!data) return;
-      if (data.step === step) {
-        throw new Error('Your upgrade is processing. Please tap again to confirm its status.');
-      }
+      if (data.step === step) return checkStatus();
       advance(data);
     }).catch(function (e) {
+      if (e.status === 410 || e.status === 403 || e.status === 404) return receipt();
+      if (e.status === 409 && /still being confirmed/i.test(e.message)) return checkStatus();
       setBusy(false);
       setError((e && e.message) || 'We could not confirm your selection. Please try again.');
     });
@@ -323,13 +356,9 @@
   renderTopReveal();
 
   /* Sync live step & recurring status from backend when arriving from checkout */
+  if (orderId && !token) return receipt();
   if (orderId && token) {
-    apiOffers('status').then(function (res) {
-      if (busy) return;
-      if (typeof res.monthly === 'boolean') monthly = res.monthly;
-      advance(res);
-    }).catch(function () {
-      syncSelections();
-    });
+    setBusy(true);
+    apiOffers('status').then(advance).catch(statusError);
   }
 })();

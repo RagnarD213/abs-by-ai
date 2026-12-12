@@ -186,6 +186,43 @@ async function run() {
   await L.upgrades.action(d.orderId, { token: d.offerToken, step: 4, action: 'accept', quantity: 1 });
   assert.deepEqual(granted, ['live@example.invalid'], 'Upsell 4 grants lifetime access in live mode');
 
+  // A reload, a lost payment response and an old client must never mint a second payable intent.
+  const attempt = {checkoutAttempt:'a'.repeat(64)};
+  const retry = () => I.createOrder(buyer('single',attempt),{});
+  const first = await retry(), payment = fake.byPI(first.clientSecret);
+  assert.equal((await retry()).clientSecret,first.clientSecret);
+  await assert.rejects(I.createOrder(buyer('single',{orderId:first.orderId}),{}),e=>e.status===409);
+  payment.payment_intent.status='processing';
+  assert.equal((await retry()).processing,true);
+  fake.pay(payment);
+  const resumed=await retry();
+  assert.equal(resumed.orderId,first.orderId);
+  assert.ok(resumed.resume && !resumed.clientSecret);
+  await I.processPaidInvoice(payment);
+  assert.ok((await retry()).resume);
+  const changed={checkoutAttempt:'b'.repeat(64)};
+  const old = await I.createOrder(buyer('trial',changed),{});
+  const oldInv = fake.byPI(old.clientSecret);
+  const replacement = await I.createOrder(buyer('single',changed),{});
+  assert.notEqual(old.orderId,replacement.orderId);
+  assert.equal(oldInv.status,'void');
+  assert.equal((await fake.subscriptions.retrieve(oldInv.subscription)).status,'canceled');
+
+  // Production-shaped shop names in test mode must never reach an external provider.
+  let outbound=0;
+  const sandbox = createAagCheckout({db:new (newDb().adapters.createPg().Pool)(),express,rateLimit,
+    env:{...env,AAG_SHOPIFY_SHOP:'merchant.myshopify.com'},stripeFactory:()=>fake,
+    fetchImpl:async()=>{outbound++; throw new Error('Unexpected provider call');}}).internals;
+  const testOrder=await sandbox.createOrder(buyer('single'),{});
+  const saved=fake.byPI(testOrder.clientSecret); fake.pay(saved);
+  assert.match((await sandbox.processPaidInvoice(saved)).shopify.name,/^#TEST-/);
+  assert.equal(outbound,0);
+  const soldOut = createAagCheckout({db:new (newDb().adapters.createPg().Pool)(),express,rateLimit,
+    env:{...liveEnv,AAG_SHOPIFY_SHOP:'stock.test'},stripeFactory:()=>fake,
+    fetchImpl:async(url,opts)=>url.includes('/oauth/')?fetchImpl(url,opts):{
+      ok:true,json:async()=>({data:{nodes:[{id:JSON.parse(opts.body).variables.ids[0],availableForSale:false}]}})}}).internals;
+  await assert.rejects(soldOut.createOrder(buyer('trial'),{}),e=>e.status===409);
+
   console.log('AAG backend proof: all checks passed (' + shopOrders.length + ' Shopify orders, ' + mails.length + ' emails)');
 }
 run().catch(e => { console.error(e); process.exit(1); });

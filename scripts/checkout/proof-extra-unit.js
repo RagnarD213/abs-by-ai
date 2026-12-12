@@ -87,6 +87,12 @@ async function run(f,option,path) {
         stripe_payment_intent_id,stripe_subscription_id,amount_cents,addon_eligible) VALUES($1,'test',$2,'paid','test@example.invalid','Test','Buyer','{}',now(),'cus_demo','pi_demo',$3,$4,$5)`,
         [id,option,option==='trial'?'sub_demo':null,option==='trial'?999:9700,path!=='old']);
     }
+    if (!real && f==='aag') {
+      // A paid base order must have a completed charge before a receipt can be final.
+      await db.query("UPDATE aag_orders SET stripe_invoice_id=$1 WHERE id=$2",['in_base',id]);
+      await db.query("INSERT INTO aag_charges(stripe_invoice_id,order_id,kind,amount_cents,state,shopify_order_name) VALUES('in_base',$1,$2,$3,'done','#BASE')",
+        [id,option==='trial'?'first':'single',option==='trial'?999:9700]);
+    }
     const act=(step,action,extra={})=>I.upgrades.action(id,{step,token,action,supportsExtraUnit:path!=='legacy',...extra});
     const status=()=>act(1,'status');
     const pay=async out=>{
