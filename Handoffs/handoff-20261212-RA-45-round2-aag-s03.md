@@ -1,8 +1,18 @@
-AD (All American Greens short ad). AAG S03 AD R2. RA-45. Dan starts this after R1 review.
+AD | All American Greens: Can This Green Powder Fight Hunger? | Round 2. Dan starts this after R1 review.
 
 # Can This Green Powder Fight Hunger? | Production owner Codex on M2
 
 Continue the 12/08 portrait edit from C1994 on **M2**, as Dan instructed ("Edit this on the M2"). Recommended Codex GPT-6.2 Sol, High effort. Dan alone launches the next round. No automatic handoff or other project. R1 chat 01a26abf-0e2d-7931-84ec-8f15ca657aa3, AAG S03 AD R1. R2 supersedes R1 only once Dan starts it. R1 is an approval sample. Nothing is approved by the existence of this file.
+
+## Continuity update from the All American Greens sales video, December 12
+
+Carry the product, tasting and mixing rules into the next approved pass without presuming the opening picks.
+
+On M2 read `/Volumes/Extreme/_edit_work/RA-45/AAG_VSL_DECISIONS_20261212_R4.md` and `continuity_20261212` in `r1/checkpoint.json`. The existing preview uses C, F and Soft Blue Light. For the next authorized pass match the sales video’s colour A, voice E, white kitchen, forest green and T1 gold graphics with 54% frost where applicable. Preserve Dan’s ad-specific decisions. The letters describe the sales video references. No choice for this opening has been made.
+
+At 0:05.47 the counter must crop naturally with the shot. No fixed strip. Keep a real tub on the counter, fruit beside it. Where the spoken taste, recipe and drink lines fit, vary the people and shots. Show actual spoon stirring and gradual dispersion. Reject instant mixes M1 and M2. Check the exact source approval before reuse. New sales video shots remain pending. At the next authorized review check the rendered transitions, counter, graphics and any product shots at native size and on a phone. Record source versions, times and differences in the checkpoint. No new round, spending or media approval is granted by this note.
+
+## Next authorized pass
 
 1. Read Dan's actual new message and preserve it verbatim. Check Git and AI_COORDINATION.md. Read current rules in Docs/rules/ and .claude/skills/_shared/VIDEO-RULES.md, PRE-RENDER-APPROVAL.md, Handoffs/video-editing/00-RULES.md, Docs/SHOOT_1208_FOOTAGE_REPORT.md, Handoffs/video-editing/RA-45-all-american-greens-s03-can-this-green-powder-fight-hunger.md, .claude/skills/ad-edit/SKILL.md and approved house key instructions. Use exact Script 3 from the linked Google Doc. Filmed words win. No marketing writing. Dec 12 manual launch supersedes any auto-start instruction.
 2. [R1 review](http://127.0.0.1:18945/) is waiting on the opening, counter and powder, G01 study, colour and voice. R1 file SHA-256 625efe8c9d45112d5e07cdd3c04da8a976e418943deafd937b9ca2a3b9b5e820. On M2 by ssh, use /Volumes/Extreme/_edit_work/RA-45/r1. The review page is review/index.html. Review file review/C.mp4, other hashes checks/review-hashes.json. No full movie exists. No new AI clip, generation or spend. No authorization for new motion. Use only the agreed items. F is the corrected preview voice, D is the mild bass alternative. C is the proposed grade.
@@ -13,4 +23,4 @@ Continue the 12/08 portrait edit from C1994 on **M2**, as Dan instructed ("Edit 
 
 Starter for Dan after review
 
-AD (All American Greens short ad). Name this chat "AAG S03 AD R2". Continue on M2 using /Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261212-RA-45-round2-aag-s03.md. Apply my R1 review choices below. Follow the first-review approvals before rendering the full ad.
+AD | All American Greens: Can This Green Powder Fight Hunger? Name this chat "AAG S03 AD R2". Continue on M2 using /Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261212-RA-45-round2-aag-s03.md. Apply my R1 review choices below. Follow the first-review approvals before rendering the full ad.
