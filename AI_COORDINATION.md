@@ -41,9 +41,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
 
-[**DS-85:REVIEW:2026-12-10:Codex:M2.**](http://127.0.0.1:11085/)
 **WV-09:WAIT-SLOT:2026-12-11:Claude:M2.** White kitchen, forest graphics; auto-start armed.
-**DS-85:R3-WAITING:2026-12-11:Codex:M2.** Dan approved the transition and gym colour. Full Short queued for review.
+[**DS-85:R3-REVIEW:2026-12-12:Codex:M2.**](http://127.0.0.1:11087/) Full Short awaiting Dan’s review. No upload or setup.
 **WV-09:HOLD:2026-12-10:Claude:M2.** R2 prepped; awaits WV-08 kitchen/graphics pick.
 
 **DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
@@ -51,7 +50,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **DS-79:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and graphics](http://127.0.0.1:10979/). Awaiting Dan's choices.
 
 **RA-34:R2-REVIEW:2026-12-04:Codex:M2.** [S13 food graphics, reversal and close](http://127.0.0.1:12534/). R2 ready for Dan. Full 9:16 render waits on visual approval.
-**DS-85:IN-PROGRESS:2026-12-10:Codex:M2.**
 
 **WV-10:REVIEW:2026-12-10:Claude:M2.** [AAG Upsell 2 R1](http://127.0.0.1:11010/).
 
