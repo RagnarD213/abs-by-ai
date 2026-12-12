@@ -527,6 +527,20 @@
         }
       }
 
+      // Keep the total in the article text too, since Reader may omit the table.
+      var instructions = $('.receipt-info-card p');
+      if (id && instructions) {
+        var receiptLink = document.createElement('a');
+        var url = new URL(location.href);
+        var compact = url.searchParams.get('view') === 'summary';
+        if (compact) url.searchParams.delete('view');
+        else url.searchParams.set('view','summary');
+        receiptLink.href = url.href;
+        receiptLink.style.cssText = 'display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;font-size:16px;font-weight:600';
+        receiptLink.textContent = compact ? 'Back to full page' : 'Charged today: ' + money(chargedCents);
+        if (compact) $('.receipt-next-stack').replaceChildren(receiptLink);
+        else instructions.prepend(receiptLink,' ');
+      }
       show($('#ty-wait'), false);
       show($('#ty-miss'), false);
       show($('#ty-done'), true);

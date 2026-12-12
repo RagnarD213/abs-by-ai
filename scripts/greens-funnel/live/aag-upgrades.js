@@ -340,6 +340,39 @@
   window.addEventListener('pageshow',function(e){
     if(e.persisted && orderId && token) window.location.reload();
   });
+  // Reader can keep paragraphs and links while dropping form controls. Give
+  // the letter a normal same-tab route to the same server-verified controls.
+  // No payment token or purchase instruction travels in the URL.
+  if (orderId && !token) return receipt();
+  if (orderId && token) {
+    var root = $('#upsell-root');
+    var card = root && root.querySelector('[data-offer-card]');
+    var link = document.createElement('a');
+    var url = new URL(location.href);
+    if (card && param('view') === 'options') {
+      url.searchParams.delete('view');
+      link.href = url.href;
+      link.textContent = 'Back to full page';
+      var column = document.createElement('div');
+      column.className = 'col';
+      column.style.padding = '24px 14px';
+      column.append(card, link);
+      root.replaceChildren(column);
+      syncSelections();
+      setBusy(true);
+      apiOffers('status').then(advance).catch(statusError);
+      return;
+    }
+    var paragraph = root && root.querySelector('.letter-p');
+    if (paragraph && card) {
+      url.searchParams.set('view','options');
+      link.href = url.href;
+      link.textContent = 'View order options';
+      link.style.cssText = 'display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;font-size:16px;font-weight:600';
+      paragraph.append(link);
+    }
+  }
+
   /* Mount video player */
   var vidCfg = (CFG.videos && CFG.videos['upsell-' + step]) || {};
   if (shared.mountPlayer) {
@@ -356,7 +389,6 @@
   renderTopReveal();
 
   /* Sync live step & recurring status from backend when arriving from checkout */
-  if (orderId && !token) return receipt();
   if (orderId && token) {
     setBusy(true);
     apiOffers('status').then(advance).catch(statusError);

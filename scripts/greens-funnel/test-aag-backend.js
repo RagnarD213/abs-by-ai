@@ -176,7 +176,8 @@ async function run() {
     grantLifetime: async email => granted.push(email), eligibleLifetime: async () => true, log: { error() {}, warn() {} } });
   assert.equal(live.internals.upgrades.enabled(), true);
   const L = live.internals;
-  const d = await L.createOrder(buyer('single', { email: 'live@example.invalid' }), {});
+  await assert.rejects(L.createOrder(buyer('single'),{}),/reload checkout/);
+  const d = await L.createOrder(buyer('single', { email: 'live@example.invalid',checkoutAttempt:'f'.repeat(64) }), {});
   const invD = fake.byPI(d.clientSecret); fake.pay(invD); await L.processPaidInvoice(invD);
   assert.equal(shopOrders.at(-1).lineItems[0].variantId, 'gid://shopify/ProductVariant/' + VARIANTS.greens);
   assert.equal(shopOrders.at(-1).test, false);
@@ -221,7 +222,7 @@ async function run() {
     env:{...liveEnv,AAG_SHOPIFY_SHOP:'stock.test'},stripeFactory:()=>fake,
     fetchImpl:async(url,opts)=>url.includes('/oauth/')?fetchImpl(url,opts):{
       ok:true,json:async()=>({data:{nodes:[{id:JSON.parse(opts.body).variables.ids[0],availableForSale:false}]}})}}).internals;
-  await assert.rejects(soldOut.createOrder(buyer('trial'),{}),e=>e.status===409);
+  await assert.rejects(soldOut.createOrder(buyer('trial',{checkoutAttempt:'c'.repeat(64)}),{}),e=>e.status===409 && /unavailable/.test(e.message));
 
   console.log('AAG backend proof: all checks passed (' + shopOrders.length + ' Shopify orders, ' + mails.length + ' emails)');
 }

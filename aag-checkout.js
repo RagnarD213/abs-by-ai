@@ -181,12 +181,14 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
   // ------------------------------------------------------------------ create (or reuse) the order and its first payment
   async function createOrder(body, meta) {
     await ready();
-    const s = stripe(), p = parse(body), cat = await prices();
+    const s = stripe(), p = parse(body);
     // The browser creates the secret before its first POST. Store only its digest.
     // Lock through invoice creation, including across workers. A retry after a
     // rolled-back transaction uses the same provider keys and order identity.
     const attempt = body.checkoutAttempt;
-    if (attempt != null && !/^[a-f0-9]{64}$/.test(attempt))
+    if (MODE === 'live' && !attempt)
+      throw new AagError(409, 'Please reload checkout before paying.');
+    if (attempt != null && (typeof attempt !== 'string' || !/^[a-f0-9]{64}$/.test(attempt)))
       throw new AagError(400, 'Invalid checkout session.');
     if (!attempt && !p.orderId) return prepare(db, crypto.randomBytes(12).toString('hex'));
     const digest = attempt && crypto.createHash('sha256').update(MODE + ':' + attempt).digest('hex');
@@ -261,6 +263,7 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
         return {orderId:id, clientSecret:pi.client_secret, amount, mode:MODE, ...upgrades.session(id)};
       }
 
+      const cat = await prices();
       const md = { funnel: 'aag', aag_order: id, aag_option: p.option };
       const clock = TEST_KEY && meta.testKey === TEST_KEY && body.testClock ? clean(body.testClock, 60) : undefined;
       const customer = await s.customers.create(Object.assign({ metadata: md, test_clock: clock }, customerFields),key('customer'));
