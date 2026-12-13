@@ -277,20 +277,7 @@ function executeCommand(c) {
   if (c.op === 'setAdGroupCpv') {
     var agb = findVideoAdGroup(c.adGroupId);
     if (!agb) throw new Error('video ad group not found: ' + c.adGroupId);
-    // Try AdsApp.mutate targetCpvMicros first (for Target CPV campaigns), fallback to bidding().setCpv()
-    var micros = String(Math.round(Number(c.cpvUsd) * 1e6));
-    var mutRes = null;
-    try {
-      mutRes = AdsApp.mutate({
-        adGroupOperation: {
-          update: { resourceName: 'customers/' + AdsApp.currentAccount().getCustomerId().replace(/-/g, '') + '/adGroups/' + c.adGroupId, targetCpvMicros: micros },
-          updateMask: 'target_cpv_micros',
-        },
-      });
-    } catch (e) {}
-    if (!mutRes || !mutRes.isSuccessful()) {
-      agb.bidding().setCpv(Number(c.cpvUsd));
-    }
+    agb.bidding().setCpv(Number(c.cpvUsd));
     out.ok = true;
     return out;
   }
@@ -300,6 +287,7 @@ function executeCommand(c) {
     if (!agc) throw new Error('video ad group not found: ' + c.adGroupId);
     var asset = ensureYouTubeVideoAsset(c.videoId);
     var copy = c.copy || {};
+    var shortHeadline = ((copy.headlines && copy.headlines[0]) || 'Watch Video').slice(0, 15);
     var longHeadline = (copy.longHeadlines && copy.longHeadlines[0]) || (copy.headlines && copy.headlines[0]) || 'Practical Fitness Breakdown';
     var description = (copy.descriptions && copy.descriptions[0]) || 'Practical training and nutrition walkthrough by Daniel Rose.';
     var finalUrl = 'https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=vv-' + (c.geo || 'us') + '-' + (c.role || 'infeed') + '&utm_content=yt-' + c.videoId;
@@ -310,6 +298,11 @@ function executeCommand(c) {
       .withLongHeadline(longHeadline.slice(0, 90))
       .withDescription(description.slice(0, 70))
       .withVideo(asset);
+
+    if (c.role === 'rescue') {
+      if (typeof builder.withCallToAction === 'function') builder.withCallToAction('Watch now');
+      if (typeof builder.withHeadline === 'function') builder.withHeadline(shortHeadline);
+    }
 
     var res = builder.build();
     if (!res.isSuccessful()) throw new Error('createVideoAd failed: ' + res.getErrors().join('; '));
