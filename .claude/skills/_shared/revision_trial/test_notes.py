@@ -82,7 +82,8 @@ class BlindReview(unittest.TestCase):
         self.n = filled(sheet())
 
     def make(self, editor='astra', tier='routine', evidence=None, finding=False):
-        names = xr.route(editor, tier)
+        at=xr.policy_rules.EARLY-xr.dt.timedelta(seconds=1)
+        names,stamp=xr.review_route(editor,tier,None,False,'example','',at,number=1,digest='a'*64)
         reports = {}
         hashes = {}
         for name in names:
@@ -99,7 +100,7 @@ class BlindReview(unittest.TestCase):
             xr.save(f,report)
             reports[name] = report
             hashes[name] = xr.sha(f)
-        merged = dict(xr.merge(reports,names), sha256='a'*64, round=1, duration=7, short=False,
+        merged = dict(xr.merge(reports,names), review_route=stamp, reviewed_at=at.isoformat(), sha256='a'*64, round=1, duration=7, short=False,
                       test_only=False, editor=editor, tier=tier, hashes=hashes,
                       inputs={'plan.md':xr.sha(self.plan)})
         xr.save(self.path,merged)

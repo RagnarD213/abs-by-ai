@@ -58,7 +58,7 @@ class Review(unittest.TestCase):
         with self.assertRaises(ValueError):c.quota('Neon',data)
         event=dict(model=c.GOOGLE,provider='antigravity',conversation_id='id',status='SUCCESS')
         c.returned(event)
-        for bad in (dict(model='sonnet'),dict(provider='vertex'),dict(model=None)):
+        for bad in (dict(model='sonnet'),dict(provider='vertex'),dict(provider=None),dict(model=None)):
             with self.assertRaises(ValueError):c.returned(dict(event,**bad))
         names,policy=c.route('astra','critical',None,'VSL','',c.EARLY)
         token=c.CONTEXT.set(policy)
@@ -67,6 +67,9 @@ class Review(unittest.TestCase):
                 self.assertTrue(x.command('opus',self.base,'',{})[0].endswith('/agy'))
                 with patch.object(c,'paused',return_value=True),self.assertRaises(ValueError):c.guard('opus')
         finally:c.CONTEXT.reset(token)
+    def test_neon_response(self):
+        event=dict(response=report(name='neon'),status='SUCCESS')
+        self.assertEqual(x.response('neon',io.StringIO(json.dumps(event)),{'provider':'antigravity'}),event['response'])
     def test_retry(self):
         job=self.base/'RA-1'
         job.mkdir()
@@ -133,4 +136,5 @@ class Review(unittest.TestCase):
         t=c.RESET+b.DAY*7
         b.evaluate(s,(t,0,t+b.DAY*7),t)
         self.assertFalse(s['paused'])
+        self.assertEqual(s['closures'][-1]['budget'],84)
         with self.assertRaises(ValueError):b.choose(s,key,'disable',t)

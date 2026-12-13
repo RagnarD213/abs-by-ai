@@ -83,7 +83,7 @@ def review_route(editor,tier,only,short,job,kind,at,**kw):
 def receipt_route(m, editor, job_name):
     stamp = m.get('review_route')
     if not stamp:
-        if dt.datetime.fromisoformat(m['reviewed_at']) >= policy_rules.INSTALLED:
+        if not m.get('reviewed_at') or dt.datetime.fromisoformat(m['reviewed_at']) >= policy_rules.INSTALLED:
             raise ValueError('Missing policy evidence')
         return legacy_route(editor, m['tier'], short=m['short'])
     at = dt.datetime.fromisoformat(stamp['at'])
@@ -337,7 +337,7 @@ def response(name, file, record):
     else:
         event = json.load(file)
         record['usage'] = {k:v for k,v in (event.get('usage') or {}).items() if 'tokens' in k and type(v) == int}
-        if record.get('provider')=='antigravity':
+        if name=='opus' and record.get('provider')=='antigravity':
             record.update(policy_rules.returned(event))
             text=event['response']
         elif name == 'neon':
@@ -422,7 +422,8 @@ def workspace(job):
 
 def review(name, packet, clip, duration, digest, timeout, signal=None):
     start = time.monotonic()
-    rec = dict(model=MODELS[name], clip=clip, sha256=digest, usage=None)
+    rec = dict(model=MODELS[name], clip=clip, sha256=digest, usage=None,
+               provider={'neon':'antigravity','astra':'chatgpt'}.get(name))
     c=policy_rules.CONTEXT.get()
     logged=False
     try:
@@ -455,7 +456,22 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                             if res.returncode:
                                 raise ValueError('Antigravity subscription check failed')
                             return stream.getvalue()
-                    rec['quota']=policy_rules.quota(probe(['models']),json.loads(probe(['usage','--json'])))
+                    models=probe(['models'])
+                    def check_access():
+                        with tempfile.TemporaryDirectory(prefix='quota-') as tmp:
+                            log=Path(tmp)/'usage.log'
+                            data=json.loads(probe(['--log-file',str(log),'usage','--json']))
+                            auth=log.read_text(errors='replace')
+                            if not re.search(r'authMethod=consumer, quotaProject=\s*$',auth,re.M):
+                                raise ValueError('No included consumer subscription verified')
+                            result=policy_rules.quota(models,data)
+                            result['access']='consumer'
+                            return result
+                    try:
+                        rec['quota']=check_access()
+                    except policy_rules.Exhausted as exc:
+                        rec['pending_until']=exc.reset
+                        raise
                     if LOCK.with_suffix('.STOP').exists():
                         raise ValueError('Google stopped')
                 if signal:
@@ -554,13 +570,13 @@ def prior_watch(out,name,proof,duration):
             m=read(path)
             file=path.parent/(name+'.json')
             if (m['inputs']!=proof['inputs'] or m['sha256']!=proof['file'] or m['round']!=proof['round']
-                    or m['editor']!=proof['editor'] or m['tier']!=proof['tier'] or m['test_only']
+                    or m['editor']!=proof['editor'] or m['tier']!=proof['tier'] or m['test_only']!=proof['comparison']
                     or name in m['failures'] or sha(file)!=m['hashes'][name]):
                 continue
             r=read(file)
             if r.get('error') or r['model']!=proof['model'] or r['sha256']!=proof['file']:
                 continue
-            if m.get('review_route',{}).get('policy')==policy_rules.POLICY:
+            if m.get('review_route',{}).get('policy')==policy_rules.POLICY and m.get('review_proof',{}).get(name)!=fingerprint(proof):
                 continue  # newer receipts require the full evidence key
             verify({k:r[k] for k in read(HERE/'schema.json')['required']},name,duration)
             return r
@@ -588,7 +604,7 @@ def run(a):
         ident=os.getenv('EDIT_REVIEW_JOB') or os.getenv('EDIT_BATCH_JOB') or os.getenv('GATE_GROUP','').removeprefix('work:') or job.name
         label=ident+' '+job.name
         kind+=' '+(a.title or '')
-        tier='critical' if a.tier=='critical' else classify(label,kind)
+        tier='critical' if a.tier=='critical' or policy_rules.eligible(label,kind) else classify(label,kind)
         checks = Path(a.checks) if a.checks else SKILLS/skill(ident, kind)/'SKILL.md'
         names,policy=review_route(a.editor,tier,a.only,False,label,kind,policy_rules.now(),
                                   title=a.title or job.name,number=a.round,digest=digest)
@@ -606,13 +622,15 @@ def run(a):
             checks=frozen/'checks.md'
             rules=frozen/'VIDEO-RULES.md'
         inputs={k:sha(v) for k,v in [('plan.md',brief),('checks.md',checks),('VIDEO-RULES.md',rules)]}
-        if a.only:
-            out=out/'comparisons'/uuid.uuid4().hex
-            out.mkdir(parents=True)
+        # Legacy client wrappers look for comparison reports in their own job
+        # directory. Preserve that contract without overwriting a production receipt.
+        if a.only and (out/'merged.json').exists() and not read(out/'merged.json')['test_only']:
+            out=out/'comparisons'/fingerprint(sorted(names))
+            out.mkdir(parents=True,exist_ok=True)
         current=out/'merged.json'
         if current.exists():
             m=read(current)
-            if (not m['test_only'] and not m['failures'] and m['editor']==a.editor and m['sha256']==digest
+            if (not a.only and not m['test_only'] and not m['failures'] and m['editor']==a.editor and m['sha256']==digest
                     and m['round']==a.round and m['inputs']==inputs and m['tier']==tier):
                 # Retain original policy at a boundary, including unresolved findings.
                 expected=receipt_route(m,a.editor,job.name)
@@ -652,20 +670,22 @@ def run(a):
                 evidence={p.name:sha(p) for p in packet.iterdir() if p.name!=clip and p.suffix!='.md'}
                 cache=out/'completed'
                 cache.mkdir(exist_ok=True)
+                proofs={}
                 def group(models):
                     for model in models:
-                        proof={'inputs':inputs,'file':digest,'round':a.round,'editor':a.editor,'model':MODELS[model],
+                        proof={'comparison':bool(a.only),'inputs':inputs,'file':digest,'round':a.round,'editor':a.editor,'model':MODELS[model],
                                'tier':tier,'provider':policy['provider'] if model=='opus' else None,
                                'evidence':{'schema.json':evidence['schema.json']} if model in WATCH else evidence,
                                'instructions':sha(HERE/'BRIEF.md')}
                         key=hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()
+                        proofs[model]=key
                         memo=cache/(key+'.json')
                         r=None
                         if memo.exists() and model!='fable':
                             cached=read(memo)
                             if cached['proof']==proof and cached['hash']==fingerprint(cached['report']):
                                 r=cached['report']
-                        if not r and model in WATCH and not a.only:
+                        if not r and model in WATCH:
                             r=prior_watch(out,model,proof,duration)
                         if r:
                             verify({k:r[k] for k in read(HERE/'schema.json')['required']},model,duration)
@@ -685,21 +705,30 @@ def run(a):
                         reports[model] = r
                         print(model, r['seconds'], r['verdict'], r.get('error',''), flush=True)
                 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-                    jobs = [pool.submit(group, [n]) for n in names if n in WATCH]
-                    jobs.append(pool.submit(group, [n for n in names if n not in WATCH]))
+                    # Neon and subscription Opus use the same exclusive official CLI.
+                    # Finish the watching pass first. Neither may collide with the other.
+                    google=[n for n in ('neon','opus') if n in names and (n=='neon' or policy['provider']=='antigravity')]
+                    jobs=[pool.submit(group,google)] if google else []
+                    if 'astra' in names:
+                        jobs.append(pool.submit(group,['astra']))
+                    jobs.append(pool.submit(group,[n for n in names if n not in WATCH and n not in google]))
                     for future in jobs:
                         future.result()
             merged = merge(reports, names)
             if sha(video) != digest:
                 merged['failures']['delivery'] = 'Video changed during review'
                 merged['verdict'] = 'INCOMPLETE'
-            merged.update(title=a.title or job.name, round=a.round, editor=a.editor, tier=tier,
+            merged.update(review_proof=proofs,title=a.title or job.name, round=a.round, editor=a.editor, tier=tier,
                           duration=duration, sha256=digest, inputs=inputs, test_only=bool(a.only),
                           short=False, reviewed_at=policy_rules.now().isoformat(),
                           stats={n:{k:reports[n][k] for k in ('seconds','usage','verdict')} for n in names},
                           hashes={n:sha(out/(n+'.json')) for n in names})
             if policy:
                 merged['review_route'] = policy
+            if reports.get('opus',{}).get('pending_until'):
+                merged['pending_opus']={'retry_after':reports['opus']['pending_until'],
+                    'provider':'antigravity','same_authorized_job_only':True}
+                print('Opus pending. Retry the missing pass in this job after',reports['opus']['pending_until'])
             save(out/'merged.json', merged)
             (out/'merged.md').write_text(markdown(merged))
             print(out/'merged.md')
@@ -727,7 +756,7 @@ def clearance(path, digest, editor, critical=False):
             if r.get('provider')!=stamp['provider']:
                 raise ValueError('Wrong Opus provider')
             if stamp['provider']=='antigravity' and (r.get('returned_model')!=policy_rules.GOOGLE or
-                    not r.get('conversation_id') or r['quota']['weekly']['remaining_fraction']<=0):
+                    not r.get('conversation_id') or r['quota'].get('access')!='consumer' or r['quota']['weekly']['remaining_fraction']<=0):
                 raise ValueError('No verified Google Opus pass')
         if r['sha256'] != digest or r['model'] != MODELS[n]:
             raise ValueError('Reviewer or video mismatch')

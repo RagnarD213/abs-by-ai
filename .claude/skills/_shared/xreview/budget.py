@@ -62,8 +62,12 @@ def evaluate(s,reading,clock):
         raise ValueError('Awaiting rollover')
     prior=stamp(s['reset']) if s.get('reset') else None
     if prior and reset!=prior:
+        # A new sample belongs to the new week. Retain the final observed
+        # closing-week total with its exact timestamp, never backdate a sample.
         if seen<prior or reset<prior:
             raise ValueError('Unconfirmed reset')
+        s.setdefault('closures',[]).append(dict(reset=s['reset'],last_observed=s.get('seen'),
+            actual=s.get('actual'),budget=84))
         s.update(paused=False,over=False,pending=[],day=-1,decision=None,latest=None)
     start=reset-7*DAY
     elapsed=(seen-start).total_seconds()

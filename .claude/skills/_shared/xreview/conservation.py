@@ -12,7 +12,7 @@ import time
 import uuid
 
 UTC = dt.timezone.utc
-INSTALLED = dt.datetime(2026,12,13,20,15,tzinfo=UTC)
+INSTALLED = dt.datetime(2026,12,13,20,18,21,tzinfo=UTC)
 EARLY = dt.datetime(2026,12,14,19,56,52,280000,tzinfo=UTC)
 RESET = dt.datetime(2026,12,17,16,tzinfo=UTC)
 POLICY = 'review-budget-20261213'
@@ -123,6 +123,12 @@ def guard(name,consume=False):
         raise ValueError('Opus route changed. Reconcile the outstanding checks.')
     return p
 
+class Exhausted(ValueError):
+    def __init__(self,reset):
+        self.reset=reset
+        super().__init__('Google Opus pending. Claude/GPT quota exhausted. Reset '+reset)
+
+
 def quota(models,data):
     if not any(s.split('\t')[0]==GOOGLE and 'Claude Opus 5.5 (High)' in s for s in models.splitlines()):
         raise ValueError('Antigravity Opus 5.5 High missing')
@@ -132,14 +138,14 @@ def quota(models,data):
     week=next(b for b in group['buckets'] if b['id']=='3p-weekly' and b['window']=='weekly')
     if week.get('disabled') or not 0<week['remaining_fraction']<=1 or any(
             b.get('remaining_fraction',0)<=0 and not b.get('disabled') for b in group['buckets']):
-        raise ValueError('Google Opus pending. Claude/GPT quota exhausted. Weekly reset '+week['reset_time'])
+        raise Exhausted(week['reset_time'])
     if dt.datetime.fromisoformat(week['reset_time'].replace('Z','+00:00'))<=now():
         raise ValueError('Stale Antigravity quota')
     return dict(weekly=week,checked_at=now().isoformat(),model=GOOGLE)
 
 def returned(event):
     model=event.get('model') or event.get('model_id') or (event.get('metadata') or {}).get('model')
-    provider=event.get('provider','antigravity') # direct, pinned agy subprocess
+    provider=event.get('provider') or (event.get('metadata') or {}).get('provider')
     if event.get('status')!='SUCCESS' or model!=GOOGLE or provider not in ('google-antigravity','antigravity') or not event.get('conversation_id'):
         raise ValueError('Google Opus pending. Unverified model, provider or conversation')
     return dict(returned_model=model,provider='antigravity',conversation_id=event['conversation_id'])
