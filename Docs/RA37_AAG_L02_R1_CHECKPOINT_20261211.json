@@ -1,0 +1,102 @@
+{
+  "job": "RA-37",
+  "round": 1,
+  "title": "AAG L02 AD R1",
+  "requesting_chat": "01a26ac1-8acd-7381-b23b-47ef64853324",
+  "state": "Opening rendered on M2. December 13 review policy supersedes Claude-only hold. Original Codex owner resumes R1 after capacity and exact-file verification.",
+  "worker": "m2",
+  "queued": false,
+  "rendered": true,
+  "review_url": null,
+  "request": "AD (All American Greens long ad). Name this chat \"AAG L02 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md`: cut \"All American Greens L02: 3 Toxin-Containing Foods You Should Avoid\" from the 12/08 shoot, rolls C1996. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key. Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.\nEdit this on the M2",
+  "source": {
+    "path": "/Volumes/Extreme/12:08 dan rose fitness shoot - green screen/C1996.MP4",
+    "size": 24294123032,
+    "range": "12:17-22:02 approximate; use full word-timed sidecar to verify end",
+    "narration_verified": "Existing Whisper sidecar contains L02 spoken read and retakes",
+    "mic": "0:a:0, channel 0; existing measured sidecar single-live",
+    "format": "3840x2160, 30000/1001, Rec.709, landscape",
+    "sidecar": "C1996.roll.json"
+  },
+  "routing": "M2 only per Dan. Previous chat-RA-37-R1 batch taken over on M2 with zero attempts.",
+  "next_action": "Check M2 ownership, waiters, existing processes and exact saved SHA before reacquiring in the same original chat. Use current production xreview, no comparison mode. Check agy.STOP on both. If clear use bash recipe/diagnose_v5.sh </dev/null (same official xreview after incomplete, captures otherwise truncated errors, logs/xreview_diag.log). Handle findings + verify xreview check & review_notes; serve review page for M6 checks, silent seek/player handoff, Videos to Review copy, Dan notification and review link, queue.py delivered + master commit via safe-push, checkpoint, board, R2 handoff, stop heartbeat. See summary. No full render, no new edit round.",
+  "scope": "M2 only. C1996 16:9 original filmed words. Recalibrate approved house key. No new copy, covers, variants, upload or publication. Follow current project subscription and review rules. No production until slot, no full ad until Dan approves.",
+  "approvals_pending": "Opening and choices prepared, not delivered or approved. Keep first-review approvals before full render.",
+  "repair": {
+    "commit": "805b3b4ab277abe3468614dc5d0250cf2ad089bb",
+    "main_merge": "7509bd41",
+    "installed_both_macs": true,
+    "tests": "6 audio-reference storage tests and 4 release tests passed",
+    "live_reference": "same SHA-256 and pinned metadata on both Macs; immutable release verification passed after cache resolution",
+    "m6_canary": "20261211-094052-6f1e06: all four roles and storage passed",
+    "m2_canary": "20261211-094053-2143a8: Codex editor/reviewer and storage passed; Claude editor/reviewer failed due expired login",
+    "maintenance_removed": true
+  },
+  "prior_blocker": {
+    "owner": "Codex",
+    "command": "python3 scripts/edit-queue/batch.py status",
+    "exit_code": 1,
+    "error": "m2: installed release failed verification: .claude/skills/_shared/audio/reference/muhammad_16x9_voice.flac: unexpected file",
+    "release": "156aff17629dce2d1c1e0b38b22e079bc56ae3c4",
+    "file_sha256": "3b4641dbcb40e9851e7f9c9a144c39e854af500504f42211b890f6b85309f391",
+    "diagnosis": "The pinned audio resolver stores/regenerates its required FLAC inside the immutable release. Deleting it only causes regeneration and repeated verification failure; source code and release manifest were left untouched. The M6 morning report independently records the same failure."
+  },
+  "registered": true,
+  "enqueue_result": "CAN START: starts are on and the safety check passed; it begins when a slot on its Mac is free.",
+  "prepared_brief": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261211-ra37-aag-l02-r1-queued-edit.md",
+  "prepared_brief_sent": true,
+  "production_started": true,
+  "sign_in": "Claude login renewed on M2 and verified under the background queue service.",
+  "queue_repair": {
+    "release": "098a06d1bdaa414873a6b02f082176d7ef7e13b8",
+    "main_merge": "ac7c20a7",
+    "scope": "Codex chat-RA-37-R1 only with matching brief digest. Other ads remain paused.",
+    "tests": "36 ledger and 49 repair tests passed",
+    "m2": "20261211-145940-f504a3",
+    "m6": "20261211-145940-86e895",
+    "checks": "All four roles and storage passed on each Mac.",
+    "maintenance_removed": true,
+    "preflight_saved": true
+  },
+  "brief_sha256": "3e3b165de5ac8af77ce8ecb26080b0e3ef479cbbfe3f350fcf32d8c5cd7d06b5",
+  "ticks": {
+    "m6": 1797022870.5770948,
+    "m2": 1797022870.618865
+  },
+  "review_delivery_pending": true,
+  "queue_status_commit": "c9ea6f64",
+  "previous_requesting_chat": "01a265bd-6002-73b2-92e3-70aaa9fb4cc6",
+  "previous_review_check": {
+    "id": "4b159af6-41b3-420d-b113-9141eb31ab45",
+    "interval_minutes": 5,
+    "requesting_chat": "01a265bd-6002-73b2-92e3-70aaa9fb4cc6"
+  },
+  "review_check": {
+    "id": "edbdacc1-0227-4bed-842c-bdfe2919d390",
+    "interval_minutes": 5,
+    "requesting_chat": "01a26ac1-8acd-7381-b23b-47ef64853324",
+    "verified": true
+  },
+  "prep": {
+    "script": "Checked Google Doc Script 2. Food mountain of brown rice camera left, pancake stack center, soup can pyramid right. Pair of pancake mix boxes turn on Flip two boxes cue, highlight sodium aluminum phosphate on one. Slide all piles off at Now making those three kitchen swaps. Preserve filmed wording.",
+    "anchors": "Five hook takes 784.68 to 812.02, rice 841.62, check Compared at 901 (ASR appears clipped), pancake study gap 981-1015, soup retakes use 1057 and 1100, final signoff 1319-1320 then crew aside. Verify via local audio and visual checks.",
+    "reference": "M2 /Volumes/Extreme/_edit_work/RA-36/r1/ same C1996 white tank plate, key/chain_piece.sh, look/VOICE.json, fm/recipe and review. Copy needed recipe files to RA-37 only and recalibrate to L02. Sibling is a draft. Use approved RA-23 R4 for landscape benchmark.",
+    "storage": "Check current available Extreme or internal via renderq.py workdir. Use short independently keyed pieces and clear verified scratch between pieces.",
+    "signoff": "Word list places sign-off at 1319 and crew aside at 1320, both before the report endpoint. Verify this against audio."
+  },
+  "verified_main": "87f80d5e",
+  "verified_drive_revision": 5,
+  "check_status": "Astra and Neon outstanding at amendment. 83c4a1b8157ca5a6238db795764b12adff016ff3711929e7583e4fca0fa6e656 exact opening passed all 39, judged 51 images 24 joins. M6 verified all 38 private page/media hashes via ssh from M2 in /tmp/ra37-queue.OKxI2v/QA83. Not served. Still needs live silent M6 browser + range QC after clearance. Board-check fails pre-existing size & unrelated undated item.",
+  "work": "/Users/danielrose/Projects/_edit_work/RA-37/r1",
+  "VSL_R4": {
+    "title": "AD | All American Greens: 3 Toxin-Containing Foods You Should Avoid",
+    "received": "2026-12-12 14:30 CST",
+    "source": "~/ew/WV-08/AAG_VSL_DECISIONS_20261212_R4.md (sha256 716e778d48eb50f430395b70ba1a839048e1572749681edda58c944b9ba19df0); identical plus job header in M2 RA-37 root",
+    "reference": "/Volumes/Extreme/_edit_work/RA-36/r1/wv08_ref/r1/look/ (WV-08 LOOK.json A_r16match and VOICE_REPORT.md E, voice_work/v08). C1996 spoken copy and ad terms stay.",
+    "status": "Apply to R1 before review. No final render or approvals. Existing single owner continuing M2 key unchanged.",
+    "camera": "look/white_16x9_2x.png sha256 4d0cb87a40f9c5c54eef11a0e7de0177932ffe8f6237c6631606d3fd0f6a817e. recipe/platecomp.py uses 1.25x common crop (320/3200,44/1800 into wide, counter offset 53/2160). Inspect actual film at 0/4.54/15.35 and 39.11/41.91/46.41/54.22 and 71.94/81.18. Wide counter grounded, crop out naturally on tight, no fixed edge. Check hand intersections, shadows, rice/pancakes/soup detail, carton flip and label, counter exit at 105.14 before later bare set. Native and phone.",
+    "pending": "Use local D_wv08A (matches VSL colour A, Y .4932 vs .4857), not RA23 A, as R1 baseline. Local E_presence differs from VSL E. Build VSL E roll match and verify against C_round winner and gates, preserve existing comparison choices. Replace blue style on applicable graphics with forest and T1 Poppins Bold RGB 229/200/134, 54% frost. Check titles, CTA at 174.14, captions, spacing, >=2s presenter or direct inserts, speech tails and compare renders against VSL before delivery.",
+    "media": "10 needs previously searched. No approved matching VSL insert yet. Recheck library and exact approved versions for green superfoods 144.11+ and smoothie 166.47+ before reuse. No unapproved R5 media, M1/M2 instant dissolves, tub on fruit, duplicate shots or daughter photo. Ad has no tub reveal, founder, guarantee or separate VSL end card. Preserve filmed Watch Now. Record actual shared sources and any remaining mismatches at review."
+  },
+  "full_ad_rendered": false
+}
