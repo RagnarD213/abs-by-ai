@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [How To Use The Glute Bridge Machine, Round 4](handoff-20261212-ds85-glute-bridge-r4.md), 2026-12-12. **OPEN.** Dan starts in Codex after approving the proposed cuts. Target 1:06 at filmed speed and 0:59.49 after acceleration. Review only.
+
 - [All American Greens L08: Does Your Soup Contain Toxins? Round 2](handoff-20261212-RA-55-round2-aag-l08.md), 2026-12-12. **OPEN.** Dan starts on M2 after the [opening review](http://127.0.0.1:18957/).
 
 
