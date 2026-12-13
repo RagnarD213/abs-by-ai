@@ -24,6 +24,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [How To Do Lat Pulldowns SFC Setup](handoff-20261212-ds86-how-to-do-lat-pulldowns-setup.md), 2026-12-12. **OPEN. Dan starts in Codex on the M6, GPT-6.3 Astra High.** Round 3 edit approved. Blind cover review, setup backups and organic release placement pending.
 
 - [How To Use The Glute Bridge Machine, Round 4](handoff-20261212-ds85-glute-bridge-r4.md), 2026-12-12. **OPEN.** Dan starts in Codex after approving the proposed cuts. Target 1:06 at filmed speed and 0:59.49 after acceleration. Review only.
+- [All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, Round 3](video-editing/RA-43-round-3-lower-counter.md), December 13, 2026. Dan starts now in Codex with GPT-6.3 Astra, High. Existing M2 edit. Compare three lower counters in motion before the full render.
+
 
 - [All American Greens L08: Does Your Soup Contain Toxins? Round 2](handoff-20261212-RA-55-round2-aag-l08.md), 2026-12-12. **OPEN.** Dan starts on M2 after the [opening review](http://127.0.0.1:18957/).
 
