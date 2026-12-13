@@ -1,4 +1,4 @@
-AD (All American Greens short ad). Task name: `AAG S04 AD R1`.
+AD (All American Greens short ad). Task name: `AAG S04 R1 Detox Quiz`.
 
 # RA-46: All American Greens S04: Take The Detox Quiz
 
@@ -33,8 +33,10 @@ One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later 
 
 ## Starter prompts
 
+Dan starts the first edit manually. Do not open a session from a queue or background task.
+
 **Claude: Opus 5.5, high effort.**
-> AD (All American Greens short ad). Name this chat "AAG S04 AD R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-46-all-american-greens-s04-take-the-detox-quiz.md`: cut "All American Greens S04: Take The Detox Quiz" from the 12/08 shoot, rolls C1994. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.
+> AD (All American Greens short ad). Name this chat "AAG S04 R1 Detox Quiz". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-46-all-american-greens-s04-take-the-detox-quiz.md`: cut "All American Greens S04: Take The Detox Quiz" from the 12/08 shoot, rolls C1994. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.
 
 **Codex: newest GPT Sol, high effort.**
-> AD (All American Greens short ad). Name this chat "AAG S04 AD R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-46-all-american-greens-s04-take-the-detox-quiz.md`: cut "All American Greens S04: Take The Detox Quiz" from the 12/08 shoot, rolls C1994. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key. Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.
+> AD (All American Greens short ad). Name this chat "AAG S04 R1 Detox Quiz". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-46-all-american-greens-s04-take-the-detox-quiz.md`: cut "All American Greens S04: Take The Detox Quiz" from the 12/08 shoot, rolls C1994. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key. Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.
