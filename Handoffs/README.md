@@ -11,7 +11,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [How To Do Chest Flies With Dumbbells, Round 5](handoff-20261212-ds79-chest-flies-r5.md), 2026-12-12. **OPEN. Dan starts in Codex on M2.** [Real fly footage](http://127.0.0.1:39679/) ready for review.
 
 - [How To Do Lat Pulldowns SFC Setup](handoff-20261212-ds86-how-to-do-lat-pulldowns-setup.md), 2026-12-12. **OPEN. Dan starts in Codex on the M6, GPT-6.3 Astra High.** Round 3 edit approved. Blind cover review, setup backups and organic release placement pending.
 

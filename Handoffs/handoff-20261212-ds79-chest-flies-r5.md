@@ -1,12 +1,16 @@
 CONTENT | How To Do Chest Flies With Dumbbells | Dedicated Short | Round 5
 
-Codex GPT-6.3 Astra, High. Dan starts this round himself on M2. Editing and private review only. No setup, publishing, scheduling or automatic next round.
+Codex GPT-6.3 Astra, High. Dan started this round on M2 on December 12, 2026. Editing and private review only. No setup, publishing, scheduling or automatic next round.
 
 ## Dan's latest direction
 
+> Okay that's exactly what I was looking for. Use both clips and proceed with Round 5 on M2. Be sure to credit the original channel where it came from.
+
+## Earlier direction
+
 > That footage doesn't work. That isn't a fly. That's just a press. Find some footage of someone doing dumbbell flies the way I describe or just generate this footage. Actually try to find real footage first. Only generate it with AI as a last resort but try to find footage of a male doing it the way I describe. Doesn't have to be from the Six Pack Shortcuts channel.
 
-The Round 3 stock and all three Round 4 Mike Chang shots are rejected. Exclude B0799, B0800 and B0801 for this film. Keep the original recorded attribution to Mike. The new demonstrator is a different man, so stay on Dan for the attribution itself. Honor any further source notes Dan supplies. The source preview is separate from the edit and has no recorded approval yet.
+The Round 3 stock and all three Round 4 Mike Chang shots are rejected. Exclude B0799, B0800 and B0801 for this film. Keep the original recorded attribution to Mike. The new demonstrator is a different man, so stay on Dan for the attribution itself. Honor any further source notes Dan supplies. Dan approved both source excerpts for Round 5. Credit Gaintrust Bodybuilding on screen throughout each excerpt and link the original channel video on the review page.
 
 ## Real replacement located
 
@@ -15,7 +19,7 @@ The Round 3 stock and all three Round 4 Mike Chang shots are rejected. Exclude B
 On M2 use /Volumes/Extreme/_edit_work/DS-79/source-selects/gaintrust/Gaintrust-Dumbbell-Fly-Press.mp4, 1920x1080, 60 fps, video only. SHA-256 d914e00b3fef19ff3cfaa33e7b193504b54b0e899d907780a0651b2a711b4c86. Check checksums.txt in that folder. Verified original windows, frame out exclusive.
 
 * Clean rep, frames 2499 to 2702, 41.650 to 45.033 s. No overlays. Stop before he sits up. Recommended under the bent-elbow cue at 0:25 to 0:30.
-* Second rep, frames 1692 to 1885, 28.200 to 31.417 s. Native arrows show up then inward. End before the next overlay. Use it for the bottom press and fly explanation, syncing the bottom and arc to the words. If Dan prefers clean only, follow that choice.
+* Second rep, frames 1692 to 1885, 28.200 to 31.417 s. Native arrows show up then inward. End before the next overlay. Use it for the bottom press and fly explanation, syncing the bottom and arc to the words.
 * Original-speed samples in preview/clean.mp4 and preview/arrows.mp4. See clean-verify.jpg and arrows-verify.jpg. Keep only active movement and complete reps. Adjust timing modestly from 60 fps if useful. Do not freeze, loop a reset or crop the weights to fill portrait. Avoid a second explanatory overlay over these arrows. Check the finished 1080 and phone versions densely.
 
 ## Locked base and delivery
