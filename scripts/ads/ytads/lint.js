@@ -53,7 +53,11 @@ const RULES = [
   { id: 'guarantee', re: /\bguarantee[sd]?\b|\bpromise[sd]?\b|\bno[- ]fail\b|\bfoolproof\b/i, reason: '"guaranteed"' },
   // ── clickbait ───────────────────────────────────────────────────────────
   // Dan's rule 2026-09-10: Google flagged "Here's the AI trick that…" and "try this trick…" as Clickbait.
+  // Dan's rule 2026-12-13: Google flagged "3 Snacks I Cut - Here's Why" / "Here's why..." / "See why." as CLICKBAIT (APPROVED_LIMITED).
   { id: 'trick', re: /\btricks?\b/i, reason: '"trick" (Google flags it as Clickbait — Dan\'s rule 2026-09-10)' },
+  { id: 'clickbait-phrase',
+    re: /\b(here'?s\s+why|see\s+why|find\s+out\s+why|you\s+won'?t\s+believe|what\s+happens\s+next|the\s+real\s+reason|the\s+truth\s+about|nobody\s+tells\s+you|doctors\s+hate|one\s+weird|this\s+one\s+change|made\s+me\s+fat)\b|\bwhat\s+i\s+\w+(\s+\w+)?\s+instead\b/i,
+    reason: 'clickbait / curiosity-gap phrasing (Google flags as CLICKBAIT — Dan\'s rule 2026-12-13)' },
   { id: 'marks', re: /[®™©]/, reason: 'contains ® / ™ / ©' },
   // ── negative self-image ─────────────────────────────────────────────────
   { id: 'negative-self',
@@ -127,7 +131,7 @@ const RULES_TEXT = [
   'No before/after language, no "transformation".',
   'No disease, drug, medication, injection or condition names of any kind (no Zepbound, Ozempic, GLP-1, testosterone, diabetes, depression). A video about a medication gets a headline about its TOPIC without naming the drug.',
   'No "guaranteed", "proven", "promise". No ® ™ © symbols.',
-  'Never use the word "trick" (Google flagged "the AI trick…" as Clickbait on 2026-09-10).',
+  'Never use the word "trick" or clickbait curiosity-gap phrases ("Here\'s why", "See why", "What I [do/eat/snack on] instead", "The truth about", "You won\'t believe"). State the actual topic plainly.',
   'No superlatives about the viewer\'s body (ripped, shredded, toned, lean body).',
   'No negative self-image phrasing (out of shape, fat, belly fat, embarrassing, dad bod).',
   'No exclamation marks, no ALL-CAPS words (AI is fine), no quotation marks, no URLs, no emoji.',
