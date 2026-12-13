@@ -6,6 +6,8 @@ For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/client-work
 
 ## When to use
 
+For client video reviews, [check retained choices](../client-vsl/reference/CLIENT-CHOICES.md) before listing a defect. Exclude a tradeoff the client knowingly chose.
+
 Review a video cut delivered by an editor (human or a cheaper-model pipeline session) and produce a revisions document in Dan's exact format — timestamped, with specific directions, specific replacement text, and direct links to the exact assets to use. Use whenever Dan shares a video (usually a Google Drive link) and asks to "review it", "give revisions", "write up revision notes", or "check the editor's cut" — even if he doesn't say "/revisions". Also use it for STATUS CHECKS on an editor's batch ("did he make the revisions?", "what's still outstanding?", "he says he sent everything — is anything left?") and whenever Dan needs a paste-ready message written to an editor in his voice. For revising videos OUR pipeline will re-render itself, /ad-edit and /longform-edit remain the execution skills; this skill produces the review document.
 
 
