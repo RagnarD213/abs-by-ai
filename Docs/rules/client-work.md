@@ -5,8 +5,15 @@ Read `Docs/memory/hub-workflow.md`, `Docs/memory/hub-editing.md`. Read `.claude/
 For Google Drive sharing, check both viewer settings at creation and the exception. Anyone with the link can view. Client work additionally shared with the client as a viewer. Personal or sensitive documents are the only exception.
 
 - Client revisions: clips first, then the full render (Dan, 2026-12-11)
+- Preserve explicit choices across rounds (Dan, 2026-12-13)
 - Client-facing pages: socialresponsemarketing.com only (Dan, 2026-11-26)
 - Google Drive sharing: always public (Dan, 2026-09-24)
+
+## Preserve explicit choices across rounds (Dan, 2026-12-13)
+
+For every client video, carry each explicit request or selected option forward until the client explicitly changes that same detail. Check the original exchange, alternatives shown, selected version and any later changes before proposing work, replying, editing or reviewing. An informed choice still stands when the known drawback appears. A later promise from us, an internal recommendation, a broad cleanup request, silence or a completed task cannot reverse it. Apply a partial change only to the named detail.
+
+Keep a private record by deliverable, scene and property using the [client choice check](../../.claude/skills/client-vsl/reference/CLIENT-CHOICES.md). For complex jobs, include earlier rounds and completed items. Compare the proposed changes and final result with those decisions. Preserve settled details without putting them back on an approval page. If the client's own directions genuinely conflict or the requested result is impossible, hold only the affected change and show Dan the exact evidence before deviating.
 
 ## Client revisions: clips first, then the full render (Dan, 2026-12-11)
 

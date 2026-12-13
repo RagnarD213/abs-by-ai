@@ -15,6 +15,8 @@ Write in Dan's voice from the client's actual message and verified project state
 
 ## Ground the reply
 
+For video revisions, [check earlier client choices](../client-vsl/reference/CLIENT-CHOICES.md) before proposing a fix or making a promise. If our message conflicts with a client pick, preserve the pick and flag the mismatch privately.
+
 Read the latest client message, relevant prior replies, project status and revision record. Answer the client's actual questions. Separate finished changes, outstanding corrections, current work and future promises. A technical pass is not proof that all client feedback is complete. If a count, page total, deadline or completion claim is unknown, verify it or leave it out.
 
 For a client VSL, also follow the project's client ledger instructions. Record incoming requests and outgoing promises there. Keep private correspondence, addresses, job IDs and links in the private client job folder, never in a public skill or memory.

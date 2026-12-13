@@ -65,6 +65,7 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - Design the phone version first. Default to Codex GPT-6.2 Astra at High (a newer Astra when one ships). Read `Docs/DESIGN_QUALITY_LESSONS.md`. Verify the current entry flow and critique mobile and desktop visually before delivery.
 
 **client-work.md**
+- Preserve explicit client picks across rounds. Check the original choice before every proposed fix, including a promise we made later.
 - Client-facing pages: socialresponsemarketing.com only. Never send a client a claude.ai artifact link. The client picks before the full render. Google Drive sharing: anyone with the link can view at creation. Client work additionally shared with the client as a viewer. Personal or sensitive documents are the only exception.
 
 **personal-ops.md**

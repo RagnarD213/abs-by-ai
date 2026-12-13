@@ -6,3 +6,4 @@ Name loaded packs in the first reply. Record actual missed instructions here, in
 
 | Date | Task and assistant | Pack loaded | Rule missed and effect | Correction and retest |
 | --- | --- | --- | --- | --- |
+| 2026-12-13 | Client revision planning, Codex | client-work.md, video-editing.md | Proposed moving a line the client had picked after a warning. Treated our later promise as an override. No edit occurred. | Added a choice check before plans and messages. Verified the three original picks, rejected a proposed move, and tested completed notes, new client changes and conflicting promises. |

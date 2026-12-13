@@ -45,6 +45,8 @@ calendars, Blotato, YouTube, thumbnails, setup handoff and "no new Abs By AI ads
 publishing.
 
 ## Read first, every job
+Run the [client choice check](reference/CLIENT-CHOICES.md) before the plan, including prior completed picks. Repeat on resume, before sending anything and against each export. Keep settled choices out of new approval requests.
+
 1. This file, [reference/CLIENT-LEDGER.md](reference/CLIENT-LEDGER.md), then the reference file for the round you are
    on (table at the bottom).
 2. The client's own thread and docs, to the newest message, then `client_ledger.py gate <job> --stage plan`. Then the
