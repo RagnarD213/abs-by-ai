@@ -116,10 +116,45 @@ async function fetchYtStats(ids) {
     if (!metByCamp.has(id)) metByCamp.set(id, []);
     metByCamp.get(id).push(r);
   }
+  const agRows = await ads.search(`
+    SELECT campaign.id, ad_group.id, ad_group.name, ad_group.status, ad_group.target_cpv_micros,
+           metrics.cost_micros, metrics.impressions, metrics.video_trueview_views
+    FROM ad_group
+    WHERE campaign.advertising_channel_type = 'VIDEO' AND ad_group.status != 'REMOVED'
+      AND segments.date DURING LAST_7_DAYS
+  `);
+  const agInfoRows = await ads.search(`
+    SELECT campaign.id, ad_group.id, ad_group.name, ad_group.status, ad_group.target_cpv_micros
+    FROM ad_group
+    WHERE campaign.advertising_channel_type = 'VIDEO' AND ad_group.status != 'REMOVED'
+  `);
+  const agByCamp = new Map();
+  for (const r of agInfoRows) {
+    const cid = String(r.campaign.id);
+    if (!agByCamp.has(cid)) agByCamp.set(cid, new Map());
+    agByCamp.get(cid).set(String(r.adGroup.id), {
+      id: String(r.adGroup.id),
+      name: r.adGroup.name,
+      status: r.adGroup.status,
+      tCpv: Number(r.adGroup.targetCpvMicros || 0) / 1e6,
+      cost: 0, imp: 0, views: 0,
+    });
+  }
+  for (const r of agRows) {
+    const ag = agByCamp.get(String(r.campaign.id))?.get(String(r.adGroup.id));
+    if (!ag) continue;
+    ag.cost += Number(r.metrics.costMicros || 0) / 1e6;
+    ag.imp += Number(r.metrics.impressions || 0);
+    ag.views += Number(r.metrics.videoTrueviewViews || 0);
+  }
   for (const r of camps) {
     const c = r.campaign;
     const budget = Number(r.campaignBudget?.amountMicros || 0) / 1e6;
     console.log(`\n${c.id} | ${c.status} | ${c.biddingStrategyType} | $${budget}/d | ${c.name}`);
+    for (const ag of (agByCamp.get(String(c.id))?.values() || [])) {
+      const cpv = ag.views > 0 ? `$${(ag.cost / ag.views).toFixed(3)}` : '-';
+      console.log(`  AG ${ag.id} | ${ag.status.padEnd(7)} | tCPV:$${ag.tCpv.toFixed(2)} | 7d:$${ag.cost.toFixed(2)} | views:${ag.views} | CPV:${cpv} | ${ag.name}`);
+    }
     const days = metByCamp.get(String(c.id)) || [];
     if (!days.length) console.log('  (no spend/impressions yet)');
     for (const d of days) {
@@ -136,7 +171,8 @@ async function fetchYtStats(ids) {
   console.log('\n--- POLICY FLAGS (VIDEO VIEWS + SUBSCRIBERS) ---');
   const polVideo = await ads.search(`
     SELECT campaign.id, campaign.name, ad_group.name, ad_group_ad.ad.id, ad_group_ad.ad.name,
-           ad_group_ad.status, ad_group_ad.policy_summary.approval_status,
+           ad_group_ad.status, ad_group_ad.policy_summary.review_status,
+           ad_group_ad.policy_summary.approval_status,
            ad_group_ad.policy_summary.policy_topic_entries
     FROM ad_group_ad
     WHERE campaign.advertising_channel_type = 'VIDEO'
@@ -144,7 +180,8 @@ async function fetchYtStats(ids) {
   `);
   const polSubs = await ads.search(`
     SELECT campaign.id, campaign.name, ad_group.name, ad_group_ad.ad.id, ad_group_ad.ad.name,
-           ad_group_ad.status, ad_group_ad.policy_summary.approval_status,
+           ad_group_ad.status, ad_group_ad.policy_summary.review_status,
+           ad_group_ad.policy_summary.approval_status,
            ad_group_ad.policy_summary.policy_topic_entries
     FROM ad_group_ad
     WHERE campaign.id IN (24422704023, 24163535721)
@@ -152,11 +189,12 @@ async function fetchYtStats(ids) {
   `);
   const pol = [...polVideo, ...polSubs];
   const flagged = pol.filter(r => {
-    const s = r.adGroupAd.policySummary?.approvalStatus;
-    return s && s !== 'APPROVED';
+    const ps = r.adGroupAd.policySummary || {};
+    return ps.approvalStatus && ps.approvalStatus !== 'APPROVED' && ps.reviewStatus !== 'REVIEW_IN_PROGRESS';
   });
+  const inReview = pol.filter(r => r.adGroupAd.policySummary?.reviewStatus === 'REVIEW_IN_PROGRESS');
   if (!flagged.length) {
-    console.log('None — all enabled Video Views and Subscriber ads are APPROVED.');
+    console.log(`None — 0 policy flags (${inReview.length} freshly created ad(s) in normal review).`);
   } else {
     for (const r of flagged) {
       const ps = r.adGroupAd.policySummary || {};
