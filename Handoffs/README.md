@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [AD | All American Greens: 3 Toxin-Containing Foods You Should Avoid, Round 2](handoff-20261213-ra37-aag-l02-ad-r2.md), December 13, 2026. Dan starts on M2 after [Round 1 review](http://127.0.0.1:14372/).
+
 - [All American Greens Upsell 4: Abs By AI, Round 3](handoff-20261213-wv12-aag-upsell4-r3-codex.md), December 13, 2026. Dan starts in Codex with GPT-6.3 Astra Max. M2. Compare stand heights and three car motions before the full render. Astra and Neon reviews only.
 
 - [All American Greens VSL round 6](handoff-20261213-wv08-aag-vsl-round6-codex.md), December 13, 2026. **OPEN. Dan starts in Codex with GPT-6.3 Astra Max. Priority edit on M2.** Round 5 reviewed. Carry the recorded picks into the five cloth lifts, matching counter returns and remaining revisions. Verify the M6 checkpoint transfer before editing.
