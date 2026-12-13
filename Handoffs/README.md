@@ -13,7 +13,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [All American Greens VSL round 6](handoff-20261213-wv08-aag-vsl-round6-codex.md), December 13, 2026. **OPEN. Dan starts in Codex with GPT-6.3 Astra Max. Priority edit on M2.** Round 5 reviewed. Carry the recorded picks into the five cloth lifts, matching counter returns and remaining revisions. Verify the M6 checkpoint transfer before editing.
 
-- [Claude review limits and ChatGPT Dot alerts](handoff-20261213-claude-review-budget.md), December 13, 2026. Dan starts now in Codex on M6, GPT-6.3 Astra High. Both Macs, December 17 Opus reset, permanent Fable opt-in and weekly budget alerts.
+- [Claude review limits and ChatGPT Dot alerts](handoff-20261213-claude-review-budget.md), December 13, 2026. Dan starts now in Codex on M6, GPT-6.3 Astra High. Both Macs. December 14 Google-only Opus for VSLs and upsell tests, December 17 general reset, permanent Fable opt-in and weekly budget alerts.
 
 - [What To Do Your First Day At The Gym Setup](handoff-20261213-ds95-first-day-at-the-gym-setup.md), December 13, 2026. Open for Dan to start in Codex on the M6 with GPT-6.3 Astra, High. Begin with the cover review. Release clearance stays open.
 
