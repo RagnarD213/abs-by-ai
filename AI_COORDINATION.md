@@ -40,11 +40,9 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
 
 **WV-09:WAIT-SLOT:2026-12-11:Claude:M2.** White kitchen, forest graphics; auto-start armed.
-[**DS-85:R3-REVIEW:2026-12-12:Codex:M2.**](http://127.0.0.1:11087/) Full Short awaiting Dan’s review. No upload or setup.
+**DS-85:R4-WAITING:2026-12-12:Codex:M2.** How To Use The Glute Bridge Machine. Dan started the two trims and under-one-minute revision here. Original chat checks M2 capacity every five minutes. No setup.
 **WV-09:HOLD:2026-12-10:Claude:M2.** R2 prepped; awaits WV-08 kitchen/graphics pick.
-[**DS-85:REVIEW:2026-12-10:Codex:M2.**](http://127.0.0.1:11085/)
 **[WV-09:REVIEW:2026-12-12:Claude:M2.](http://127.0.0.1:10919/)** AAG Upsell 1 R2 full cut. Slot released. Neon agy alert was a false positive, cleared (r2/gate/AGY_ALERT_20261212.md).
-**DS-85:R3-WAITING:2026-12-11:Codex:M2.** Dan approved the transition and gym colour. Full Short queued for review.
 
 **DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
 
