@@ -21,6 +21,8 @@ q, d, runner, review_page = (eq.sibling("queue"), eq.sibling("dispatcher"), eq.s
 
 NOW = datetime.datetime(2026, 9, 18, 2, 0, 0)          # 2 AM: Dan is asleep
 CFG = eq.load_config()
+# Mixed-owner fixtures cover prior assignments and per-executor circuit breakers.
+CFG['routing']['AV']='claude'
 CFG["paused_groups"] = []  # Isolated mechanics tests; live production policy is tested separately.
 
 
@@ -92,12 +94,10 @@ class Routing(unittest.TestCase):
         self.assertEqual(status["assetApprovalSchema"], 1)
         self.assertEqual(status["stateLabels"]["frames_approved"], "ASSETS APPROVED: finishing queued")
 
-    def test_dans_assignment_2026_09_17(self):
-        # Raw cuts route to Codex; secondary cuts route to Claude since the September 24 reset.
-        for g in ("RA",):
-            self.assertEqual(eq.executor_for(g + "-01", CFG), "codex", g)
-        for g in ("RO", "DS", "AV", "AS", "SL"):
-            self.assertEqual(eq.executor_for(g + "-01", CFG), "claude", g)
+    def test_new_edits_use_codex(self):
+        cfg=eq.load_config()
+        for g in ("RA","RO","DS","AV","AS","SL"):
+            self.assertEqual(eq.executor_for(g+"-01",cfg),"codex",g)
 
     def test_rx_is_never_queued(self):
         self.assertIsNone(eq.executor_for("RX-01", CFG))
@@ -437,8 +437,8 @@ class Runner(unittest.TestCase):
     def test_commands_are_unattended_and_locked_down(self):
         cx = eq.build_command("codex", CFG, "/w/AV-01")
         self.assertIn('approval_policy="never"', cx); self.assertEqual(cx[-1], "-"); self.assertIn("/w/AV-01", cx)
-        # Dan, 2026-09-17: edits run Sol / high; the queue's own review sessions use review_effort
-        self.assertIn("gpt-6.2-sol", cx); self.assertIn('model_reasoning_effort="high"', cx)
+        # New edits use Astra High. Review commands use the shared adapter.
+        self.assertIn("gpt-6.3-astra", cx); self.assertIn('model_reasoning_effort="high"', cx)
         for executor in ("claude","codex"):
             self.assertTrue(eq.build_command(executor, CFG, "/w/AV-01", "review-1")[-1].endswith("xreview/queue_review.py"))
 
