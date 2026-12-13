@@ -1,4 +1,4 @@
-AD (All American Greens short ad). Task name: `AAG S01 AD R1`.
+AD (All American Greens short ad). Task name: `AAG S01 R1 Viral Detox Hacks`.
 
 # RA-43: All American Greens S01: Yes or Nope: 3 Viral Detox Hacks
 
@@ -31,10 +31,10 @@ Orientation: **portrait (stored 3840x2160 with rotation -90; decode to 2160x3840
 
 One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later as List 3 jobs. Covers and upload/setup are separate tasks after Dan approves the film (Codex owns setup).
 
-## Starter prompts
+## Historical Round 1 starter prompts
 
 **Claude: Opus 5.5, high effort.**
-> AD (All American Greens short ad). Name this chat "AAG S01 AD R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md`: cut "All American Greens S01: Yes or Nope: 3 Viral Detox Hacks" from the 12/08 shoot, rolls C1994. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.
+> Historical Round 1 prompt only. Round 2 already has a Codex owner: "AAG S01 R2 Viral Detox Hacks". Do not start from this prompt or open a duplicate. AD (All American Greens short ad). Name this chat "AAG S01 R1 Viral Detox Hacks". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md`: cut "All American Greens S01: Yes or Nope: 3 Viral Detox Hacks" from the 12/08 shoot, rolls C1994. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.
 
 **Codex: newest GPT Sol, high effort.**
-> AD (All American Greens short ad). Name this chat "AAG S01 AD R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md`: cut "All American Greens S01: Yes or Nope: 3 Viral Detox Hacks" from the 12/08 shoot, rolls C1994. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key. Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.
+> Historical Round 1 prompt only. Round 2 already has a Codex owner: "AAG S01 R2 Viral Detox Hacks". Do not start from this prompt or open a duplicate. AD (All American Greens short ad). Name this chat "AAG S01 R1 Viral Detox Hacks". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md`: cut "All American Greens S01: Yes or Nope: 3 Viral Detox Hacks" from the 12/08 shoot, rolls C1994. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key. Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.

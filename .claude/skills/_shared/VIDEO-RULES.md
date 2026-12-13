@@ -17,6 +17,8 @@ For new CONTENT and AD edit jobs on either Mac, every editor (Claude, Codex, Gem
 
 ## Cross-family video review (December 11, 2026)
 
+**Temporary Codex content review override (Dan, December 12, 2026):** Until the Claude weekly reset Thursday, December 17 at 10 a.m. Central (16:00 UTC), use fresh blind Astra High and Neon High reviews for Codex-owned organic long-form and short-form cuts, including shorts from long-form. Both watch and listen; no Opus/Fable review for those cuts in this window. This temporarily supersedes the different-family pairing for the GPT reviewer only. Do not use comparison mode to clear production. Keep the existing review steps, gates, and Opus routing for sales VSLs, ads, upsells and client work; Claude/Gemini editorial routing is unchanged. Do not restart a job or rerun an already completed review just to switch models. Follow xreview's automatic expiry.
+
 After the editor's self bake-off, existing gates and asset checks, use [xreview](xreview/README.md) for the independent review of each exact delivered file. Follow the explicit reviewer table in AGENTS.md. A new blind session for each reviewer gets the approved plan, rules, applicable skill checks and the same verified delivery. Never send editor notes, previous findings or other reviewers' reports. At least one successful audiovisual reviewer is mandatory. The editor fixes or answers every merged finding before Dan sees the cut. Run the documented check command. Preserve separate client verification requirements. This supersedes single-reviewer instructions and the Fable trial.
 
 ## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)

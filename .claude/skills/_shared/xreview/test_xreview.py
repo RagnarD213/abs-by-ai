@@ -44,6 +44,34 @@ class TestReview(unittest.TestCase):
         for key in ('RO-12','DS-23','SL-13','broad','shadow','reader','organic'):
             self.assertEqual(x.classify(key),'routine')
 
+    def test_temporary_codex_organic_routing(self):
+        run = x.review_route
+        during = x.ORGANIC_PAUSE_START
+        after = x.ORGANIC_PAUSE_END
+        for editor in ('sol', 'astra'):
+            for job, kind in (('DS-85', '9x16'), ('RO-42', '16x9'), ('SL-23', ''), ('variant', 'organic')):
+                names, evidence = run(editor, 'routine', None, True, job, kind, during)
+                self.assertEqual(names, ['astra', 'neon'])
+                self.assertEqual(x.receipt_route(dict(tier='routine', short=True, review_route=evidence),
+                                                 editor, job), names)
+                self.assertEqual(run(editor, 'routine', None, False, job, kind, after)[0], ['opus', 'neon'])
+                self.assertEqual(run(editor, 'routine', None, False, job, kind,
+                                      during - x.dt.timedelta(seconds=1))[0], ['opus', 'neon'])
+                self.assertEqual(run(editor, 'critical', None, False, job, kind, during)[0], names)
+                with self.assertRaises(ValueError):
+                    x.receipt_route(dict(tier='routine', short=True, review_route=evidence), editor, 'WV-08')
+        for job, kind in (('RA-55', 'ad'), ('WV-08', 'VSL'), ('JV-OTO1', 'client upsell'),
+                          ('DS-85', 'paid ad'), ('variant', 'website video')):
+            for tier in ('routine', 'critical'):
+                self.assertEqual(run('astra', tier, None, False, job, kind, during),
+                                 (x.route('astra', tier), None))
+        self.assertEqual(run('neon', 'routine', None, False, 'DS-95', '', during)[0], ['opus', 'astra'])
+        self.assertEqual(run('sol', 'routine', None, False, 'unknown', '', during)[0], ['opus', 'neon'])
+        self.assertEqual(run('sol', 'routine', 'astra,neon', False, 'RO-42', '', during),
+                         (['astra', 'neon'], None))
+        with self.assertRaises(ValueError):
+            run('sol', 'routine', 'opus,neon', False, 'RO-42', '', during)
+
     @patch('xreview.sp.run')
     def test_agy_exclusion(self, mock):
         mock.return_value.returncode=1

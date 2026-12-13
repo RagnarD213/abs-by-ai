@@ -53,6 +53,47 @@ def classify(job, kind=''):
     return 'routine'
 
 
+# Daniel's temporary Claude-budget exception, expressed in UTC (Central: Sat
+# Dec 12 6:44:33 p.m. through Thu Dec 17 10:00 a.m.). The old routing table
+# resumes automatically; a completed in-window review remains hash-valid.
+ORGANIC_PAUSE_START = dt.datetime(2026, 12, 13, 0, 44, 33, tzinfo=dt.timezone.utc)
+ORGANIC_PAUSE_END = dt.datetime(2026, 12, 17, 16, tzinfo=dt.timezone.utc)
+ORGANIC_ROUTE = 'codex-organic-astra-neon-20261212'
+
+
+def organic_exception(editor, job, kind, at):
+    if editor not in ('astra', 'sol') or not ORGANIC_PAUSE_START <= at < ORGANIC_PAUSE_END:
+        return False
+    if classify(job, kind) != 'routine':
+        return False  # No ad, website video, upsell, VSL or client exception.
+    label = re.sub(r'[^A-Z0-9]+', ' ', (job + ' ' + kind).upper())
+    return bool(re.search(r'\b(?:(?:RO|DS|SL) \d+|SFC|SFL|LFC|ORGANIC|'
+                          r'SHORT FORM CONTENT|LONG FORM CONTENT)\b', label))
+
+
+def review_route(editor, tier, only, short, job, kind, at):
+    if organic_exception(editor, job, kind, at):
+        if only:
+            names = route(editor, tier, only, short)
+            if set(names) - WATCH:
+                raise ValueError('Claude reviews are paused for Codex organic edits until Dec 17 at 10 a.m. Central')
+            return names, None  # Comparison results still cannot clear production.
+        return ['astra', 'neon'], dict(policy=ORGANIC_ROUTE, job=job, kind=kind,
+                                       at=at.isoformat())
+    return route(editor, tier, only, short), None
+
+
+def receipt_route(m, editor, job_name):
+    stamp = m.get('review_route')
+    if not stamp:
+        return route(editor, m['tier'], short=m['short'])
+    at = dt.datetime.fromisoformat(stamp['at'])
+    if (stamp.get('policy') != ORGANIC_ROUTE or at.tzinfo is None or not
+            organic_exception(editor, stamp['job'] + ' ' + job_name, stamp['kind'], at)):
+        raise ValueError('Review routing exception does not match job, model or authorized interval')
+    return ['astra', 'neon']
+
+
 def skill(job, kind):
     label = (job + ' ' + kind).lower()
     if re.search(r'client|srm|joint vigor|^jv|vsl|upsell|\boto\b', label):
@@ -478,9 +519,11 @@ def run(a):
         brief = plan_path(job, a.round, a.brief)
         kind = job_kind(job, a.kind)
         tier = a.tier or classify(job.name, kind)
-        names = route(a.editor, tier, a.only, a.skip_opus_if_short)
         checks = Path(a.checks) if a.checks else SKILLS/skill(job.name, kind)/'SKILL.md'
         ident=os.getenv('EDIT_REVIEW_JOB') or os.getenv('EDIT_BATCH_JOB') or os.getenv('GATE_GROUP','').removeprefix('work:') or job.name
+        names, policy = review_route(a.editor, tier, a.only, a.skip_opus_if_short,
+                                     ident + ' ' + job.name, kind + ' ' + (a.title or ''),
+                                     dt.datetime.now(dt.timezone.utc))
         with loan(ident,a.round,digest,a.timeout) as event:
             reports = {}
             with tempfile.TemporaryDirectory(prefix='candidate-', dir=workspace(job)) as tmp:
@@ -521,6 +564,8 @@ def run(a):
                           short=a.skip_opus_if_short, reviewed_at=dt.datetime.now(dt.timezone.utc).isoformat(),
                           stats={n:{k:reports[n][k] for k in ('seconds','usage','verdict')} for n in names},
                           hashes={n:sha(out/(n+'.json')) for n in names})
+            if policy:
+                merged['review_route'] = policy
             save(out/'merged.json', merged)
             (out/'merged.md').write_text(markdown(merged))
             print(out/'merged.md')
@@ -536,7 +581,7 @@ def clearance(path, digest, editor, critical=False):
         raise ValueError('Test, failed, or mismatched review')
     if critical and m['tier'] != 'critical':
         raise ValueError('Critical review required')
-    expected = route(editor, m['tier'], short=m['short'])
+    expected = receipt_route(m, editor, path.parents[2].name if len(path.parents) > 2 else '')
     reports = {}
     for n in expected:
         file = path.parent/(n+'.json')

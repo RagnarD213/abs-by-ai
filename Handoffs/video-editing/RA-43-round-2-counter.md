@@ -1,6 +1,6 @@
 AD | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | Round 2
 
-Dan starts this edit in Codex, GPT-6.3 Astra, High. Name the new chat "AAG S01 AD R2". This is an existing filmed All American Greens ad, one native portrait 1080×1920, 29.97 fps, under 60 seconds. Continue on M2 from the M6 project. This handoff covers the next review only.
+The existing Round 2 chat is "AAG S01 R2 Viral Detox Hacks" (Codex, GPT-6.3 Astra, High). Use that chat rather than opening a duplicate; only Dan starts a new round. This is an existing filmed All American Greens ad, one native portrait 1080×1920, 29.97 fps, under 60 seconds. Continue on M2 from the M6 project. This handoff covers the next review only.
 
 ## Dan’s Round 1 feedback, verbatim
 

@@ -44,9 +44,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **WV-09:HOLD:2026-12-10:Claude:M2.** R2 prepped; awaits WV-08 kitchen/graphics pick.
 **[WV-09:REVIEW:2026-12-12:Claude:M2.](http://127.0.0.1:10919/)** AAG Upsell 1 R2 full cut. Slot released. Neon agy alert was a false positive, cleared (r2/gate/AGY_ALERT_20261212.md).
 
-**DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
 
-**DS-79:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and graphics](http://127.0.0.1:10979/). Awaiting Dan's choices.
+**DS-79 REVIEW 2026-12-13.** [How To Do Chest Flies With Dumbbells R5](http://127.0.0.1:39779/). Dan to review both credits.
 
 **RA-34:R2-REVIEW:2026-12-04:Codex:M2.** [S13 food graphics, reversal and close](http://127.0.0.1:12534/). R2 ready for Dan. Full 9:16 render waits on visual approval.
 
