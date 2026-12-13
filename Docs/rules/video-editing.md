@@ -2,6 +2,14 @@
 
 Before review read “Every B-roll insert is corrected and checked in the finished film” and “Benchmark every video against approved Claude/Codex masters”. Inspect the actual final rendered appearance. If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan.
 
+## Presenter and photo checks
+
+Dan, December 13, 2026. For a filmed presenter, a composited set, ordinary props or a camera move alone do not call for an AI animation label. Check the actual picture for deception risk first. Use the scene wording below only for material that warrants it. Keep genuine photo credits. Review generated people, performances, transformations and apparent evidence separately. Check the intro, embedded previews and exported film for stale labels.
+
+For a shirtless before shot of Dan, verify the standard sunglasses deck-chair photo against [standard-before-picture](../memory/standard-before-picture.md) before adjusting the crop. Never use the celebratory cabana shot with drinks or any version of it as a before image. Keep the approved source and adapt the panel to it. Inspect the finished montage for the same person, pose and emotional context.
+
+For a difficult, high-priority edit with several important motions, use the [complex motion review template](../../.claude/skills/_shared/CRITICAL-MOTION-REVIEW.md).
+
 ## Private library search for all new AI edits (2026-12-11)
 
 CONTENT and AD, every AI, every format and revision. Use the [private library workflow](../../.claude/skills/_shared/assetsearch/README.md) at intake and for every planned insert, before sourcing and at delivery. Keep locked approvals, inspect the actual range, and never count an unavailable search as a miss. Existing in-flight rounds keep their original checks.

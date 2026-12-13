@@ -4,6 +4,8 @@ description: Edit or revise Abs By AI website video sales letters from filmed fo
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
 
+For high-priority edits with difficult or connected actions, use the [complex motion review template](../../../../.claude/skills/_shared/CRITICAL-MOTION-REVIEW.md). Apply the [presenter and photo checks](../../../../Docs/rules/video-editing.md#presenter-and-photo-checks) before choosing a before image or adding an AI label.
+
 
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 
@@ -12,7 +14,7 @@ When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, 
 
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 
-For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](../../../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+For scenes that warrant disclosure, use the [shared wording and placement](../../../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures) on the finished composition.
 
 Choose the next review milestone using [daytime and overnight review pacing](../../../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit.
 

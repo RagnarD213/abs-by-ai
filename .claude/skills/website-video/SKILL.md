@@ -4,6 +4,8 @@ description: "Edit a filmed Abs By AI website conversion video in approved stage
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
 
+For high-priority edits with difficult or connected actions, use the [complex motion review template](../_shared/CRITICAL-MOTION-REVIEW.md). Apply the [presenter and photo checks](../../../Docs/rules/video-editing.md#presenter-and-photo-checks) before choosing a before image or adding an AI label.
+
 ## When to use
 
 Build a WEBSITE conversion video for absbyai.com — the trust video a visitor watches on the post-lock-in analysis page or the /start landing page right before they buy — from Dan's teleprompter shoot footage into a finished, gated 16:9 master, in small approval rounds (Codex's WV-01 method). Use this whenever Dan asks for a website video, a conversion video, a "video for the analysis page", a VSL / landing-page video, the "post-generation video", a re-cut or revision of the website video, or any video whose home is a page on absbyai.com rather than YouTube or an ad platform — even if he doesn't say "/website-video". It locks in the audio that sounds like Muhammad's, the hair-anchored framing, the slow trustworthy pacing, real app screens beside Dan, and AI clips re-rendered until perfect, and it QCs harder than any other video skill. For paid ads use /ad-edit; for YouTube content use /longform-edit; for Shorts use /shorts.

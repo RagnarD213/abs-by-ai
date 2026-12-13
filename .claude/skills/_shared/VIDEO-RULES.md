@@ -41,6 +41,8 @@ For every client video, check current notes against all earlier directions and r
 
 ## Direct-response video editing
 
+Use the [complex motion review template](CRITICAL-MOTION-REVIEW.md) for difficult, high-priority sequences. Keep each placement tied to its approved source through the last return.
+
 Dan, December 4, 2026. Conversion is the first creative review criterion for ads, VSLs, upsells and sales cutdowns. The job is to turn the right viewer into a buyer, not to grade the footnotes. Start with the buyer, offer and desired next action. Use the viewer's reason for watching for organic edits.
 
 **Review the actual cut as a direct-response marketer.** Does the first beat earn attention from the right person? Is the benefit concrete, and do we show it quickly? Do the pacing, demonstration and customer proof make the offer believable? Is the reason to act compelling, and does the CTA make the next step obvious? Watch the key sequence in motion at phone size. Lead the review with the one highest-impact conversion change, its timestamp and recommended fix; if nothing material remains, say it is ready. Prefer an existing take, trim or visual change over a new pickup. Where campaign data is available, use retention, click-through and conversion to guide the next test; don't present a creative judgment as measured lift.
@@ -1358,6 +1360,8 @@ Regenerate a key shot when skin looks waxy or painted, the subject glides or pos
 Dan’s reference is the Great Again T L17 front pool exit, approved December 4, 2026. In the [approved opening](http://127.0.0.1:10424/pool-exit-r2/pool-exit-t3.mp4), watch 10.90–13.00 seconds. The man checks his footing, loads the knee and rises before the women react. Source archive `G-997e6b498f586e6f`, take `L17-r3-09-t3`, native frames 20–69 at 24 fps. Use this as a performance benchmark across formats. Camera angle and shot length are editorial choices for each scene.
 
 ## AI-generated scene disclosures
+
+First apply the [presenter and photo checks](../../../Docs/rules/video-editing.md#presenter-and-photo-checks) to determine whether a label belongs on this shot.
 
 Apply the disclosure criteria below to Dan’s videos and to client projects with no stated preference or an explicit request for labels. For client work, check the project style lock first. Eric’s Joint Vigor project omits all on-screen AI, dramatization and illustration labels on stills and moving pictures, including insets, private previews and final exports. Keep provenance in the production records. Dan confirmed this project-specific preference on December 5, 2026.
 
