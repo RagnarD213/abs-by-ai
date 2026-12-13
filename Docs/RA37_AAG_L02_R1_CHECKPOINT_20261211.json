@@ -3,11 +3,11 @@
   "round": 1,
   "title": "AAG L02 AD R1",
   "requesting_chat": "01a26ac1-8acd-7381-b23b-47ef64853324",
-  "state": "Opening rendered on M2. December 13 review policy supersedes Claude-only hold. Original Codex owner resumes R1 after capacity and exact-file verification.",
+  "state": "Round 1 delivered and reviewed by Dan 2026-12-13. Changes requested. Round 2 handoff ready, not launched.",
   "worker": "m2",
   "queued": false,
   "rendered": true,
-  "review_url": null,
+  "review_url": "http://127.0.0.1:14372/",
   "request": "AD (All American Greens long ad). Name this chat \"AAG L02 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md`: cut \"All American Greens L02: 3 Toxin-Containing Foods You Should Avoid\" from the 12/08 shoot, rolls C1996. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key. Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.\nEdit this on the M2",
   "source": {
     "path": "/Volumes/Extreme/12:08 dan rose fitness shoot - green screen/C1996.MP4",
@@ -19,9 +19,9 @@
     "sidecar": "C1996.roll.json"
   },
   "routing": "M2 only per Dan. Previous chat-RA-37-R1 batch taken over on M2 with zero attempts.",
-  "next_action": "Check M2 ownership, waiters, existing processes and exact saved SHA before reacquiring in the same original chat. Use current production xreview, no comparison mode. Check agy.STOP on both. If clear use bash recipe/diagnose_v5.sh </dev/null (same official xreview after incomplete, captures otherwise truncated errors, logs/xreview_diag.log). Handle findings + verify xreview check & review_notes; serve review page for M6 checks, silent seek/player handoff, Videos to Review copy, Dan notification and review link, queue.py delivered + master commit via safe-push, checkpoint, board, R2 handoff, stop heartbeat. See summary. No full render, no new edit round.",
+  "next_action": "Dan starts Handoffs/handoff-20261213-ra37-aag-l02-ad-r2.md on M6. Edit on M2 only. Compare lower counters with the complete wide. No full render.",
   "scope": "M2 only. C1996 16:9 original filmed words. Recalibrate approved house key. No new copy, covers, variants, upload or publication. Follow current project subscription and review rules. No production until slot, no full ad until Dan approves.",
-  "approvals_pending": "Opening and choices prepared, not delivered or approved. Keep first-review approvals before full render.",
+  "approvals_pending": "Replacement counter and revised opening/pacing only.",
   "repair": {
     "commit": "805b3b4ab277abe3468614dc5d0250cf2ad089bb",
     "main_merge": "7509bd41",
@@ -63,8 +63,8 @@
     "m6": 1797022870.5770948,
     "m2": 1797022870.618865
   },
-  "review_delivery_pending": true,
-  "queue_status_commit": "c9ea6f64",
+  "review_delivery_pending": false,
+  "queue_status_commit": "2f1b4f69",
   "previous_requesting_chat": "01a265bd-6002-73b2-92e3-70aaa9fb4cc6",
   "previous_review_check": {
     "id": "4b159af6-41b3-420d-b113-9141eb31ab45",
@@ -73,9 +73,7 @@
   },
   "review_check": {
     "id": "edbdacc1-0227-4bed-842c-bdfe2919d390",
-    "interval_minutes": 5,
-    "requesting_chat": "01a26ac1-8acd-7381-b23b-47ef64853324",
-    "verified": true
+    "status": "deleted after delivery"
   },
   "prep": {
     "script": "Checked Google Doc Script 2. Food mountain of brown rice camera left, pancake stack center, soup can pyramid right. Pair of pancake mix boxes turn on Flip two boxes cue, highlight sodium aluminum phosphate on one. Slide all piles off at Now making those three kitchen swaps. Preserve filmed wording.",
@@ -84,9 +82,9 @@
     "storage": "Check current available Extreme or internal via renderq.py workdir. Use short independently keyed pieces and clear verified scratch between pieces.",
     "signoff": "Word list places sign-off at 1319 and crew aside at 1320, both before the report endpoint. Verify this against audio."
   },
-  "verified_main": "87f80d5e",
-  "verified_drive_revision": 5,
-  "check_status": "Astra and Neon outstanding at amendment. 83c4a1b8157ca5a6238db795764b12adff016ff3711929e7583e4fca0fa6e656 exact opening passed all 39, judged 51 images 24 joins. M6 verified all 38 private page/media hashes via ssh from M2 in /tmp/ra37-queue.OKxI2v/QA83. Not served. Still needs live silent M6 browser + range QC after clearance. Board-check fails pre-existing size & unrelated undated item.",
+  "verified_main": "2f1b4f6977e63b804f1c3bff7c315666b92dfd07",
+  "verified_drive_revision": 7,
+  "check_status": "8dc4c0bbcbc4d83c55f950299ffa89bb562fbcb618aa9132b9aef771074cd74f. All 39 applicable checks, 47/47 judged. Astra and Neon SHIP, reviewed and xreview check passed, two one-frame caption tails noted for next export. Exact private M6 mirror with managed player script placement verified, 42 files and 21 silent browser playback and byte-range checks, seeking, reply control and paused/sound-ready after reload. M2 with-dan release verified, M6 notification sent once. Board still above 1200 due other entries.",
   "work": "/Users/danielrose/Projects/_edit_work/RA-37/r1",
   "VSL_R4": {
     "title": "AD | All American Greens: 3 Toxin-Containing Foods You Should Avoid",
@@ -98,5 +96,21 @@
     "pending": "Use local D_wv08A (matches VSL colour A, Y .4932 vs .4857), not RA23 A, as R1 baseline. Local E_presence differs from VSL E. Build VSL E roll match and verify against C_round winner and gates, preserve existing comparison choices. Replace blue style on applicable graphics with forest and T1 Poppins Bold RGB 229/200/134, 54% frost. Check titles, CTA at 174.14, captions, spacing, >=2s presenter or direct inserts, speech tails and compare renders against VSL before delivery.",
     "media": "10 needs previously searched. No approved matching VSL insert yet. Recheck library and exact approved versions for green superfoods 144.11+ and smoothie 166.47+ before reuse. No unapproved R5 media, M1/M2 instant dissolves, tub on fruit, duplicate shots or daughter photo. Ad has no tub reveal, founder, guarantee or separate VSL end card. Preserve filmed Watch Now. Record actual shared sources and any remaining mismatches at review."
   },
-  "full_ad_rendered": false
+  "full_ad_rendered": false,
+  "VSL_R4_review": "AD | All American Greens: 3 Toxin-Containing Foods You Should Avoid. Inspected 8dc4c0bbcbc4. D matches VSL A .4932 vs .4857, E included, provisional C voice passed on C1996. Reused white kitchen, green/gold T1, 54% CTA frost later. Props scale 1.187,1.187,1.187,1.16 within .001 at punches. Tight counter crops naturally. Matte comparison with original bran cross section 29s, eye level white rice 37s, independent cartons 44.5-54.2. No approved VSL inserts matching smoothie or greens cue, remains presenter. No mixing, tub on fruit, or unapproved VSL footage. House music Pixabay 10091. No new downloads or paid generation.",
+  "review_copy": "Videos to Review/AAG L02 AD R1 - All American Greens 3 Toxin-Containing Foods You Should Avoid - first minute.mp4",
+  "round1_reply": {
+    "colour": "C · Warmer",
+    "voice": "C · Fuller voice",
+    "white_kitchen_and_key": "approved",
+    "all_12_previews": "approved as presented",
+    "opening_and_pacing": "changes requested",
+    "priority": "Full source width and low realistic counter, visible surface and much less body occlusion.",
+    "decision_file": "/Users/danielrose/Projects/_edit_work/RA-37/round2-plan/decisions.json",
+    "decision_sha256": "639a08bec823b603964078afab8de3267462ad9d9254bc63f65b7b1a38c6f4df",
+    "verified": 68,
+    "reference": "All American Greens: Can This Green Powder Fight Hunger? X2 speckled stoneware, 12-way comparison. Reference only.",
+    "hair_opinion": "Keep take. Small raised lock near 21.72s in source.",
+    "shared": "R4 and R5 where applicable. Local C and C prevail. Recheck counter continuity, food details and titles at the next authorized review."
+  }
 }
