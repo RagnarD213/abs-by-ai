@@ -10,12 +10,6 @@
     "assistant::Take out trash",
     "assistant::Take bulk trash and recycling and put them back",
     "assistant::Take in mail and amazon packages",
-    "assistant::Clean robot & replace mop water",
-    "assistant::Take trash out",
-    "assistant::Take trash bin to curb",
-    "assistant::Clean kitchen",
-    "assistant::Meal prep 12/6th",
-    "assistant::Clean up junk room",
     "assistant::Laundry 12/6th",
     "assistant::Empty dishwasher"
   ],
@@ -256,12 +250,6 @@
     "assistant::Take out trash": "2026-11-26",
     "assistant::Take bulk trash and recycling and put them back": "2026-11-26",
     "assistant::Take in mail and amazon packages": "2026-11-26",
-    "assistant::Clean robot & replace mop water": "2026-12-06",
-    "assistant::Take trash out": "2026-12-06",
-    "assistant::Take trash bin to curb": "2026-12-06",
-    "assistant::Clean kitchen": "2026-12-06",
-    "assistant::Meal prep 12/6th": "2026-12-06",
-    "assistant::Clean up junk room": "2026-12-06",
     "assistant::Laundry 12/6th": "2026-12-07",
     "assistant::Empty dishwasher": "2026-12-07"
   }
