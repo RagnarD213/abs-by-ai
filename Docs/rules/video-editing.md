@@ -70,21 +70,9 @@ Before spending on cutdowns or pipeline tests read “Categorize every video bef
 - Later-round video review timestamps (Dan, 2026-10-10)
 - Categorize every video before editing it (Dan, 2026-10-04)
 
-## Video reviews: cross-family reviewers (Dan, 2026-12-11)
+## Video reviews: cross-family reviewers (Dan, 2026-12-13)
 
-Standing rule for Claude, Codex and Antigravity. Every video's independent review runs on model families other than the one that edited it, because a model reviewing its own family's work shares its blind spots. Families: **Claude** (Opus, Fable), **GPT** (Sol, Astra), **Gemini** (Neon). The editor's own gates and self bake-off still run; the editor's family never writes the independent review.
-
-| Editor | Routine video | Critical video |
-|---|---|---|
-| Opus | Astra + Neon | Fable + Astra + Neon |
-| Neon | Opus + Astra | Fable + Opus + Astra |
-| Astra or Sol | Opus + Neon | Fable + Opus + Neon |
-
-- **Critical:** client videos (Joint Vigor and other SRM jobs), VSLs and upsells, website videos, paid ads, and anything Dan marks critical. Everything else is routine.
-- At least one reviewer must actually watch and listen (Astra or Neon). Opus and Fable judge from frames and audio measurements.
-- If Claude usage is short, drop the Opus review on routine videos first, never the only watching reviewer.
-- Reviewers work blind: no editor notes, no other reviewer's report. The editor fixes or answers every finding before Dan sees the cut.
-- Neon runs through official `agy -p` (rule above); Astra through Codex on the ChatGPT subscription; Opus and Fable through the `ra-reviewer` agent. This replaces the three-review Fable trial. Build: `Handoffs/handoff-20261211-cross-family-review-build.md`; two-video test: `Handoffs/handoff-20261211-cross-family-review-test.md`. Memory: `cross-family-video-reviews`.
+Use Docs/rules/claude-review-budget.md and the production xreview route for all video checks, including client work, comparisons, revisions and retries. This supersedes all older model lists and automatic Claude agent instructions.
 
 ## Sales-video editing priorities
 

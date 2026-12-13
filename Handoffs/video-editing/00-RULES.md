@@ -1,5 +1,7 @@
 For sales-video work, follow the [direct-response editing rule](../../.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
 
+Use Docs/rules/claude-review-budget.md and the production xreview route for all video checks, including client work, comparisons, revisions and retries. This supersedes all older model lists and automatic Claude agent instructions.
+
 Read `_shared/VIDEO-RULES.md` first.
 
 # Video editing handoffs — rules every job shares

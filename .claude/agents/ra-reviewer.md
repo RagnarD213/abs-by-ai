@@ -1,6 +1,6 @@
 ---
 name: ra-reviewer
-description: Blind Claude frame and offline audio measurement reviewer for xreview. Use the requested Opus or Fable model at high effort.
+description: Blind Claude frame and offline audio measurement reviewer for xreview. Only the policy-controlled xreview launcher may start this reviewer.
 model: inherit
 effort: high
 ---

@@ -255,6 +255,8 @@ def build_command(executor, cfg, workdir, role="edit"):
     """The exact argv that ran (Codex) or is expected to run (Claude) with no human prompt. Prompt goes on stdin."""
     if role.startswith("review") and role != "review-canary":
         return [sys.executable, os.path.join(CODE_ROOT, ".claude/skills/_shared/xreview/queue_review.py")]
+    if executor=="claude" and role.endswith("canary"):
+        raise ValueError("No automatic Claude test sessions")
     ex = cfg["executors"][executor]
     binary = resolve_binary(executor, cfg)
     if not binary:

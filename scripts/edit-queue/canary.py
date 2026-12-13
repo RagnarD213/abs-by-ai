@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real one-turn readiness proof, consumed only by the installed launchd tick."""
+"""Offline launcher checks and real storage proof, consumed only by the installed launchd tick."""
 import fcntl
 import hashlib
 import json
@@ -58,7 +58,7 @@ def pending():
                            host=doc['host'], release=eq.RELEASE, code=None, pid=None, passed=False)
                 started = time.monotonic()
                 try:
-                    run_one(root, cfg, row)
+                    offline(root, cfg, row)
                 except Exception as exc:
                     row['error'] = str(exc)
                 row['seconds'] = round(time.monotonic()-started, 2)
@@ -67,7 +67,7 @@ def pending():
         doc.update(finished=time.time(), passed=doc['storage']['passed'] and all(row['passed'] for row in doc['rows']))
         save(result, doc)
         save(HOME / 'canary-latest.json', doc)
-        print('Real session canary:', result, 'PASS' if doc['passed'] else 'FAIL', flush=True)
+        print('Offline launcher canary:', result, 'PASS' if doc['passed'] else 'FAIL', flush=True)
         return True
 
 
@@ -114,54 +114,35 @@ def storage_test(host):
         storage.consume(job)
 
 
-def run_one(root, cfg, row):
+def offline(root,cfg,row):
+    """Test each actual command builder without invoking an editor or reviewer."""
     executor,role=row['executor'],row['role']
     valid,reason=eq.model_ok(executor,cfg)
     if not valid:
-        raise RuntimeError(reason)
-    token = 'CANARY_' + uuid.uuid4().hex
-    prompt = ('This is a one-turn launcher readiness test for the '+role+
-              ' role. Use no tools. Reply with exactly: '+token)
-    command = eq.build_command(executor, cfg, str(root), 'review-canary' if role=='reviewer' else 'edit-canary')
-    if role == 'reviewer' and executor == 'codex':
-        row['model'] = command[command.index('-m')+1]
-    row['binary'] = command[0]
-    reply = root / (executor+'-'+role+'-reply.txt')
-    log = root / (executor+'-'+role+'.log')
-    if executor == 'claude':
-        command[command.index('--output-format')+1] = 'json'
-        command += ['--max-turns', '1', '--tools', '']
-    else:
-        command[-1:-1] = ['--output-last-message', str(reply)]
-    # Use only the logged-in subscription paths. Do not permit inherited API credentials or provider overrides.
-    env = {k:v for k,v in os.environ.items() if k not in (
-        'OPENAI_API_KEY','ANTHROPIC_API_KEY','ANTHROPIC_AUTH_TOKEN','OPENAI_BASE_URL','ANTHROPIC_BASE_URL',
-        'CLAUDE_CODE_USE_BEDROCK','CLAUDE_CODE_USE_VERTEX','CLAUDE_CODE_USE_FOUNDRY')}
-    with log.open('w') as output:
-        with subprocess.Popen(command, stdin=subprocess.PIPE, stdout=output, stderr=subprocess.PIPE,
-                              cwd=eq.ROOT, env=env, text=True, start_new_session=True) as proc:
-            row['pid']=proc.pid
-            try:
-                _,err=proc.communicate(prompt,timeout=180)
-            except subprocess.TimeoutExpired:
-                import signal
-                os.killpg(proc.pid,signal.SIGKILL)
-                _,err=proc.communicate()
-                row['error']='session timed out'
-            row['code']=proc.returncode
-    try:
-        if executor == 'claude':
-            response=json.loads(log.read_text())
-            answer=response.get('result','')
-            # Session logs include the provider's resolved model for aliases such as opus.
-            row['actual_models']=list(response.get('modelUsage',{}))
-            reply.write_text(answer)
-        else:
-            answer=reply.read_text() if reply.exists() else ''
-        row.update(passed=row['code']==0 and answer.strip()==token, reply=str(reply))
-    finally:
-        with log.open('a') as output:
-            output.write('\n'+err)
+        raise ValueError(reason)
+    cmd=eq.build_command(executor,cfg,str(root),'review' if role=='reviewer' else 'edit')
+    if not os.access(cmd[0],os.X_OK):
+        raise ValueError('Launcher missing')
+    if role=='reviewer':
+        xr=Path(cmd[1]).parent
+        if Path(cmd[1]).name!='queue_review.py':
+            raise ValueError('Wrong review entry')
+        sys.path.insert(0,str(xr))
+        import conservation as c
+        editor='opus' if executor=='claude' else 'astra'
+        for t in (c.EARLY,c.RESET):
+            for kind in ('ad','VSL'):
+                names,provider=c.select(editor,'critical','sample',kind,t)
+                if 'fable' in names or not set(names)&c.AV or ('opus' in names and kind=='VSL' and provider!='antigravity'):
+                    raise ValueError('Unsafe reviewer selection')
+        for name in ('queue_review.py','xreview.py','conservation.py'):
+            compile((xr/name).read_text(),name,'exec')
+        row['model']='xreview'
+    elif executor=='claude' and 'Agent' not in ','.join(cmd):
+        raise ValueError('Automatic agents enabled')
+    elif executor=='codex' and cfg['executors']['codex']['model'] not in cmd:
+        raise ValueError('Missing Codex model')
+    row.update(binary=cmd[0],method='offline command and policy validation',passed=True)
 
 
 if __name__ == '__main__':

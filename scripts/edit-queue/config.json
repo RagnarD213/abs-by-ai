@@ -1,15 +1,13 @@
 {
   "_readme": "Every number and the routing table for the overnight edit queue. Dan's decisions live here so one row can be flipped without touching code. Procedure: scripts/edit-queue/README.md.",
   "routing": {
-    "_opus_default": "Dan, 2026-10-02: Opus 5.5 is the default for routine first cuts, so RO and DS moved to claude for NEW jobs (in-flight jobs stay with their owner). RA stays codex (Astra/Sol) until Opus has a track record on ads and flagship cuts. Sol is the fallback.",
-    "_decided": "Dan, 2026-09-17. A fixed rule, not an A/B test. No automatic re-routing: a change is Dan's call.",
-    "_unfrozen": "Dan, 2026-09-24: the allowance freeze ran out and he restored the 09-17 split in his own words, 'hand vertical squares and short-form cuts out of long-form to Claude'. AV/AS/SL back to claude; RA/RO/DS stay codex because Codex cuts raw footage first passes better and cheaper (memory codex-ds17-beat-claude-lessons).",
+    "_decided": "New edits use Codex. Preserve existing owners. See Docs/rules/claude-review-budget.md.",
     "RA": "codex",
-    "RO": "claude",
-    "DS": "claude",
-    "AV": "claude",
-    "AS": "claude",
-    "SL": "claude"
+    "RO": "codex",
+    "DS": "codex",
+    "AV": "codex",
+    "AS": "codex",
+    "SL": "codex"
   },
   "not_queued": [
     "RX"
@@ -128,7 +126,7 @@
         "~/.config/rclone",
         "~/.cache"
       ],
-      "model": "gpt-6.2-sol",
+      "model": "gpt-6.3-astra",
       "effort": "high",
       "_models": "Dan, 2026-09-17: edits run Sol / high (Codex) and Opus / high (Claude). Commit 3403c6b overwrote this to Sol/medium + Fable/high by accident; restored 2026-09-18 by the Phase 0 proof session.",
       "auth_check": [
@@ -149,7 +147,9 @@
       "disallowed_tools": [
         "Bash(node scripts/youtube/*)",
         "Bash(python3 scripts/blotato/*)",
-        "Bash(node scripts/ads/*)"
+        "Bash(node scripts/ads/*)",
+        "Agent",
+        "Task"
       ],
       "auth_check": [
         "auth",

@@ -1,0 +1,152 @@
+"""Review policy, shared by interactive work, the queue and client gates."""
+import contextvars
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import subprocess
+import time
+import uuid
+
+UTC = dt.timezone.utc
+INSTALLED = dt.datetime(2026,12,13,20,15,tzinfo=UTC)
+EARLY = dt.datetime(2026,12,14,19,56,52,280000,tzinfo=UTC)
+RESET = dt.datetime(2026,12,17,16,tzinfo=UTC)
+POLICY = 'review-budget-20261213'
+GOOGLE = 'claude-opus-5-5-high'
+HOME = Path.home()/'.absbyai-editroute'/'claude-budget'
+HOST = socket.gethostname().lower().split('.')[0]
+CONTEXT = contextvars.ContextVar('review',default=None)
+AV = {'astra','neon'}
+def now():
+    return dt.datetime.now(UTC)
+
+def eligible(job, kind):
+    # Use production metadata, never the prompt, filename of a reference or blind plan.
+    s = re.sub('[^A-Z0-9]+',' ',(job+' '+kind).upper())
+    return bool(re.search(r'\b(VSLS?|VIDEO SALES LETTERS?|WV (?:01B?|02|03|08)|UPSELLS? (?:[0-9]+ )?(?:(?:A B|SPLIT) )?TESTS?|TEST(?:ING)? (?:AN? )?UPSELLS?)\b',s))
+
+def paused():
+    path = HOME/'decision.json'
+    try:
+        if HOST == 'm2':
+            # Authority lives on M6. Never use a stale cached enable when disconnected.
+            d=json.loads(subprocess.check_output(['ssh','-oBatchMode=yes','-oConnectTimeout=4','m6',
+                'cat ~/.absbyai-editroute/claude-budget/decision.json'],timeout=7,stdin=subprocess.DEVNULL))
+        else:
+            d=json.loads(path.read_text())
+        return d['paused'] is not False
+    except (ValueError,OSError,KeyError,subprocess.SubprocessError):
+        return True
+
+def select(editor,tier,job,kind,at,hold=False):
+    if at.tzinfo is None or tier not in ('routine','critical'):
+        raise ValueError('Invalid review time or tier')
+    google=eligible(job,kind)
+    active=not hold and at >= (EARLY if google else RESET)
+    if editor in ('opus','fable'):
+        names=['astra','neon']+(['opus'] if google and active else [])
+    elif editor in ('sol','astra','neon'):
+        other,same=('astra','neon') if editor=='neon' else ('neon','astra')
+        names=[other]+(['opus'] if active else [same] if tier=='critical' else [])
+    else:
+        raise ValueError('Unknown editor')
+    return names, ('antigravity' if google else 'claude-max') if 'opus' in names else None
+
+def grant(title,number,digest,consume=False):
+    # Only a fresh, complete first-party user turn qualifies. Never read a generated
+    # brief, forwarded text, flag, transcript of an agent, or assistant response.
+    thread=os.getenv('CODEX_THREAD_ID','')
+    if not re.fullmatch('[a-f0-9-]{36}',thread) or not title or not digest:
+        raise ValueError('One current request from Dan required')
+    files=list((Path.home()/'.codex/sessions').glob('*/*/*/rollout-*-'+thread+'.jsonl'))
+    if len(files)!=1:
+        raise ValueError('No verified user prompt')
+    latest=None
+    with files[0].open() as f:
+        for line in f:
+            if '"user_message"' not in line:
+                continue
+            row=json.loads(line)
+            if row['type']=='event_msg' and row['payload']['type']=='user_message':
+                latest=row
+    if not latest:
+        raise ValueError('No verified user prompt')
+    return check_grant(latest,title,number,digest,consume)
+
+def check_grant(row,title,number,digest,consume):
+    age=time.time()-dt.datetime.fromisoformat(row['timestamp'].replace('Z','+00:00')).timestamp()
+    pattern=r'(?:please )?(?:run |do |give me )?(?:a |one )?fable review (?:of |for )?'+re.escape(title)+r'[, ]+r(?:ound ?)?'+str(number)+r'[.!]?'
+    if not 0<=age<1800 or not re.fullmatch(pattern,row['payload']['message'].strip(),re.I):
+        raise ValueError('Missing or stale direct Fable request for this video and round')
+    ident=hashlib.sha256(json.dumps(row,sort_keys=True).encode()).hexdigest()
+    p=HOME/'spent'/ident
+    if p.exists():
+        raise ValueError('Fable request already used')
+    if consume:
+        p.parent.mkdir(parents=True,exist_ok=True)
+        with p.open('x') as f:
+            f.write(digest)
+    return ident
+
+def route(editor,tier,only,job,kind,at,title='',number=None,digest=None):
+    hold=paused() if at>=EARLY else False
+    names,provider=select(editor,tier,job,kind,at,hold)
+    auth=None
+    if only:
+        requested=only.split(',')
+        if len(set(requested))!=len(requested) or set(requested)-AV-{'opus','fable'}:
+            raise ValueError('Invalid comparison')
+        if 'opus' in requested and not provider:
+            raise ValueError('Opus is unavailable for this job')
+        if 'fable' in requested:
+            if at<RESET:
+                raise ValueError('Claude review pause')
+            auth=grant(title,number,digest)
+        names=requested
+    return names,dict(policy=POLICY,job=job,kind=kind,at=at.isoformat(),paused=hold,provider=provider,
+                      approved=names,authorization=auth,editor=editor,tier=tier,title=title,number=number,digest=digest)
+
+def guard(name,consume=False):
+    c=CONTEXT.get()
+    if not c or name not in c['approved']:
+        raise ValueError('Direct Claude reviews disabled. Use xreview.')
+    if name=='fable':
+        if now()<RESET or not c.get('authorization') or grant(c['title'],c['number'],c['digest'],consume)!=c['authorization']:
+            raise ValueError('Unauthorized Fable review')
+        return 'claude-max'
+    names,p=select(c['editor'],c['tier'],c['job'],c['kind'],now(),paused())
+    if name!='opus' or name not in names or p!=c['provider']:
+        raise ValueError('Opus route changed. Reconcile the outstanding checks.')
+    return p
+
+def quota(models,data):
+    if not any(s.split('\t')[0]==GOOGLE and 'Claude Opus 5.5 (High)' in s for s in models.splitlines()):
+        raise ValueError('Antigravity Opus 5.5 High missing')
+    if data.get('status')!='SUCCESS' or data['command']['name']!='usage':
+        raise ValueError('No live subscription quota')
+    group=next(g for g in data['command']['data']['groups'] if g['name']=='Claude and GPT models')
+    week=next(b for b in group['buckets'] if b['id']=='3p-weekly' and b['window']=='weekly')
+    if week.get('disabled') or not 0<week['remaining_fraction']<=1 or any(
+            b.get('remaining_fraction',0)<=0 and not b.get('disabled') for b in group['buckets']):
+        raise ValueError('Google Opus pending. Claude/GPT quota exhausted. Weekly reset '+week['reset_time'])
+    if dt.datetime.fromisoformat(week['reset_time'].replace('Z','+00:00'))<=now():
+        raise ValueError('Stale Antigravity quota')
+    return dict(weekly=week,checked_at=now().isoformat(),model=GOOGLE)
+
+def returned(event):
+    model=event.get('model') or event.get('model_id') or (event.get('metadata') or {}).get('model')
+    provider=event.get('provider','antigravity') # direct, pinned agy subprocess
+    if event.get('status')!='SUCCESS' or model!=GOOGLE or provider not in ('google-antigravity','antigravity') or not event.get('conversation_id'):
+        raise ValueError('Google Opus pending. Unverified model, provider or conversation')
+    return dict(returned_model=model,provider='antigravity',conversation_id=event['conversation_id'])
+
+def log(c,rec,stage):
+    HOME.mkdir(parents=True,exist_ok=True)
+    data={k:rec.get(k) for k in ('launch','model','sha256','provider','usage','verdict','retry','error')}
+    data.update(stage=stage,host=HOST,time=now().isoformat(),job=c['job'],file=c['file'],reason='comparison' if c['comparison'] else 'independent review',round=c['number'])
+    with (HOME/'launches.jsonl').open('a') as f:
+        f.write(json.dumps(data)+'\n')

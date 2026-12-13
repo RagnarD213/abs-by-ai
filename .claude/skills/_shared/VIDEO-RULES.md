@@ -17,9 +17,9 @@ For new CONTENT and AD edit jobs on either Mac, every editor (Claude, Codex, Gem
 
 ## Cross-family video review (December 11, 2026)
 
-**Temporary Codex content review override (Dan, December 12, 2026):** Until the Claude weekly reset Thursday, December 17 at 10 a.m. Central (16:00 UTC), use fresh blind Astra High and Neon High reviews for Codex-owned organic long-form and short-form cuts, including shorts from long-form. Both watch and listen; no Opus/Fable review for those cuts in this window. This temporarily supersedes the different-family pairing for the GPT reviewer only. Do not use comparison mode to clear production. Keep the existing review steps, gates, and Opus routing for sales VSLs, ads, upsells and client work; Claude/Gemini editorial routing is unchanged. Do not restart a job or rerun an already completed review just to switch models. Follow xreview's automatic expiry.
+Use Docs/rules/claude-review-budget.md and the production xreview route for all video checks, including client work, comparisons, revisions and retries. This supersedes all older model lists and automatic Claude agent instructions.
 
-After the editor's self bake-off, existing gates and asset checks, use [xreview](xreview/README.md) for the independent review of each exact delivered file. Follow the explicit reviewer table in AGENTS.md. A new blind session for each reviewer gets the approved plan, rules, applicable skill checks and the same verified delivery. Never send editor notes, previous findings or other reviewers' reports. At least one successful audiovisual reviewer is mandatory. The editor fixes or answers every merged finding before Dan sees the cut. Run the documented check command. Preserve separate client verification requirements. This supersedes single-reviewer instructions and the Fable trial.
+After the editor's self bake-off, existing gates and asset checks, use [xreview](xreview/README.md) for the independent review of each exact delivered file. Follow the current review policy above. A new blind session for each reviewer gets the approved plan, rules, applicable skill checks and the same verified delivery. Never send editor notes, previous findings or other reviewers' reports. At least one successful audiovisual reviewer is mandatory. The editor fixes or answers every merged finding before Dan sees the cut. Run the documented check command. Preserve separate client verification requirements. This supersedes single-reviewer instructions and the Fable trial.
 
 ## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
 
@@ -302,10 +302,7 @@ Do not interrupt another active editor or launch a new job merely to install thi
 *"I've changed my mind about that rule of doing green screen on Codex because this edit was so good. I haven't tested
 Codex yet, but let's not have any rule for which one. Codex is untested, but I think Claude is our likely champion for
 long-form green screen, probably Codex for the short form."* A video stays with the AI it started on (2026-10-20 rule).
-For new green-screen long-form, recommend Claude Opus 5.5 High. Use GPT-6.2 Astra High for the first cut of the next
-new, unowned reaction Short (Dan, 2026-11-17). Follow R5 and the normal review and verification process. Record the
-finished result and revision effort for Dan before shifting more editing off Claude. After the one-job trial, the normal
-lean is Codex Sol High for new reaction Shorts pending Dan's decision.
+For new main edits, use the production defaults in Docs/rules/claude-review-budget.md.
 
 ## Long-form green-screen backgrounds: the locked template (Dan, 2026-10-27, RO-24 R3)
 

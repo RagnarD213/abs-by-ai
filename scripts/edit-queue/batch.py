@@ -695,7 +695,7 @@ def preflight(save=True):
         if fp['dirty']:problems.append(fp['host']+' '+source_problem(fp))
         probe=fp.get('drive_probe') or {}
         if not probe.get('ok'):problems.append(fp['host']+' '+(probe.get('problem') or 'background file-access check missing'))
-        if not fp['launcher_ok'] or not fp['canary'].get('passed') or len(fp['canary'].get('rows',[]))!=4:problems.append(fp['host']+' real-session canary incomplete')
+        if not fp['launcher_ok'] or not fp['canary'].get('passed') or len(fp['canary'].get('rows',[]))!=4:problems.append(fp['host']+' launcher check incomplete')
     if local['hashes']!=remote_fp['hashes'] or (
             (local.get('installed') or remote_fp.get('installed')) and local['commit']!=remote_fp['commit']):
         problems.append('scheduler release differs between Macs')

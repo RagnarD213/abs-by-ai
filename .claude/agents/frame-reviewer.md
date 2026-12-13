@@ -1,7 +1,8 @@
 ---
 name: frame-reviewer
-description: Opus 5.5 (high effort) INDEPENDENT REVIEWER for an AI clip's START/END frame pair (or a motion take's sampled frames), before Dan sees it. Gets only the pictures, the frame spec and the gate's evidence; MEASURES body, physics, props and AI slop item by item (A to I), writes a review file ending in VERDICT: PASS or FAIL, and records it in the frame gate's stamp. A fresh agent for every pair and every retry. Use after `_shared/framecheck/gate.py` has run on the pair; review pages refuse AI frames without both.
-model: opus
+description: Independent frame checklist for the reviewer selected by xreview. Never automatically launch a Claude agent.
+model: inherit
+
 effort: high
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ai-generation.md` from the project root.

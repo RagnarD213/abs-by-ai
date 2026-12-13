@@ -18,6 +18,7 @@ import sys
 import tempfile
 import time
 import uuid
+import conservation as policy_rules
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get('EDIT_QUEUE_PROJECT_ROOT', HERE.parents[3]))
@@ -32,6 +33,10 @@ ALERT = re.compile(r'\bwarn(?:ing)?\b|⚠|suspend(?:ed)?|suspension|unusual acti
 
 
 def route(editor, tier, only=None, short=False):
+    return policy_rules.route(editor,tier,only,'','',policy_rules.now())[0]
+
+
+def legacy_route(editor, tier, only=None, short=False):
     if only:
         names = only.split(',')
         if len(set(names)) != len(names) or set(names) - MODELS.keys():
@@ -71,24 +76,25 @@ def organic_exception(editor, job, kind, at):
                           r'SHORT FORM CONTENT|LONG FORM CONTENT)\b', label))
 
 
-def review_route(editor, tier, only, short, job, kind, at):
-    if organic_exception(editor, job, kind, at):
-        if only:
-            names = route(editor, tier, only, short)
-            if set(names) - WATCH:
-                raise ValueError('Claude reviews are paused for Codex organic edits until Dec 17 at 10 a.m. Central')
-            return names, None  # Comparison results still cannot clear production.
-        return ['astra', 'neon'], dict(policy=ORGANIC_ROUTE, job=job, kind=kind,
-                                       at=at.isoformat())
-    return route(editor, tier, only, short), None
+def review_route(editor,tier,only,short,job,kind,at,**kw):
+    return policy_rules.route(editor,tier,only,job,kind,at,**kw)
 
 
 def receipt_route(m, editor, job_name):
     stamp = m.get('review_route')
     if not stamp:
-        return route(editor, m['tier'], short=m['short'])
+        if dt.datetime.fromisoformat(m['reviewed_at']) >= policy_rules.INSTALLED:
+            raise ValueError('Missing policy evidence')
+        return legacy_route(editor, m['tier'], short=m['short'])
     at = dt.datetime.fromisoformat(stamp['at'])
-    if (stamp.get('policy') != ORGANIC_ROUTE or at.tzinfo is None or not
+    if stamp.get('policy') == policy_rules.POLICY:
+        names,provider=policy_rules.select(editor,m['tier'],stamp['job'],stamp['kind'],at,stamp['paused'])
+        if (names!=stamp['approved'] or stamp['provider']!=provider or stamp['editor']!=editor or
+            stamp['tier']!=m['tier'] or stamp['number']!=m['round'] or stamp['digest']!=m['sha256'] or
+            at>dt.datetime.fromisoformat(m['reviewed_at']) or type(stamp['paused'])!=bool):
+            raise ValueError('Invalid review policy evidence')
+        return names
+    if (at.tzinfo is None or at>=policy_rules.INSTALLED or stamp.get('policy') != ORGANIC_ROUTE or not
             organic_exception(editor, stamp['job'] + ' ' + job_name, stamp['kind'], at)):
         raise ValueError('Review routing exception does not match job, model or authorized interval')
     return ['astra', 'neon']
@@ -265,6 +271,7 @@ def clean_env():
 
 
     # launchd and ssh do not inherit the interactive PATH.
+    env.pop('ABS_REVIEW_PACKET',None)
     env['PATH'] = os.pathsep.join([
         str(Path.home()/'.absbyai-edit-runtime/tools/0.177.1/bin'),
         str(Path.home()/'.local/bin'),
@@ -284,6 +291,12 @@ def command(name, folder, prompt, env):
         return ['codex','exec','-m',model,'-c','service_tier="default"','-c','model_reasoning_effort="high"',
                 '-c','model_provider="openai"','-s','read-only','--skip-git-repo-check','--ephemeral',
                 '--json','--output-schema','schema.json',prompt]
+    if name!='neon':
+        provider=policy_rules.guard(name)
+        if provider=='antigravity':
+            return [str(Path.home()/'.local/bin/agy'),'--model',policy_rules.GOOGLE,'--effort','high',
+                    '--disable-slash-commands','--output-format','json','--json-schema',str(folder/'schema.json'),
+                    '--print-timeout','90m','--add-dir',str(folder),'-p',prompt]
     if name == 'neon':
         return ['agy','--model',model,'--disable-slash-commands','--output-format','json',
                 '--json-schema',str(folder/'schema.json'),'--print-timeout','90m','--add-dir',str(folder),'-p',prompt]
@@ -294,7 +307,7 @@ def command(name, folder, prompt, env):
     agents.mkdir(parents=True)
     shutil.copyfile(HERE.parents[2]/'agents/ra-reviewer.md', agents/'ra-reviewer.md')
     return ['claude','-p','--model',model,'--agent','ra-reviewer','--effort','high','--tools','Read',
-            '--allowedTools','Read','--no-session-persistence','--output-format','json','--',prompt]
+            '--disallowedTools','Agent,Task','--allowedTools','Read','--no-session-persistence','--output-format','json','--',prompt]
 
 
 def response(name, file, record):
@@ -324,12 +337,15 @@ def response(name, file, record):
     else:
         event = json.load(file)
         record['usage'] = {k:v for k,v in (event.get('usage') or {}).items() if 'tokens' in k and type(v) == int}
-        if name == 'neon':
+        if record.get('provider')=='antigravity':
+            record.update(policy_rules.returned(event))
+            text=event['response']
+        elif name == 'neon':
             if event.get('status') != 'SUCCESS':
                 raise ValueError(str(event.get('error', event.get('status')))[:400])
             text = event['response']
         else:
-            if event.get('is_error') or MODELS[name] not in event.get('modelUsage', {}):
+            if event.get('is_error') or set(event.get('modelUsage', {}))!={MODELS[name]}:
                 raise ValueError('Claude review failed or wrong model: ' + str(event.get('result'))[:300])
             text = event['result']
     if isinstance(text, dict):
@@ -407,7 +423,12 @@ def workspace(job):
 def review(name, packet, clip, duration, digest, timeout, signal=None):
     start = time.monotonic()
     rec = dict(model=MODELS[name], clip=clip, sha256=digest, usage=None)
+    c=policy_rules.CONTEXT.get()
+    logged=False
     try:
+        if name not in WATCH:
+            rec['provider']=policy_rules.guard(name)
+        google=rec.get('provider')=='antigravity'
         with tempfile.TemporaryDirectory(prefix='blind-', dir=workspace(packet.parent)) as tmp:
             folder = Path(tmp).resolve()
             shutil.copytree(packet, folder, dirs_exist_ok=True, copy_function=clone)
@@ -424,11 +445,32 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                            '0.5s per tile from 0s, black padding at end), plus audio.txt. '
                            'Last sheet: ' + sorted(folder.glob('sheet-*.jpg'))[-1].name)
             env = clean_env()
-            with (neon_slot() if name == 'neon' else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
+            with (neon_slot() if name == 'neon' or google else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
                 args = command(name, folder, prompt, env)
+                if google:
+                    import io
+                    def probe(cmd):
+                        with io.StringIO() as stream:
+                            res=neon_process([args[0]]+cmd,folder,env,stream,35)
+                            if res.returncode:
+                                raise ValueError('Antigravity subscription check failed')
+                            return stream.getvalue()
+                    rec['quota']=policy_rules.quota(probe(['models']),json.loads(probe(['usage','--json'])))
+                    if LOCK.with_suffix('.STOP').exists():
+                        raise ValueError('Google stopped')
                 if signal:
                     signal('start',model=name)
-                if name == 'neon':
+                if name not in WATCH:
+                    policy_rules.guard(name,consume=True)
+                    if not google:
+                        env['ABS_REVIEW_PACKET']=str(folder)
+                        (folder/'.launch.json').write_text(json.dumps(dict(pid=os.getpid(),model=name,
+                            expires=time.time()+60,sha256=digest,prompt=hashlib.sha256(prompt.encode()).hexdigest())))
+                if c:
+                    rec.update(launch=uuid.uuid4().hex,retry=c['retry'],started_at=policy_rules.now().isoformat())
+                    policy_rules.log(c,rec,'start')
+                    logged=True
+                if name == 'neon' or google:
                     proc = neon_process(args, folder, env, out, timeout)
                 else:
                     proc = sp.run(args, cwd=folder, env=env, stdin=sp.DEVNULL, stdout=out, stderr=sp.PIPE,
@@ -444,6 +486,8 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
     except Exception as exc:
         rec.update(error=str(exc)[:800], verdict='INCOMPLETE')
     finally:
+        if logged:
+            policy_rules.log(c,rec,'end')
         if signal:
             signal('end',model=name)
     rec['seconds'] = round(time.monotonic()-start, 2)
@@ -479,7 +523,7 @@ def plan_path(job, n, explicit):
 def job_kind(job, kind):
     if (job/'job.json').is_file():
         meta = read(job/'job.json')
-        kind += ' ' + str(meta.get('kind', '')) + (' client' if meta.get('critical') is True else '')
+        kind += ' ' + ' '.join(str(meta.get(k,'')) for k in ('id','kind','project_type','test_type','title')) + (' upsell test' if meta.get('upsell_test') is True else '') + (' client' if meta.get('critical') is True else '')
     return kind
 
 
@@ -500,12 +544,81 @@ def loan(job, number, digest, timeout):
         event('incomplete')  # idempotent after a successful result
 
 
+def fingerprint(obj):
+    return hashlib.sha256(json.dumps(obj,sort_keys=True).encode()).hexdigest()
+
+
+def prior_watch(out,name,proof,duration):
+    for path in (out/'history').glob('*/merged.json'):
+        try:
+            m=read(path)
+            file=path.parent/(name+'.json')
+            if (m['inputs']!=proof['inputs'] or m['sha256']!=proof['file'] or m['round']!=proof['round']
+                    or m['editor']!=proof['editor'] or m['tier']!=proof['tier'] or m['test_only']
+                    or name in m['failures'] or sha(file)!=m['hashes'][name]):
+                continue
+            r=read(file)
+            if r.get('error') or r['model']!=proof['model'] or r['sha256']!=proof['file']:
+                continue
+            if m.get('review_route',{}).get('policy')==policy_rules.POLICY:
+                continue  # newer receipts require the full evidence key
+            verify({k:r[k] for k in read(HERE/'schema.json')['required']},name,duration)
+            return r
+        except (ValueError,KeyError,OSError):
+            continue
+
+
+def matches_frozen(m,files,digest,number,editor):
+    return (not m['test_only'] and m['sha256']==digest and m['round']==number and m['editor']==editor
+            and m['inputs']=={k:files[k] for k in ('plan.md','checks.md','VIDEO-RULES.md')})
+
+
 def run(a):
     video = Path(a.video).resolve(strict=True)
     job = resolve_job(a.job, video)
     out = job/f'round{a.round}'/'xreview'
     out.mkdir(parents=True, exist_ok=True)
     with exclusive(out/'.lock'):
+        # Check the exact file and scope before moving any receipt.
+        digest = sha(video)
+        if a.sha256 and digest != a.sha256.lower():
+            raise ValueError('Expected delivery SHA256 does not match')
+        brief = plan_path(job, a.round, a.brief)
+        kind = job_kind(job, a.kind)
+        ident=os.getenv('EDIT_REVIEW_JOB') or os.getenv('EDIT_BATCH_JOB') or os.getenv('GATE_GROUP','').removeprefix('work:') or job.name
+        label=ident+' '+job.name
+        kind+=' '+(a.title or '')
+        tier='critical' if a.tier=='critical' else classify(label,kind)
+        checks = Path(a.checks) if a.checks else SKILLS/skill(ident, kind)/'SKILL.md'
+        names,policy=review_route(a.editor,tier,a.only,False,label,kind,policy_rules.now(),
+                                  title=a.title or job.name,number=a.round,digest=digest)
+        rules=SKILLS/'_shared/VIDEO-RULES.md'
+        if a.frozen:
+            frozen=Path(a.frozen).resolve()
+            recorded=read(frozen.parent/'packet_hashes.json')
+            if ({f.name:sha(f) for f in frozen.iterdir() if f.is_file()}!=recorded or
+                recorded['clip'+video.suffix.lower()]!=digest or recorded['plan.md']!=sha(brief) or
+                recorded['schema.json']!=sha(HERE/'schema.json')):
+                raise ValueError('Frozen review packet changed')
+            refs=[out/'merged.json',*(out/'history').glob('*/merged.json')]
+            if not any(r.exists() and matches_frozen(read(r),recorded,digest,a.round,a.editor) for r in refs):
+                raise ValueError('Frozen packet has no corresponding original review')
+            checks=frozen/'checks.md'
+            rules=frozen/'VIDEO-RULES.md'
+        inputs={k:sha(v) for k,v in [('plan.md',brief),('checks.md',checks),('VIDEO-RULES.md',rules)]}
+        if a.only:
+            out=out/'comparisons'/uuid.uuid4().hex
+            out.mkdir(parents=True)
+        current=out/'merged.json'
+        if current.exists():
+            m=read(current)
+            if (not m['test_only'] and not m['failures'] and m['editor']==a.editor and m['sha256']==digest
+                    and m['round']==a.round and m['inputs']==inputs and m['tier']==tier):
+                # Retain original policy at a boundary, including unresolved findings.
+                expected=receipt_route(m,a.editor,job.name)
+                if expected==m['reviewers'] and all(sha(out/(n+'.json'))==m['hashes'][n] for n in expected):
+                    print('Existing exact review retained',current)
+                    return int(bool(m['findings']) or m['verdict']!='SHIP')
         # Invalidate old clearance even if a new preflight subsequently fails.
         prior = [p for p in out.iterdir() if p.name in {*(n+'.json' for n in MODELS), 'merged.json','merged.md','answers.json'}]
         if prior:
@@ -513,17 +626,6 @@ def run(a):
             history.mkdir(parents=True)
             for p in prior:
                 p.rename(history/p.name)
-        digest = sha(video)
-        if a.sha256 and digest != a.sha256.lower():
-            raise ValueError('Expected delivery SHA256 does not match')
-        brief = plan_path(job, a.round, a.brief)
-        kind = job_kind(job, a.kind)
-        tier = a.tier or classify(job.name, kind)
-        checks = Path(a.checks) if a.checks else SKILLS/skill(job.name, kind)/'SKILL.md'
-        ident=os.getenv('EDIT_REVIEW_JOB') or os.getenv('EDIT_BATCH_JOB') or os.getenv('GATE_GROUP','').removeprefix('work:') or job.name
-        names, policy = review_route(a.editor, tier, a.only, a.skip_opus_if_short,
-                                     ident + ' ' + job.name, kind + ' ' + (a.title or ''),
-                                     dt.datetime.now(dt.timezone.utc))
         with loan(ident,a.round,digest,a.timeout) as event:
             reports = {}
             with tempfile.TemporaryDirectory(prefix='candidate-', dir=workspace(job)) as tmp:
@@ -543,10 +645,42 @@ def run(a):
                             os.environ['GATE_REVIEW_CHECK']=previous
                 else:
                     clip, duration = prepare(video, packet, brief, checks, digest, set(names)-WATCH)
-                inputs = {p.name:sha(p) for p in packet.glob('*.md')}
+                if a.frozen:
+                    shutil.copyfile(rules,packet/'VIDEO-RULES.md')
+                if inputs!={p.name:sha(p) for p in packet.glob('*.md')}:
+                    raise ValueError('Review inputs changed while preparing')
+                evidence={p.name:sha(p) for p in packet.iterdir() if p.name!=clip and p.suffix!='.md'}
+                cache=out/'completed'
+                cache.mkdir(exist_ok=True)
                 def group(models):
                     for model in models:
-                        r = review(model, packet, clip, duration, digest, a.timeout, event)
+                        proof={'inputs':inputs,'file':digest,'round':a.round,'editor':a.editor,'model':MODELS[model],
+                               'tier':tier,'provider':policy['provider'] if model=='opus' else None,
+                               'evidence':{'schema.json':evidence['schema.json']} if model in WATCH else evidence,
+                               'instructions':sha(HERE/'BRIEF.md')}
+                        key=hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()
+                        memo=cache/(key+'.json')
+                        r=None
+                        if memo.exists() and model!='fable':
+                            cached=read(memo)
+                            if cached['proof']==proof and cached['hash']==fingerprint(cached['report']):
+                                r=cached['report']
+                        if not r and model in WATCH and not a.only:
+                            r=prior_watch(out,model,proof,duration)
+                        if r:
+                            verify({k:r[k] for k in read(HERE/'schema.json')['required']},model,duration)
+                            print('Retained exact review',model,flush=True)
+                        else:
+                            attempt=cache/(key+'.attempt')
+                            retries=int(attempt.read_text()) if attempt.exists() else 0
+                            attempt.write_text(str(retries+1))
+                            token=policy_rules.CONTEXT.set(dict(policy,file=str(video),retry=retries,comparison=bool(a.only)))
+                            try:
+                                r = review(model, packet, clip, duration, digest, a.timeout, event)
+                            finally:
+                                policy_rules.CONTEXT.reset(token)
+                            if not r.get('error') and model!='fable':
+                                save(memo,dict(proof=proof,report=r,hash=fingerprint(r)))
                         save(out/(model+'.json'), r)
                         reports[model] = r
                         print(model, r['seconds'], r['verdict'], r.get('error',''), flush=True)
@@ -561,7 +695,7 @@ def run(a):
                 merged['verdict'] = 'INCOMPLETE'
             merged.update(title=a.title or job.name, round=a.round, editor=a.editor, tier=tier,
                           duration=duration, sha256=digest, inputs=inputs, test_only=bool(a.only),
-                          short=a.skip_opus_if_short, reviewed_at=dt.datetime.now(dt.timezone.utc).isoformat(),
+                          short=False, reviewed_at=policy_rules.now().isoformat(),
                           stats={n:{k:reports[n][k] for k in ('seconds','usage','verdict')} for n in names},
                           hashes={n:sha(out/(n+'.json')) for n in names})
             if policy:
@@ -588,6 +722,13 @@ def clearance(path, digest, editor, critical=False):
         if sha(file) != m['hashes'][n]:
             raise ValueError('Review changed: ' + n)
         r = read(file)
+        stamp=m.get('review_route') or {}
+        if n=='opus' and stamp.get('policy')==policy_rules.POLICY:
+            if r.get('provider')!=stamp['provider']:
+                raise ValueError('Wrong Opus provider')
+            if stamp['provider']=='antigravity' and (r.get('returned_model')!=policy_rules.GOOGLE or
+                    not r.get('conversation_id') or r['quota']['weekly']['remaining_fraction']<=0):
+                raise ValueError('No verified Google Opus pass')
         if r['sha256'] != digest or r['model'] != MODELS[n]:
             raise ValueError('Reviewer or video mismatch')
         verify({k:r[k] for k in read(HERE/'schema.json')['required']}, n, m['duration'])
@@ -621,6 +762,7 @@ def main():
     ap.add_argument('--skip-opus-if-short', action='store_true')
     ap.add_argument('--brief')
     ap.add_argument('--checks')
+    ap.add_argument('--frozen',help='Original verified review packet for a missing check')
     ap.add_argument('--title')
     ap.add_argument('--sha256')
     ap.add_argument('--timeout', type=int, default=5500)
@@ -639,6 +781,8 @@ def main():
         raise ValueError('Wrong review round')
     if a.brief and sha(a.brief) != read(path)['inputs']['plan.md']:
         raise ValueError('Plan changed since review')
+    if a.checks and sha(a.checks)!=read(path)['inputs']['checks.md']:
+        raise ValueError('Checklist changed since review')
     clearance(path, digest, a.editor, (a.tier or classify(job.name, job_kind(job, a.kind))) == 'critical')
     print('All reviews accounted for and findings addressed:', path)
     return 0

@@ -84,7 +84,8 @@ def run_session(executor, cfg, workdir, prompt, log_path, role, timeout_h, budge
             log.write('argv: '+json.dumps(cmd)+'\n');log.flush();start=log.tell()
             try:
                 proc=subprocess.Popen(['/usr/bin/caffeinate','-i']+cmd,stdin=subprocess.PIPE,text=True,
-                                      stdout=log,stderr=subprocess.STDOUT,cwd=eq.ROOT,start_new_session=True)
+                                      stdout=log,stderr=subprocess.STDOUT,cwd=eq.ROOT,start_new_session=True,
+                                      env=dict(os.environ,ABS_QUEUE_EDITOR='1') if executor=='claude' and not role.startswith('review') else None)
                 if session_observer:
                     batch=eq.sibling('batch');session_observer(proc.pid,batch.identity(proc.pid))
                 proc.communicate(prompt,timeout=max(.01,timeout_h*3600));code=proc.returncode

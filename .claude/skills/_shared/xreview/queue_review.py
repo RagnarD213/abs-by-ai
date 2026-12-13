@@ -16,7 +16,11 @@ def run(request):
         raise ValueError('No gated candidate')
     summaries = []
     accepted = True
+    seen=set()
     for index, (video, digest) in enumerate(videos.items()):
+        if digest in seen:
+            continue
+        seen.add(digest)
         # Keep separate exact-file receipts for variants in a single queue delivery.
         job = wd if not index else wd/'variants'/digest
         job.mkdir(parents=True, exist_ok=True)

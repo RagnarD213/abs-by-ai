@@ -332,7 +332,7 @@ Use the existing queue agent's exact Python, currently
    Compare `verify` output. Normal promotions do not reload the periodic dispatcher or its workers.
 3. On each Mac, request the real launcher check with
    `"$py" -B ~/.absbyai-edit-runtime/launch.py --project "$repo" run canary request`.
-   Let the regular agent tick consume it. Verify four replies in `~/.absbyai-batch/canary-latest.json`
+   Let the regular agent tick consume it. Verify four offline command and policy checks in `~/.absbyai-batch/canary-latest.json`
    plus the disposable work-folder, media, scratch and render proof for this release. Run `... run batch preflight --check-only`, then `... run batch preflight` to save
    a passing receipt. This does not enable any batches. Inspect the queue and remove only the temporary
    maintenance markers once it is safe to allow the original settings to take effect.

@@ -19,23 +19,6 @@ def report(*items, name='astra'):
 
 
 class TestReview(unittest.TestCase):
-    def test_table(self):
-        for editor, pair in [('sol','opus neon'),('astra','opus neon'),
-                             ('neon','opus astra'),('opus','astra neon')]:
-            self.assertEqual(x.route(editor, 'routine'), pair.split())
-            self.assertEqual(x.route(editor, 'critical'), ['fable'] + pair.split())
-        self.assertEqual(x.route('fable','critical'), ['astra','neon'])
-
-    def test_short(self):
-        for editor in x.PAIRS:
-            self.assertTrue(x.WATCH.intersection(x.route(editor,'routine',short=True)))
-            self.assertNotIn('opus',x.route(editor,'routine',short=True))
-            self.assertEqual(x.route(editor,'critical'),x.route(editor,'critical',short=True))
-        self.assertEqual(x.route('opus','routine','opus,fable,astra,neon',True),list(x.MODELS))
-        for bad in ('sol','astra,astra','fable,','other'):
-            with self.assertRaises(ValueError):
-                x.route('opus','routine',bad)
-
     def test_tiers(self):
         for key in ('AD','AD17','WV-04','RA-09','SRM-JV','Joint Vigor','VSL-1','client',
                     'paid ad','upsell','website video','AV-02','AS-03','ad9x16'):
@@ -43,34 +26,6 @@ class TestReview(unittest.TestCase):
         self.assertEqual(x.classify('RO-12','client'),'critical')
         for key in ('RO-12','DS-23','SL-13','broad','shadow','reader','organic'):
             self.assertEqual(x.classify(key),'routine')
-
-    def test_temporary_codex_organic_routing(self):
-        run = x.review_route
-        during = x.ORGANIC_PAUSE_START
-        after = x.ORGANIC_PAUSE_END
-        for editor in ('sol', 'astra'):
-            for job, kind in (('DS-85', '9x16'), ('RO-42', '16x9'), ('SL-23', ''), ('variant', 'organic')):
-                names, evidence = run(editor, 'routine', None, True, job, kind, during)
-                self.assertEqual(names, ['astra', 'neon'])
-                self.assertEqual(x.receipt_route(dict(tier='routine', short=True, review_route=evidence),
-                                                 editor, job), names)
-                self.assertEqual(run(editor, 'routine', None, False, job, kind, after)[0], ['opus', 'neon'])
-                self.assertEqual(run(editor, 'routine', None, False, job, kind,
-                                      during - x.dt.timedelta(seconds=1))[0], ['opus', 'neon'])
-                self.assertEqual(run(editor, 'critical', None, False, job, kind, during)[0], names)
-                with self.assertRaises(ValueError):
-                    x.receipt_route(dict(tier='routine', short=True, review_route=evidence), editor, 'WV-08')
-        for job, kind in (('RA-55', 'ad'), ('WV-08', 'VSL'), ('JV-OTO1', 'client upsell'),
-                          ('DS-85', 'paid ad'), ('variant', 'website video')):
-            for tier in ('routine', 'critical'):
-                self.assertEqual(run('astra', tier, None, False, job, kind, during),
-                                 (x.route('astra', tier), None))
-        self.assertEqual(run('neon', 'routine', None, False, 'DS-95', '', during)[0], ['opus', 'astra'])
-        self.assertEqual(run('sol', 'routine', None, False, 'unknown', '', during)[0], ['opus', 'neon'])
-        self.assertEqual(run('sol', 'routine', 'astra,neon', False, 'RO-42', '', during),
-                         (['astra', 'neon'], None))
-        with self.assertRaises(ValueError):
-            run('sol', 'routine', 'opus,neon', False, 'RO-42', '', during)
 
     @patch('xreview.sp.run')
     def test_agy_exclusion(self, mock):
@@ -156,7 +111,7 @@ class TestReview(unittest.TestCase):
             for n,r in reports.items():
                 x.save(path.parent/(n+'.json'),r)
             m=dict(x.merge(reports,names),editor='opus',short=False,duration=4,sha256='abc',
-                   tier='routine',test_only=False,hashes={n:x.sha(path.parent/(n+'.json')) for n in names})
+                   tier='routine',reviewed_at='2026-12-12T17:00:00+00:00',test_only=False,hashes={n:x.sha(path.parent/(n+'.json')) for n in names})
             x.save(path,m)
             with self.assertRaises(FileNotFoundError):
                 x.clearance(path,'abc','opus')

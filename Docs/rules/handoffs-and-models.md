@@ -22,8 +22,7 @@ Contest titles are for Dan’s local sidebar only. Rename immediately. Every con
 
 ## Claude model routing and established specialties (Dan, 2026-10-02, updated 2026-11-17)
 
-- Opus 5.5 (high effort, never max) is the Claude default for everything editorial: writing, scripts including ship-critical copy (VSL, /start page, ad scripts), edit plans, reviews, photo work, design-system locks, and routine first cuts (RO long-forms, DS shorts). Sonnet 5 runs mechanical checklist work. Fable 5.1 is escalation only: an edit or review Opus has failed twice, or a one-off second opinion on copy where a rewrite costs a filming day; never a category default. Codex Astra owns flagship first cuts (VSL, website video), image and thumbnail generation, and GUI-driven work; Codex Sol handles routine Codex work under the GPT-6.2 routing above. Every handoff recommends model + effort from memory `model-routing-plan`.
-- **Fable 5.2 (Dan, 2026-11-09):** high effort (extra-high only for the hardest coding problem, never max) for hard coding: multi-file app, payment, shop or video-pipeline builds and bugs Opus missed; and for reviewing risky code before it ships (security audits stay on Opus, Fable's safeguards block them). Superseded 2026-12-11 by "Video reviews: cross-family reviewers" (Fable reviews critical videos). Former trial: the next 3 independent video reviews (`ra-reviewer`, `frame-reviewer`) run on Fable 5.2 high (Agent `model: "fable"`); log each in memory `fable-5-2-release` with what it caught versus what Dan later flagged; keep it if it catches more. Writing, photo work and edits stay on Opus 5.5 (page and website design: Codex Astra, see "Design work: Astra first"); Fable stays the escalation when Opus fails twice. Allowance low: drop the reviewer trial first. Evidence: memory `fable-5-2-release`.
+Use Docs/rules/claude-review-budget.md and the production xreview route for all video checks, including client work, comparisons, revisions and retries. This supersedes all older model lists and automatic Claude agent instructions. For editorial work outside video, preserve authorized owners and use high effort. Fable requires an explicit request.
 
 ## Contest task names in the sidebar (Dan, 2026-12-03)
 
@@ -49,15 +48,7 @@ Standing rule for Antigravity, Claude and Codex. Whenever a task or handoff expl
 
 ## Codex can call Claude as a subagent (Dan, 2026-11-05)
 
-For a task that mixes Claude's strengths (design, theme or site code, writing, video editing) with steps Claude can't do (payments, sign-ups, ID numbers, government forms), Codex may own the task and call Claude for its part. Claude Code runs on this Mac (`claude`, kept updated with `claude update`):
-
-```bash
-cd "/Users/danielrose/Projects/Claude/Projects/Abs By AI" && claude -p "$(cat path/to/brief.md)" --model claude-opus-5-5 --permission-mode bypassPermissions --output-format text < /dev/null > tmp/claude-run-<name>.log 2>&1
-```
-
-- Give Claude a full brief (goal, files, what done looks like). It reads CLAUDE.md and AGENTS.md itself. Run long jobs in the background and read the log when it exits.
-- Claude does its part and reports any step it can't do; Codex then does that step itself.
-- Signed in and tested 2026-11-06 (project folder trusted). If Claude reports a sign-in error, run `claude auth login` in Terminal; Dan approves in the browser and pastes the code.
+Use Docs/rules/claude-review-budget.md and the production xreview route for all video checks, including client work, comparisons, revisions and retries. This supersedes all older model lists and automatic Claude agent instructions. Preserve existing owners. Use a single short brief when Dan chooses Claude.
 
 ## Claude and Codex on major business decisions (Dan, 2026-10-28)
 
