@@ -23,6 +23,8 @@ JOB is the job directory or a matching parent ID of FILE. Use the approved blind
 
 The explicit Opus critical row includes Fable. For Fable edits, where the table specifies no separate row, use the two other families and never self-review. The job ID, optional --kind, job.json kind and critical flag determine the tier. Client/SRM, Joint Vigor, VSL, upsell, web and paid ads are critical. Use --tier critical for Dan's flags. An explicit --tier overrides inference. --skip-opus-if-short drops routine Opus only. --only opus,fable,astra,neon is for comparisons and cannot clear production. Claude sessions run sequentially, alongside the two audiovisual reviewers.
 
+**December 12–17, 2026 Claude budget exception:** New Codex organic LFC/SFC reviews use Astra and Neon (including extracted Shorts). Identify the real organic job code or kind, and use the normal production command, not `--only`. All sales and client routes stay unchanged. The normal pair resumes at the Thursday 10 a.m. Central reset (16:00 UTC); a valid review started before that time stays valid for the same export.
+
 Review files live in JOB/roundN/xreview. Each run archives prior reports and responses there under history. Inspect merged.md and each cited report. Exit 0 means clean, 1 means findings or a preflight error, and 2 means incomplete review or invalid command arguments. Never treat absent evidence as clearance. Any replacement export needs a new hash-bound review. To answer a finding on unchanged bytes, write answers.json alongside merged.json with the SHA-256 of merged.json and one specific response per finding. Preserve any stricter client requirements. Run check before opening a review page for Dan.
 
 ```json
