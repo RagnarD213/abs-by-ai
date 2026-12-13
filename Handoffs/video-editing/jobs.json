@@ -4683,12 +4683,12 @@
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-79.json, then execute Handoffs/video-editing/DS-79-how-to-do-chest-flies-with-dumbbells.md for \"How To Do Chest Flies With Dumbbells\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
    "state": "draft_review",
-   "note": "R4 private review on M2. Four Mike Chang press-fly reps from the original Six Pack Shortcuts channel replace all stock. Approved opening, voice, color and portrait retained. Checks and exceptions on page.",
+   "note": "How To Do Chest Flies With Dumbbells. Round 4 rejected. Two real Gaintrust source reps ready. Dan starts Round 5 on M2 himself.",
    "unattended": false,
    "intakeKey": "SHOOT-20261023-4",
    "order": 181,
    "updated": "2026-12-12",
-   "rev": 11,
+   "rev": 12,
    "syncedRev": 2,
    "by": "Codex",
    "hold": "",
@@ -4697,8 +4697,8 @@
    "editor": "Codex",
    "needs": "",
    "review_ready_at": 1797064381.2792451,
-   "review_question": "Approve Mike’s reps at 0:25–0:31, 0:34–0:38 and 0:50–0:54, or request changes?",
-   "review_url": "http://127.0.0.1:39579/"
+   "review_question": "Do these two real reps show the press at the bottom and fly at the top you want?",
+   "review_url": "http://127.0.0.1:39679/"
   },
   {
    "id": "DS-80",
