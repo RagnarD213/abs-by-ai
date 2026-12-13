@@ -52,8 +52,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **WV-10:REVIEW:2026-12-10:Claude:M2.** [AAG Upsell 2 R1](http://127.0.0.1:11010/).
 
-**[WV-12:REVIEW:2026-12-11:Claude:M2.](http://127.0.0.1:11012/)**
-
 **WV-11:IN-PROGRESS:2026-12-11:Claude:M6.** R3 full render.
 
 **WV-08:REVIEW:2026-12-11:Claude:M6.** [R3b choices](http://127.0.0.1:9827/).
