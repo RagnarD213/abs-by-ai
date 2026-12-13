@@ -1,20 +1,39 @@
-# YouTube engagement automation: V2 (4 active Demand Gen campaigns, updated Dan 2026-12-11)
+# YouTube engagement automation: V3 Video Views (Target CPV) + Demand Gen Subscribers (updated Dan 2026-12-13)
 
-**ACTIVE BEHAVIOR (`YTADS_V2=1` on Railway `abs-by-ai`, replacing `instant.js` + `sunday.js`):**
+**ACTIVE BEHAVIOR (Dan 2026-12-13):**
 
-Both engagement remarketing campaigns (`24316408288`, `24437265255`) AND **Geo Tier 2 (`24122099676`, $5/day)** are **PAUSED** (Geo Tier 2 paused permanently by Dan 2026-12-11 to stop non-watching Tier 2 subscribers from hurting organic Browse CTR). Traffic runs across **4 clean `sixpackabs.com`-only Demand Gen ad groups** ($55/day total):
+Demand Gen `[1.2K VIEWS]` (`24611435493` US, `24611435691` Tier 1) were **PAUSED** on 2026-12-13 after switching to `YOUTUBE_FOLLOW_ON_VIEWS` logged 0 conversions and paid $0.44 to $1.22/view. Geo Tier 2 (`24122099676`) and both remarketing campaigns (`24316408288`, `24437265255`) remain **PAUSED permanently**.
 
-| Key | Campaign ID | Active Ad Group ID | Daily Budget | Optimization Goal | Role & Rules |
+Traffic now runs across two clean engines ($60/day active total; zero Geo Tier 2):
+
+1. **`[1.2K VIEWS]` Real Video Views (Target CPV) Engine ($40/day total: $20 US + $20 Tier 1):**
+   - Managed by `scripts/ads/ytads/video-views.js` (`video-views.test.js`) + hourly Google Ads Script `scripts/ads/ytads/video-views-script.js` (`Abs by AI - 1.2K Video Views Pacing` -> `POST /api/ytads/video-views/sync` & `/results`), because Google's REST API returns `MUTATE_NOT_ALLOWED` on `VIDEO` campaigns.
+   - **In-Feed ONLY by default** (YouTube only, Presence targeting, Optimized Targeting OFF) to protect retention and organic Browse engagement.
+   - **Warm + High-Intent Fitness audiences** inside each geo (no broad untargeted men):
+     - `Warm YT Viewers | In-Feed` ($0.06 starting tCPV): `youtube | watched any video | 540 day` (77K), `subscribed | 540 day` (10K), `liked | 540 day` (2.7K).
+     - `High-Intent Fitness Men | In-Feed` ($0.05 starting tCPV): Male + Unknown, `Abs intent`, `get abs belly fat`, `transformation content`, `Health & Fitness Buffs`.
+   - **Newest-First Spotlight + 48h Pacing + 72h (3 full days) 1.2K SLA:** hard stop at **1,200 live YouTube views** (rotates to next newest unfinished long-form); bumps tCPV +$0.01 every 6h if behind 25 views/hr pace and underspending (cap $0.12 US / $0.10 Tier 1), resetting on each new spotlight.
+   - **Last-Resort In-Stream Rescue (starts PAUSED):** Skippable In-Stream ONLY ($20/d US + $20/d Tier 1) activates ONLY if a spotlight video is `>= 48h` old AND `< 500` live views (pausing that geo's In-Feed campaign so total spend stays strictly $40/day), then auto-pauses at 1,200 views.
+   - **Clickbait / Policy Self-Healing:** `lint.js` blocks Clickbait phrases (`here's why`, `see why`, `what i ... instead`); any `APPROVED_LIMITED` / `DISAPPROVED` (or high-CPV stalled) ad is auto-paused and replaced by a fresh `r2` tame-copy ad.
+   - Daily SLA monitor: `node scripts/ads/ytads/daily-monitor.js`.
+
+2. **`[SUBSCRIBERS]` Demand Gen Engine ($20/day total: $10 US + $10 Tier 1):**
+   - Managed by `scripts/ads/ytads/v2.js` (`YTADS_V2=1` on Railway `abs-by-ai`).
+   - Auto-adds all new long-form (in-feed only) + Shorts to `subs-us` (`24422704023` / `200521202857`, $10/d) and `subs-tier1` (`24163535721` / `199955027502`, $10/d).
+   - Every 15m auto-heals any `APPROVED_LIMITED` / `DISAPPROVED` ad by pausing it and creating a fresh `r2` tame-copy ad.
+   - Every 60m prunes independently to Top 3 lowest cost/sub (>= $10 spend) + testing ads (< $10 spend & < 60d).
+
+| Role | Campaign ID | Ad Groups | Daily Budget | Format / Bid | Status |
 |---|---|---|---:|---|---|
-| `views-us` | `24611435493` | `202408687363` | $25/day | **YouTube follow-on views** (`YOUTUBE_FOLLOW_ON_VIEWS`, no tCPA cap; switched 2026-12-11) | `[1.2K VIEWS]` US ONLY: Long-form ONLY, in-feed only; Newest-First Spotlight (1 video at a time), auto-pauses at **1,200 YouTube views** and rotates to next newest |
-| `views-tier1` | `24611435691` | `208402008888` | $10/day | **YouTube follow-on views** (`YOUTUBE_FOLLOW_ON_VIEWS`, no tCPA cap; switched 2026-12-11) | `[1.2K VIEWS]` Geo Tier 1: Long-form ONLY, in-feed only; Newest-First Spotlight (1 video at a time), auto-pauses at **1,200 YouTube views** and rotates to next newest |
-| `subs-us` | `24422704023` | `200521202857` | $10/day | YouTube channel subscriptions (`ENGAGEMENT`) | `[SUBSCRIBERS]` US ONLY: All new long-form + Shorts; keeps **Top 3** lowest cost/sub (>= $10 spend) + any ad < $10 spend & < 60 days; pauses everything else |
-| `subs-tier1` | `24163535721` | `199955027502` | $10/day | YouTube channel subscriptions (`ENGAGEMENT`) | `[SUBSCRIBERS]` Geo Tier 1: Same Top 3 + $10 / 60-day rules independently |
-| *(paused)* `views-tier2` | `24122099676` | `205816771194` | $0 (PAUSED) | *(paused permanently 2026-12-11)* | Removed from `v2.js` automation so Tier 2 no longer adds non-watching subscribers |
+| `[1.2K VIEWS]` US In-Feed | `24634217434` | Fitness `202897296636` ($0.05), Warm `203131818215` ($0.06) | $20/day | Video Views, **In-Feed ONLY**, Target CPV | **ENABLED** |
+| `[1.2K VIEWS]` Tier 1 In-Feed | `24623167563` | Fitness `199796823301` ($0.05), Warm `202502092309` ($0.06) | $20/day | Video Views, **In-Feed ONLY**, Target CPV | **ENABLED** |
+| `[1.2K VIEWS]` US In-Stream Rescue | `24627807761` | Rescue `202868845597` ($0.05) | $20/day | Video Views, **In-Stream ONLY**, auto-enables only at >=48h & <500 views | **PAUSED** |
+| `[1.2K VIEWS]` Tier 1 In-Stream Rescue | `24627814454` | Rescue `207972897572` ($0.05) | $20/day | Video Views, **In-Stream ONLY**, auto-enables only at >=48h & <500 views | **PAUSED** |
+| `[SUBSCRIBERS]` US | `24422704023` | `200521202857` | $10/day | Demand Gen, YT subscriptions | **ENABLED** |
+| `[SUBSCRIBERS]` Tier 1 | `24163535721` | `199955027502` | $10/day | Demand Gen, YT subscriptions | **ENABLED** |
+| *(paused)* Demand Gen `views-us` / `views-tier1` | `24611435493`, `24611435691` | `202408687363`, `208402008888` | $0 | Replaced by Video Views Target CPV (2026-12-13) | PAUSED |
+| *(paused)* `views-tier2` | `24122099676` | `205816771194` | $0 | Paused permanently 2026-12-11 (protects Browse CTR) | PAUSED |
 
-- Code: `scripts/ads/ytads/v2.js` (`v2.test.js`), mounted from `routes.js` when `YTADS_V2=1`.
-- Cutover receipt: `scripts/ads/api/dgen-ads/engagement-v2-cutover-20261209.result.json`.
-- Every ad uses `https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-<key>&utm_content=yt-<videoId>` inside a clean `sixpackabs.com`-only ad group (old mixed `absbyai.com` ad groups `197884856303`, `201123318425`, `206274722584` are PAUSED to prevent `ONE_WEBSITE_PER_AD_GROUP` disapprovals while preserving campaign conversion history).
 - Honors `skiplist.json` and the standing no-drug-terms metadata rule (GLP-1/Zepbound/Ozempic skipped automatically).
 
 ---

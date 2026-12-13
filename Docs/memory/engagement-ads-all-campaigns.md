@@ -1,17 +1,17 @@
 ---
 name: engagement-ads-all-campaigns
-description: "2026-12-11 V2: 4 active sixpackabs.com Demand Gen ad groups ($55/day): 2 [1.2K VIEWS] long-form campaigns on YouTube follow-on views (US $25, Tier 1 $10) + 2 [SUBSCRIBERS] campaigns ($10 each); Geo Tier 2 & remarketing PAUSED"
+description: "2026-12-13 V3: [1.2K VIEWS] moved off Demand Gen to separate US ($20/d) + Tier 1 ($20/d) In-Feed Video Views (Target CPV) campaigns + paused 48h/<500 In-Stream Rescue; [SUBSCRIBERS] stays on 2 Demand Gen campaigns ($10/d each) with auto r2 policy self-heal; Geo Tier 2 permanently PAUSED"
 metadata:
   type: feedback
-  modified: 2026-12-11T14:25:00-06:00
+  modified: 2026-12-13T15:18:00-06:00
 ---
 
-Updated 2026-12-11 (Dan): paused Geo Tier 2 (`24122099676`, $5/day) permanently and switched both `[1.2K VIEWS]` long-form campaigns to **`YouTube follow-on views`** (`YOUTUBE_FOLLOW_ON_VIEWS`, $7 tCPA cap removed). Traffic runs across **4 clean `sixpackabs.com`-only Demand Gen ad groups** ($55/day total):
+Updated 2026-12-13 (Dan): Demand Gen `[1.2K VIEWS]` (`24611435493` US, `24611435691` Tier 1) switched to `YOUTUBE_FOLLOW_ON_VIEWS` logged 0 conversions and bled $0.44 to $1.22/view. Both are **PAUSED**. Replaced by real **Video Views (Target CPV)** campaigns ($40/day views + $20/day subs = **$60/day total**, **zero Geo Tier 2**):
 
-- **`views-us` (`24611435493`, ag `202408687363`, $25/day):** `[1.2K VIEWS]` US ONLY (long-form only, in-feed only, **YouTube follow-on views**, no tCPA cap, pauses at 1,200 YouTube views via Newest-First Spotlight).
-- **`views-tier1` (`24611435691`, ag `208402008888`, $10/day):** `[1.2K VIEWS]` Geo Tier 1 (long-form only, in-feed only, **YouTube follow-on views**, no tCPA cap, pauses at 1,200 YouTube views via Newest-First Spotlight).
-- **`subs-us` (`24422704023`, ag `200521202857`, $10/day):** `[SUBSCRIBERS]` US ONLY (all new long-form + Shorts, YouTube channel subscriptions, keeps Top 3 lowest cost/sub >= $10 spend + ads < $10 spend & < 60 days old).
-- **`subs-tier1` (`24163535721`, ag `199955027502`, $10/day):** `[SUBSCRIBERS]` Geo Tier 1 (same Top 3 + $10 / 60-day rules independently).
-- **Paused permanently:** Geo Tier 2 (`24122099676`, paused 2026-12-11; removed from `v2.js`) and both engagement remarketing campaigns (`24316408288` Tier 1, `24437265255` US).
+- **`[1.2K VIEWS] [VIDEO IN-FEED] US ONLY | $20/day` (`24634217434`):** Video Views Target CPV, **In-Feed ONLY**, YouTube ONLY, US Presence, English. Two ad groups (Optimized Targeting OFF): `High-Intent Fitness Men | In-Feed` (`202897296636`, $0.05 tCPV) + `Warm YT Viewers | In-Feed` (`203131818215`, $0.06 tCPV, 540d viewers/subs/likers).
+- **`[1.2K VIEWS] [VIDEO IN-FEED] Tier 1 | $20/day` (`24623167563`):** Video Views Target CPV, **In-Feed ONLY**, YouTube ONLY, UK/CA/AU/NZ/IE Presence + US Excluded, English. Two ad groups: `High-Intent Fitness Men | In-Feed` (`199796823301`, $0.05 tCPV) + `Warm YT Viewers | In-Feed` (`202502092309`, $0.06 tCPV).
+- **Last-Resort In-Stream Rescue (starts PAUSED):** US (`24627807761`, ag `202868845597`) + Tier 1 (`24627814454`, ag `207972897572`) Skippable In-Stream ONLY ($20/day each). Auto-enabled by the hourly script ONLY if a spotlight video is `>= 48h` old AND `< 500` live YouTube views (pausing that geo's In-Feed campaign during rescue so total spend stays strictly $40/day), then auto-paused at 1,200 views.
+- **`subs-us` (`24422704023`, ag `200521202857`, $10/day) & `subs-tier1` (`24163535721`, ag `199955027502`, $10/day):** Demand Gen `[SUBSCRIBERS]` (all new long-form + Shorts, Top 3 lowest cost/sub >= $10 spend + < $10 & < 60d, plus automatic `r2` tame-copy replacement on `APPROVED_LIMITED` / `DISAPPROVED`).
+- **Paused permanently:** Demand Gen `views-us` (`24611435493`), Demand Gen `views-tier1` (`24611435691`), Geo Tier 2 (`24122099676`), and both remarketing campaigns (`24316408288`, `24437265255`).
 
-Automation: `scripts/ads/ytads/v2.js` (`YTADS_V2=1` on Railway `abs-by-ai`, replacing `instant.js` + `sunday.js`). Detail: `Docs/YTADS.md`.
+Automation: `scripts/ads/ytads/video-views.js` + hourly Google Ads Script (`video-views-script.js` -> `/api/ytads/video-views/sync`) for `[1.2K VIEWS]`; `scripts/ads/ytads/v2.js` (`YTADS_V2=1` on Railway) for `[SUBSCRIBERS]` + policy self-healing; `scripts/ads/ytads/daily-monitor.js` for 72h (3 full days) 1.2K SLA checks. Detail: `Docs/YTADS.md`.

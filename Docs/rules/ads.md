@@ -8,7 +8,7 @@ Read `Docs/memory/hub-ads.md`, `Docs/memory/hub-publishing.md`. Read `.claude/sk
 
 - Advertised videos: no Zepbound or GLP-1 imagery in title, description, thumbnail or ad text (Dan, 2026-11-18)
 - No new Abs By AI ads (Dan, 2026-11-15)
-- New engagement ads go in all five engagement campaigns, every ad group (Dan, 2026-10-18; US campaign 2026-11-03; US remarketing 2026-11-07)
+- YouTube engagement & 1.2K views: Video Views Target CPV ($20 US + $20 Tier 1 In-Feed + paused 48h/<500 In-Stream rescue) + Demand Gen Subscribers ($10 US + $10 Tier 1); Geo Tier 2 & remarketing PAUSED (Dan, 2026-12-13; supersedes 2026-10-18/11-03/11-07)
 - Google Ads final URLs within ad groups (Dan, 2026-10-05)
 
 ## Advertised videos: no Zepbound or GLP-1 imagery in title, description, thumbnail or ad text (Dan, 2026-11-18)
@@ -19,9 +19,11 @@ Standing rule for Claude and Codex. Google Ads disapproved the Zepbound engageme
 
 Dan: "I don't want to do any more ads for Abs By AI." Stop new Abs By AI ad production, including raw ad cuts and vertical/square ad adaptations. Use organic content for the overnight test and future new work. This applies to Abs By AI; SixPackAbs and client work keep their own instructions. Existing campaigns, published posts and approved schedules keep their recorded state unless Dan requests a change.
 
-## New engagement ads go in all five engagement campaigns, every ad group (Dan, 2026-10-18; US campaign 2026-11-03; US remarketing 2026-11-07)
+## YouTube engagement & 1.2K views (Dan, 2026-12-13; supersedes 2026-10-18 / 2026-11-03 / 2026-11-07)
 
-- Every new engagement ("AT ·") ad is created in all five campaigns: tier 1 `24163535721` (no longer targets the US), tier 2 `24122099676`, US only `24422704023` (ad group `201123318425`), remarketing tier 1 `24316408288` (no longer targets the US; Website visitors `200887799219`, YouTube viewers `209156230708`) and remarketing US `24437265255` (Website visitors `201297112505`, YouTube viewers `197223280930`), so seven ads in all. Same video, headlines, long headlines, descriptions. Name suffixes: `tier1`, `tier2`, `us`, `rmktg-site`, `rmktg-yt`, `us-rmktg-site`, `us-rmktg-yt`. A headline or copy change to an existing engagement ad is applied to every instance of it across all five. Check the live account for missing instances before saying it is done. Budgets (Dan, 2026-11-03): tier 1 $20/day, US $10/day; remarketing (2026-11-07): tier 1 $10/day, US $5/day. Why the US campaign: supplements sell only in the US, and inside tier 1 Google spent 60-70% on Ireland and under 4% on the US. Detail: `Docs/YTADS.md`.
+- **1.2K Views (long-form only, $40/day total):** Real Google Ads Video Views (Target CPV) campaigns, **In-Feed ONLY** by default, YouTube only, Presence targeting, Warm YT Viewers ($0.06 tCPV) + High-Intent Fitness Men ($0.05 tCPV), Optimized Targeting OFF: US ONLY (`24634217434`, $20/day) and Tier 1 (`24623167563`, $20/day, UK/CA/AU/NZ/IE, US excluded). Managed by `scripts/ads/ytads/video-views.js` + hourly Google Ads Script (`video-views-script.js` -> `/api/ytads/video-views/sync`): pauses at 1,200 live YouTube views, steps CPV +$0.01 every 6h if behind pace and underspending, auto-heals `APPROVED_LIMITED`/`DISAPPROVED` with fresh `r2` tame copy, and switches that geo's $20/day to its **Last-Resort In-Stream Rescue** campaign (`24627807761` US, `24627814454` Tier 1; both PAUSED by default) ONLY if a spotlight video is `>= 48h` old AND `< 500` views (72h 1.2K SLA).
+- **Subscribers (long-form + Shorts, $20/day total):** Demand Gen `subs-us` (`24422704023` / `200521202857`, $10/day) and `subs-tier1` (`24163535721` / `199955027502`, $10/day), managed by `scripts/ads/ytads/v2.js` (`YTADS_V2=1` on Railway): Top 3 lowest cost/sub pruning + automatic `r2` policy self-healing.
+- **Paused permanently:** Geo Tier 2 (`24122099676`, paused 2026-12-11 to protect organic Browse CTR), Demand Gen `[1.2K VIEWS]` (`24611435493`, `24611435691`, paused 2026-12-13), and both engagement remarketing campaigns (`24316408288`, `24437265255`). Detail: `Docs/YTADS.md`.
 
 ## Google Ads final URLs within ad groups (Dan, 2026-10-05)
 

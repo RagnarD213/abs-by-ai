@@ -10,7 +10,7 @@ metadata:
 Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loads whole. Same one-line pointers; open the entry before relying on it.
 
 - [Ads not organic](ads-never-organic.md): ad_guard.py
-- [Engagement ads](engagement-ads-all-campaigns.md): all 3 campaigns, 4 ads
+- [Engagement ads](engagement-ads-all-campaigns.md): 12-13: US+T1 In-Feed Video Views ($20+$20) + 48h/<500 In-Stream rescue + $10+$10 subs; Tier 2 off
 - [Proven DR only](proven-direct-response-only.md): no invented funnels
 - [Ads API](google-ads-api-client.md): client.js
 - [GA4 link](google-ads-ga4-link.md): G-1M1SY7GGKF
@@ -31,7 +31,7 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [GAT upsells: cleaner, more camera](gat-upsells-cleaner-more-camera.md): 11-16: upsells WV-04 to 07 are less busy than the VSL, more Dan on camera, fewer AI clips, larger cards, high production value
 - [GAT VSL: teal studio test later](gat-vsl-teal-studio-test-later.md): 11-15: VSL background is the medium wood kitchen; Teal Studio (his winners' look) saved as the first split test once live
 - [HBI top 10 ad creatives](hbi-top-ad-creatives-sheet.md): 11-12 sheet of Dan's top HBI ads with scripts and spend; Five Foods $1.69M is the model for food ads
-- [YT ads](ytads-retired-manual-management.md): instant on, never pause
+- [YT ads](ytads-retired-manual-management.md): 12-13: Video Views hourly pacing script + v2.js subs/r2 self-heal; 72h 1.2K SLA
 - [Ads UI](google-ads-ui-automation.md): Chrome traps
 - [Channel research traps](channel-performance-research-traps.md): 11-12: Studio organic filter by URL; ad cost per sub fell 85% on Oct 7 (never rank across it); rank Shorts on stayed/US views
 - [Ad retry](ad-retry-rule-and-no-trick.md): never "trick"; tamer
