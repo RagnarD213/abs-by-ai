@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens Upsell 4: Abs By AI, Round 3](handoff-20261213-wv12-aag-upsell4-r3-codex.md), December 13, 2026. Dan starts in Codex with GPT-6.3 Astra Max. M2. Compare stand heights and three car motions before the full render. Astra and Neon reviews only.
+
 - [All American Greens VSL round 6](handoff-20261213-wv08-aag-vsl-round6-codex.md), December 13, 2026. **OPEN. Dan starts in Codex with GPT-6.3 Astra Max. Priority edit on M2.** Round 5 reviewed. Carry the recorded picks into the five cloth lifts, matching counter returns and remaining revisions. Verify the M6 checkpoint transfer before editing.
 
 
@@ -26,7 +28,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [All American Greens L08: Does Your Soup Contain Toxins? Round 2](handoff-20261212-RA-55-round2-aag-l08.md), 2026-12-12. **OPEN.** Dan starts on M2 after the [opening review](http://127.0.0.1:18957/).
 
 
-- [AAG Upsell 4 AD R2](handoff-20261212-wv12-aag-upsell4-r2-codex.md), 2026-12-12. **OPEN. Dan starts in Codex (GPT-6.3 Astra, High) on M2.** WV-12 R1 reviewed; options page first: counter samples, 0:19 results clips, 0:39 and 0:53 options, taco/burger screen, VSL-style graphics, flag end screen.
 
 - Joint Vigor Upsell 1 AD R4, 2026-12-12. **OPEN. Dan starts now in Codex.** Private SRM client folder, joint-vigor-vsl/HANDOFF-20261212-OTO1-AD-R4-CODEX.md. CTA spacing and whole-film review.
 
@@ -407,6 +408,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [All American Greens Upsell 4: Abs By AI, Round 2](handoff-20261212-wv12-aag-upsell4-r2-codex.md) reviewed December 13. Picks carried into Round 3.
 
 - [Startup instructions slimdown](handoff-20261211-startup-instructions-slimdown.md), 2026-12-11. All three stages executed. Dan handles the Claude connector settings. See [one-week watch](../Docs/rules/MISSES.md) before planning any video rulebook split.
 

@@ -49,6 +49,8 @@ Dan, December 4, 2026. Conversion is the first creative review criterion for ads
 
 ### Study details do not hold up approved edits
 
+**Study graphics in sales videos (Dan, 2026-12-13).** Lead with the result that helps the buyer understand the offer. Use the broadest accurate description of the activity that fits the spoken point. Before adding a method, intensity, group or other detail, ask whether the buyer needs it to understand the result or its limits. Keep incidental detail in the production notes. In particular, naming a single exercise can make a varied program sound irrelevant. When the point is exercise generally, use Dan’s approved wording for the duration and exercise. Preserve the numbers and what they measure. Never turn a study result into a promise about the product. Keep approved speech and captions intact. Apply this check at graphic planning and review.
+
 **No research gate.** Across Codex, Claude and Antigravity, editors, independent reviewers, queue runners and handoffs must not pause, demote, open a review item, request a pickup, rerun QA, or notify Dan about a sample size, study method, percentage, citation, wording nuance or uncertain transcript that does not meaningfully change what the buyer understands. This applies before and after approval. Do not launch unsolicited source audits. Keep approved spoken lines and captions locked. Use the existing script and proof pack; simplify an optional graphic quietly, never invent proof, and keep cutting. Remove study-only holds from the current packet and queue without clearing any unrelated hold.
 
 ## Realistic human performance in complex AI scenes
