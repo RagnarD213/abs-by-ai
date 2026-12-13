@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [What To Do Your First Day At The Gym Setup](handoff-20261213-ds95-first-day-at-the-gym-setup.md), December 13, 2026. Open for Dan to start in Codex on the M6 with GPT-6.3 Astra, High. Begin with the cover review. Release clearance stays open.
+
 - [AD | All American Greens: Can This Green Powder Fight Hunger?](handoff-20261212-RA-45-round3-aag-s03.md) December 12, 2026. Dan starts Round 3 on M2 after choosing a counter and reviewing the [study graphic](http://127.0.0.1:18946/).
 
 
