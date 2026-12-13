@@ -87,3 +87,7 @@ When authorized to send, use the service's connected tool and required workflow.
 Use normal single-spaced text. In Gmail, visually inspect the populated compose box before Send: no double blank gaps, no blank lines inside lists, detail blocks or the sign-off. Do not treat tool text or a plain-text draft as proof of the rendered Gmail layout.
 
 When Dan edits and sends a reply, preserve his final wording privately, compare it with the draft, and update reusable lessons here. Prioritize his emphasis and business reasoning, not a word-for-word template. The December 2, 2026 lesson is: substantial work completed + transparent remaining fixes + a clear reason to invite review now + the next action + accountability for file access.
+
+### Repeat requests after a partial fix (Dan, 2026-12-13)
+
+When a client spots something that still repeats, acknowledge what the last round already changed and name what remains. Use Dan's specific finish condition, including any count and where the remaining example is allowed. Use his natural first-person voice for the review and “we” where he describes the team's work. Keep the reply brief. Save his actual sent wording and transfer every concrete promise into the edit checks. Verify the count across the whole delivered timeline, including later callbacks, and keep explicit exceptions intact.
