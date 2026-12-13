@@ -1,29 +1,22 @@
 'use strict';
 //
-// YTADS V2 (Dan, 2026-12-09): Automated Engagement & Subscriber Acquisition Engine
+// YTADS V2 (Dan, 2026-12-09 / updated 2026-12-13): Automated Subscriber Acquisition & Policy Self-Healing Engine
 //
-// Replaces instant.js + sunday.js once YTADS_V2=1 is enabled on Railway (abs-by-ai).
-// Works across 4 clean sixpackabs.com Demand Gen ad groups ($55/day; Geo Tier 2 paused 2026-12-11):
-//   [1.2K VIEWS] (Long-Form ONLY, in-feed only, optimized for YouTube follow-on views since 2026-12-11):
-//     - views-us:    24611435493 / ag 202408687363 ($25/day, US ONLY)
-//     - views-tier1: 24611435691 / ag 208402008888 ($10/day, Tier 1)
-//     - (views-tier2 24122099676 PAUSED permanently by Dan on 2026-12-11)
-//   [SUBSCRIBERS] (Long-Form + Shorts, YouTube channel subscriptions, existing US & Tier 1 campaigns):
-//     - subs-us:     24422704023 / ag 200521202857 ($10/day, US ONLY)
-//     - subs-tier1:  24163535721 / ag 199955027502 ($10/day, Tier 1)
+// Demand Gen [1.2K VIEWS] campaigns (24611435493 US, 24611435691 Tier 1) were PAUSED on 2026-12-13
+// and replaced by real Video Views (Target CPV) In-Feed campaigns managed by scripts/ads/ytads/video-views.js
+// + Google Ads Script (since Google Ads API is read-only for VIDEO campaigns).
 //
-// Rules (Dan, 2026-12-09 / 2026-12-11):
+// v2.js owns the 2 clean sixpackabs.com Demand Gen [SUBSCRIBERS] ad groups ($20/day total):
+//   - subs-us:     24422704023 / ag 200521202857 ($10/day, US ONLY)
+//   - subs-tier1:  24163535721 / ag 199955027502 ($10/day, Tier 1)
+//
+// Rules (Dan, 2026-12-09 / 2026-12-11 / 2026-12-13):
 //   1. New-Video Auto-Add (every 60s):
-//      - Long-form: add ENABLED to views-us, views-tier1, subs-us, subs-tier1.
-//      - Short-form: add ENABLED to subs-us and subs-tier1 only.
+//      - Long-form + Shorts: add ENABLED to subs-us and subs-tier1 (long-form in-feed only).
 //      - Honors skiplist.json and standing no-drug-terms metadata rule.
-//   2. Video Views Manager — Newest-First Spotlight (every 15m, Dan 2026-12-10 / 2026-12-11):
-//      - Pull live public YouTube view counts and publish dates.
-//      - Pause any video across views-us & views-tier1 once YouTube viewCount >= 1,200.
-//        (Never pauses it in Subscriber Acquisition campaigns.)
-//      - In views-us and views-tier1: run ONLY the #1 newest eligible (non-disapproved)
-//        under-1,200 long-form video at a time (auto-pausing older backlog ads and rotating
-//        to the next newest as soon as the current spotlight hits 1,200 views).
+//   2. Clickbait / Policy Self-Healing (every 15m, Dan 2026-12-13):
+//      - Any ENABLED ad in subs-us or subs-tier1 flagged APPROVED_LIMITED or DISAPPROVED
+//        gets its copy automatically rewritten with flat tame copy (once per adId) to clear CLICKBAIT.
 //   3. Subscriber Acquisition Pruner (every 60m, independently per campaign):
 //      - Top 3 lowest cost-per-subscriber videos that have spent >= $10 (with >= 1 conversion)
 //        stay ENABLED permanently while in the Top 3.
@@ -39,13 +32,11 @@ const { fetchVideos } = require('./feed.js');
 const { createOp } = require('./instant.js');
 
 const TARGETS = {
-  'views-us':    { campaign: '24611435493', adGroup: '202408687363', kind: 'views', longFormOnly: true },
-  'views-tier1': { campaign: '24611435691', adGroup: '208402008888', kind: 'views', longFormOnly: true },
   'subs-us':     { campaign: '24422704023', adGroup: '200521202857', kind: 'subs',  longFormOnly: false },
   'subs-tier1':  { campaign: '24163535721', adGroup: '199955027502', kind: 'subs',  longFormOnly: false },
 };
 
-const VIEW_KEYS = ['views-us', 'views-tier1'];
+const VIEW_KEYS = [];
 const SUB_KEYS = ['subs-us', 'subs-tier1'];
 
 const VIEW_THRESHOLD = 1200;     // Dan 2026-12-09: pause [1.2K VIEWS] & stop Tier 2 rescue at 1,200 YouTube views
@@ -253,7 +244,8 @@ async function fetchYouTubeStats(videoIds, { fetchImpl = fetch, env = process.en
   return out;
 }
 
-async function readCampaignAds(ads, keys, { includeMetrics = false } = {}) {
+async function readCampaignAds(ads, keys, { includeMetrics = false, includeCopy = false } = {}) {
+  if (!keys.length) return [];
   const assetRows = await ads.search(`SELECT asset.resource_name, asset.youtube_video_asset.youtube_video_id FROM asset WHERE asset.type = 'YOUTUBE_VIDEO'`);
   const assetToYt = new Map();
   for (const r of assetRows) {
@@ -263,17 +255,22 @@ async function readCampaignAds(ads, keys, { includeMetrics = false } = {}) {
   const cids = [...new Set(keys.map(k => TARGETS[k].campaign))].join(',');
   const agids = [...new Set(keys.map(k => TARGETS[k].adGroup))].join(',');
   const metricCols = includeMetrics ? ', metrics.cost_micros, metrics.conversions' : '';
+  const copyCols = includeCopy
+    ? ', ad_group_ad.policy_summary.policy_topic_entries, ad_group_ad.ad.demand_gen_video_responsive_ad.headlines, ad_group_ad.ad.demand_gen_video_responsive_ad.long_headlines, ad_group_ad.ad.demand_gen_video_responsive_ad.descriptions'
+    : '';
   const rows = await ads.search(`
     SELECT campaign.id, ad_group.id, ad_group_ad.ad.id, ad_group_ad.ad.name, ad_group_ad.status,
            ad_group_ad.policy_summary.approval_status,
-           ad_group_ad.ad.demand_gen_video_responsive_ad.videos${metricCols}
+           ad_group_ad.ad.demand_gen_video_responsive_ad.videos${metricCols}${copyCols}
     FROM ad_group_ad
     WHERE campaign.id IN (${cids}) AND ad_group.id IN (${agids}) AND ad_group_ad.status != 'REMOVED'
   `);
   return rows.map(r => {
     const ad = r.adGroupAd.ad;
-    const v0 = ((ad.demandGenVideoResponsiveAd || {}).videos || [])[0];
+    const dg = ad.demandGenVideoResponsiveAd || {};
+    const v0 = (dg.videos || [])[0];
     const videoId = (v0 && assetToYt.get(v0.asset)) || ((ad.name || '').match(/yt:([A-Za-z0-9_-]{11})/) || [])[1] || null;
+    const topics = ((r.adGroupAd.policySummary || {}).policyTopicEntries || []).map(t => t.topic).filter(Boolean);
     return {
       key: keyFor(r.campaign.id, r.adGroup.id),
       campaignId: String(r.campaign.id),
@@ -282,14 +279,79 @@ async function readCampaignAds(ads, keys, { includeMetrics = false } = {}) {
       name: ad.name || '',
       status: r.adGroupAd.status,
       approval: (r.adGroupAd.policySummary || {}).approvalStatus || null,
+      topics,
       videoId,
       cost: includeMetrics ? Number(r.metrics?.costMicros || 0) / 1e6 : 0,
       conversions: includeMetrics ? Number(r.metrics?.conversions || 0) : 0,
+      copy: includeCopy ? {
+        headlines: (dg.headlines || []).map(x => x.text).filter(Boolean),
+        longHeadlines: (dg.longHeadlines || []).map(x => x.text).filter(Boolean),
+        descriptions: (dg.descriptions || []).map(x => x.text).filter(Boolean),
+      } : null,
     };
   }).filter(a => a.key);
 }
 
+// Pure: select enabled ads in subs campaigns that are APPROVED_LIMITED or DISAPPROVED and haven't been healed yet.
+function planPolicyHeals({ ads, healedAdIds = new Set() }) {
+  return ads.filter(a =>
+    a.status === 'ENABLED' &&
+    a.videoId &&
+    (a.approval === 'APPROVED_LIMITED' || a.approval === 'DISAPPROVED') &&
+    !healedAdIds.has(String(a.adId))
+  );
+}
+
+async function runPolicyHealPass({ ads, db, pool, writeTameHeadlinesFor, apply, log = console.log }) {
+  if (!SUB_KEYS.length) return { candidates: [], healed: [] };
+  const list = await readCampaignAds(ads, SUB_KEYS, { includeMetrics: false, includeCopy: true });
+  const healedAdIds = new Set();
+  if (pool) {
+    const rows = (await pool.query("SELECT ad_id FROM ytads_events WHERE event = 'v2:policy_healed' AND ad_id IS NOT NULL")).rows;
+    for (const r of rows) healedAdIds.add(String(r.ad_id));
+  }
+  const candidates = planPolicyHeals({ ads: list, healedAdIds });
+  log(`YTADS v2 policy-heal: ${candidates.length} limited/disapproved ad(s) to rewrite${apply ? '' : ' (dry run)'}`);
+  const healed = [];
+  if (!apply || !candidates.length || !writeTameHeadlinesFor) return { candidates, healed };
+
+  const tameByVideo = new Map();
+  for (const a of candidates) {
+    try {
+      let set = tameByVideo.get(a.videoId);
+      if (!set) {
+        const title = engine.titleOf(a.name) || a.name;
+        set = await writeTameHeadlinesFor({ id: a.videoId, title, description: '' }, a.copy, a.topics);
+        if (set) tameByVideo.set(a.videoId, set);
+      }
+      if (!set) continue;
+      const op = {
+        adOperation: {
+          update: {
+            resourceName: `customers/${ads.CID}/ads/${a.adId}`,
+            demandGenVideoResponsiveAd: {
+              headlines: set.headlines.map(text => ({ text })),
+              longHeadlines: set.longHeadlines.map(text => ({ text })),
+              descriptions: set.descriptions.map(text => ({ text })),
+            },
+          },
+          updateMask: 'demand_gen_video_responsive_ad.headlines,demand_gen_video_responsive_ad.long_headlines,demand_gen_video_responsive_ad.descriptions',
+        },
+      };
+      await ads.mutate([op], { note: `v2 policy heal (${a.approval}: ${a.topics.join(',')}) on ${a.adId}`, reason: 'ytads-v2-policy-heal' });
+      if (db) await db.event(a.videoId, a.key, a.adId, 'v2:policy_healed', { approval: a.approval, topics: a.topics, name: a.name, set });
+      healed.push(a);
+      log(`  HEALED ${a.key} ${a.adId} (${a.approval} ${a.topics.join(',')}) ${a.name}`);
+    } catch (e) {
+      log(`  HEAL ERR ${a.adId}: ${e.message}`);
+      if (db) await db.event(a.videoId, a.key, a.adId, 'error', { op: 'v2PolicyHeal', error: e.message }).catch(() => {});
+    }
+  }
+  return { candidates, healed };
+}
+
 async function runViewsPass({ ads, db, apply, now = new Date(), log = console.log, fetchImpl = fetch, env = process.env }) {
+  if (!VIEW_KEYS.length) return { pause: [], enable: [], spotlight: {}, warnings: [] };
   const list = await readCampaignAds(ads, VIEW_KEYS, { includeMetrics: false });
   const ytStats = await fetchYouTubeStats(list.map(a => a.videoId), { fetchImpl, env });
   const p = planViews({ ads: list, ytStats, now });
@@ -338,7 +400,7 @@ async function runSubsPass({ ads, db, apply, now = new Date(), log = console.log
   return results;
 }
 
-function start({ pool, db, writeHeadlinesFor, config, ads = require('../api/client.js') }) {
+function start({ pool, db, writeHeadlinesFor, writeTameHeadlinesFor, config, ads = require('../api/client.js') }) {
   const done = new Set();
   const failures = new Map();
   let busyAdd = false, busyViews = false, busySubs = false;
@@ -463,7 +525,10 @@ function start({ pool, db, writeHeadlinesFor, config, ads = require('../api/clie
     if (busyViews) return;
     busyViews = true;
     try {
-      await withLock(LOCK_VIEWS, () => runViewsPass({ ads, db, pool, apply: true }));
+      await withLock(LOCK_VIEWS, async () => {
+        if (VIEW_KEYS.length) await runViewsPass({ ads, db, pool, apply: true });
+        await runPolicyHealPass({ ads, db, pool, writeTameHeadlinesFor, apply: true });
+      });
     } catch (e) {
       console.error('YTADS v2 tickViews:', e.message);
       await db.event(null, null, null, 'error', { op: 'v2Views', error: e.message }).catch(() => {});
@@ -492,8 +557,8 @@ function start({ pool, db, writeHeadlinesFor, config, ads = require('../api/clie
 }
 
 module.exports = {
-  start, runViewsPass, runSubsPass,
-  planAdds, planViews, planSubs, isDrugRestricted, finalUrlFor, keyFor, targetKeysForVideo,
+  start, runViewsPass, runSubsPass, runPolicyHealPass,
+  planAdds, planViews, planSubs, planPolicyHeals, isDrugRestricted, finalUrlFor, keyFor, targetKeysForVideo,
   TARGETS, VIEW_KEYS, SUB_KEYS, VIEW_THRESHOLD, RESCUE_HOURS, EARLY_RESCUE_IDS, SPEND_LIMIT, MAX_AGE_DAYS, TOP_N,
 };
 

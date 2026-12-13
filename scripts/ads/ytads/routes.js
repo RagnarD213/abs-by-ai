@@ -24,6 +24,7 @@ const { fetchVideos } = require('./feed.js');
 const { generateHeadlines } = require('./headlines.js');
 const { buildBrief } = require('./brief.js');
 const thumbs = require('./thumbs.js');
+const videoViews = require('./video-views.js');
 
 const START_DATE_DEFAULT = '2026-09-03';   // go-live day; videos published before it are history
 const HEADLINE_TIME_BUDGET_MS = 20000;     // the script is waiting on this request; the rest is generated after we respond
@@ -353,6 +354,164 @@ module.exports = function mountYtads(app, { pool }) {
     }
   });
 
+  // ----------------------------------------------------------------------
+  // VIDEO VIEWS (Target CPV) 1.2K PACING & SELF-HEALING ROUTES (Dan 2026-12-13)
+  // ----------------------------------------------------------------------
+  async function fetchLiveYtStats(videoIds) {
+    const uniq = [...new Set((videoIds || []).filter(Boolean))];
+    const out = new Map();
+    if (!uniq.length) return out;
+    const tr = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      body: new URLSearchParams({
+        client_id: process.env.GOOGLE_CLIENT_ID || '',
+        client_secret: process.env.GOOGLE_CLIENT_SECRET || '',
+        refresh_token: process.env.YOUTUBE_REFRESH_TOKEN || '',
+        grant_type: 'refresh_token',
+      }),
+    });
+    const tok = await tr.json();
+    if (!tok.access_token) throw new Error(`YouTube token error: ${tok.error_description || tok.error || tr.status}`);
+    for (let i = 0; i < uniq.length; i += 50) {
+      const batch = uniq.slice(i, i + 50);
+      const r = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=${encodeURIComponent(batch.join(','))}`, {
+        headers: { Authorization: `Bearer ${tok.access_token}` },
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(`YouTube videos.list HTTP ${r.status}: ${data.error?.message || ''}`);
+      for (const item of (data.items || [])) {
+        out.set(item.id, {
+          viewCount: Number(item.statistics?.viewCount || 0),
+          publishedAt: item.snippet?.publishedAt || null,
+          title: item.snippet?.title || '',
+        });
+      }
+    }
+    return out;
+  }
+
+  app.post('/api/ytads/video-views/sync', scriptAuth, async (req, res) => {
+    const t0 = Date.now();
+    try {
+      await ensureSchema();
+      const snapshot = req.body || {};
+      if (!Array.isArray(snapshot.campaigns) || !Array.isArray(snapshot.ads)) {
+        return res.status(400).json({ error: 'snapshot needs campaigns[] and ads[]' });
+      }
+      const cfg = config();
+      const isLive = process.env.YTADS_V2 === '1' || process.env.YTADS_VIDEO_VIEWS === '1';
+      const dryRun = !isLive;
+      const warnings = [];
+
+      let videos = [];
+      try { videos = await fetchVideos(); }
+      catch (e) { warnings.push(`YouTube feed unreadable: ${e.message}`); }
+
+      const allVideoIds = [
+        ...videos.filter(v => !v.isShort).map(v => v.id),
+        ...snapshot.ads.map(a => a.videoId).filter(Boolean),
+      ];
+      let ytStats = new Map();
+      try { ytStats = await fetchLiveYtStats(allVideoIds); }
+      catch (e) { warnings.push(`YouTube stats unreadable: ${e.message}`); }
+
+      const evRows = (await pool.query(
+        "SELECT video_id, campaign_key, ad_id, event, detail, at FROM ytads_events WHERE event IN ('headlines','retrycopy','vv:spotlight','vv:bid_bump') ORDER BY at"
+      )).rows;
+
+      const copyByVideo = new Map();
+      const tameCopyByVideo = new Map();
+      const lastSpotlightByGeo = {};
+      const lastBumpAtByAdGroup = {};
+      for (const e of evRows) {
+        if (e.event === 'headlines' && e.detail && e.detail.set) copyByVideo.set(e.video_id, e.detail.set);
+        if (e.event === 'retrycopy' && e.detail && e.detail.set) tameCopyByVideo.set(e.video_id, e.detail.set);
+        if (e.event === 'vv:spotlight' && e.campaign_key && e.video_id) lastSpotlightByGeo[e.campaign_key] = e.video_id;
+        if (e.event === 'vv:bid_bump' && e.ad_id) lastBumpAtByAdGroup[String(e.ad_id)] = new Date(e.at).toISOString();
+      }
+
+      const planOnce = () => videoViews.planVideoViews({
+        snapshot, videos, ytStats, copyByVideo, tameCopyByVideo,
+        state: { lastSpotlightByGeo, lastBumpAtByAdGroup },
+        now: new Date(), skiplist: cfg.skiplist, startDate: '2026-12-01',
+      });
+
+      let planned = planOnce();
+
+      // Generate any missing normal or tame copy within time budget
+      let wrote = 0;
+      for (const v of planned.needCopy) {
+        if (Date.now() - t0 > HEADLINE_TIME_BUDGET_MS) break;
+        const set = await writeHeadlinesFor(v).catch(() => null);
+        if (set) { copyByVideo.set(v.id, set); wrote++; }
+      }
+      for (const item of planned.needTameCopy) {
+        if (Date.now() - t0 > HEADLINE_TIME_BUDGET_MS) break;
+        const set = await writeRetryCopyFor({ videoId: item.video.id, title: item.video.title, prior: copyByVideo.get(item.video.id), topics: item.topics }, videos).catch(() => null);
+        if (set) { tameCopyByVideo.set(item.video.id, set); wrote++; }
+      }
+      if (wrote) planned = planOnce();
+
+      planned.warnings.push(...warnings);
+      const run = await db.run(dryRun, isLive, { kind: 'video-views', ...snapshot }, planned.commands, { ...planned.report, warnings: planned.warnings });
+
+      if (!dryRun && planned.report.spotlight) {
+        for (const geo of ['us', 'tier1']) {
+          if (lastSpotlightByGeo[geo] !== planned.report.spotlight.videoId) {
+            await db.event(planned.report.spotlight.videoId, geo, null, 'vv:spotlight', planned.report.spotlight);
+          }
+        }
+      }
+
+      console.log(`YTADS video-views sync run ${run.id}: ${dryRun ? 'DRY RUN' : 'LIVE'}, spotlight=${planned.report.spotlight ? `${planned.report.spotlight.videoId}(${planned.report.spotlight.viewCount})` : 'none'}, rescue=${planned.report.rescueActive}, ${planned.commands.length} command(s)`);
+      res.json({
+        runId: run.id,
+        dryRun,
+        enabled: isLive,
+        commands: planned.commands,
+        summary: { spotlight: planned.report.spotlight, rescueActive: planned.report.rescueActive, counts: planned.report.counts, slaAlerts: planned.report.slaAlerts, warnings: planned.warnings },
+      });
+    } catch (e) {
+      console.error('ytads video-views sync error:', e.stack || e.message);
+      res.status(500).json({ error: e.message });
+    }
+  });
+
+  app.post('/api/ytads/video-views/results', scriptAuth, async (req, res) => {
+    try {
+      await ensureSchema();
+      const { runId, results } = req.body || {};
+      if (!runId || !Array.isArray(results)) return res.status(400).json({ error: 'need runId and results[]' });
+      const run = await db.getRun(runId);
+      if (!run) return res.status(404).json({ error: 'unknown run' });
+      const byId = {};
+      for (const c of (run.commands || [])) byId[c.id] = c;
+      await db.saveResults(runId, { at: new Date().toISOString(), dryRun: !!run.dry_run, results });
+
+      if (!run.dry_run) {
+        for (const r of results) {
+          const c = byId[r.id];
+          if (!c) continue;
+          if (!r.ok) {
+            await db.event(c.videoId || null, c.geo || null, c.adId || c.adGroupId || null, 'error', { via: 'video-views', op: c.op, error: r.error || null, reason: c.reason || null });
+            continue;
+          }
+          if (c.op === 'setAdGroupCpv' && String(c.reason || '').startsWith('behind_pace')) {
+            await db.event(c.videoId || null, c.geo || null, c.adGroupId, 'vv:bid_bump', { cpvUsd: c.cpvUsd, previousCpvUsd: c.previousCpvUsd, reason: c.reason });
+          } else if (c.op === 'createVideoAd') {
+            await db.event(c.videoId, c.geo || null, r.adId || null, c.reason === 'auto_heal_tame_copy' ? 'vv:healed' : 'vv:created', { adName: c.adName, adGroupId: c.adGroupId, role: c.role, reason: c.reason });
+          } else if (c.op === 'enableCampaign' || c.op === 'pauseCampaign' || c.op === 'pauseAd' || c.op === 'enableAd') {
+            await db.event(c.videoId || null, c.geo || null, c.adId || c.campaignId || null, `vv:${c.op}`, { reason: c.reason });
+          }
+        }
+      }
+      res.json({ ok: true, recorded: results.length });
+    } catch (e) {
+      console.error('ytads video-views results error:', e.stack || e.message);
+      res.status(500).json({ error: e.message });
+    }
+  });
+
   // Dashboard-gated (listed in DASH_APIS). The brief block + the raw latest run.
   app.get('/api/ytads/state', async (req, res) => {
     try {
@@ -368,12 +527,20 @@ module.exports = function mountYtads(app, { pool }) {
     }
   });
 
-  // Dan 2026-12-09: YTADS_V2=1 replaces instant.js + sunday.js with the 5-campaign
-  // Video Views (1,200-view pause + 48h Tier 2 rescue) and Subscriber Acquisition
-  // (Top 3 lowest cost/sub + $10 / 60-day pruning) automation.
+  // Dan 2026-12-09 / 2026-12-13: YTADS_V2=1 runs Subscriber Acquisition (Top 3 lowest cost/sub +
+  // $10 / 60-day pruning + automatic APPROVED_LIMITED/DISAPPROVED clickbait self-healing).
+  // Real Video Views (Target CPV) 1.2K pacing is handled by /api/ytads/video-views/*.
   if (process.env.YTADS_V2 === '1' && pool) {
+    const writeTameHeadlinesFor = async (video, prior, topics = []) => {
+      const apiKey = process.env.ANTHROPIC_API_KEY;
+      if (!apiKey) return null;
+      const r = await generateHeadlines({ video, apiKey, tame: { prior, topics } });
+      await db.event(video.id, null, null, r.ok ? 'retrycopy' : 'retrycopy:failed',
+                     { via: 'v2-heal', title: video.title, set: r.set, attempts: r.attempts, topics, failures: r.failures, error: r.error });
+      return r.ok ? r.set : null;
+    };
     ensureSchema()
-      .then(() => require('./v2.js').start({ pool, db, writeHeadlinesFor, config }))
+      .then(() => require('./v2.js').start({ pool, db, writeHeadlinesFor, writeTameHeadlinesFor, config }))
       .catch(e => console.error('YTADS v2: not started:', e.message));
   } else {
     // Dan 2026-09-27: new videos get ENABLED ads within a minute of going live; nothing is

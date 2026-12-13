@@ -13,46 +13,42 @@ assert.strictEqual(v2.SPEND_LIMIT, 10);
 assert.strictEqual(v2.MAX_AGE_DAYS, 60);
 assert.strictEqual(v2.TOP_N, 3);
 
-// 2. Auto-add routing: long-form -> all 4 active (Tier 2 paused 2026-12-11); Short -> only subs-us & subs-tier1; GLP-1 skipped
+// 2. Auto-add routing (2026-12-13): Demand Gen v2 owns subs-us & subs-tier1 only (1.2K views moved to Video Views Target CPV); GLP-1 skipped
 {
   const videos = [
     { id: 'long1111111', title: 'Best Ab Routine', description: 'Workouts', published: new Date(NOW - 2 * H).toISOString(), isShort: false },
     { id: 'shrt2222222', title: 'Quick Core Tip', description: 'Abs', published: new Date(NOW - 1 * H).toISOString(), isShort: true },
     { id: 'drug3333333', title: 'How Much Protein On A GLP-1', description: '', published: new Date(NOW - 1 * H).toISOString(), isShort: true },
   ];
-  const adds = v2.planAdds({ videos, existing: new Set(['views-us:long1111111']), now: NOW, startDate: '2026-12-01', skiplist: { videoIds: [], titlePatterns: [] } });
+  const adds = v2.planAdds({ videos, existing: new Set(['subs-us:long1111111']), now: NOW, startDate: '2026-12-01', skiplist: { videoIds: [], titlePatterns: [] } });
   assert.strictEqual(adds.length, 2);
-  assert.deepStrictEqual(adds[0].keys, ['views-tier1', 'subs-us', 'subs-tier1']);
+  assert.deepStrictEqual(adds[0].keys, ['subs-tier1']);
   assert.deepStrictEqual(adds[1].keys, ['subs-us', 'subs-tier1']);
+  assert.strictEqual(v2.TARGETS['views-us'], undefined);
+  assert.strictEqual(v2.TARGETS['views-tier1'], undefined);
   assert.strictEqual(v2.TARGETS['views-tier2'], undefined);
-  assert.strictEqual(v2.finalUrlFor('views-us', 'long1111111'),
-    'https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-views-us&utm_content=yt-long1111111');
+  assert.strictEqual(v2.finalUrlFor('subs-us', 'long1111111'),
+    'https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=dgen-subs-us&utm_content=yt-long1111111');
 }
 
-// 3. Video Views — Newest-First Spotlight (1 video at a time per campaign, 1,200 pause, US & Tier 1 only)
+// 3. Policy self-healing (2026-12-13): APPROVED_LIMITED or DISAPPROVED enabled ads heal once; healed/paused/approved skipped
 {
   const ads = [
-    // views-us: newest under-1200 (v_young, 24h) should be sole enabled; v_hit1200 and older v_old paused; disapproved skipped
-    { key: 'views-us',    adGroupId: 'g1', adId: '1', name: 'Hit1200', status: 'ENABLED', approval: 'APPROVED',    videoId: 'v_hit1200' },
-    { key: 'views-us',    adGroupId: 'g1', adId: '2', name: 'Old',     status: 'ENABLED', approval: 'APPROVED',    videoId: 'v_old' },
-    { key: 'views-us',    adGroupId: 'g1', adId: '3', name: 'Young',   status: 'PAUSED',  approval: 'APPROVED',    videoId: 'v_young' },
-    { key: 'views-us',    adGroupId: 'g1', adId: '4', name: 'Disapp',  status: 'ENABLED', approval: 'DISAPPROVED', videoId: 'v_newest_disapp' },
-    // views-tier1: v_young takes spotlight, v_older paused
-    { key: 'views-tier1', adGroupId: 'g2', adId: '5', name: 'Young',   status: 'PAUSED',  approval: 'APPROVED',    videoId: 'v_young' },
-    { key: 'views-tier1', adGroupId: 'g2', adId: '7', name: 'Older',   status: 'ENABLED', approval: 'APPROVED',    videoId: 'v_older' },
+    { key: 'subs-us',    adId: '100', videoId: 'v1', status: 'ENABLED', approval: 'APPROVED_LIMITED', topics: ['CLICKBAIT'] },
+    { key: 'subs-tier1', adId: '101', videoId: 'v1', status: 'ENABLED', approval: 'DISAPPROVED',      topics: ['CLICKBAIT'] },
+    { key: 'subs-us',    adId: '102', videoId: 'v2', status: 'ENABLED', approval: 'APPROVED_LIMITED', topics: ['CLICKBAIT'] },
+    { key: 'subs-us',    adId: '103', videoId: 'v3', status: 'PAUSED',  approval: 'APPROVED_LIMITED', topics: ['CLICKBAIT'] },
+    { key: 'subs-us',    adId: '104', videoId: 'v4', status: 'ENABLED', approval: 'APPROVED',         topics: [] },
   ];
-  const ytStats = new Map([
-    ['v_newest_disapp', { viewCount: 50,   publishedAt: new Date(NOW - 2 * H).toISOString() }],
-    ['v_young',         { viewCount: 200,  publishedAt: new Date(NOW - 24 * H).toISOString() }],
-    ['v_old',           { viewCount: 1199, publishedAt: new Date(NOW - 49 * H).toISOString() }],
-    ['v_hit1200',       { viewCount: 1200, publishedAt: new Date(NOW - 60 * H).toISOString() }],
-    ['v_older',         { viewCount: 500,  publishedAt: new Date(NOW - 96 * H).toISOString() }],
-  ]);
-  const res = v2.planViews({ ads, ytStats, now: NOW, earlyRescueIds: new Set() });
-  assert.strictEqual(res.spotlight['views-us'].videoId, 'v_young');
-  assert.strictEqual(res.spotlight['views-tier1'].videoId, 'v_young');
-  assert.deepStrictEqual(res.enable.map(a => a.adId).sort(), ['3', '5']);
-  assert.deepStrictEqual(res.pause.map(a => a.adId).sort(), ['1', '2', '4', '7']);
+  const todo = v2.planPolicyHeals({ ads, healedAdIds: new Set(['102']) });
+  assert.deepStrictEqual(todo.map(a => a.adId), ['100', '101']);
+
+  // Also verify new lint.js clickbait rules catch the exact Dec 13 phrases
+  const { lintLine } = require('./lint.js');
+  assert.strictEqual(lintLine("3 Snacks I Cut - Here's Why", 'headline').ok, false);
+  assert.strictEqual(lintLine("What I Snack On Instead", 'headline').ok, false);
+  assert.strictEqual(lintLine("3 snacks sold as health foods. See why.", 'longHeadline').ok, false);
+  assert.strictEqual(lintLine("Calorie Counts For 3 Common Snacks", 'headline').ok, true);
 }
 
 // 4. Subscriber Acquisition: Top 3 lowest CPA (>= $10) stay on; #4 (>= $10) paused;
