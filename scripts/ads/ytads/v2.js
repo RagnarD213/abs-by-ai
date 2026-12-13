@@ -293,10 +293,12 @@ async function readCampaignAds(ads, keys, { includeMetrics = false, includeCopy 
 }
 
 // Pure: select enabled ads in subs campaigns that are APPROVED_LIMITED or DISAPPROVED and haven't been healed yet.
+// Skips ads that already carry "· r2 ·" in their name so healing never loops.
 function planPolicyHeals({ ads, healedAdIds = new Set() }) {
   return ads.filter(a =>
     a.status === 'ENABLED' &&
     a.videoId &&
+    !/\br2\b/i.test(a.name || '') &&
     (a.approval === 'APPROVED_LIMITED' || a.approval === 'DISAPPROVED') &&
     !healedAdIds.has(String(a.adId))
   );
@@ -311,11 +313,48 @@ async function runPolicyHealPass({ ads, db, pool, writeTameHeadlinesFor, apply, 
     for (const r of rows) healedAdIds.add(String(r.ad_id));
   }
   const candidates = planPolicyHeals({ ads: list, healedAdIds });
-  log(`YTADS v2 policy-heal: ${candidates.length} limited/disapproved ad(s) to rewrite${apply ? '' : ' (dry run)'}`);
+  log(`YTADS v2 policy-heal: ${candidates.length} limited/disapproved ad(s) to replace with fresh r2 tame copy${apply ? '' : ' (dry run)'}`);
   const healed = [];
   if (!apply || !candidates.length || !writeTameHeadlinesFor) return { candidates, healed };
 
   const tameByVideo = new Map();
+  const assetByVideo = new Map();
+  const tplByKey = new Map();
+  const now = new Date();
+
+  async function getTemplate(key) {
+    if (tplByKey.has(key)) return tplByKey.get(key);
+    const t = TARGETS[key];
+    const rows = await ads.search(
+      `SELECT ad_group_ad.ad.id, ad_group_ad.ad.demand_gen_video_responsive_ad.business_name, ` +
+      `ad_group_ad.ad.demand_gen_video_responsive_ad.logo_images, ad_group_ad.ad.demand_gen_video_responsive_ad.call_to_actions ` +
+      `FROM ad_group_ad WHERE campaign.id = ${t.campaign} AND ad_group.id = ${t.adGroup} ` +
+      `AND ad_group_ad.status != 'REMOVED' AND ad_group_ad.ad.type = 'DEMAND_GEN_VIDEO_RESPONSIVE_AD' ORDER BY ad_group_ad.ad.id DESC`
+    );
+    const usable = rows.find(r => {
+      const d = r.adGroupAd.ad.demandGenVideoResponsiveAd || {};
+      return d.businessName && (d.logoImages || []).length;
+    });
+    if (!usable) throw new Error(`${key}: no template ad found`);
+    const d = usable.adGroupAd.ad.demandGenVideoResponsiveAd;
+    const tpl = {
+      adGroupId: t.adGroup,
+      businessName: d.businessName.text,
+      logoImages: d.logoImages.map(x => x.asset),
+      callToActions: (d.callToActions || []).map(x => x.asset),
+    };
+    tplByKey.set(key, tpl);
+    return tpl;
+  }
+
+  async function getVideoAsset(videoId) {
+    if (assetByVideo.has(videoId)) return assetByVideo.get(videoId);
+    const rows = await ads.search(`SELECT asset.resource_name FROM asset WHERE asset.type = 'YOUTUBE_VIDEO' AND asset.youtube_video_asset.youtube_video_id = '${videoId}'`);
+    if (!rows.length) throw new Error(`no video asset for ${videoId}`);
+    assetByVideo.set(videoId, rows[0].asset.resourceName);
+    return rows[0].asset.resourceName;
+  }
+
   for (const a of candidates) {
     try {
       let set = tameByVideo.get(a.videoId);
@@ -325,23 +364,26 @@ async function runPolicyHealPass({ ads, db, pool, writeTameHeadlinesFor, apply, 
         if (set) tameByVideo.set(a.videoId, set);
       }
       if (!set) continue;
-      const op = {
-        adOperation: {
-          update: {
-            resourceName: `customers/${ads.CID}/ads/${a.adId}`,
-            demandGenVideoResponsiveAd: {
-              headlines: set.headlines.map(text => ({ text })),
-              longHeadlines: set.longHeadlines.map(text => ({ text })),
-              descriptions: set.descriptions.map(text => ({ text })),
-            },
-          },
-          updateMask: 'demand_gen_video_responsive_ad.headlines,demand_gen_video_responsive_ad.long_headlines,demand_gen_video_responsive_ad.descriptions',
+      const tpl = await getTemplate(a.key);
+      const videoAsset = await getVideoAsset(a.videoId);
+      const title = engine.titleOf(a.name) || a.name;
+      const r2Name = engine.testAdName(a.videoId, a.key, now, title, 2);
+      const pauseOp = {
+        adGroupAdOperation: {
+          update: { resourceName: `customers/${ads.CID}/adGroupAds/${a.adGroupId}~${a.adId}`, status: 'PAUSED' },
+          updateMask: 'status',
         },
       };
-      await ads.mutate([op], { note: `v2 policy heal (${a.approval}: ${a.topics.join(',')}) on ${a.adId}`, reason: 'ytads-v2-policy-heal' });
-      if (db) await db.event(a.videoId, a.key, a.adId, 'v2:policy_healed', { approval: a.approval, topics: a.topics, name: a.name, set });
-      healed.push(a);
-      log(`  HEALED ${a.key} ${a.adId} (${a.approval} ${a.topics.join(',')}) ${a.name}`);
+      // Check if video is long-form (keep in-feed only) by inspecting existing ad name / default to in-feed safe
+      const createR2Op = createOp({
+        cid: ads.CID, adGroupId: tpl.adGroupId, name: r2Name, set, template: tpl,
+        videoAsset, isShort: false, status: 'ENABLED', finalUrls: [finalUrlFor(a.key, a.videoId)],
+      });
+      const r = await ads.mutate([pauseOp, createR2Op], { note: `v2 policy heal: pause ${a.adId} (${a.approval}) + create fresh r2`, reason: 'ytads-v2-policy-heal' });
+      const newAdId = String(r.results[1] || '').split('~').pop();
+      if (db) await db.event(a.videoId, a.key, a.adId, 'v2:policy_healed', { approval: a.approval, topics: a.topics, name: a.name, replacedByAdId: newAdId, r2Name, set });
+      healed.push({ ...a, replacedByAdId: newAdId });
+      log(`  HEALED ${a.key} ${a.adId} -> new r2 ad ${newAdId} (${a.approval} ${a.topics.join(',')})`);
     } catch (e) {
       log(`  HEAL ERR ${a.adId}: ${e.message}`);
       if (db) await db.event(a.videoId, a.key, a.adId, 'error', { op: 'v2PolicyHeal', error: e.message }).catch(() => {});
