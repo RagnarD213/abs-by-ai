@@ -154,3 +154,5 @@ changed (struck → replacement) because they did not say what the video is abou
    rewrote 7 of 10 long lines: the reader's outcome ("lose your stubborn belly fat"), a number ("5 ways"), the offer
    ("Try it free for 7 days"), a reason to click ("See why", "Video reveals full story"). The flat "Daniel Rose
    explains..." sentence is weak. This replaces rule 3 for anything Dan reviews. Full table: skill `/ad-copy`.
+
+9. **(2026-12-13) Never use "Here's why", "See why", or "What I [eat/snack/do] instead" in auto-generated YouTube video/engagement ads.** Google flagged `3 Healthy Foods That Made Me Fat` as `APPROVED_LIMITED (CLICKBAIT)` on launch day because the generated copy used `"3 Snacks I Cut - Here's Why"`, `"What I Snack On Instead"`, and `"See why."`, stalling views at $1.22/view. State the actual foods/topic directly. Enforced in `lint.js` (`clickbait-phrase`).
