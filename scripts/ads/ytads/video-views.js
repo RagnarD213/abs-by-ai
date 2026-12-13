@@ -496,7 +496,7 @@ function planVideoViews({
           });
           report.counts.bidUpdate++;
         }
-      } else if (spotlight.ageHours >= 6) {
+      } else if (spotlight.ageHours >= 6 && activeCandidate && activeCandidate.approval === 'APPROVED') {
         const expected = expectedViewsAt(spotlight.ageHours);
         const behindViews = spotlight.viewCount < expected * 0.8;
         const dayFraction = Math.max(0.15, Math.min(1, hourOfDay / 24));
