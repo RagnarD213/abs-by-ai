@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [AD | All American Greens: Can This Green Powder Fight Hunger?](handoff-20261212-RA-45-round3-aag-s03.md) December 12, 2026. Dan starts Round 3 on M2 after choosing a counter and reviewing the [study graphic](http://127.0.0.1:18946/).
+
 
 - [How To Do Lat Pulldowns SFC Setup](handoff-20261212-ds86-how-to-do-lat-pulldowns-setup.md), 2026-12-12. **OPEN. Dan starts in Codex on the M6, GPT-6.3 Astra High.** Round 3 edit approved. Blind cover review, setup backups and organic release placement pending.
 
