@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens VSL round 6](handoff-20261213-wv08-aag-vsl-round6-codex.md), December 13, 2026. **OPEN. Dan starts in Codex with GPT-6.3 Astra Max. Priority edit on M2.** Round 5 reviewed. Carry the recorded picks into the five cloth lifts, matching counter returns and remaining revisions. Verify the M6 checkpoint transfer before editing.
+
 - [Claude review limits and ChatGPT Dot alerts](handoff-20261213-claude-review-budget.md), December 13, 2026. Dan starts now in Codex on M6, GPT-6.3 Astra High. Both Macs, December 17 Opus reset, permanent Fable opt-in and weekly budget alerts.
 
 - [What To Do Your First Day At The Gym Setup](handoff-20261213-ds95-first-day-at-the-gym-setup.md), December 13, 2026. Open for Dan to start in Codex on the M6 with GPT-6.3 Astra, High. Begin with the cover review. Release clearance stays open.
@@ -29,7 +31,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - Joint Vigor Upsell 1 AD R4, 2026-12-12. **OPEN. Dan starts now in Codex.** Private SRM client folder, joint-vigor-vsl/HANDOFF-20261212-OTO1-AD-R4-CODEX.md. CTA spacing and whole-film review.
 
-- [All American Greens VSL round 5](handoff-20261212-wv08-aag-vsl-round5-codex.md), 2026-12-12. **OPEN. Dan starts in Codex on M6, GPT-6.3 Astra Max.** Critical AD. Round 4 reviewed. Prioritize realistic wide and tight counter shots, Dan’s hand reveals and watermelon beside the tub. Includes Dan’s full notes and the timed options list.
 - [5. Both confirmation-page cross-sells](handoff-20261211-both-receipt-cross-sells.md), 2026-12-11. **OPEN. Dan starts after #4's code changes in Codex on M6.** Offer each product on the other receipt. Suppress repeats for buyers who already bought it.
 
 
@@ -72,7 +73,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [All American Greens Upsell 1 (WV-09) round 3 on the M2](video-editing/WV-09-round-3-revisions.md), 2026-12-12. **STARTED 2026-12-12. Dan started the M2 edit. Codex GPT-6.3 Astra, High, on the M2; Opus + Neon reviews.** Options page first (story clips S1-S18, counter variants, 365-Day guarantee, flag end screen), then the full R3 to Dan's picks. Dan's R2 notes: `/Volumes/Extreme/_edit_work/WV-09/r3/DAN_NOTES_R2.md`.
 - [All American Greens Upsell 1: Pre-Paid Packs R1 on the M2 (WV-09)](handoff-20261209-wv09-aag-upsell-1-r1-m2.md), 2026-12-09. **DONE (R1, R2 delivered). Claude Opus 5.5 high, new session on SSH `m2`.** Routed to the M2 (chroma key, M6 slots full); sidecar and approved WV-04 R5 model located; nothing claimed or rendered. Same usage guard as WV-08.
 
-- [All American Greens VSL R1 on the M2 (WV-08)](handoff-20261209-wv08-aag-vsl-r1-m2.md), 2026-12-09. **OPEN: Dan starts it. Claude Opus 5.5 high, new session on SSH `m2`.** Prep done on the M6 (routing, sidecar, approved WV-03 R16 model located); nothing claimed or rendered. Usage guard: stop at 90% weekly, Joint Vigor OTO1 first.
 
 - Joint Vigor VSL AD R29 (Eric's Feedback 6 picks into the full draft), 2026-12-08. **OPEN: start now. Claude Opus 5.5 high, M6. Due to Eric Fri 12-11.** Handoff is private: SRM job folder, `HANDOFF-20261208-JOINT-VIGOR-R29-ERIC-PICKS.md`.
 
