@@ -2,7 +2,9 @@ AD (All American Greens sales video). Task name: `AAG Upsell 2 AD R1`.
 
 # WV-10: All American Greens Upsell 2: Eternal Burn AM/PM
 
-**Filmed source ready for editing.** Registered from the 12/08 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**AD | Round 2 visual choices, Dec 13, 2026.** Dan chose counter A. [Review the remaining choices](http://127.0.0.1:11220/). Waiting for his picks. The first two drafts cover opening and offer only. No full render, upload or scheduling.
+
+The M2 checkpoint is `/Volumes/Extreme/_edit_work/WV-10/r2/options/PROGRESS.md`. Use the exact review media in `qc/served.json` and the selected counter files in `../qc/review.sha256`. Carry the chilled 5C glass through counter A and preserve the locked voice E. The six-of-each graphic shows $20.58 per bottle. The spoken line remains as filmed. See the existing Round 2 handoff and R1 notes before continuing. Dan starts any new round.
 
 ## Read first
 
