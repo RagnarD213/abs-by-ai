@@ -46,7 +46,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **DS-95:REVIEW:2026-12-06:Codex:M2.** [Round 1 opening and asset review](http://127.0.0.1:10095/). Awaiting colour, voice and visual picks. Stairs audio remains open.
 
-**DS-79 WAITING 2026-12-12, Codex M2.** How To Do Chest Flies With Dumbbells R5. Both Gaintrust clips approved. Waiting for capacity. Credit both.
+**DS-79 REVIEW 2026-12-13.** [How To Do Chest Flies With Dumbbells R5](http://127.0.0.1:39779/). Dan to review both credits.
 
 **RA-34:R2-REVIEW:2026-12-04:Codex:M2.** [S13 food graphics, reversal and close](http://127.0.0.1:12534/). R2 ready for Dan. Full 9:16 render waits on visual approval.
 
