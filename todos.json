@@ -317,13 +317,6 @@
   ],
   "assistant": [
     {
-      "text": "Clean up junk room",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-11-19",
-      "boardRank": 0
-    },
-    {
       "text": "Load dishwasher",
       "priority": "key",
       "recurring": true,
@@ -376,41 +369,6 @@
       "addedAt": "2026-10-20",
       "addedBy": "assistant",
       "boardRank": 8
-    },
-    {
-      "text": "Take trash out",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-12-06",
-      "addedBy": "assistant"
-    },
-    {
-      "text": "Take trash bin to curb",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-12-06",
-      "addedBy": "assistant"
-    },
-    {
-      "text": "Clean robot & replace mop water",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-12-06",
-      "addedBy": "assistant"
-    },
-    {
-      "text": "Meal prep 12/6th",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-12-06",
-      "addedBy": "assistant"
-    },
-    {
-      "text": "Clean kitchen",
-      "priority": "unassigned",
-      "recurring": false,
-      "addedAt": "2026-12-06",
-      "addedBy": "assistant"
     },
     {
       "text": "Laundry 12/6th",
