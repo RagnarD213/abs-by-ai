@@ -90,21 +90,22 @@ function readVideoSnapshot(cid) {
     if (c) c.todaySpendUsd += Number(rs.metrics.costMicros || 0) / 1e6;
   }
 
-  // Ad groups + current CPV bid
+  // Ad groups + current Target CPV bid
   var q2 = AdsApp.search(
-    "SELECT campaign.id, ad_group.id, ad_group.name, ad_group.status, ad_group.type, ad_group.cpv_bid_micros " +
+    "SELECT campaign.id, ad_group.id, ad_group.name, ad_group.status, ad_group.type, ad_group.target_cpv_micros, ad_group.cpv_bid_micros " +
     "FROM ad_group WHERE campaign.advertising_channel_type = 'VIDEO' AND ad_group.status != 'REMOVED'"
   );
   while (q2.hasNext()) {
     var r2 = q2.next();
     var camp = campaigns[String(r2.campaign.id)];
     if (!camp) continue;
+    var bidMicros = Number(r2.adGroup.targetCpvMicros || r2.adGroup.cpvBidMicros || 0);
     camp.adGroups.push({
       id: String(r2.adGroup.id),
       name: r2.adGroup.name || '',
       status: r2.adGroup.status,
       adGroupType: r2.adGroup.type || '',
-      cpvBidUsd: Number(r2.adGroup.cpvBidMicros || 0) / 1e6,
+      cpvBidUsd: bidMicros / 1e6,
     });
   }
 
@@ -276,7 +277,20 @@ function executeCommand(c) {
   if (c.op === 'setAdGroupCpv') {
     var agb = findVideoAdGroup(c.adGroupId);
     if (!agb) throw new Error('video ad group not found: ' + c.adGroupId);
-    agb.bidding().setCpv(Number(c.cpvUsd));
+    // Try AdsApp.mutate targetCpvMicros first (for Target CPV campaigns), fallback to bidding().setCpv()
+    var micros = String(Math.round(Number(c.cpvUsd) * 1e6));
+    var mutRes = null;
+    try {
+      mutRes = AdsApp.mutate({
+        adGroupOperation: {
+          update: { resourceName: 'customers/' + AdsApp.currentAccount().getCustomerId().replace(/-/g, '') + '/adGroups/' + c.adGroupId, targetCpvMicros: micros },
+          updateMask: 'target_cpv_micros',
+        },
+      });
+    } catch (e) {}
+    if (!mutRes || !mutRes.isSuccessful()) {
+      agb.bidding().setCpv(Number(c.cpvUsd));
+    }
     out.ok = true;
     return out;
   }
@@ -286,8 +300,7 @@ function executeCommand(c) {
     if (!agc) throw new Error('video ad group not found: ' + c.adGroupId);
     var asset = ensureYouTubeVideoAsset(c.videoId);
     var copy = c.copy || {};
-    var headline = (copy.headlines && copy.headlines[0]) || 'Watch This Fitness Breakdown';
-    var longHeadline = (copy.longHeadlines && copy.longHeadlines[0]) || headline;
+    var longHeadline = (copy.longHeadlines && copy.longHeadlines[0]) || (copy.headlines && copy.headlines[0]) || 'Practical Fitness Breakdown';
     var description = (copy.descriptions && copy.descriptions[0]) || 'Practical training and nutrition walkthrough by Daniel Rose.';
     var finalUrl = 'https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=vv-' + (c.geo || 'us') + '-' + (c.role || 'infeed') + '&utm_content=yt-' + c.videoId;
 
@@ -297,9 +310,6 @@ function executeCommand(c) {
       .withLongHeadline(longHeadline.slice(0, 90))
       .withDescription(description.slice(0, 70))
       .withVideo(asset);
-
-    if (typeof builder.withHeadline === 'function') builder.withHeadline(headline.slice(0, 15));
-    if (typeof builder.withCallToAction === 'function') builder.withCallToAction('Watch');
 
     var res = builder.build();
     if (!res.isSuccessful()) throw new Error('createVideoAd failed: ' + res.getErrors().join('; '));
