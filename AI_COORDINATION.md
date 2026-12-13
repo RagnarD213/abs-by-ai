@@ -40,7 +40,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
 
 **WV-09:WAIT-SLOT:2026-12-11:Claude:M2.** White kitchen, forest graphics; auto-start armed.
-**DS-85:R4-WAITING:2026-12-12:Codex:M2.** How To Use The Glute Bridge Machine. Dan started the two trims and under-one-minute revision here. Original chat checks M2 capacity every five minutes. No setup.
+[**DS-85:R4-REVIEW:2026-12-13:Codex:M2.**](http://127.0.0.1:11088/) How To Use The Glute Bridge Machine. 59.46s awaiting Dan. No setup.
 **WV-09:HOLD:2026-12-10:Claude:M2.** R2 prepped; awaits WV-08 kitchen/graphics pick.
 **[WV-09:REVIEW:2026-12-12:Claude:M2.](http://127.0.0.1:10919/)** AAG Upsell 1 R2 full cut. Slot released. Neon agy alert was a false positive, cleared (r2/gate/AGY_ALERT_20261212.md).
 
