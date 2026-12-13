@@ -25,6 +25,7 @@ if (fs.existsSync(envPath)) {
 const ads = require('../api/client.js');
 const { fetchVideos } = require('./feed.js');
 const vv = require('./video-views.js');
+const { Pool } = require('pg');
 
 async function fetchYtStats(ids) {
   const uniq = [...new Set(ids.filter(Boolean))];
@@ -200,6 +201,31 @@ async function fetchYtStats(ids) {
       const ps = r.adGroupAd.policySummary || {};
       const topics = (ps.policyTopicEntries || []).map(t => t.topic).join(',');
       console.log(`FLAG | ${ps.approvalStatus} (${topics || '-'}) | camp:${r.campaign.id} | ad:${r.adGroupAd.ad.id} | ${r.adGroupAd.ad.name}`);
+    }
+  }
+
+  // 4. Latest hourly Video Views Ads Script sync from Postgres
+  console.log('\n--- HOURLY VIDEO VIEWS SCRIPT HEARTBEAT ---');
+  const dbUrl = process.env.DATABASE_PUBLIC_URL || process.env.DATABASE_URL;
+  if (!dbUrl) {
+    console.log('No DATABASE_PUBLIC_URL set; skipping script heartbeat check.');
+  } else {
+    const pool = new Pool({ connectionString: dbUrl, ssl: { rejectUnauthorized: false } });
+    try {
+      const r = await pool.query(
+        "SELECT id, at, dry_run, enabled, report, results, results_at FROM ytads_runs WHERE snapshot->>'kind' = 'video-views' ORDER BY id DESC LIMIT 1"
+      );
+      if (!r.rows.length) {
+        console.log('No video-views script run recorded yet.');
+      } else {
+        const row = r.rows[0];
+        const ageMin = Math.round((Date.now() - new Date(row.at).getTime()) / 60000);
+        const resCount = Array.isArray(row.results?.results) ? row.results.results.length : 0;
+        const fails = Array.isArray(row.results?.results) ? row.results.results.filter(x => !x.ok && !x.skipped).length : 0;
+        console.log(`Run #${row.id} | ${ageMin} min ago (${new Date(row.at).toISOString()}) | live:${!row.dry_run} | spotlight:${row.report?.spotlight?.videoId || 'none'} | rescue:${!!row.report?.rescueActive} | results:${resCount} (${fails} failed)`);
+      }
+    } finally {
+      await pool.end();
     }
   }
 
