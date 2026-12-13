@@ -1,7 +1,7 @@
 ---
-id: TBD
-post_id: TBD
-slug: TBD
+id: -YVGqBSwpZM
+post_id: 1513
+slug: 3-healthy-foods-that-made-me-fat
 title: 3 Healthy Foods That Made Me Fat
 excerpt: Trail mix, dried fruit and coconut water are high in calories and easy to overeat. Why they made me fat, and what I snack on instead.
 ---
