@@ -2,6 +2,10 @@
 
 Before review read “Every B-roll insert is corrected and checked in the finished film” and “Benchmark every video against approved Claude/Codex masters”. Inspect the actual final rendered appearance. If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan.
 
+## Physical prop motion (Dan, 2026-12-14)
+
+In realistic footage, never make a prop move by itself through AI or editing. For a can turn, show a hand making contact before the can moves. Check that the grip, wrist, rigid can, printed label, rims, contact shadow and reflection agree through the turn and release. A smooth turn with no visible cause fails. Cut directly to the back label if the grip cannot be made convincing. Check every backup at normal speed and through contact frame by frame.
+
 ## When to ask Dan for video review
 
 Dan, December 14, 2026. “Don't do micro reviews like this going forward.” This applies to Dan’s review rounds across video formats, day and night, including revisions and handoffs. It supersedes older instructions to send tiny, single-choice pages.
