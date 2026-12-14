@@ -1,16 +1,7 @@
 {
-"generated": "2026-12-13T12:21:27+00:00",
+"generated": "2026-12-14T12:21:45+00:00",
 "cap": 200,
 "scheduled": [
-{
-"id": "7631642",
-"platform": "youtube",
-"when": "2026-12-13T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Trail mix, dried fruit and coconut water are sold as health foods, but they're high in calories and very easy ",
-"batch": ""
-},
 {
 "id": "7723674",
 "platform": "facebook",
