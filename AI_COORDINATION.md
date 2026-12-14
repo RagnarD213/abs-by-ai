@@ -28,7 +28,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**[RA-45:R4-review:M2:Codex:2026-12-14.](http://127.0.0.1:18948/)**
+**RA-45:R5-M2:Codex:2026-12-14.**
 
 **RA-39:R1-M6:QUEUED:2026-12-14:Codex.**
 

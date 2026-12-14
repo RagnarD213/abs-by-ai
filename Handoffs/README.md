@@ -26,7 +26,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [What To Do Your First Day At The Gym Setup](handoff-20261213-ds95-first-day-at-the-gym-setup.md), December 13, 2026. Open for Dan to start in Codex on the M6 with GPT-6.3 Astra, High. Begin with the cover review. Release clearance stays open.
 
-- [AD | All American Greens: Can This Green Powder Fight Hunger?](handoff-20261214-RA-45-round5-aag-s03.md) December 14, 2026. [Round 4](http://127.0.0.1:18948/) awaits review. Dan starts Round 5 manually on M2 after his decision on the stir, presenter finish and full render.
 
 
 - [How To Do Lat Pulldowns SFC Setup](handoff-20261212-ds86-how-to-do-lat-pulldowns-setup.md), 2026-12-12. **OPEN. Dan starts in Codex on the M6, GPT-6.3 Astra High.** Round 3 edit approved. Blind cover review, setup backups and organic release placement pending.
@@ -416,6 +415,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [AD | All American Greens: Can This Green Powder Fight Hunger?](handoff-20261214-RA-45-round5-aag-s03.md) Dan started Round 5 on M2, December 14, 2026. Replace only the stir. Full render held.
 
 - [All American Greens Upsell 4: Abs By AI, Round 2](handoff-20261212-wv12-aag-upsell4-r2-codex.md) reviewed December 13. Picks carried into Round 3.
 
