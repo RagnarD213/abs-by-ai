@@ -9,9 +9,7 @@
     "assistant::Check on pool Wed/Thurs",
     "assistant::Take out trash",
     "assistant::Take bulk trash and recycling and put them back",
-    "assistant::Take in mail and amazon packages",
-    "assistant::Laundry 12/6th",
-    "assistant::Empty dishwasher"
+    "assistant::Take in mail and amazon packages"
   ],
   "log": {
     "health::Shower": [
@@ -249,8 +247,6 @@
     "assistant::Check on pool Wed/Thurs": "2026-11-26",
     "assistant::Take out trash": "2026-11-26",
     "assistant::Take bulk trash and recycling and put them back": "2026-11-26",
-    "assistant::Take in mail and amazon packages": "2026-11-26",
-    "assistant::Laundry 12/6th": "2026-12-07",
-    "assistant::Empty dishwasher": "2026-12-07"
+    "assistant::Take in mail and amazon packages": "2026-11-26"
   }
 }
