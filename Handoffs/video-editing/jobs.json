@@ -7732,12 +7732,12 @@
    "claude": "AD (All American Greens long ad). Name this chat \"AAG L08 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-55-all-american-greens-l08-does-your-soup-contain-toxins.md`: cut \"All American Greens L08: Does Your Soup Contain Toxins?\" from the 12/08 shoot, rolls C2000. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (All American Greens long ad). Name this chat \"AAG L08 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-55-all-american-greens-l08-does-your-soup-contain-toxins.md`: cut \"All American Greens L08: Does Your Soup Contain Toxins?\" from the 12/08 shoot, rolls C2000. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key. Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "in_progress",
-   "note": "M2 opening review 2. Keep review 1 intact. Retain verified Neon and resolve findings. Missing Astra on the frozen packet.",
+   "state": "delivered",
+   "note": "Round 4 motion previews only. Awaiting Dan on the can turn and the continuous soup-to-covered-plates sequence. Full-ad sound and cutaway checks remain open. http://127.0.0.1:18960/",
    "order": 292,
-   "updated": "2026-12-13",
+   "updated": "2026-12-14",
    "by": "Codex",
-   "rev": 6,
+   "rev": 12,
    "syncedRev": 0,
    "hold": "",
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
@@ -7745,8 +7745,8 @@
    "editor": "Codex",
    "needs": "",
    "review_ready_at": 1797115983.835347,
-   "review_question": "Review the 58-second opening. Choose color, framing, voice, study graphics, soup props and covered bowls. At 0:47, keep the enlarged label or use a smaller can with a realistic back panel?",
-   "review_url": "http://127.0.0.1:18957/"
+   "review_question": "Review the can turn at 0:03.7 to 0:05.2 and the counter change at 0:04 to 0:09 and 0:11 to the end. Keep both timings or request changes?",
+   "review_url": "http://127.0.0.1:18960/"
   },
   {
    "id": "RA-56",

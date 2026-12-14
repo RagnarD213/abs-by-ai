@@ -350,7 +350,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [RA-52](RA-52-all-american-greens-s10-the-bitter-leaf-you-throw-away-that.md) | All American Greens S10: The Bitter Leaf You Throw Away That Beats Bloating | C1995 | READY | S |
 | [RA-53](RA-53-all-american-greens-s11-need-all-that-coffee-just-to-make-it.md) | All American Greens S11: Need All That Coffee Just To Make It Through The Afternoon? | C1995 | READY | S |
 | [RA-54](RA-54-all-american-greens-s12-top-3-signs-you-need-to-detox.md) | All American Greens S12: Top 3 Signs You Need To Detox | C1995 | READY | S |
-| [RA-55](RA-55-all-american-greens-l08-does-your-soup-contain-toxins.md) | All American Greens L08: Does Your Soup Contain Toxins? | C2000 | IN PROGRESS | M |
+| [RA-55](RA-55-all-american-greens-l08-does-your-soup-contain-toxins.md) | All American Greens L08: Does Your Soup Contain Toxins? | C2000 | DELIVERED: awaiting Dan | M |
 | [RA-56](RA-56-all-american-greens-l09-is-your-pan-poisoning-you.md) | All American Greens L09: Is Your Pan Poisoning You? | C2000 | READY | M |
 | [RA-57](RA-57-all-american-greens-l10-how-to-age-like-a-classic-corvette.md) | All American Greens L10: How To Age Like A Classic Corvette | C2000 | READY | M |
 | [RO-44](RO-44-you-dont-need-200-grams-of-protein-heres-the-real-number.md) | You Don't Need 200 Grams Of Protein. Here's The Real Number. | C2001 | READY | L |
