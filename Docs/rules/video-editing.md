@@ -2,6 +2,14 @@
 
 Before review read “Every B-roll insert is corrected and checked in the finished film” and “Benchmark every video against approved Claude/Codex masters”. Inspect the actual final rendered appearance. If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan.
 
+## When to ask Dan for video review
+
+Dan, December 14, 2026. “Don't do micro reviews like this going forward.” This applies to Dan’s review rounds across video formats, day and night, including revisions and handoffs. It supersedes older instructions to send tiny, single-choice pages.
+
+- Edit connected scenes through the next point where Dan’s answer would change the work. Before stopping, identify the decision, what it changes and which work can still proceed without it. Finish that work and group the related choices into one playable review with short watch ranges. If nothing needs his input yet, keep editing within the approved scope.
+- Make routine reversible choices in the draft. A pending graphic or small adjustment alone is no reason to stop or repackage footage Dan already saw. For example, carry a study graphic into the next problem and solution, then show them together when the next visual choice matters.
+- Stop at a required approval or an explicit hold. Keep the review focused if Dan asks for a specific isolated check or the decision genuinely blocks further work. Never complete the whole edit or make a full placeholder just to enlarge a review. Keep required approvals before motion and the full render. Client approval procedures stay separate.
+
 ## Presenter and photo checks
 
 Dan, December 13, 2026. For a filmed presenter, a composited set, ordinary props or a camera move alone do not call for an AI animation label. Check the actual picture for deception risk first. Use the scene wording below only for material that warrants it. Keep genuine photo credits. Review generated people, performances, transformations and apparent evidence separately. Check the intro, embedded previews and exported film for stale labels.

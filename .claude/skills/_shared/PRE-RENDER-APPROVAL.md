@@ -1,3 +1,7 @@
+## Daytime and overnight review pacing
+
+Choose each review point using [When to ask Dan for video review](../../../Docs/rules/video-editing.md#when-to-ask-dan-for-video-review). Apply it before the historical examples and approval sequence below.
+
 For sales-video reviews, follow the [direct-response editing rule](VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
 
 ## Shorts from long-form: review vertical drafts first (Dan, 2026-11-16)
@@ -170,8 +174,7 @@ Use the [shared video editing sidebar naming rule](VIDEO-RULES.md#video-editing-
 - **The editor chooses same task versus fresh task automatically** under VIDEO-RULES.md, automatic video rounds. A new round advances the round/title even when it stays in the same task; small follow-ups do not require a fresh session. A new session starts from the previous round's handoff, reads the decisions file, and re-hashes every locked file
   (record expected vs actual) before touching anything. It builds in a new `roundN/` folder and never overwrites a reviewed round.
 - **Show only what changed or is still pending.** Locked items appear as a record list, never as a question. Stay inside the decision
-  budget above (20 in round 1, then 10 or fewer a round); items Claude checked are listed as decided, not asked. A one-variable question (a crop, a transparency) gets its own tiny page so it can be
-  answered the same day. Send a small frame page early and keep working on everything that does not depend on it.
+  budget above (20 in round 1, then 10 or fewer a round); items Claude checked are listed as decided, not asked. Group outstanding choices using [When to ask Dan for video review](../../../Docs/rules/video-editing.md#when-to-ask-dan-for-video-review).
 - **Choices are 2-3 options at most**, on the same frame or the same narration.
 - **Present it on the standard review page** (layout and order: "The review page" section above, Dan 2026-09-30; older references: `wv01-edit/round11/index.html`, `ro01/revision4/index.html`), a header stating what
   is locked, one button per item ID feeding a single lazy player (`preload="none"`; several players crash the browser), one section per
