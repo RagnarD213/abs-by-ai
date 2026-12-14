@@ -27,6 +27,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 ---
 
 # ACTIVE
+
+**RA-39:R1-QUEUED:2026-12-14:Codex.**
 **RA-55:ACTIVE:2026-12-13:Codex:M2.** R2 opening awaiting Astra. Keep verified Neon.
 
 **[DS-80 — COVER R2 2026-12-11, Codex M6.](http://127.0.0.1:23981/)** Five real-footage revisions ready. Awaiting the cover pick and delivery clearance.
