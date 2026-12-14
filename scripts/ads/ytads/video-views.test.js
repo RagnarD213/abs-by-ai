@@ -185,4 +185,26 @@ function makeSnapshot(ads = [], overrides = {}) {
   assert.ok(!res.commands.some(c => c.op === 'createVideoAd' && c.adGroupId === '2001'));
 }
 
+// 7. REST API createVideoAd builder includes businessName + logoImages, and adds CTA only for rescue
+{
+  const infeedOp = vv.buildVideoResponsiveAdOp({
+    cid: '3427170837',
+    videoAssetRn: 'customers/3427170837/assets/999',
+    cmd: { adGroupId: '202897296636', adName: 'VV test', videoId: '4a55jDzpPL0', geo: 'us', role: 'fitness', copy: BASE_COPY },
+  });
+  const vra = infeedOp.adGroupAdOperation.create.ad.videoResponsiveAd;
+  assert.strictEqual(vra.businessName.text, 'SixPackAbs.com');
+  assert.strictEqual(vra.logoImages[0].asset, 'customers/3427170837/assets/447257134735');
+  assert.strictEqual(vra.callToActions, undefined);
+
+  const rescueOp = vv.buildVideoResponsiveAdOp({
+    cid: '3427170837',
+    videoAssetRn: 'customers/3427170837/assets/999',
+    cmd: { adGroupId: '202868845597', adName: 'VV rescue', videoId: '4a55jDzpPL0', geo: 'us', role: 'rescue', copy: BASE_COPY },
+  });
+  const vraR = rescueOp.adGroupAdOperation.create.ad.videoResponsiveAd;
+  assert.strictEqual(vraR.callToActions[0].text, 'Watch now');
+  assert.ok(vraR.headlines[0].text.length <= 15);
+}
+
 console.log('ALL VIDEO VIEWS PACING TESTS PASSED');

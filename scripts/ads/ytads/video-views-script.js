@@ -16,7 +16,9 @@
 
 var SERVER = 'https://absbyai.com';
 var KEY = 'PASTE_YTADS_KEY_HERE'; // = YTADS_KEY on Railway. Never commit a real key.
-var SCRIPT_VERSION = 1;
+var SCRIPT_VERSION = 2;
+var DEFAULT_BUSINESS_NAME = 'SixPackAbs.com';
+var DEFAULT_LOGO_ASSET_ID = 447257134735; // sixpackabs-logo-square-google-ads-1200.png (1200x1200)
 
 function main() {
   var cid = AdsApp.currentAccount().getCustomerId().replace(/-/g, '');
@@ -208,6 +210,41 @@ function findVideoAd(adGroupId, adId) {
   return it.hasNext() ? it.next() : null;
 }
 
+function ensureLogoImageAsset() {
+  var it = AdsApp.adAssets().assets().withIds([DEFAULT_LOGO_ASSET_ID]).get();
+  if (it.hasNext()) return it.next();
+  var q = AdsApp.search(
+    "SELECT asset.id FROM asset WHERE asset.type = 'IMAGE' " +
+    "AND asset.name = 'sixpackabs-logo-square-google-ads-1200.png' LIMIT 1"
+  );
+  if (q.hasNext()) {
+    var it2 = AdsApp.adAssets().assets().withIds([Number(q.next().asset.id)]).get();
+    if (it2.hasNext()) return it2.next();
+  }
+  throw new Error('logo image asset not found: ' + DEFAULT_LOGO_ASSET_ID);
+}
+
+function buildResponsiveVideoAdOp(agc, opts) {
+  var builder = agc.newVideoAd().responsiveVideoAdBuilder()
+    .withAdName(opts.adName)
+    .withFinalUrl(opts.finalUrl)
+    .withLongHeadline(opts.longHeadline)
+    .withDescription(opts.description)
+    .withVideo(opts.videoAsset);
+
+  if (typeof builder.withBusinessName === 'function') {
+    builder.withBusinessName(opts.businessName);
+  }
+  if (typeof builder.withLogoImages === 'function') {
+    builder.withLogoImages([opts.logoAsset]);
+  }
+  if (opts.includeCta) {
+    if (typeof builder.withCallToAction === 'function') builder.withCallToAction('Watch now');
+    if (typeof builder.withHeadline === 'function') builder.withHeadline(opts.shortHeadline);
+  }
+  return builder.build();
+}
+
 function ensureYouTubeVideoAsset(videoId) {
   var q = AdsApp.search("SELECT asset.id, asset.resource_name FROM asset WHERE asset.type = 'YOUTUBE_VIDEO' AND asset.youtube_video_asset.youtube_video_id = '" + videoId + "'");
   if (q.hasNext()) {
@@ -286,25 +323,33 @@ function executeCommand(c) {
     var agc = findVideoAdGroup(c.adGroupId);
     if (!agc) throw new Error('video ad group not found: ' + c.adGroupId);
     var asset = ensureYouTubeVideoAsset(c.videoId);
+    var logoAsset = ensureLogoImageAsset();
     var copy = c.copy || {};
     var shortHeadline = ((copy.headlines && copy.headlines[0]) || 'Watch Video').slice(0, 15);
     var longHeadline = (copy.longHeadlines && copy.longHeadlines[0]) || (copy.headlines && copy.headlines[0]) || 'Practical Fitness Breakdown';
     var description = (copy.descriptions && copy.descriptions[0]) || 'Practical training and nutrition walkthrough by Daniel Rose.';
     var finalUrl = 'https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=vv-' + (c.geo || 'us') + '-' + (c.role || 'infeed') + '&utm_content=yt-' + c.videoId;
 
-    var builder = agc.newVideoAd().responsiveVideoAdBuilder()
-      .withAdName(c.adName)
-      .withFinalUrl(finalUrl)
-      .withLongHeadline(longHeadline.slice(0, 90))
-      .withDescription(description.slice(0, 70))
-      .withVideo(asset);
+    var opts = {
+      adName: c.adName,
+      finalUrl: finalUrl,
+      businessName: DEFAULT_BUSINESS_NAME,
+      logoAsset: logoAsset,
+      shortHeadline: shortHeadline,
+      longHeadline: longHeadline.slice(0, 90),
+      description: description.slice(0, 70),
+      videoAsset: asset,
+      includeCta: c.role === 'rescue',
+    };
 
-    if (c.role === 'rescue') {
-      if (typeof builder.withCallToAction === 'function') builder.withCallToAction('Watch now');
-      if (typeof builder.withHeadline === 'function') builder.withHeadline(shortHeadline);
+    var res = buildResponsiveVideoAdOp(agc, opts);
+    if (!res.isSuccessful() && !opts.includeCta) {
+      var errText = res.getErrors().join('; ');
+      if (/callToAction|headline/i.test(errText)) {
+        opts.includeCta = true;
+        res = buildResponsiveVideoAdOp(agc, opts);
+      }
     }
-
-    var res = builder.build();
     if (!res.isSuccessful()) throw new Error('createVideoAd failed: ' + res.getErrors().join('; '));
     var created = res.getResult();
     out.adId = String(created.getId());
