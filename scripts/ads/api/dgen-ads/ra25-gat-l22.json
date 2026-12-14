@@ -1,0 +1,43 @@
+{
+  "job": "RA-25",
+  "status": "DRAFT_NOT_SUBMITTED",
+  "accountId": null,
+  "campaignId": null,
+  "adGroupId": null,
+  "authorizedBudget": null,
+  "youtubeId": "gOEPpw2CI5I",
+  "thumbnailApprovedSha256": "b56ef021afa65ea7ba69a918ac5dee7017ecb67d1aaadb85819b1d41369be55a",
+  "masterSha256": "3803f9226c6aaf31ff1a5b348f80a722b8caecd74f50374e93c40e897f14a6cc",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t-quiz?utm_source=google&utm_medium=video_ad&utm_campaign=gat-l22-the-scene-the-rewind-the-explanation&utm_content=16x9-r19",
+  "requestedStatusWhenPlaced": "PAUSED",
+  "paidSpendChanged": false,
+  "pending": [
+    "Confirm acquisition customer, campaign, group and budget. Preserve pauses.",
+    "Obtain approved paid ad text for this film.",
+    "Verify group domain, tracking and purchase goal before full validation. Do not launch spending."
+  ],
+  "youtubeUrl": "https://youtu.be/gOEPpw2CI5I",
+  "thumbnail": "Round 2 X1",
+  "paidAdText": null,
+  "asOf": "2026-12-14",
+  "checkedCustomerId": "3427170837",
+  "youtubeAssetValidationOnly": "PASS",
+  "fullAdValidated": false,
+  "submitted": false,
+  "servingInCheckedAccount": false,
+  "conversionObserved": {
+    "resourceName": "customers/3427170837/conversionActions/7907328453",
+    "status": "ENABLED",
+    "id": "7907328453",
+    "name": "Great Again T Purchase",
+    "primaryForGoal": false
+  },
+  "quizTest": {
+    "questions": 4,
+    "salesVideo": true,
+    "orderLinks": 12,
+    "orderPageHTTP": 200,
+    "trackingRetained": true,
+    "paidClickAndPurchaseTested": false
+  }
+}

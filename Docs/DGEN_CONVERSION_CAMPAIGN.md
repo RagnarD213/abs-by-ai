@@ -936,3 +936,7 @@ Ad group `200913806626` "RA-09 Do You Think AI Is Changing The World", ENABLED, 
 ## 2026-12-11 · Great Again T S13
 
 [RA-34 Round 11](https://youtu.be/N36HQt874qM) is Unlisted HD with X2 and English captions. The [paid draft](../scripts/ads/api/dgen-ads/ra34-gat-s13.json) awaits placement details, approved ad text and purchase attribution. [Setup receipt](RA34_GAT_S13_AD_SETUP_RECEIPT_20261211.md). No budget or serving changes.
+
+## 2026-12-14 · Great Again T L22: The Scene, The Rewind, The Explanation
+
+[Unlisted HD with X1](https://youtu.be/gOEPpw2CI5I). The YouTube asset passed validation only. No matching acquisition campaign or group was found. Great Again T Purchase is secondary. [Placement draft](../scripts/ads/api/dgen-ads/ra25-gat-l22.json) awaits the campaign, budget and approved paid text. No spend or serving change. [Receipt](RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md).

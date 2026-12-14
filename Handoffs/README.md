@@ -471,6 +471,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | [handoff-20260902-google-ads-engagement-champion-automation.md](handoff-20260902-google-ads-engagement-champion-automation.md) | built 09-03, switched ON 2026-09-08 (first live run 22:00 UTC); operating doc `Docs/YTADS.md` |
 
 ## All dated handoffs (newest first) — executed / superseded unless listed as Open above
+- [Great Again T L22: The Scene, The Rewind, The Explanation, paid ad setup](handoff-20261213-ra25-gat-l22-ad-setup.md), December 13, 2026. [Unlisted HD with X1](https://youtu.be/gOEPpw2CI5I) verified December 14. Paid placement pending. [Receipt](../Docs/RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md).
+
 
 - [Music licensing: check for replies from the two song creators](handoff-20261206-music-licensing-reply-check.md): **DONE 2026-12-06: Mind Over Chaos replied (open to discussing); Street Delight none. See music brief.** Claude Sonnet 5 medium. Read-only check of YouTube notifications, the 12 @danrosefit comment threads and Gmail for replies about licensing "Do It Tired" or "Version 2.0"; reports exact words, updates the music brief.
 - [handoff-20261113-flow-credits-ai-clips-batch-2-3.md](handoff-20261113-flow-credits-ai-clips-batch-2-3.md), **Executed 2026-11-13 to 11-15, Claude.** Batch 2 (A0255-A0262) and batch 3 (A0263-A0271) made, approved by Dan and filed; receipt `Docs/FLOW_CREDITS_CLIPS_RECEIPT_20261128.md`; next: batch 4 handoff.
