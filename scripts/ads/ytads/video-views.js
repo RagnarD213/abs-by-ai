@@ -226,6 +226,17 @@ function planVideoViews({
   }
 
   // 3. Determine which videos are under 1,200 views and pick the #1 Newest-First Spotlight
+  const hasSpotlightClock = state && Object.prototype.hasOwnProperty.call(state, 'spotlightSinceByVideo');
+  const spotlightSinceByVideo = (state && state.spotlightSinceByVideo) || {};
+  const rescueHoursFor = (videoId, ageHours) => {
+    if (!hasSpotlightClock) return ageHours;
+    const sinceIso = spotlightSinceByVideo[videoId];
+    if (!sinceIso) return 0; // First time entering spotlight — give In-Feed 48h before In-Stream Rescue
+    const sinceMs = Date.parse(sinceIso);
+    if (!Number.isFinite(sinceMs)) return 0;
+    return Math.max(0, +((nowMs - sinceMs) / 3600e3).toFixed(1));
+  };
+
   const under1200 = [];
   for (const v of videoMap.values()) {
     if (v.viewCount == null) {
@@ -233,18 +244,20 @@ function planVideoViews({
       continue;
     }
     const ageHours = v.pubMs ? +((nowMs - v.pubMs) / 3600e3).toFixed(1) : 0;
+    const rescueHours = rescueHoursFor(v.id, ageHours);
     const entry = {
       videoId: v.id,
       title: v.title,
       viewCount: v.viewCount,
       ageHours,
+      spotlightHours: rescueHours,
       expectedViews: expectedViewsAt(ageHours),
-      rescueEligible: shouldTriggerRescue(v.viewCount, ageHours),
+      rescueEligible: shouldTriggerRescue(v.viewCount, rescueHours),
       slaStatus: v.viewCount >= VIEW_THRESHOLD
         ? 'HIT_1200'
         : ageHours >= SLA_HOURS
           ? 'MISSED_72H_SLA'
-          : shouldTriggerRescue(v.viewCount, ageHours)
+          : shouldTriggerRescue(v.viewCount, rescueHours)
             ? 'IN_STREAM_RESCUE'
             : v.viewCount >= expectedViewsAt(ageHours) * 0.75
               ? 'ON_PACE'
@@ -258,15 +271,15 @@ function planVideoViews({
       const vAds = managedAds.filter(a => a.videoId === v.id);
       const r2Ads = vAds.filter(a => a.isR2);
       const permanentlyDead = r2Ads.length > 0 && r2Ads.every(a => a.approval === 'DISAPPROVED');
-      if (!permanentlyDead) under1200.push({ ...v, ageHours });
+      if (!permanentlyDead) under1200.push({ ...v, ageHours, rescueHours });
     }
   }
 
   under1200.sort((a, b) => b.pubMs - a.pubMs);
   const spotlight = under1200[0] || null;
-  const rescueActive = spotlight ? shouldTriggerRescue(spotlight.viewCount, spotlight.ageHours) : false;
+  const rescueActive = spotlight ? shouldTriggerRescue(spotlight.viewCount, spotlight.rescueHours) : false;
   report.spotlight = spotlight
-    ? { videoId: spotlight.id, title: spotlight.title, viewCount: spotlight.viewCount, ageHours: spotlight.ageHours, rescueActive }
+    ? { videoId: spotlight.id, title: spotlight.title, viewCount: spotlight.viewCount, ageHours: spotlight.ageHours, spotlightHours: spotlight.rescueHours, rescueActive }
     : null;
   report.rescueActive = rescueActive;
 

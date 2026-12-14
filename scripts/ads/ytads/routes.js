@@ -422,17 +422,21 @@ module.exports = function mountYtads(app, { pool }) {
       const copyByVideo = new Map();
       const tameCopyByVideo = new Map();
       const lastSpotlightByGeo = {};
+      const spotlightSinceByVideo = {};
       const lastBumpAtByAdGroup = {};
       for (const e of evRows) {
         if (e.event === 'headlines' && e.detail && e.detail.set) copyByVideo.set(e.video_id, e.detail.set);
         if (e.event === 'retrycopy' && e.detail && e.detail.set) tameCopyByVideo.set(e.video_id, e.detail.set);
-        if (e.event === 'vv:spotlight' && e.campaign_key && e.video_id) lastSpotlightByGeo[e.campaign_key] = e.video_id;
+        if (e.event === 'vv:spotlight' && e.campaign_key && e.video_id) {
+          lastSpotlightByGeo[e.campaign_key] = e.video_id;
+          if (!spotlightSinceByVideo[e.video_id]) spotlightSinceByVideo[e.video_id] = new Date(e.at).toISOString();
+        }
         if (e.event === 'vv:bid_bump' && e.ad_id) lastBumpAtByAdGroup[String(e.ad_id)] = new Date(e.at).toISOString();
       }
 
       const planOnce = () => videoViews.planVideoViews({
         snapshot, videos, ytStats, copyByVideo, tameCopyByVideo,
-        state: { lastSpotlightByGeo, lastBumpAtByAdGroup },
+        state: { lastSpotlightByGeo, spotlightSinceByVideo, lastBumpAtByAdGroup },
         now: new Date(), skiplist: cfg.skiplist, startDate: '2026-12-01',
       });
 

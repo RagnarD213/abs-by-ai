@@ -207,4 +207,41 @@ function makeSnapshot(ads = [], overrides = {}) {
   assert.ok(vraR.headlines[0].text.length <= 15);
 }
 
+// 8. Backlog video (>48h old, <500 views) runs In-Feed first when entering spotlight, and only triggers rescue after 48h in spotlight
+{
+  const pub197h = new Date(NOW - 197 * H).toISOString();
+  const videos = [{ id: 'qvNGMIko6qQ', title: 'Getting Abs At 40 vs 25', description: '', published: pub197h, isShort: false }];
+  const ytStats = new Map([['qvNGMIko6qQ', { viewCount: 178, publishedAt: pub197h, title: 'Getting Abs At 40 vs 25' }]]);
+
+  // First entering spotlight: spotlightSinceByVideo has no entry yet -> In-Feed ONLY (rescueActive = false)
+  const firstRun = vv.planVideoViews({
+    snapshot: makeSnapshot([]),
+    videos,
+    ytStats,
+    copyByVideo: new Map([['qvNGMIko6qQ', BASE_COPY]]),
+    state: { lastSpotlightByGeo: {}, spotlightSinceByVideo: {}, lastBumpAtByAdGroup: {} },
+    now: NOW,
+  });
+  assert.strictEqual(firstRun.report.rescueActive, false);
+  assert.strictEqual(firstRun.report.spotlight.spotlightHours, 0);
+  assert.ok(firstRun.commands.some(c => c.op === 'createVideoAd' && c.role === 'fitness'));
+  assert.ok(!firstRun.commands.some(c => c.op === 'createVideoAd' && c.role === 'rescue'));
+
+  // Still <500 views after 49h IN spotlight -> triggers In-Stream Rescue
+  const after49h = vv.planVideoViews({
+    snapshot: makeSnapshot([]),
+    videos,
+    ytStats,
+    copyByVideo: new Map([['qvNGMIko6qQ', BASE_COPY]]),
+    state: {
+      lastSpotlightByGeo: { us: 'qvNGMIko6qQ', tier1: 'qvNGMIko6qQ' },
+      spotlightSinceByVideo: { qvNGMIko6qQ: new Date(NOW - 49 * H).toISOString() },
+      lastBumpAtByAdGroup: {},
+    },
+    now: NOW,
+  });
+  assert.strictEqual(after49h.report.rescueActive, true);
+  assert.ok(after49h.commands.some(c => c.op === 'createVideoAd' && c.role === 'rescue'));
+}
+
 console.log('ALL VIDEO VIEWS PACING TESTS PASSED');
