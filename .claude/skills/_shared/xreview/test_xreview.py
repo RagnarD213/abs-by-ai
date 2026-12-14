@@ -77,10 +77,22 @@ class TestReview(unittest.TestCase):
             proc=x.neon_process(['/bin/echo','{"status":"SUCCESS"}'],folder,{},log,4)
             self.assertEqual(proc.returncode,0)
             self.assertEqual(json.loads(log.getvalue())['status'],'SUCCESS')
-            with patch.object(x,'stop_neon',side_effect=ValueError('stopped')) as stop:
-                with self.assertRaisesRegex(ValueError,'stopped'):
-                    x.neon_process(['/bin/echo','WARNING: verification required'],folder,{},log,4)
-                stop.assert_called_once()
+            # A notice cannot interrupt the CLI, write a stop file or touch a peer.
+            notice = 'WARNING: verification required'
+            latch = Path(folder)/'agy.lock'
+            with patch.object(x,'LOCK',latch), patch.object(x.sp,'run') as peer:
+                with io.StringIO() as out:
+                    proc=x.neon_process(['/bin/sh','-c','echo "$1" >&2; echo "$2"','sh',
+                                         notice,'{"status":"SUCCESS"}'],folder,{},out,4)
+                    self.assertEqual(proc.returncode,0)
+                    self.assertIn(notice,proc.stderr)
+                    self.assertEqual(json.loads(out.getvalue())['status'],'SUCCESS')
+                with io.StringIO() as out:
+                    proc=x.neon_process(['/bin/sh','-c','echo "$1"; exit 7','sh',notice],folder,{},out,4)
+                    self.assertEqual(proc.returncode,7)
+                    self.assertIn(notice,out.getvalue())
+                self.assertFalse(latch.with_suffix('.STOP').exists())
+                peer.assert_not_called()
 
     def test_schema(self):
         x.verify(report(issue()),'astra',5)

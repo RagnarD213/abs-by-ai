@@ -13,7 +13,7 @@ Claude and Codex may drive Flow any way that works: Chrome UI, page scripts (the
 
 - **Give each parallel job its own Flow project,** so frames are never mis-paired.
 - **Included credits only.** Never click Upgrade, buy credits or enter billing.
-- **Never automate login, password entry, account settings or billing pages.** On any Google warning, CAPTCHA, identity check or unusual-activity prompt, **stop immediately** and tell Dan. Do not click it, reload or retry around it.
+- **Never automate login, password entry, account settings or billing pages.** Continue editing through Google warnings. Follow the [standing Google AI subscription rule](../../../../Docs/rules/ai-generation.md) for failed requests and actual access blocks.
 
 ## 0. Before you start
 
@@ -56,7 +56,7 @@ To cut repetitive Chrome clicking and reduce "We noticed some unusual activity" 
    This writes `JOBDIR/veo/flow-agent-batch.txt` with explicit Veo 3.1 Fast locks (never Quality unless `--dan-asked`), exact aspect ratio, exact duration, x1 count, and exact START/END filenames.
 4. **Submit via Flow Agent:** after uploads finish, toggle the **Agent** pill ON (white), focus the prompt box, insert the single complete batch prompt cleanly (do not submit truncated lines), and click Send once.
 5. **Verify what Flow Agent actually queued:** watch the tiles appear in the grid. Confirm Flow Agent stayed on **Veo 3.1 - Fast** (not Quality) and paired the right START/END frames. Mark each queued clip with `veo.py mark JOBDIR <ID> submitted`. If Flow Agent asks a clarifying question instead of generating, reply once briefly ("Proceed now with Veo 3.1 Fast, x1, exact filenames listed") or fall back to Section 3B below. If Flow Agent mis-pairs frames or refuses the batch, switch to Section 3B (single-clip manual submission) for those clips.
-6. **Collect (Section 6):** download finished clips and run `veo.py collect` (which automatically rejects any clip that does not open on its approved START frame). Stop immediately on any CAPTCHA, unusual-activity notice, credit shortage, or payment/upgrade prompt.
+6. **Collect (Section 6):** download finished clips and run `veo.py collect` (which automatically rejects any clip that does not open on its approved START frame). Leave blocked requests pending and continue available work. Do not submit if credit is insufficient or payment or an upgrade is required.
 
 ## 3B. Fallback: Single-clip manual composer setup (if Flow Agent mis-pairs or for 1 tricky clip)
 

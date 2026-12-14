@@ -40,7 +40,7 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 
 **ai-generation.md**
 - Google AI subscription first for video and images. Keep required Codex subscription comparisons and blind picks. Video uses included Flow credits only. Verify the live balance and displayed cost before submitting. Do not use a paid fallback, even for a rush.
-- Gemini and Flow: any method, any pace (Dan, 2026-12-11). On any Google warning, CAPTCHA, identity check or unusual-activity prompt, stop immediately and tell Dan.
+- Gemini and Flow: any method, any pace (Dan, 2026-12-11). Keep edits running through Google warnings. See the Google AI subscription rule in ai-generation.md.
 - START and END together from the first step. Before pausing for review, archive all outputs in `07 AI Generation Source Archive`, including unused, rejected and unreviewed takes.
 
 **thumbnails-covers.md**
@@ -101,7 +101,7 @@ Standing rule for Claude, Codex and every project. Dan: *"We found out that it i
 - **Still in force (spend and account safety):**
   - Use included subscription credits only. No paid Gemini API or Vertex, no buying credits, no top-ups and no plan upgrades unless Dan says so; the spend caps apply.
   - Never automate Google login, passwords, account settings or billing.
-  - On any Google warning, suspension notice, CAPTCHA, verification or unusual-activity prompt, stop that Google work on both Macs and tell Dan.
+  - For video edits on either Mac, continue through Google warnings (Dan, 2026-12-14). Isolate a failed request and continue other work and reviews. Never bypass a required account check.
 - **Practical:** give each parallel Flow job its own Flow project, so frames are never mis-paired.
 - Handoffs into the interactive Antigravity app still follow "Never start a handoff yourself".
 

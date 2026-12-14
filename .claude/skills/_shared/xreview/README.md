@@ -24,6 +24,6 @@ Review files live in JOB/roundN/xreview. Each run archives prior reports and res
 {"merged_sha256":"<hash of merged.json>","answers":{"F1":"<specific evidence resolving this finding>"}}
 ```
 
-Astra uses ChatGPT at default service tier. Neon uses official agy on the main Google subscription. Use the provider selected by the current review policy. All run at High. No metered provider. No audible playback. The local agy.lock also checks existing CLI processes. A warning stops the local run and triggers a paired-Mac stop request. Immediately tell Dan and confirm both Macs stopped, particularly if the peer was offline. Do not retry or clear agy.STOP while unresolved.
+Astra uses ChatGPT at default service tier. Neon uses official agy on the main Google subscription. Use the provider selected by the current review policy. All run at High. No metered provider. No audible playback. The local agy.lock also checks existing CLI processes. Google warnings are informational. Keep edits running on both Macs. A failed or incomplete review remains pending. Preserve explicit manual stops. See the [Google AI subscription rule](../../../../Docs/rules/ai-generation.md).
 
 Run `python3 -B -m unittest discover -s .claude/skills/_shared/xreview` for offline tests. See [verified methods and timings](RESULTS.md).
