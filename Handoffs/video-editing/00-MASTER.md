@@ -338,7 +338,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | READY | M |
 | [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | READY | M |
 | [RA-42](RA-42-all-american-greens-l07-why-90-of-americans-must-detox.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | READY | M |
-| [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | [R3 counter choices](http://127.0.0.1:19143/) · Dan picks A, B or C at 0:04. [R2](http://127.0.0.1:19043/). Full render held. | S |
+| [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | [C chosen](http://127.0.0.1:19143/C.mp4#t=2.5) · [Round 4 matching dishes](RA-43-round-4-matching-dishes.md) · Dan starts manually. Full render held. | S |
 | [RA-44](RA-44-all-american-greens-s02-are-vegans-healthier.md) | All American Greens S02: Are Vegans Healthier? | C1994 | DRAFT: asset choices waiting for Dan | S |
 | [RA-45](RA-45-all-american-greens-s03-can-this-green-powder-fight-hunger.md) | All American Greens S03: Can This Green Powder Fight Hunger? | C1994 | [Round 3 study graphic](http://127.0.0.1:18947/) pending. X2, Brighter B and E approved. Full render on hold. | S |
 | [RA-46](RA-46-all-american-greens-s04-take-the-detox-quiz.md) | All American Greens S04: Take The Detox Quiz | C1994 | READY | S |

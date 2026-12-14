@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, Round 4](video-editing/RA-43-round-4-matching-dishes.md), 2026-12-14. **OPEN for Dan to start now in Codex on M6.** GPT-6.3 Astra, High. Continue on M2 with counter C. Compare three matching sets of shallow bowls and a plate in motion. Full render held.
+
 - Joint Vigor VSL AD R32, December 14, 2026. **OPEN for Dan to start in Codex on M6.** GPT-6.3 Astra, Max effort, Standard speed. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261214-JOINT-VIGOR-VSL-AD-R32.md`.
 
 - [AD | All American Greens: 3 Toxin-Containing Foods You Should Avoid, Round 2](handoff-20261213-ra37-aag-l02-ad-r2.md), December 13, 2026. [Round 1 reviewed](http://127.0.0.1:14372/). Dan can start the M2 counter comparison now. Full render on hold.
