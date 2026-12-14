@@ -453,7 +453,42 @@ module.exports = function mountYtads(app, { pool }) {
       if (wrote) planned = planOnce();
 
       planned.warnings.push(...warnings);
-      const run = await db.run(dryRun, isLive, { kind: 'video-views', ...snapshot }, planned.commands, { ...planned.report, warnings: planned.warnings });
+
+      // Execute createVideoAd commands server-side via Google Ads REST API v25
+      // (avoids ResponsiveVideoAdBuilder script limitations while the hourly script
+      // still owns VIDEO campaign/adGroup status & Target CPV mutations).
+      const apiCreates = [];
+      let scriptCommands = planned.commands;
+      if (!dryRun) {
+        const createCmds = planned.commands.filter(c => c.op === 'createVideoAd');
+        if (createCmds.length) {
+          const adsClient = require('../api/client.js');
+          const videoAssetCache = new Map();
+          const remaining = [];
+          for (const c of planned.commands) {
+            if (c.op !== 'createVideoAd') {
+              remaining.push(c);
+              continue;
+            }
+            try {
+              const resApi = await videoViews.createVideoAdViaApi(adsClient, c, { videoAssetCache });
+              apiCreates.push({ id: c.id, op: c.op, ok: true, adId: resApi.adId, adGroupId: c.adGroupId, videoId: c.videoId, via: 'rest-api' });
+              await db.event(c.videoId, c.geo || null, resApi.adId || null, c.reason === 'auto_heal_tame_copy' ? 'vv:healed' : 'vv:created', {
+                via: 'rest-api', adName: c.adName, adGroupId: c.adGroupId, role: c.role, reason: c.reason,
+              });
+            } catch (err) {
+              apiCreates.push({ id: c.id, op: c.op, ok: false, error: err.message, adGroupId: c.adGroupId, videoId: c.videoId, via: 'rest-api' });
+              await db.event(c.videoId || null, c.geo || null, c.adGroupId || null, 'error', {
+                via: 'video-views-api', op: c.op, error: err.message, reason: c.reason || null,
+              });
+              warnings.push(`API createVideoAd failed (${c.adGroupId}/${c.videoId}): ${err.message}`);
+            }
+          }
+          scriptCommands = remaining;
+        }
+      }
+
+      const run = await db.run(dryRun, isLive, { kind: 'video-views', ...snapshot }, scriptCommands, { ...planned.report, apiCreates, warnings: planned.warnings });
 
       if (!dryRun && planned.report.spotlight) {
         for (const geo of ['us', 'tier1']) {
@@ -463,12 +498,13 @@ module.exports = function mountYtads(app, { pool }) {
         }
       }
 
-      console.log(`YTADS video-views sync run ${run.id}: ${dryRun ? 'DRY RUN' : 'LIVE'}, spotlight=${planned.report.spotlight ? `${planned.report.spotlight.videoId}(${planned.report.spotlight.viewCount})` : 'none'}, rescue=${planned.report.rescueActive}, ${planned.commands.length} command(s)`);
+      console.log(`YTADS video-views sync run ${run.id}: ${dryRun ? 'DRY RUN' : 'LIVE'}, spotlight=${planned.report.spotlight ? `${planned.report.spotlight.videoId}(${planned.report.spotlight.viewCount})` : 'none'}, rescue=${planned.report.rescueActive}, ${apiCreates.length} apiCreate(s), ${scriptCommands.length} script command(s)`);
       res.json({
         runId: run.id,
         dryRun,
         enabled: isLive,
-        commands: planned.commands,
+        commands: scriptCommands,
+        apiCreates,
         summary: { spotlight: planned.report.spotlight, rescueActive: planned.report.rescueActive, counts: planned.report.counts, slaAlerts: planned.report.slaAlerts, warnings: planned.warnings },
       });
     } catch (e) {

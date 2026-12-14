@@ -47,6 +47,8 @@ const CPV_STEP = 0.01;
 const MIN_HOURS_BETWEEN_BUMPS = 6;
 const HIGH_CPV_HEAL_MIN_SPEND = 3.0;
 const HIGH_CPV_HEAL_THRESHOLD = 0.25;
+const DEFAULT_BUSINESS_NAME = 'SixPackAbs.com';
+const DEFAULT_LOGO_ASSET_ID = '447257134735'; // sixpackabs-logo-square-google-ads-1200.png (1200x1200)
 
 // Standing rule (Dan 2026-11-18): never advertise GLP-1 / restricted pharma terms in metadata.
 const DRUG_RE = /\b(zepbound|ozempic|wegovy|mounjaro|tirzepatide|semaglutide|retatrutide|glp-?1|syringe|needle|vial)\b/i;
@@ -540,8 +542,76 @@ function planVideoViews({
   return { commands, needCopy, needTameCopy, warnings, report };
 }
 
+function buildVideoResponsiveAdOp({ cid, cmd, videoAssetRn, logoAssetRn }) {
+  const copy = cmd.copy || {};
+  const shortHeadline = ((copy.headlines && copy.headlines[0]) || 'Watch Video').slice(0, 15);
+  const longHeadline = ((copy.longHeadlines && copy.longHeadlines[0]) || (copy.headlines && copy.headlines[0]) || 'Practical Fitness Breakdown').slice(0, 90);
+  const description = ((copy.descriptions && copy.descriptions[0]) || 'Practical training and nutrition walkthrough by Daniel Rose.').slice(0, 70);
+  const finalUrl = `https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=vv-${cmd.geo || 'us'}-${cmd.role || 'infeed'}&utm_content=yt-${cmd.videoId}`;
+  const videoResponsiveAd = {
+    businessName: { text: DEFAULT_BUSINESS_NAME },
+    logoImages: [{ asset: logoAssetRn || `customers/${cid}/assets/${DEFAULT_LOGO_ASSET_ID}` }],
+    longHeadlines: [{ text: longHeadline }],
+    descriptions: [{ text: description }],
+    videos: [{ asset: videoAssetRn }],
+  };
+  if (cmd.role === 'rescue') {
+    videoResponsiveAd.headlines = [{ text: shortHeadline }];
+    videoResponsiveAd.callToActions = [{ text: 'Watch now' }];
+  }
+  return {
+    adGroupAdOperation: {
+      create: {
+        adGroup: `customers/${cid}/adGroups/${cmd.adGroupId}`,
+        status: cmd.status === 'PAUSED' ? 'PAUSED' : 'ENABLED',
+        ad: {
+          name: cmd.adName,
+          finalUrls: [finalUrl],
+          videoResponsiveAd,
+        },
+      },
+    },
+  };
+}
+
+async function ensureYouTubeVideoAssetApi(ads, videoId) {
+  const rows = await ads.search(
+    `SELECT asset.resource_name FROM asset WHERE asset.type = 'YOUTUBE_VIDEO' AND asset.youtube_video_asset.youtube_video_id = '${videoId}'`
+  );
+  if (rows.length) return rows[0].asset.resourceName;
+  const r = await ads.mutate(
+    [{ assetOperation: { create: { youtubeVideoAsset: { youtubeVideoId: videoId }, name: `yt ${videoId}` } } }],
+    { note: `video-views: video asset for ${videoId}`, reason: 'video-views' }
+  );
+  return r.results[0];
+}
+
+async function createVideoAdViaApi(ads, cmd, { videoAssetCache = new Map() } = {}) {
+  const cid = String(ads.CID || '3427170837').replace(/-/g, '');
+  let videoAssetRn = videoAssetCache.get(cmd.videoId);
+  if (!videoAssetRn) {
+    videoAssetRn = await ensureYouTubeVideoAssetApi(ads, cmd.videoId);
+    videoAssetCache.set(cmd.videoId, videoAssetRn);
+  }
+  const op = buildVideoResponsiveAdOp({
+    cid,
+    cmd,
+    videoAssetRn,
+    logoAssetRn: `customers/${cid}/assets/${DEFAULT_LOGO_ASSET_ID}`,
+  });
+  const r = await ads.mutate([op], {
+    note: `video-views: create ${cmd.adName}`,
+    reason: cmd.reason || 'video-views',
+  });
+  const rn = (r.results && r.results[0]) || '';
+  const adId = rn.includes('~') ? rn.split('~').pop() : rn;
+  return { ok: true, adId: String(adId), resourceName: rn };
+}
+
 module.exports = {
   planVideoViews,
+  buildVideoResponsiveAdOp,
+  createVideoAdViaApi,
   classifyCampaign,
   classifyAdGroup,
   expectedViewsAt,
@@ -556,4 +626,6 @@ module.exports = {
   BASE_CPV,
   MAX_CPV,
   CPV_STEP,
+  DEFAULT_BUSINESS_NAME,
+  DEFAULT_LOGO_ASSET_ID,
 };
