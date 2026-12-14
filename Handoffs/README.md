@@ -24,7 +24,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [What To Do Your First Day At The Gym Setup](handoff-20261213-ds95-first-day-at-the-gym-setup.md), December 13, 2026. Open for Dan to start in Codex on the M6 with GPT-6.3 Astra, High. Begin with the cover review. Release clearance stays open.
 
-- [AD | All American Greens: Can This Green Powder Fight Hunger?](handoff-20261213-RA-45-round4-aag-s03.md) December 13, 2026. [Round 3 study graphic](http://127.0.0.1:18947/) pending. Dan starts Round 4 on M2 after review. X2, Brighter B and voice E locked. Full render awaits explicit approval.
+- [AD | All American Greens: Can This Green Powder Fight Hunger?](handoff-20261213-RA-45-round4-aag-s03.md) December 14, 2026. Dan can start Round 4 now on M2. Study graphic, X2, Brighter B and AAG sales-video voice E approved. Group the next choices in context. Full render awaits explicit approval.
 
 
 - [How To Do Lat Pulldowns SFC Setup](handoff-20261212-ds86-how-to-do-lat-pulldowns-setup.md), 2026-12-12. **OPEN. Dan starts in Codex on the M6, GPT-6.3 Astra High.** Round 3 edit approved. Blind cover review, setup backups and organic release placement pending.

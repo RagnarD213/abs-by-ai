@@ -9,7 +9,6 @@ Read by the morning brief (`Docs/BOARD_MORNING_MAINTENANCE.md`, decide-or-drop a
 
 - **Great Again T L22: The Scene, The Rewind, The Explanation (Decision since: 2026-12-13).** Confirm the acquisition campaign, group, daily budget and approved paid text, or keep the [placement draft](../scripts/ads/api/dgen-ads/ra25-gat-l22.json) on hold. [X1 installed](https://youtu.be/gOEPpw2CI5I). [Setup receipt](RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md).
 
-- **All American Greens: Can This Green Powder Fight Hunger? (Decision since: 2026-12-12).** [Review the study graphic](http://127.0.0.1:18947/) at 0:05.47 to 0:13, especially the result at 0:08. Approve it, request changes or remove it. X2, Brighter B and voice E are locked. The full render has separate approval.
 
 - **Startup slimdown, video rulebook (Decision since: 2026-12-11).** After seven clean days, December 18 at the earliest, check [the watch log](rules/MISSES.md) and decide whether to approve a separate plan to split VIDEO-RULES.md by format. Keep the complete rulebook in place until then.
 
