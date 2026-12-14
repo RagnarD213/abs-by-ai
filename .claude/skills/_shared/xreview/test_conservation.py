@@ -29,8 +29,89 @@ class Review(unittest.TestCase):
                                 else:
                                     first,last=('astra','neon') if editor=='neon' else ('neon','astra')
                                     target=[first]+(['opus'] if active else [last] if tier=='critical' else [])
-                                self.assertEqual(names,target)
-                                self.assertEqual(p,('antigravity' if google else 'claude-max') if 'opus' in names else None)
+                                if t>=c.JV_RESERVATION and 'opus' in target:
+                                    self.assertEqual(names,['duet' if v=='opus' else v for v in target])
+                                    self.assertEqual(p,'duet-promo-only')
+                                else:
+                                    self.assertEqual(names,target)
+                                    self.assertEqual(p,('antigravity' if google else 'claude-max') if 'opus' in names else None)
+    def test_reservation(self):
+        t=c.JV_RESERVATION
+        for job in ('SRM-JV-R5','Joint Vigor VSL','Joint-Vigor'):
+            self.assertEqual(c.select('astra','critical',job,'VSL',t),(['neon','opus'],'antigravity'))
+            self.assertEqual(c.select('astra','critical',job,'VSL',t,True),(['neon','astra'],None))
+        self.assertEqual(c.select('astra','critical','OTHER','VSL',t),(['neon','duet'],'duet-promo-only'))
+        self.assertEqual(c.select('astra','critical','SRM-JV-OTO1-R2','Joint Vigor Upsell Test VSL',t),
+                         (['neon','duet'],'duet-promo-only'))
+        self.assertEqual(c.select('astra','critical','OTHER','VSL',t-dt.timedelta(seconds=1)),(['neon','opus'],'antigravity'))
+        self.assertEqual(c.select('astra','critical','OTHER','ad',t),(['neon','astra'],None))
+        with self.assertRaises(ValueError):c.route('astra','critical','opus','OTHER','VSL',t)
+        with self.assertRaises(ValueError):x.command('duet',self.base,'',{})
+        names,policy=c.route('astra','critical','astra,neon','OTHER','VSL',t)
+        self.assertEqual(names,['astra','neon'])
+    def test_only_empty_windows(self):
+        t=c.now()
+        w=(t+b.DAY*5).isoformat()
+        s=(t+dt.timedelta(minutes=100)).isoformat()
+        W=dict(id='3p-weekly',window='weekly',remaining_fraction=.5,reset_time=w)
+        S=dict(id='3p-5h',window='5h',remaining_fraction=0,reset_time=s)
+        usage=dict(status='SUCCESS',command=dict(name='usage',data=dict(groups=[dict(name='Claude and GPT models',buckets=[W,S])])))
+        models=c.GOOGLE+'\tClaude Opus 5.5 (High)'
+        for a,z,expected in [(.5,0,s),(0,0,w),(0,.75,w)]:
+            W['remaining_fraction']=a;S['remaining_fraction']=z
+            with self.assertRaises(c.Exhausted) as err:c.quota(models,usage)
+            self.assertEqual(err.exception.reset,expected)
+        W['remaining_fraction']=.5
+        self.assertEqual(c.quota(models,usage)['weekly'],W)
+    def test_duet_private_receipt(self):
+        p=self.base/'duet-promo-abc.json'
+        receipt=dict(report(name='duet'),model=x.MODELS['duet'],provider='duet-promo-only',sha256='abc',round=1,
+                     destination_authorized=True,private_channel=True,paid_usage_credits=False,promo_only=True,
+                     promo_sufficient=True,paid_usd=0,media_limits='Sampled frames, no audio or playback')
+        self.assertIn('error',x.duet_record(self.base,'abc',1,10))
+        for k,v in [('sha256','xyz'),('round',2),('provider','antigravity'),('paid_usage_credits',True),
+                    ('promo_only',False),('promo_sufficient',False),('paid_usd',1),('destination_authorized',False),
+                    ('method','video+audio'),('private_channel',False),('media_limits','')]:
+            x.save(p,dict(receipt,**{k:v}))
+            self.assertIn('error',x.duet_record(self.base,'abc',1,10))
+        x.save(p,receipt)
+        self.assertEqual(x.duet_record(self.base,'abc',1,10)['verdict'],'SHIP')
+    def test_duet_and_watch_are_independent(self):
+        job=self.base/'OTHER'
+        job.mkdir()
+        video=job/'a.mp4'
+        video.write_bytes(b'fixture')
+        brief=job/'R1-BRIEF.md'
+        brief.write_text('plan')
+        checks=job/'check.md'
+        checks.write_text('check')
+        a=SimpleNamespace(job=str(job),round=1,video=video,editor='astra',tier='critical',kind='VSL',brief=brief,checks=checks,
+            title='Sample',only=None,sha256=None,timeout=50,frozen=None)
+        calls=[]
+        def fake(n,*args):
+            calls.append(n)
+            return dict(report(name=n),model=x.MODELS[n],seconds=3,usage={},sha256=x.sha(video))
+        def prep(video,packet,brief,checks,*args):
+            for f,name in [(brief,'plan.md'),(checks,'checks.md'),(x.SKILLS/'_shared/VIDEO-RULES.md','VIDEO-RULES.md'),(x.HERE/'schema.json','schema.json')]:
+                shutil.copyfile(f,packet/name)
+            return 'clip.mp4',10
+        with patch.object(x,'prepare',prep),patch.object(x,'review',fake),patch.object(x,'loan',return_value=contextlib.nullcontext()),patch.object(c,'now',return_value=c.JV_RESERVATION):
+            out=job/'round1/xreview'
+            self.assertEqual(x.run(a),2)
+            self.assertEqual(calls,['neon'])
+            self.assertEqual(list(x.read(out/'merged.json')['failures']),['duet'])
+            digest=x.sha(video)
+            x.save(out/('duet-promo-'+digest+'.json'),dict(report(name='duet'),model=x.MODELS['duet'],
+                provider='duet-promo-only',sha256=digest,round=1,destination_authorized=True,
+                private_channel=True,paid_usage_credits=False,promo_only=True,promo_sufficient=True,
+                paid_usd=0,media_limits='Fixture, sampled pictures only'))
+            self.assertEqual(x.run(a),0)
+            self.assertEqual(calls,['neon'])
+            self.assertEqual(x.read(out/'merged.json')['reviewers'],['neon','duet'])
+            x.clearance(out/'merged.json',digest,'astra',True)
+            video.write_bytes(b'second fixture')
+            self.assertEqual(x.run(a),2)
+            self.assertEqual(calls,['neon','neon'])
     def test_direct(self):
         for model in ('fable','opus'):
             with self.assertRaises(ValueError):x.command(model,self.base,'',{})
@@ -60,7 +141,7 @@ class Review(unittest.TestCase):
         c.returned(event)
         for bad in (dict(model='sonnet'),dict(provider='vertex'),dict(provider=None),dict(model=None)):
             with self.assertRaises(ValueError):c.returned(dict(event,**bad))
-        names,policy=c.route('astra','critical',None,'VSL','',c.EARLY)
+        names,policy=c.route('astra','critical',None,'SRM-JV-R5','Joint Vigor VSL',c.EARLY)
         token=c.CONTEXT.set(policy)
         try:
             with patch.object(c,'now',return_value=c.RESET):

@@ -1,6 +1,24 @@
 # Claude review and production policy
 Dan, December 13, 2026. Applies to both Macs and every editor, worker, agent, handoff and reviewer.
 
+## Joint Vigor and Duet reviews, December 14, 2026, 5:20 p.m. Central
+
+Dan said, “Let's just use this for the Joint Vigor task though and we'll continue doing Duet reviews on everything except Joint Vigor”.
+
+- Reserve Google-hosted Claude Opus 5.5 High for the already authorized Joint Vigor VSL ad review slots. Treat the separate upsell edits as other tasks. When either the weekly or five-hour Claude/GPT allowance is empty, keep that pass pending for Google. Retry only missing work after all empty windows reset and both show live availability. Keep every other check moving. No Duet for the Joint Vigor VSL ad.
+- For other authorized reviews that would have used Opus, use one private Duet pass on promotional credit only. Retain all audiovisual checks, including any separately assigned Astra and Neon passes. This changes the provider for existing review slots on both Macs. It creates no extra reviews or upload permissions. Keep existing pauses and completed reviews. The earlier schedule below governs eligibility, with this change taking precedence over its provider and fallback instructions.
+
+- In the signed-in browser, use [Claude Duet](https://claude.ai/duet) in a fresh private channel. Verify sufficient Duet promotional credit and that paid Usage Credits are off before submitting. No ordinary Claude allowance, paid credits, paid API, settings changes, or other fallback. If the promo route or approved access cannot be verified, record the missing pass and continue unrelated work.
+- Attach the exact review MP4 or a compact copy of that same export. Send only assets authorized for that service; do not upload a confidential client cut without authorization for the destination. Keep the review blind. Ask for timestamped findings from sampled frames and captions, emphasizing the highest-value change to hook, pacing, payoff, offer or CTA and any material blocker. Ask Duet to state which media it could actually inspect.
+- Record Duet (promo-only), not Opus, and the specific export and findings. In the tested workflow Duet could sample frames and measure levels, not watch motion or hear audio. Keep independent Astra/Neon audiovisual review, delivery gates and previous review receipts. Do not duplicate work, restart paused projects, or auto-start a new round. Apply at the next already-authorized review checkpoint.
+
+
+### Recording a Duet check
+
+The editor records the actual private browser review in the job’s `roundN/xreview/duet-promo-<full export SHA256>.json`. Include the exact `sha256`, numeric `round`, `model` set to `Duet (promo-only)`, `provider` set to `duet-promo-only`, and `media_limits` describing what was actually inspected. Record the observed values of `destination_authorized`, `private_channel`, `promo_sufficient`, `promo_only`, `paid_usage_credits` and `paid_usd`. Use the existing review schema for method, complete, evidence, findings and verdict. Include timestamps and the highest-value fix in the evidence. Only the frames and measurements method is accepted. Never manufacture a receipt. Rerun the existing review command to incorporate this record. A missing or invalid receipt remains pending. The tool does not upload to Duet or start a chat.
+
+## Earlier schedule and review eligibility
+
 Applies to all video work on both Macs, including organic content, long and short videos, ads, VSLs, websites, upsells, client/SRM work, demos, trial runs, comparisons, component checks, revisions, retries and direct reviewer calls. Cover Claude agents, Codex, Gemini, queue workers, custom scripts, scheduled work and current handoffs. A rule change alone will miss calls.
 
 - **Before Monday, December 14, 2026 at 1:56:52.280 p.m. Central** (2026-12-14T19:56:52.280Z, exactly 24 hours after Dan’s message), use the Claude-off column for all videos. No Claude reviewer through any provider. Use this fixed timestamp even if installation is later.

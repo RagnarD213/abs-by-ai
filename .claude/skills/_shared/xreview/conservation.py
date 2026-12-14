@@ -42,6 +42,15 @@ def paused():
     except (ValueError,OSError,KeyError,subprocess.SubprocessError):
         return True
 
+# From Dan's Dec 14 change. Keep historical routes for matching receipts.
+JV_RESERVATION = dt.datetime(2026, 12, 14, 23, 20, tzinfo=UTC)
+
+def joint_vigor(job, kind):
+    label = re.sub('[^A-Z0-9]+', ' ', (job + ' ' + kind).upper())
+    if re.search(r'\b(?:UPSELLS?|OTO[0-9]*|DOWNSELLS?)\b', label):
+        return False
+    return bool(re.search(r'\b(?:SRM JV R5|JOINT VIGOR)\b', label))
+
 def select(editor,tier,job,kind,at,hold=False):
     if at.tzinfo is None or tier not in ('routine','critical'):
         raise ValueError('Invalid review time or tier')
@@ -54,6 +63,10 @@ def select(editor,tier,job,kind,at,hold=False):
         names=[other]+(['opus'] if active else [same] if tier=='critical' else [])
     else:
         raise ValueError('Unknown editor')
+    if at >= JV_RESERVATION and 'opus' in names:
+        if not joint_vigor(job,kind):
+            return ['duet' if n=='opus' else n for n in names], 'duet-promo-only'
+        return names, 'antigravity'
     return names, ('antigravity' if google else 'claude-max') if 'opus' in names else None
 
 def grant(title,number,digest,consume=False):
@@ -100,7 +113,7 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None):
         requested=only.split(',')
         if len(set(requested))!=len(requested) or set(requested)-AV-{'opus','fable'}:
             raise ValueError('Invalid comparison')
-        if 'opus' in requested and not provider:
+        if 'opus' in requested and 'opus' not in names:
             raise ValueError('Opus is unavailable for this job')
         if 'fable' in requested:
             if at<RESET:
@@ -136,12 +149,41 @@ def quota(models,data):
         raise ValueError('No live subscription quota')
     group=next(g for g in data['command']['data']['groups'] if g['name']=='Claude and GPT models')
     week=next(b for b in group['buckets'] if b['id']=='3p-weekly' and b['window']=='weekly')
-    if week.get('disabled') or not 0<week['remaining_fraction']<=1 or any(
-            b.get('remaining_fraction',0)<=0 and not b.get('disabled') for b in group['buckets']):
-        raise Exhausted(week['reset_time'])
-    if dt.datetime.fromisoformat(week['reset_time'].replace('Z','+00:00'))<=now():
-        raise ValueError('Stale Antigravity quota')
-    return dict(weekly=week,checked_at=now().isoformat(),model=GOOGLE)
+    active=[bucket for bucket in group['buckets'] if not bucket.get('disabled')]
+    # Immediately after rollover the consumer CLI reports two completely unused
+    # windows, without start/reset times. Check the actual live balances of BOTH.
+    fresh=(len(active)==2 and len(group['buckets'])==2 and
+           {(q.get('id'),q.get('window')) for q in active}=={('3p-weekly','weekly'),('3p-5h','5h')} and
+           all(type(q.get('remaining_fraction')) in (int,float) and q['remaining_fraction']==1 and
+               'reset_time' not in q for q in active))
+    if fresh:
+        return dict(weekly=week,active=active,checked_at=now().isoformat(),model=GOOGLE,
+                    fully_unused=True)
+    reset=week.get('reset_time')
+    if not reset or week.get('disabled') or any(
+            type(q.get('remaining_fraction')) not in (int,float) or not 0<=q['remaining_fraction']<=1
+            for q in active):
+        raise ValueError('Invalid live Antigravity quota')
+    # A positive weekly balance does not remove a five-hour block.
+    # Use only exhausted windows when calculating when a retry can succeed.
+    checked=now()
+    pending=[]
+    for q in active:
+        stamp=q.get('reset_time')
+        if not stamp:
+            if q['remaining_fraction']==0:
+                raise Exhausted('unknown (refresh live usage)')
+            if q['remaining_fraction']==1:
+                continue
+            raise ValueError('Missing Antigravity reset time')
+        expires=dt.datetime.fromisoformat(stamp.replace('Z','+00:00'))
+        if expires.tzinfo is None or expires<=checked:
+            raise ValueError('Stale Antigravity quota')
+        if q['remaining_fraction']==0:
+            pending.append((expires,stamp))
+    if pending:
+        raise Exhausted(max(pending)[1])
+    return dict(weekly=week,active=active,checked_at=checked.isoformat(),model=GOOGLE)
 
 def returned(event):
     model=event.get('model') or event.get('model_id') or (event.get('metadata') or {}).get('model')

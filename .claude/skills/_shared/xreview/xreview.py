@@ -23,7 +23,7 @@ import conservation as policy_rules
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get('EDIT_QUEUE_PROJECT_ROOT', HERE.parents[3]))
 SKILLS = ROOT/'.claude/skills'
-MODELS = dict(opus='claude-opus-5-5', fable='claude-fable-5-2',
+MODELS = dict(duet='Duet (promo-only)', opus='claude-opus-5-5', fable='claude-fable-5-2',
               astra='gpt-6.3-astra', neon='gemini-4-neon-high')
 WATCH = {'astra', 'neon'}
 PAIRS = dict(opus=['astra', 'neon'], fable=['astra', 'neon'],
@@ -281,6 +281,8 @@ def clean_env():
 
 
 def command(name, folder, prompt, env):
+    if name=='duet':
+        raise ValueError('Duet requires a verified private promotional review in the signed-in browser')
     model = MODELS[name]
     def status(*cmd):
         p = sp.run(cmd, env=env, capture_output=True, text=True, timeout=30, check=True)
@@ -569,6 +571,30 @@ def matches_frozen(m,files,digest,number,editor):
             and m['inputs']=={k:files[k] for k in ('plan.md','checks.md','VIDEO-RULES.md')})
 
 
+def verified_duet(rec,digest,number,duration):
+    """A browser receipt covers only the specified export. It cannot supply picture and sound clearance."""
+    if (rec.get('model')!=MODELS['duet'] or rec.get('provider')!='duet-promo-only'
+            or rec.get('sha256')!=digest or rec.get('round')!=number
+            or rec.get('destination_authorized') is not True or rec.get('private_channel') is not True
+            or rec.get('paid_usage_credits') is not False or rec.get('promo_sufficient') is not True
+            or rec.get('promo_only') is not True or rec.get('paid_usd')!=0
+            or not str(rec.get('media_limits') or '').strip() or rec.get('error')):
+        raise ValueError('Unverified Duet (promo-only) receipt, file, round, permissions or media limitations')
+    verify({k:rec[k] for k in read(HERE/'schema.json')['required']},'duet',duration)
+
+
+def duet_record(out,digest,number,duration):
+    file=out/('duet-promo-'+digest+'.json')
+    try:
+        rec=read(file)
+        verified_duet(rec,digest,number,duration)
+        return dict(rec,seconds=rec.get('seconds',0),usage=None)
+    except (KeyError,OSError,ValueError,TypeError,AttributeError) as exc:
+        return dict(model=MODELS['duet'],sha256=digest,provider='duet-promo-only',
+                    usage=None,seconds=0,verdict='INCOMPLETE',
+                    error=f'Duet (promo-only) pending. See Docs/rules/claude-review-budget.md. {file.name}: {exc}'[:600])
+
+
 def run(a):
     video = Path(a.video).resolve(strict=True)
     job = resolve_job(a.job, video)
@@ -654,13 +680,19 @@ def run(a):
                 def group(models):
                     for model in models:
                         proof={'comparison':bool(a.only),'inputs':inputs,'file':digest,'round':a.round,'editor':a.editor,'model':MODELS[model],
-                               'tier':tier,'provider':policy['provider'] if model=='opus' else None,
+                               'tier':tier,'provider':policy['provider'] if model in ('opus','duet') else None,
                                'evidence':{'schema.json':evidence['schema.json']} if model in WATCH else evidence,
                                'instructions':sha(HERE/'BRIEF.md')}
                         key=hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()
                         proofs[model]=key
                         memo=cache/(key+'.json')
                         r=None
+                        if model=='duet':
+                            r=duet_record(out,digest,a.round,duration)
+                            save(out/'duet.json', r)
+                            reports[model]=r
+                            print(MODELS[model],r['verdict'],r.get('error',''),flush=True)
+                            continue
                         if memo.exists() and model!='fable':
                             cached=read(memo)
                             if cached['proof']==proof and cached['hash']==fingerprint(cached['report']):
@@ -732,6 +764,10 @@ def clearance(path, digest, editor, critical=False):
             raise ValueError('Review changed: ' + n)
         r = read(file)
         stamp=m.get('review_route') or {}
+        if n=='duet':
+            if stamp.get('provider')!='duet-promo-only':
+                raise ValueError('Wrong Duet route')
+            verified_duet(r,digest,m['round'],m['duration'])
         if n=='opus' and stamp.get('policy')==policy_rules.POLICY:
             if r.get('provider')!=stamp['provider']:
                 raise ValueError('Wrong Opus provider')
