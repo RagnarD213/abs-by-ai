@@ -33,7 +33,7 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - Disclose AI imagery when viewers could reasonably feel deceived. Moving disclosure: **Dramatization - AI-generated animation**. AI-extended real photos keep the real-photo label.
 - Before building any exercise demo, search the clip library for real footage. Only if none exists generate an AI demo and add it to the next-shoot pickup list. Target 10–15 seconds, never under 10. End with the final complete spoken word and natural decay.
 - Proposed spoken-line cuts: full continuous word-for-word transcript with strikethrough. Exercise B-roll shows active reps.
-- Benchmark side-by-side against an approved same shoot/format Claude or Codex master across colour, voice, B-roll continuity, framing, graphics, and pacing by measurement and by eye at native size.
+- Benchmark side by side with an approved same-shoot/format Claude or Codex master. Measure and view colour, voice, B-roll continuity, framing, graphics and pacing at native size. Reject AI flaws in backups too.
 - Cross-family reviews: Astra or Neon must watch and listen. Opus and Fable judge from frames and audio measurements.
 - Notify Dan right away. Review link and two-box wrap-up in chat AND a macOS notification on his M6. Monitor or schedule a wake-up check.
 - Every video finalization includes a complete setup handoff for Codex in the same reply. Give a ready-to-paste Codex starter with the verified M6 handoff path, model/effort and “start now”. Dan starts the setup chat himself.

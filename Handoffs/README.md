@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- Joint Vigor VSL AD R32, December 14, 2026. **OPEN for Dan to start in Codex on M6.** GPT-6.3 Astra, Max effort, Standard speed. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261214-JOINT-VIGOR-VSL-AD-R32.md`.
+
 - [AD | All American Greens: 3 Toxin-Containing Foods You Should Avoid, Round 2](handoff-20261213-ra37-aag-l02-ad-r2.md), December 13, 2026. [Round 1 reviewed](http://127.0.0.1:14372/). Dan can start the M2 counter comparison now. Full render on hold.
 
 - [All American Greens Upsell 4: Abs By AI, Round 3](handoff-20261213-wv12-aag-upsell4-r3-codex.md), December 13, 2026. Dan starts in Codex with GPT-6.3 Astra Max. M2. Compare stand heights and three car motions before the full render. Astra and Neon reviews only.
