@@ -4692,6 +4692,26 @@
           "reason": "Silent hands-on-hips tail; exact final speech end to be measured before trim"
         }
       ]
+    },
+    {
+      "id": "ra45-r4-smoothie-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "RA-45/r4/review/preview.mp4",
+      "sha256": "7683ebf08dda83b1fb34fa331ffd402f11572ea7a086a30c500511b501f70696",
+      "bytes": 43401271,
+      "excerpt": [
+        22.689333,
+        2.068733
+      ],
+      "dan": "Okay I hate this use of the greens canister and the mixing shot at 23 seconds in the clip. We want to sell them on a delicious smoothie, not give the impression this is just a VSL that's going to pitch them on a product. You're giving them the impression that we're just going to pitch them on a product in the VSL, not that they're going to get a valuable smoothie recipe.",
+      "must_trigger": [
+        "style:recipe_invitation"
+      ],
+      "must_pass": [],
+      "measured": "Round 4 partial, 992 frames at 30000/1001. Rejected frames 680 through 741 only. Keep the other shots and audio.",
+      "notes": "Manual editorial check. The smoothie invitation needs a sip followed by enjoyment without a product or mixing reveal. No automatic gate or threshold change."
     }
   ]
 }

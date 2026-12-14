@@ -2,6 +2,14 @@
 
 Before review read “Every B-roll insert is corrected and checked in the finished film” and “Benchmark every video against approved Claude/Codex masters”. Inspect the actual final rendered appearance. If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan.
 
+## Sell the click in ads leading to a VSL (Dan, 2026-12-14)
+
+Choose the shot for the reason someone would tap. Before approving a cutaway, name what the viewer hopes to learn or experience. Show why that outcome is worth the click. Keep the answer for the next video. Avoid shots that announce a sales presentation or turn the invitation into a product demonstration.
+
+For All American Greens smoothie ads, keep the canister, scoop, powder going into water and mixing process out of the recipe invitation. Show the appeal of the finished smoothie. Let the viewer see someone take a sip, lower the glass and smile with genuine enjoyment. Keep the green drink and expression clear of captions. Preserve approved ingredient shots used to introduce the problem. A shot approved for a sales video or upsell still needs a separate decision about whether it fits the ad.
+
+Editor and independent reviewers watch the invitation with the surrounding dialogue at phone size. Check that a viewer can see the promised benefit and still has a reason to click. Replace any product reveal that gives away the recipe, even when its motion and color are perfect.
+
 ## Physical prop motion (Dan, 2026-12-14)
 
 In realistic footage, never make a prop move by itself through AI or editing. For a can turn, show a hand making contact before the can moves. Check that the grip, wrist, rigid can, printed label, rims, contact shadow and reflection agree through the turn and release. A smooth turn with no visible cause fails. Cut directly to the back label if the grip cannot be made convincing. Check every backup at normal speed and through contact frame by frame.
