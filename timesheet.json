@@ -1,33 +1,6 @@
 {
   "active": null,
-  "entries": [
-    {
-      "start": "2026-12-15T18:55:59.409Z",
-      "end": "2026-12-15T18:56:02.423Z",
-      "seconds": 3,
-      "segments": [
-        {
-          "from": 0,
-          "task": null
-        }
-      ]
-    },
-    {
-      "start": "2026-12-15T18:56:26.969Z",
-      "end": "2026-12-15T18:56:49.507Z",
-      "seconds": 23,
-      "segments": [
-        {
-          "from": 0,
-          "task": "Put all non-cardboard trash items in junk room into trash bags. Leave in spare room, do not put in trash yet"
-        },
-        {
-          "from": 6,
-          "task": null
-        }
-      ]
-    }
-  ],
+  "entries": [],
   "payments": [
     {
       "paidAt": "2026-09-01T21:48:43.000Z",
@@ -293,6 +266,39 @@
           "start": "2026-12-07T15:49:44.142Z",
           "end": "2026-12-07T16:12:50.698Z",
           "seconds": 1387
+        }
+      ]
+    },
+    {
+      "paidAt": "2026-12-15T18:57:07.816Z",
+      "seconds": 26,
+      "sessions": 2,
+      "entries": [
+        {
+          "start": "2026-12-15T18:55:59.409Z",
+          "end": "2026-12-15T18:56:02.423Z",
+          "seconds": 3,
+          "segments": [
+            {
+              "from": 0,
+              "task": null
+            }
+          ]
+        },
+        {
+          "start": "2026-12-15T18:56:26.969Z",
+          "end": "2026-12-15T18:56:49.507Z",
+          "seconds": 23,
+          "segments": [
+            {
+              "from": 0,
+              "task": "Put all non-cardboard trash items in junk room into trash bags. Leave in spare room, do not put in trash yet"
+            },
+            {
+              "from": 6,
+              "task": null
+            }
+          ]
         }
       ]
     }
