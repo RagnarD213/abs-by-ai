@@ -5,6 +5,10 @@
       {
         "from": 0,
         "task": "Fold laundry"
+      },
+      {
+        "from": 215,
+        "task": "Do pool chemicals"
       }
     ]
   },
