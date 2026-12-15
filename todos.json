@@ -324,6 +324,13 @@
       "boardRank": 0
     },
     {
+      "text": "Clean kitchen counters",
+      "priority": "key",
+      "recurring": false,
+      "addedAt": "2026-12-15",
+      "boardRank": 1
+    },
+    {
       "text": "Load dishwasher",
       "priority": "key",
       "recurring": true,
@@ -332,7 +339,7 @@
         4
       ],
       "addedAt": "2026-08-09",
-      "boardRank": 1
+      "boardRank": 2
     },
     {
       "text": "Do pool chemicals",
@@ -341,13 +348,6 @@
       "days": [
         2
       ],
-      "addedAt": "2026-12-15",
-      "boardRank": 2
-    },
-    {
-      "text": "Clean kitchen counters",
-      "priority": "key",
-      "recurring": false,
       "addedAt": "2026-12-15",
       "boardRank": 3
     },
