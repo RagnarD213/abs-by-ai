@@ -9,6 +9,10 @@
       {
         "from": 215,
         "task": "Do pool chemicals"
+      },
+      {
+        "from": 1725,
+        "task": null
       }
     ]
   },
