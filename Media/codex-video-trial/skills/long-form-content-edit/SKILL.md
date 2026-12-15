@@ -2,6 +2,9 @@
 name: long-form-content-edit
 description: Edit or revise organic Abs By AI long-form instructional and story videos from raw footage, with teaching demonstrations, graphics and subtitle sidecars. Use for original long-form content editing; website VSLs, paid ads, extracting Shorts and reframing approved masters use their own workflows.
 ---
+
+**Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
+
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
 
 

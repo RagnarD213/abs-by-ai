@@ -1,3 +1,5 @@
+**Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
+
 ## Three checks before Dan sees a draft (Dan, 2026-12-11)
 
 ## Private asset search before every AI edit (2026-12-11)
@@ -438,8 +440,6 @@ serves Dan's pages (the M6; M2 pages are mirrored there): it updates every exist
 - Photo correction: RO-26 O01 is AI-generated, confirmed by Dan. Never label it a real picture. See `Docs/memory/ro26-ai-pool-photo-correction.md` for exact asset identity; verify provenance before any real-picture label.
 
 ## First-round options and AI ideas: Claude and Codex use the same standard (Dan, 2026-10-16)
-
-For ads with a virtual counter, [compare realistic setups in Round 1](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). Test distinct surfaces, portions and prop arrangements in motion on the actual take before committing to the set.
 
 - Match AI clip concepts to the film's emotional tone. Entertaining means visually engaging and clear, not automatically comic: a somber personal-regret story may need restrained, credible scenes. Preserve Dan's explicitly chosen actions when developing frames, and do not add slapstick to a serious selection. This qualifies the funny-ideas defaults below; RO-25 uses the serious treatment Dan requested on 2026-10-16.
 - Every new video's first review round includes visible colour-correction choices and playable, level-matched voice choices, including studio videos. Start from the approved source-specific look/sound, but show meaningful alternatives and recommend one. This replaces the 2026-10-14 studio exemption from options; an internal blind comparison does not replace Dan's audition controls. Preserve choices already approved for that exact film unless Dan reopens them. **Superseded November 16: Shorts from approved films also show colour and voice options on actual vertical drafts in their first review. Parent look/voice remains a useful recommended baseline.**

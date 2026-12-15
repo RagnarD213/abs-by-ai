@@ -1,3 +1,5 @@
+**Round 1 check.** If anything sits on a virtual counter, confirm the [counter comparison](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters) came first. Include the strongest distinct, tested arrangements together in the normal review as one decision. Preserve approved setups unless a change is requested.
+
 ## Daytime and overnight review pacing
 
 Choose each review point using [When to ask Dan for video review](../../../Docs/rules/video-editing.md#when-to-ask-dan-for-video-review). Apply it before the historical examples and approval sequence below.

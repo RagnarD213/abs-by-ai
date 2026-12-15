@@ -3,6 +3,8 @@ name: video-orchestrator
 description: Supervise a Codex video edit with Astra directing a Sol production worker, or run an authorized blind comparison against all-Astra and all-Sol edits. Use for requested video orchestration and measured model trials; ordinary edits keep their existing workflow.
 ---
 
+**Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
+
 # Video orchestrator
 
 This delegates work within the existing editing system. Read the live project

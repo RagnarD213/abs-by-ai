@@ -1,5 +1,7 @@
 # CONTENT and AD technical reuse
 
+**Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
+
 Use only for an already authorized edit. Keep the existing intake, admission, private asset search, calibration, selections, approval milestone, audiovisual checks and final exact-file review. Never open a new round. Preserve each client's original choice, exact feedback and in-context time range beside the change.
 
 1. In a private working directory, use reuse.preset with a complete scope and only previously approved technical settings. Use AD for eligible ad versions, CONTENT for organic work and its Shorts, CLIENT for client sales projects. Keep each output format separate. Never copy an approval to another setup. Use the same-shoot approved master. Reassess coverage against the spoken point and check variety and rights in the existing library workflow.

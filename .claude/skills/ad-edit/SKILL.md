@@ -3,11 +3,11 @@ name: ad-edit
 description: "Cut or revise a filmed ad from Dan's camera footage and spoken script. Use for “edit an ad,” “cut ad footage” or “build the ad from a shoot,” including demos, captions, color and audio. Check the ad pause first. Excludes AI ads, organic content and approved-master adaptations."
 ---
 
+**Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
+
 **Technical reuse (2026-12-15).** For authorized edits use .claude/skills/_shared/production/README.md at intake and before export. Start retained native ranges when known, use verified intermediates and keep every admission, approval and independent review. Only Dan starts rounds.
 
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md` from the project root.
-
-For ads with a virtual counter, [compare realistic setups in Round 1](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). Test distinct surfaces, portions and prop arrangements in motion on the actual take before committing to the set.
 
 For high-priority edits with difficult or connected actions, use the [complex motion review template](../_shared/CRITICAL-MOTION-REVIEW.md). Apply the [presenter and photo checks](../../../Docs/rules/video-editing.md#presenter-and-photo-checks) before choosing a before image or adding an AI label.
 

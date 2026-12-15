@@ -2,6 +2,9 @@
 name: shortad-from-longform
 description: "Adapt an approved finished ad into 9:16, square or a cut under one minute. Use for “make the vertical,” “square version” or “one-minute cutdown” after checking the HD export and ad pause. Excludes organic Shorts and original cuts from raw footage."
 ---
+
+**Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
+
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md` from the project root.
 
 ## When to use

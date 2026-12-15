@@ -3,6 +3,8 @@ name: website-video
 description: "Edit a filmed Abs By AI website conversion video in approved stages through the final 16:9 master. Use for “website video,” “trust video,” “post-lock-in” or the /start page video before purchase. Excludes paid ads, YouTube content, Shorts and client VSLs."
 ---
 
+**Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
+
 **Technical reuse (2026-12-15).** For authorized edits use .claude/skills/_shared/production/README.md at intake and before export. Start retained native ranges when known, use verified intermediates and keep every admission, approval and independent review. Only Dan starts rounds.
 
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
