@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [AD | All American Greens: Can This Green Powder Fight Hunger?, Round 6](handoff-20261215-RA-45-round6-aag-s03.md), 2026-12-15. **Dan starts in Codex after [Round 5 review](http://127.0.0.1:18962/).** Watch 0:20 to 0:26. GPT-6.3 Astra, High on M6 controlling M2. Hold the full render for his explicit approval.
+
 
 - [All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, Round 5](video-editing/RA-43-round-5-capsules-and-pads.md), 2026-12-15. **OPEN for Dan to start now in Codex on M6.** GPT-6.3 Astra, High. Continue on M2 with counter C. Keep set 2 sand stoneware and the sprouts. Revise only the charcoal pile and pad alignment in motion. Full render held.
 
