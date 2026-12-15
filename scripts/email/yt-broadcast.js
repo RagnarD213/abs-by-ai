@@ -37,8 +37,8 @@ const YT_API = 'https://www.googleapis.com/youtube/v3';
 const RESEND_API = 'https://api.resend.com/emails';
 
 const DEFAULT_SITE_URL = 'https://absbyai.com';
-const DEFAULT_FROM = 'Dan from Abs by AI <dan@absbyai.com>';
-const DEFAULT_REPLY_TO = 'dan@absbyai.com';
+const DEFAULT_FROM = 'Dan Rose <dan@sixpackabs.com>';
+const DEFAULT_REPLY_TO = 'dan@sixpackabs.com';
 const DEFAULT_ADDRESS = 'Abs By AI<br>3520 Cavu Rd.<br>Georgetown, TX 78628';
 
 // Hard phrases Dan cuts from drafts (mirrors scripts/voice/voice_check.py).
@@ -506,16 +506,24 @@ async function getRecipients(pool, { audience = 'all' } = {}) {
   return normalizeAudience(audience) === 'subscribers_only' ? aud.subscribersOnly : aud.all;
 }
 
+function resolveBroadcastApiKey(env, fromAddress) {
+  if (env.YT_EMAIL_RESEND_API_KEY) return env.YT_EMAIL_RESEND_API_KEY;
+  if (/@sixpackabs\.com\b/i.test(String(fromAddress || '')) && env.GAT_RESEND_API_KEY) {
+    return env.GAT_RESEND_API_KEY;
+  }
+  return env.RESEND_API_KEY;
+}
+
 function createYouTubeEmailBroadcaster({
   pool,
   fetch: fetchImpl = global.fetch,
   env = process.env,
-  from = env.MARKETING_FROM || DEFAULT_FROM,
-  replyTo = env.MARKETING_REPLY_TO || DEFAULT_REPLY_TO,
+  from = env.YT_EMAIL_FROM || DEFAULT_FROM,
+  replyTo = env.YT_EMAIL_REPLY_TO || DEFAULT_REPLY_TO,
   siteUrl = env.SITE_URL || DEFAULT_SITE_URL,
   unsubSecret = env.UNSUBSCRIBE_SECRET || env.STRIPE_WEBHOOK_SECRET || env.GITHUB_TOKEN || 'absbyai-unsub',
   address = env.MARKETING_ADDRESS || DEFAULT_ADDRESS,
-  apiKey = env.RESEND_API_KEY,
+  apiKey = resolveBroadcastApiKey(env, from),
   now = () => Date.now(),
   sleep = (ms) => new Promise(r => setTimeout(r, ms)),
   sendDelayMs = DEFAULT_SEND_DELAY_MS,
@@ -1006,7 +1014,7 @@ function createYouTubeEmailBroadcaster({
       )).rows;
       audienceCounts = (await computeAudience(pool)).counts;
     }
-    return { enabled, audience, startDate, audienceCounts, recentBroadcasts };
+    return { enabled, audience, startDate, from, replyTo, audienceCounts, recentBroadcasts };
   }
 
   return {
@@ -1115,8 +1123,8 @@ async function runCli(argv) {
     console.log(`Published At:    ${res.video.publishedAt}`);
     console.log(`Duration:        ${res.video.durationSeconds}s`);
     console.log(`Privacy:         ${res.video.privacyStatus}`);
-    console.log(`From:            ${env.MARKETING_FROM || DEFAULT_FROM}`);
-    console.log(`Reply-To:        ${env.MARKETING_REPLY_TO || DEFAULT_REPLY_TO}`);
+    console.log(`From:            ${env.YT_EMAIL_FROM || DEFAULT_FROM}`);
+    console.log(`Reply-To:        ${env.YT_EMAIL_REPLY_TO || DEFAULT_REPLY_TO}`);
     console.log(`Subject:         ${res.rendered.subject}`);
     console.log(`Preview Text:    ${res.rendered.previewText}`);
     console.log(`Thumbnail (200): ${res.rendered.thumbnailUrl}`);
@@ -1165,5 +1173,6 @@ module.exports = {
   ensureSchema,
   computeAudience,
   getRecipients,
+  resolveBroadcastApiKey,
   createYouTubeEmailBroadcaster,
 };
