@@ -4,6 +4,8 @@ description: Edit or revise filmed Abs By AI ads from raw camera footage and a s
 ---
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md` from the project root.
 
+For ads with a virtual counter, [compare realistic setups in Round 1](../../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). Test distinct surfaces, portions and prop arrangements in motion on the actual take before committing to the set.
+
 For high-priority edits with difficult or connected actions, use the [complex motion review template](../../../../.claude/skills/_shared/CRITICAL-MOTION-REVIEW.md). Apply the [presenter and photo checks](../../../../Docs/rules/video-editing.md#presenter-and-photo-checks) before choosing a before image or adding an AI label.
 
 
