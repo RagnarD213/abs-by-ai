@@ -10,7 +10,8 @@
     "assistant::Take out trash",
     "assistant::Take bulk trash and recycling and put them back",
     "assistant::Take in mail and amazon packages",
-    "assistant::Fold laundry"
+    "assistant::Fold laundry",
+    "assistant::Clean kitchen counters"
   ],
   "log": {
     "health::Shower": [
@@ -252,6 +253,7 @@
     "assistant::Take out trash": "2026-11-26",
     "assistant::Take bulk trash and recycling and put them back": "2026-11-26",
     "assistant::Take in mail and amazon packages": "2026-11-26",
-    "assistant::Fold laundry": "2026-12-15"
+    "assistant::Fold laundry": "2026-12-15",
+    "assistant::Clean kitchen counters": "2026-12-15"
   }
 }
