@@ -74,3 +74,30 @@ class Reuse(unittest.TestCase):
             def run():return hp.render_scene('cycle',dict(id='fixture',photo=str(self.f)),self.root,False)[0]
             a=run();run();self.assertEqual(len(calls),1)
             a.write_bytes(b'bad');run();self.f.write_bytes(b'new');run();self.assertEqual(len(calls),3)
+    def test_rational_audio(self):
+        # Nonintegral samples per frame, stereo s16, deliberately uneven cut points.
+        rows=[dict(self.row,timing=n,trim=[0,n],frames=n) for n in (2,4,5,7,8,11)]
+        g=dict.fromkeys('encoder rate audio loudness music software'.split(),'v')
+        ends=[sum(r['timing'] for r in rows[:i]) for i in range(len(rows)+1)]
+        def sample(f):return (f*8008+2)//5
+        video=bytes(range(ends[-1]))
+        audio=b''.join(i.to_bytes(4,'little') for i in range(sample(ends[-1])))
+        def data(i):
+            a,b=ends[i:i+2]
+            return video[a:b]+audio[4*sample(a):4*sample(b)]
+        for n in (0,1):
+            out=self.root/str(n)
+            hits=r.assemble(self.root,self.s,rows,g,lambda i,p:p.write_bytes(data(i)),
+                lambda i,p:p.read_bytes()==data(i),out,1,(8008,5),4)
+            self.assertEqual(hits,[bool(n)]*len(rows))
+            self.assertEqual((out/'picture.raw').read_bytes(),video)
+            self.assertEqual((out/'audio.pcm').read_bytes(),audio)
+    def test_relative(self):
+        with patch.object(Path,'cwd',return_value=self.root):
+            cur=os.getcwd()
+            try:
+                os.chdir(self.root)
+                first=r.scene_signature({'photo':'fixture'},[])
+                self.f.write_bytes(b'new')
+                self.assertNotEqual(first,r.scene_signature({'photo':'fixture'},[]))
+            finally:os.chdir(cur)

@@ -43,12 +43,17 @@ def native_file(p):
 def schedule(shots,end,submit,creative):
     """submit queues the existing owner’s final ranges and returns a Future. No new editor."""
     work=plan(shots,end)
-    pending=submit(work)
-    layout=creative(work)
-    result=pending.result()
+    from copy import deepcopy
+    pending=submit(deepcopy(work))
+    if os.getenv('EDIT_SERIAL_LAYOUT'):
+        result=pending.result()
+        layout=creative(deepcopy(work))
+    else:
+        try:layout=creative(deepcopy(work))
+        finally:result=pending.result()
     if len(result)!=len(work):raise ValueError('missing final range')
     for span,item in zip(work,result):
-        if item['type']!='native' or item['span']!=span or not item['verified']:
+        if item['type']!='native' or item['span']!=span or item['verified'] is not True:
             raise ValueError('unverified source or mapping')
         p=native_file(item['path'])
         if sha(p)!=item['sha']:raise ValueError('changed native output')
@@ -83,7 +88,7 @@ def provenance(job,spec,base,lo,hi,start,end,pad):
         calibration=[spec['calibration'],spec['tracking']],software=spec['software'],type='native-ungraded')
 
 def fetch(job,root,request,verify):
-    if not request or os.getenv('EDIT_NO_ARCHIVE'):return
+    if not request or os.getenv('EDIT_NO_ARCHIVE') or (Path.home()/'.absbyai-jobarchive/reuse.off').exists():return
     import sys,subprocess,uuid
     try:
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'jobarchive'))

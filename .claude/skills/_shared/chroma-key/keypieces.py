@@ -69,10 +69,14 @@ def run(job,folder,first,count,inputs,params,build,verify,limit=150,pad=3,unit_s
 
 def retained(job,folder,work,inputs,build,verify,limit=120,lookup=None,proof=None):
     """Reuse intersections regardless of edit order. Fills gaps plus temporal context only."""
+    if not work:return []
+    inputs=tuple(sorted(map(Path,inputs)))
+    if not inputs:raise ValueError('missing calibrated input files')
+    base,stable=visible.index_inputs(inputs)
     spans=[]
     for w in work:
         spec=w['source']
-        base,stable=visible.index_inputs(inputs)
+        stable()
         key=visible.identity([job,base,spec,w['pad']])
         root=Path(folder)/key
         root.mkdir(parents=True,exist_ok=True)
@@ -125,4 +129,49 @@ def retained(job,folder,work,inputs,build,verify,limit=120,lookup=None,proof=Non
                 rec=run(job,unit,lo,hi-lo,inputs,spec,build,verify,limit=hi-lo,pad=w['pad'])[0]
                 if proof:visible.record(rec['cache'],request,proof(rec))
                 candidates.append(dict(rec,keep=cursor,length=end-cursor,offset=cursor-lo))
+    stable()
     return spans
+
+
+def _ready(job,folder,work,inputs,build,verify,limit,proof):
+    """Owner's native movie recipe. Emit every contiguous section, including split hits."""
+    spans=retained(job,folder,work,inputs,build,verify,limit=limit,proof=proof)
+    for span in spans:
+        media=visible.native_file(Path(span['cache'])/'presenter.mov')
+        span.update(path=str(media),sha=visible.sha(media))
+    return spans
+
+
+def layout(job,folder,shots,approved_end,inputs,build,verify,creative,limit=120,proof=None):
+    """One owner. Module-level recipe callbacks must be picklable. No parallel editor."""
+    from concurrent.futures import ProcessPoolExecutor
+    from multiprocessing import get_context
+    from copy import deepcopy
+    if renderq.held_by_me() or os.environ.get('GATE_OFF')=='1':
+        raise RuntimeError('plan outside render admission')
+    work=visible.plan(shots,approved_end)
+    if not work:return [],creative([])
+    # Source-specific callbacks and inputs cannot carry across a take boundary.
+    if len({visible.identity(w['source']) for w in work})!=1:
+        raise ValueError('use one calibrated take per layout')
+    args=job,folder,work,tuple(inputs),build,verify,limit,proof
+    if os.getenv('EDIT_SERIAL_LAYOUT'):
+        spans=_ready(*args)
+        result=creative(deepcopy(work))
+    else:
+        with ProcessPoolExecutor(1,mp_context=get_context('spawn')) as pool:
+            pending=pool.submit(_ready,*args)
+            result=creative(deepcopy(work))
+            spans=pending.result()
+    parts=iter(spans)
+    for w in work:
+        cursor=w['first']
+        while cursor<w['end']:
+            p=next(parts,None)
+            if not p or p['first']!=cursor or p['at']!=w['at']+cursor-w['first'] or not cursor<p['end']<=w['end']:
+                raise ValueError('native timeline gap')
+            if visible.sha(visible.native_file(p['path']))!=p['sha']:
+                raise ValueError('changed final key')
+            cursor=p['end']
+    if next(parts,None) is not None:raise ValueError('unused native range')
+    return spans,result

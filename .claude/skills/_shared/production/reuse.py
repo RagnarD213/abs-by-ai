@@ -1,7 +1,6 @@
 """Private, scoped, versioned intermediates. No delivery stamps, reviewers or creative defaults."""
-import contextlib,fcntl,hashlib,json,os,shutil,tempfile,uuid
+import fcntl,hashlib,json,os,shutil,tempfile,uuid
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor
 VERSION=1
 SCOPE='client project shoot camera presenter offer kind format approvals master'.split()
 SETUP='camera distance exposure white_balance lighting positions wardrobe props shadows'.split()
@@ -55,6 +54,7 @@ def ingest(records):
 
 def preflight(plan):
     issues=[]
+    if not plan:raise ValueError('empty plan')
     for i,row in enumerate(plan):
         def need(test,label):
             if not test:issues.append((i,label))
@@ -117,16 +117,29 @@ def cached(root,token,build,verify):
 
 def assemble(root,s,rows,global_state,build,verify,output,frame_bytes,samples_per_frame,sample_bytes):
     """Lossless fixed frame-size raw picture and PCM blocks. Fall back for variable timing."""
-    if not all(type(x)==int and x>0 for x in (frame_bytes,samples_per_frame,sample_bytes)):
-        raise ValueError('use full build for fractional or variable timing')
+    if not all(type(x)==int and x>0 for x in (frame_bytes,sample_bytes)):
+        raise ValueError('invalid picture or PCM format')
+    # A constant fractional rate uses absolute sample endpoints. Never round each section separately.
+    from fractions import Fraction
+    if type(samples_per_frame)==int:ratio=Fraction(samples_per_frame)
+    elif isinstance(samples_per_frame,tuple) and len(samples_per_frame)==2 and all(type(x)==int and x>0 for x in samples_per_frame):
+        ratio=Fraction(*samples_per_frame)
+    else:raise ValueError('unsupported audio clock')
+    if ratio<=0:raise ValueError('invalid audio clock')
+    def boundary(f):return (2*f*ratio.numerator+ratio.denominator)//(2*ratio.denominator)
+    frame=0
+    if not rows:raise ValueError('empty assembly')
     preflight(rows)
     tokens=list(sections(s,rows,global_state))
     result=[];output=Path(output)
     stage=Path(tempfile.mkdtemp(dir=output.parent))
     with (stage/'picture.raw').open('xb') as video,(stage/'audio.pcm').open('xb') as audio:
         for i,k in enumerate(tokens):
-            n=rows[i]['timing']; size=n*(frame_bytes+samples_per_frame*sample_bytes)
-            p,hit=cached(root,key([k,frame_bytes,samples_per_frame,sample_bytes]),lambda p:build(i,p),
+            n=rows[i]['timing']
+            samples=boundary(frame+n)-boundary(frame)
+            size=n*frame_bytes+samples*sample_bytes
+            frame+=n
+            p,hit=cached(root,key([k,frame_bytes,samples_per_frame,sample_bytes,samples]),lambda p:build(i,p),
                          lambda p:p.stat().st_size==size and verify(i,p))
             with p.open('rb') as f:
                 remaining=n*frame_bytes
@@ -175,7 +188,7 @@ def scene_signature(cfg,files):
             for v in x.values():yield from walk(v)
         elif isinstance(x,(list,tuple)):
             for v in x:yield from walk(v)
-        elif isinstance(x,str) and len(x)<1024 and (x.startswith('/') or x.startswith('./')):
+        elif isinstance(x,str) and 0<len(x)<1024 and '\x00' not in x and all(len(c.encode())<=255 for c in x.split('/')):
             p=Path(x)
             if '_internal_preview' in p.resolve().parts:raise ValueError('internal asset')
             if p.is_file():yield p
