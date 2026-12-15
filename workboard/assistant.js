@@ -1,5 +1,6 @@
 'use strict';
 const {createHash}=require('node:crypto');
+const {intervals}=require('./task-time');
 const {BoardError}=require('./model');
 const priorities={key:0,high:1,med:2,low:3,unassigned:4};
 const revision=tasks=>createHash('sha256').update(JSON.stringify(tasks)).digest('hex');
@@ -13,7 +14,7 @@ function unpaid(data,now=Date.now()){
  return {recordedSeconds,activeSeconds,unpaidSeconds:recordedSeconds+activeSeconds,hasUnpaidTime:recordedSeconds+activeSeconds>0,unpaidSessions:data.entries.length,active:data.active||null,lastPaidAt:data.payments.at(-1)?.paidAt||null,asOf:new Date(now).toISOString()};
 }
 function createAssistant({read,write,lock,onTodos=()=>{}}){
- async function state(savedTodos){const [todos,checks,time]=await Promise.all([savedTodos?Promise.resolve({data:savedTodos}):read('todos.json'),read('task-checks.json'),read('timesheet.json')]);const tasks=todos.data.assistant;if(!Array.isArray(tasks))throw new BoardError('Assistant task data unavailable.',503);return {tasks:ordered(tasks),revision:revision(tasks),...{checked:checks.data.checked||[],log:checks.data.log||{},checkedAt:checks.data.checkedAt||{}},timesheet:{...unpaid(time.data),entries:time.data.entries,payments:time.data.payments}};}
+ async function state(savedTodos){const [todos,checks,time]=await Promise.all([savedTodos?Promise.resolve({data:savedTodos}):read('todos.json'),read('task-checks.json'),read('timesheet.json')]);const tasks=todos.data.assistant;if(!Array.isArray(tasks))throw new BoardError('Assistant task data unavailable.',503);return {tasks:ordered(tasks),revision:revision(tasks),...{checked:checks.data.checked||[],log:checks.data.log||{},checkedAt:checks.data.checkedAt||{}},timesheet:{...unpaid(time.data),intervals:intervals(time.data),entries:time.data.entries,payments:time.data.payments}};}
  async function change(p){return lock(async()=>{
   const cur=await read('todos.json'),tasks=cur.data.assistant;if(!Array.isArray(tasks))throw new BoardError('Assistant task data unavailable.',503);
   if(p.revision!==revision(tasks))throw new BoardError('Assistant tasks changed. Refresh before saving.',409);

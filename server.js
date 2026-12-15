@@ -141,10 +141,14 @@ const workboardStore = createWorkboardStore(db,dbReady);
 // Initialize only the board's isolated tables; never log card content or sessions.
 workboardStore.read().then(() => console.log('Workboard database ready')).catch(() => console.error('Workboard database unavailable'));
 const {createAssistant}=require('./workboard/assistant');
+const taskTime = require('./workboard/task-time');
 const workboardAssistant=createAssistant({
   lock:fn=>withTaskDataLock(fn),
   read:async name=>{
     if(!GITHUB_TOKEN)throw new Error('Storage unavailable');
+    if (name === 'timesheet.json' && cacheUsable(timesheetCache)) {
+      return {data: timesheetCache.data, sha: timesheetCache.sha};
+    }
     const r=await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${name}?ref=main`,{headers:{Authorization:`Bearer ${GITHUB_TOKEN}`,Accept:'application/vnd.github.v3+json','Cache-Control':'no-cache'}});
     if(!r.ok)throw new Error('Storage read unavailable');
     const meta=await r.json();return {data:JSON.parse(Buffer.from(meta.content,'base64').toString('utf8')),sha:meta.sha};
@@ -155,7 +159,7 @@ const workboardAssistant=createAssistant({
   },
   onTodos:raw=>{const data=normalizeTodos(raw);todosCache={data,fetchedAt:Date.now(),trustUntil:Date.now()+CACHE_TRUST_MS};broadcastTaskState({todos:data});}
 });
-app.use(createWorkboardRouter({store:workboardStore,ownerStore:createWorkboardOwnerStore(db,dbReady),assistant:workboardAssistant,timesheetAction:(action,req,res)=>({start:startTimesheet,stop:stopTimesheet,'mark-paid':markTimesheetPaid})[action](req,res)}));
+app.use(createWorkboardRouter({store:workboardStore,ownerStore:createWorkboardOwnerStore(db,dbReady),assistant:workboardAssistant,timesheetAction:(action,req,res)=>withTaskDataLock(()=>({start:startTimesheet,stop:stopTimesheet,'mark-paid':markTimesheetPaid})[action](req,res))}));
 
 const productJson = express.json({ limit: '100mb' });
 // The private publisher owns its bounded parser and verifies exact signed bytes.
@@ -1494,8 +1498,8 @@ async function assistantDoneSweep() { return withTaskDataLock(async () => {
 // pay-out moves them wholesale into a `payments` record and empties the list,
 // which is what makes the running total "disappear" on payment and only then.
 // Data shape: {
-//   active:   { startedAt: ISOString } | null,
-//   entries:  [{ start, end, seconds }]                       // unpaid only
+//   active:   { startedAt: ISOString, segments: [{from: seconds, task: text | null}] } | null,
+//   entries:  [{ start, end, seconds, segments }]                       // unpaid only
 //   payments: [{ paidAt, seconds, sessions, entries: [...] }] // archive, newest last
 // }
 const TIMESHEET_FILE = 'timesheet.json';
@@ -1514,19 +1518,21 @@ async function loadTimesheet(opts) {
     const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${TIMESHEET_FILE}`, {
       headers: { 'Authorization': `Bearer ${GITHUB_TOKEN}`, 'Accept': 'application/vnd.github.v3+json' }
     });
-    if (!res.ok) return timesheetCache ? snapshotTimesheet() : empty;
+    if (res.status === 404 && !timesheetCache) return empty;
+    if (!res.ok) throw new Error('Timesheet unavailable');
     const meta = await res.json();
     const parsed = JSON.parse(Buffer.from(meta.content, 'base64').toString('utf8'));
     const data = {
-      active: (parsed.active && typeof parsed.active.startedAt === 'string') ? { startedAt: parsed.active.startedAt } : null,
+      active: (parsed.active && typeof parsed.active.startedAt === 'string') ? parsed.active : null,
       entries: Array.isArray(parsed.entries) ? parsed.entries : [],
       payments: Array.isArray(parsed.payments) ? parsed.payments : [],
     };
     // Never let a stale CDN read undo a write we just made ourselves.
-    if (timesheetCache && Date.now() < timesheetCache.trustUntil) return snapshotTimesheet();
+    if (!opts?.conflict && timesheetCache && Date.now() < timesheetCache.trustUntil) return snapshotTimesheet();
     timesheetCache = { data, sha: meta.sha, fetchedAt: Date.now(), trustUntil: 0 };
     return { ...data, sha: meta.sha };
   } catch (e) {
+    if (opts?.strict) throw e;
     console.error('loadTimesheet error:', e.message);
     return timesheetCache ? snapshotTimesheet() : empty;
   }
@@ -1560,6 +1566,51 @@ app.get('/api/timesheet', async (req, res) => {
   res.json({ active, entries, lastPaidAt: last ? last.paidAt : null });
 });
 
+// Called under the same lock as clock-out, payment and completion. A
+// completion may only clear its own task, never a different device's focus.
+async function setTaskFocus(task, {completing, expected} = {}) {
+  const now = Date.now();
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const cur = await loadTimesheet({fresh: true, conflict: attempt > 0, strict: true});
+    const last = cur.active?.segments?.at(-1);
+    if (completing && last?.task !== completing) return cur;
+    if (expected && (expected.startedAt !== (cur.active?.startedAt ?? null) ||
+        expected.task !== (last?.task ?? null) || expected.from !== (last?.from ?? null))) {
+      throw Object.assign(new Error('The clock changed. Check the current task and try again.'), {status: 409});
+    }
+    const active = taskTime.focus(cur.active, task, now);
+    if (active === cur.active) return cur;
+    const next = {active, entries: cur.entries, payments: cur.payments};
+    const result = await saveTimesheetToGitHub(next, cur.sha);
+    if (result.ok) return next;
+    if (![409, 422].includes(result.status)) break;
+  }
+  throw new Error('Could not save task time. Try again.');
+}
+
+app.post('/api/timesheet/focus', (req, res) => withTaskDataLock(async () => {
+  if (!GITHUB_TOKEN) return res.status(503).json({error: 'Storage unavailable.'});
+  const {task, date, expected} = req.body || {};
+  if (task !== null && (typeof task !== 'string' || !task.trim() || task.length > 500 ||
+      typeof date !== 'string' || !DATE_RE.test(date))) {
+    return res.status(400).json({error: 'Choose an open task.'});
+  }
+  try {
+    if (task !== null) {
+      const [todos, checks] = await Promise.all([loadTodos(), loadTaskChecks()]);
+      const item = todos.assistant.find(t => t.text === task);
+      const id = 'assistant::' + task;
+      if (!item || (item.recurring ? checks.log[id]?.includes(date) : checks.checked.includes(id))) {
+        return res.status(409).json({error: 'That task is no longer open.'});
+      }
+    }
+    const {active, entries} = await setTaskFocus(task, {expected});
+    res.json({active, entries});
+  } catch (e) {
+    res.status(e.status || 503).json({error: e.status ? e.message : 'Could not save task time. Try again.'});
+  }
+}));
+
 async function startTimesheet(req, res) {
   if (!GITHUB_TOKEN) return res.status(503).json({ error: 'storage not configured' });
   try {
@@ -1568,9 +1619,9 @@ async function startTimesheet(req, res) {
       // Likewise if the cached entry has no sha (the PUT response didn't parse) —
       // writing without one is a guaranteed 422 against an existing file.
       const needFresh = attempt > 0 || (timesheetCache && !timesheetCache.sha);
-      const cur = await loadTimesheet(needFresh ? { fresh: true } : undefined);
+      const cur = await loadTimesheet(needFresh ? { fresh: true, conflict: attempt > 0 } : undefined);
       if (cur.active) return res.json({ ok: true, active: cur.active, alreadyActive: true });
-      const next = { active: { startedAt: new Date().toISOString() }, entries: cur.entries, payments: cur.payments };
+      const next = { active: taskTime.clockIn(Date.now()), entries: cur.entries, payments: cur.payments };
       const putRes = await saveTimesheetToGitHub(next, cur.sha);
       if (putRes.ok) return res.json({ ok: true, active: next.active });
       if (putRes.status === 409 || putRes.status === 422) continue; // sha race — reload & retry
@@ -1582,19 +1633,16 @@ async function startTimesheet(req, res) {
     res.status(500).json({ error: e.message });
   }
 }
-app.post('/api/timesheet/start', startTimesheet);
+app.post('/api/timesheet/start', (req,res) => withTaskDataLock(() => startTimesheet(req,res)));
 
 async function stopTimesheet(req, res) {
   if (!GITHUB_TOKEN) return res.status(503).json({ error: 'storage not configured' });
   try {
     for (let attempt = 0; attempt < 4; attempt++) {
       const needFresh = attempt > 0 || (timesheetCache && !timesheetCache.sha);
-      const cur = await loadTimesheet(needFresh ? { fresh: true } : undefined);
+      const cur = await loadTimesheet(needFresh ? { fresh: true, conflict: attempt > 0 } : undefined);
       if (!cur.active) return res.status(400).json({ error: 'no active session' });
-      const start = cur.active.startedAt;
-      const end = new Date().toISOString();
-      const seconds = Math.max(0, Math.round((new Date(end) - new Date(start)) / 1000));
-      const entry = { start, end, seconds };
+      const entry = taskTime.closeSession(cur.active, Date.now());
       const next = { active: null, entries: [...cur.entries, entry], payments: cur.payments };
       const putRes = await saveTimesheetToGitHub(next, cur.sha);
       if (putRes.ok) return res.json({ ok: true, entry, entries: next.entries });
@@ -1607,14 +1655,14 @@ async function stopTimesheet(req, res) {
     res.status(500).json({ error: e.message });
   }
 }
-app.post('/api/timesheet/stop', stopTimesheet);
+app.post('/api/timesheet/stop', (req,res) => withTaskDataLock(() => stopTimesheet(req,res)));
 
 async function markTimesheetPaid(req, res) {
   if (!GITHUB_TOKEN) return res.status(503).json({ error: 'storage not configured' });
   try {
     for (let attempt = 0; attempt < 4; attempt++) {
       const needFresh = attempt > 0 || (timesheetCache && !timesheetCache.sha);
-      const cur = await loadTimesheet(needFresh ? { fresh: true } : undefined);
+      const cur = await loadTimesheet(needFresh ? { fresh: true, conflict: attempt > 0 } : undefined);
       const paidAt = new Date().toISOString();
 
       // A session running at pay-out is closed and immediately reopened, so the
@@ -1624,9 +1672,8 @@ async function markTimesheetPaid(req, res) {
       const settled = [...cur.entries];
       let active = null;
       if (cur.active) {
-        const start = cur.active.startedAt;
-        settled.push({ start, end: paidAt, seconds: Math.max(0, Math.round((new Date(paidAt) - new Date(start)) / 1000)) });
-        active = { startedAt: paidAt };
+        settled.push(taskTime.closeSession(cur.active, Date.parse(paidAt)));
+        active = taskTime.clockIn(Date.parse(paidAt), cur.active.segments?.at(-1)?.task);
       }
 
       // Nothing owed also covers a second press moments after the first: the
@@ -1652,7 +1699,7 @@ async function markTimesheetPaid(req, res) {
     res.status(500).json({ error: e.message });
   }
 }
-app.post('/api/timesheet/mark-paid', markTimesheetPaid);
+app.post('/api/timesheet/mark-paid', (req,res) => withTaskDataLock(() => markTimesheetPaid(req,res)));
 
 // ── Gmail digest (written directly to GitHub by the morning-brief scheduled
 // job, which has session-level Gmail MCP access the server itself does not
@@ -1980,6 +2027,10 @@ app.post('/api/task-checks', async (req, res) => { await withTaskDataLock(async 
     return res.status(400).json({ error: 'recurring toggle requires { date: "YYYY-MM-DD" }' });
   }
   try {
+    if (checked && isAssistantId(id)) {
+      // Stop attribution first. If this fails the task remains open for retry.
+      await setTaskFocus(null, {completing: id.slice('assistant::'.length)});
+    }
     for (let attempt = 0; attempt < 4; attempt++) {
       // A retry means our sha lost a race, so go back to GitHub for a live one.
       // Likewise if the cached entry has no sha (the PUT response didn't parse) —

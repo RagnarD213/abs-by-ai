@@ -31,3 +31,36 @@
 .drag-ghost{opacity:.92;transform:rotate(1.5deg);box-shadow:0 14px 34px #000a!important;cursor:grabbing}
 .drop-mark{height:4px;border-radius:3px;background:#b9d69d;margin:-4px 0 8px}
 .card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* Assistant time and cost */
+.assistant-clock { font-size:12px; padding:12px; gap:6px; overflow-wrap:anywhere }
+.assistant-clock .btn,.assistant-task .btn { font-size:11px; min-height:32px; padding:6px 9px }
+.assistant-clock .btn:first-of-type { color:#17281a; background:#b9d69d; font-weight:700 }
+#assistant-current:empty { display:none }
+#assistant-current,.in-focus .task-metrics { color:#bdeaa8; font-weight:700 }
+#assistant-payment { font-weight:650 }
+#assistant-gap,.gap-row .cost-title { color:#edcb8e }
+.assistant-task.in-focus { border-color:#91bc80; background:#213729 }
+.task-metrics { border-top:1px solid #3c4d3e; margin-top:10px; padding-top:10px; font-size:12px; color:#bfcec0 }
+.task-metrics,.task-costs,.cost-value { font-variant-numeric:tabular-nums }
+.cost-filters { display:flex; flex-wrap:wrap; gap:5px }
+#panel-body .cost-filters .btn { margin:0; padding:9px 11px; font-size:12px }
+.cost-filters [aria-pressed=true] { background:#b9d69d; color:#142217 }
+.cost-total { margin:20px 0 12px; font-weight:700; font-size:17px; color:#cce8b5 }
+.cost-row { border-top:1px solid #384a41 }
+.cost-row summary { cursor:pointer; padding:14px 0; font-size:14px; line-height:1.5; overflow-wrap:anywhere }
+.cost-title { font-weight:600 }
+.cost-value { display:block; font-size:13px; color:#cce8b5; margin-top:4px }
+.cost-part { display:flex; flex-wrap:wrap; justify-content:space-between; padding:0 0 12px 14px; font-size:12px; gap:6px; color:#b7c4be }
+.task-costs .muted { font-size:12px; line-height:1.6; margin:14px 0 0 }
+@media(max-width:520px){
+ #panel-body:has(.task-costs){padding:16px}
+ #panel-body .cost-filters .btn {padding:10px 8px}
+ .assistant-clock .btn {min-height:40px}
+}
+@media(min-width:560px){
+ .cost-row summary { display:grid; grid-template-columns:auto 1fr auto; gap:9px; align-items:baseline }
+ .cost-row summary:before { content:'▸'; color:#a3b0a8 }
+ .cost-row[open] summary:before { content:'▾' }
+ .cost-row .cost-value { margin:0 }
+}

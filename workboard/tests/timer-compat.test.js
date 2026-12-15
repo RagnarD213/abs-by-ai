@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const source=fs.readFileSync(require.resolve('../../server'),'utf8');
 let data={active:null,entries:[{start:'2026-10-10T10:00:00Z',end:'2026-10-10T11:00:00Z',seconds:3600}],payments:[{paidAt:'2026-10-09T10:00:00Z',seconds:7200,sessions:2,entries:[]}]};
-const historical=structuredClone(data.payments),context={GITHUB_TOKEN:'synthetic-only',timesheetCache:null,Date,loadTimesheet:async()=>({...structuredClone(data),sha:'fixture'}),saveTimesheetToGitHub:async next=>{data=structuredClone(next);return {ok:true};}};
+const historical=structuredClone(data.payments),context={taskTime:require('../task-time'),GITHUB_TOKEN:'synthetic-only',timesheetCache:null,Date,loadTimesheet:async()=>({...structuredClone(data),sha:'fixture'}),saveTimesheetToGitHub:async next=>{data=structuredClone(next);return {ok:true};}};
 vm.createContext(context);
 for(const name of ['startTimesheet','stopTimesheet','markTimesheetPaid']){const start=source.indexOf('async function '+name+'('),end=source.indexOf('\napp.post(',start);assert(start>0&&end>start);vm.runInContext(source.slice(start,end),context);}
 async function call(name){let status=200,body;const res={status:n=>{status=n;return res;},json:d=>{body=d;return res;}};await context[name]({},res);assert.equal(status,200);return body;}

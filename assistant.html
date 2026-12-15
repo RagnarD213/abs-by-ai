@@ -15,7 +15,7 @@
   --surface2: #1c1c1c;
   --border: #2a2a2a;
   --text: #f0f0f0;
-  --muted: #7a7a7a;
+  --muted: #a1a5a2;
   --green: #22c55e;
   --red: #ef4444;
 }
@@ -144,6 +144,33 @@ ul { list-style: none; }
 }
 .toast.err { border-color: var(--red); }
 .offline { color: var(--red); font-size: 13px; margin-bottom: 14px; }
+
+.task { padding: 0; gap: 0; cursor: default; overflow: hidden; }
+.task.focused { border-color: #3ba469; background: #102219; }
+.check, .pick, .clear-focus { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.check { display: grid; place-items: start center; padding: 15px 0; width: 50px; flex-shrink: 0; min-height: 52px; }
+.pick { text-align: left; padding: 14px 12px 14px 0; min-height: 56px; align-self: stretch; }
+.pick:disabled { color: inherit; opacity: 1; cursor: default; }
+.pick:active { opacity: .72; }
+.pick .tag { float: right; margin-left: 8px; }
+.pick .txt { font-weight: 600; }
+.action { display: block; font-size: 12px; margin-top: 7px; color: #b1bdba; font-weight: 700; }
+.focused .action { color: #64df98; font-variant-numeric: tabular-nums; }
+.focus-name { overflow-wrap: anywhere; font-weight: 700; margin-bottom: 4px; font-size: 17px; }
+.focus-label { text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 800; color: #64df98; margin-bottom: 6px; }
+.timer-card { padding: 16px; }
+.timer-display { font-size: 36px; }
+.timer-status { margin-bottom: 12px; }
+.timer-actions { display: flex; gap: 8px; }
+.timer-btn, .clear-focus { flex: 1; font-size: 14px; padding: 12px 6px; min-height: 46px; }
+.clear-focus { background: #26342c; border-radius: 10px; font-weight: 700; color: #cdf2da; }
+.timer-btn:not(.stop) { background: #222825; color: #c5d3ca; }
+.action { color: #78d69c; }
+.toast { pointer-events: none; }
+.timer-btn.stop { background: #3b2221; color: #ffb3ac; }
+.timer-today { margin-top: 10px; }
+.sub { line-height: 1.6; }
+.task button:focus-visible { outline: 2px solid #98efbd; outline-offset: -3px; }
 </style>
 </head>
 <body>
@@ -151,7 +178,7 @@ ul { list-style: none; }
 
   <div class="head">
     <div class="title">Assistant Tasks</div>
-    <div class="sub">Tap a task to mark it done.</div>
+    <div class="sub">Tap a task to start or switch. Tap its checkbox to finish. Only Clock out stops paid time.</div>
   </div>
 
   <div id="offline" class="offline" style="display:none">
@@ -159,9 +186,14 @@ ul { list-style: none; }
   </div>
 
   <div class="timer-card">
+    <div class="focus-label" id="focus-label">Shift</div>
+    <div class="focus-name" id="focus-name" aria-live="polite"></div>
     <div class="timer-display" id="timer-display">00:00:00</div>
     <div class="timer-status" id="timer-status"><span class="timer-dot"></span><span id="timer-status-text">Not clocked in</span></div>
-    <button class="timer-btn" id="timer-btn">▶ Start working</button>
+    <div class="timer-actions">
+      <button class="clear-focus" id="clear-focus" hidden>End focus</button>
+      <button class="timer-btn" id="timer-btn" disabled>Clock in untracked</button>
+    </div>
     <div class="timer-today" id="timer-today" style="display:none"></div>
   </div>
 
@@ -259,7 +291,9 @@ function esc(s) {
     .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 function toast(msg, type) {
+  document.querySelector('.toast')?.remove();
   const el = document.createElement('div');
+  el.setAttribute('role', 'status');
   el.className = 'toast' + (type ? ' ' + type : '');
   el.textContent = msg;
   document.body.appendChild(el);
@@ -284,18 +318,22 @@ function render() {
   const open = sorted.filter(t => !isDone(t));
   const done = sorted.filter(t => isDone(t));
 
-  const row = (t, isDoneRow) => `
-    <li class="task${isDoneRow ? ' done' : ''}" data-text="${esc(t.text)}">
-      <div class="cb"></div>
-      <div class="body">
+  const row = (t, isDoneRow) => {
+    const focused = currentSegment()?.task === t.text && !isDoneRow;
+    return `
+    <li class="task${isDoneRow ? ' done' : focused ? ' focused' : ''}" data-text="${esc(t.text)}">
+      <button class="check" aria-label="${isDoneRow ? 'Reopen' : 'Complete'} ${esc(t.text)}"><span class="cb"></span></button>
+      <button class="body pick" ${isDoneRow ? 'disabled' : 'aria-pressed="'+focused+'"'} >
+        <span class="tag ${priClass(t.priority)}">${priLabel(t.priority)}</span>
         <span class="txt">${esc(t.text)}${t.recurring ? ` <span title="${esc(scheduleLabel(t))}">🔁</span>` : ''}</span>
         ${t.recurring && taskDays(t).length ? `<span class="sched">Repeats ${esc(scheduleLabel(t))}</span>` : ''}
         ${t.why ? `<span class="why">${esc(t.why)}</span>` : ''}
         ${t.addedBy === 'assistant' && t.priority === 'unassigned'
-          ? '<span class="mine">Added by you — waiting on Dan to prioritize</span>' : ''}
-      </div>
-      <span class="tag ${priClass(t.priority)}">${priLabel(t.priority)}</span>
+          ? '<span class="mine">Added by you, waiting on Dan to prioritize</span>' : ''}
+        ${isDoneRow ? '' : `<span class="action">${focused ? '● In focus' : currentSegment()?.task ? 'Switch to task' : '▶ Start task'}</span>`}
+      </button>
     </li>`;
+  };
 
   document.getElementById('open-list').innerHTML = open.length
     ? open.map(t => row(t, false)).join('')
@@ -421,6 +459,7 @@ async function toggle(text) {
     });
     if (!r.ok) throw new Error('save failed');
     pending.inFlight = false;
+    if (nowChecked && currentSegment()?.task === text) await loadTimesheet();
     // The response body IS the post-write state, so use it as the confirming
     // snapshot. Our own write is broadcast BEFORE its response is sent, so that
     // frame arrives while this is still in flight and is skipped — without this,
@@ -435,7 +474,7 @@ async function toggle(text) {
   } catch (e) {
     pendingChecks.delete(id);
     toast("Couldn't save that — check your connection", 'err');
-    load(); // resync to the truth
+    await Promise.all([loadTimesheet(), load()]);
   }
 }
 
@@ -447,6 +486,15 @@ let tsActive = null;   // { startedAt: ISOString } | null
 let tsEntries = [];    // [{ start, end, seconds }]
 let tsTick = null;
 let tsBusy = false;
+// Resolve consecutive taps in order, using the confirmed focus from the
+// previous response even when the next tap beat the network round trip.
+let pendingAction = Promise.resolve();
+function enqueue(action) {
+  pendingAction = pendingAction.then(action).catch(() => toast('Check your connection and try again.', 'err'));
+}
+let clockReady = false, clockVersion = 0;
+const currentSegment = () => tsActive?.segments?.at(-1);
+
 
 function fmtHMS(sec) {
   sec = Math.max(0, Math.floor(sec));
@@ -464,22 +512,26 @@ function renderTimer() {
   const status = document.getElementById('timer-status');
   const statusText = document.getElementById('timer-status-text');
   const btn = document.getElementById('timer-btn');
-  if (tsActive) {
-    const elapsed = (Date.now() - new Date(tsActive.startedAt).getTime()) / 1000;
-    display.textContent = fmtHMS(elapsed);
-    display.classList.add('active');
-    status.classList.add('active');
-    statusText.textContent = 'Clocked in';
-    btn.textContent = '⏸ Stop working';
-    btn.classList.add('stop');
-  } else {
-    display.textContent = '00:00:00';
-    display.classList.remove('active');
-    status.classList.remove('active');
-    statusText.textContent = 'Not clocked in';
-    btn.textContent = '▶ Start working';
-    btn.classList.remove('stop');
-  }
+  const segment = currentSegment();
+  const task = segment?.task;
+  const shift = tsActive ? Math.round((Date.now() - Date.parse(tsActive.startedAt)) / 1000) : 0;
+  const elapsed = Math.max(0, shift - (segment?.from || 0));
+  document.getElementById('focus-label').textContent = task ? 'In focus' : 'Shift';
+  const name = document.getElementById('focus-name');
+  const label = task || (tsActive ? 'Untracked time' : '');
+  if (name.textContent !== label) name.textContent = label;
+  display.textContent = fmtHMS(elapsed);
+  display.classList.toggle('active', !!tsActive);
+  status.classList.toggle('active', !!tsActive);
+  statusText.textContent = tsActive ? 'Clocked in · Shift ' + fmtHMS(shift) : 'Choose a task below to clock in';
+  btn.textContent = tsActive ? 'Clock out' : 'Clock in untracked';
+  btn.classList.toggle('stop', !!tsActive);
+  btn.disabled = tsBusy || !clockReady;
+  const clear = document.getElementById('clear-focus');
+  clear.hidden = !task;
+  clear.disabled = tsBusy;
+  const hint = document.querySelector('.focused .action');
+  if (hint) hint.textContent = '● In focus · ' + fmtHMS(elapsed);
   renderUnpaidTotal();
 }
 
@@ -505,53 +557,63 @@ function stopTick() { if (tsTick) { clearInterval(tsTick); tsTick = null; } }
 // `active` may arrive alone (from the stream); `entries` only on a full load.
 function applyTimesheetState(ts) {
   if (!ts) return;
+  clockReady = true;
+  clockVersion++;
+  const priorTask = currentSegment()?.task;
   if ('active' in ts) tsActive = ts.active || null;
   if (Array.isArray(ts.entries)) tsEntries = ts.entries;
+  if (priorTask !== currentSegment()?.task) render();
   if (tsActive) startTick(); else stopTick();
   renderTimer();
 }
 
 async function loadTimesheet() {
+  const version = clockVersion;
   try {
     const r = await fetch('/api/timesheet', { cache: 'no-store' });
     if (!r.ok) throw new Error('load failed');
-    applyTimesheetState(await r.json());
+    const state = await r.json();
+    if (version === clockVersion) applyTimesheetState(state);
   } catch (e) { /* keep whatever state we already have */ }
 }
 
-async function toggleTimer() {
-  if (tsBusy) return;
+async function changeClock(action, task) {
+
+  if (!clockReady) {
+    await loadTimesheet();
+    if (!clockReady) return toast('Clock unavailable. Check your connection.', 'err');
+
+  }
+  if (action === 'focus' && (task === currentSegment()?.task || (!task && !tsActive))) return;
   tsBusy = true;
-  const btn = document.getElementById('timer-btn');
-  btn.disabled = true;
+  clockVersion++;
+  renderTimer();
+  const segment = currentSegment();
+  const expected = {startedAt: tsActive?.startedAt ?? null, task: segment?.task ?? null, from: segment?.from ?? null};
   try {
-    if (tsActive) {
-      const r = await fetch('/api/timesheet/stop', { method: 'POST' });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || 'stop failed');
-      tsActive = null;
-      if (Array.isArray(d.entries)) tsEntries = d.entries;
-      stopTick();
-      renderTimer();
-      if (d.entry) toast(`Logged ${fmtHM(d.entry.seconds)}`);
-    } else {
-      const r = await fetch('/api/timesheet/start', { method: 'POST' });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || 'start failed');
-      tsActive = d.active;
-      startTick();
-      renderTimer();
-      if (!d.alreadyActive) toast('Clocked in');
-    }
+    const r = await fetch('/api/timesheet/' + action, {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({task, date: today(), expected}),
+    });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || 'Clock change failed');
+    applyTimesheetState({...d, active: d.active || null});
+    if (action === 'stop') toast('Clocked out · ' + fmtHMS(d.entry.seconds));
+    else toast(task ? 'Task timer started' : 'Clock running · Untracked');
   } catch (e) {
-    toast(e.message || "Couldn't reach the server", 'err');
+    toast(e.message || 'Check your connection', 'err');
+    await Promise.all([loadTimesheet(), load()]);
   } finally {
     tsBusy = false;
-    btn.disabled = false;
+    renderTimer();
   }
 }
 
-document.getElementById('timer-btn').addEventListener('click', toggleTimer);
+document.getElementById('timer-btn').onclick = () => {
+  const action = tsActive ? 'stop' : 'start';
+  enqueue(() => changeClock(action));
+};
+document.getElementById('clear-focus').onclick = () => enqueue(() => changeClock('focus', null));
 loadTimesheet();
 
 async function addTask() {
@@ -582,11 +644,13 @@ async function addTask() {
 
 document.getElementById('open-list').addEventListener('click', (e) => {
   const li = e.target.closest('.task');
-  if (li) toggle(li.dataset.text);
+  if (!li) return;
+  if (e.target.closest('.check')) enqueue(() => toggle(li.dataset.text));
+  else if (e.target.closest('.pick')) enqueue(() => changeClock('focus', li.dataset.text));
 });
 document.getElementById('done-list').addEventListener('click', (e) => {
   const li = e.target.closest('.task');
-  if (li) toggle(li.dataset.text);
+  if (li && e.target.closest('.check')) enqueue(() => toggle(li.dataset.text));
 });
 document.getElementById('add-btn').addEventListener('click', addTask);
 document.getElementById('new-text').addEventListener('keydown', (e) => {

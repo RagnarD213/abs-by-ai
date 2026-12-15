@@ -138,3 +138,11 @@ WORKBOARD_AGENT_E2E=1 node workboard/tests/agent-e2e.js /absolute/private/test-s
 ```
 
 The Postgres test creates and removes only a unique disposable schema, never production cards. The opt-in real-agent test creates clearly labeled synthetic cards and asks each subscribed agent to create and read back only `proof.txt` in its isolated workspace. It verifies actual session IDs, same-card result writeback, review movement and duplicate launch suppression. Normal activation is separate from these tests.
+
+### Assistant task costs (December 15, 2026)
+
+Tap an open task on /assistant to clock in or switch focus. The separate checkbox completes the task from either page. Completing the current task or choosing End focus leaves the shift running as Untracked. Clock out ends the shift. Server-stamped offsets share the existing shift and payment records, so payment during work carries the active task into the new unpaid period. The assistant page shows time only.
+
+On /dash the Assistant column shows unpaid task totals and Untracked at the existing $30/hour. Task costs ranks work by cost for the unpaid period, the last 7 or 30 days, or all time since tracking began. Expand a row to inspect individual intervals. Matching task titles share a total across visits, including recurring tasks and archived paid sessions. Pre-tracking sessions remain in Time history and do not count as Untracked. Each amount rounds only after adding seconds.
+
+Run `node workboard/tests/task-time.test.js` for the disposable timer integration test.
