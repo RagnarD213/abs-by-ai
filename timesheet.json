@@ -1,5 +1,13 @@
 {
-  "active": null,
+  "active": {
+    "startedAt": "2026-12-15T21:04:49.209Z",
+    "segments": [
+      {
+        "from": 0,
+        "task": "Fold laundry"
+      }
+    ]
+  },
   "entries": [],
   "payments": [
     {
