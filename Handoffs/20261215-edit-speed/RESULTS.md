@@ -5,15 +5,14 @@ Private snapshots on each host under ~/.edit-speed-1215/before. Original pin b50
 
 ## 1 · Scheduling, assistance and capacity (1, 5, 10)
 
-24 hours through 09:00 Central, both endpoints inside. M2 heavy 1,819.46 slot minutes, 1,328.52 approximate key. Median / p90 / max waits in seconds 71.35 / 534.7 / 1450.6. M6 635.90 and 244.84, waits 9.4 / 418.1 / 39816.5. Short steps delayed over two minutes 189 and 32 respectively. Midnight to 04:00 allocated 7.84 and 1.11 cores, 171 and 339 completions across lanes. Snapshot swap 2.1 and 17.8 GiB. Preserve one M6 and two M2 slots, all priority and hold settings. Activity above the nominal count includes borrowers and overrides. No capacity inferred from clock or dashboard.
+24 hours through 09:00 Central, both endpoints inside. M2 heavy 1,819.46 slot minutes, 1,328.52 approximate key. Median / p90 / max waits in seconds 71.35 / 534.7 / 1450.6. M6 635.90 and 244.84, waits 9.4 / 418.1 / 39816.5. Short steps delayed over two minutes 189 and 32 respectively. Midnight to 04:00 allocated 7.84 and 1.11 cores, 171 and 339 completions across lanes. Snapshot swap 2.1 and 17.8 GiB. Preserve one M6 and two M2 slots, all priority and hold settings. Entry snapshot had two and three active rows, including a legacy M2 entry. None showed a loan. No capacity inferred from clock or dashboard.
 
 All American Greens Upsell 2: Eternal Burn AM/PM. 410 frames, ten separate heavy admissions, 3915.01 s elapsed, 124.63 processing, 3788.2 waiting. During that interval the job logged 200 core and 47 settling blocks, not attributable per-ticket. Its later ETA log records 972.2 minutes key and compose and 0.9 minute film build. These are not a delivery or approval. Joint Vigor Upsell 1 had 1656 light requests without enough byte identity to call them duplicates.
 
 Replay with scripts/edit-watch/speed_replay.py and the M6 private snapshot root. Real durations, one chain per group, no memory stalls, two heavy workers. Solo 124.63 s both. Two competing key chains 1297.91 to 719.95 s for graphic, 3473.38 to 3473.27 s last long job and total. Full 950-step simulation 81 to 77 late short steps, median 39.36 to 40.46 s, p90 149.16 to 144.49, max unchanged 582.54, overall and last long 71136.73 to 70610.33 s. Half-backlog target missed. Three simulated heavy workers 58482.25 s but exceed eight cores and maximum wait rose against three-worker control. No live increase. No causal comparison to historical 189.
 
-Two successful recent measurements, same group, lane and operation, same or larger frame count, up to 35 s and 2 GiB each. Scheduling preference only, capped at three openings. Never shrinks resource charges. Recheck all gates on every checkpoint. turn suppression via /tmp/absbyai-renderq/turns.off. external.off under editcap suppresses the optional monitored wait. Remote piece work defaults off without peer.enabled on both machines. Do not turn it on until a real matched source, control state and overnight return are proven. Retain original release for rollback. Tests isolated from live registries.
+Two successful recent measurements, same group, lane and operation, same or larger frame count, up to 35 s and 2 GiB each. Scheduling preference only, capped at three openings. Never shrinks resource charges. Recheck all gates on every checkpoint. Turn suppression via /tmp/absbyai-renderq/turns.off. external.off under editcap suppresses the optional monitored wait. Remote piece work defaults off without peer.enabled on both machines. Do not turn it on until a real matched source, control state and overnight return are proven. Retain original release for rollback. Tests isolated from live registries.
 
-Next checkpoint: phase 2. Verify releases on both before closing.
 
 ## 2 · Native key and visible work (2, 4)
 
@@ -23,7 +22,6 @@ All American Greens L04: Gummy Bears vs. Greens Powder. First 31 completed piece
 
 Three native masks and all three 1080p check backgrounds exact against original operations on both. M6 distance 0.249 to 0.014 s and background math 2.077 to 1.749 s. M2 0.315 to 0.021 and 3.059 to 2.570 s. Includes neither encoding nor a full key. New export recipe adapter only, gated by exact recipe hashes, EDIT_LEGACY_EXPORT=1 disables. Does not rewrite current recipes or the approved reference. EDIT_LEGACY_KEY=1 restores repeated fingerprints. Legacy stamps still verified. Retained-range tests cover opaque, transitions, reflection, new take, trim, added and removed cutaway, corrupted record, internal preview and missing output. Concurrent planning requires the owner to submit actual approved ranges. No full production time claim.
 
-Next checkpoint: phase 3.
 
 ## 3 · Production and ingest (6, 7, 8, 9)
 
@@ -31,4 +29,69 @@ Native phase 05b9a1f4. Motion cache 2 vs 3 in seconds M6 52.23 / 53.52 and M2 69
 
 Six production test groups. Seven route/format fixtures each exercise 12 deterministic raw sections and separate sample blocks. Unchanged 0 rebuilt, isolated caption/background/shot 1 each, scattered graphics 3, crossing tail 2, timing shift and loudness 12. Clean bytes compared, no real lip-sync or creative review inferred. Scope and per-shot settings persist. Changed lighting split the ingest group and failed edges require recalibration. Additional preflight catches bad assets, trim, caption timing and word mapping, crop, overlap, credits, disclosure and client picks. HyperFrames validates prior output bytes and template dependencies and retains prior versions. Neutral evidence storage is scoped and independent of review packets. Existing xreview already parallelizes safe groups and serializes shared providers. No new reviewer calls or alterations to gates, approvals or review memos.
 
-Next checkpoint: phase 4.
+
+## 4 · Storage, recovery and final verification (3)
+
+The M2 owns Expansion, the directly mounted 24 TB Seagate. Its volume UUID matched the existing pin. Initially free 7.185 TB decimal, with 325 GB committed. Added archive ceiling 1 TB decimal, no preallocation. Index first, then copy only proven missing pieces. No cleanup, retention, approval or independent-copy change. The initial pass found 95 of 95 manifests, two older transparent candidates totaling 72,634,849 bytes and no eligible production hits. These candidates lack source-linked proof. A directory creation returned EINVAL on the archive, so the new store uses flat files. Read-back verification bypasses the disk cache. Index-only and retrieval tests do not exercise normal cleanup.
+
+For All American Greens Upsell 2: Eternal Burn AM/PM the test used an isolated 900-frame stream copy of a previously keyed opening. Frames 1277 through 2176 at 30000/1001, interior 1280 through 2173, 1080 by 1920 straight alpha, 709, 12-bit decoded 4:4:4:4. Source was 1,294,852,003 bytes. First put took 11.28 s and added 1,295,253,504 allocated bytes in the isolated area, plus the private index. Duplicate put added zero. Cold miss returned no candidate. This test scope cannot match production. Additional proven production hits and avoided production key minutes both zero. No incoming new edit was started to measure this.
+
+| Measured stage | M6, SSK SSD | M2, Extreme |
+|---|---:|---:|
+| First transfer and byte verification | 4.267 s | 2.914 s |
+| Warm file recheck | 0.478 s | 0.669 s |
+| Separate full decoded verification | 19.99 s | 26.00 s |
+| 900-frame signature, old / new, second run | 0.173 / 0.020 s | 0.224 / 0.025 s |
+| 1350-frame signature, old / new, second run | 0.282 / 0.021 s | 0.347 / 0.026 s |
+| Ten-frame export and three complete check videos, old / new | 17.82 / 16.00 s | 28.44 / 25.65 s |
+| Two identical private evidence requests, old / cold + hit | 0.692 / 0.413 + 0.028 s | 1.358 / 0.602 + 0.035 s |
+
+Each restore matched the source file, all 900 frame digests including timing and alpha, color metadata and the four-frame seam window. The private decode log holds the exact digests and probe fields. No full re-key is included in the transfer or signature timings. Only inputs already on the two Macs and existing attached disks were used for audiovisual tests.
+
+**Additional comparisons.** The export measured ten real native frames, cleaning, filling, ProRes 4444 encoding and three H.264 renders with the actual moving navy field, pale and pink. Output decoded exactly on each Mac against its original. The 2880 by 1620 alpha output matched across machines too. H.264 check outputs differed across hosts, so never mix those passes. Each measurement is one pair under concurrent work, excluding queue and the separate verification decode. Child peak RSS high water at the end of each export pair was about 1.07 GB. Savings of 10.2% and 9.8% apply only to this small export. Do not add the earlier component measurements. A separate pair of adjacent 2880 by 1620 frames gave identical optical flow across Macs in 0.34 / 0.40 s, 9.33 MB in and 37.32 MB out. Twelve additional edge cases matched on both. No paid calls.
+
+For overlap, the same restored movie was verified while resolving a synthetic per-frame dependency plan. 900 frames and then 1350 frames using a repeated 450-frame section. Each run used a queued slot, a warmed owner process and serial / overlap / overlap / serial order. M6 times 1.871 / 0.965 / 0.965 / 0.964 s and 2.036 / 2.056 / 2.042 / 2.160 s. M2 times 2.199 / 1.420 / 1.309 / 1.352 and 2.718 / 2.700 / 2.668 / 2.691 s. Outputs identical. Warm differences are small. No demonstrated reduction in creative time. A separate test joined three padded native fixture pieces through the same owner layout call. No fresh 30 or 45 second complete key, broad multi-shoot visual equivalence or overnight transfer savings established.
+
+Repeated neutral extraction on a private ten-second excerpt produced identical hashes for twenty 320 by 180 grayscale evidence frames. One redundant decode removed on each machine. Timing includes content hashing. The two-run comparison saved 36% and 53%, limited to this fixture. Each Mac also passed eight production and four range/layout tests, including continuous stereo PCM at 48 kHz and 30000/1001 fps across six uneven cuts. This tests sample continuity. It cannot judge natural lip sync. Unverified footage, missing evidence, changes to a reviewer or an export, and edits outside exact dependency coverage retain the full normal workflow.
+
+## Delivery measurement and limits
+
+The seven days ending 09:00 Central had 41 distinct posted review links. 39 included a valid start, ready and posted sequence from Edit Watch. Elapsed times below include waiting and exclude two missing starts. The posted-link count is a historical reference. Audited deliveries, creative approvals and first-pass acceptance require separate evidence.
+
+| Work | Posted | Timed | Median start to post, min | p90, min |
+|---|---:|---:|---:|---:|
+| Ads | 10 | 9 | 72.14 | 479.19 |
+| Organic content | 10 | 10 | 83.71 | 996.13 |
+| Client | 6 | 6 | 799.32 | 1418.15 |
+| Website | 15 | 14 | 65.90 | 679.55 |
+
+Run scripts/edit-watch/delivery_speed.py on M6 with an optional end epoch, 1797346800 for this baseline. It reads existing records and, where available, exact privately matched observations in ~/.absbyai-edit-watch/delivery-observations.json keyed by record identifier. Include job, posted, checked, approved, first_pass, visible_seconds, revision_size and intervals of [category, start epoch, end epoch]. Overlaps count once in human, review, rework, generation, compute and queue order. Normalize only complete checked intervals. Historical logs lack the full breakdown, visible seconds, revision sizes and matched approval decisions. No comparable post-install week or first-pass series exists yet.
+
+At entry, the last 200 registry events per host contained 14 M6 corrections with 34.4 s median and 276.1 s maximum, five over 120 s. M2 had two with 10.5 s median and 14.2 s maximum. These are historical and neither sample proves a new return guarantee. A light M2 benchmark actually waited about 17 minutes. Further scheduling experiments recognizing extra numbered scenes or longer steps left 76–81 delayed short steps and increased p90 as high as 160.15 s. Kept off. No claim of halving all delayed work, doubling complete key speed or increasing weekly throughput 1.5–2 times.
+
+## Installed state and rollback
+
+- Both machines use the same pinned queue and review release 52325b0a2c79a33eb17814b2195495c86fdfec32, manifest 1aad89bf00593b285b2ae06848e45d017ea90d195d9cf9cfbfc323b45e46d4e4. Original release b50c36d4 remains verified, manifest 6e429cef4018fb09b48edce78b750cb36437789195c90cfc7c946eba59a18246. Historical phase commits 1918d844, 4a7b1fe6, 05b9a1f4, 48d3f86e, 52325b0a. Working recipe/PCM refinements fcbeb256 and archive recovery/reporting 3eb0040d are outside the pinned runtime file list.
+- Queue turns, new compatible piece fingerprints, intake grouping when matching metadata exists, graphic dependency verification, local review observer and private nightly index integration are installed. Fresh recipe preparation, layout, presets, preflight, evidence, incremental section builds, range proof and external-wait lending require the corresponding owner workflow and its real inputs. New Claude and Codex instructions reference them. Do not assume a legacy wrapper supplies missing metadata. Existing single-pass recipes and active job directories were left intact. No live slot increase, remote production, dispatcher, human feedback loan, reviewer or new round.
+- Each host retains original bytes under ~/.edit-speed-1215/rollback plus rollback-map.json. The maps contain installed and initial digests. Test restoration in an isolated directory before any change. Restore only matching installed bytes, retain changed files for reconciliation and retire newly added files only after dependencies have drained. Coordinate the verified rollback pin through release.py promote on both machines and restore the matching observer policy and working tools together. No live downgrade performed.
+- Feature controls in addition to the phase 1 controls above are EDIT_SERIAL_LAYOUT=1, EDIT_LEGACY_KEY=1, EDIT_LEGACY_EXPORT=1, EDIT_FULL_DISTANCE=1, EDIT_NO_REUSE=1, EDIT_NO_INGEST=1, EDIT_NO_ARCHIVE=1, ~/.absbyai-jobarchive/reuse.off and EDIT_NO_PEER=1. For native processing use the original calibrated reference before setting up new recipes. Fall back to the previous full export and ordinary keypieces.run when the newly supported format is unsuitable. Keep all checkpoints and require complete approval and review.
+- Private records in ~/.edit-speed-1215 on M6 include original per-host snapshots, replay.log, experiment.log, bench2/6, m2/m6math, pair2/6, hash2/6, neutral2/6, export2/6, overlap2/6, make2, archive2, restore2/6 and regression logs. No media, personal links, client feedback, archive catalog or login records were committed. Incremental spend $0. Local compute, local Git, existing network, existing hosting and existing drives only.
+
+## Regression evidence and remaining verification
+
+The existing corpus returned FAIL. The M6 lacked two audio reference files for the full run. The complete run on M2 passed all six self-tests, then processed 279 entries over 1,560 seconds excluding self-tests. Original result 143 marked OK, three with previously recorded gaps, 128 unavailable at their recorded locations, four approved references outside current checks and one changed file. Just 19 entries had measured row results. Of the others, 76 had pending checks only, 55 had no graded rows, one had changed and 128 were unavailable. The runner listed 57 kinds of pending checks. The seven apparently additional M6 examples were duplicate IDs in that checkout. They add zero distinct coverage. No threshold, fingerprint, permanent plan, gate or approval was changed.
+
+- How To Do Hamstring Curls. The reference path contained different bytes on both hosts. Found the precise 43,160,314-byte file in the prior review directory and verified the original digest. Its entry has no automated judging rows.
+- TikTok Says Blended Oats Work Like Ozempic. They Don't. The original plan points to missing files. Recovered 84 original caption assets from the Seagate manifest with digest checks, relocated only the paths in a disposable private plan and reran on the exact video. Centering, dead air and black frames passed.
+- Why Zepbound Is Actually Free. The approved historical reference fails current tone, headroom, centering, wide framing and push coverage checks.
+- How To Do Overhead Tricep Extensions. The reference misses tone and dryness.
+- Dr. Mike Says Tirzepatide Is A Dial For Your Body Weight. He's Right. The reference misses hair clearance and dead air.
+
+The last three mismatches reproduced with identical input digests and row results on M6 and M2. The audio, delivery, framing and corpus programs matched starting revision 4325fed8 on both. These results concern historical checks and cannot certify any future render. Evidence in corpus2.json, replicate.json, alt84.json and relocated.json on M6. Leave those approvals alone.
+
+## Closeout at 10:40 Central
+
+- Both readbacks verified the pinned release, working components, private helpers and exact observer policy. Both original pins also verified. Archive and reporting tests passed on both. The storage manager held the archive lock during final verification. The retry waited for normal release and rebuilt 95 records, two legacy candidates and one exact isolated fixture. The only new archive media is the isolated sample on Expansion. Both test reservations and temporary media on the editing SSDs were released. Ordinary nightly cleanup was never run as a test.
+- Both Edit Desk hosts reported normal pressure, no issues, zero obsolete workers, one of one and two of two occupied production slots, respectively. All 11 local review links responded HTTP 200. One hold was visible. No continuing active owner changed. The existing board on each Mac had no row for this implementation. Only this handoff was moved out of OPEN.
+- Observed 89 M6 and 39 M2 non-benchmark completions carrying new scheduling fields by 10:37 Central. Respectively 55 and 38 carried a final waiting reason. None met the two-measurement preference yet. No evidence of new weekly gains. The present release and working scripts are active for eligible new calls. Rollback restoration and reinstallation checks passed offline on 49 and 45 working files respectively.
+- On the first eligible owner-started round, compare the full calibrated key, checks, continuously decoded seams and overnight cost against the same private controls. Leave peer production disabled until verified capacity, output and return timing all pass. Use the existing workflow and delivery measurements. No new round, remote production or follow-up session is scheduled by this implementation.

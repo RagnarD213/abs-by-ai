@@ -11,7 +11,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [Faster green-screen edits on both Macs](20261215-edit-speed/START.md), December 15, 2026. **OPEN for Dan to start now in Codex on M6.** GPT-6.3 Astra, Max effort. One task, four phases, all ten no-cost improvements.
 
 - [All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, Round 5](video-editing/RA-43-round-5-capsules-and-pads.md), 2026-12-15. **OPEN for Dan to start now in Codex on M6.** GPT-6.3 Astra, High. Continue on M2 with counter C. Keep set 2 sand stoneware and the sprouts. Revise only the charcoal pile and pad alignment in motion. Full render held.
 
@@ -418,6 +417,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [Faster green-screen edits on both Macs](20261215-edit-speed/RESULTS.md), December 15, 2026. Four phases run. See measured results, installed changes and remaining verification limits.
 
 - [AD | All American Greens: Can This Green Powder Fight Hunger?](handoff-20261214-RA-45-round5-aag-s03.md) Dan started Round 5 on M2, December 14, 2026. Replace only the stir. Full render held.
 
