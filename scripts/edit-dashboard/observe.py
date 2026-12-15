@@ -115,7 +115,7 @@ def locked(fd):
     return struct.unpack(fmt,ans)[3]!=fcntl.F_UNLCK
 
 
-def render_rows(rq,k,resolve=key):
+def render_rows(rq,k,resolve=key,steps=None):
     out=[]
     for sub in ('slots','queue'):
         directory=rq/sub
@@ -154,6 +154,8 @@ def render_rows(rq,k,resolve=key):
                     rounds = set(re.findall(r'/SRM-goldenroots-jointvigor/claude-r(\d+)(?:/|$)', where, re.I))
                     if len(rounds)==1:
                         ident = 'SRM-JV-R'+rounds.pop()
+                if steps is not None and h.get('measured'):
+                    steps.setdefault(ident,[]).append(dict(running=is_slot,estimate=float(h['measured']),since=float(t)))
                 out.append((ident,is_slot,cores,bool(h.get('priority')),h.get('scheduler_version',5),bool(h.get('check'))))
             finally:os.close(fd)
     return out
@@ -293,7 +295,8 @@ def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
             if key(normalized)=='Unidentified project' and normalized in catalog:
                 return normalized
             return named.get(normalized,key(normalized))
-        rows=section('Render ownership unconfirmed',lambda:render_rows(rq,k,resolve))
+        steps={}
+        rows=section('Render ownership unconfirmed',lambda:render_rows(rq,k,resolve,steps))
         if host=='m6':
             def routeview():
                 if route!=fallback and fallback.is_dir() and not os.getenv('EDITROUTE_DIR'):raise ValueError()
@@ -337,6 +340,7 @@ def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
                     not Path('/bin/ps').exists() or subprocess.run(['/bin/ps','-p',str(int(s['pid'])),'-o','lstart='],
                     capture_output=True,text=True,timeout=1).stdout.strip()!=s.get('birth')):
                 phase='incomplete'
+            if s.get('external') and phase=='review':a['external']=True
             a.update(phase=phase,requested=s.get('requested'),models=[n.title() for n in s.get('models',[])
                      if n in ('neon','astra','opus','fable')] if phase=='review' else [])
             if e.get('loan'):a['fromJob']=resolve(e['loan'])
@@ -348,6 +352,7 @@ def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
             if subprocess.run(['/bin/ps','-p',str(int(e['waiter_pid'])),'-o','lstart='],capture_output=True,text=True,timeout=1).stdout.strip()==e.get('waiter_start'):
                 out['oldWorkers']+=1
     for j,held,cores,urgent,version_id,check in rows or []:
+        if j in steps:job(j)['timed']=steps[j]
         if check:job(j)['helper']=True
         a=job(j);a['held' if held else 'tickets']+=1;a['urgent']|=urgent
     unknown=jobs.get('Unidentified project')

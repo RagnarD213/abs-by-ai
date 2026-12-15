@@ -19,6 +19,21 @@ def report(*items, name='astra'):
 
 
 class TestReview(unittest.TestCase):
+    def test_physical_video_evidence(self):
+        review = report(name='neon')
+        review['evidence'] = 'At 4s, green liquid with suspended streaks and tiny bubbles.'
+        event = dict(response=review, status='SUCCESS')
+        self.assertFalse(x.google_alert('out',json.dumps(event)))
+        self.assertFalse(x.google_alert('out',json.dumps(dict(event,response=json.dumps(review)))))
+        self.assertTrue(x.google_alert('err',json.dumps(event)))
+        self.assertTrue(x.google_alert('out',json.dumps(event)[:-1]))
+        self.assertTrue(x.google_alert('out',json.dumps(dict(event, status='FAILURE'))))
+        self.assertTrue(x.google_alert('out',json.dumps(dict(event, notice='account suspended'))))
+        for msg in ('warning','verify your identity','suspension','account suspended','unusual activity','CAPTCHA','⚠','identity check','verification required'):
+            self.assertTrue(x.google_alert('out',json.dumps(dict(event,response=dict(review,evidence=review['evidence'] + ' ' + msg)),ensure_ascii=False)))
+            self.assertTrue(x.google_alert('err',msg))
+            self.assertTrue(x.google_alert('out',msg))
+
     def test_tiers(self):
         for key in ('AD','AD17','WV-04','RA-09','SRM-JV','Joint Vigor','VSL-1','client',
                     'paid ad','upsell','website video','AV-02','AS-03','ad9x16'):

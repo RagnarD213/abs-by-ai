@@ -209,6 +209,59 @@ class Review(unittest.TestCase):
                 self.assertTrue(x.command('opus',self.base,'',{})[0].endswith('/agy'))
                 with patch.object(c,'paused',return_value=True),self.assertRaises(ValueError):c.guard('opus')
         finally:c.CONTEXT.reset(token)
+    def test_unused_antigravity_after_rollover(self):
+        models=c.GOOGLE+'\tClaude Opus 5.5 (High)'
+        weekly=dict(id='3p-weekly',window='weekly',remaining_fraction=1)
+        short=dict(id='3p-5h',window='5h',remaining_fraction=1)
+        def usage(*buckets):
+            return dict(status='SUCCESS',command=dict(name='usage',
+                data=dict(groups=[dict(name='Claude and GPT models',buckets=buckets)])))
+        q=c.quota(models,usage(weekly,short))
+        self.assertTrue(q['fully_unused'])
+        self.assertEqual(q['weekly'],weekly)
+        self.assertNotIn('reset_time',q['weekly'])
+        for pair in [(weekly,), (weekly,weekly), (weekly,dict(short,disabled=True)),
+                     (weekly,dict(short,remaining_fraction=0)), (dict(weekly,remaining_fraction=.9),short),
+                     (dict(weekly,remaining_fraction=None),short), (weekly,dict(short,remaining_fraction=True)),
+                     (dict(weekly,reset_time=(c.now()-b.DAY).isoformat()),short)]:
+            with self.assertRaises(ValueError):
+                c.quota(models,usage(*pair))
+        with self.assertRaises(c.Exhausted):
+            c.quota(models,usage(dict(weekly,reset_time=(c.now()+b.DAY).isoformat()),dict(short,remaining_fraction=0)))
+    def test_neon_and_opus_use_separate_allowances(self):
+        reset = (c.now()+b.DAY).isoformat()
+        week = dict(id='gemini-weekly', window='weekly', remaining_fraction=.6, reset_time=reset)
+        short = dict(id='gemini-5h', window='5h', remaining_fraction=.9, reset_time=reset)
+        third = dict(id='3p-weekly', window='weekly', remaining_fraction=0, reset_time=reset)
+        groups = [dict(name='Claude and GPT models', buckets=[third]),
+                  dict(name='Gemini Models', buckets=[week,short])]
+        data = dict(status='SUCCESS', command=dict(name='usage', data=dict(groups=groups)))
+        model = x.MODELS['neon']
+        models = c.GOOGLE+'\tClaude Opus 5.5 (High)\n'+model+'\tGemini 4 Neon (High)'
+        self.assertEqual(c.neon_quota(models,data,model)['weekly'], week)
+        with self.assertRaises(c.Exhausted):
+            c.quota(models,data)
+        third['remaining_fraction'] = 1
+        short['remaining_fraction'] = 0
+        self.assertEqual(c.quota(models,data)['weekly'],third)
+        with self.assertRaisesRegex(c.Exhausted, 'Gemini quota'):
+            c.neon_quota(models,data,model)
+        short['disabled'] = True
+        self.assertEqual(c.neon_quota(models,data,model)['model'],model)
+        for invalid in [dict(remaining_fraction=0),dict(disabled=True),
+                        dict(reset_time=(c.now()-b.DAY).isoformat()),dict(remaining_fraction=None)]:
+            groups[1]['buckets'] = [dict(week,**invalid)]
+            with self.assertRaises(ValueError):
+                c.neon_quota(models,data,model)
+        groups[1]['buckets'] = [week]
+        with self.assertRaises(ValueError):
+            c.neon_quota(models.splitlines()[0],data,model)
+        with self.assertRaises(ValueError):
+            c.neon_quota(models,dict(data,status='ERROR'),model)
+        groups.pop()
+        with self.assertRaises(ValueError):
+            c.neon_quota(models,data,model)
+
     def test_neon_response(self):
         event=dict(response=report(name='neon'),status='SUCCESS')
         self.assertEqual(x.response('neon',io.StringIO(json.dumps(event)),{'provider':'antigravity'}),event['response'])

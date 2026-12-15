@@ -55,6 +55,16 @@ class Fixture(unittest.TestCase):
             self.assertNotIn('share',self.rows()[A])
             if m2:self.assertEqual(self.rows()[C]['state'],'active')
             ec._save(ec._empty())
+    def test_external(self):
+        ec.acquire(A);ec.acquire(B)
+        def monitor():
+            self.assertEqual(self.rows()[B]['loan'],A)
+            return 42
+        self.assertEqual(sh.external_wait(ec,A,'generation','ack',monitor),42)
+        self.assertEqual(self.rows()[A]['state'],'active')
+        self.assertEqual(self.rows()[B]['state'],'paused')
+        self.assertFalse(sh.permitted(dict(self.rows()[B],state='active',loan=A),dict(owner=sh.owner(ec),epoch=self.rows()[B]['epoch'],pool='heavy',unit=76)))
+
     def test_clean_and_retry(self):
         self.pair()
         self.event('incomplete')

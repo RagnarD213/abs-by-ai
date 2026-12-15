@@ -28,6 +28,8 @@ function describe(a,now){
 }
 function job(a,stage){let r=el('div','job');r.append(el('strong','',a.title),el('div','',stage+(a.urgent?' · Priority':'')));if(a.phase)r.className+=' share '+a.phase;
  if(a.phase==='granted'||a.phase==='returning')r.append(el('div','etadetail','Timing depends on the next safe opening and available resources.'));
+ if(a.external)r.append(el('div','etadetail','Waiting for external processing'));
+ for(const t of a.timed||[])r.append(el('div','etadetail',(t.running?'Running':'Queued')+' · similar steps took up to '+Math.ceil(t.estimate)+'s · '+Math.max(0,Math.floor(Date.now()/1000-t.since))+'s elapsed'));
  const e=a.id&&!a.phase&&!(a.occupies&&ETA.jobs?.[a.id]?.kind==='slot')&&etaLine(a.id);if(e)r.append(e);return r}
 function card(h,v,route,now,titles={}){
  const d=v.data||{}, box=el('article'),top=el('div','cardtop'),name=el('div'),c=el('div','slots',(d.lowerBound?'≥ ':'')+String(d.used??'?')+' / '+String(d.cap??'?'));c.append(el('span','','edit slots used'));name.append(el('h3','macname',h.toUpperCase()),el('div','role',h==='m6'?'Dan’s daily Mac':'Editing Mac'));top.append(name,c);box.append(top);

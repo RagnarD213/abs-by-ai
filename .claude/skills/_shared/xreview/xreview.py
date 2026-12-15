@@ -151,6 +151,29 @@ def neon_slot(path=LOCK):
         yield
 
 
+@contextlib.contextmanager
+def available_google_slot():
+    # Optional per-job contention retry. Always require the official exclusive
+    # lock, concurrent CLI check and manual stop check. Never retry the body.
+    delay=min(5400,max(0,int(os.environ.get('XREVIEW_WAIT_FOR_CLI','0'))))
+    deadline=time.monotonic()+delay
+    warned=False
+    with contextlib.ExitStack() as stack:
+        while True:
+            try:
+                stack.enter_context(neon_slot())
+                break
+            except (BlockingIOError,ValueError) as exc:
+                busy=(isinstance(exc,BlockingIOError) or str(exc).startswith('Another agy session is active'))
+                if not busy or time.monotonic()>=deadline:
+                    raise
+                if not warned:
+                    print('Review queued for exclusive CLI access. The open session will finish first.',flush=True)
+                    warned=True
+                time.sleep(2)
+        yield
+
+
 def validate(value, spec, key='report'):
     t = spec['type']
     if t == 'object':
@@ -251,6 +274,10 @@ def prepare(video, packet, brief, checks, digest, frames):
     if not {'video', 'audio'} <= {s['codec_type'] for s in info['streams']}:
         raise ValueError('Both video and audio tracks required')
     duration = float(info['format']['duration'])
+    if os.environ.get('XREVIEW_NATIVE_WINDOWS')=='1':
+        import read_windows
+        read_windows.emit(clip, FF, FP)
+
     for source, dest in [(brief, 'plan.md'), (checks, 'checks.md'),
                          (SKILLS/'_shared/VIDEO-RULES.md', 'VIDEO-RULES.md'), (HERE/'schema.json', 'schema.json')]:
         shutil.copyfile(source, packet / dest)
@@ -341,6 +368,12 @@ def response(name, file, record):
         event = json.load(file)
         record['usage'] = {k:v for k,v in (event.get('usage') or {}).items() if 'tokens' in k and type(v) == int}
         if name=='opus' and record.get('provider')=='antigravity':
+            # Some agy versions leave the routing identity out of the compact JSON.
+            # Use a second exact-match proof only for those versions. Conflicts still fail.
+            log=record.pop('_google_session_log',None)
+            if log and not all(event.get(k) for k in ('model','provider','conversation_id')):
+                import google_receipt
+                event=google_receipt.supplement(event,record,Path(log),policy_rules.GOOGLE)
             record.update(policy_rules.returned(event))
             text=event['response']
         elif name == 'neon':
@@ -361,6 +394,33 @@ def clone(src, dest):
     if sys.platform == 'darwin' and sp.run(['/bin/cp','-c',src,dest], stderr=sp.DEVNULL).returncode == 0:
         return dest
     return shutil.copyfile(src, dest)
+
+
+def google_alert(stream, text):
+    """Keep real service alerts distinct from descriptions in a completed video report."""
+    if not ALERT.search(text):
+        return False
+    if stream != 'out':
+        return True
+    try:
+        envelope = json.loads(text)
+        if envelope.get('status') != 'SUCCESS' or envelope.get('error'):
+            return True
+        data = envelope.pop('response')
+        if ALERT.search(json.dumps(envelope, ensure_ascii=False)):
+            return True
+        report = json.loads(data) if isinstance(data, str) else data
+        verify(report, 'neon', float('inf'))
+        # A physical description in review evidence, e.g. powder suspended in a drink.
+        # No substitutions in the stored response, other fields, stderr or provider notices.
+        evidence = report.pop('evidence')
+        physical = re.compile(r'\bsuspended (?:(?:green |powder )?(?:streaks|specks|particles|flecks|granules|solids|sediment|bubbles|droplets|powder|pulp|clumps)\b|in (?:the )?(?:green )?(?:liquid|water|juice|drink|mixture|fluid)\b)',re.I)
+        if ALERT.search(physical.sub('', evidence)) or ALERT.search(json.dumps(report, ensure_ascii=False)):
+            return True
+        return len(physical.findall(evidence)) != len(ALERT.findall(text))
+    except Exception:
+        # Classify for logging only. Validation is separate.
+        return True
 
 
 def neon_process(args, folder, env, out, timeout):
@@ -387,7 +447,7 @@ def neon_process(args, folder, env, out, timeout):
                 proc.kill()
             raise
     # A notice is diagnostic only. Preserve the provider's exit code and full report.
-    if any(ALERT.search(data.decode(errors='replace')) for stream, data in streams.items()):
+    if any(google_alert(stream, data.decode(errors='replace')) for stream, data in streams.items()):
         print('Google notice in review output. Continuing with normal result checks.', file=sys.stderr, flush=True)
     out.write(streams['out'].decode())
     return sp.CompletedProcess(args, code, stderr=streams['err'].decode(errors='replace'))
@@ -429,7 +489,7 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                            '0.5s per tile from 0s, black padding at end), plus audio.txt. '
                            'Last sheet: ' + sorted(folder.glob('sheet-*.jpg'))[-1].name)
             env = clean_env()
-            with (neon_slot() if name == 'neon' or google else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
+            with (available_google_slot() if name == 'neon' or google else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
                 args = command(name, folder, prompt, env)
                 if google:
                     import io
@@ -447,7 +507,10 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                             auth=log.read_text(errors='replace')
                             if not re.search(r'authMethod=consumer, quotaProject=\s*$',auth,re.M):
                                 raise ValueError('No included consumer subscription verified')
-                            result=policy_rules.quota(models,data)
+                            if name == 'neon':
+                                result = policy_rules.neon_quota(models, data, MODELS[name])
+                            else:
+                                result = policy_rules.quota(models, data)
                             result['access']='consumer'
                             return result
                     try:
@@ -470,6 +533,9 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                     policy_rules.log(c,rec,'start')
                     logged=True
                 if name == 'neon' or google:
+                    if name=='opus' and google:
+                        rec['_google_session_log']=str(folder/'.subscription.log')
+                        args=[args[0],'--log-file',rec['_google_session_log']]+args[1:]
                     proc = neon_process(args, folder, env, out, timeout)
                 else:
                     proc = sp.run(args, cwd=folder, env=env, stdin=sp.DEVNULL, stdout=out, stderr=sp.PIPE,

@@ -143,6 +143,8 @@ SCHEDULER_VERSION = 6
 sys.path.insert(0,str(SHARED/'editcap'))
 import editcap as ec
 import sharing
+sys.path.insert(0,str(SHARED/"renderq"))
+import turns
 
 
 def fields(group, pool,unit=0):
@@ -219,6 +221,8 @@ def _eligible(t, states, unmanaged, borrowing=False):
 def _fair_order(tickets, states, pool=None):
     """Rank eligible tickets. Counters advance on actual grants, never polling."""
     counts=_read(DIR/'fairness.json')
+    fast=not (DIR/'turns.off').exists() and any(t.get('measured') for t in tickets)
+    turn=_read(DIR/'turn.json') if fast else {}
     active={project(s['info'].get('group')) for s in states if s['held'] and s['pool']=='heavy'}
     now=time.time()
     def key(t):
@@ -226,8 +230,11 @@ def _fair_order(tickets, states, pool=None):
         urgent=t.get('priority') or job_priority.urgent(j)
         repeat=t.get('pool',pool)=='heavy' and j in active
         starving=_starving(t,now)
+        aged=fast and now-t.get('created',now)>=600
         return (0 if due else 1, -counts.get(j,{}).get('skips',0) if due else 0,
                 0 if urgent else 1, 0 if starving else 1, t.get('created',0) if starving else 0,
+                0 if aged else 1,t.get('created',0) if aged else 0,
+                turns.prefer(t,turn,now) if fast else 1,
                 1 if repeat else 0, 0 if t.get('group') in _active_groups(states) and pool!='quick' else 1,t['seq'])
     return sorted(tickets,key=key)
 
@@ -306,6 +313,8 @@ def _record_opening(chosen, eligible):
         counts.setdefault(other,{'skips':0})
         counts[other]['skips']=0 if other==j else counts[other]['skips']+1
     _write(p,counts)
+    if not (DIR/'turns.off').exists():
+        _write(DIR/'turn.json',turns.advance(chosen,_read(DIR/'turn.json')))
 
 
 def _borrow_reason(ticket, states, unmanaged):
@@ -981,6 +990,7 @@ def _finish(info, info_path, end):
                dur=round(end - info["start"], 2), cores=info.get("cores"),
                scheduler_version=info.get('scheduler_version','unknown'), waited=info.get('waited'),
                project=project(info.get('group')), overrun_s=max(0,end-info['start']-120) if info.get('borrowed') else 0)
+    rec.update(measured=info.get('measured'),last_block=info.get('last_block'),failed=info.get('failed',False))
     if info.get('unit'):
         rec.update(unit=info['unit'],unit_overrun=max(0,rec['dur']-info['unit']))
     if rec['overrun_s'] and info.get('recipe'):
@@ -1210,6 +1220,8 @@ class Ticket(object):
                          session=_session(), pipe=pipe, drives=self.drives, scheduler_version=SCHEDULER_VERSION,
                          display_job=display_job(group), project=project(group), expected_s=float(os.environ.get("GATE_EXPECT_S") or 0),
                          recipe=os.environ.get("GATE_RECIPE", ""), max_wait=True, **fields(group,pool,unit))
+        if not (DIR/'turns.off').exists() and feature('fairness'):
+            self.info['measured']=turns.recent(DIR/'history.jsonl',self.info)
         name = "{}.{:010d}.{}.json".format(pool, self.seq, os.getpid())
         tmp = DIR / "queue" / (".tmp." + name)
         with open(tmp, "w") as f:
@@ -1272,6 +1284,12 @@ def _admit(ticket, pool, group, idle=None, pipe=False):          # idle: unused 
         states = slot_states()
         entries=reg.get('edits',{})
         e=entries.get(project(ticket.info.get('display_job') or group))
+        if os.getenv('EDIT_PIECE_HELPER')=='1':
+            if (not reg or e or job_priority.current() or not (ec.DIR/'peer.enabled').is_file()
+                    or len(ec.occupancy(reg,ec.renderq_activity()))>=ec.CAP
+                    or any(x['state'] in ('waiting','paused','parked','returning','promoted') for x in entries.values())
+                    or time.time()-ticket.info['created']>3):
+                raise RuntimeError('no verified helper opening')
         if not valid(ticket.info,entries):
             if expired(ticket.info,e) or (e and e.get('owner') and ticket.info.get('owner')!=e['owner']):
                 raise RuntimeError("Production ticket belongs to an expired edit")
@@ -1296,6 +1314,9 @@ def _admit(ticket, pool, group, idle=None, pipe=False):          # idle: unused 
             ranked = _fair_order(eligible, states, pool)
             candidates = [t for t in ranked if t['pool']==pool]
             if ranked and ranked[0]['path'] != ticket.path:
+                if ticket.info.get('blocked')!='another eligible step goes first':
+                    ticket.info['blocked']='another eligible step goes first'
+                    _log('turn_wait',group=group,seq=ticket.seq,at=time.time())
                 return None, 1
         line = candidates if feature('fairness') else _rank(candidates, states, pool)
         pos = next((k for k, t in enumerate(line) if t["path"] == ticket.path), len(line))
@@ -1322,7 +1343,7 @@ def _admit(ticket, pool, group, idle=None, pipe=False):          # idle: unused 
                 continue
             info = s["info"]
             # just let go by a build that is still running: give its next step a moment to claim it
-            if (info.get("group") != group and info.get("ended") and now - info["ended"] < RESERVE_S
+            if ((DIR/"turns.off").exists() and info.get("group") != group and info.get("ended") and now - info["ended"] < RESERVE_S
                     and _alive(info.get("parent_alive_pid") or info.get("ppid"))):
                 continue
             fd = _trylock(s["lock"])
@@ -1412,7 +1433,7 @@ def acquire(label, pool="heavy", group=None, priority=None, quiet=False, pipe=Fa
             if fd is not None:
                 ticket.close()
                 hold = Hold(fd, got, pool, label, group, time.time() - t0, drives=ticket.drives)
-                hold.info.update(epoch=ticket.info.get('epoch'),check=ticket.info.get('check'),unit=ticket.info.get('unit'),expected_s=ticket.info.get('expected_s'),recipe=ticket.info.get('recipe'),
+                hold.info.update(measured=ticket.info.get('measured'),last_block=ticket.info.get('blocked'),epoch=ticket.info.get('epoch'),check=ticket.info.get('check'),unit=ticket.info.get('unit'),expected_s=ticket.info.get('expected_s'),recipe=ticket.info.get('recipe'),
                                  borrowed=ticket.info.get('borrowed',False))
                 if said:
                     _say(quiet, "{} slot granted to {} after {}".format(pool, label, _fmt(time.time() - t0)))
@@ -1479,6 +1500,9 @@ def slot(label, pool="heavy", group=None, priority=None, quiet=False, drives=Non
         pass
     try:
         yield hold
+    except BaseException:
+        hold.info['failed']=True
+        raise
     finally:
         hold.release()
         for k, v in (("GATE_HELD", prev), ("RENDERQ_CORES", prev_cores)):
@@ -1564,6 +1588,7 @@ def run(cmd, label=None, pool="heavy", group=None, priority=None, quiet=False, d
         except OSError:
             pass
     try:
+        if hold:hold.info["failed"]=True
         child = subprocess.Popen(cmd, env=env, preexec_fn=lower,pass_fds=(hold.fd,) if hold and hold.info.get('epoch') else ())
     except OSError as e:
         if hold:
@@ -1582,6 +1607,7 @@ def run(cmd, label=None, pool="heavy", group=None, priority=None, quiet=False, d
         while True:
             try:
                 rc = child.wait(timeout=RSS_EVERY_S if hold else None)
+                if hold:hold.info["failed"]=bool(rc)
                 break
             except subprocess.TimeoutExpired:
                 try:

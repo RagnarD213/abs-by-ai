@@ -149,9 +149,42 @@ def guard(name,consume=False):
     return p
 
 class Exhausted(ValueError):
-    def __init__(self,reset):
+    def __init__(self,reset,reason='Google Opus pending. Claude/GPT quota exhausted.'):
         self.reset=reset
-        super().__init__('Google Opus pending. Claude/GPT quota exhausted. Reset '+reset)
+        super().__init__(reason+' Reset '+reset)
+
+
+def neon_quota(models, data, model):
+    # Neon uses the Gemini allowance. The third-party pool can be empty at the same time.
+    if model != 'gemini-4-neon-high' or not any(
+            line.split('\t')[:2] == [model, 'Gemini 4 Neon (High)'] for line in models.splitlines()):
+        raise ValueError('Antigravity Neon High missing')
+    command = data.get('command') or {}
+    if data.get('status') != 'SUCCESS' or command.get('name') != 'usage':
+        raise ValueError('No live Gemini subscription quota')
+    groups = [g for g in command.get('data', {}).get('groups', []) if g.get('name') == 'Gemini Models']
+    if len(groups) != 1:
+        raise ValueError('No unique Gemini quota group')
+    buckets = [b for b in groups[0].get('buckets', []) if not b.get('disabled')]
+    weeks = [b for b in buckets if b.get('id') == 'gemini-weekly' and b.get('window') == 'weekly']
+    if len(weeks) != 1:
+        raise ValueError('No active Gemini weekly quota')
+    checked = now()
+    exhausted = []
+    for bucket in buckets:
+        remaining = bucket.get('remaining_fraction')
+        reset = bucket.get('reset_time')
+        if type(remaining) not in (int, float) or not 0 <= remaining <= 1 or not reset:
+            raise ValueError('Invalid live Gemini quota')
+        at = dt.datetime.fromisoformat(reset.replace('Z', '+00:00'))
+        if at.tzinfo is None or at <= checked:
+            raise ValueError('Stale Gemini quota')
+        if remaining == 0:
+            exhausted.append((at, reset))
+    if exhausted:
+        raise Exhausted(max(exhausted)[1], 'Neon High pending. Gemini quota exhausted.')
+    return dict(model=model, group='Gemini Models', weekly=weeks[0], active=buckets,
+                checked_at=checked.isoformat())
 
 
 def quota(models,data):

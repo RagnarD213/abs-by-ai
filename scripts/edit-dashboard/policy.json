@@ -1,19 +1,17 @@
 {
   "editcap/editcap.py": "3a68f350166b9f492e5ebb4c6d08d8939047ea83fddf0d4801f78232303aa2f4",
   "editcap/review_handoff.py": "843a903f6cb8f8162a47b728320321223e0b18397892afbaa2df1bd2acf1640d",
-  "editcap/sharing.py": "00508528f0dd59b26467a3d70eee8c9c71bdd0f0fc08040520fc5ed19a372c90",
+  "editcap/sharing.py": "503dfb9bb2ec926fb47f23027800f01daa8579f3fd4afa23ec1ccc0f7f9171ec",
   "editroute/editroute.py": "cca1a66820ffff4061f8ad0b6ee45b0df7e5298dd4eb23517c1cead876007945",
   "editroute/hostcfg.py": "62cfc1d925a2dadca76a60fa0e5ebfdbed31a5b5b960500975e74020fc6a473a",
   "editroute/priority.py": "04ddd5f43e68df83919a57fe79b7feeff59b3d2646714ac152987f82e6db00e0",
   "editroute/resume.py": "aab131492903e38f7fd0e981a29fa61bff8d90c545207cf04574765068cfcca1",
   "editroute/storage.py": "450627ccd0e0c8ad3dd443eb16dbe485465ed5d902bd375152919411f9ff2cd2",
-  "renderq/renderq.py": "edd5519b8b87b2856e510458ce65195ca4fbb01a0bbe5804ea2663be97066bdd",
-  "xreview/queue_review.py": [
-    "b56b91b12f0039e60eade94c11c81f016752e53c254e5c92c9f15b3f73f6e448",
-    "07e919113f38f83e3c5dbe0bce81377e035b203bd1e0c92465e3b4a877e95772"
-  ],
-  "xreview/xreview.py": [
-    "3c788ed8eb888c3290cb4f3fa0885074b0b61c73b7c893f42cb3b2610639769d",
-    "62cfb66188ecf36da29c17214370e9eae16d5a176a7b98f7f545a8fb4a9f1c91"
-  ]
+  "renderq/renderq.py": "90ca7fe86450963fd0f9d02cc6a1d6f7ef1788d7a1e61b3065f30be200f7b4a0",
+  "renderq/turns.py": "80bbf565abc6e443495c75422b16fb16cad6ef9766865d13db911a36a5214dfd",
+  "xreview/conservation.py": "9787e943927e37bf33f955a00c660da19b2060e94e6e62d065c7e0bc2addffdc",
+  "xreview/google_receipt.py": "1f846f602b4cd6f23269353feebc554da1314eb728332babd314f6007d908701",
+  "xreview/queue_review.py": "07e919113f38f83e3c5dbe0bce81377e035b203bd1e0c92465e3b4a877e95772",
+  "xreview/read_windows.py": "25302ead803a989471af84109dbd30f517da0a044596b5913af848a7297b0606",
+  "xreview/xreview.py": "03ae44a02261984b16b16bacf62e343012766b81bef1c5722e982e74505cbe48"
 }

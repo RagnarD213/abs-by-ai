@@ -295,3 +295,40 @@ def started(ec,reg,e,t,now):
         delay=round(now-s['requested'],3)
         ec._note(reg,now,e['job'],'correction work',seconds=delay,overrun=delay>120)
     ec._save(reg)
+
+
+def external_wait(ec,job,kind,request_id,monitor,timeout=3600):
+    """Owner calls only after an acknowledged external request. monitor() polls it.
+    Keep review holds and human feedback on their own paths. Never start a borrower.
+    """
+    if kind not in ('generation','remote-processing') or not request_id:
+        raise ValueError('verified remote request required')
+    if (ec.DIR/'external.off').exists() or not switch(ec).is_file():
+        return monitor()
+    with ec._locked():
+        reg=ec._load()
+        e=reg['edits'].get(job,{})
+        now,rq,_=ec._context()
+        if (not owner(ec) or e.get('owner')!=owner(ec) or e.get('state')!='active'
+                or e.get('loan') or e.get('share') or held(e,rq.get(job,{})) or rq.get(job,{}).get('pending')):
+            raise ValueError('remote wait requires an idle active owner')
+        number=max(1,e.get('round',1))
+    token=uuid.uuid4().hex
+    digest=hashlib.sha256((kind+str(request_id)).encode()).hexdigest()
+    if signal(ec,job,'begin',token,number,digest,timeout=timeout) is None:
+        return monitor()
+    try:
+        with ec._locked():
+            reg=ec._load()
+            s=reg['edits'][job]['share']
+            if s['attempt']!=token:raise RuntimeError('expired external wait')
+            s['external']=kind
+            ec._save(reg)
+        return monitor()
+    finally:
+        signal(ec,job,'feedback',token)
+        deadline=time.monotonic()+120
+        while signal(ec,job,'return',token)!='active':
+            if time.monotonic()>deadline:
+                raise RuntimeError('waiting for safe checkpoint, resume through the owner')
+            time.sleep(1)
