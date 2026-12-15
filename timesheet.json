@@ -1,14 +1,18 @@
 {
-  "active": {
-    "startedAt": "2026-12-15T18:55:59.409Z",
-    "segments": [
-      {
-        "from": 0,
-        "task": null
-      }
-    ]
-  },
-  "entries": [],
+  "active": null,
+  "entries": [
+    {
+      "start": "2026-12-15T18:55:59.409Z",
+      "end": "2026-12-15T18:56:02.423Z",
+      "seconds": 3,
+      "segments": [
+        {
+          "from": 0,
+          "task": null
+        }
+      ]
+    }
+  ],
   "payments": [
     {
       "paidAt": "2026-09-01T21:48:43.000Z",
