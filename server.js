@@ -5097,12 +5097,9 @@ const ytEmailBroadcaster = createYouTubeEmailBroadcaster({
   pool: db,
   fetch,
   env: process.env,
-  from: MARKETING_FROM,
-  replyTo: MARKETING_REPLY_TO,
   siteUrl: SITE_URL,
   unsubSecret: UNSUB_SECRET,
   address: MARKETING_ADDRESS,
-  apiKey: RESEND_API_KEY,
 });
 app.get('/api/yt-email-broadcast/status', async (req, res) => {
   try {

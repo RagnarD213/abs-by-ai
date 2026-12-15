@@ -228,6 +228,13 @@ async function runUnitTests() {
     aud.counts.all === 3 && aud.counts.subscribersOnly === 2 && aud.counts.usersOnly === 1 && aud.counts.overlap === 1 && aud.counts.suppressed === 3,
     aud.counts);
 
+  check('resolveBroadcastApiKey picks GAT_RESEND_API_KEY for @sixpackabs.com sender',
+    yt.resolveBroadcastApiKey({ RESEND_API_KEY: 're_abs', GAT_RESEND_API_KEY: 're_spa' }, 'Dan Rose <dan@sixpackabs.com>') === 're_spa');
+  check('resolveBroadcastApiKey picks YT_EMAIL_RESEND_API_KEY override when set',
+    yt.resolveBroadcastApiKey({ RESEND_API_KEY: 're_abs', GAT_RESEND_API_KEY: 're_spa', YT_EMAIL_RESEND_API_KEY: 're_yt' }, 'Dan Rose <dan@sixpackabs.com>') === 're_yt');
+  check('resolveBroadcastApiKey picks RESEND_API_KEY for @absbyai.com sender',
+    yt.resolveBroadcastApiKey({ RESEND_API_KEY: 're_abs', GAT_RESEND_API_KEY: 're_spa' }, 'Dan from Abs by AI <dan@absbyai.com>') === 're_abs');
+
   console.log('\n4. Master gate, deduplication, partial retry recovery, and thumbnail fallback');
   let sentCalls = [];
   let failSecondOnce = true;
@@ -406,8 +413,10 @@ async function runServerIntegrationTests() {
       headers: { 'X-Dash-Key': process.env.DASH_SECRET },
     });
     const statusJson = await statusAuth.json();
-    check('/api/yt-email-broadcast/status with X-Dash-Key returns 200, enabled=false, zero leaked emails',
-      statusAuth.status === 200 && statusJson.ok === true && statusJson.enabled === false && !/@/.test(JSON.stringify(statusJson)),
+    check('/api/yt-email-broadcast/status with X-Dash-Key returns 200, enabled=false, dan@sixpackabs.com sender, zero leaked recipient emails',
+      statusAuth.status === 200 && statusJson.ok === true && statusJson.enabled === false
+      && statusJson.from === 'Dan Rose <dan@sixpackabs.com>' && statusJson.replyTo === 'dan@sixpackabs.com'
+      && !/realmail\.org|apponly/i.test(JSON.stringify(statusJson)),
       statusJson);
   } finally {
     console.log = realLog;
