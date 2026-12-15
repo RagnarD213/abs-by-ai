@@ -1,53 +1,5 @@
 {
-  "active": {
-    "startedAt": "2026-12-15T21:05:24.128Z",
-    "segments": [
-      {
-        "from": 0,
-        "task": "Fold laundry"
-      },
-      {
-        "from": 215,
-        "task": "Do pool chemicals"
-      },
-      {
-        "from": 1725,
-        "task": null
-      },
-      {
-        "from": 1730,
-        "task": "Fold laundry"
-      },
-      {
-        "from": 3846,
-        "task": null
-      },
-      {
-        "from": 3855,
-        "task": "Clean kitchen counters"
-      },
-      {
-        "from": 5520,
-        "task": null
-      },
-      {
-        "from": 6363,
-        "task": "Change sheets"
-      },
-      {
-        "from": 6718,
-        "task": null
-      },
-      {
-        "from": 6927,
-        "task": "Put all non-cardboard trash items in junk room into trash bags. Leave in spare room, do not put in trash yet"
-      },
-      {
-        "from": 7860,
-        "task": null
-      }
-    ]
-  },
+  "active": null,
   "entries": [
     {
       "start": "2026-12-15T21:04:49.209Z",
@@ -60,6 +12,57 @@
         },
         {
           "from": 2,
+          "task": null
+        }
+      ]
+    },
+    {
+      "start": "2026-12-15T21:05:24.128Z",
+      "end": "2026-12-15T23:16:40.071Z",
+      "seconds": 7876,
+      "segments": [
+        {
+          "from": 0,
+          "task": "Fold laundry"
+        },
+        {
+          "from": 215,
+          "task": "Do pool chemicals"
+        },
+        {
+          "from": 1725,
+          "task": null
+        },
+        {
+          "from": 1730,
+          "task": "Fold laundry"
+        },
+        {
+          "from": 3846,
+          "task": null
+        },
+        {
+          "from": 3855,
+          "task": "Clean kitchen counters"
+        },
+        {
+          "from": 5520,
+          "task": null
+        },
+        {
+          "from": 6363,
+          "task": "Change sheets"
+        },
+        {
+          "from": 6718,
+          "task": null
+        },
+        {
+          "from": 6927,
+          "task": "Put all non-cardboard trash items in junk room into trash bags. Leave in spare room, do not put in trash yet"
+        },
+        {
+          "from": 7860,
           "task": null
         }
       ]
