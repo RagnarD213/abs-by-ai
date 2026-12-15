@@ -1,0 +1,57 @@
+AD | All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 2 | M2
+
+# Rebuild the opening snack counter
+
+Dan starts this round in Codex on the M6. Name the chat **AAG L03 AD R2**. Use GPT-6.3 Astra at Max effort. Stay with the existing landscape ad from the December 8 shoot. Deliver **12 distinct, convincing setups on Dan’s footage** together in one private review. Twelve is the working target from the successful comparisons. Give every option maximum effort. The five numbered plates at the end look good to Dan. Keep that scene intact.
+
+## Owner direction and scope
+
+Read Dan’s two messages verbatim in `decisions.json` before design. The verified M6 folder is `/Users/danrrose/.absbyai-editroute/ra38-r1-check/round2-plan/`. The identical M2 record is `/Volumes/Extreme/_edit_work/RA-38/round2-plan/`. Run `shasum -a 256 -c SHA256SUMS` inside it. The decisions hash is `d94fbdeb5baebbf72659a4a60ab84a0340413dc74691aa28fa8c2e0dd82e0e35`. The manifest also covers seven examples under `reference/`.
+
+Dan rejected the oversized, pasted-on appearance of the Coke can, Oreos and opening vegan junk food. He wants a viewer to believe the food is sitting on a real counter. Keep the recognizable red soda can, sandwich cookies, chips, entire candy bag and supporting meatless nuggets. Follow the filmed words and pointing order. Keep the filmed take, the approved house key, the white kitchen, camera cuts, sound, caption timing and the existing forest green and gold treatment. Use provisional colour C and voice E for like-for-like comparison. Dan has not approved those, the full opening, graphics, clips, the plate lift, motion or a full render. Preserve the direct cut and separate plate-one start/end option as presented. Leave the five-plate setup, numbers and covers alone. Do not infer any other approvals or change copy.
+
+## Before production
+
+- Start in `/Users/danrrose/Projects/Claude/Projects/Abs By AI`. Read AGENTS.md, the relevant Docs/rules packs, especially [First-round realism for virtual counters](../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters), .claude/skills/_shared/VIDEO-RULES.md, .claude/skills/ad-edit/SKILL.md, the shared production/README.md and PRE-RENDER-APPROVAL.md, [00-RULES](00-RULES.md), [the shoot report](../../Docs/SHOOT_1208_FOOTAGE_REPORT.md) and the [source handoff](RA-38-all-american-greens-l03-are-vegans-and-vegetarians-healthy.md). Dan’s latest directions govern. Only Dan starts rounds. The skills update is already done.
+- Check the job with `python3 .claude/skills/_shared/editroute/resume.py check RA-38`. Verify the filmed voice on C1997, approximately 0:01 through 9:05 at `/Volumes/Extreme/12:08 dan rose fitness shoot - green screen/C1997.MP4` on M2. The later ad on the same roll is separate. Use editroute pick, original job and normal editcap admission on M2, then its render queue. Confirm actual admission before production. If busy, verify the single waiter and monitor in the requesting chat. No duplicate worker. One production owner. Keep `/Volumes/Extreme/_edit_work/RA-38/r1/` intact. Use a sibling `r2/` for new production after admission.
+- [Earlier review](http://127.0.0.1:11038/) stays available as history. Review [the opening](http://127.0.0.1:11038/Opening.mp4) at 0:00–0:12.15 and 0:47.91–0:53.30. The M2 files are `r1/fm/opening.mp4` and `r1/contexts/reel4/narrated.mp4`. Check the original hashes against the decisions record. Read `r1/plan/{keys,selects}.json`, `key/C1997.json`, `key/units/`, `fm/open-cuts.json`, `fm/mixed_words.json`, `recipe/composite.py` and the actual compositing recipes. Reuse verified presenter-only layers and audio. Rebuild all views carrying the old snack layer. Keep 30000/1001 fps and a 1920×1080 review. The base scene is 3840×2160.
+
+## Diagnosis from the reviewed frames
+
+At 0:08.44 on a 1024-pixel-wide view, the can spans about 110 pixels, one sandwich cookie about 110, and Dan’s head about 114 including his ears. In `recipe/snackset.py` the red soda and cookies share one cutout. Its base is at y=2612 on a 2160-high scene. Eight of nine bases in `set/snacks.json` fall below the frame. Shadows are drawn at those bases and the reflection pass skips off-frame bottoms. Enlarging the foreground also hid the counter. Retain that recipe only as evidence. Separate each prop and rebuild the tabletop, with the important bases, shadows, bare surface and front edge visible in the wide.
+
+## Inspect these earlier solutions in motion
+
+1. **All American Greens: 3 Toxin-Containing Foods You Should Avoid.** On M6 compare [the rejected tall piles](http://127.0.0.1:14373/round1.mp4), [option 05](http://127.0.0.1:14373/05-look.mp4) and [the lowered result](http://127.0.0.1:14374/opening.mp4). Check the first point, the close crop and the return around 0:16. The selected version exposes stone between small complete groups, with visible feet and soft directional shadows. On M2 read `/Users/danielrose/Projects/_edit_work/RA-37/round2/recipe/set.py`, `round3/recipe/plates.py` and `round3/recipe/stage.py` relative to that job. The lowered setup moved complete props together by 30 pixels and compressed only empty foreground. Use rear y=856 at 1080p as a reference and fit this take independently.
+2. **All American Greens: Can This Green Powder Fight Hunger?** Inspect the X2 detail, wide and tight from the 12 options. The foot of the bowl, rim, crumbs and irregular texture share the surface lighting. Use M2 `/Volumes/Extreme/_edit_work/RA-45/r2/recipe/prop_v1.py` and `work/c02/record.json`. Scale objects uniformly. Only extend unoccupied worktop.
+3. **All American Greens VSL.** Watch `reference/table-stable.mp4` around 0:08–0:12 and `product-match-1117.mp4`. Read `/Users/danrrose/ew/WV-08/r5/recipe/counter.py` and `opticalfix.py` on M6. Match the low quartz, light falloff and faint hand reflections. Composite one world before any punch-in.
+4. **All American Greens Upsell 1: Pre-Paid Packs.** Inspect counter 5, `reference/5C-0.jpg` and `X2-current.mp4`. See M2 `/Volumes/Extreme/_edit_work/WV-09/r3/recipe/glass5.py`. Use the way the base, highlights, shadows and hand establish scale. Keep closed cans and food still unless physical contact genuinely moves them.
+
+## Build for the real gestures
+
+First fit the **empty** surface to the live frame. Keep the counter compatible with the later five-plate scene. Check horizon, window direction, wrist clearance, rear line, edge thickness and lens height. Establish a single physical scale with the measured proportions of a real can and cookie, checked against Dan’s hand and head at their respective distances. Move oversized items back in depth. Keep each scale relationship constant across the camera cuts. Record projected widths and the visible contact line. Never stretch just one axis.
+
+Use the actual pointing frames 200–363. The chips, soda, cookies and full bag of candy appear from left to right. Listen at about 0:07, 0:08.14, 0:09.74 and 0:11.24. Trace the fingertip through each gesture on the uncropped take. Stage the four destinations under those paths. Keep an open lane for the sweep. Set the secondary nuggets back, with natural occlusion. Convey abundance with believable clusters and depth. Keep foil folds, printing, crumbs and shadows irregular and in focus with the counter. The can rim and cookie ellipses must agree with the camera. Check for floating or buried bases, repeated textures, cloned cookies, broken lettering, cutout halos, fake gloss and hands passing through objects.
+
+The following are starting ideas. Replace weak designs privately. Match each surface to the unchanged kitchen and subsequent plate scene. Vary the dressing and depth without changing the pointing targets. Keep all required foods in every setup.
+
+| No. | Surface and staging |
+| --- | --- |
+| 01 | Low honed ivory stone, partly folded foil bag, a single upright can, three staggered cookies on a short saucer and an open candy pouch resting on its side. |
+| 02 | Pale quartz with a fine eased edge, chips tipped into a shallow speckled bowl, a bare can, cookies spilling from a sleeve and a crinkled candy bag. |
+| 03 | Warm limestone, open chip bag at the back with a few chips on the stone, a red can just forward, two flat cookies and one tilted on a neighbour. |
+| 04 | Cream stone with a small oak serving board under the chip and nugget group, can beside it, a low ceramic dish for cookies and a standing gusseted candy pouch. |
+| 05 | Light grey quartz, a small lunch tray lined with parchment, one can behind a chip cluster, overlapping sandwich cookies and a folded-open bag on the right. |
+| 06 | Fine-veined stone, matte dark chip bowl and matching small cookie dish, can on a thin coaster, nuggets behind and an angled candy bag with a few pieces outside. |
+| 07 | Soft white worktop, chip packet turned slightly toward camera, crumpled nugget carton, staggered cans with one clearly dominant, broken cookie and a whole pair beside the candy. |
+| 08 | Sand-coloured stone, low oval enamel tray for chips, can and cookies directly on the worktop with crumbs, bag rolled down to expose the candy. |
+| 09 | Satin quartz with narrow bevel, open lunch container set back, scattered chips, can with condensation, a short row of cookies on a folded liner and a slack pouch. |
+| 10 | Stone with a removable maple cutting board under the cookies, asymmetrical chip heap in an open bag, can on the bare stone and candy bag with a small spill. |
+| 11 | Light mineral worktop, shallow side plate of chips, nuggets at rear, can offset toward Dan, cookies half in their sleeve and candy pouch partly collapsed. |
+| 12 | Subtly mottled quartz, a fuller family snack spread using low clusters at two depths, one can at the gesture, small loose cookie stacks and a clearly readable bag of candy. |
+
+## Review and stop
+
+- On every option test 0:00–0:12.15, including the crop at frame 148 and return at 200. Check the later visible counter at frames 581, 949, 1182 and 1436. Through the 0:47.91–0:50.38 sweep the arrangement stays fixed. Hide the switch completely behind the existing full-screen blender footage, frames 1510–1586. At frame 1587 return to the original five plates. No popping, sliding, disappearing snacks or new unapproved hand, drop or lift animation.
+- Give one numbered overview with matched wide, detail, close crop and return views. Switch between synchronized playable samples at the same instant on Dan’s actual take, clean and finished with narration and captions. Show the strongest candidate provisionally in the revised first minute. Explain the recommendation in one concrete sentence. Keep the old version separate. Carry forward outstanding first-review choices with the existing narrated context, without reopening the five plates. Ask for one counter selection.
+- Verify each candidate at native size, in motion and at phone width. Complete applicable asset, technical, audio, continuity, independent and cross-family reviews on the exact previews. Resolve actual findings before delivery. Test playback, seek, switching, replay and normal sound readiness silently on M6. Pause and verify before restoring sound. Keep monitor checks attached to this round. Deliver the private review link in the requesting chat with one M6 notification, update the queue and 00-MASTER.md and release the slot. Stop for Dan. No full render, new round, adaptations, setup or upload.

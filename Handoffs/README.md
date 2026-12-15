@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 2](video-editing/RA-38-round-2-counter.md), 2026-12-15. **Dan starts now in Codex on M6.** GPT-6.3 Astra, Max effort. Existing work on M2. Compare twelve realistic opening snack arrangements on the filmed take. Preserve the five plates. Await Dan’s choice before proceeding.
+
 - [AD | All American Greens L04: Gummy Bears vs. Greens Powder, Round 2](video-editing/RA-39-round-2-counter.md), 2026-12-15. **Dan starts now in Codex on M6.** GPT-6.3 Astra, Max. Round 1 reviewed. Compare 12 realistic counters and show the revised gummy packet. Keep A, F Warm, framing and other graphics. Stop before the full edit for Dan’s selection.
 
 - [AD | All American Greens: Can This Green Powder Fight Hunger?, Round 6](handoff-20261215-RA-45-round6-aag-s03.md), 2026-12-15. **Dan starts in Codex after [Round 5 review](http://127.0.0.1:18962/).** Watch 0:20 to 0:26. GPT-6.3 Astra, High on M6 controlling M2. Hold the full render for his explicit approval.
