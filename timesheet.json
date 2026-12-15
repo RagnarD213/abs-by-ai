@@ -1,18 +1,22 @@
 {
-  "active": {
-    "startedAt": "2026-12-15T21:04:49.209Z",
-    "segments": [
-      {
-        "from": 0,
-        "task": "Fold laundry"
-      },
-      {
-        "from": 2,
-        "task": null
-      }
-    ]
-  },
-  "entries": [],
+  "active": null,
+  "entries": [
+    {
+      "start": "2026-12-15T21:04:49.209Z",
+      "end": "2026-12-15T21:05:14.915Z",
+      "seconds": 26,
+      "segments": [
+        {
+          "from": 0,
+          "task": "Fold laundry"
+        },
+        {
+          "from": 2,
+          "task": null
+        }
+      ]
+    }
+  ],
   "payments": [
     {
       "paidAt": "2026-09-01T21:48:43.000Z",
