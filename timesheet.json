@@ -17,6 +17,10 @@
       {
         "from": 1730,
         "task": "Fold laundry"
+      },
+      {
+        "from": 3846,
+        "task": null
       }
     ]
   },
