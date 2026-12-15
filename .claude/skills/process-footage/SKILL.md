@@ -2,6 +2,9 @@
 name: process-footage
 description: "Process a camera shoot from card offload through verified backups, transcription, footage reports and edit queue intake. Use for “process footage,” “back up the cards,” “transcribe the shoot” or “add everything filmed.” Excludes editing, thumbnails and release scheduling."
 ---
+
+**Technical reuse (2026-12-15).** Use the filming card in .claude/skills/process-footage/FILMING.md and the same-setup record at ingest. Missing or changed information means normal calibration.
+
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
 
 ## When to use

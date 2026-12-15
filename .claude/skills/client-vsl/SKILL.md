@@ -2,6 +2,9 @@
 name: client-vsl
 description: "Edit a client's front-end or upsell VSL for Social Response Marketing from spokesperson footage, narration and the master script. Use for “client VSL,” “Joint Vigor,” a new block, approval round or revision. Excludes Dan's own website videos, organic edits and copywriting."
 ---
+
+**Technical reuse (2026-12-15).** For authorized edits use .claude/skills/_shared/production/README.md at intake and before export. Start retained native ranges when known, use verified intermediates and keep every admission, approval and independent review. Only Dan starts rounds.
+
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/client-work.md` from the project root.
 
 ## When to use

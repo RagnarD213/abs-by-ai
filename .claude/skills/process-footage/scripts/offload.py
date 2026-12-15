@@ -133,6 +133,12 @@ def save_manifest(shoot, m):
             tmp = os.path.join(d, ".offload-manifest.json.tmp")
             json.dump(m, open(tmp, "w"), indent=1)
             os.replace(tmp, os.path.join(d, ".offload-manifest.json"))
+            if d == os.path.join(EXTREME,shoot):
+                try:
+                    import runpy,pathlib
+                    tools=pathlib.Path(__file__).resolve().parents[2]/'_shared/production/reuse.py'
+                    runpy.run_path(str(tools))['ingest_manifest'](d,m)
+                except Exception as err:log('No setup match, calibrate normally',str(err))
     try:
         from pathlib import Path as _AssetPath
         import runpy as _asset_runpy

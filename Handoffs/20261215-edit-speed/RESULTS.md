@@ -24,3 +24,11 @@ All American Greens L04: Gummy Bears vs. Greens Powder. First 31 completed piece
 Three native masks and all three 1080p check backgrounds exact against original operations on both. M6 distance 0.249 to 0.014 s and background math 2.077 to 1.749 s. M2 0.315 to 0.021 and 3.059 to 2.570 s. Includes neither encoding nor a full key. New export recipe adapter only, gated by exact recipe hashes, EDIT_LEGACY_EXPORT=1 disables. Does not rewrite current recipes or the approved reference. EDIT_LEGACY_KEY=1 restores repeated fingerprints. Legacy stamps still verified. Retained-range tests cover opaque, transitions, reflection, new take, trim, added and removed cutaway, corrupted record, internal preview and missing output. Concurrent planning requires the owner to submit actual approved ranges. No full production time claim.
 
 Next checkpoint: phase 3.
+
+## 3 · Production and ingest (6, 7, 8, 9)
+
+Native phase 05b9a1f4. Motion cache 2 vs 3 in seconds M6 52.23 / 53.52 and M2 69.28 / 66.80. Ten output arrays exact on each, peak child RSS increased from 2.80 to 3.20 GB and 3.09 to 3.32 GB. Do not promote. Fingerprinting 900 and 1,350 frames of work with a 53 MiB plate on M6 0.219 / 0.021 s and 0.276 / 0.021 s on first runs. These are signature costs, not key times.
+
+Six production test groups. Seven route/format fixtures each exercise 12 deterministic raw sections and separate sample blocks. Unchanged 0 rebuilt, isolated caption/background/shot 1 each, scattered graphics 3, crossing tail 2, timing shift and loudness 12. Clean bytes compared, no real lip-sync or creative review inferred. Scope and per-shot settings persist. Changed lighting split the ingest group and failed edges require recalibration. Additional preflight catches bad assets, trim, caption timing and word mapping, crop, overlap, credits, disclosure and client picks. HyperFrames validates prior output bytes and template dependencies and retains prior versions. Neutral evidence storage is scoped and independent of review packets. Existing xreview already parallelizes safe groups and serializes shared providers. No new reviewer calls or alterations to gates, approvals or review memos.
+
+Next checkpoint: phase 4.

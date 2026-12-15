@@ -220,17 +220,38 @@ def render_scene(tk, cfg, out, force):
     cdir = out / "configs" / tpl; cdir.mkdir(parents=True, exist_ok=True)
     rdir = out / "renders"; rdir.mkdir(parents=True, exist_ok=True)
     body = json.dumps([cfg], indent=1, sort_keys=True)
-    sha = hashlib.sha256((body + (HERE / tpl / f"{tpl}.template.htm").read_text() + (HERE / tpl / "build.py").read_text()).encode()).hexdigest()[:16]
+    import runpy,os,tempfile,shutil
+    ops=runpy.run_path(str(HERE.parent/'production/reuse.py'))
+    files=[HERE/tpl/f"{tpl}.template.htm",HERE/tpl/'build.py',HERE/'hfbuild.py',pathlib.Path(__file__)]
+    fonts=HERE.parents[3]/'Media/codex-video-trial/assets/fonts'
+    files.extend(sorted(f for f in fonts.glob('*') if f.is_file()))
+    sha=ops['scene_signature'](cfg,files)
     cpath = cdir / f"{cfg['id']}.json"; stamp = rdir / f"{cfg['id']}.cfg.sha"
     movs = [rdir / f"{cfg['id']}.mov"] + ([rdir / f"{cfg['id']}_mask.mov"] if tk == "lt" else [])
     cpath.write_text(body)
-    if not force and stamp.exists() and stamp.read_text() == sha and all(m.exists() for m in movs):
-        print(cfg["id"], "unchanged, render kept", flush=True); return movs
-    for m in movs:
-        if m.exists(): m.unlink()
-    r = subprocess.run([sys.executable, str(HERE / tpl / "build.py"), str(cpath), str(rdir), "--render"])
-    assert r.returncode == 0 and all(m.exists() for m in movs), f"{cfg['id']}: {tpl} build failed"
-    stamp.write_text(sha)
+    def proof(paths):
+        return dict(signature=sha,files=[ops['sha'](p) for p in paths])
+    if not force and not os.getenv('EDIT_NO_REUSE') and all(p.is_file() and p.stat().st_size for p in movs):
+        try:
+            if json.loads(stamp.read_text())==proof(movs):
+                print(cfg['id'],'verified render kept',flush=True)
+                return movs
+        except (ValueError,OSError):pass
+    with tempfile.TemporaryDirectory(dir=rdir) as tmp:
+        tmp=pathlib.Path(tmp)
+        subprocess.run([sys.executable,str(HERE/tpl/'build.py'),str(cpath),str(tmp),'--render'],check=True)
+        outputs=[tmp/p.name for p in movs]
+        if not all(p.is_file() and p.stat().st_size for p in outputs) or ops['scene_signature'](cfg,files)!=sha:
+            raise RuntimeError('incomplete or changed graphic')
+        record=proof(outputs)
+        for src,dst in zip(outputs,movs):
+            if dst.exists():
+                backup=rdir/'.previous'/ops['sha'](dst)/dst.name
+                backup.parent.mkdir(parents=True,exist_ok=True)
+                if not backup.exists():shutil.copy2(dst,backup)
+                if ops['sha'](backup)!=ops['sha'](dst):raise RuntimeError('prior render changed')
+            src.replace(dst)
+        ops['atomic'](stamp,record)
     return movs
 
 

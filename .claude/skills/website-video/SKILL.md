@@ -2,6 +2,9 @@
 name: website-video
 description: "Edit a filmed Abs By AI website conversion video in approved stages through the final 16:9 master. Use for “website video,” “trust video,” “post-lock-in” or the /start page video before purchase. Excludes paid ads, YouTube content, Shorts and client VSLs."
 ---
+
+**Technical reuse (2026-12-15).** For authorized edits use .claude/skills/_shared/production/README.md at intake and before export. Start retained native ranges when known, use verified intermediates and keep every admission, approval and independent review. Only Dan starts rounds.
+
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
 
 For high-priority edits with difficult or connected actions, use the [complex motion review template](../_shared/CRITICAL-MOTION-REVIEW.md). Apply the [presenter and photo checks](../../../Docs/rules/video-editing.md#presenter-and-photo-checks) before choosing a before image or adding an AI label.
