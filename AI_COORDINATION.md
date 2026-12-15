@@ -30,8 +30,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-45:R5-M2:Codex:2026-12-14.**
 
-**[RA-39:R1-M6:Dan-review:2026-12-15:Codex.](http://127.0.0.1:23939/)**
-
 **[DS-80 — COVER R2 2026-12-11, Codex M6.](http://127.0.0.1:23981/)** Five real-footage revisions ready. Awaiting the cover pick and delivery clearance.
 **RA-37:ACTIVE:2026-12-13:Codex:M2.** R1 opening awaiting Astra and Neon.
 **[DS-80 — COVER REVIEW 2026-12-11, Codex M6.](http://127.0.0.1:23980/)** Eight covers ready. The byte-matched approved Round 1 and backup are verified. Awaiting the cover pick and delivery clearance.
