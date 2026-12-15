@@ -10,7 +10,7 @@
   "renderq/renderq.py": "90ca7fe86450963fd0f9d02cc6a1d6f7ef1788d7a1e61b3065f30be200f7b4a0",
   "renderq/turns.py": "80bbf565abc6e443495c75422b16fb16cad6ef9766865d13db911a36a5214dfd",
   "xreview/conservation.py": "9787e943927e37bf33f955a00c660da19b2060e94e6e62d065c7e0bc2addffdc",
-  "xreview/google_receipt.py": "1f846f602b4cd6f23269353feebc554da1314eb728332babd314f6007d908701",
+  "xreview/google_receipt.py": "0eabc00b8a6d06d916ed9891a24fbab65fafefebb5355bca2ba6a650e3242080",
   "xreview/queue_review.py": "07e919113f38f83e3c5dbe0bce81377e035b203bd1e0c92465e3b4a877e95772",
   "xreview/read_windows.py": "25302ead803a989471af84109dbd30f517da0a044596b5913af848a7297b0606",
   "xreview/xreview.py": "03ae44a02261984b16b16bacf62e343012766b81bef1c5722e982e74505cbe48"
