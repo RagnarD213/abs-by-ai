@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-13T12:31:22.003Z",
-  "day": "2026-12-12",
+  "generatedAt": "2026-12-15T12:31:25.523Z",
+  "day": "2026-12-14",
   "window": {
-    "from": "2026-12-05",
-    "to": "2026-12-12",
+    "from": "2026-12-07",
+    "to": "2026-12-14",
     "baselineDays": 7
   },
   "blind": [],
   "totals": {
-    "spendYesterday": 80.19,
-    "spend7dMean": 89.46,
-    "deltaPct": -0.1,
+    "spendYesterday": 94.51,
+    "spend7dMean": 134.24,
+    "deltaPct": -0.3,
     "platformsLive": [
       "meta",
       "google"
@@ -51,10 +51,20 @@
       "severity": "high",
       "platform": "google",
       "scope": "campaign",
+      "kind": "zero_results",
+      "name": "[SHOPPING] SixPackAbs | All products | US",
+      "headline": "[SHOPPING] SixPackAbs | All products | US has spent $30.39 for zero conversions",
+      "detail": "Across the last 3 days.",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24618615495"
+    },
+    {
+      "severity": "high",
+      "platform": "google",
+      "scope": "campaign",
       "kind": "spend_stopped",
       "name": "[1.2K VIEWS] [DGEN] [EMERGENCY] MU 18-65+ | in-feed | geo tier 2 | LONG FORM",
       "headline": "[1.2K VIEWS] [DGEN] [EMERGENCY] MU 18-65+ | in-feed | geo tier 2 | LONG FORM stopped spending",
-      "detail": "$0.00 yesterday against a 7-day average of $7.54/day — status reads PAUSED.",
+      "detail": "$0.00 yesterday against a 7-day average of $8.67/day — status reads PAUSED.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
     },
     {
@@ -64,7 +74,7 @@
       "kind": "spend_stopped",
       "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
       "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers stopped spending",
-      "detail": "$0.00 yesterday against a 7-day average of $3.76/day — status reads PAUSED.",
+      "detail": "$0.00 yesterday against a 7-day average of $3.68/day — status reads PAUSED.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
     },
     {
@@ -74,8 +84,28 @@
       "kind": "spend_stopped",
       "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
       "headline": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers stopped spending",
-      "detail": "$0.00 yesterday against a 7-day average of $4.65/day — status reads PAUSED.",
+      "detail": "$0.00 yesterday against a 7-day average of $4.51/day — status reads PAUSED.",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255"
+    },
+    {
+      "severity": "high",
+      "platform": "google",
+      "scope": "campaign",
+      "kind": "spend_stopped",
+      "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | US ONLY | LONG FORM",
+      "headline": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | US ONLY | LONG FORM stopped spending",
+      "detail": "$0.00 yesterday against a 7-day average of $22.64/day — status reads PAUSED.",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24611435493"
+    },
+    {
+      "severity": "high",
+      "platform": "google",
+      "scope": "campaign",
+      "kind": "spend_stopped",
+      "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | geo tier 1 | LONG FORM",
+      "headline": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | geo tier 1 | LONG FORM stopped spending",
+      "detail": "$0.00 yesterday against a 7-day average of $8.74/day — status reads PAUSED.",
+      "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24611435691"
     }
   ],
   "winners": [],
@@ -149,122 +179,122 @@
       "platform": "google",
       "account": "3427170837",
       "link": "https://ads.google.com/aw/campaigns?__c=3427170837",
-      "spend": 80.19,
-      "spend7dMean": 89.46,
-      "deltaPct": -0.1,
+      "spend": 94.51,
+      "spend7dMean": 134.24,
+      "deltaPct": -0.3,
       "yesterday": {
-        "from": "2026-12-12",
-        "to": "2026-12-12",
-        "spend": 80.19,
-        "clicks": 138,
-        "conversions": 64,
-        "estSubscribers": 32.65,
-        "estCostPerSubscriber": 2.46
+        "from": "2026-12-14",
+        "to": "2026-12-14",
+        "spend": 94.53,
+        "clicks": 120,
+        "conversions": 65,
+        "estSubscribers": 33.16,
+        "estCostPerSubscriber": 2.85
       },
       "last7d": {
-        "from": "2026-12-06",
-        "to": "2026-12-12",
-        "spend": 502.3,
-        "clicks": 2033,
-        "conversions": 1678,
-        "estSubscribers": 856.12,
-        "estCostPerSubscriber": 0.59
+        "from": "2026-12-08",
+        "to": "2026-12-14",
+        "spend": 544.32,
+        "clicks": 1588,
+        "conversions": 1221,
+        "estSubscribers": 622.96,
+        "estCostPerSubscriber": 0.87
       },
       "conversionInflation": 1.96,
       "conversionInflationBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676",
       "campaigns": [
         {
-          "id": "24611435493",
-          "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | US ONLY | LONG FORM",
+          "id": "24634217434",
+          "name": "[1.2K VIEWS] [VIDEO IN-FEED] US ONLY | $20/day",
           "status": "ENABLED",
           "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24611435493",
-          "spend": 39.06,
-          "results": 0,
-          "impressions": 9821,
-          "clicks": 12,
-          "costPerResult": null,
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24634217434",
+          "spend": 20.77,
+          "results": 2,
+          "impressions": 8684,
+          "clicks": 0,
+          "costPerResult": 10.39,
           "baseline": {
-            "days": 3,
-            "meanSpend": 21.31,
-            "totalSpend": 63.92,
-            "clicks": 113,
-            "results": 113,
-            "costPerResult": 0.57
+            "days": 1,
+            "meanSpend": 20.13,
+            "totalSpend": 20.13,
+            "clicks": 0,
+            "results": 1,
+            "costPerResult": 20.13
           },
           "yesterday": {
-            "from": "2026-12-12",
-            "to": "2026-12-12",
-            "spend": 39.06,
-            "clicks": 12,
-            "conversions": 0,
-            "estSubscribers": 0,
-            "estCostPerSubscriber": null
+            "from": "2026-12-14",
+            "to": "2026-12-14",
+            "spend": 20.77,
+            "clicks": 0,
+            "conversions": 2,
+            "estSubscribers": 1.02,
+            "estCostPerSubscriber": 20.36
           },
           "last7d": {
-            "from": "2026-12-06",
-            "to": "2026-12-12",
-            "spend": 102.98,
-            "clicks": 125,
-            "conversions": 113,
-            "estSubscribers": 57.65,
-            "estCostPerSubscriber": 1.79
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 40.9,
+            "clicks": 0,
+            "conversions": 3,
+            "estSubscribers": 1.53,
+            "estCostPerSubscriber": 26.72
           },
-          "estSubscribers": 57.65,
-          "estCostPerSubscriber": 1.79,
+          "estSubscribers": 1.53,
+          "estCostPerSubscriber": 26.72,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
-          "id": "24422704023",
-          "name": "[SUBSCRIBERS] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
+          "id": "24623167563",
+          "name": "[1.2K VIEWS] [VIDEO IN-FEED] Tier 1 | $20/day",
           "status": "ENABLED",
           "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
-          "spend": 10.87,
-          "results": 35,
-          "impressions": 904,
-          "clicks": 53,
-          "costPerResult": 0.31,
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24623167563",
+          "spend": 19.92,
+          "results": 2,
+          "impressions": 15406,
+          "clicks": 0,
+          "costPerResult": 9.96,
           "baseline": {
-            "days": 7,
-            "meanSpend": 22.93,
-            "totalSpend": 160.51,
-            "clicks": 337,
-            "results": 251,
-            "costPerResult": 0.64
+            "days": 1,
+            "meanSpend": 20.14,
+            "totalSpend": 20.14,
+            "clicks": 0,
+            "results": 0,
+            "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-12",
-            "to": "2026-12-12",
-            "spend": 10.87,
-            "clicks": 53,
-            "conversions": 35,
-            "estSubscribers": 17.86,
-            "estCostPerSubscriber": 0.61
+            "from": "2026-12-14",
+            "to": "2026-12-14",
+            "spend": 19.92,
+            "clicks": 0,
+            "conversions": 2,
+            "estSubscribers": 1.02,
+            "estCostPerSubscriber": 19.52
           },
           "last7d": {
-            "from": "2026-12-06",
-            "to": "2026-12-12",
-            "spend": 144.67,
-            "clicks": 319,
-            "conversions": 230,
-            "estSubscribers": 117.35,
-            "estCostPerSubscriber": 1.23
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 40.06,
+            "clicks": 0,
+            "conversions": 2,
+            "estSubscribers": 1.02,
+            "estCostPerSubscriber": 39.26
           },
-          "estSubscribers": 117.35,
-          "estCostPerSubscriber": 1.23,
+          "estSubscribers": 1.02,
+          "estCostPerSubscriber": 39.26,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
-          "id": "24618615495",
-          "name": "[SHOPPING] SixPackAbs | All products | US",
-          "status": "ENABLED",
+          "id": "24627807761",
+          "name": "[1.2K VIEWS] [VIDEO RESCUE IN-STREAM] US ONLY | $20/day",
+          "status": "PAUSED",
           "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24618615495",
-          "spend": 10.81,
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24627807761",
+          "spend": 13.97,
           "results": 0,
-          "impressions": 314,
-          "clicks": 11,
+          "impressions": 560,
+          "clicks": 5,
           "costPerResult": null,
           "baseline": {
             "days": 0,
@@ -275,19 +305,19 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-12",
-            "to": "2026-12-12",
-            "spend": 10.81,
-            "clicks": 11,
+            "from": "2026-12-14",
+            "to": "2026-12-14",
+            "spend": 13.97,
+            "clicks": 5,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-12-06",
-            "to": "2026-12-12",
-            "spend": 10.81,
-            "clicks": 11,
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 13.97,
+            "clicks": 5,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -302,80 +332,162 @@
           "status": "ENABLED",
           "resultLabel": "conversion",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24163535721",
-          "spend": 10.72,
-          "results": 29,
-          "impressions": 3750,
-          "clicks": 56,
-          "costPerResult": 0.37,
+          "spend": 10.83,
+          "results": 34,
+          "impressions": 4399,
+          "clicks": 47,
+          "costPerResult": 0.32,
           "baseline": {
             "days": 7,
-            "meanSpend": 18.41,
-            "totalSpend": 128.88,
+            "meanSpend": 16.74,
+            "totalSpend": 117.2,
             "clicks": 342,
-            "results": 221,
-            "costPerResult": 0.58
+            "results": 181,
+            "costPerResult": 0.65
           },
           "yesterday": {
-            "from": "2026-12-12",
-            "to": "2026-12-12",
-            "spend": 10.72,
-            "clicks": 56,
-            "conversions": 29,
-            "estSubscribers": 14.8,
-            "estCostPerSubscriber": 0.72
+            "from": "2026-12-14",
+            "to": "2026-12-14",
+            "spend": 10.83,
+            "clicks": 47,
+            "conversions": 34,
+            "estSubscribers": 17.35,
+            "estCostPerSubscriber": 0.62
           },
           "last7d": {
-            "from": "2026-12-06",
-            "to": "2026-12-12",
-            "spend": 117.94,
-            "clicks": 314,
-            "conversions": 176,
-            "estSubscribers": 89.8,
-            "estCostPerSubscriber": 1.31
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 97.93,
+            "clicks": 356,
+            "conversions": 196,
+            "estSubscribers": 100,
+            "estCostPerSubscriber": 0.98
           },
-          "estSubscribers": 89.8,
-          "estCostPerSubscriber": 1.31,
+          "estSubscribers": 100,
+          "estCostPerSubscriber": 0.98,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
-          "id": "24611435691",
-          "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | geo tier 1 | LONG FORM",
+          "id": "24422704023",
+          "name": "[SUBSCRIBERS] [DGEN] MU 18-65+ | in-feed & shorts | US ONLY | ALL CONTENT",
           "status": "ENABLED",
           "resultLabel": "conversion",
-          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24611435691",
-          "spend": 8.73,
-          "results": 0,
-          "impressions": 7460,
-          "clicks": 6,
-          "costPerResult": null,
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24422704023",
+          "spend": 10.82,
+          "results": 27,
+          "impressions": 2811,
+          "clicks": 48,
+          "costPerResult": 0.4,
           "baseline": {
-            "days": 3,
-            "meanSpend": 10.16,
-            "totalSpend": 30.49,
-            "clicks": 65,
-            "results": 59,
-            "costPerResult": 0.52
+            "days": 7,
+            "meanSpend": 17.94,
+            "totalSpend": 125.57,
+            "clicks": 309,
+            "results": 202,
+            "costPerResult": 0.62
           },
           "yesterday": {
-            "from": "2026-12-12",
-            "to": "2026-12-12",
-            "spend": 8.73,
-            "clicks": 6,
+            "from": "2026-12-14",
+            "to": "2026-12-14",
+            "spend": 10.82,
+            "clicks": 48,
+            "conversions": 27,
+            "estSubscribers": 13.78,
+            "estCostPerSubscriber": 0.79
+          },
+          "last7d": {
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 104.55,
+            "clicks": 311,
+            "conversions": 191,
+            "estSubscribers": 97.45,
+            "estCostPerSubscriber": 1.07
+          },
+          "estSubscribers": 97.45,
+          "estCostPerSubscriber": 1.07,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24618615495",
+          "name": "[SHOPPING] SixPackAbs | All products | US",
+          "status": "ENABLED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24618615495",
+          "spend": 9.16,
+          "results": 0,
+          "impressions": 533,
+          "clicks": 19,
+          "costPerResult": null,
+          "baseline": {
+            "days": 2,
+            "meanSpend": 10.62,
+            "totalSpend": 21.23,
+            "clicks": 26,
+            "results": 0,
+            "costPerResult": null
+          },
+          "yesterday": {
+            "from": "2026-12-14",
+            "to": "2026-12-14",
+            "spend": 9.16,
+            "clicks": 19,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-12-06",
-            "to": "2026-12-12",
-            "spend": 39.22,
-            "clicks": 71,
-            "conversions": 59,
-            "estSubscribers": 30.1,
-            "estCostPerSubscriber": 1.3
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 30.39,
+            "clicks": 45,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
           },
-          "estSubscribers": 30.1,
-          "estCostPerSubscriber": 1.3,
+          "estSubscribers": 0,
+          "estCostPerSubscriber": null,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24627814454",
+          "name": "[1.2K VIEWS] [VIDEO RESCUE IN-STREAM] Tier 1 | $20/day",
+          "status": "PAUSED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24627814454",
+          "spend": 9.04,
+          "results": 0,
+          "impressions": 404,
+          "clicks": 1,
+          "costPerResult": null,
+          "baseline": {
+            "days": 0,
+            "meanSpend": 0,
+            "totalSpend": 0,
+            "clicks": 0,
+            "results": 0,
+            "costPerResult": null
+          },
+          "yesterday": {
+            "from": "2026-12-14",
+            "to": "2026-12-14",
+            "spend": 9.04,
+            "clicks": 1,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
+          },
+          "last7d": {
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 9.04,
+            "clicks": 1,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
+          },
+          "estSubscribers": 0,
+          "estCostPerSubscriber": null,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -398,8 +510,8 @@
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-12",
-            "to": "2026-12-12",
+            "from": "2026-12-14",
+            "to": "2026-12-14",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -407,8 +519,8 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-12-06",
-            "to": "2026-12-12",
+            "from": "2026-12-08",
+            "to": "2026-12-14",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -431,16 +543,16 @@
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 7,
-            "meanSpend": 7.54,
-            "totalSpend": 52.78,
-            "clicks": 1166,
-            "results": 1097,
+            "days": 5,
+            "meanSpend": 8.67,
+            "totalSpend": 43.37,
+            "clicks": 928,
+            "results": 893,
             "costPerResult": 0.05
           },
           "yesterday": {
-            "from": "2026-12-12",
-            "to": "2026-12-12",
+            "from": "2026-12-14",
+            "to": "2026-12-14",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -448,16 +560,16 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-12-06",
-            "to": "2026-12-12",
-            "spend": 52.62,
-            "clicks": 1151,
-            "conversions": 1093,
-            "estSubscribers": 557.65,
-            "estCostPerSubscriber": 0.09
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 32.13,
+            "clicks": 649,
+            "conversions": 650,
+            "estSubscribers": 331.63,
+            "estCostPerSubscriber": 0.1
           },
-          "estSubscribers": 557.65,
-          "estCostPerSubscriber": 0.09,
+          "estSubscribers": 331.63,
+          "estCostPerSubscriber": 0.1,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -472,16 +584,16 @@
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 5,
-            "meanSpend": 0.7,
-            "totalSpend": 3.48,
-            "clicks": 2,
+            "days": 3,
+            "meanSpend": 0.43,
+            "totalSpend": 1.29,
+            "clicks": 1,
             "results": 0,
             "costPerResult": null
           },
           "yesterday": {
-            "from": "2026-12-12",
-            "to": "2026-12-12",
+            "from": "2026-12-14",
+            "to": "2026-12-14",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -489,10 +601,10 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-12-06",
-            "to": "2026-12-12",
-            "spend": 2.09,
-            "clicks": 2,
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 0.81,
+            "clicks": 0,
             "conversions": 0,
             "estSubscribers": 0,
             "estCostPerSubscriber": null
@@ -513,16 +625,16 @@
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 5,
-            "meanSpend": 3.76,
-            "totalSpend": 18.78,
-            "clicks": 29,
-            "results": 5,
-            "costPerResult": 3.76
+            "days": 3,
+            "meanSpend": 3.68,
+            "totalSpend": 11.04,
+            "clicks": 18,
+            "results": 3,
+            "costPerResult": 3.68
           },
           "yesterday": {
-            "from": "2026-12-12",
-            "to": "2026-12-12",
+            "from": "2026-12-14",
+            "to": "2026-12-14",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -530,16 +642,16 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-12-06",
-            "to": "2026-12-12",
-            "spend": 13.73,
-            "clicks": 22,
-            "conversions": 3,
-            "estSubscribers": 1.53,
-            "estCostPerSubscriber": 8.97
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 9.29,
+            "clicks": 11,
+            "conversions": 2,
+            "estSubscribers": 1.02,
+            "estCostPerSubscriber": 9.1
           },
-          "estSubscribers": 1.53,
-          "estCostPerSubscriber": 8.97,
+          "estSubscribers": 1.02,
+          "estCostPerSubscriber": 9.1,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         },
         {
@@ -554,16 +666,16 @@
           "clicks": 0,
           "costPerResult": null,
           "baseline": {
-            "days": 5,
-            "meanSpend": 4.65,
-            "totalSpend": 23.25,
-            "clicks": 25,
-            "results": 8,
-            "costPerResult": 2.91
+            "days": 3,
+            "meanSpend": 4.51,
+            "totalSpend": 13.52,
+            "clicks": 14,
+            "results": 3,
+            "costPerResult": 4.51
           },
           "yesterday": {
-            "from": "2026-12-12",
-            "to": "2026-12-12",
+            "from": "2026-12-14",
+            "to": "2026-12-14",
             "spend": 0,
             "clicks": 0,
             "conversions": 0,
@@ -571,16 +683,98 @@
             "estCostPerSubscriber": null
           },
           "last7d": {
-            "from": "2026-12-06",
-            "to": "2026-12-12",
-            "spend": 18.24,
-            "clicks": 18,
-            "conversions": 4,
-            "estSubscribers": 2.04,
-            "estCostPerSubscriber": 8.94
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 8.34,
+            "clicks": 13,
+            "conversions": 3,
+            "estSubscribers": 1.53,
+            "estCostPerSubscriber": 5.45
           },
-          "estSubscribers": 2.04,
-          "estCostPerSubscriber": 8.94,
+          "estSubscribers": 1.53,
+          "estCostPerSubscriber": 5.45,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24611435493",
+          "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | US ONLY | LONG FORM",
+          "status": "PAUSED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24611435493",
+          "spend": 0,
+          "results": 0,
+          "impressions": 0,
+          "clicks": 0,
+          "costPerResult": null,
+          "baseline": {
+            "days": 5,
+            "meanSpend": 22.64,
+            "totalSpend": 113.2,
+            "clicks": 125,
+            "results": 113,
+            "costPerResult": 1
+          },
+          "yesterday": {
+            "from": "2026-12-14",
+            "to": "2026-12-14",
+            "spend": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
+          },
+          "last7d": {
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 113.2,
+            "clicks": 125,
+            "conversions": 113,
+            "estSubscribers": 57.65,
+            "estCostPerSubscriber": 1.96
+          },
+          "estSubscribers": 57.65,
+          "estCostPerSubscriber": 1.96,
+          "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
+        },
+        {
+          "id": "24611435691",
+          "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | geo tier 1 | LONG FORM",
+          "status": "PAUSED",
+          "resultLabel": "conversion",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24611435691",
+          "spend": 0,
+          "results": 0,
+          "impressions": 0,
+          "clicks": 0,
+          "costPerResult": null,
+          "baseline": {
+            "days": 5,
+            "meanSpend": 8.74,
+            "totalSpend": 43.7,
+            "clicks": 72,
+            "results": 61,
+            "costPerResult": 0.72
+          },
+          "yesterday": {
+            "from": "2026-12-14",
+            "to": "2026-12-14",
+            "spend": 0,
+            "clicks": 0,
+            "conversions": 0,
+            "estSubscribers": 0,
+            "estCostPerSubscriber": null
+          },
+          "last7d": {
+            "from": "2026-12-08",
+            "to": "2026-12-14",
+            "spend": 43.7,
+            "clicks": 72,
+            "conversions": 61,
+            "estSubscribers": 31.12,
+            "estCostPerSubscriber": 1.4
+          },
+          "estSubscribers": 31.12,
+          "estCostPerSubscriber": 1.4,
           "estimateBasis": "measured 2026-08-26: 1,553 reported conversions vs 792 earned subscribers on campaign 24122099676"
         }
       ],
@@ -589,10 +783,20 @@
           "severity": "high",
           "platform": "google",
           "scope": "campaign",
+          "kind": "zero_results",
+          "name": "[SHOPPING] SixPackAbs | All products | US",
+          "headline": "[SHOPPING] SixPackAbs | All products | US has spent $30.39 for zero conversions",
+          "detail": "Across the last 3 days.",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24618615495"
+        },
+        {
+          "severity": "high",
+          "platform": "google",
+          "scope": "campaign",
           "kind": "spend_stopped",
           "name": "[1.2K VIEWS] [DGEN] [EMERGENCY] MU 18-65+ | in-feed | geo tier 2 | LONG FORM",
           "headline": "[1.2K VIEWS] [DGEN] [EMERGENCY] MU 18-65+ | in-feed | geo tier 2 | LONG FORM stopped spending",
-          "detail": "$0.00 yesterday against a 7-day average of $7.54/day — status reads PAUSED.",
+          "detail": "$0.00 yesterday against a 7-day average of $8.67/day — status reads PAUSED.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24122099676"
         },
         {
@@ -602,7 +806,7 @@
           "kind": "spend_stopped",
           "name": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers",
           "headline": "[ENGAGEMENT] [DGEN] [RMKTG] geo tier 1 | ALL CONTENT | site visitors + youtube viewers stopped spending",
-          "detail": "$0.00 yesterday against a 7-day average of $3.76/day — status reads PAUSED.",
+          "detail": "$0.00 yesterday against a 7-day average of $3.68/day — status reads PAUSED.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24316408288"
         },
         {
@@ -612,8 +816,28 @@
           "kind": "spend_stopped",
           "name": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers",
           "headline": "[ENGAGEMENT] [DGEN] [RMKTG] US ONLY | ALL CONTENT | site visitors + youtube viewers stopped spending",
-          "detail": "$0.00 yesterday against a 7-day average of $4.65/day — status reads PAUSED.",
+          "detail": "$0.00 yesterday against a 7-day average of $4.51/day — status reads PAUSED.",
           "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24437265255"
+        },
+        {
+          "severity": "high",
+          "platform": "google",
+          "scope": "campaign",
+          "kind": "spend_stopped",
+          "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | US ONLY | LONG FORM",
+          "headline": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | US ONLY | LONG FORM stopped spending",
+          "detail": "$0.00 yesterday against a 7-day average of $22.64/day — status reads PAUSED.",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24611435493"
+        },
+        {
+          "severity": "high",
+          "platform": "google",
+          "scope": "campaign",
+          "kind": "spend_stopped",
+          "name": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | geo tier 1 | LONG FORM",
+          "headline": "[1.2K VIEWS] [DGEN] MU 18-65+ | in-feed | geo tier 1 | LONG FORM stopped spending",
+          "detail": "$0.00 yesterday against a 7-day average of $8.74/day — status reads PAUSED.",
+          "link": "https://ads.google.com/aw/campaigns?__c=3427170837&campaignId=24611435691"
         }
       ],
       "winners": []
@@ -621,7 +845,7 @@
   },
   "autoBoost": {
     "ok": true,
-    "lastRunAt": "2026-12-13T12:17:39.000Z",
+    "lastRunAt": "2026-12-15T12:17:54.089Z",
     "ageHours": 0.23,
     "stale": false,
     "dryRun": true,
@@ -2124,9 +2348,6 @@
       ],
       "dryRun": true,
       "actions": [
-        "WOULD: create \"REEL | Hamstring curls are the key to building well-balanced… | TEST::18193766797410260\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgFpujdD2xc/",
-        "WOULD: create \"REEL | Crunches and sit-ups are the most popular ab exercises… | TEST::18347729332280885\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgF-XlJgEJW/",
-        "WOULD: create \"REEL | Photos alone get your calorie tracking close | TEST::18147521734580674\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgIOmVDlJlr/",
         "WOULD: create \"IMAGE | Protein per 100 calories | TEST::18146579494720980\" ($10.00 lifetime, 5d) https://www.instagram.com/p/DgLqPPWlqo3/",
         "WOULD: create \"REEL | Here's how to do hammer curls | TEST::18070801733621971\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgNYHBZs3NF/",
         "WOULD: create \"REEL | You can train your legs hard without deadlifts | TEST::18123356542986918\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgOV7TyhsrB/",
@@ -2148,27 +2369,12 @@
         "WOULD: create \"REEL | Having six-pack abs is way better than being a millionaire | TEST::17950255947389464\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/DgySK3dBQhS/",
         "WOULD: create \"REEL | You're probably not sleeping as well as you think | TEST::17962857639017548\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dg2k1iTyR4G/",
         "WOULD: create \"REEL | You're not broke | TEST::18117379052063738\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dg25ohTMOo6/",
-        "WOULD: create \"REEL | Mike Tyson once said everybody has a plan until they get… | TEST::18017557895996360\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dg3iozPzpBg/"
+        "WOULD: create \"REEL | Mike Tyson once said everybody has a plan until they get… | TEST::18017557895996360\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dg3iozPzpBg/",
+        "WOULD: create \"REEL | Coconut water is sold as a natural, healthy way to hydrate | TEST::18137882725690519\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dg7ucgjhK6m/",
+        "WOULD: create \"REEL | One cup of trail mix is about 700 calories | TEST::18390468913215150\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dg8DQDGqt6D/",
+        "WOULD: create \"REEL | Should you buy the Oura Ring | TEST::17948453478365696\" ($10.00 lifetime, 5d) https://www.instagram.com/reel/Dg8sN1OBlYx/"
       ],
       "created": [
-        {
-          "type": "VIDEO",
-          "label": "REEL | Hamstring curls are the key to building well-balanced… | TEST::18193766797410260",
-          "mediaId": "18193766797410260",
-          "permalink": "https://www.instagram.com/reel/DgFpujdD2xc/"
-        },
-        {
-          "type": "VIDEO",
-          "label": "REEL | Crunches and sit-ups are the most popular ab exercises… | TEST::18347729332280885",
-          "mediaId": "18347729332280885",
-          "permalink": "https://www.instagram.com/reel/DgF-XlJgEJW/"
-        },
-        {
-          "type": "VIDEO",
-          "label": "REEL | Photos alone get your calorie tracking close | TEST::18147521734580674",
-          "mediaId": "18147521734580674",
-          "permalink": "https://www.instagram.com/reel/DgIOmVDlJlr/"
-        },
         {
           "type": "IMAGE",
           "label": "IMAGE | Protein per 100 calories | TEST::18146579494720980",
@@ -2300,20 +2506,30 @@
           "label": "REEL | Mike Tyson once said everybody has a plan until they get… | TEST::18017557895996360",
           "mediaId": "18017557895996360",
           "permalink": "https://www.instagram.com/reel/Dg3iozPzpBg/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Coconut water is sold as a natural, healthy way to hydrate | TEST::18137882725690519",
+          "mediaId": "18137882725690519",
+          "permalink": "https://www.instagram.com/reel/Dg7ucgjhK6m/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | One cup of trail mix is about 700 calories | TEST::18390468913215150",
+          "mediaId": "18390468913215150",
+          "permalink": "https://www.instagram.com/reel/Dg8DQDGqt6D/"
+        },
+        {
+          "type": "VIDEO",
+          "label": "REEL | Should you buy the Oura Ring | TEST::17948453478365696",
+          "mediaId": "17948453478365696",
+          "permalink": "https://www.instagram.com/reel/Dg8sN1OBlYx/"
         }
       ],
       "enabled": false,
       "metrics": {
         "visitsField": "instagram_profile_visits",
         "followerDays": [
-          {
-            "day": "2026-11-29",
-            "follows": 1
-          },
-          {
-            "day": "2026-11-30",
-            "follows": 4
-          },
           {
             "day": "2026-12-01",
             "follows": 0
@@ -2356,16 +2572,24 @@
           },
           {
             "day": "2026-12-11",
-            "follows": 0
+            "follows": 2
           },
           {
             "day": "2026-12-12",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-13",
+            "follows": 0
+          },
+          {
+            "day": "2026-12-14",
             "follows": 0
           }
         ],
         "followerError": null,
         "followsSource": "Instagram follower_count per day, split across that day's ads by profile-visit share (estimate, for ranking)",
-        "settledThrough": "2026-12-11",
+        "settledThrough": "2026-12-13",
         "visitsReadable": true,
         "followsReadable": true,
         "campaignLifetime": {
@@ -2386,8 +2610,8 @@
         "visits": 0,
         "window": {
           "days": 7,
-          "since": "2026-12-05",
-          "until": "2026-12-11"
+          "since": "2026-12-07",
+          "until": "2026-12-13"
         },
         "follows": 0,
         "activeAds": [
@@ -2523,30 +2747,6 @@
       "warnings": [],
       "events24h": [],
       "candidates": [
-        {
-          "id": "18193766797410260",
-          "type": "VIDEO",
-          "label": "REEL | Hamstring curls are the key to building well-balanced… | TEST::18193766797410260",
-          "caption": "Hamstring curls are the key to building well-balanced aesthetic legs. Here's how",
-          "postedAt": "2026-11-23T15:01:05+0000",
-          "permalink": "https://www.instagram.com/reel/DgFpujdD2xc/"
-        },
-        {
-          "id": "18347729332280885",
-          "type": "VIDEO",
-          "label": "REEL | Crunches and sit-ups are the most popular ab exercises… | TEST::18347729332280885",
-          "caption": "Crunches and sit-ups are the most popular ab exercises in the world, but regular",
-          "postedAt": "2026-11-23T18:02:25+0000",
-          "permalink": "https://www.instagram.com/reel/DgF-XlJgEJW/"
-        },
-        {
-          "id": "18147521734580674",
-          "type": "VIDEO",
-          "label": "REEL | Photos alone get your calorie tracking close | TEST::18147521734580674",
-          "caption": "Photos alone get your calorie tracking close. One extra line gets it accurate. T",
-          "postedAt": "2026-11-24T15:01:44+0000",
-          "permalink": "https://www.instagram.com/reel/DgIOmVDlJlr/"
-        },
         {
           "id": "18146579494720980",
           "type": "IMAGE",
@@ -2722,9 +2922,33 @@
           "caption": "Mike Tyson once said everybody has a plan until they get punched in the face, an",
           "postedAt": "2026-12-13T00:01:03+0000",
           "permalink": "https://www.instagram.com/reel/Dg3iozPzpBg/"
+        },
+        {
+          "id": "18137882725690519",
+          "type": "VIDEO",
+          "label": "REEL | Coconut water is sold as a natural, healthy way to hydrate | TEST::18137882725690519",
+          "caption": "Coconut water is sold as a natural, healthy way to hydrate. But really, it's sug",
+          "postedAt": "2026-12-14T15:01:03+0000",
+          "permalink": "https://www.instagram.com/reel/Dg7ucgjhK6m/"
+        },
+        {
+          "id": "18390468913215150",
+          "type": "VIDEO",
+          "label": "REEL | One cup of trail mix is about 700 calories | TEST::18390468913215150",
+          "caption": "One cup of trail mix is about 700 calories. That's more than a Big Mac. Trail mi",
+          "postedAt": "2026-12-14T18:04:54+0000",
+          "permalink": "https://www.instagram.com/reel/Dg8DQDGqt6D/"
+        },
+        {
+          "id": "17948453478365696",
+          "type": "VIDEO",
+          "label": "REEL | Should you buy the Oura Ring | TEST::17948453478365696",
+          "caption": "Should you buy the Oura Ring? In my opinion yes, for most people, and absolutely",
+          "postedAt": "2026-12-15T00:00:43+0000",
+          "permalink": "https://www.instagram.com/reel/Dg8sN1OBlYx/"
         }
       ],
-      "generatedAt": "2026-12-13T12:17:28.057Z",
+      "generatedAt": "2026-12-15T12:17:39.449Z",
       "championAdset": "120250753601020682"
     }
   },
@@ -2732,9 +2956,9 @@
     "ok": true,
     "enabled": true,
     "dryRun": false,
-    "lastRunAt": "2026-09-27T18:00:02.978Z",
-    "ageHours": 1842.52,
-    "stale": true,
+    "lastRunAt": "2026-12-15T12:00:01.726Z",
+    "ageHours": 0.52,
+    "stale": false,
     "resultsPosted": true,
     "thresholds": {
       "testSpendUsd": 5,
@@ -2746,196 +2970,59 @@
       "championWindowDays": 30,
       "conversionInflation": 1.96
     },
-    "campaigns": {
-      "rmktg": {
-        "name": "[DAN] [DGEN] [ENGAGEMENT] [RMKTG] FMU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT | youtube viewers",
-        "champion": null,
-        "testsRunning": [],
-        "verdicts": [],
-        "policy": [
-          {
-            "adId": "822882639759",
-            "name": "late night eating",
-            "topics": [
-              "CLICKBAIT:PROHIBITED"
-            ],
-            "limited": true
-          },
-          {
-            "adId": "823968353731",
-            "name": "AUTO test · Stop Doing Ab Exercises Until You Can See Your Abs · yt:GVNzvm5sUbk · rmktg · 2026-09-08",
-            "topics": [
-              "YOUTUBE_AD_REQUIREMENTS_NEGATIVE_EVENTS_AND_IMAGERY:LIMITED"
-            ],
-            "limited": true
-          },
-          {
-            "adId": "824234854054",
-            "name": "AT · Your Protein Shake Might Be Stopping Your Abs · yt:B6Oku5GjrLs · rmktg · 2026-09-10",
-            "topics": [
-              "CLICKBAIT:PROHIBITED"
-            ],
-            "limited": true
-          },
-          {
-            "adId": "824277352232",
-            "name": "AT · Stop Doing Ab Exercises Until You Can See Your Abs · yt:GVNzvm5sUbk · r2 · rmktg · 2026-09-10",
-            "topics": [
-              "YOUTUBE_AD_REQUIREMENTS_NEGATIVE_EVENTS_AND_IMAGERY:LIMITED"
-            ],
-            "limited": true
-          },
-          {
-            "adId": "824368287319",
-            "name": "AT · Stop Doing Ab Exercises Until You Can See Your Abs · yt:GVNzvm5sUbk · r3 · rmktg · 2026-09-12",
-            "topics": [
-              "YOUTUBE_AD_REQUIREMENTS_NEGATIVE_EVENTS_AND_IMAGERY:LIMITED"
-            ],
-            "limited": true
-          },
-          {
-            "adId": "824915036297",
-            "name": "AT · Why I Train Abs Every Single Day · yt:Ub0BV4m5lMQ · rmktg · 2026-09-15",
-            "topics": [
-              "CLICKBAIT:PROHIBITED"
-            ],
-            "limited": true
-          }
-        ],
-        "dayOne": null,
-        "created": []
-      },
-      "tier1": {
-        "name": "[DAN] [DGEN] [ENGAGEMENT] MU 18-54 | in-feed & shorts | geo tier 1 | ALL CONTENT",
-        "champion": {
-          "adId": "822882636654",
-          "name": "truth about supplements",
-          "videoId": "P9VUGyWeNtY",
-          "spend30d": 9.11,
-          "conv30d": 9,
-          "costPerConv30d": 1.01,
-          "approxCostPerSubscriber30d": 1.98
-        },
-        "testsRunning": [],
-        "verdicts": [],
-        "policy": [
-          {
-            "adId": "823924422642",
-            "name": "AUTO test · Stop Doing Ab Exercises Until You Can See Your Abs · yt:GVNzvm5sUbk · tier1 · 2026-09-08",
-            "topics": [
-              "YOUTUBE_AD_REQUIREMENTS_NEGATIVE_EVENTS_AND_IMAGERY:LIMITED"
-            ],
-            "limited": true
-          },
-          {
-            "adId": "824831300791",
-            "name": "AT · Why I Train Abs Every Single Day · yt:Ub0BV4m5lMQ · tier1 · 2026-09-15",
-            "topics": [
-              "CLICKBAIT:PROHIBITED"
-            ],
-            "limited": true
-          },
-          {
-            "adId": "825161619051",
-            "name": "AT · Your Protein Shake Might Be Stopping Your Abs · yt:B6Oku5GjrLs · tier1 · 2026-09-18",
-            "topics": [
-              "CLICKBAIT:PROHIBITED"
-            ],
-            "limited": true
-          }
-        ],
-        "dayOne": null,
-        "created": []
-      },
-      "tier2": {
-        "name": "[DAN] [DGEN] [ENGAGEMENT] MU 18-54 | in-feed & shorts | geo tier 2 | ALL CONTENT",
-        "champion": {
-          "adId": "821125719022",
-          "name": "top 10 ab tips",
-          "videoId": "2T4LrQrmz9s",
-          "spend30d": 158.62,
-          "conv30d": 1322,
-          "costPerConv30d": 0.12,
-          "approxCostPerSubscriber30d": 0.24
-        },
-        "testsRunning": [],
-        "verdicts": [],
-        "policy": [
-          {
-            "adId": "825161624370",
-            "name": "AT · Stop Doing Ab Exercises Until You Can See Your Abs · yt:GVNzvm5sUbk · tier2 · 2026-09-18",
-            "topics": [
-              "YOUTUBE_AD_REQUIREMENTS_NEGATIVE_EVENTS_AND_IMAGERY:LIMITED"
-            ],
-            "limited": true
-          },
-          {
-            "adId": "825203165428",
-            "name": "AT · Why I Train Abs Every Single Day · yt:Ub0BV4m5lMQ · tier2 · 2026-09-18",
-            "topics": [
-              "CLICKBAIT:PROHIBITED"
-            ],
-            "limited": true
-          }
-        ],
-        "dayOne": null,
-        "created": []
-      }
-    },
-    "warnings": [
-      "ignored campaigns in snapshot: [DAN] [DGEN] [CONVERSION] MU 25-54 | US+CA | ad 1 + ad 2 | start vs home"
-    ],
+    "campaigns": {},
+    "warnings": [],
     "skipped": [],
     "waitingHeadlines": [],
     "counts": {
-      "label": 0,
-      "manual": 0,
-      "pauseAd": 0,
-      "commands": 0,
-      "createAd": 0
+      "heal": 0,
+      "pause": 0,
+      "create": 0,
+      "enable": 0,
+      "bidUpdate": 0
     },
     "events24h": {
       "created": [
         {
-          "at": "2026-12-12T15:07:00.325Z",
+          "at": "2026-12-14T15:09:08.102Z",
           "campaign": "subs-us",
-          "videoId": "obimSfOZK-k",
-          "adId": "834597883091",
+          "videoId": "w53ih6rFV-4",
+          "adId": "834637547994",
           "via": "v2",
-          "name": "AT · You're Not Sleeping As Well As You Think · yt:obimSfOZK-k · subs-us · 2026-12-12",
+          "name": "AT · Coconut Water Is Just Sugar Water · yt:w53ih6rFV-4 · subs-us · 2026-12-14",
           "status": "ENABLED",
           "isShort": true,
           "inFeedOnly": false
         },
         {
-          "at": "2026-12-12T15:07:01.661Z",
+          "at": "2026-12-14T15:09:09.586Z",
           "campaign": "subs-tier1",
-          "videoId": "obimSfOZK-k",
-          "adId": "834463241913",
+          "videoId": "w53ih6rFV-4",
+          "adId": "834689629906",
           "via": "v2",
-          "name": "AT · You're Not Sleeping As Well As You Think · yt:obimSfOZK-k · subs-tier1 · 2026-12-12",
+          "name": "AT · Coconut Water Is Just Sugar Water · yt:w53ih6rFV-4 · subs-tier1 · 2026-12-14",
           "status": "ENABLED",
           "isShort": true,
           "inFeedOnly": false
         },
         {
-          "at": "2026-12-13T00:09:55.653Z",
+          "at": "2026-12-15T00:10:12.041Z",
           "campaign": "subs-us",
-          "videoId": "FS9U3Egbg2A",
-          "adId": "834494074062",
+          "videoId": "wLBeXPuXe4c",
+          "adId": "834724653274",
           "via": "v2",
-          "name": "AT · Why You Need A Simple Nutrition Plan · yt:FS9U3Egbg2A · subs-us · 2026-12-13",
+          "name": "AT · Oura Ring Or WHOOP? Which One To Buy · yt:wLBeXPuXe4c · subs-us · 2026-12-15",
           "status": "ENABLED",
           "isShort": true,
           "inFeedOnly": false
         },
         {
-          "at": "2026-12-13T00:09:57.068Z",
+          "at": "2026-12-15T00:10:14.777Z",
           "campaign": "subs-tier1",
-          "videoId": "FS9U3Egbg2A",
-          "adId": "834494084142",
+          "videoId": "wLBeXPuXe4c",
+          "adId": "834724653358",
           "via": "v2",
-          "name": "AT · Why You Need A Simple Nutrition Plan · yt:FS9U3Egbg2A · subs-tier1 · 2026-12-13",
+          "name": "AT · Oura Ring Or WHOOP? Which One To Buy · yt:wLBeXPuXe4c · subs-tier1 · 2026-12-15",
           "status": "ENABLED",
           "isShort": true,
           "inFeedOnly": false
@@ -2944,21 +3031,63 @@
       "verdicts": [],
       "promotes": [],
       "skips": [],
-      "errors": [],
+      "errors": [
+        {
+          "at": "2026-12-14T13:00:03.637Z",
+          "campaign": "us",
+          "videoId": "4a55jDzpPL0",
+          "adId": "202868845597",
+          "op": "createVideoAd",
+          "via": "video-views",
+          "error": "Can't build responsive video ad:\n  - required field businessName is missing\n  - required field logoImages is missing",
+          "reason": "create_rescue_48h"
+        },
+        {
+          "at": "2026-12-14T13:00:03.660Z",
+          "campaign": "tier1",
+          "videoId": "4a55jDzpPL0",
+          "adId": "207972897572",
+          "op": "createVideoAd",
+          "via": "video-views",
+          "error": "Can't build responsive video ad:\n  - required field businessName is missing\n  - required field logoImages is missing",
+          "reason": "create_rescue_48h"
+        },
+        {
+          "at": "2026-12-14T14:00:03.887Z",
+          "campaign": "us",
+          "videoId": "4a55jDzpPL0",
+          "adId": "202868845597",
+          "op": "createVideoAd",
+          "via": "video-views",
+          "error": "Can't build responsive video ad:\n  - required field businessName is missing\n  - required field logoImages is missing",
+          "reason": "create_rescue_48h"
+        },
+        {
+          "at": "2026-12-14T14:00:03.891Z",
+          "campaign": "tier1",
+          "videoId": "4a55jDzpPL0",
+          "adId": "207972897572",
+          "op": "createVideoAd",
+          "via": "video-views",
+          "error": "Can't build responsive video ad:\n  - required field businessName is missing\n  - required field logoImages is missing",
+          "reason": "create_rescue_48h"
+        },
+        {
+          "at": "2026-12-15T07:16:26.789Z",
+          "campaign": null,
+          "videoId": null,
+          "adId": null,
+          "op": "v2Subs",
+          "error": "YouTube videos.list HTTP 403: The request cannot be completed because you have exceeded your <a href=\"/youtube/data/getting-started#quota\">quota</a>."
+        }
+      ],
       "policy": [],
       "dayOne": [],
       "retries": []
     },
-    "retry": {
-      "seen": [],
-      "failed": [],
-      "actions": [],
-      "restore": [],
-      "thumbnails": [],
-      "waitingCopy": []
-    },
+    "retry": null,
     "lastResults": {
-      "at": "2026-09-27T18:00:03.398Z",
+      "at": "2026-12-15T12:00:01.907Z",
       "dryRun": false,
       "results": []
     }
