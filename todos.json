@@ -359,39 +359,46 @@
       "boardRank": 4
     },
     {
-      "text": "Put all non-cardboard trash items in junk room into trash bags. Leave in spare room, do not put in trash yet",
-      "priority": "high",
+      "text": "Update Dan on the status of selling watches and set up a daily ChatGPT email to Dan with a status update on watches on all platforms",
+      "priority": "key",
       "recurring": false,
-      "addedAt": "2026-10-06",
+      "addedAt": "2026-12-15",
       "boardRank": 5
     },
     {
-      "text": "Cut up boxes for hedge panels behind artificial hedge, move to recycling or spare room",
+      "text": "Put all non-cardboard trash items in junk room into trash bags. Leave in spare room, do not put in trash yet",
       "priority": "high",
       "recurring": false,
       "addedAt": "2026-10-06",
       "boardRank": 6
     },
     {
+      "text": "Cut up boxes for hedge panels behind artificial hedge, move to recycling or spare room",
+      "priority": "high",
+      "recurring": false,
+      "addedAt": "2026-10-06",
+      "boardRank": 7
+    },
+    {
       "text": "Spray weeds with roundup",
       "priority": "med",
       "recurring": false,
       "addedAt": "2026-08-03",
-      "boardRank": 7
+      "boardRank": 8
     },
     {
       "text": "Hire contractor to powerwash deck, driveway, and house. Discuss with Dan first",
       "priority": "med",
       "recurring": false,
       "addedAt": "2026-09-01",
-      "boardRank": 8
+      "boardRank": 9
     },
     {
       "text": "Clean exterior of all windows",
       "priority": "low",
       "recurring": false,
       "addedAt": "2026-08-08",
-      "boardRank": 9
+      "boardRank": 10
     },
     {
       "text": "Find coffee table for living room and have Daniel review it",
@@ -399,7 +406,7 @@
       "recurring": false,
       "addedAt": "2026-10-20",
       "addedBy": "assistant",
-      "boardRank": 10
+      "boardRank": 11
     }
   ],
   "handoffs": [
