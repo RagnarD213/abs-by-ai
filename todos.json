@@ -317,6 +317,13 @@
   ],
   "assistant": [
     {
+      "text": "Update Dan on the status of selling watches and set up a daily ChatGPT email to Dan with a status update on watches on all platforms",
+      "priority": "key",
+      "recurring": false,
+      "addedAt": "2026-12-15",
+      "boardRank": 0
+    },
+    {
       "text": "Load dishwasher",
       "priority": "key",
       "recurring": true,
@@ -325,7 +332,7 @@
         4
       ],
       "addedAt": "2026-08-09",
-      "boardRank": 0
+      "boardRank": 1
     },
     {
       "text": "Do pool chemicals",
@@ -335,17 +342,10 @@
         2
       ],
       "addedAt": "2026-12-15",
-      "boardRank": 1
-    },
-    {
-      "text": "Clean kitchen counters",
-      "priority": "key",
-      "recurring": false,
-      "addedAt": "2026-12-15",
       "boardRank": 2
     },
     {
-      "text": "Update Dan on the status of selling watches and set up a daily ChatGPT email to Dan with a status update on watches on all platforms",
+      "text": "Clean kitchen counters",
       "priority": "key",
       "recurring": false,
       "addedAt": "2026-12-15",
