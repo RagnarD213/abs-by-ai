@@ -41,6 +41,13 @@ def validate(m):
     if not (m['first']>=0 and m['length']>0 and m['pad']>=3 and m['first']<=m['keep'] and m['keep']+m['length']<=m['first']+m['count']):raise ValueError('range')
     if m.get('verified') is not True or 'presenter.mov' not in m['files']:raise ValueError('unverified')
     if m['scope']!='isolated-speed-test':
+        take=m.get('take')
+        if not isinstance(take,list) or len(take)!=3 or not take[0] or not 0<=take[1]<take[2]:
+            raise ValueError('missing take boundaries')
+        if (not isinstance(m['scope'],list) or len(m['scope'])!=2 or not all(m['scope'])
+                or m['first']!=max(take[1],m['keep']-m['pad'])
+                or m['first']+m['count']!=min(take[2],m['keep']+m['length']+m['pad'])):
+            raise ValueError('scope or temporal context')
         required=('native','ungraded','alpha','timing','pink','navy','pale','motion','edges')
         if (not isinstance(m['checks'],dict) or any(m['checks'].get(k) is not True for k in required)
                 or m['checks'].get('sha256')!=m['files']['presenter.mov'][1]):
@@ -56,7 +63,20 @@ def index(nightly=False):
     with contextlib.ExitStack() as st:
         if not nightly:st.enter_context(lock('run.lock'))
         st.enter_context(lock('native.lock'))
-        doc=load();found=[];seen={}
+        # Rebuild from the durable records. Missing or moved folders cannot leave stale hits.
+        doc=dict(version=1,hits={});found=[];seen={}
+        for parent in (BASE,BASE/'_infrastructure_tests'):
+            if not parent.is_dir():continue
+            for side in parent.glob('native-v1-*-native-key.json'):
+                try:
+                    if side.is_symlink() or side.stat().st_size>1048576:continue
+                    m=json.loads(side.read_text());token=validate(m)
+                    if (parent!=BASE)!=(m['scope']=='isolated-speed-test'):continue
+                    if side.name!='native-v1-'+token+'-native-key.json':continue
+                    prefix=str(side.relative_to(BASE))[:-len('native-key.json')]
+                    if all(media(prefix,k).stat().st_size==v[0] for k,v in m['files'].items()):
+                        doc['hits'][token]=[prefix,m]
+                except (OSError,ValueError,KeyError,TypeError):continue
         paths=set()
         for line in (BASE/'index.jsonl').read_text().splitlines():
             dest=Path(json.loads(line)['to'])
@@ -105,9 +125,11 @@ def allocated(path):
 def allocation():
     total=2*1024**2  # includes mount check and conservative directory allocation
     for folder in (BASE,BASE/'_infrastructure_tests'):
+        if not folder.is_dir():continue
         for name in os.listdir(folder):
             if name.startswith(('native-v1-','._native-v1-')):
                 total+=allocated(folder/name)
+    if (STATE/'native-index.json').exists():total+=allocated(STATE/'native-index.json')
     return total
 def media(rel,name):
     if re.fullmatch(r'(?:_infrastructure_tests/)?native-v1-[0-9a-f]{64}-',rel):
@@ -130,7 +152,9 @@ def put(folder,m,fixture=False):
             if old!=m:raise ValueError('nonidentical output')
             if all(sha(media(rel,name))==h for name,(n,h) in m['files'].items()):return token,0
             raise ValueError('stale copy')
-        need=sum(n+524288 for n,h in m['files'].values())+2097152
+        if len(json.dumps(m,sort_keys=True).encode())>1048576:raise ValueError('oversize proof')
+        need=sum(n+524288 for n,h in m['files'].values())+4194304
+        if (STATE/'native-index.json').exists():need+=allocated(STATE/'native-index.json')
         used=allocation()
         if used+need>CAP:raise RuntimeError('1 TB ceiling')
         reserve=storage.committed(storage.read(),'native-vault','Expansion')
@@ -160,6 +184,8 @@ def serve(token,name=None,offset=0):
             print('null');return
         rel,m=entry
         if validate(m)!=token:raise ValueError('stale')
+        side=media(rel,'native-key.json')
+        if not side.is_file() or json.loads(side.read_text())!=m:raise ValueError('missing or changed proof')
         if not name:print(json.dumps(m));return
         n,h=m['files'][name];src=media(rel,name)
         if not 0<=offset<=n or src.stat().st_size!=n:raise ValueError('changed')
@@ -175,7 +201,7 @@ def request(token,name=None,offset=0,out=sp.PIPE):
     return sp.run(cmd,stdout=out,stderr=sp.PIPE,timeout=180 if name else 8,check=True).stdout
 def fetch(token,dest,job):
     """Durable local staging. Never return a path on the archive."""
-    if (STATE/'reuse.off').exists():return
+    if (STATE/'reuse.off').exists() or os.getenv('EDIT_NO_ARCHIVE'):return
     m=json.loads(request(token))
     if not m or validate(m)!=token:return
     import hostcfg
@@ -186,6 +212,7 @@ def fetch(token,dest,job):
     storage.check(dest.parent,total,reservation,commit=True,expected=drive,create=True)
     try:
         stage=dest.with_name('.'+dest.name+'.'+token)
+        if stage.is_symlink() or dest.is_symlink():raise ValueError('invalid restore target')
         stage.mkdir(exist_ok=True)
         with (stage/'use.lock').open('a') as f:
             fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
