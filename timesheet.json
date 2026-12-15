@@ -5,6 +5,10 @@
       {
         "from": 0,
         "task": "Put all non-cardboard trash items in junk room into trash bags. Leave in spare room, do not put in trash yet"
+      },
+      {
+        "from": 6,
+        "task": null
       }
     ]
   },
