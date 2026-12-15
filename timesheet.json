@@ -25,6 +25,10 @@
       {
         "from": 3855,
         "task": "Clean kitchen counters"
+      },
+      {
+        "from": 5520,
+        "task": null
       }
     ]
   },
