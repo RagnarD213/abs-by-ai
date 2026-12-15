@@ -112,6 +112,67 @@ class Review(unittest.TestCase):
             video.write_bytes(b'second fixture')
             self.assertEqual(x.run(a),2)
             self.assertEqual(calls,['neon','neon'])
+    def test_standing_free_duet(self):
+        t=c.FREE_DUET
+        for job in ['other','Joint Vigor VSL','SRM-JV-OTO1-R2','ad','website']:
+            self.assertEqual(c.route('astra','critical','duet',job,'',t)[0],['duet'])
+        with self.assertRaises(ValueError):c.route('astra','critical','duet','ad','',c.JV_RESERVATION)
+        with self.assertRaises(ValueError):c.with_promo(['neon','opus'],'antigravity',c.JV_RESERVATION,True)
+        with self.assertRaises(ValueError):c.with_promo(['neon','astra'],None,t,True)
+        self.assertEqual(c.with_promo(['astra','neon','opus'],'antigravity',t,True),(['astra','neon','duet'],'duet-promo-only'))
+        self.assertEqual(c.select('astra','critical','Joint Vigor VSL','VSL',t),(['neon','opus'],'antigravity'))
+        with patch.object(c,'paused',return_value=True):
+            with self.assertRaises(ValueError):c.route('astra','critical','duet','ad','',t)
+    @patch.dict('os.environ', {'EDIT_REVIEW_JOB':'Joint-Vigor-VSL'})
+    def test_use_promo_after_opus_exhausted(self):
+        job=self.base/'Joint-Vigor-VSL'
+        job.mkdir()
+        video=job/'a.mp4'
+        video.write_bytes(b'local fixture')
+        brief=job/'R1-BRIEF.md'
+        brief.write_text('plan')
+        checks=job/'check.md'
+        checks.write_text('check')
+        a=SimpleNamespace(job=str(job),round=1,video=video,editor='astra',tier='critical',kind='VSL',brief=brief,checks=checks,
+            title='Joint Vigor VSL',only=None,sha256=None,timeout=50,frozen=None)
+        calls=[]
+        def fake(n,*args):
+            calls.append(n)
+            result=dict(report(name=n),model=x.MODELS[n],seconds=3,usage={},sha256=x.sha(video))
+            if n=='opus':result.update(error='quota exhausted',pending_until='2026-12-16T00:00:00Z',verdict='INCOMPLETE')
+            return result
+        def prep(video,packet,brief,checks,*args):
+            for f,name in [(brief,'plan.md'),(checks,'checks.md'),(x.SKILLS/'_shared/VIDEO-RULES.md','VIDEO-RULES.md'),(x.HERE/'schema.json','schema.json')]:
+                shutil.copyfile(f,packet/name)
+            return 'clip.mp4',10
+        with patch.object(x,'prepare',prep),patch.object(x,'review',fake),patch.object(x,'loan',return_value=contextlib.nullcontext()),patch.object(c,'now',return_value=c.FREE_DUET):
+            out=job/'round1/xreview'
+            self.assertEqual(x.run(a),2)
+            self.assertEqual(calls,['neon','opus'])
+            self.assertEqual(list(x.read(out/'merged.json')['failures']),['opus'])
+            digest=x.sha(video)
+            rec=dict(report(name='duet'),model=x.MODELS['duet'],provider='duet-promo-only',sha256=digest,round=1,
+                    destination_authorized=True,private_channel=True,paid_usage_credits=True,promo_only=True,
+                    promo_sufficient=True,paid_usd=0,media_limits='Fixture only')
+            f=out/('duet-promo-'+digest+'.json')
+            x.save(f,rec)
+            self.assertEqual(x.run(a),2)
+            self.assertEqual(list(x.read(out/'merged.json')['failures']),['duet'])
+            rec['paid_usage_credits']=False
+            x.save(f,rec)
+            self.assertEqual(x.run(a),0)
+            self.assertEqual(x.read(out/'merged.json')['reviewers'],['neon','duet'])
+            x.clearance(out/'merged.json',digest,'astra',True)
+            production=x.sha(out/'merged.json')
+            a.only='duet'
+            self.assertEqual(x.run(a),2)  # sampled frames cannot supply a watching reviewer
+            comp=next((out/'comparisons').glob('*/merged.json'))
+            self.assertEqual(x.read(comp)['stats']['duet']['verdict'],'SHIP')
+            self.assertEqual(list(x.read(comp)['failures']),['watch'])
+            self.assertEqual(x.sha(out/'merged.json'),production)
+            with self.assertRaises(ValueError):
+                x.clearance(next((out/'comparisons').glob('*/merged.json')),digest,'astra',True)
+            self.assertEqual(calls,['neon','opus'])
     def test_direct(self):
         for model in ('fable','opus'):
             with self.assertRaises(ValueError):x.command(model,self.base,'',{})

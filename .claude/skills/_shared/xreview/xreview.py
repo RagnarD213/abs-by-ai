@@ -89,6 +89,7 @@ def receipt_route(m, editor, job_name):
     at = dt.datetime.fromisoformat(stamp['at'])
     if stamp.get('policy') == policy_rules.POLICY:
         names,provider=policy_rules.select(editor,m['tier'],stamp['job'],stamp['kind'],at,stamp['paused'])
+        names,provider=policy_rules.with_promo(names,provider,at,stamp.get('promo_for_opus',False))
         if (names!=stamp['approved'] or stamp['provider']!=provider or stamp['editor']!=editor or
             stamp['tier']!=m['tier'] or stamp['number']!=m['round'] or stamp['digest']!=m['sha256'] or
             at>dt.datetime.fromisoformat(m['reviewed_at']) or type(stamp['paused'])!=bool):
@@ -614,6 +615,22 @@ def run(a):
         checks = Path(a.checks) if a.checks else SKILLS/skill(ident, kind)/'SKILL.md'
         names,policy=review_route(a.editor,tier,a.only,False,label,kind,policy_rules.now(),
                                   title=a.title or job.name,number=a.round,digest=digest)
+        # Dan's standing permission. This path consumes only a private receipt, never uploads
+        # or starts Duet. A missing or invalid receipt cannot clear any reviewer.
+        duet_source=out
+        if (not a.only and 'opus' in names and policy['provider']=='antigravity'
+                and dt.datetime.fromisoformat(policy['at'])>=policy_rules.FREE_DUET
+                and (out/('duet-promo-'+digest+'.json')).is_file()):
+            # Keep an already completed, exact-file Opus pass on an audiovisual retry.
+            keep_opus=False
+            if (out/'merged.json').exists():
+                prior_pass=read(out/'merged.json')
+                keep_opus=(prior_pass.get('sha256')==digest and prior_pass.get('round')==a.round
+                           and not prior_pass.get('test_only') and 'opus' in prior_pass.get('reviewers',[])
+                           and 'opus' not in prior_pass.get('failures',{}))
+            if not keep_opus:
+                names,provider=policy_rules.with_promo(names,policy['provider'],dt.datetime.fromisoformat(policy['at']),True)
+                policy=dict(policy,approved=names,provider=provider,promo_for_opus=True)
         rules=SKILLS/'_shared/VIDEO-RULES.md'
         if a.frozen:
             frozen=Path(a.frozen).resolve()
@@ -630,7 +647,7 @@ def run(a):
         inputs={k:sha(v) for k,v in [('plan.md',brief),('checks.md',checks),('VIDEO-RULES.md',rules)]}
         # Legacy client wrappers look for comparison reports in their own job
         # directory. Preserve that contract without overwriting a production receipt.
-        if a.only and (out/'merged.json').exists() and not read(out/'merged.json')['test_only']:
+        if a.only=='duet' or (a.only and (out/'merged.json').exists() and not read(out/'merged.json')['test_only']):
             out=out/'comparisons'/fingerprint(sorted(names))
             out.mkdir(parents=True,exist_ok=True)
         current=out/'merged.json'
@@ -688,7 +705,7 @@ def run(a):
                         memo=cache/(key+'.json')
                         r=None
                         if model=='duet':
-                            r=duet_record(out,digest,a.round,duration)
+                            r=duet_record(duet_source,digest,a.round,duration)
                             save(out/'duet.json', r)
                             reports[model]=r
                             print(MODELS[model],r['verdict'],r.get('error',''),flush=True)
@@ -740,7 +757,10 @@ def run(a):
             if reports.get('opus',{}).get('pending_until'):
                 merged['pending_opus']={'retry_after':reports['opus']['pending_until'],
                     'provider':'antigravity','same_authorized_job_only':True}
-                print('Opus pending. Retry the missing pass in this job after',reports['opus']['pending_until'])
+                if policy_rules.now()>=policy_rules.FREE_DUET:
+                    print('Opus quota exhausted. Use a private Duet (promo-only) receipt for the missing pass when verified. Google reset',reports['opus']['pending_until'])
+                else:
+                    print('Opus pending. Retry the missing pass in this job after',reports['opus']['pending_until'])
             save(out/'merged.json', merged)
             (out/'merged.md').write_text(markdown(merged))
             print(out/'merged.md')

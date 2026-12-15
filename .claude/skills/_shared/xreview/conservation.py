@@ -45,6 +45,16 @@ def paused():
 # From Dan's Dec 14 change. Keep historical routes for matching receipts.
 JV_RESERVATION = dt.datetime(2026, 12, 14, 23, 20, tzinfo=UTC)
 
+FREE_DUET = dt.datetime(2026, 12, 15, 0, 3, 30, tzinfo=UTC)
+
+def with_promo(names, provider, at, requested=False):
+    # Only replace an actual Opus slot. Leave watch requirements and earlier receipts intact.
+    if requested:
+        if at < FREE_DUET or provider != 'antigravity' or 'opus' not in names:
+            raise ValueError('No eligible Opus slot for a private Duet review')
+        return ['duet' if n=='opus' else n for n in names], 'duet-promo-only'
+    return names,provider
+
 def joint_vigor(job, kind):
     label = re.sub('[^A-Z0-9]+', ' ', (job + ' ' + kind).upper())
     if re.search(r'\b(?:UPSELLS?|OTO[0-9]*|DOWNSELLS?)\b', label):
@@ -111,7 +121,9 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None):
     auth=None
     if only:
         requested=only.split(',')
-        if len(set(requested))!=len(requested) or set(requested)-AV-{'opus','fable'}:
+        if requested==['duet'] and at>=FREE_DUET and not hold:
+            provider='duet-promo-only'
+        elif len(set(requested))!=len(requested) or set(requested)-AV-{'opus','fable'}:
             raise ValueError('Invalid comparison')
         if 'opus' in requested and 'opus' not in names:
             raise ValueError('Opus is unavailable for this job')
