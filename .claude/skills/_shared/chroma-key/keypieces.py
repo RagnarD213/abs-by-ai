@@ -67,7 +67,7 @@ def run(job,folder,first,count,inputs,params,build,verify,limit=150,pad=3,unit_s
             manifest.append(dict(part,cache=str(cache)))
     return manifest
 
-def retained(job,folder,work,inputs,build,verify,limit=120,lookup=None):
+def retained(job,folder,work,inputs,build,verify,limit=120,lookup=None,proof=None):
     """Reuse intersections regardless of edit order. Fills gaps plus temporal context only."""
     spans=[]
     for w in work:
@@ -107,6 +107,12 @@ def retained(job,folder,work,inputs,build,verify,limit=120,lookup=None):
                 end=min([cursor+limit,w['end']]+[p['keep'] for p in candidates if p['keep']>cursor])
                 if end<=cursor:raise ValueError('invalid piece size')
                 lo=max(spec['take_first'],cursor-w['pad']);hi=min(spec['take_end'],end+w['pad'])
+                request=visible.provenance(job,spec,base,lo,hi,cursor,end,w['pad'])
+                if not lookup:
+                    restored=visible.fetch(job,root,request,verify)
+                    if restored:
+                        candidates.append(restored)
+                        continue
                 if lookup:
                     restored=lookup(spec,lo,hi,cursor,end)
                     if restored and restored['first']==lo and restored['count']==hi-lo and verify(
@@ -117,5 +123,6 @@ def retained(job,folder,work,inputs,build,verify,limit=120,lookup=None):
                 # Build exactly one padded unit. Only its interior can be offered for reuse.
                 unit=root/('%d-%d'%(cursor,end))
                 rec=run(job,unit,lo,hi-lo,inputs,spec,build,verify,limit=hi-lo,pad=w['pad'])[0]
+                if proof:visible.record(rec['cache'],request,proof(rec))
                 candidates.append(dict(rec,keep=cursor,length=end-cursor,offset=cursor-lo))
     return spans

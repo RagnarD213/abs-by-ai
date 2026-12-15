@@ -16,6 +16,7 @@ def plan(shots,approved_end):
     work=[]
     for shot in shots:
         spec={k:shot[k] for k in required}
+        if shot.get('framing'):spec['framing']=shot['framing']
         if not all(v is not None and v!='' for v in spec.values()) or len(spec['source_sha'])!=64:
             raise ValueError('missing source provenance')
         if shot.get('speed',1)!=1:raise ValueError('supply absolute frame map for retime')
@@ -70,3 +71,43 @@ def index_inputs(files):
         if signatures(files)!=before:raise RuntimeError('key inputs changed during build')
     check()
     return root,check
+
+def provenance(job,spec,base,lo,hi,start,end,pad):
+    """Exact same project and approval scope. The creative background and grade are excluded."""
+    if not spec.get('framing') or not spec.get('scope') or not spec.get('tracking'):return
+    return dict(version=1,scope=[job,spec['scope']],source_sha=spec['source_sha'],
+        first=lo,count=hi-lo,keep=start,length=end-start,pad=pad,
+        take=[spec['take'],spec['take_first'],spec['take_end']],rate=spec['rate'],
+        orientation=spec['orientation'],geometry=spec['geometry'],colour=spec['colour'],
+        alpha=spec['alpha'],framing=spec['framing'],recipe=[spec['recipe'],base],
+        calibration=[spec['calibration'],spec['tracking']],software=spec['software'],type='native-ungraded')
+
+def fetch(job,root,request,verify):
+    if not request or os.getenv('EDIT_NO_ARCHIVE'):return
+    import sys,subprocess,uuid
+    try:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'jobarchive'))
+        import keyvault
+        token=identity(request)
+        dest=root/('restored-'+token)
+        if dest.exists():
+            m=json.loads((dest/'native-key.json').read_text())
+            if keyvault.validate(m)!=token or any(sha(dest/k)!=v[1] for k,v in m['files'].items()):return
+        elif not keyvault.fetch(token,dest,job):return
+        p={k:request[k] for k in ('first','count','keep','length')}
+        p.update(offset=p['keep']-p['first'])
+        if verify(p,dest):return dict(p,cache=str(dest))
+    except (OSError,ValueError,TypeError,KeyError,RuntimeError,ImportError,subprocess.SubprocessError,AssertionError):
+        return
+
+def record(cache,request,checks):
+    if not request or not checks or os.getenv('EDIT_NO_ARCHIVE'):return
+    if not all(checks.get(k) is True for k in ('native','ungraded','alpha','timing','pink','navy','pale','motion','edges')):return
+    folder=Path(cache)
+    media=native_file(folder/'presenter.mov')
+    if checks.get('sha256')!=sha(media):raise ValueError('wrong proof')
+    files={name:[p.stat().st_size,sha(native_file(p))] for name in ('presenter.mov','geom.json','proof.json','centres.json')
+           for p in [folder/name] if p.exists()}
+    tmp=folder/'.native-key.tmp'
+    tmp.write_text(json.dumps(dict(request,files=files,checks=checks,verified=True),sort_keys=True))
+    tmp.replace(folder/'native-key.json')

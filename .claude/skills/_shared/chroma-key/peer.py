@@ -101,3 +101,35 @@ def transport(peer,operation,request,body,timeout=90):
     return subprocess.run(['ssh','-T','-oBatchMode=yes','-oConnectTimeout=3',peer,
          'python3 -B ~/.absbyai-editroute/piece_worker.py '+operation],input=header+b'\n'+body,
          stdout=subprocess.PIPE,check=True,timeout=timeout).stdout
+
+def remote_flow(job,folder,part,frame,first,second,identity,cost,expected_hash):
+    """Only a calibrated adjacent pair with known equivalence proof can be accepted."""
+    import hostcfg,piece_worker
+    if os.getenv('EDIT_NO_PEER') or not expected_hash:return
+    if first.shape!=second.shape or first.ndim!=2 or str(first.dtype)!='uint8' or first.dtype!=second.dtype:return
+    if not part['first']<=frame<part['first']+part['count']-1:return
+    name=hostcfg.this_host()
+    if name not in ('m2','m6'):return
+    other='m2' if name=='m6' else 'm6'
+    h,w=first.shape
+    try:
+        local=snapshot(job,True)
+        if not eligible(local,cost):return
+        version=piece_worker.software()
+        remote=json.loads(transport(other,'probe',{},b'',8))
+        if remote!={'software':version,'host':other}:return
+        data=first.tobytes()+second.tobytes()
+        def exchange(token,key,part,stop):
+            req=dict(job=job,token=token,key=key,software=version,frame=frame,part=part,width=w,height=h,cost=cost)
+            reply=transport(other,'piece',req,data,timeout=min(90,cost['local']))
+            header,payload=reply.split(b'\n',1)
+            receipt=json.loads(header)
+            if len(payload)!=w*h*8 or digest(payload)!=receipt['sha'] or receipt['sha']!=expected_hash or stop.is_set():
+                raise ValueError('inexact result')
+            dest=Path(folder)/('flow-'+token)
+            with dest.open('xb') as f:
+                f.write(payload);f.flush();os.fsync(f.fileno())
+            return dest,(receipt['token'],receipt['key'])
+        return offer(folder,[job,identity,frame,version,digest(data)],part,cost,
+            lambda:snapshot(job,True),exchange,lambda p,path:digest(path.read_bytes())==expected_hash)
+    except (OSError,ValueError,RuntimeError,KeyError,subprocess.SubprocessError):return

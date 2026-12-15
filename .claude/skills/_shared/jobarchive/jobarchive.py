@@ -537,6 +537,12 @@ def cmd_run(args):
             log("ERROR {}: {}".format(r["job"], ex))
     log("done: {} moved, {} verified copies with source retained, {} errors, {} left for later".format(
         done,retained,errors,len(rows)-done-retained-errors))
+    if not remote and host()=='m2' and not (STATE/'reuse.off').exists() and (STATE/'keyvault.py').is_file():
+        try:
+            import keyvault
+            log('Native archive index '+str(keyvault.index(nightly=True)))
+        except Exception as error:
+            log('Native index deferred: '+str(error))
     warn_low_space()
     return 1 if errors else 0
 
