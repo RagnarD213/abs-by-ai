@@ -5,6 +5,10 @@
       {
         "from": 0,
         "task": "Fold laundry"
+      },
+      {
+        "from": 2,
+        "task": null
       }
     ]
   },
