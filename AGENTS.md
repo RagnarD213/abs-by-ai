@@ -25,8 +25,9 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - Google AI subscription (Gemini, Flow): any method from Claude or Codex since 2026-12-11; paid Gemini API and Vertex stay off. Victory stays paused. Report in chat.
 
 **video-editing.md**
-- Every video is CONTENT or an AD. Decide which before editing. State it on the first line of tasks and handoffs. Long-form content gets Shorts cut from it and nothing else. An ad gets its vertical, square and 1-minute versions. Wrong kind? Stop before spending anything and tell Dan in one line. Only his own words naming that video and that format override this.
-- Before production check for spoken narration on the drives, shoot footage reports or Google Drive. **Mark the job `blocked` in the Edit Queue** if missing and ask Dan. Silent only on explicit current request.
+- Before editing, put CONTENT or AD on line 1 of tasks and handoffs. Long-form content gets only Shorts. Ads get vertical, square and 1-minute versions. Wrong kind? Stop before spending and tell Dan in one line. Only his words naming that video and format override this.
+- Before production check drives, shoot reports or Google Drive for spoken narration. If missing, mark the Edit Queue job `blocked` and ask Dan. Silent only on explicit current request.
+- Objects on a virtual counter? Round 1 starts with many fully realistic options. See video-editing.md.
 - At most 5 video edits (M6: 2 slots, M2: 3 slots). Run `editroute.py pick` then `editcap.py acquire` on that Mac. Exit 3 means wait (verify the restart, tell Dan, and follow through to chat delivery). Stopping for Dan's review releases the slot. Setup and thumbnail tasks are exempt. On every resume locate the Mac holding the job.
 - Automated video/audio checks stay silent. Pause, verify, then enable normal audio WITHOUT playing.
 - Aim for three seconds or more of live presenter footage between before and after photos on the rendered timeline. Verify the separation. Real Photo of Me / Real Photos of Me.
