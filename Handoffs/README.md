@@ -13,7 +13,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [AD | All American Greens L04: Gummy Bears vs. Greens Powder, Round 3](video-editing/RA-39-round-3-gummy-piles.md) · 2026-12-16. Dan starts on M6. Counter 01 and right side locked. Four oval gummy pile options only. Wait for his pick.
 
-- [AD | All American Greens: Can This Green Powder Fight Hunger?, Round 7](handoff-20261216-RA-45-round7-aag-s03.md) · 2026-12-16. Dan starts after reviewing the full portrait ad.
+- [AD | All American Greens: Can This Green Powder Fight Hunger?, paid setup](handoff-20261216-ra45-aag-s03-ad-setup.md) · 2026-12-16. Dan approved the full portrait cut. He starts Codex on M6 for eight blind cover options.
 
 - [How To Use The Glute Bridge Machine, SFC Setup](handoff-20261215-ds85-glute-bridge-machine-setup.md), 2026-12-15. Round 4 approved. Dan starts Codex on M6 with eight blind covers.
 
@@ -431,6 +431,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [AD | All American Greens: Can This Green Powder Fight Hunger?, unused Round 7](handoff-20261216-RA-45-round7-aag-s03.md) · 2026-12-16. Dan approved Round 6. No further edit was requested.
 
 - [AD | All American Greens: Can This Green Powder Fight Hunger?, Round 6](handoff-20261215-RA-45-round6-aag-s03.md) Dan started Round 6 on M2 on December 15, 2026 and authorized the full review cut with all recorded script content.
 

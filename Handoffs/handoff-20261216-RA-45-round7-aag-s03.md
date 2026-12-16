@@ -1,5 +1,7 @@
 AD | All American Greens: Can This Green Powder Fight Hunger?
-# Round 7, only after Dan reviews the complete film and starts this round himself
+# Retired on December 16, 2026. Do not launch.
+
+Dan approved Round 6. [Continue with paid setup in Codex](./handoff-20261216-ra45-aag-s03-ad-setup.md) when Dan starts it. The unused edit instructions below are historical.
 
 Codex GPT-6.3 Astra, High, on the M2 through the M6. Read Dan's actual feedback first. A blank placeholder or opening the page is not approval. No automatic start, other editor, Opus, paid work, publication, client send or setup. Keep every established selection unless Dan explicitly changes it. Do not rewrite marketing copy.
 

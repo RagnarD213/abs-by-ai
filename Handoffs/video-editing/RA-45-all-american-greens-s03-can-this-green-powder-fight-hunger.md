@@ -2,7 +2,7 @@ AD (All American Greens short ad). Task name: `AAG S03 R1 Green Powder & Hunger`
 
 # RA-45: All American Greens S03: Can This Green Powder Fight Hunger?
 
-**Filmed source ready for editing.** Registered from the 12/08 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**Finalized on December 16, 2026.** Dan approved the complete Round 6 portrait ad. The [Codex setup handoff](../handoff-20261216-ra45-aag-s03-ad-setup.md) is ready for Dan to start. The editing instructions below are historical.
 
 ## Read first
 
