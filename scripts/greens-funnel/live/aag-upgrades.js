@@ -124,7 +124,11 @@
     });
     return Promise.all([load, fetch(API + '/config', { cache: 'no-store' }).then(function (r) { return r.json(); })])
       .then(function (res) {
-        stripe = window.Stripe(res[1].publishableKey);
+        var cfg = res[1];
+        if (cfg.mode !== (CFG.launched ? 'live' : 'test') || !cfg.upsells ||
+            !cfg.publishableKey || cfg.publishableKey.indexOf(CFG.launched ? 'pk_live_' : 'pk_test_') !== 0)
+          throw new Error('Please reload your order.');
+        stripe = window.Stripe(cfg.publishableKey);
         return stripe;
       });
   }

@@ -181,7 +181,9 @@
     };
 
     var ready = api('/config').then(function (c) {
-      if (!c.open || !c.publishableKey) throw new Error('closed');
+      if (!c.open || !c.publishableKey || c.checkoutVersion !== 3 ||
+          c.mode !== (CFG.launched ? 'live' : 'test') ||
+          c.publishableKey.indexOf(CFG.launched ? 'pk_live_' : 'pk_test_') !== 0) throw new Error('closed');
       if (!c.prices || c.prices.single !== CFG.singlePrice || c.prices.shipping !== CFG.shipping || c.prices.monthly !== CFG.monthly) {
         throw new Error('price');
       }
@@ -352,7 +354,7 @@
           attribution: attr
         });
       }).then(function (r) {
-        if (!r.orderId || (!r.resume && !r.clientSecret)) throw new Error('Missing payment response');
+        if (r.mode !== (CFG.launched ? 'live' : 'test') || !r.orderId || (!r.resume && !r.clientSecret)) throw new Error('Missing payment response');
         orderId = r.orderId;
         try {
           if (r.offerToken) sessionStorage.setItem('aag-upgrades-' + orderId, r.offerToken);
@@ -446,22 +448,15 @@
         };
         if (d.mode !== 'live') { track('aag_purchase_test', props); return; }
         track('aag_purchase', props);
-        if (!CFG.ads || !CFG.ads.id || !CFG.ads.label) return;
-        var cp = window.Shopify && window.Shopify.customerPrivacy;
-        if (cp && cp.saleOfDataAllowed && cp.saleOfDataAllowed() === false) return;
-        var g = document.createElement('script');
-        g.async = true;
-        g.src = 'https://www.googletagmanager.com/gtag/js?id=' + CFG.ads.id;
-        document.head.appendChild(g);
-        window.dataLayer = window.dataLayer || [];
-        var gtag = function () { window.dataLayer.push(arguments); };
-        gtag('js', new Date());
-        gtag('config', CFG.ads.id);
+        if (!CFG.launched || !shared.adsTag || d.currency !== 'USD' ||
+            !Number.isSafeInteger(t.chargedTodayCents) || t.chargedTodayCents <= 0) return;
+        var gtag = shared.adsTag();
+        if (!gtag) return;
         gtag('event', 'conversion', {
           send_to: CFG.ads.id + '/' + CFG.ads.label,
           value: valUsd,
           currency: d.currency || 'USD',
-          transaction_id: d.orderName || id
+          transaction_id: id
         });
       }).catch(function () {});
     };

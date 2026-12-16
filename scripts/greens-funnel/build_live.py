@@ -106,7 +106,7 @@ CFG = {
     'shipping': 999,
     'monthly': 6700,
     'support': SUPPORT,
-    'ads': {'id': 'AW-18361229851', 'label': ''},  # OPEN: add All American Greens Google Ads conversion label when created
+    'ads': {'id': 'AW-18361229851', 'label': 'gn-sCO6ukM4dEJvEqLNE'},  # All American Greens Purchase, secondary
     # Drop final YouTube IDs or Shopify CDN mp4 URLs + revealAt seconds here when videos finish editing:
     'videos': {
         'sales': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
@@ -2460,6 +2460,7 @@ def build():
     def inject_cfg(src, links_map, **overrides):
         payload = {
             'api': CFG['api'],
+            'launched': CFG['launched'],
             'singlePrice': CFG['singlePrice'],
             'shipping': CFG['shipping'],
             'monthly': CFG['monthly'],
