@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [AD | All American Greens: Can This Green Powder Fight Hunger?, Round 7](handoff-20261216-RA-45-round7-aag-s03.md) · 2026-12-16. Dan starts after reviewing the full portrait ad.
+
 - [How To Use The Glute Bridge Machine, SFC Setup](handoff-20261215-ds85-glute-bridge-machine-setup.md), 2026-12-15. Round 4 approved. Dan starts Codex on M6 with eight blind covers.
 
 - [How To Do Chest Flies With Dumbbells, SFC Setup](handoff-20261215-ds79-chest-flies-with-dumbbells-setup.md), 2026-12-15. Dan starts Codex on M6. Round 5 approved. Begin with eight blind covers.
