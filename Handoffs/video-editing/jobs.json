@@ -7337,18 +7337,18 @@
    "claude": "AD (All American Greens long ad). Name this chat \"AAG L04 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-39-all-american-greens-l04-gummy-bears-vs-greens-powder.md`: cut \"All American Greens L04: Gummy Bears vs. Greens Powder\" from the 12/08 shoot, rolls C1997. Use /ad-edit. Key with the approved house chroma key. Best take of every line, first-review approvals before the full render, every gate, independent audit, deliver, send me the review copy, update the queue.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "AD (All American Greens long ad). Name this chat \"AAG L04 AD R1\". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1208_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-39-all-american-greens-l04-gummy-bears-vs-greens-powder.md`: cut \"All American Greens L04: Gummy Bears vs. Greens Powder\" from the 12/08 shoot, rolls C1997. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key. Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.",
-   "state": "in_progress",
-   "note": "Round 2 on M6. Comparing twelve counters and a single-serving gummy packet in context. No full render.",
+   "state": "blocked",
+   "note": "Round 2 on M6. Twelve counters and packet prepared. Pending final Neon checks of the comparisons and drink excerpt. No action for Dan yet. No full render.",
    "order": 276,
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "by": "Codex",
-   "rev": 7,
+   "rev": 8,
    "syncedRev": 0,
    "hold": "",
    "geminiModel": "Gemini 4 Neon, High (Antigravity app)",
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/RA-39-all-american-greens-l04-gummy-bears-vs-greens-powder.md` for RA-39 \"All American Greens L04: Gummy Bears vs. Greens Powder\". Use `.claude/skills/ad-edit/SKILL.md` as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire RA-39`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set RA-39 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
    "editor": "Codex",
-   "needs": ""
+   "needs": "Google Neon review allowance resets Dec 19 at 4:24 PM Central. Codex will retry automatically."
   },
   {
    "id": "RA-40",
