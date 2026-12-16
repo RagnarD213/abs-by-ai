@@ -42,6 +42,9 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [How To Do Lat Pulldowns SFC Setup](handoff-20261212-ds86-how-to-do-lat-pulldowns-setup.md), 2026-12-12. **OPEN. Dan starts in Codex on the M6, GPT-6.3 Astra High.** Round 3 edit approved. Blind cover review, setup backups and organic release placement pending.
 
+- [AD | All American Greens Upsell 1: Pre-Paid Packs, website setup](handoff-20261216-wv09-aag-pre-paid-packs-website-setup.md), 2026-12-16. Round 5 approved. Dan starts Codex on the M6. Unlisted YouTube hosting, one fallback image and first upsell preview. No live change.
+
+- [All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, Round 3](video-editing/RA-43-round-3-lower-counter.md), December 13, 2026. Dan starts now in Codex with GPT-6.3 Astra, High. Existing M2 edit. Compare three lower counters in motion before the full render.
 
 
 
