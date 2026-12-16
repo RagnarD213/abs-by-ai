@@ -1,7 +1,7 @@
 {
   "_README": "THE STANDARD IS DAN'S WORDS, NOT OUR PARAPHRASE. Every entry quotes him verbatim. See README.md.",
   "version": 2,
-  "updated": "2026-11-16",
+  "updated": "2026-12-15",
   "roots": {
     "repo": ".",
     "ssd": "/Volumes/Extreme/_edit_work",
@@ -4712,6 +4712,24 @@
       "must_pass": [],
       "measured": "Round 4 partial, 992 frames at 30000/1001. Rejected frames 680 through 741 only. Keep the other shots and audio.",
       "notes": "Manual editorial check. The smoothie invitation needs a sip followed by enjoyment without a product or mixing reveal. No automatic gate or threshold change."
+    },
+    {
+      "id": "ra45-r5-sip-smile-20261215",
+      "verdict": "approved",
+      "date": "2026-12-15",
+      "root": "ssd",
+      "path": "RA-45/r5/work/part2.mp4",
+      "sha256": "1ec9a0cc77794ea4fd68f5b1f4691b15bcfa5470c7dc6515015bd635cdef7dd3",
+      "bytes": 2597448,
+      "excerpt": [
+        0,
+        2.068733
+      ],
+      "dan": "Okay that clip looks good for the smoothie recipe promise. Save that in our video editing skills to use that or a similar clip whenever we promise a smoothie. Modify the handoff and then have it incorporate that sip and smile into our next round here",
+      "must_trigger": [],
+      "must_pass": [],
+      "measured": "Only the sip and smile insert. Its 62 decoded frames match frames 680 through 741 of the Round 5 preview at 30000/1001. No audio in this picture segment.",
+      "notes": "Taste reaction reference for any smoothie promise. See Docs/rules/video-editing.md and the shot selection in RA-45/round5-plan/sip-approved-20261215.json. No full render or whole-take approval."
     }
   ]
 }

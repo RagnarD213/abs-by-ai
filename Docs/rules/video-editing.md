@@ -6,6 +6,14 @@ Before review read “Every B-roll insert is corrected and checked in the finish
 
 Choose the shot for the reason someone would tap. Before approving a cutaway, name what the viewer hopes to learn or experience. Show why that outcome is worth the click. Keep the answer for the next video. Avoid shots that announce a sales presentation or turn the invitation into a product demonstration.
 
+### Smoothie promises (Dan, 2026-12-15)
+
+Whenever a video promises a smoothie or a smoothie recipe, use [the approved sip and smile](http://127.0.0.1:18973/#sip) from *All American Greens: Can This Green Powder Fight Hunger?* or a similar clip that matches the drink being promised. Show the sip as the presenter names the smoothie. Let the glass come down and hold long enough to see genuine enjoyment. Time the smile to the recipe promise. Keep the drink, hand and face clear of captions. Treat a repeated invitation as part of the same promise. Avoid replaying identical footage.
+
+Search the private clip library for `green smoothie sip and smile` or `RA45R5SIPc8f000d26f65`. The reference is the 2.07-second shot at 0:22.69 to 0:24.76 in Round 5. For a new edit, use the clean picture, the approved frame selection and the new video's own narration and captions. Keep the small gray disclosure on this realistic generated person. Check the shot in context, including the green smoothie restrictions below.
+
+On M2, `/Volumes/Extreme/_edit_work/RA-45/round5-plan/sip-approved-20261215.json` records Dan’s approval, the clean source and the 62 selected frames. Its sibling `smoothie-reference/` holds the clean take, frame map, timing and color recipe, and captioned example. Only the mapped selection is approved. For this ad in Round 6, carry forward `r5/work/part2.mp4` exactly once at frames 680 through 741.
+
 ### Every green superfood smoothie mention (Dan, 2026-12-15)
 
 **Hard rule.** Whenever the green superfood smoothie or its recipe comes up, including repeat mentions, never show the All American Greens bottle, tub, label, scoop, powder going into water, stirring or mixing. Check the background and the shots on either side too. Reject the shot even if it was approved for a different use. Keep a separate approved ingredient shot that introduces the problem, such as the opening bowl of spirulina.

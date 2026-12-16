@@ -3,6 +3,8 @@ name: vsl-edit
 description: Edit or revise Abs By AI website video sales letters from filmed footage using detailed asset approval rounds before a full render. Use for website VSLs with a sales story, proof, product demonstration, offer and CTA. Organic teaching videos, paid ads and speed or aspect changes to an approved master use their own workflows.
 ---
 
+For any smoothie promise, use the [approved sip and smile or a similar shot](../../../../Docs/rules/video-editing.md#smoothie-promises-dan-2026-12-15).
+
 **Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
 
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
