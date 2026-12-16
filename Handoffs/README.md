@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [How To Use The Glute Bridge Machine, SFC Setup](handoff-20261215-ds85-glute-bridge-machine-setup.md), 2026-12-15. Round 4 approved. Dan starts Codex on M6 with eight blind covers.
+
 - [How To Do Chest Flies With Dumbbells, SFC Setup](handoff-20261215-ds79-chest-flies-with-dumbbells-setup.md), 2026-12-15. Dan starts Codex on M6. Round 5 approved. Begin with eight blind covers.
 
 - [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 2](video-editing/RA-38-round-2-counter.md), 2026-12-15. **Dan starts now in Codex on M6.** GPT-6.3 Astra, Max effort. Existing work on M2. Compare twelve realistic opening snack arrangements on the filmed take. Preserve the five plates. Await Dan’s choice before proceeding.
@@ -39,7 +41,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [How To Do Lat Pulldowns SFC Setup](handoff-20261212-ds86-how-to-do-lat-pulldowns-setup.md), 2026-12-12. **OPEN. Dan starts in Codex on the M6, GPT-6.3 Astra High.** Round 3 edit approved. Blind cover review, setup backups and organic release placement pending.
 
-- [How To Use The Glute Bridge Machine, Round 4](handoff-20261212-ds85-glute-bridge-r4.md), 2026-12-12. **OPEN.** Dan starts in Codex after approving the proposed cuts. Target 1:06 at filmed speed and 0:59.49 after acceleration. Review only.
 
 
 
