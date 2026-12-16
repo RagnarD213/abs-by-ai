@@ -29,7 +29,7 @@ For transformation photos, use the framing, live-camera break and first-person l
 Keep the viewer’s reason for watching in focus. Handle routine study details within the edit, following the [shared rule for proof and owner questions](../_shared/VIDEO-RULES.md#direct-response-video-editing).
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
 
-Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit.
+Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
 
 
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)

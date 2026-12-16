@@ -18,7 +18,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 2](video-editing/RA-38-round-2-counter.md), 2026-12-15. **Dan starts now in Codex on M6.** GPT-6.3 Astra, Max effort. Existing work on M2. Compare twelve realistic opening snack arrangements on the filmed take. Preserve the five plates. Await Dan’s choice before proceeding.
 
 
-- [AD | All American Greens: Can This Green Powder Fight Hunger?, Round 6](handoff-20261215-RA-45-round6-aag-s03.md), 2026-12-15. Sip and smile approved at 0:23. Dan starts manually in Codex on M6 controlling M2 after deciding on the [ending](http://127.0.0.1:18973/#ending) and full render. GPT-6.3 Astra, High.
 
 
 - [All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, Round 5](video-editing/RA-43-round-5-capsules-and-pads.md), 2026-12-15. **OPEN for Dan to start now in Codex on M6.** GPT-6.3 Astra, High. Continue on M2 with counter C. Keep set 2 sand stoneware and the sprouts. Revise only the charcoal pile and pad alignment in motion. Full render held.
@@ -425,6 +424,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [AD | All American Greens: Can This Green Powder Fight Hunger?, Round 6](handoff-20261215-RA-45-round6-aag-s03.md) Dan started Round 6 on M2 on December 15, 2026 and authorized the full review cut with all recorded script content.
 
 - [Faster green-screen edits on both Macs](20261215-edit-speed/RESULTS.md), December 15, 2026. Four phases run. See measured results, installed changes and remaining verification limits.
 

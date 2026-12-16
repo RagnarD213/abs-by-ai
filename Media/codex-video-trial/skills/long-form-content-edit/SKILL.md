@@ -19,7 +19,7 @@ For transformation photos, use the framing, live-camera break and first-person l
 
 For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](../../../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
 
-Choose the next review milestone using [daytime and overnight review pacing](../../../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit.
+Choose the next review milestone using [daytime and overnight review pacing](../../../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
 
 
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)

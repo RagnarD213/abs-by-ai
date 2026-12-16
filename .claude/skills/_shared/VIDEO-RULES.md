@@ -1,3 +1,5 @@
+**Review timing for Dan’s own edits.** Apply [When to ask Dan for video review](../../../Docs/rules/video-editing.md#when-to-ask-dan-for-video-review) before older approval sequences. Bring new backgrounds, counters and critical decisions to Dan. Once settled, finish and check the full film in this round unless an explicit hold or a required permission still applies. Client approvals stay separate.
+
 **Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
 
 ## Three checks before Dan sees a draft (Dan, 2026-12-11)
@@ -1440,7 +1442,7 @@ Apply [AI-generated scene disclosures](#ai-generated-scene-disclosures) to new a
 - Show Dan the **start and end frames plus the intended action** for approval before generating motion. Budget authorization does not replace frame approval. Materially different replacement frames require approval again.
 - Current stock choice (Dan, 2026-09-15): **Pexels and existing assets with known usage rights only; no paid stock service or subscription.** Use AI where the intended scene needs it. Keep a per-video generation total, including paid unsuccessful attempts. Gemini quality-review spend remains governed by its separate standing authorization.
 
-## The round method: small approval rounds, full render last (Dan, 2026-09-28)
+## Historical round method for decisions that still need review (Dan, 2026-09-28)
 
 - *"The reason why Codex is making way better videos than you is that it's taking a way more stepwise approach. Rather than trying
   to one-shot it and edit the video all in one, there are many small rounds of approval. I want you to copy this approach going

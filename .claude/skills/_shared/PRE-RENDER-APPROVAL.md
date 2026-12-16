@@ -1,3 +1,5 @@
+**Review timing for Dan’s own edits.** Apply [When to ask Dan for video review](../../../Docs/rules/video-editing.md#when-to-ask-dan-for-video-review) before older approval sequences. Bring new backgrounds, counters and critical decisions to Dan. Once settled, finish and check the full film in this round unless an explicit hold or a required permission still applies. Client approvals stay separate.
+
 **Round 1 check.** If anything sits on a virtual counter, confirm the [counter comparison](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters) came first. Include the strongest distinct, tested arrangements together in the normal review as one decision. Preserve approved setups unless a change is requested.
 
 ## Daytime and overnight review pacing
@@ -20,7 +22,7 @@ Every inserted B-roll clip must be colour corrected and optimized before review.
 
 For linked actions and consequential creative choices, use the [complex motion review template](CRITICAL-MOTION-REVIEW.md) to track the reel, individual options, decisions and dependent shots.
 
-# The round method: approve in small steps, render the full video last
+# Historical approval sequence for decisions that still need review
 
 **Dan, 2026-09-28, the standard for EVERY video skill** (filmed ads, organic long-form, website VSLs, Shorts, AI ads, aspect-ratio
 adaptations): *"the reason why Codex is making way better videos than you is that it's taking a way more stepwise approach. Rather

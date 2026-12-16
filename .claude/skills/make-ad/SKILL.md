@@ -7,6 +7,8 @@ description: "AI-generated ad production and revisions, including MadMuscles-sty
 
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md`, `Docs/rules/copy-and-scripts.md` from the project root.
 
+Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
+
 ## When to use
 
 End-to-end production of an AI-generated video ad for Abs By AI, MadMuscles-style
