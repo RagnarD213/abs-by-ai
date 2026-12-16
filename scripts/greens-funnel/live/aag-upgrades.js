@@ -353,8 +353,8 @@
     var card = root && root.querySelector('[data-offer-card]');
     var link = document.createElement('a');
     var url = new URL(location.href);
-    if (card && param('view') === 'options') {
-      url.searchParams.delete('view');
+    if (card && param('aag_view') === 'options') {
+      url.searchParams.delete('aag_view');
       link.href = url.href;
       link.textContent = 'Back to full page';
       var column = document.createElement('div');
@@ -369,7 +369,7 @@
     }
     var paragraph = root && root.querySelector('.letter-p');
     if (paragraph && card) {
-      url.searchParams.set('view','options');
+      url.searchParams.set('aag_view','options');
       link.href = url.href;
       link.textContent = 'View order options';
       link.style.cssText = 'display:flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;font-size:16px;font-weight:600';
