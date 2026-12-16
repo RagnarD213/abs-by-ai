@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [AD | All American Greens Upsell 1: Pre-Paid Packs, website setup](handoff-20261216-wv09-aag-pre-paid-packs-website-setup.md), 2026-12-16. Round 5 approved. Dan starts Codex on the M6. Unlisted YouTube hosting, one fallback image and first upsell preview. No live change.
+
 - [All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, Round 3](video-editing/RA-43-round-3-lower-counter.md), December 13, 2026. Dan starts now in Codex with GPT-6.3 Astra, High. Existing M2 edit. Compare three lower counters in motion before the full render.
 
 
