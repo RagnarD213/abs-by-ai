@@ -7,6 +7,8 @@ Read by the morning brief (`Docs/BOARD_MORNING_MAINTENANCE.md`, decide-or-drop a
 
 ---
 
+- **All American Greens Upsell 1: Pre-Paid Packs (Decision since: 2026-12-16).** Decide whether the [approved preview at 7:25](https://youtu.be/5zL-DM-cGCg?t=445) should also play unchanged for $97 one-time buyers. Through 7:48 it describes replacing monthly shipments and a checkbox those buyers do not have. Their checkout correctly omits the subscription controls. No wording, offer or video was changed.
+
 
 
 - **Great Again T L22: The Scene, The Rewind, The Explanation (Decision since: 2026-12-13).** Confirm the acquisition campaign, group, daily budget and approved paid text, or keep the [placement draft](../scripts/ads/api/dgen-ads/ra25-gat-l22.json) on hold. [X1 installed](https://youtu.be/gOEPpw2CI5I). [Setup receipt](RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md).
