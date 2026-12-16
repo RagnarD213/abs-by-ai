@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [How To Do Chest Flies With Dumbbells, SFC Setup](handoff-20261215-ds79-chest-flies-with-dumbbells-setup.md), 2026-12-15. Dan starts Codex on M6. Round 5 approved. Begin with eight blind covers.
+
 - [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 2](video-editing/RA-38-round-2-counter.md), 2026-12-15. **Dan starts now in Codex on M6.** GPT-6.3 Astra, Max effort. Existing work on M2. Compare twelve realistic opening snack arrangements on the filmed take. Preserve the five plates. Await Dan’s choice before proceeding.
 
 

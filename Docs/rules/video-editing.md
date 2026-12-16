@@ -79,6 +79,7 @@ Before spending on cutdowns or pipeline tests read “Categorize every video bef
 - Quizzes in video edits use an iPhone frame (Dan, 2026-12-10)
 - Great Again T end screens (Dan, 2026-12-10)
 - Video setup handoffs go to Codex (Dan, 2026-12-10)
+- When the exercise library lacks the exact movement (Dan, 2026-12-15)
 - Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
 - Past-channel credibility
 - AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)
@@ -139,6 +140,15 @@ Use GAT S05 Round 10, Mirrored B, as the standard vertical end screen for Great 
 ## Video setup handoffs go to Codex (Dan, 2026-12-10)
 
 All AIs, including Claude, Codex and Gemini in Antigravity, address every new video setup handoff to Codex. This covers paid ads, organic long-form videos, Shorts/Reels, website videos, VSLs and checkout upsells. Give Dan the verified handoff path and a ready-to-paste Codex starter. Dan starts the setup chat himself. Reuse existing assets, approvals and cover picks, and follow the publishing rules for the video’s category. For setups requiring eight blind thumbnail choices, Codex makes five designs and uses Google Flow in signed-in Chrome for the three Google designs under the existing Flow rules. Codex uses approved marketing wording verbatim and flags missing wording for Dan while continuing technical setup.
+
+## When the exercise library lacks the exact movement (Dan, 2026-12-15)
+
+**Approved example, How To Do Chest Flies With Dumbbells, Round 5.** Dan liked the way the arrows showed each phase of the lift. Use this approach when a new or unfamiliar variation is hard to explain in words.
+
+1. Check Dan’s library and older channel first. If those miss, look for real footage of a fit male performing the precise variation before considering AI. Search by the movement and its phases, including alternate names. Here, “dumbbell fly press” found the right rep. A clip labeled “fly” that only shows a press fails the test.
+2. Inspect a full, controlled rep from the front or another angle that shows both weights, elbows and the path between them. Match it to the spoken coaching. Keep active movement and the whole arc in frame. Get the required source and trim approvals.
+3. Show a clean rep first so viewers can study the position. Then, when the narration breaks down the movement, show a second rep with simple arrows timed to each phase. Prefer useful arrows already in the source. Otherwise preview the overlay for approval. Keep the weights and joints visible. Use smooth slow motion if it makes the cue easier to follow. Check the transition on the actual spoken words at phone size.
+4. For this example, the clean rep at 0:25 to 0:31 shows elbow bend. During the second rep at 0:54 to 1:00, straight arrows rise on “press at the bottom” and curve inward on “fly at the top.” Both excerpts and the original arrows came from [Gaintrust Bodybuilding, Dumbbell Fly Press](https://www.youtube.com/watch?v=Xe2LudDf1sQ&t=28s). Credit the source channel throughout each borrowed shot and retain its link in the edit record and review. Stay on Dan while he names the person who taught him if the demonstrator is someone else.
 
 ## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
 

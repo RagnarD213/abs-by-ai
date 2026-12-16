@@ -25,6 +25,8 @@ After the editor's self bake-off, existing gates and asset checks, use [xreview]
 
 ## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
 
+See [the approved clean rep and timed arrows example](../../../Docs/rules/video-editing.md#when-the-exercise-library-lacks-the-exact-movement-dan-2026-12-15) when Dan’s own footage lacks the exact variation.
+
 Standing rule across Antigravity, Claude and Codex for every video edit (Shorts, long-form, ads, website videos, and VSLs). Dan, reviewing DS-82 Round 1: *"There's no reason to ever just use a clip of sitting in the machine unless I'm specifically talking about that. We basically always want to use clips of active reps unless there's a very strong reason to not do that."*
 
 - **Active reps from start to finish:** Every exercise B-roll clip (including intro split screens, demonstrations, and closing tempo shots) must show active, continuous reps throughout the chosen `[start, end]` window.
