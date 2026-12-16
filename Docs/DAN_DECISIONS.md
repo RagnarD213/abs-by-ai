@@ -7,7 +7,7 @@ Read by the morning brief (`Docs/BOARD_MORNING_MAINTENANCE.md`, decide-or-drop a
 
 ---
 
-- **AD | All American Greens: Can This Green Powder Fight Hunger? (Decision since: 2026-12-15).** [Review 0:20 to 0:26](http://127.0.0.1:18962/). Keep the sip and smile at 0:23, finish on Dan and the bowl and approve the full render, or request changes?
+- **AD | All American Greens: Can This Green Powder Fight Hunger? (Decision since: 2026-12-15).** Sip and smile approved at 0:23. [See the filmed ending](http://127.0.0.1:18973/#ending). Finish on Dan with the same bowl for the last 12 seconds and render the full ad, or change the ending?
 
 
 - **Great Again T L22: The Scene, The Rewind, The Explanation (Decision since: 2026-12-13).** Confirm the acquisition campaign, group, daily budget and approved paid text, or keep the [placement draft](../scripts/ads/api/dgen-ads/ra25-gat-l22.json) on hold. [X1 installed](https://youtu.be/gOEPpw2CI5I). [Setup receipt](RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md).
