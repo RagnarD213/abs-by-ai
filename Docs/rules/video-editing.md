@@ -6,9 +6,13 @@ Before review read “Every B-roll insert is corrected and checked in the finish
 
 Choose the shot for the reason someone would tap. Before approving a cutaway, name what the viewer hopes to learn or experience. Show why that outcome is worth the click. Keep the answer for the next video. Avoid shots that announce a sales presentation or turn the invitation into a product demonstration.
 
-For All American Greens smoothie ads, keep the canister, scoop, powder going into water and mixing process out of the recipe invitation. Show the appeal of the finished smoothie. Let the viewer see someone take a sip, lower the glass and smile with genuine enjoyment. Keep the green drink and expression clear of captions. Preserve approved ingredient shots used to introduce the problem. A shot approved for a sales video or upsell still needs a separate decision about whether it fits the ad.
+### Every green superfood smoothie mention (Dan, 2026-12-15)
 
-Editor and independent reviewers watch the invitation with the surrounding dialogue at phone size. Check that a viewer can see the promised benefit and still has a reason to click. Replace any product reveal that gives away the recipe, even when its motion and color are perfect.
+**Hard rule.** Whenever the green superfood smoothie or its recipe comes up, including repeat mentions, never show the All American Greens bottle, tub, label, scoop, powder going into water, stirring or mixing. Check the background and the shots on either side too. Reject the shot even if it was approved for a different use. Keep a separate approved ingredient shot that introduces the problem, such as the opening bowl of spirulina.
+
+Make the finished smoothie look like something viewers could blend in their own kitchen. Show a thick, freshly blended green drink in an ordinary glass. Let the viewer see the sip, the glass come down and the smile. Keep the face and drink clear of captions. The viewer should want the recipe without seeing a sales pitch, a product purchase or the preparation. A later mention can stay on the presenter. Never invent ingredients or add a promise that no purchase is required.
+
+Before review, mark each mention against the actual spoken words, including the closing lines after the first invitation. The editor and independent reviewers check each one in context at phone size. Record the times and what is visible. A product or mixing reveal fails review and must be replaced. On a partial preview, identify any remaining mentions in the full plan and check them again on the finished film.
 
 ## Physical prop motion (Dan, 2026-12-14)
 

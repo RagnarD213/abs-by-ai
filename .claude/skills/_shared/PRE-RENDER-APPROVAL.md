@@ -14,6 +14,8 @@ Keep the locked graphic family and safe geometry, later-round choices, and final
 
 ## Every B-roll insert is corrected and checked in the finished film (Dan, 2026-11-16)
 
+Apply the [green superfood smoothie rule](../../../Docs/rules/video-editing.md#every-green-superfood-smoothie-mention-dan-2026-12-15) to every occurrence before showing a preview or approving a finished cut.
+
 Every inserted B-roll clip must be colour corrected and optimized before review. Preserve its source and correction recipe, compare it with the surrounding presenter and appropriate approved references, then inspect its actual final rendered appearance. A library flag or recipe labelled "graded" is not proof. Flat, washed-out, crushed or neon footage is a defect to fix before delivery. This reinforces the existing rule without changing gates or thresholds. DS-51 R1's curls near 0:30 and seated press near 0:37 were rejected on appearance and must be visibly corrected.
 
 For linked actions and consequential creative choices, use the [complex motion review template](CRITICAL-MOTION-REVIEW.md) to track the reel, individual options, decisions and dependent shots.

@@ -49,7 +49,7 @@ Dan, December 4, 2026. Conversion is the first creative review criterion for ads
 
 **Review the actual cut as a direct-response marketer.** Does the first beat earn attention from the right person? Is the benefit concrete, and do we show it quickly? Do the pacing, demonstration and customer proof make the offer believable? Is the reason to act compelling, and does the CTA make the next step obvious? Watch the key sequence in motion at phone size. Lead the review with the one highest-impact conversion change, its timestamp and recommended fix; if nothing material remains, say it is ready. Prefer an existing take, trim or visual change over a new pickup. Where campaign data is available, use retention, click-through and conversion to guide the next test; don't present a creative judgment as measured lift.
 
-For ads leading to a sales video, apply [Sell the click in ads leading to a VSL](../../../Docs/rules/video-editing.md#sell-the-click-in-ads-leading-to-a-vsl-dan-2026-12-14) when selecting and reviewing each invitation shot.
+For ads leading to a sales video, apply [Sell the click in ads leading to a VSL](../../../Docs/rules/video-editing.md#sell-the-click-in-ads-leading-to-a-vsl-dan-2026-12-14) when selecting and reviewing each invitation shot. Check every mention against the [green superfood smoothie rule](../../../Docs/rules/video-editing.md#every-green-superfood-smoothie-mention-dan-2026-12-15), including the closing lines.
 
 ### Study details do not hold up approved edits
 
