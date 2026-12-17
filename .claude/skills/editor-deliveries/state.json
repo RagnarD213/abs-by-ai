@@ -517,7 +517,18 @@
  "size": 224438823,
  "filed_on": "2026-12-13",
  "sha256": "3803f9226c6aaf31ff1a5b348f80a722b8caecd74f50374e93c40e897f14a6cc"
-}
+},
+  {
+   "drive_id": null,
+   "editor": "Codex",
+   "title": "All American Greens L04: Gummy Bears vs. Greens Powder",
+   "kind": "ad",
+   "number": "RA-39",
+   "path": "Codex Ad Videos/All American Greens L04 - Gummy Bears vs Greens Powder - RA-39/R4 Full Cut/All American Greens L04 - Gummy Bears vs Greens Powder | codex | 16x9 | RA-39.mp4",
+   "size": 104096933,
+   "filed_on": "2026-12-17",
+   "sha256": "f26444552e7c5dec799e5b9f6355285dc1714bc9eb972fa8bc4ee07ccf229195"
+  }
 ],
  "not_final_seen": [
   {
