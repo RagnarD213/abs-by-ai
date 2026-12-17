@@ -5118,13 +5118,13 @@
    "claude": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-95.json, then execute Handoffs/video-editing/DS-95-what-to-do-your-first-day-at-the-gym.md for \"What To Do Your First Day At The Gym\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-95.json, then execute Handoffs/video-editing/DS-95-what-to-do-your-first-day-at-the-gym.md for \"What To Do Your First Day At The Gym\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
-   "state": "finalized",
-   "note": "Dan approved the visuals and stairs audio. Round 2 finalized on M2 at 59.960 seconds with 1.11× pitch-preserving speed. Exact master passed independent watch and listen. Release clearance remains open on the approved visual checks. Setup pending. Private final: http://127.0.0.1:10099/",
+   "state": "uploaded",
+   "note": "Dan cleared unchanged Round 2 and cover C. Scheduled February 18, 2027 at 9 AM Central. YouTube 8707039, Facebook 8707041, Instagram 8707042. Public release pending.",
    "unattended": false,
    "intakeKey": "SHOOT-20261023-20",
    "order": 197,
-   "updated": "2026-12-13",
-   "rev": 10,
+   "updated": "2026-12-16",
+   "rev": 11,
    "syncedRev": 2,
    "by": "Codex",
    "hold": "",
@@ -5132,7 +5132,7 @@
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/DS-95-what-to-do-your-first-day-at-the-gym.md` for DS-95 \"What To Do Your First Day At The Gym\". Use `.claude/skills/longform-edit/SKILL.md` for take selection, audio and colour, and `.claude/skills/shorts/SKILL.md` for vertical finishing as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire DS-95`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set DS-95 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
    "editor": "Codex",
    "needs": "",
-   "completed_at": 1797148838.657055
+   "completed_at": 1797468739.344429
   },
   {
    "id": "DS-96",

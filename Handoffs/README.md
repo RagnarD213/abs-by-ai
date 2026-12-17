@@ -38,7 +38,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [All American Greens VSL round 6](handoff-20261213-wv08-aag-vsl-round6-codex.md), December 13, 2026. **OPEN. Dan starts in Codex with GPT-6.3 Astra Max. Priority edit on M2.** Round 5 reviewed. Carry the recorded picks into the five cloth lifts, matching counter returns and remaining revisions. Verify the M6 checkpoint transfer before editing.
 
 
-- [What To Do Your First Day At The Gym Setup](handoff-20261213-ds95-first-day-at-the-gym-setup.md), December 13, 2026. Open for Dan to start in Codex on the M6 with GPT-6.3 Astra, High. Begin with the cover review. Release clearance stays open.
 
 
 
@@ -431,6 +430,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [What To Do Your First Day At The Gym Setup](handoff-20261213-ds95-first-day-at-the-gym-setup.md), 2026-12-16. Completed on M6. [Scheduled for February 18](../Docs/DS95_SETUP_RECEIPT_20261216.md).
 
 - [How To Do Chest Flies With Dumbbells, SFC Setup](handoff-20261215-ds79-chest-flies-with-dumbbells-setup.md), 2026-12-16. X3-C installed. [Three schedules verified for February 16, 2027](../Docs/DS79_SETUP_RECEIPT_20261216.md).
 

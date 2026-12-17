@@ -1984,5 +1984,15 @@
     "approval": "Dan approved X3-C on 2026-12-16",
     "schedule": "8706726",
     "when": "2027-02-16T15:00:00.000Z"
+  },
+  {
+    "job": "DS-95",
+    "match": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the leg press, the chest press machine, and the seated cable rows. On each exercise, do one easy warm-up set of 10-15 reps, then 2 working sets of 8-12 reps.",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved C on 2026-12-16",
+    "when": "2027-02-18T15:00:00.000Z",
+    "schedule": "8707041",
+    "cover": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ds95-R2-C-approved.png"
   }
 ]

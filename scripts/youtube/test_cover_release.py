@@ -32,6 +32,19 @@ class CoverReleaseTests(unittest.TestCase):
             v = self.video();v['snippet'][key] = value
             self.assertFalse(m.matches(c, v))
 
+    def test_verified_short_without_tracking_link(self):
+        c = dict(title='Approved title', slug='example', content_type='organic',
+                 approved_by='Dan', verified_short_schedules={'youtube': '123'},
+                 main='2027-02-18T15:00:00.000Z', youtube_description='Exact text')
+        v = self.video()
+        v['snippet'].update(description='Exact text', publishedAt='2027-02-18T15:01:00Z')
+        self.assertTrue(m.matches(c, v))
+        self.assertFalse(m.matches(dict(c, verified_short_schedules={}), v))
+        for k, value in [('description', 'Changed'), ('title', 'Changed'),
+                         ('channelId', 'other'), ('publishedAt', '2027-02-19T15:00:00Z'),
+                         ('publishedAt', 'invalid')]:
+            self.assertFalse(m.matches(c, self.video(snippet=dict(v['snippet'], **{k: value}))))
+
     def test_never_write_before_processing_or_to_unlisted_ads(self):
         self.assertTrue(m.eligible(self.video()))
         self.assertFalse(m.eligible(self.video(processingDetails={'processingStatus': 'processing'})))

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Repair published Shorts covers after processing; never uploads or republishes video.
 
-Run --apply under the M6 installer every 120 seconds. Only exact title + utm_content
-matches in this project's approved publishing configs are eligible. A successful
+Run --apply under the M6 installer every 120 seconds. Require the owner channel, title and
+tracking slug or an exact scheduled Short description and release window. A successful
 thumbnail write is not success until shortsAspectRatio serves the approved pixels.
 State, source images and readbacks stay outside git under ~/.absbyai/youtube-covers.
 """
@@ -58,11 +58,27 @@ def pixel_error(expected, actual):
     return sum(ImageStat.Stat(ImageChops.difference(source, served)).mean) / 3
 
 
+def scheduled_short(config, snippet):
+    """Match an approved link-free Short only around its verified release."""
+    if not (config.get('verified_short_schedules', {}).get('youtube')
+            and config.get('approved_by') == 'Dan'
+            and config.get('content_type') == 'organic'
+            and config.get('youtube_description')
+            and snippet.get('description') == config['youtube_description']):
+        return False
+    try:
+        planned = datetime.fromisoformat(config['main'].replace('Z', '+00:00'))
+        actual = datetime.fromisoformat(snippet['publishedAt'].replace('Z', '+00:00'))
+        return abs(actual - planned) <= timedelta(minutes=30)
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return False
+
+
 def matches(config, video):
     snippet = video.get('snippet', {})
     slugs = re.findall(r'[?&]utm_content=([^&\s]+)', snippet.get('description', ''))
     return (snippet.get('channelId') == CHANNEL and snippet.get('title') == config.get('title')
-            and config.get('slug') in slugs)
+            and (config.get('slug') in slugs or scheduled_short(config, snippet)))
 
 
 def eligible(video):
@@ -145,7 +161,8 @@ def run(root, directory, apply=False):
                 raise ValueError('Ambiguous publishing config; no cover changed')
             file, config = hits[0]
             # Long-form covers use a different aspect ratio and are left to their workflow.
-            if 'utm_medium=short' not in video['snippet'].get('description', ''):
+            if ('utm_medium=short' not in video['snippet'].get('description', '')
+                    and not scheduled_short(config, video['snippet'])):
                 row['status'] = 'not_a_short'
                 continue
             if not eligible(video):

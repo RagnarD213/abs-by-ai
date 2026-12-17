@@ -4,6 +4,8 @@ Set-up videos waiting only for scheduled release or automatic top-up. Read the [
 
 ## Setup records
 
+**DS-95:QUEUED:2026-12-16:M6.** What To Do Your First Day At The Gym. Unchanged Round 2 and cover C. February 18, 2027, 9 AM Central. YouTube 8707039, Facebook 8707041, Instagram @danrosefit 8707042. Check public covers and pins after release. [Receipt](DS95_SETUP_RECEIPT_20261216.md).
+
 **DS-79:QUEUED:2026-12-16:M6.** How To Do Chest Flies With Dumbbells. Round 5 unchanged and X3-C. February 16, 2027, 9 AM Central. YouTube 8706729, Facebook 8706726, Instagram @danrosefit 8706728. Check public tiles, captions and comments after release. [Receipt](DS79_SETUP_RECEIPT_20261216.md).
 
 **DS-34 HOLD 2026-11-14, Codex.** Setup complete; A installed; Jan11-9AM shared waitlist. Next: automatic top-up. `Docs/DS34_SETUP_COMPLETION_20261114.md`.
@@ -110,3 +112,4 @@ Set-up videos waiting only for scheduled release or automatic top-up. Read the [
 
 ## Verified queue updates
 - 2026-12-17 `ds79-chest-flies-with-dumbbells` queued for 2027-02-16T15:00:00+00:00
+- 2026-12-17 `ds95-first-day-at-the-gym` queued for 2027-02-18T15:00:00+00:00

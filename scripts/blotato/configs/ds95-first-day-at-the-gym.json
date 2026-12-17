@@ -1,0 +1,43 @@
+{
+  "content_type": "organic",
+  "source": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Short-form video content/First Day At The Gym - DS-95/Final/What To Do Your First Day At The Gym - FINAL.mp4",
+  "slug": "ds95-first-day-at-the-gym",
+  "campaign": "first-day-at-the-gym",
+  "title": "What To Do Your First Day At The Gym",
+  "gym": true,
+  "kitchen": false,
+  "parent": null,
+  "ai_generated": true,
+  "cover_pick": "C",
+  "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/3c7b605e-6784-4920-a059-1365ab67d5d8.jpg",
+  "instagram_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/ffdd6313-172e-43f0-81dd-978cd400eb60.png",
+  "facebook_match": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the leg press, the chest press machine, and the seated cable rows. On each exercise, do one easy warm-up set of 10-15 reps, then 2 working sets of 8-12 reps.",
+  "facebook_cover": "scripts/blotato/fb_covers/ds95-R2-C-approved.png",
+  "captions": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Short-form video content/First Day At The Gym - DS-95/Setup/What To Do Your First Day At The Gym - FINAL.srt",
+  "video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/a944f752-e13a-4b80-a32f-7e3c8637a01b.mp4",
+  "main": "2027-02-18T15:00:00.000Z",
+  "hook": "What To Do Your First Day At The Gym",
+  "body": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the leg press, the chest press machine, and the seated cable rows. On each exercise, do one easy warm-up set of 10-15 reps, then 2 working sets of 8-12 reps.",
+  "tags": "",
+  "engagement_prompt": "Subscribe to my channel, and go to sixpackabs.com for all my newest videos.",
+  "engagement_spoken": true,
+  "engagement_topic": "What To Do Your First Day At The Gym",
+  "pinned_comment": "Subscribe to my channel, and go to sixpackabs.com for all my newest videos.",
+  "instagram_first_comment": "Subscribe to my channel, and go to sixpackabs.com for all my newest videos.",
+  "facebook_first_comment": "Subscribe to my channel, and go to sixpackabs.com for all my newest videos.",
+  "youtube_description": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the leg press, the chest press machine, and the seated cable rows. On each exercise, do one easy warm-up set of 10-15 reps, then 2 working sets of 8-12 reps.",
+  "caption_overrides": {
+    "instagram": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the leg press, the chest press machine, and the seated cable rows. On each exercise, do one easy warm-up set of 10-15 reps, then 2 working sets of 8-12 reps.",
+    "facebook": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the leg press, the chest press machine, and the seated cable rows. On each exercise, do one easy warm-up set of 10-15 reps, then 2 working sets of 8-12 reps."
+  },
+  "master_sha256": "f2c182f28aa61ca03cf83ea36a7cecb3006befd582df8065de6a73069baae975",
+  "approved_by": "Dan",
+  "approval_date": "2026-12-16",
+  "approval": "Yes to both. Release Round 2 as is and use the wording you suggested. Go ahead and finish the setup and schedule it.",
+  "approved_verbatim_comment": true,
+  "verified_short_schedules": {
+    "youtube": "8707039",
+    "facebook": "8707041",
+    "instagram": "8707042"
+  }
+}
