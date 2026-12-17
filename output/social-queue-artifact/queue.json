@@ -1,61 +1,7 @@
 {
-"generated": "2026-12-15T12:21:41+00:00",
+"generated": "2026-12-17T12:21:49+00:00",
 "cap": 200,
 "scheduled": [
-{
-"id": "7723682",
-"platform": "facebook",
-"when": "2026-12-15T15:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Trail mix has a great reputation because it's nuts and fruit. But one cup of trail mix has more calories than ",
-"batch": ""
-},
-{
-"id": "7723684",
-"platform": "instagram",
-"when": "2026-12-15T15:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Trail mix has a great reputation because it's nuts and fruit. But one cup of trail mix has more calories than ",
-"batch": ""
-},
-{
-"id": "7723687",
-"platform": "youtube",
-"when": "2026-12-15T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Trail mix has a great reputation because it's nuts and fruit. But one cup of trail mix has more calories than ",
-"batch": ""
-},
-{
-"id": "7723691",
-"platform": "facebook",
-"when": "2026-12-16T00:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Getting abs makes your face look way better, and I'll prove it to you.",
-"batch": ""
-},
-{
-"id": "7723693",
-"platform": "instagram",
-"when": "2026-12-16T00:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Getting abs makes your face look way better, and I'll prove it to you.",
-"batch": ""
-},
-{
-"id": "7723695",
-"platform": "youtube",
-"when": "2026-12-16T00:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Getting abs makes your face look way better, and I'll prove it to you.",
-"batch": ""
-},
 {
 "id": "7919637",
 "platform": "youtube",
@@ -793,6 +739,60 @@
 "slides": 1,
 "text": "Crank your AC down to 63 degrees every night. Don't care about what the AC haters say. Making your bedroom sup",
 "batch": ""
+},
+{
+"id": "8706726",
+"platform": "facebook",
+"when": "2027-02-16T15:00:00.000Z",
+"kind": "Reel",
+"slides": 1,
+"text": "How To Do Chest Flies With Dumbbells",
+"batch": ""
+},
+{
+"id": "8706728",
+"platform": "instagram",
+"when": "2027-02-16T15:00:00.000Z",
+"kind": "Reel",
+"slides": 1,
+"text": "How To Do Chest Flies With Dumbbells",
+"batch": ""
+},
+{
+"id": "8706729",
+"platform": "youtube",
+"when": "2027-02-16T15:00:00.000Z",
+"kind": "Video",
+"slides": 1,
+"text": "How To Do Chest Flies With Dumbbells",
+"batch": ""
+},
+{
+"id": "8707041",
+"platform": "facebook",
+"when": "2027-02-18T15:00:00.000Z",
+"kind": "Reel",
+"slides": 1,
+"text": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the le",
+"batch": ""
+},
+{
+"id": "8707042",
+"platform": "instagram",
+"when": "2027-02-18T15:00:00.000Z",
+"kind": "Reel",
+"slides": 1,
+"text": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the le",
+"batch": ""
+},
+{
+"id": "8707039",
+"platform": "youtube",
+"when": "2027-02-18T15:00:00.000Z",
+"kind": "Video",
+"slides": 1,
+"text": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the le",
+"batch": ""
 }
 ],
 "waiting": [],
@@ -800,7 +800,7 @@
 {
 "name": "Release-only setups",
 "state": "See release ledger",
-"note": "51 setup records. Verify against live schedules."
+"note": "53 setup records. Verify against live schedules."
 },
 {
 "name": "RO-13 long-form",
