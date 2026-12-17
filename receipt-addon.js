@@ -40,10 +40,18 @@ function createReceiptUnit({f, db, mode, env, stripe, shopify, makeOrder, onPaid
   async function available() {
     const flag = env[f.toUpperCase()+'_RECEIPT_ADDON'];
     if (mode === 'test') return flag === 'test:'+target+':4700';
-    if (mode !== 'live' || flag !== 'live:'+target+':4700:'+product.sku ||
-        env[target.toUpperCase()+'_SHOPIFY_VARIANT_ID'] !== product.variant ||
-        !env[target.toUpperCase()+'_STRIPE_SECRET_KEY']?.startsWith('sk_live_') ||
-        (env[f.toUpperCase()+'_SHOPIFY_SHOP'] || env.GAT_SHOPIFY_SHOP) !== '1yar3v-ie.myshopify.com') return false;
+    // Both checkouts must have finished launch. A test key or a paused
+    // checkout always wins, including while the launch settings are changing.
+    if (mode !== 'live' || flag !== 'live:'+target+':4700:'+product.sku) return false;
+    for (const key of ['GAT','AAG']) {
+      if (!env[key+'_STRIPE_SECRET_KEY']?.startsWith('sk_live_') ||
+          !env[key+'_STRIPE_PUBLISHABLE_KEY']?.startsWith('pk_live_') ||
+          !env[key+'_STRIPE_WEBHOOK_SECRET'] || env[key+'_UPSELLS_OPEN'] !== '1' ||
+          (env[key+'_SHOPIFY_SHOP'] || env.GAT_SHOPIFY_SHOP) !== '1yar3v-ie.myshopify.com') return false;
+    }
+    // Match the checkout's default bottle. Never assume a Greens mapping.
+    if ((env.GAT_SHOPIFY_VARIANT_ID || products.gat.variant) !== products.gat.variant ||
+        env.AAG_SHOPIFY_VARIANT_ID !== products.aag.variant) return false;
     try {
       const {productVariant:v} = await shopify(inventory,{id:'gid://shopify/ProductVariant/'+product.variant});
       return v?.sku === product.sku && v.product.status === 'ACTIVE' && v.availableForSale &&
