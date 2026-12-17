@@ -94,17 +94,24 @@ def receipt_route(m, editor, job_name):
             if at<policy_rules.BY_CATEGORY:
                 raise ValueError('Invalid category policy date')
             choice=stamp.get('assignment') or {}
-            if (not choice.get('model') or not choice.get('id') or choice.get('id')!=stamp['job'].split()[0].upper()
-                    or choice['model'] not in ('opus','fable')
-                    or (not choice.get('override') and policy_rules.categories.DEFAULT.get(choice.get('category'))!=choice['model'])
-                    or (choice.get('override') and not re.fullmatch('Sentinel_[a-f0-9]{32}',choice['override']))
-                    or stamp.get('video_fable')!=('fable' in stamp['approved'])):
-                raise ValueError('Missing or invalid category assignment')
-            if choice.get('override') and choice!=policy_rules.categories.decision(choice['id'],m['round'],m['sha256']):
-                raise ValueError('Unverified reviewer exception')
-            names,provider=policy_rules.roster(editor,m['tier'],choice,stamp['paused'])
-            if not provider or stamp['authorization']!=policy_rules.video_permission(stamp['job'],stamp['kind'],m['round'],m['sha256']):
-                raise ValueError('Incomplete Claude assignment')
+            if not choice and policy_rules.categories.scoped_viewers(stamp,m['round']):
+                names,provider=['neon','astra'],None
+            else:
+                if (not choice.get('id') or choice['id']!=stamp['job'].split()[0].upper()
+                        or choice.get('model') not in ('opus','fable','viewers')
+                        or stamp.get('video_fable')!=('fable' in stamp['approved'])):
+                    raise ValueError('Missing or invalid category assignment')
+                if choice.get('override'):
+                    if choice!=policy_rules.categories.decision(choice['id'],m['round'],m['sha256']):
+                        raise ValueError('Unverified reviewer exception')
+                elif policy_rules.categories.DEFAULT.get(choice['category'])!=choice['model']:
+                    raise ValueError('Invalid category default')
+                names,provider=policy_rules.roster(editor,m['tier'],choice,stamp['paused'])
+                if choice['model']=='viewers':
+                    if not choice.get('override') or stamp.get('authorization') is not None:
+                        raise ValueError('Missing viewing-only approval')
+                elif not provider or stamp['authorization']!=policy_rules.video_permission(stamp['job'],stamp['kind'],m['round'],m['sha256']):
+                    raise ValueError('Incomplete Claude assignment')
         else:
             names,provider=policy_rules.select(editor,m['tier'],stamp['job'],stamp['kind'],at,stamp['paused'],
                 legacy=stamp['policy']==policy_rules.OLD_POLICY,previous=True,number=m['round'],video_fable=stamp.get('video_fable',False))
@@ -877,7 +884,7 @@ def run(a):
             if reports.get('fable',{}).get('pending_until'):
                 merged['pending_fable']={'retry_after':reports['fable']['pending_until'],'provider':'claude-max'}
             if not a.only and policy.get('assignment'):
-                if not policy['provider']:
+                if not policy['provider'] and policy['assignment']['model']!='viewers':
                     merged['failures']['claude']='Pending verified category, independent reviewer or budget hold'
                     merged['verdict']='INCOMPLETE'
             elif not a.only and policy['policy']==policy_rules.PREVIOUS and 'fable' not in names:

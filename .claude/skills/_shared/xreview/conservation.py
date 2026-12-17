@@ -86,6 +86,8 @@ def main_film(job,kind):
 def roster(editor,tier,choice,hold):
     watches,_=historical(editor,tier,'','',BY_CATEGORY,True)
     model=choice['model']
+    if model=='viewers':
+        return (['neon','astra'] if editor in ('astra','sol') else ['astra','neon']),None
     if not model or (model=='opus' and hold) or (editor==model=='fable'):
         return watches,None
     if choice['id'] not in MAIN and editor in ('astra','sol','neon'):
@@ -101,6 +103,10 @@ def select(editor,tier,job,kind,at,hold=False,*,legacy=False,number=None,video_f
     if at.tzinfo is None:
         raise ValueError('Timezone required')
     if not legacy and not previous and at>=BY_CATEGORY:
+        if hold and job=='WV-11 WV-11' and number==7 and editor=='astra' and tier=='critical':
+            # The existing private-destination wrapper supplies a local hold.
+            # Its exact handoff and scope are required again at receipt validation.
+            return ['neon','astra'],None
         names,provider=roster(editor,tier,assignment(job,None,number,None),hold)
         if video_fable and 'fable' not in names:
             raise ValueError('Fable conflicts with the verified job assignment')

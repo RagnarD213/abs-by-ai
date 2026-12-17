@@ -132,3 +132,33 @@ class CategoryTest(unittest.TestCase):
         self.assertCountEqual(self.calls,['neon','opus','neon'])
         self.assertEqual(x.run(a),0)
         self.assertEqual(len(self.calls),3)
+
+    def test_verified_owner_exceptions(self):
+        for job,n,model in [('WV-08',12,'opus'),('SRM-JV-OTO1-R2',6,'opus'),('RA-37',6,'opus'),
+                            ('WV-12',4,'viewers'),('WV-12',5,'viewers')]:
+            a=self.args(job)
+            a.round=n
+            a.brief=a.brief.rename(a.job/f"R{n}-BRIEF.md")
+            self.assertEqual(x.run(a),0)
+            path=a.job/f'round{n}/xreview/merged.json'
+            self.assertEqual(x.read(path)['review_route']['assignment']['model'],model)
+            x.clearance(path,x.sha(a.video),'astra',True)
+            if n!=4:
+                self.assertIn('fable',c.select('astra','critical',job,'',self.at,number=n+1)[0])
+            a.only='fable'
+            with self.assertRaises(ValueError):x.run(a)
+
+    def test_existing_viewer_wrappers(self):
+        for job,n,scope in [('WV-11',7,dict(job_privacy_hold=True,handoff_sha256=c.categories.PRIVATE_HANDOFF,
+                                      restriction='No setup, other upload, publication or scheduling.')),
+            ('WV-12',5,dict(owner_restriction=dict(job='WV-12',round=5,thread='01a28596-aef1-71e0-8952-d39897073747',
+                                    instruction='Use Astra and Neon reviews only.',claude_hold=True)))]:
+            label=job+' '+job
+            names,p=c.select('astra','critical',label,'AD',self.at,True,number=n)
+            self.assertEqual((names,p),(['neon','astra'],None))
+            stamp=dict(policy=c.POLICY,job=label,kind='AD',paused=True,provider=None,editor='astra',tier='critical',
+                       approved=names,authorization=None,number=n,at=self.at.isoformat(),digest='a'*64,**scope)
+            m=dict(review_route=stamp,round=n,tier='critical',sha256=stamp['digest'],reviewed_at=stamp['at'])
+            self.assertEqual(x.receipt_route(m,'astra',job),names)
+            stamp.pop(next(iter(scope)))
+            with self.assertRaises(ValueError):x.receipt_route(m,'astra',job)

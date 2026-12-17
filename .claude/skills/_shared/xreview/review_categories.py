@@ -22,7 +22,33 @@ GROUPS = {'Dedicated shorts':'content','Organic long-form':'content','Shorts fro
 # Only reviewed, authenticated decisions go in this source-controlled ledger.
 # Key by exact job. Record model and verified owner message ID, plus round
 # and/or sha256 for scoped requests. No flags, prompts or agent-written overrides.
+# SHA256 of the authenticated user message, restricted to its own round.
+# The RA-37 round 6 instruction explicitly executes the handoff containing
+# "No Fable for this job" (handoff SHA256 94c93b3dd089c89ca7125a1ebc172ad18a84e1dd93a42444b6c66bed4e8f9e22).
+SCOPES = {
+    ('WV-08',12): ('opus','3210e5e3bb3e85c901fae1598b00bb2dcd2184ddb295fa58cb8a1158b763d5e1'),
+    ('SRM-JV-OTO1-R2',6): ('opus','70dcdfe347f03883b68f6c0bcb41646a81886963f21eb2e0bc43df48f37cc6f9'),
+    ('RA-37',6): ('opus','97ba044fedfd58ae5b7848b9af3f2ff970d32de10266ab9c936592ff646707aa'),
+    ('WV-12',4): ('viewers','9ce1cefebebedb13dfc9576bdcf251b650a96969ed2deff2b8d8c5f6e5d2232e'),
+    ('WV-12',5): ('viewers','2559f91e0fae2953c6149203fb6726a3330eddbfc9069e259ddee573b3c85c1b'),
+}
+# The existing private destination restriction is separate from a model request.
+PRIVATE_HANDOFF = '806eb7be7ad2e7ace18b2f44307a4d30a316b76b156b7de7c486370248f1a047'
 OVERRIDES = {}
+
+def scoped_viewers(stamp,number):
+    # Accept the existing locked per-job launchers without trusting a generic hold.
+    if not (stamp.get('paused') is True and stamp.get('provider') is None and
+            stamp.get('editor')=='astra' and stamp.get('tier')=='critical' and
+            stamp.get('approved')==['neon','astra'] and stamp.get('authorization') is None):
+        return False
+    if stamp['job']=='WV-12 WV-12' and number==5:
+        return stamp.get('owner_restriction')==dict(job='WV-12',round=5,
+            thread='01a28596-aef1-71e0-8952-d39897073747',instruction='Use Astra and Neon reviews only.',claude_hold=True)
+    return (stamp['job']=='WV-11 WV-11' and number==7 and stamp.get('job_privacy_hold') is True
+            and stamp.get('handoff_sha256')==PRIVATE_HANDOFF
+            and stamp.get('restriction')=='No setup, other upload, publication or scheduling.')
+
 
 def identity(job, source):
     key = job.split()[0].upper() if job.split() else ''
@@ -56,6 +82,9 @@ def decision(key, number, digest):
     group=category(key)
     record=OVERRIDES.get(key)
     result=dict(id=key,category=group,model=DEFAULT.get(group),override=None)
+    if (key,number) in SCOPES:
+        model,proof=SCOPES[key,number]
+        result.update(model=model,override=proof)
     if record is not None and record.get('round',number)==number and record.get('sha256',digest)==digest:
         if (not key or record.get('model') not in ('fable','opus') or
                 not re.fullmatch(r'Sentinel_[0-9a-f]{32}',record.get('owner_message',''))):

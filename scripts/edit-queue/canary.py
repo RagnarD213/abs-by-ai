@@ -151,6 +151,10 @@ def offline(root,cfg,row):
             if (not set(names)&c.AV or set(names)-c.AV!=({expected} if expected else set())
                     or provider!=('claude-max' if expected else None)):
                 raise ValueError('Incorrect Claude category route for '+job)
+        for job,n,expected in [('WV-08',12,'opus'),('WV-12',5,None),('WV-12',6,'fable')]:
+            names,provider=c.select(editor,'critical',job,'',c.BY_CATEGORY,number=n)
+            if set(names)-c.AV!=({expected} if expected else set()) or (not expected and set(names)!=c.AV):
+                raise ValueError('Wrong scoped review selection')
         for name in ('queue_review.py','xreview.py','conservation.py','review_categories.py'):
             compile((xr/name).read_text(),name,'exec')
         row['model']='xreview'
