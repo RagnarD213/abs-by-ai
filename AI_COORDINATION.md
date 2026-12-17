@@ -28,6 +28,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**RA-40:R1:M2:Codex01a2848e:2026-12-17.** [Dan’s counter pick](http://127.0.0.1:18440/) pending.
+
 **RA-45:R5-M2:Codex:2026-12-14.**
 
 **[DS-80 — COVER R2 2026-12-11, Codex M6.](http://127.0.0.1:23981/)** Five real-footage revisions ready. Awaiting the cover pick and delivery clearance.
