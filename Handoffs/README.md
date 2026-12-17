@@ -11,7 +11,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 3](video-editing/RA-38-round-3-pile.md) · 2026-12-16. Dan starts Codex on M6, continuing on M2. Ten new options, each a single huge pile of realistic vegan junk food above belly-button height. Preserve the five plates.
 
 - [AD | All American Greens Upsell 1: Pre-Paid Packs, website setup](handoff-20261216-wv09-aag-pre-paid-packs-website-setup.md), 2026-12-16. Round 5 approved. Dan starts Codex on the M6. Unlisted YouTube hosting, one fallback image and first upsell preview. No live change.
 
@@ -404,6 +403,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 3](video-editing/RA-38-round-3-pile.md), 2026-12-16. Started by Dan in Codex on M6, continuing on M2.
 
 - [Startup instructions slimdown](handoff-20261211-startup-instructions-slimdown.md), 2026-12-11. All three stages executed. Dan handles the Claude connector settings. See [one-week watch](../Docs/rules/MISSES.md) before planning any video rulebook split.
 
