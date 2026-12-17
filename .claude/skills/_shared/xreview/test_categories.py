@@ -1,0 +1,134 @@
+"""Real run/clearance with offline packets, fake providers and no network."""
+import contextlib
+import datetime as dt
+import os
+from pathlib import Path
+import shutil
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import budget
+import conservation as c
+import xreview as x
+from test_xreview import report
+
+class CategoryTest(unittest.TestCase):
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root=Path(tmp.name)
+        self.calls=[]
+        self.failed=False
+        self.at=c.BY_CATEGORY+dt.timedelta(hours=1)
+        reset=(self.at+dt.timedelta(days=1)).isoformat()
+        self.usage=dict(seven_day=dict(utilization=10,resets_at=reset),
+                        limits=[dict(group='weekly',scope_key='fable',percent=7,resets_at=reset)],
+                        extra_usage=dict(is_enabled=False))
+        self.offline=patch.object(budget,'usage_reading',return_value=(self.at,self.usage))
+        self.read=self.offline.start()
+        self.addCleanup(self.offline.stop)
+        for p in (patch.object(c,'now',return_value=self.at),patch.object(c,'paused',return_value=False),
+                  patch.object(x,'prepare',self.packet),patch.object(x,'review',self.fake),
+                  patch.object(x,'loan',return_value=contextlib.nullcontext()),
+                  patch.dict(os.environ,{'EDIT_REVIEW_JOB':'','EDIT_BATCH_JOB':'','GATE_GROUP':''})):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def packet(self,video,packet,brief,checks,*args):
+        for f,name in [(brief,'plan.md'),(checks,'checks.md'),(x.SKILLS/'_shared/VIDEO-RULES.md','VIDEO-RULES.md'),
+                       (x.HERE/'schema.json','schema.json')]:
+            shutil.copyfile(f,packet/name)
+        return 'clip.mp4',10
+
+    def fake(self,n,packet,clip,duration,digest,*args):
+        self.calls.append(n)
+        r=dict(report(name=n),model=x.MODELS[n],seconds=3,usage={},sha256=digest)
+        if n in ('fable','opus'):
+            c.guard(n)
+            provider=c.guard(n,consume=True)
+            ctx=c.CONTEXT.get()
+            r.update(provider=provider,returned_model=x.MODELS[n],started_at=self.at.isoformat(),
+                     subscription=dict(authMethod='claude.ai',apiProvider='firstParty',subscriptionType='max'),
+                     allowance=ctx.get('allowance'))
+        if n=='neon' and self.failed:
+            r.update(error='fixture failed',verdict='INCOMPLETE')
+        return r
+
+    def args(self,job):
+        root=self.root/'_edit_work'/job/'nested'
+        root.mkdir(parents=True,exist_ok=True)
+        clip=root/'short.mp4'
+        clip.write_bytes(b'short fixture')
+        brief=root/'R1-BRIEF.md'
+        brief.write_text('plan')
+        checks=root/'checks'
+        checks.write_text('check')
+        return SimpleNamespace(job=root,round=1,video=clip,editor='astra',tier='critical',kind='ad',brief=brief,
+            checks=checks,title='Misleading title VSL Opus short ad content',only=None,sha256=None,timeout=5,frozen=None)
+
+    def run_case(self,key,expected):
+        a=self.args(key)
+        out=a.job/'round1/xreview/merged.json'
+        self.assertEqual(x.run(a),0 if expected else 2)
+        m=x.read(out)
+        self.assertTrue(c.AV.intersection(m['reviewers']))
+        self.assertEqual(set(m['reviewers'])-c.AV,{expected} if expected else set())
+        if expected:
+            x.clearance(out,x.sha(a.video),'astra',True)
+            before=len(self.calls)
+            self.assertEqual(x.run(a),0)
+            self.assertEqual(len(self.calls),before)
+        else:
+            self.assertIn('claude',m['failures'])
+            with self.assertRaises(ValueError):
+                x.clearance(out,x.sha(a.video),'astra',True)
+        return a
+
+    def test_launch_matrix(self):
+        for key in ('WV-08','SRM-JV-R5','WV-03','WV-01B','WV-09','SRM-JV-OTO1-R2','RA-17','RA-38','RA-55'):
+            self.run_case(key,'fable')
+        for key in ('RA-43','RA-35','RO-40','DS-95','SL-29'):
+            self.run_case(key,'opus')
+        for key in ('UNKNOWN','RA-900','VSL','RA-40 misleading title'):
+            self.run_case(key,None)
+        self.assertEqual(self.read.call_count,14)
+
+    def test_override_scope(self):
+        with patch.dict(c.categories.OVERRIDES,{'RA-38':dict(model='opus',round=1,owner_message='Sentinel_'+'0'*32)}):
+            a=self.run_case('RA-38','opus')
+            self.assertEqual(c.assignment('RA-38',a.video,2,None)['model'],'fable')
+            a.only='fable'
+            with self.assertRaises(ValueError):x.run(a)
+        with patch.dict(c.categories.OVERRIDES,{'RA-43':dict(model='fable',owner_message='Sentinel_'+'1'*32)}):
+            self.run_case('RA-43','fable')
+        with patch.dict(c.categories.OVERRIDES,{'RA-43':dict(model='fable')}):
+            with self.assertRaises(ValueError):c.assignment('RA-43',None,1,None)
+
+    def test_fail_closed(self):
+        a=self.args('RA-43')
+        for a.only in ('fable','duet','opus,fable'):
+            with self.assertRaises(ValueError):x.run(a)
+        a.only=None
+        a.fable=True
+        with self.assertRaises(ValueError):x.run(a)
+        a.fable=False
+        with patch.dict(os.environ,{'EDIT_REVIEW_JOB':'RA-38'}),self.assertRaises(ValueError):x.run(a)
+        with patch.object(c,'paused',return_value=True):self.run_case('RA-43',None)
+        with patch.dict(c.categories.CATEGORIES,{'long-ad':{'RA-43'}}):self.run_case('RA-43',None)
+        self.read.assert_not_called()
+        self.usage['extra_usage']['is_enabled']=True
+        for n in ('opus','fable'):
+            with self.assertRaises(ValueError):c.included(self.at,self.usage,self.at,n)
+
+    def test_keep_prior_claude_on_viewing_retry(self):
+        a=self.args('RA-38')
+        self.failed=True
+        with patch.object(c,'now',return_value=c.VIDEO_ACCESS):
+            self.assertEqual(x.run(a),2)
+        self.failed=False
+        self.assertEqual(x.run(a),0)
+        self.assertCountEqual(self.calls,['neon','opus','neon'])
+        self.assertEqual(x.run(a),0)
+        self.assertEqual(len(self.calls),3)

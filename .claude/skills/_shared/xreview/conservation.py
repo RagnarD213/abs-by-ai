@@ -1,5 +1,6 @@
 """Review policy, shared by interactive work, the queue and client gates."""
 import contextvars
+import review_categories as categories
 import datetime as dt
 import hashlib
 import json
@@ -15,8 +16,11 @@ UTC = dt.timezone.utc
 INSTALLED = dt.datetime(2026,12,13,20,18,21,tzinfo=UTC)
 EARLY = dt.datetime(2026,12,14,19,56,52,280000,tzinfo=UTC)
 RESET = dt.datetime(2026,12,17,16,tzinfo=UTC)
+BY_CATEGORY = dt.datetime(2026,12,17,23,34,42,tzinfo=UTC)
 OLD_POLICY = 'review-budget-20261213'
-POLICY = 'review-direct-20261217'
+PREVIOUS = 'review-direct-20261217'
+POLICY = 'review-category-20261217'
+RECEIPT_POLICIES = (OLD_POLICY,PREVIOUS,POLICY)
 DIRECT = dt.datetime(2026,12,17,19,45,18,tzinfo=UTC)
 # This supersedes only the restriction on which video jobs can select Fable.
 VIDEO_ACCESS = dt.datetime(2026,12,17,22,22,tzinfo=UTC)
@@ -79,14 +83,33 @@ def main_film(job,kind):
     return key
 
 
-def select(editor,tier,job,kind,at,hold=False,*,legacy=False,number=None,video_fable=False):
+def roster(editor,tier,choice,hold):
+    watches,_=historical(editor,tier,'','',BY_CATEGORY,True)
+    model=choice['model']
+    if not model or (model=='opus' and hold) or (editor==model=='fable'):
+        return watches,None
+    if choice['id'] not in MAIN and editor in ('astra','sol','neon'):
+        watches=watches[:1]
+    return watches+[model],'claude-max'
+
+
+def assignment(job,source,number,digest):
+    return categories.decision(categories.identity(job,source),number,digest)
+
+
+def select(editor,tier,job,kind,at,hold=False,*,legacy=False,number=None,video_fable=False,previous=False):
     if at.tzinfo is None:
         raise ValueError('Timezone required')
+    if not legacy and not previous and at>=BY_CATEGORY:
+        names,provider=roster(editor,tier,assignment(job,None,number,None),hold)
+        if video_fable and 'fable' not in names:
+            raise ValueError('Fable conflicts with the verified job assignment')
+        return names,provider
     if video_fable:
         if legacy or at < VIDEO_ACCESS or editor=='fable':
             raise ValueError('Independent subscription review required')
         # Keep the original viewing roster, including both viewers on main films.
-        names,_=select(editor,tier,job,kind,at,False,number=number)
+        names,_=select(editor,tier,job,kind,at,False,number=number,previous=previous)
         return [n for n in names if n in AV]+['fable'],'claude-max'
     if legacy or at < DIRECT:
         return historical(editor,tier,job,kind,at,hold)
@@ -205,6 +228,27 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=N
     hold=paused() if at>=EARLY else False
     if only and video_fable:
         raise ValueError('Choose either a production review or a comparison')
+    if at>=BY_CATEGORY:
+        choice=assignment(job,source,number,digest)
+        if choice['id'] and choice['id']!=job.split()[0].upper():
+            job=choice['id']+' '+job
+        names,provider=roster(editor,tier,choice,hold)
+        if only:
+            requested=only.split(',')
+            if (len(requested)!=len(set(requested)) or set(requested)-AV-{'opus','fable'}
+                    or (set(requested)-AV)-set(names)):
+                raise ValueError('Comparison conflicts with the verified Claude assignment')
+            names=requested
+            if set(names)<=AV:
+                provider=None
+        if video_fable and 'fable' not in names:
+            raise ValueError('Fable conflicts with the verified job assignment')
+        if provider and (not source or not Path(source).is_file()):
+            raise ValueError('Original video required')
+        auth=video_permission(job,kind,number,digest) if provider else None
+        return names,dict(policy=POLICY,job=job,kind=kind,at=at.isoformat(),paused=hold,provider=provider,
+                          video_fable='fable' in names,approved=names,authorization=auth,assignment=choice,
+                          editor=editor,tier=tier,title=title,number=number,digest=digest)
     requested_fable=only and 'fable' in only.split(',')
     if at>=VIDEO_ACCESS and requested_fable:
         video_fable=True
@@ -240,13 +284,26 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=N
         provider=None
     if 'fable' not in names:
         auth=None
-    return names,dict(policy=POLICY,job=job,kind=kind,at=at.isoformat(),paused=hold,provider=provider,video_fable=video_fable,
+    return names,dict(policy=PREVIOUS,job=job,kind=kind,at=at.isoformat(),paused=hold,provider=provider,video_fable=video_fable,
                       approved=names,authorization=auth,editor=editor,tier=tier,title=title,number=number,digest=digest)
 
 def guard(name,consume=False):
     c=CONTEXT.get()
     if not c or name not in c['approved']:
         raise ValueError('Direct Claude reviews disabled. Use xreview.')
+    if now()>=BY_CATEGORY:
+        # Re-resolve the exact assignment before invoking the CLI. Neither an
+        # old context, an explicit model flag nor a title may grant access.
+        choice=assignment(c['job'],c.get('file'),c['number'],c['digest'])
+        if (choice!=c.get('assignment') or name!=choice['model'] or c['provider']!='claude-max'
+                or name not in roster(c['editor'],c['tier'],choice,paused())[0]
+                or c.get('authorization')!=video_permission(c['job'],c['kind'],c['number'],c['digest'])
+                or not c.get('file') or not Path(c['file']).is_file()):
+            raise ValueError('Claude assignment changed or unavailable')
+        if consume:
+            import budget
+            c['allowance']=included(*budget.usage_reading(),now(),model_name=name)
+        return 'claude-max'
     if name=='fable':
         if c.get('video_fable'):
             if (now()<VIDEO_ACCESS or c['provider']!='claude-max' or c['editor']=='fable'
@@ -275,7 +332,7 @@ class Exhausted(ValueError):
         super().__init__(reason+' Reset '+reset)
 
 
-def included(seen,usage,clock):
+def included(seen,usage,clock,model_name='fable'):
     if abs((clock-seen).total_seconds())>90:
         raise ValueError('Stale Claude usage reading')
     if ((usage.get('extra_usage') or {}).get('is_enabled') is not False
@@ -294,17 +351,17 @@ def included(seen,usage,clock):
     for row in usage['limits']:
         scope=row.get('scope') or {}
         model=scope.get('model') or {}
-        if row.get('group')=='weekly' and (row.get('scope_key')=='fable' or model.get('display_name')=='Fable'):
-            key='fable'
+        if row.get('group')=='weekly' and (row.get('scope_key')==model_name or model.get('display_name')==model_name.title()):
+            key=model_name
         elif row.get('kind')=='weekly_all':
             key='all'
-        elif row.get('group') in ('session','five_hour') and (not model or model.get('display_name')=='Fable'):
+        elif row.get('group') in ('session','five_hour') and (not model or model.get('display_name')==model_name.title()):
             key='session'
         else:
             continue
         add(key,row.get('percent_precise',row.get('percent')),row['resets_at'],
             row.get('severity') in ('blocked','exhausted','limited') or row.get('locked_reason'))
-    if 'fable' not in meters:
+    if model_name=='fable' and 'fable' not in meters:
         raise ValueError('Fable weekly allowance not verified')
     if usage.get('five_hour'):
         short=usage['five_hour']

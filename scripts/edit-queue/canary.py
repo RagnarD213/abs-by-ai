@@ -144,7 +144,14 @@ def offline(root,cfg,row):
             names,provider=c.select(editor,'critical','sample',kind,c.VIDEO_ACCESS,number=1,video_fable=True)
             if provider!='claude-max' or set(names)-c.AV!={'fable'} or not c.AV.intersection(names):
                 raise ValueError('Wrong subscription Fable selection')
-        for name in ('queue_review.py','xreview.py','conservation.py'):
+        for job,expected in [('WV-08','fable'),('SRM-JV-R5','fable'),('WV-03','fable'),
+                             ('SRM-JV-OTO1-R2','fable'),('WV-11','fable'),('RA-38','fable'),
+                             ('RA-43','opus'),('RO-40','opus'),('DS-95','opus'),('UNKNOWN',None)]:
+            names,provider=c.select(editor,'critical',job,'',c.BY_CATEGORY,number=1)
+            if (not set(names)&c.AV or set(names)-c.AV!=({expected} if expected else set())
+                    or provider!=('claude-max' if expected else None)):
+                raise ValueError('Incorrect Claude category route for '+job)
+        for name in ('queue_review.py','xreview.py','conservation.py','review_categories.py'):
             compile((xr/name).read_text(),name,'exec')
         row['model']='xreview'
     elif executor=='claude' and 'Agent' not in ','.join(cmd):

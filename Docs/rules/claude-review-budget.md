@@ -1,7 +1,15 @@
 # Claude review and production policy
 Dan, December 13, 2026. Applies to both Macs and every editor, worker, agent, handoff and reviewer.
 
-## Included Fable for every video edit, December 17, 2026, afternoon
+## Video reviewer by category, December 17, 2026, 5:34 p.m. Central
+
+Dan said, “Okay I want to go back to doing Fable reviews on all VSLs, upsells, and long-form ads, except where I've explicitly requested something else. Keep short-form ads and all content on Opus”.
+
+- For each new substantive checkpoint on either Mac use production xreview. Assign Fable 5.2 High to every VSL, upsell and long-form ad. Assign Opus 5.5 High to short-form ads and all content, including long-form content and Shorts. Keep Dan’s explicit verified job decisions within their original scope. This section supersedes all earlier reviewer defaults and permissions to select another model.
+- Use the registered job and source category. Preserve the parent assignment for excerpts. Ignore duration, title, editor and generic ad grouping when assigning Claude. Leave ambiguous or unmapped work pending. Keep required independent Astra and Neon viewing and listening checks. Claude uses frame sheets and audio measurements.
+- Direct Claude subscription only. Check sign-in, available included usage and paid Usage Credits off at launch. No paid API, Google-hosted Opus, duplicate Claude pass or substitute provider. Keep the daily M6 budget timer unchanged. Preserve ongoing edits, pauses, approvals and exact completed reports. Start no extra round or repeat review to switch models.
+
+## Earlier included Fable permission, December 17, 2026, afternoon
 
 Dan authorized Fable on his Claude subscription for **all video edits** on both Macs while included weekly usage remains. This covers ads, organic, client and website work, full films, upsells, cutdowns, revisions and private comparisons. No new permission or promotional balance is needed. Promotional credit applies only to Duet. This supersedes earlier title, round, fresh-prompt and promotional restrictions on Fable.
 
