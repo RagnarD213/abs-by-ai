@@ -212,7 +212,7 @@ function planVideoViews({
     managedAds.push({ ...a, videoId, ag, isR2: isAttempt2(a.name) });
     if (!videoMap.has(videoId)) {
       const st = ytStats.get(videoId);
-      if (st) {
+      if (st && !isSkipped({ id: videoId, title: st.title || '', description: '' })) {
         videoMap.set(videoId, {
           id: videoId,
           title: st.title || '',
