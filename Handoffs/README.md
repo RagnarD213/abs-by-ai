@@ -18,7 +18,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [How To Use The Glute Bridge Machine, SFC Setup](handoff-20261215-ds85-glute-bridge-machine-setup.md), 2026-12-15. Round 4 approved. Dan starts Codex on M6 with eight blind covers.
 
-- [How To Do Chest Flies With Dumbbells, SFC Setup](handoff-20261215-ds79-chest-flies-with-dumbbells-setup.md), 2026-12-15. Dan starts Codex on M6. Round 5 approved. Begin with eight blind covers.
 
 - [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 2](video-editing/RA-38-round-2-counter.md), 2026-12-15. **Dan starts now in Codex on M6.** GPT-6.3 Astra, Max effort. Existing work on M2. Compare twelve realistic opening snack arrangements on the filmed take. Preserve the five plates. Await Dan’s choice before proceeding.
 
@@ -432,6 +431,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [How To Do Chest Flies With Dumbbells, SFC Setup](handoff-20261215-ds79-chest-flies-with-dumbbells-setup.md), 2026-12-16. Started on M6. X3-C approved and installed. Release and post wording pending. See [decisions](../Docs/DAN_DECISIONS.md).
 
 - [AD | All American Greens: Can This Green Powder Fight Hunger?, unused Round 7](handoff-20261216-RA-45-round7-aag-s03.md) · 2026-12-16. Dan approved Round 6. No further edit was requested.
 

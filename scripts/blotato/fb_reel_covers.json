@@ -1974,5 +1974,13 @@
     "w": 1080,
     "h": 1920,
     "approval": "Dan approved R3-A on 2026-12-08"
+  },
+  {
+    "job": "DS-79",
+    "match": "How To Do Chest Flies With Dumbbells",
+    "cover": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ds79-X3-C-approved.png",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X3-C on 2026-12-16"
   }
 ]
