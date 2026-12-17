@@ -153,7 +153,7 @@ def review_request(workdir, job, executor, cfg, info, brief, report, number):
     if not editor:
         raise ValueError("Unknown editor " + model)
     files = dict.fromkeys([*info["files"], info["review_copy"]])
-    return json.dumps(dict(directory=str(workdir), id=job['id'], round=number, editor=editor,
+    return json.dumps(dict(directory=str(workdir), id=job['id'], round=number, editor=editor, fable=job.get('fable') is True,
                            brief=str(brief), report=str(report), title=job.get("title") or job["id"],
                            kind=job["id"] + " " + job.get("kind", ""),
                            videos={str(p):sha256(p) for p in files if Path(p).suffix.lower() in (".mp4",".mov",".m4v")}))

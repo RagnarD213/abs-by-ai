@@ -140,6 +140,10 @@ def offline(root,cfg,row):
             names,provider=c.select(editor,'critical',job,kind,c.DIRECT,number=number)
             if provider!='claude-max' or set(names)-c.AV!={reviewer} or not c.AV.intersection(names):
                 raise ValueError('Wrong direct review selection')
+        for kind in ('ad','content','upsell','client'):
+            names,provider=c.select(editor,'critical','sample',kind,c.VIDEO_ACCESS,number=1,video_fable=True)
+            if provider!='claude-max' or set(names)-c.AV!={'fable'} or not c.AV.intersection(names):
+                raise ValueError('Wrong subscription Fable selection')
         for name in ('queue_review.py','xreview.py','conservation.py'):
             compile((xr/name).read_text(),name,'exec')
         row['model']='xreview'

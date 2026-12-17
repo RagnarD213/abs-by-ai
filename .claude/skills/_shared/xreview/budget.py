@@ -33,11 +33,11 @@ def atomic(path,data):
         os.fsync(f.fileno())
     os.replace(f.name,path)
 
-def sample():
+def usage_reading():
     raw=sp.check_output(['/usr/bin/security','find-generic-password','-s','Claude Code-credentials','-w'],
                          timeout=8,stderr=sp.DEVNULL)
     auth=json.loads(raw)['claudeAiOauth']
-    if auth['subscriptionType']!='max':
+    if auth['subscriptionType'] not in ('max','ultra'):
         raise ValueError('Wrong subscription')
     req=urllib.request.Request('https://api.anthropic.com/api/oauth/usage',headers={
         'Authorization':'Bearer '+auth['accessToken'],'anthropic-beta':'oauth-2025-04-20',
@@ -46,7 +46,11 @@ def sample():
         if r.url!=req.full_url or int(r.headers.get('Age',0))>90:
             raise ValueError('Invalid source')
         seen=email.utils.parsedate_to_datetime(r.headers['Date'])
-        total=json.load(r)['seven_day']
+        return seen,json.load(r)
+
+def sample():
+    seen,usage=usage_reading()
+    total=usage['seven_day']
     return seen,total.get('utilization_precise',total['utilization']),stamp(total['resets_at'])
 
 def event(state,text,kind):

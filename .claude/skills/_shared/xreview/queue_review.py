@@ -28,6 +28,8 @@ def run(request):
         cmd = [sys.executable, str(HERE/'xreview.py'), 'run', str(job), '--round', str(number),
                '--video', video, '--sha256', digest, '--brief', request['brief'],
                '--title', request['title'], '--kind', request['kind'], '--editor', request['editor']]
+        if request.get('fable') is True:
+            cmd.append('--fable')
         result = subprocess.run(cmd,env=dict(os.environ,EDIT_REVIEW_JOB=request.get('id') or wd.name))
         folder = job/f'round{number}'/'xreview'
         if result.returncode not in (0, 1) or not (folder/'merged.json').exists():

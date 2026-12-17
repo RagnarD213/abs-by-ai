@@ -91,7 +91,10 @@ def receipt_route(m, editor, job_name):
         if 'fable' in stamp.get('approved',[]) and not re.fullmatch(r'standing:[a-f0-9]{64}',stamp.get('authorization') or ''):
             raise ValueError('Missing Fable policy evidence')
         names,provider=policy_rules.select(editor,m['tier'],stamp['job'],stamp['kind'],at,stamp['paused'],
-            legacy=stamp['policy']==policy_rules.OLD_POLICY,number=m['round'])
+            legacy=stamp['policy']==policy_rules.OLD_POLICY,number=m['round'],video_fable=stamp.get('video_fable',False))
+        if stamp.get('video_fable') and stamp['authorization']!=policy_rules.video_permission(
+                stamp['job'],stamp['kind'],m['round'],m['sha256']):
+            raise ValueError('Wrong Fable video or round')
         names,provider=policy_rules.with_promo(names,provider,at,stamp.get('promo_for_opus',False))
         if (names!=stamp['approved'] or stamp['provider']!=provider or stamp['editor']!=editor or
             stamp['tier']!=m['tier'] or stamp['number']!=m['round'] or stamp['digest']!=m['sha256'] or
@@ -534,7 +537,13 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                 if name not in WATCH:
                     if sha(Path(c['file']))!=digest:
                         raise ValueError('Original video changed before Claude launch')
-                    policy_rules.guard(name,consume=True)
+                    try:
+                        policy_rules.guard(name,consume=True)
+                    except policy_rules.Exhausted as exc:
+                        rec['pending_until']=exc.reset
+                        raise
+                    if name=='fable' and c.get('video_fable'):
+                        rec['allowance']=c['allowance']
                     if not google:
                         rec['subscription']=c['subscription']
                         env['ABS_REVIEW_PACKET']=str(folder)
@@ -698,7 +707,8 @@ def run(a):
         tier='critical' if a.tier=='critical' or policy_rules.eligible(label,kind) else classify(label,kind)
         checks = Path(a.checks) if a.checks else SKILLS/skill(ident, kind)/'SKILL.md'
         names,policy=review_route(a.editor,tier,a.only,False,label,kind,policy_rules.now(),
-                                  title=a.title or job.name,number=a.round,digest=digest,source=str(video))
+                                  title=a.title or job.name,number=a.round,digest=digest,source=str(video),
+                                  video_fable=getattr(a,'fable',False))
         # Dan's standing permission. This path consumes only a private receipt, never uploads
         # or starts Duet. A missing or invalid receipt cannot clear any reviewer.
         duet_source=out
@@ -813,6 +823,10 @@ def run(a):
                             r=prior_watch(out,model,proof,duration)
                         if r and model in ('opus','fable') and policy['provider']=='claude-max' and policy['policy']==policy_rules.POLICY:
                             verify_direct(r,model)
+                            if model=='fable' and policy.get('video_fable') and not r.get('allowance'):
+                                # An earlier, completed direct review keeps its original evidence.
+                                if dt.datetime.fromisoformat(r['started_at'])>=policy_rules.VIDEO_ACCESS:
+                                    raise ValueError('Missing Fable allowance evidence')
                         if r:
                             verify({k:r[k] for k in read(HERE/'schema.json')['required']},model,duration)
                             print('Retained exact review',model,flush=True)
@@ -841,6 +855,8 @@ def run(a):
                     for future in jobs:
                         future.result()
             merged = merge(reports, names)
+            if reports.get('fable',{}).get('pending_until'):
+                merged['pending_fable']={'retry_after':reports['fable']['pending_until'],'provider':'claude-max'}
             if not a.only and policy['policy']==policy_rules.POLICY and 'fable' not in names:
                 expected,_=policy_rules.select(a.editor,tier,label,kind,
                     dt.datetime.fromisoformat(policy['at']),policy['paused'],number=a.round)
@@ -870,6 +886,18 @@ def run(a):
             if event:
                 event('incomplete' if merged['failures'] else 'feedback')
             return 2 if merged['failures'] else int(bool(merged['findings']) or merged['verdict'] != 'SHIP')
+
+
+def verify_allowance(r):
+    a=r.get('allowance') or {}
+    if a.get('usage_credits') is not False or not {'weekly','fable'}<=set(a.get('limits',{})):
+        raise ValueError('Missing Fable allowance evidence')
+    start=dt.datetime.fromisoformat(r['started_at'])
+    if abs((start-dt.datetime.fromisoformat(a['observed'])).total_seconds())>90:
+        raise ValueError('Stale Fable allowance evidence')
+    for meter in a['limits'].values():
+        if type(meter['used']) not in (int,float) or not 0<=meter['used']<100 or dt.datetime.fromisoformat(meter['reset'].replace('Z','+00:00'))<=start:
+            raise ValueError('No included allowance at launch')
 
 
 def verify_direct(r,n):
@@ -902,6 +930,8 @@ def clearance(path, digest, editor, critical=False):
         if n in ('opus','fable') and stamp.get('policy') in (policy_rules.OLD_POLICY,policy_rules.POLICY):
             if stamp['policy']==policy_rules.POLICY and dt.datetime.fromisoformat(stamp['at'])>=policy_rules.DIRECT:
                 verify_direct(r,n)
+            if n=='fable' and stamp.get('video_fable') and dt.datetime.fromisoformat(r['started_at'])>=policy_rules.VIDEO_ACCESS:
+                verify_allowance(r)
             if r.get('provider')!=stamp['provider']:
                 raise ValueError('Wrong Claude provider')
             if stamp['provider']=='antigravity' and (r.get('returned_model')!=policy_rules.GOOGLE or
@@ -937,6 +967,7 @@ def main():
     ap.add_argument('--tier', choices=('routine','critical'))
     ap.add_argument('--kind', default='')
     ap.add_argument('--only')
+    ap.add_argument('--fable',action='store_true',help='Select included Fable for the Claude pass and retain all viewing checks')
     ap.add_argument('--skip-opus-if-short', action='store_true')
     ap.add_argument('--brief')
     ap.add_argument('--checks')
@@ -955,6 +986,8 @@ def main():
     digest = sha(video)
     if a.sha256 and digest != a.sha256.lower():
         raise ValueError('Wrong video')
+    if a.fable and 'fable' not in read(path)['reviewers']:
+        raise ValueError('No Fable review for this export')
     if read(path)['round'] != a.round:
         raise ValueError('Wrong review round')
     if a.brief and sha(a.brief) != read(path)['inputs']['plan.md']:

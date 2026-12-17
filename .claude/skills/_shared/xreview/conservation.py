@@ -18,6 +18,8 @@ RESET = dt.datetime(2026,12,17,16,tzinfo=UTC)
 OLD_POLICY = 'review-budget-20261213'
 POLICY = 'review-direct-20261217'
 DIRECT = dt.datetime(2026,12,17,19,45,18,tzinfo=UTC)
+# This supersedes only the restriction on which video jobs can select Fable.
+VIDEO_ACCESS = dt.datetime(2026,12,17,22,22,tzinfo=UTC)
 GOOGLE = 'claude-opus-5-5-high'
 HOME = Path.home()/'.absbyai-editroute'/'claude-budget'
 HOST = socket.gethostname().lower().split('.')[0]
@@ -77,9 +79,15 @@ def main_film(job,kind):
     return key
 
 
-def select(editor,tier,job,kind,at,hold=False,*,legacy=False,number=None):
+def select(editor,tier,job,kind,at,hold=False,*,legacy=False,number=None,video_fable=False):
     if at.tzinfo is None:
         raise ValueError('Timezone required')
+    if video_fable:
+        if legacy or at < VIDEO_ACCESS or editor=='fable':
+            raise ValueError('Independent subscription review required')
+        # Keep the original viewing roster, including both viewers on main films.
+        names,_=select(editor,tier,job,kind,at,False,number=number)
+        return [n for n in names if n in AV]+['fable'],'claude-max'
     if legacy or at < DIRECT:
         return historical(editor,tier,job,kind,at,hold)
     # Standard run is a substantive review. Explicit AV-only checks stay AV-only.
@@ -187,10 +195,27 @@ def standing(job,kind,number,digest,source):
     return 'standing:'+hashlib.sha256(json.dumps([decision,key,number,digest],sort_keys=True).encode()).hexdigest()
 
 
-def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=None):
+def video_permission(job,kind,number,digest):
+    if not job.strip() or type(number)!=int or number<1 or not re.fullmatch('[a-f0-9]{64}',digest or ''):
+        raise ValueError('Video review needs its job, round and exact export')
+    return 'standing:'+hashlib.sha256(json.dumps(['subscription-video',job,kind,number,digest]).encode()).hexdigest()
+
+
+def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=None,video_fable=False):
     hold=paused() if at>=EARLY else False
-    names,provider=select(editor,tier,job,kind,at,hold,number=number)
-    auth=standing(job,kind,number,digest,source) if 'fable' in names else None
+    if only and video_fable:
+        raise ValueError('Choose either a production review or a comparison')
+    requested_fable=only and 'fable' in only.split(',')
+    if at>=VIDEO_ACCESS and requested_fable:
+        video_fable=True
+    names,provider=select(editor,tier,job,kind,at,hold,number=number,video_fable=video_fable)
+    if at>=VIDEO_ACCESS and 'fable' in names and (not only or requested_fable):
+        if editor=='fable' or not source or not Path(source).is_file():
+            raise ValueError('Independent reviewer and original video required')
+        video_fable=True
+        auth=video_permission(job,kind,number,digest)
+    else:
+        auth=standing(job,kind,number,digest,source) if 'fable' in names else None
     if only:
         requested=only.split(',')
         if requested==['duet'] and at>=FREE_DUET and not hold:
@@ -215,7 +240,7 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=N
         provider=None
     if 'fable' not in names:
         auth=None
-    return names,dict(policy=POLICY,job=job,kind=kind,at=at.isoformat(),paused=hold,provider=provider,
+    return names,dict(policy=POLICY,job=job,kind=kind,at=at.isoformat(),paused=hold,provider=provider,video_fable=video_fable,
                       approved=names,authorization=auth,editor=editor,tier=tier,title=title,number=number,digest=digest)
 
 def guard(name,consume=False):
@@ -223,6 +248,16 @@ def guard(name,consume=False):
     if not c or name not in c['approved']:
         raise ValueError('Direct Claude reviews disabled. Use xreview.')
     if name=='fable':
+        if c.get('video_fable'):
+            if (now()<VIDEO_ACCESS or c['provider']!='claude-max' or c['editor']=='fable'
+                    or c.get('authorization')!=video_permission(c['job'],c['kind'],c['number'],c['digest'])
+                    or not c.get('file') or not Path(c['file']).is_file()):
+                raise ValueError('Invalid subscription video scope')
+            if consume:
+                # Live at launch only. Never charge, use a saved meter or start a probe review.
+                import budget
+                c['allowance']=included(*budget.usage_reading(),now())
+            return 'claude-max'
         allow=standing(c['job'],c['kind'],c['number'],c['digest'],c.get('file'))
         if allow and allow==c.get('authorization') and now()>=DIRECT and c['provider']=='claude-max':
             return 'claude-max'
@@ -238,6 +273,43 @@ class Exhausted(ValueError):
     def __init__(self,reset,reason='Google Opus pending. Claude/GPT quota exhausted.'):
         self.reset=reset
         super().__init__(reason+' Reset '+reset)
+
+
+def included(seen,usage,clock):
+    if abs((clock-seen).total_seconds())>90:
+        raise ValueError('Stale Claude usage reading')
+    if ((usage.get('extra_usage') or {}).get('is_enabled') is not False
+            or (usage.get('spend') or {}).get('enabled') not in (False,None)):
+        raise ValueError('Usage Credits off could not be verified')
+    meters={}
+    def add(key,value,reset,blocked=False):
+        end=dt.datetime.fromisoformat(reset.replace('Z','+00:00'))
+        if type(value) not in (int,float) or not 0<=value<=100 or not clock<end<=clock+dt.timedelta(days=7,minutes=2):
+            raise ValueError('Missing or stale Claude limit: '+key)
+        if blocked or value>=100:
+            raise Exhausted(reset,'Included Claude '+key+' allowance exhausted.')
+        meters[key]=dict(used=value,reset=reset)
+    weekly=usage['seven_day']
+    add('weekly',weekly.get('utilization_precise',weekly.get('utilization')),weekly['resets_at'],weekly.get('locked_reason'))
+    for row in usage['limits']:
+        scope=row.get('scope') or {}
+        model=scope.get('model') or {}
+        if row.get('group')=='weekly' and (row.get('scope_key')=='fable' or model.get('display_name')=='Fable'):
+            key='fable'
+        elif row.get('kind')=='weekly_all':
+            key='all'
+        elif row.get('group') in ('session','five_hour') and (not model or model.get('display_name')=='Fable'):
+            key='session'
+        else:
+            continue
+        add(key,row.get('percent_precise',row.get('percent')),row['resets_at'],
+            row.get('severity') in ('blocked','exhausted','limited') or row.get('locked_reason'))
+    if 'fable' not in meters:
+        raise ValueError('Fable weekly allowance not verified')
+    if usage.get('five_hour'):
+        short=usage['five_hour']
+        add('five_hour',short.get('utilization_precise',short.get('utilization')),short['resets_at'],short.get('locked_reason'))
+    return dict(observed=seen.isoformat(),usage_credits=False,limits=meters)
 
 
 def neon_quota(models, data, model):

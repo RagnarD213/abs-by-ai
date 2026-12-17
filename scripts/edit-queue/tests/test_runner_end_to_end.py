@@ -17,7 +17,8 @@ if sys.argv[1:3]==['auth','status']:
 prompt = sys.stdin.read()
 if prompt.startswith('{'):
     request=json.loads(prompt)
-    assert request["editor"]=="opus" and request["videos"]
+    expected = os.environ.get("FAKE_EXPECT_EDITOR","opus")
+    assert request["editor"]==expected and request["videos"] and request["fable"] is False
     prompt="INDEPENDENT REVIEW review 1 work directory is `"+request["directory"]+"`"
 mode = os.environ.get("FAKE_MODE", "ok")
 wd = re.search(r"work directory is `([^`]+)`|`([^`]+)/DELIVERY.json`", prompt)
@@ -291,7 +292,7 @@ class EndToEnd(unittest.TestCase):
                 "\nfor _ in range(200):\n time.sleep(.05)\n"
                 " if 'claim' not in q.find(q.load(),'AV-01'): break\n"
                 "print(d.tick(True))") % self.pkg
-        ran = subprocess.run([sys.executable, "-c", tick], env=dict(self.env, FAKE_MODE="phase2"),
+        ran = subprocess.run([sys.executable, "-c", tick], env=dict(self.env, FAKE_MODE="phase2", FAKE_EXPECT_EDITOR="astra"),
                              check=True, capture_output=True, text=True, timeout=60)
         self.assertIn("LAUNCH: AV-01 ->", ran.stdout)
         self.assertIn("launching nothing", ran.stdout, "the next ordinary tick must not launch finishing twice")
