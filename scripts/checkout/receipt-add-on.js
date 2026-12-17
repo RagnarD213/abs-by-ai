@@ -1,6 +1,6 @@
-// Optional receipt component. A review action is supplied by the caller.
-// Rendering this component never authorizes an order, charges a card or navigates.
-function receiptAddOn({target, imageUrl, onReview}) {
+// One-click receipt UI. No purchase on mount, reload or status checks.
+// The checkout supplies a verified session and confirms the resulting payment.
+function receiptAddOn({target, imageUrl, onPurchase, paid, onStatus}) {
   const offers = {
     gat: {
       name: 'Great Again T',
@@ -20,7 +20,7 @@ function receiptAddOn({target, imageUrl, onReview}) {
     }
   };
   const offer = offers[target];
-  if (!Object.hasOwn(offers, target) || !imageUrl || typeof onReview !== 'function') return null;
+  if (!Object.hasOwn(offers, target) || !imageUrl || typeof onPurchase !== 'function' || typeof onStatus !== 'function') return null;
   const panel = document.createElement('section');
   panel.setAttribute('aria-label', offer.name);
   panel.setAttribute('data-receipt-addon', target);
@@ -45,6 +45,12 @@ function receiptAddOn({target, imageUrl, onReview}) {
     s{color:#59665f}strong{font-weight:800;color:#0a5939;white-space:nowrap}
     button{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:16px 0 0;min-height:52px;padding:13px 9px;border:1px solid #d5a133;box-shadow:0 2px 0 #b48124;border-radius:10px;background:linear-gradient(#ffdc80,#f8c04c);color:#162c20;font:800 clamp(16px,4.7cqi,19px)/1.25 Archivo,Arial,sans-serif;letter-spacing:-.02em;cursor:pointer}
     button:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);flex:none}
+    button:disabled{opacity:.72;cursor:wait}
+    .body[role=status]:focus{outline:none}
+    .note{font-size:14px;text-align:center;color:#43594c;margin:12px 0 0}
+    .summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0}
+    .summary:last-child{border-top:1px solid #ccd9cd;margin-top:6px;padding-top:13px;font-weight:800}
+    .confirmed{color:#126040;font-size:19px;font-weight:700}
     button:hover{background:#ffd775}button:active{transform:translateY(1px);box-shadow:none}button:focus-visible{outline:3px solid #146844;outline-offset:3px}
     @container (min-width:475px){
       header{grid-template-columns:120px 1fr;gap:22px;padding:20px 26px}img{height:148px}
@@ -93,6 +99,59 @@ function receiptAddOn({target, imageUrl, onReview}) {
   }
   const button = add(body,'button',offer.button);
   button.type = 'button';
-  button.addEventListener('click', () => onReview({target, name:offer.name, amountCents:4700, button}));
+  const note = add(body,'p','One-time charge to the card you just used.');
+  note.className = 'note';
+  note.setAttribute('role','status');
+  let busy = false, pending = false;
+  function confirmed(result) {
+    if (result?.status !== 'paid' || result.target !== target || result.amountCents !== 4700 ||
+        !Number.isSafeInteger(result.previousCents) || result.previousCents < 0) return false;
+    panel.dataset.paid = 'true';
+    heading.textContent = offer.name;
+    add(heading,'span','Added to your order').className = 'order confirmed';
+    body.replaceChildren();
+    body.tabIndex = -1;
+    body.setAttribute('role','status');
+    if (result.orderName) add(body,'p','Order '+result.orderName);
+    for (const [label,cents] of [['Previously paid',result.previousCents],[offer.name,4700],['Total paid today',result.previousCents+4700]]) {
+      const row = add(body,'div');
+      row.className = 'summary';
+      add(row,'span',label);
+      add(row,'strong','$'+(cents/100).toFixed(2));
+    }
+    return true;
+  }
+  if (paid) return confirmed(paid) ? panel : null;
+  button.addEventListener('click', async () => {
+    if (busy || panel.dataset.paid) return;
+    busy = true;
+    button.disabled = true;
+    const check = pending;
+    pending = true;
+    button.textContent = check ? 'Checking payment…' : 'Processing $47…';
+    note.textContent = 'Please wait.';
+    let result;
+    try {
+      result = await (check ? onStatus : onPurchase)({target,amountCents:4700});
+    } catch { /* A lost response is not permission to request a new payment. */ }
+    if (confirmed(result)) {
+      if (panel.isConnected) body.focus({preventScroll:true});
+      return;
+    }
+    if (result?.status === 'unavailable') {
+      button.remove();
+      note.textContent = 'This offer is unavailable. Your original order is unchanged.';
+      return;
+    }
+    if (result?.status === 'declined' || (check && result?.status === 'ready')) {
+      pending = false;
+      note.textContent = result.status === 'declined' ? 'Payment declined. Your original order is unchanged.' : 'Payment incomplete. Tap to retry.';
+    } else {
+      note.textContent = 'Waiting for payment confirmation.';
+    }
+    button.textContent = pending ? 'Check payment status' : offer.button;
+    busy = false;
+    button.disabled = false;
+  });
   return panel;
 }

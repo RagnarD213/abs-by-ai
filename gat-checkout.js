@@ -253,6 +253,8 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
 
   async function createShopifyOrder(order, kind, invoice, upgrade) {
     const tag = 'gat-inv-' + invoice.id;
+    if (upgrade?.receiptParent && MODE === 'test' && !(fetchImpl !== fetch && /[.](invalid|example)$/.test(SHOP)))
+      return {id:'test-'+invoice.id,name:'#TEST-'+invoice.id};
     const found = await shopify('query($q: String!) { orders(first: 1, query: $q) { nodes { id name } } }', { q: `tag:'${tag}'` });
     if (found.orders.nodes[0]) return found.orders.nodes[0];     // made on an earlier attempt whose database write failed
     const ship = order.ship, bill = order.bill;
@@ -282,6 +284,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
       tags: ['Great Again T', 'gat-one-page', 'gat-' + kind, tag].concat(testOrder ? ['gat-test'] : [], (kind === 'first' || kind === 'renewal') ? ['Subscription'] : []),
       note: `${label}. Paid on the one-page order form through Stripe.` + (testOrder ? ' TEST MODE: no real money, do not ship.' : ''),
       customAttributes: [
+        ...(upgrade?.receiptParent ? [{key:'Original Shopify order',value:upgrade.receiptParent}] : []),
         { key: 'Order form', value: label }, { key: 'Stripe invoice', value: invoice.id },
         { key: 'Stripe customer', value: order.stripe_customer_id || '' }, { key: 'Order form id', value: order.id },
         { key: 'Text updates', value: order.sms_opt_in ? 'yes' : 'no' },
@@ -290,7 +293,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
     if (upgrade?.beforeCreate) await upgrade.beforeCreate();
     const data = await shopify(`mutation($order: OrderCreateOrderInput!, $options: OrderCreateOptionsInput) {
       orderCreate(order: $order, options: $options) { order { id name } userErrors { field message } } }`,
-      { order: input, options: { sendReceipt: !!upgrade && !testOrder, sendFulfillmentReceipt: false, inventoryBehaviour: upgrade?.greensTaxLines && !testOrder ? 'DECREMENT_OBEYING_POLICY' : 'BYPASS' } });
+      { order: input, options: { sendReceipt: !!upgrade && !testOrder, sendFulfillmentReceipt: false, inventoryBehaviour: (upgrade?.greensTaxLines || upgrade?.receiptParent) && !testOrder ? 'DECREMENT_OBEYING_POLICY' : 'BYPASS' } });
     const res = data.orderCreate;
     if (res.userErrors && res.userErrors.length) throw new Error('Shopify orderCreate: ' + JSON.stringify(res.userErrors).slice(0, 400));
     return res.order;
@@ -556,11 +559,13 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       }
     }
     const sub = order.stripe_subscription_id ? await one('SELECT * FROM gat_subscriptions WHERE stripe_subscription_id=$1', [order.stripe_subscription_id]) : null;
+    const receiptUnit = await upgrades.receiptUnit.receipt(id);
     const addon = await upgrades.addon.receipt(id);
     const history = await upgrades.receipt(id);
     return {
       history, ...(addon ? {addon} : {}),
       mode: MODE, status: order.status, option: order.option, total: order.amount_cents / 100, currency: 'USD', firstName: order.first_name,
+      ...(receiptUnit ? {receiptUnit} : {}),
       orderName: charge && charge.shopify_order_name || null, tracked: !!order.tracked_at,
       subscriptionCanceled: Boolean(sub && sub.canceled_at),
       firstCharge: sub && !sub.canceled_at && sub.first_charge_at ? longDate(sub.first_charge_at) : null,

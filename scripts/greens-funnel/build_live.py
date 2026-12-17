@@ -240,7 +240,7 @@ def upgrade_scripts():
     copy = json.loads((checkout / 'extra-unit.json').read_text(encoding='utf-8'))['aag']
     shared = (checkout / 'extra-unit-ui.js').read_text(encoding='utf-8')
     shared = shared.replace('/*EXTRA_COPY*/{}', json.dumps(copy, ensure_ascii=False))
-    receipt_ui = (checkout / 'receipt-cross-sell.js').read_text(encoding='utf-8')
+    receipt_ui = (checkout / 'receipt-add-on.js').read_text(encoding='utf-8') + '\n' + (checkout / 'receipt-cross-sell.js').read_text(encoding='utf-8')
     pay = (HERE / 'live/aag-pay.js').read_text(encoding='utf-8').replace('/*RECEIPT_UI*/', receipt_ui)
     upgrades = (HERE / 'live/aag-upgrades.js').read_text(encoding='utf-8')
     return (pay.replace('/*EXTRA_RECEIPT*/null', json.dumps(copy['receipt'])),

@@ -172,12 +172,12 @@
           phone: val('op-phone'), shipping: ship, billing: billing, agree: o === 'trial' ? agree.checked : false, sms: $('#op-sms').checked, attribution: attr });
       }).then(function (r) {
         orderId = r.orderId;
+        try { if (r.offerToken) sessionStorage.setItem('gat-upgrades-' + orderId, r.offerToken); } catch (e) {}
         return stripe.confirmCardPayment(r.clientSecret, { payment_method: { card: card.number, billing_details: { name: val('op-name'), email: val('op-email'), phone: val('op-phone'),
           address: { line1: b.address1, line2: b.address2 || undefined, city: b.city, state: b.state, postal_code: b.zip, country: 'US' } } } });
       }).then(function (res) {
         if (res.error) { var ce = new Error(res.error.message || 'Your card was declined.'); ce.card = res.error.code || res.error.type; throw ce; }
         track('gat_payment_done', { option: o, flow: 'one-page' });
-        if (crossSell) crossSell.bind(orderId);
         window.location.href = CFG.links.thanks + (CFG.links.thanks.indexOf('?') < 0 ? '?' : '&') + 'o=' + encodeURIComponent(orderId);
       }).catch(function (x) {
         setBusy(false);
@@ -197,7 +197,6 @@
       /* once per order, ever: the server says whether this is the first time this order has been reported */
       api('/api/gat/order/' + id + '/tracked', {}).then(function (t) {
         if (!t.first) return;
-        if (crossSell) crossSell.converted(id, d);
         var props = { order_id: d.orderName || id, value: d.total, currency: d.currency, option: d.option, flow: 'one-page' };
         if (d.mode !== 'live') { track('gat_purchase_test', props); return; }
         track('gat_purchase', props);

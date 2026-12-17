@@ -54,7 +54,7 @@
     }
     extra.track(data);
     paint();
-    if (!preview && step === 5 && !data.status && Array.isArray(data.history)) {
+    if (!preview && step === 5 && (!data.status || data.receiptUnit) && Array.isArray(data.history)) {
       document.dispatchEvent(new CustomEvent('gat:offers-complete', {detail:{order:id, history:data.history}}));
     }
     window.scrollTo({top:0,behavior:'instant'});
@@ -255,7 +255,7 @@
     if(!token) {
       const data=await fetch('https://absbyai.com/api/gat/order/'+encodeURIComponent(id),{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
       monthly=data?.option==='trial';
-      if(data?.history?.length)return apply({...data,step:5,monthly});
+      if(data?.history?.length || data?.receiptUnit)return apply({...data,step:5,monthly});
       return receiptLine(data?.addon);
     }
     try {apply(await api('status'));}
@@ -263,7 +263,7 @@
       if(receipt) receipt.hidden=false;
       const data=await fetch('https://absbyai.com/api/gat/order/'+encodeURIComponent(id),{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
       monthly=data?.option==='trial';
-      if(data?.history?.length)return apply({...data,step:5,monthly});
+      if(data?.history?.length || data?.receiptUnit)return apply({...data,step:5,monthly});
       receiptLine(data?.addon);
       host.hidden=false;host.replaceChildren(el('p',e.message));
     }

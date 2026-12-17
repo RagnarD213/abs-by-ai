@@ -2,6 +2,7 @@
 'use strict';
 const fourth = require('./gat-greens');
 const extra = require('./single-addon');
+const linked = require('./receipt-addon');
 const crypto = require('crypto');
 const offers = {
   1: { title: 'Great Again T prepaid pack', packages: {3:17700, 6:19900, 9:29900}, variants: ['68049477796162'] },
@@ -9,7 +10,7 @@ const offers = {
   3: { title: 'Electro Creatine', packages: {1:4700, 3:9900, 6:17700}, variants: ['68049214570818'] },
   4: { title: 'Abs By AI lifetime access', packages: {1:6700}, variants: [] }
 };
-const schema = extra.schema('gat') + ';' + `CREATE TABLE IF NOT EXISTS gat_offer_choices (
+const schema = linked.schema('gat') + ';' + extra.schema('gat') + ';' + `CREATE TABLE IF NOT EXISTS gat_offer_choices (
   order_id TEXT NOT NULL REFERENCES gat_orders(id), step INTEGER NOT NULL, quantity INTEGER NOT NULL,
   keep_monthly BOOLEAN NOT NULL, state TEXT NOT NULL, invoice_id TEXT UNIQUE, shop_order TEXT,
   PRIMARY KEY(order_id,step))` + ';' + fourth.schema;
@@ -41,6 +42,7 @@ function createOffers({db, shopify, stripe, env, mode, key, ready, makeOrder, gr
   const token = id => crypto.createHmac('sha256',key).update('gat-checkout-offers:' + id).digest('hex');
   const enabled = () => Boolean(key && (mode === 'test' || (mode === 'live' && env.GAT_UPSELLS_OPEN === '1')));
   const session = id => enabled() ? {offerToken:token(id)} : {};
+  const receiptUnit = linked.createReceiptUnit({f:'gat',db,mode,env,stripe,shopify,makeOrder,OrderError:GatError});
   const addon = extra.createAddon({f:'gat',db,mode,env,stripe,makeOrder,testTax,OrderError:GatError});
   const greens=fourth.createGreens({db,env,mode,shopify,stripe,makeOrder,GatError});
   const choices=async (c,id)=>(await c.query(`SELECT step,state,quantity,keep_monthly,product_id,base_cents,
@@ -98,6 +100,7 @@ function createOffers({db, shopify, stripe, env, mode, key, ready, makeOrder, gr
   }
   async function paid(invoice) {
     const {gat_order:id,gat_step:step} = invoice.metadata || {};
+    if (id && step === linked.ID) return locked(id,(c,o)=>receiptUnit.settle(c,o,invoice));
     if (id && step === extra.ID) return locked(id,(c,o)=>addon.settle(c,o,invoice));
     if (!id || !offers[step]) throw new Error('Invalid upgrade invoice');
     return locked(id,async(c,order)=>{
@@ -115,6 +118,7 @@ function createOffers({db, shopify, stripe, env, mode, key, ready, makeOrder, gr
     return locked(id,async(c,o)=>{
       if (o.status!=='paid') throw new GatError(409,'Your original payment is still being confirmed.');
       if (!o.paid_at || Date.now()-new Date(o.paid_at).getTime()>60*60*1000) throw new GatError(410,'Your upgrade session has ended.');
+      if (body.step === linked.ID) return receiptUnit.handle(c,o,body);
       const next=(client,order)=>progress(client,order,body.supportsGreens===true);
       const state=await next(c,o), step=state.step;
       if (step === extra.ID) return addon.handle(c,o,state,body,next);
@@ -170,6 +174,6 @@ function createOffers({db, shopify, stripe, env, mode, key, ready, makeOrder, gr
       return {...state,clientSecret:inv.payment_intent.client_secret,method:original.payment_method};
     });
   }
-  return {session,action,paid,addon,enabled,receipt};
+  return {session,action,paid,addon,enabled,receipt,receiptUnit};
 }
 module.exports={createOffers,offers,itemsFor,schema};

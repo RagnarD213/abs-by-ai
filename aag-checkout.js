@@ -387,6 +387,7 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
       tags: ['All American Greens', 'aag-one-page', 'aag-' + kind, tag].concat(testOrder ? ['aag-test'] : [], (kind === 'first' || kind === 'renewal') ? ['Subscription'] : []),
       note: `${label}. Paid on the All American Greens one-page order form through Stripe.` + (testOrder ? ' TEST MODE: no real money, do not ship.' : ''),
       customAttributes: [
+        ...(upgrade?.receiptParent ? [{key:'Original Shopify order',value:upgrade.receiptParent}] : []),
         { key: 'Order form', value: label }, { key: 'Stripe invoice', value: invoice.id },
         { key: 'Stripe customer', value: order.stripe_customer_id || '' }, { key: 'Order form id', value: order.id },
         { key: 'Text updates', value: order.sms_opt_in ? 'yes' : 'no' },
@@ -612,7 +613,9 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     const missing = await db.query(`SELECT x.invoice_id FROM aag_offer_choices x JOIN aag_orders o ON o.id=x.order_id
       WHERE o.mode=$1 AND x.state='done' AND x.receipt_sent=false
       UNION ALL SELECT x.invoice_id FROM aag_addon x JOIN aag_orders o ON o.id=x.order_id
-      WHERE o.mode=$1 AND x.state='done' AND x.receipt_sent IS NOT TRUE LIMIT 20`,[MODE]);
+      WHERE o.mode=$1 AND x.state='done' AND x.receipt_sent IS NOT TRUE
+      UNION ALL SELECT x.invoice_id FROM aag_receipt_units x JOIN aag_orders o ON o.id=x.order_id
+      WHERE o.mode=$1 AND x.shop_order IS NOT NULL AND x.receipt_sent=false LIMIT 20`,[MODE]);
     for (const item of missing.rows) {
       try { await upgrades.paid(await stripe().invoices.retrieve(item.invoice_id)); }
       catch(e) { log.error('AAG upgrade receipt retry failed',item.invoice_id,e.message); }
@@ -721,11 +724,13 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       WHERE order_id=$1 AND state='done' ORDER BY step`, [id]);
     const offers = done.map(r => ({ step: r.step, title: OFFERS[r.step].title, quantity: r.quantity, unit: OFFERS[r.step].unit,
       chargedCents: r.charged_cents, keepMonthly: r.keep_monthly, orderName: r.shop_order || null }));
+    const receiptUnit = await upgrades.receiptUnit.receipt(id);
     const addon = await upgrades.addon.receipt(id);
     if (addon) offers.unshift(addon);
     const monthlyReplaced = Boolean(sub && sub.replaced_at);
     return {
       mode: MODE, status: order.status, option: order.option, total: order.amount_cents / 100, currency: 'USD', firstName: order.first_name,
+      ...(receiptUnit ? {receiptUnit} : {}),
       orderName: charge && charge.shopify_order_name || null, tracked: !!order.tracked_at,
       subscriptionCanceled: Boolean(sub && sub.canceled_at), monthlyReplaced,
       firstCharge: sub && !sub.canceled_at && sub.first_charge_at ? longDate(sub.first_charge_at) : null,
@@ -772,7 +777,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
   }
 
   // ------------------------------------------------------------------ routes
-  const upgrades = createOffers({ db, stripe, env, mode: MODE, key: LINK_SECRET, ready, available, makeOrder: createShopifyOrder,
+  const upgrades = createOffers({ db, stripe, shopify, env, mode: MODE, key: LINK_SECRET, ready, available, makeOrder: createShopifyOrder,
     grant: grantLifetime || (async () => { throw new Error('Lifetime grant is not wired'); }),
     eligible: eligibleLifetime || (async () => false), onPaid: sendUpgradeEmail, variants: VARIANTS, AagError, log });
 

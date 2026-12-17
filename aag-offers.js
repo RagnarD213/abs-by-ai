@@ -6,6 +6,7 @@
 'use strict';
 const crypto = require('crypto');
 const extra = require('./single-addon');
+const linked = require('./receipt-addon');
 
 // Fixed totals in cents, from the locked upsell pages.
 const offers = {
@@ -15,7 +16,7 @@ const offers = {
   4: { title: 'Abs By AI lifetime access', unit: 'lifetime', packages: { 1: 6700 } },
 };
 
-const schema = extra.schema('aag') + ';' + `CREATE TABLE IF NOT EXISTS aag_offer_choices (
+const schema = linked.schema('aag') + ';' + extra.schema('aag') + ';' + `CREATE TABLE IF NOT EXISTS aag_offer_choices (
   order_id TEXT NOT NULL REFERENCES aag_orders(id), step INTEGER NOT NULL, quantity INTEGER NOT NULL,
   keep_monthly BOOLEAN NOT NULL, state TEXT NOT NULL, invoice_id TEXT UNIQUE, shop_order TEXT, charged_cents INTEGER,
   granted BOOLEAN NOT NULL DEFAULT false, created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -59,12 +60,13 @@ function variantsReady(variants = {}) {
   catch { return false; }
 }
 
-function createOffers({ db, stripe, env, mode, key, ready, available, makeOrder, grant, eligible, onPaid, variants, AagError, log = console }) {
+function createOffers({ db, stripe, shopify, env, mode, key, ready, available, makeOrder, grant, eligible, onPaid, variants, AagError, log = console }) {
   // Only the token issued with the first order authorizes a one-click charge. No order id, emailed link or
   // publishable key does.
   const token = id => crypto.createHmac('sha256', key).update('aag-checkout-offers:' + id).digest('hex');
   const enabled = () => Boolean(key && (mode === 'test' || (mode === 'live' && env.AAG_UPSELLS_OPEN === '1' && variantsReady(variants))));
   const session = id => enabled() ? { offerToken: token(id) } : {};
+  const receiptUnit = linked.createReceiptUnit({f:'aag',db,mode,env,stripe,shopify,makeOrder,onPaid,OrderError:AagError});
   const addon = extra.createAddon({f:'aag',db,mode,env,stripe,makeOrder,onPaid,OrderError:AagError});
   const progress = async (c, order) => {
     const { rows } = await c.query('SELECT step,state,quantity,keep_monthly,charged_cents,shop_order FROM aag_offer_choices WHERE order_id=$1 ORDER BY step', [order.id]);
@@ -115,6 +117,7 @@ function createOffers({ db, stripe, env, mode, key, ready, available, makeOrder,
   }
   async function paid(invoice) {
     const { aag_order: id, aag_step: step } = invoice.metadata || {};
+    if (id && step === linked.ID) return locked(id,(c,o)=>receiptUnit.settle(c,o,invoice));
     if (id && step === extra.ID) return locked(id,(c,o)=>addon.settle(c,o,invoice));
     if (!id || !offers[step]) throw new Error('Invalid upgrade invoice');
     return locked(id, async (c, order) => {
@@ -135,6 +138,7 @@ function createOffers({ db, stripe, env, mode, key, ready, available, makeOrder,
     return locked(id, async (c, o) => {
       if (o.status !== 'paid') throw new AagError(409, 'Your original payment is still being confirmed.');
       if (!o.paid_at || Date.now() - new Date(o.paid_at).getTime() > 2 * 60 * 60 * 1000) throw new AagError(410, 'Your upgrade session has ended.');
+      if (body.step === linked.ID) return receiptUnit.handle(c,o,body);
       const state = await progress(c, o), step = state.step;
       if (step === extra.ID) {
         if (body.step === step && body.action === 'accept') await available(step,1);
@@ -189,7 +193,7 @@ function createOffers({ db, stripe, env, mode, key, ready, available, makeOrder,
       return { ...state, clientSecret: inv.payment_intent.client_secret, method: original.payment_method };
     });
   }
-  return { session, action, paid, enabled, addon };
+  return { session, action, paid, enabled, addon, receiptUnit };
 }
 
 module.exports = { createOffers, offers, itemsFor, variantsReady, schema };

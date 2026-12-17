@@ -3,6 +3,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const {newDb} = require('pg-mem');
+const receipts = process.argv.includes('--receipts');
 const real = process.argv.includes('--stripe-test');
 const ID = 'extra-unit';
 const accept = {amount:4700,quantity:1,total:4700};
@@ -18,7 +19,7 @@ const mock = () => {
       },
       finalizeInvoice:async id=>{
         const i=invoices.get(id);
-        i.status='open'; i.payment_intent={amount:i.total,status:'requires_payment_method',client_secret:id+'_secret_x'};
+        i.status='open'; i.payment_intent={customer:i.customer,amount:i.total,status:'requires_payment_method',client_secret:id+'_secret_x'};
         return i;
       },
       retrieve:async id=>invoices.get(id),
@@ -55,6 +56,12 @@ async function run(f,option,path) {
       const create=resource.create.bind(resource);
       resource.create=(p,...args)=>create({...p,metadata:{...p.metadata,funnel:'isolated-proof'}},...args);
     }
+    const finalize=s.invoices.finalizeInvoice.bind(s.invoices);
+    s.invoices.finalizeInvoice=async(...args)=>{
+      const i=await finalize(...args);
+      if(i.metadata[f+'_step']) i.metadata.funnel=f+'-upgrade';
+      return i;
+    };
     const retrieve=s.invoices.retrieve.bind(s.invoices);
     s.invoices.retrieve=async(...args)=>{
       const i=await retrieve(...args);
@@ -87,10 +94,10 @@ async function run(f,option,path) {
         stripe_payment_intent_id,stripe_subscription_id,amount_cents,addon_eligible) VALUES($1,'test',$2,'paid','test@example.invalid','Test','Buyer','{}',now(),'cus_demo','pi_demo',$3,$4,$5)`,
         [id,option,option==='trial'?'sub_demo':null,option==='trial'?999:9700,path!=='old']);
     }
-    if (!real && f==='aag') {
+    if (!real && (receipts || f==='aag')) {
       // A paid base order must have a completed charge before a receipt can be final.
-      await db.query("UPDATE aag_orders SET stripe_invoice_id=$1 WHERE id=$2",['in_base',id]);
-      await db.query("INSERT INTO aag_charges(stripe_invoice_id,order_id,kind,amount_cents,state,shopify_order_name) VALUES('in_base',$1,$2,$3,'done','#BASE')",
+      await db.query("UPDATE "+f+"_orders SET stripe_invoice_id=$1 WHERE id=$2",['in_base',id]);
+      await db.query("INSERT INTO "+f+"_charges(stripe_invoice_id,order_id,kind,amount_cents,state,shopify_order_name) VALUES('in_base',$1,$2,$3,'done','#BASE')",
         [id,option==='trial'?'first':'single',option==='trial'?999:9700]);
     }
     const act=(step,action,extra={})=>I.upgrades.action(id,{step,token,action,supportsExtraUnit:path==='legacy'?false:path==='card'?true:4700,...extra});
@@ -107,6 +114,13 @@ async function run(f,option,path) {
       }
       return inv;
     };
+    const target=f==='gat'?'aag':'gat';
+    const request=(action='status',extra={})=>I.upgrades.action(id,{step:'receipt-unit',token,action,target,amount:4700,...extra});
+    if(receipts){
+      env[prefix+'_RECEIPT_ADDON']='test:'+target+':4700';
+      await assert.rejects(request('accept',{token:'bad'}),e=>e.status===403);
+      assert.equal((await request('accept')).status,'unavailable');
+    }
     assert.equal((await act(ID,'accept',accept)).step,1);
     await assert.rejects(act(1,'status',{token:'bad'}),e=>e.status===403);
     if(path==='pack'){
@@ -170,6 +184,58 @@ async function run(f,option,path) {
       assert.equal(end.offers.filter(x=>x.step===ID).length,Number(added));
       assert.equal(end.chargedTodayCents,(option==='trial'?999:9700)+(added?4700:path==='pack'?17700:0));
     }else assert.equal(end.addon?.chargedCents,added?4700:undefined);
+    if(receipts){
+      const base=option==='trial'?999:9700;
+      if(!real){
+        s.paymentIntents.retrieve=async()=>({status:'succeeded',customer:'cus_demo',payment_method:'pm_card',
+          currency:'usd',livemode:false,invoice:'in_base',amount_received:base});
+      }
+      const flag=prefix+'_RECEIPT_ADDON', saved=env[flag];
+      delete env[flag];
+      assert.equal((await request('accept')).status,'unavailable');
+      env[flag]=saved;
+      for(const bad of [{amount:3900},{amount:1},{target:f},{quantity:2},{method:'pm_other'}])
+        await assert.rejects(request('accept',bad),e=>e.status===400);
+      if(!real && f==='gat'){
+        await db.query("UPDATE gat_offer_choices SET state='done',product_id='all-american-greens',charged_cents=3900 WHERE step=4");
+        assert.equal((await request()).status,'unavailable');
+        await db.query("UPDATE gat_offer_choices SET state='declined',product_id=null,charged_cents=null WHERE step=4");
+      }
+      assert.equal((await request()).status,'ready');
+      const n=captures.length, out=await request('accept');
+      assert.ok(out.clientSecret && out.method);
+      const pid=out.clientSecret.split('_secret_')[0];
+      if(real){
+        await assert.rejects(s.paymentIntents.confirm(pid,{payment_method:'pm_card_chargeDeclined'}),e=>e.code==='card_declined');
+      }else{
+        const inv=await s.invoices.retrieve(pid);
+        inv.payment_intent.status='processing';
+        assert.equal((await request('accept')).status,'processing');
+        inv.payment_intent.status='requires_payment_method';
+      }
+      assert.equal(captures.length,n);
+      assert.equal((await request('accept')).clientSecret,out.clientSecret);
+      assert.equal((await request()).clientSecret,undefined);
+      const inv=await pay(out);
+      await assert.rejects(I.upgrades.paid({...inv,amount_paid:1}),/mismatch/);
+      if(option==='trial')await I.processPaidInvoice(inv);
+      const result=await request();
+      assert.equal(result.status,'paid');assert.equal(result.target,target);
+      assert.equal(result.previousCents,base+(added?4700:path==='pack'?17700:0));
+      assert.equal(result.amountCents,4700);assert.notEqual(result.orderName,result.originalOrderName);
+      await I.processPaidInvoice(inv);await I.processPaidInvoice(inv);
+      assert.deepEqual(await request('accept'),result);
+      assert.deepEqual((await I.summary(id,false)).receiptUnit,result);
+      assert.equal(captures.length,n+1);
+      const item=captures.at(-1).order;
+      assert.equal(item.lineItems.length,1);assert.equal(item.lineItems[0].priceSet.shopMoney.amount,'47.00');
+      assert.equal(item.lineItems[0].requiresShipping,false);
+      assert.equal(item.lineItems[0].title.startsWith(target==='gat'?'Great Again T':'All American Greens'),true);
+      assert.equal(item.customAttributes.find(a=>a.key==='Original Shopify order').value,result.originalOrderName);
+      assert.equal(item.shippingLines[0].priceSet.shopMoney.amount,'0.00');
+      if(real)assert.deepEqual(item.shippingAddress,captures[0].order.shippingAddress);
+      assert.equal(item.test,true);
+    }
     if(sub){
       const after=await s.subscriptions.retrieve(sub.id);
       assert.equal(after.status,sub.status);assert.equal(after.trial_end,sub.trial_end);
@@ -189,6 +255,6 @@ async function run(f,option,path) {
 }
 (async()=>{
   for(const f of ['gat','aag'])for(const option of ['trial','single'])
-    for(const path of real?['paid','pack','skip']:['paid','skip','pack','failedPack','void','legacy','card','old'])
+    for(const path of receipts?(real?['skip']:['skip','paid','pack']):real?['paid','pack','skip']:['paid','skip','pack','failedPack','void','legacy','card','old'])
       await run(f,option,path);
 })().catch(e=>{console.error(e.message,e.stack?.split('\n').slice(1,5));process.exitCode=1;});
