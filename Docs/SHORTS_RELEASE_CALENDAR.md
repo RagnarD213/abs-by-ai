@@ -123,6 +123,7 @@ Status: **Live** = in Blotato (re-read 2026-10-28); **Waitlist** = finished, on 
 
 | Sat Feb 6 | 4 | 9 AM | Make Time To Work Out With A Robot Lawn Mower (DS-29) | Queued |
 | Tue Feb 9 | 4 | 9 AM | Let AI Do Your Job So You Have Time To Work Out (DS-32) | Waitlist |
+| Tue Feb 16 | 4 | 9 AM | How To Do Chest Flies With Dumbbells (DS-79, gym) | Queued |
 
 Approved one-off exceptions kept: Sat Oct 31 noon Five Minute Exercises (DS-55), Thu Dec 10 5 PM Fat Millionaire (DS-05) beside Five Levels Of Pushups at 9 AM.
 

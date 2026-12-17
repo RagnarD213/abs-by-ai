@@ -4682,13 +4682,13 @@
    "claude": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-79.json, then execute Handoffs/video-editing/DS-79-how-to-do-chest-flies-with-dumbbells.md for \"How To Do Chest Flies With Dumbbells\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-79.json, then execute Handoffs/video-editing/DS-79-how-to-do-chest-flies-with-dumbbells.md for \"How To Do Chest Flies With Dumbbells\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
-   "state": "finalized",
-   "note": "How To Do Chest Flies With Dumbbells. Dan approved Round 5 December 15 and X3-C December 16. Both cover layouts installed. Five delivery checks and post wording await Dan. No video upload or schedule. See M6 Movies/Abs By AI/How To Do Chest Flies With Dumbbells/Setup/setup-receipt.json.",
+   "state": "uploaded",
+   "note": "How To Do Chest Flies With Dumbbells. Dan approved Round 5 unchanged, X3-C, post wording and pin. Blotato verified 2027-02-16 at 9 AM Central. YouTube 8706729, Instagram @danrosefit 8706728, Facebook 8706726. Public covers and YouTube pin due after release. Docs/DS79_SETUP_RECEIPT_20261216.md",
    "unattended": false,
    "intakeKey": "SHOOT-20261023-4",
    "order": 181,
    "updated": "2026-12-16",
-   "rev": 16,
+   "rev": 17,
    "syncedRev": 2,
    "by": "Codex",
    "hold": "",
@@ -4696,7 +4696,7 @@
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/DS-79-how-to-do-chest-flies-with-dumbbells.md` for DS-79 \"How To Do Chest Flies With Dumbbells\". Use `.claude/skills/longform-edit/SKILL.md` for take selection, audio and colour, and `.claude/skills/shorts/SKILL.md` for vertical finishing as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire DS-79`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set DS-79 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
    "editor": "Codex",
    "needs": "",
-   "completed_at": 1797466115.748571
+   "completed_at": 1797468077.8878322
   },
   {
    "id": "DS-80",

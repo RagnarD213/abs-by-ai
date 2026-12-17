@@ -1,0 +1,32 @@
+{
+  "id": "8706729",
+  "platform": "youtube",
+  "account": "46963",
+  "scheduled_at": "2027-02-16T15:00:00.000Z",
+  "title": "How To Do Chest Flies With Dumbbells",
+  "topic": "How To Do Chest Flies With Dumbbells",
+  "format": "short",
+  "treatment": "question",
+  "prompt": "If you could keep just one chest exercise, are you taking flies or presses?",
+  "desired": {
+    "target": {
+      "title": "How To Do Chest Flies With Dumbbells",
+      "targetType": "youtube",
+      "thumbnailUrl": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/46318907-9ebe-4c89-9635-e5992287ff73.jpg",
+      "isMadeForKids": false,
+      "privacyStatus": "public",
+      "containsSyntheticMedia": false,
+      "shouldNotifySubscribers": true
+    },
+    "content": {
+      "text": "How To Do Chest Flies With Dumbbells\n\nSo press at the bottom, fly at the top, and keep those elbows bent the whole time.\n\nFootage by Gaintrust Bodybuilding\nhttps://www.youtube.com/watch?v=Xe2LudDf1sQ&t=28s\n\nhttps://sixpackabs.com/?utm_source=youtube&utm_medium=short&utm_campaign=chest-flies-with-dumbbells&utm_content=ds79-chest-flies-with-dumbbells\n\nIf you could keep just one chest exercise, are you taking flies or presses?\n\n#ChestFly #ChestWorkout #GymTips #Shorts",
+      "platform": "youtube",
+      "mediaUrls": [
+        "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/5ec9d9e6-d455-478c-8a8d-0147c651617a.mp4"
+      ]
+    },
+    "accountId": "46963"
+  },
+  "caption_only": true,
+  "placement": "description and requested pin"
+}

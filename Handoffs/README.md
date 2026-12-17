@@ -432,7 +432,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## Recently retired (do not run)
 
-- [How To Do Chest Flies With Dumbbells, SFC Setup](handoff-20261215-ds79-chest-flies-with-dumbbells-setup.md), 2026-12-16. Started on M6. X3-C approved and installed. Release and post wording pending. See [decisions](../Docs/DAN_DECISIONS.md).
+- [How To Do Chest Flies With Dumbbells, SFC Setup](handoff-20261215-ds79-chest-flies-with-dumbbells-setup.md), 2026-12-16. X3-C installed. [Three schedules verified for February 16, 2027](../Docs/DS79_SETUP_RECEIPT_20261216.md).
 
 - [AD | All American Greens: Can This Green Powder Fight Hunger?, unused Round 7](handoff-20261216-RA-45-round7-aag-s03.md) · 2026-12-16. Dan approved Round 6. No further edit was requested.
 

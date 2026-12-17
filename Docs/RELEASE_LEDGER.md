@@ -4,6 +4,8 @@ Set-up videos waiting only for scheduled release or automatic top-up. Read the [
 
 ## Setup records
 
+**DS-79:QUEUED:2026-12-16:M6.** How To Do Chest Flies With Dumbbells. Round 5 unchanged and X3-C. February 16, 2027, 9 AM Central. YouTube 8706729, Facebook 8706726, Instagram @danrosefit 8706728. Check public tiles, captions and comments after release. [Receipt](DS79_SETUP_RECEIPT_20261216.md).
+
 **DS-34 HOLD 2026-11-14, Codex.** Setup complete; A installed; Jan11-9AM shared waitlist. Next: automatic top-up. `Docs/DS34_SETUP_COMPLETION_20261114.md`.
 
 **SL13:HOLD:2026-11-08:Codex01a1b65a.** `Docs/SL13_SETUP_RECEIPT_20261108.md`;Jan28-6PM,Jan30-9AM/6PM-waitlist;shared-top-up-next.
@@ -107,3 +109,4 @@ Set-up videos waiting only for scheduled release or automatic top-up. Read the [
 **RO-03 - QUEUED 2026-10-10, Claude.** YouTube Dec 20, socials Dec 21. Then: captions, article. `Docs/RO03_SETUP_RECEIPT_20261010.md`.
 
 ## Verified queue updates
+- 2026-12-17 `ds79-chest-flies-with-dumbbells` queued for 2027-02-16T15:00:00+00:00
