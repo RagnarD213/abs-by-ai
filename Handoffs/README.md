@@ -19,7 +19,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [How To Use The Glute Bridge Machine, SFC Setup](handoff-20261215-ds85-glute-bridge-machine-setup.md), 2026-12-15. Round 4 approved. Dan starts Codex on M6 with eight blind covers.
 
 
-- [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 2](video-editing/RA-38-round-2-counter.md), 2026-12-15. **Dan starts now in Codex on M6.** GPT-6.3 Astra, Max effort. Existing work on M2. Compare twelve realistic opening snack arrangements on the filmed take. Preserve the five plates. Await Dan’s choice before proceeding.
 
 
 
@@ -430,6 +429,9 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 3](video-editing/RA-38-round-3-pile.md), 2026-12-16. Started by Dan in Codex on M6, continuing on M2.
+- [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 2](video-editing/RA-38-round-2-counter.md), 2026-12-15. Dan reviewed all twelve options and requested Round 3.
 
 - [What To Do Your First Day At The Gym Setup](handoff-20261213-ds95-first-day-at-the-gym-setup.md), 2026-12-16. Completed on M6. [Scheduled for February 18](../Docs/DS95_SETUP_RECEIPT_20261216.md).
 
