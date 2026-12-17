@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [AD | All American Greens L04: Gummy Bears vs. Greens Powder, Round 4](video-editing/RA-39-round-4-locked-counter.md) · 2026-12-16. Dan starts Codex on M6. Counter 01, the entire right side and gummy pile 2 are locked.
+
 
 - [AD | All American Greens: Can This Green Powder Fight Hunger?, paid setup](handoff-20261216-ra45-aag-s03-ad-setup.md) · 2026-12-16. Dan approved the full portrait cut. He starts Codex on M6 for eight blind cover options.
 
