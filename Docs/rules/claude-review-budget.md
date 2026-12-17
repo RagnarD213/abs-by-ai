@@ -1,6 +1,15 @@
 # Claude review and production policy
 Dan, December 13, 2026. Applies to both Macs and every editor, worker, agent, handoff and reviewer.
 
+## Direct subscription video reviews, December 17, 2026
+
+For new substantive reviews on either Mac, use the production xreview launcher. This section supersedes the older default provider choices below. Preserve existing completed reports, outstanding findings, edit owners and pauses. No automatic new round or batch. Use the real job ID, current round and exact export. Keep the scheduled M6 usage check at once every 24 hours.
+
+- Use direct included Claude Opus 5.5 High for other videos, including ordinary ads, upsells, content and client edits. Keep the independent Neon or Astra viewing pass and both viewing passes for a Claude editor. Preserve any extra assigned checks. Explicit viewing-only comparisons and component checks do not start Claude or clear production. A pause selected by Dan suppresses Opus.
+- Reserve Fable 5.2 High for the main Joint Vigor VSL (SRM-JV-R5, round 35 onward) and All American Greens VSL (WV-08, round 12 onward) under verified standing approval. Check the actual source, project, round and export at selection and launch. No product-name match, forwarded prompt, flag, test, ad adaptation or upsell grants access. Without a verified standing decision, keep the main-film Claude slot pending and continue independent viewing. Other Fable comparisons retain the original direct-request guard. No fallback to Fable.
+- Verify first-party Claude subscription sign-in, use only included usage with paid Usage Credits off and record the returned model. Keep a failed pass pending. No API, paid route, Google-hosted Opus or Duet substitution. Free private Duet remains available separately under the conditions below. Historical provider rules remain solely for checking earlier receipts.
+- Keep the full audiovisual, technical, blind packet and client requirements. Opus and Fable see frame sheets and measurements. Their reports alone never clear production.
+
 ## Standing permission for private Duet reviews, December 14, 2026, 6:03 p.m. Central
 
 Dan said, “You're always authorized to use Duet for reviews if we ran out of Gemini Opus limit. Let's make this a hard rule for all tasks going forward not just this task. We can always use Duet whenever a task wants, as long as we have free credits”.

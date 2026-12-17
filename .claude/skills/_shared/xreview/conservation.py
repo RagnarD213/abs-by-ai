@@ -15,7 +15,9 @@ UTC = dt.timezone.utc
 INSTALLED = dt.datetime(2026,12,13,20,18,21,tzinfo=UTC)
 EARLY = dt.datetime(2026,12,14,19,56,52,280000,tzinfo=UTC)
 RESET = dt.datetime(2026,12,17,16,tzinfo=UTC)
-POLICY = 'review-budget-20261213'
+OLD_POLICY = 'review-budget-20261213'
+POLICY = 'review-direct-20261217'
+DIRECT = dt.datetime(2026,12,17,19,45,18,tzinfo=UTC)
 GOOGLE = 'claude-opus-5-5-high'
 HOME = Path.home()/'.absbyai-editroute'/'claude-budget'
 HOST = socket.gethostname().lower().split('.')[0]
@@ -61,7 +63,40 @@ def joint_vigor(job, kind):
         return False
     return bool(re.search(r'\b(?:SRM JV R5|JOINT VIGOR)\b', label))
 
-def select(editor,tier,job,kind,at,hold=False):
+# Match a canonical production identity, not a product mention or a generic VSL.
+MAIN = {'SRM-JV-R5': ('Joint Vigor VSL',35), 'WV-08': ('All American Greens VSL',12)}
+def main_film(job,kind):
+    key=job.split()[0].upper() if job.split() else ''
+    if key not in MAIN:
+        return None
+    label=re.sub('[^A-Z0-9]+',' ',(job+' '+kind).upper())
+    if re.search(r'\b(?:UP ?SELLS?|DOWN ?SELLS?|OTO|BUMP|SHORTS?|CUTDOWN|CONTENT|RA|RO|REEL|VERTICAL|SQUARE)(?=\b|[0-9])',label):
+        return None
+    if ('JOINT VIGOR' in label and key!='SRM-JV-R5') or ('ALL AMERICAN GREENS' in label and key!='WV-08'):
+        return None
+    return key
+
+
+def select(editor,tier,job,kind,at,hold=False,*,legacy=False,number=None):
+    if at.tzinfo is None:
+        raise ValueError('Timezone required')
+    if legacy or at < DIRECT:
+        return historical(editor,tier,job,kind,at,hold)
+    # Standard run is a substantive review. Explicit AV-only checks stay AV-only.
+    watches,_ = historical(editor,tier,job,kind,at,True)
+    film=main_film(job,kind)
+    if film:
+        if type(number) is int and number>=MAIN[film][1]:
+            return watches+['fable'],'claude-max'
+        return watches,None
+    if hold:
+        return watches,None
+    if editor in ('astra','sol','neon'):
+        watches=watches[:1]
+    return watches+['opus'],'claude-max'
+
+
+def historical(editor,tier,job,kind,at,hold=False):
     if at.tzinfo is None or tier not in ('routine','critical'):
         raise ValueError('Invalid review time or tier')
     google=eligible(job,kind)
@@ -115,10 +150,47 @@ def check_grant(row,title,number,digest,consume):
             f.write(digest)
     return ident
 
-def route(editor,tier,only,job,kind,at,title='',number=None,digest=None):
+# Only a separately verified, installed user decision for these two films qualifies.
+APPROVAL_HASHES={
+    'cf315b4085ff8c5cfcf24348d4ae31bbc214e0fe7a12dc29b7fc934689ff661b',
+    '60703c003c9e7f570345c86c903d9b0ac517e07be49cfa4c4bb800cd9759eacf',
+}
+
+def standing(job,kind,number,digest,source):
+    # Use the actual resolved source tree. A title, environment or flag alone
+    # cannot expand an exception to a different job or an earlier round.
+    key=main_film(job,kind)
+    if not key or type(number) is not int or number<MAIN[key][1] or not source:
+        return None
+    path=Path(source).resolve()
+    root=next((p for p in path.parents if p.parent.name=='_edit_work'),None)
+    if not root or root.name!=key or not re.fullmatch('[0-9a-f]{64}',digest or ''):
+        return None
+    relative=path.relative_to(root)
+    rounds=[int(m[1]) for part in relative.parts if (m:=re.fullmatch(r'r(?:ound)?(\d+)',part,re.I))]
+    if not rounds or rounds[-1]!=number or not main_film(key,str(relative)):
+        return None
+    # Match the installed first-party decision on this Mac. Missing or
+    # revoked decisions never authorize a launch. No prompt/flag override.
+    try:
+        decision=json.loads((HOME/'main-vsl-approval.json').read_text())
+        turn=decision['user_turn']
+        if (turn['role']!='user' or not turn['id'] or not isinstance(turn['text'],str)
+                or hashlib.sha256(turn['text'].encode()).hexdigest() not in APPROVAL_HASHES
+                or hashlib.sha256(json.dumps(turn,sort_keys=True).encode()).hexdigest()!=decision['user_turn_sha256']
+                or decision['scope']!={k:v[1] for k,v in MAIN.items()} or decision['provider']!='claude-max'
+                or decision['model']!='claude-fable-5-2' or decision['active'] is not True
+                or not re.fullmatch('[0-9a-f]{64}',decision['user_turn_sha256'])):
+            return None
+    except (OSError,ValueError,KeyError,TypeError):
+        return None
+    return 'standing:'+hashlib.sha256(json.dumps([decision,key,number,digest],sort_keys=True).encode()).hexdigest()
+
+
+def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=None):
     hold=paused() if at>=EARLY else False
-    names,provider=select(editor,tier,job,kind,at,hold)
-    auth=None
+    names,provider=select(editor,tier,job,kind,at,hold,number=number)
+    auth=standing(job,kind,number,digest,source) if 'fable' in names else None
     if only:
         requested=only.split(',')
         if requested==['duet'] and at>=FREE_DUET and not hold:
@@ -130,8 +202,19 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None):
         if 'fable' in requested:
             if at<RESET:
                 raise ValueError('Claude review pause')
-            auth=grant(title,number,digest)
+            if 'opus' in requested:
+                raise ValueError('Only one Claude reviewer per job')
+            auth=auth or grant(title,number,digest)
+            provider='claude-max'
+        elif set(requested)<=AV:
+            provider=None
         names=requested
+    if not only and 'fable' in names and not auth:
+        # Run the independent viewing work even with a pending Claude slot.
+        names=[name for name in names if name!='fable']
+        provider=None
+    if 'fable' not in names:
+        auth=None
     return names,dict(policy=POLICY,job=job,kind=kind,at=at.isoformat(),paused=hold,provider=provider,
                       approved=names,authorization=auth,editor=editor,tier=tier,title=title,number=number,digest=digest)
 
@@ -140,11 +223,14 @@ def guard(name,consume=False):
     if not c or name not in c['approved']:
         raise ValueError('Direct Claude reviews disabled. Use xreview.')
     if name=='fable':
+        allow=standing(c['job'],c['kind'],c['number'],c['digest'],c.get('file'))
+        if allow and allow==c.get('authorization') and now()>=DIRECT and c['provider']=='claude-max':
+            return 'claude-max'
         if now()<RESET or not c.get('authorization') or grant(c['title'],c['number'],c['digest'],consume)!=c['authorization']:
             raise ValueError('Unauthorized Fable review')
         return 'claude-max'
-    names,p=select(c['editor'],c['tier'],c['job'],c['kind'],now(),paused())
-    if name!='opus' or name not in names or p!=c['provider']:
+    names,p=select(c['editor'],c['tier'],c['job'],c['kind'],now(),paused(),number=c['number'])
+    if name!='opus' or name not in names or p!=c['provider'] or p!='claude-max':
         raise ValueError('Opus route changed. Reconcile the outstanding checks.')
     return p
 

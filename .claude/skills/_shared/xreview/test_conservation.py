@@ -206,7 +206,7 @@ class Review(unittest.TestCase):
         token=c.CONTEXT.set(policy)
         try:
             with patch.object(c,'now',return_value=c.RESET):
-                self.assertTrue(x.command('opus',self.base,'',{})[0].endswith('/agy'))
+                with self.assertRaises(ValueError):x.command('opus',self.base,'',{})
                 with patch.object(c,'paused',return_value=True),self.assertRaises(ValueError):c.guard('opus')
         finally:c.CONTEXT.reset(token)
     def test_unused_antigravity_after_rollover(self):

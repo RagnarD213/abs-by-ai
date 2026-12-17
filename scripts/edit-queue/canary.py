@@ -135,6 +135,11 @@ def offline(root,cfg,row):
                 names,provider=c.select(editor,'critical','sample',kind,t)
                 if 'fable' in names or not set(names)&c.AV or ('opus' in names and kind=='VSL' and provider!='antigravity'):
                     raise ValueError('Unsafe reviewer selection')
+        for job,kind,number,reviewer in [('RA-40','ad',1,'opus'),('WV-08','VSL',12,'fable'),
+                                        ('SRM-JV-R5','VSL',35,'fable'),('SRM-JV-OTO1-R2','upsell',6,'opus')]:
+            names,provider=c.select(editor,'critical',job,kind,c.DIRECT,number=number)
+            if provider!='claude-max' or set(names)-c.AV!={reviewer} or not c.AV.intersection(names):
+                raise ValueError('Wrong direct review selection')
         for name in ('queue_review.py','xreview.py','conservation.py'):
             compile((xr/name).read_text(),name,'exec')
         row['model']='xreview'

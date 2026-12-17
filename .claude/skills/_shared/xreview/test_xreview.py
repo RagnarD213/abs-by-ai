@@ -133,7 +133,7 @@ class TestReview(unittest.TestCase):
     def test_clearance(self):
         with tempfile.TemporaryDirectory() as t:
             path=Path(t)/'merged.json'
-            names=x.route('opus','routine')
+            names=x.legacy_route('opus','routine')
             reports={n:dict(report(issue()),sha256='abc',model=x.MODELS[n]) for n in names}
             for n,r in reports.items():
                 x.save(path.parent/(n+'.json'),r)

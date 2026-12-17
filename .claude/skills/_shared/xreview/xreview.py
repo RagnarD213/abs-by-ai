@@ -87,8 +87,11 @@ def receipt_route(m, editor, job_name):
             raise ValueError('Missing policy evidence')
         return legacy_route(editor, m['tier'], short=m['short'])
     at = dt.datetime.fromisoformat(stamp['at'])
-    if stamp.get('policy') == policy_rules.POLICY:
-        names,provider=policy_rules.select(editor,m['tier'],stamp['job'],stamp['kind'],at,stamp['paused'])
+    if stamp.get('policy') in (policy_rules.OLD_POLICY, policy_rules.POLICY):
+        if 'fable' in stamp.get('approved',[]) and not re.fullmatch(r'standing:[a-f0-9]{64}',stamp.get('authorization') or ''):
+            raise ValueError('Missing Fable policy evidence')
+        names,provider=policy_rules.select(editor,m['tier'],stamp['job'],stamp['kind'],at,stamp['paused'],
+            legacy=stamp['policy']==policy_rules.OLD_POLICY,number=m['round'])
         names,provider=policy_rules.with_promo(names,provider,at,stamp.get('promo_for_opus',False))
         if (names!=stamp['approved'] or stamp['provider']!=provider or stamp['editor']!=editor or
             stamp['tier']!=m['tier'] or stamp['number']!=m['round'] or stamp['digest']!=m['sha256'] or
@@ -295,7 +298,7 @@ def prepare(video, packet, brief, checks, digest, frames):
 
 def clean_env():
     env = {k:v for k,v in os.environ.items() if not k.startswith(
-        ('EDIT_OWNER','EDIT_BATCH_', 'GATE_', 'CODEX_THREAD_ID', 'CODEX_SESSION_ID', 'CLAUDE_CODE_SESSION_ID', 'CLAUDE_CODE_HOST_SESSION_ID', 'OPENAI_', 'CODEX_API_', 'ANTHROPIC_', 'CLAUDE_CODE_USE_', 'GEMINI_', 'GOOGLE_', 'VERTEX_'))}
+        ('EDIT_OWNER','EDIT_BATCH_', 'GATE_', 'CODEX_THREAD_ID', 'CODEX_SESSION_ID', 'CLAUDE_CODE_SESSION_ID', 'CLAUDE_CODE_HOST_SESSION_ID', 'OPENAI_', 'CODEX_API_', 'ANTHROPIC_', 'CLAUDE_CODE_USE_', 'CLAUDE_CODE_OAUTH_', 'CLAUDE_CONFIG_DIR', 'CLAUDE_CODE_API_KEY', 'GEMINI_', 'GOOGLE_', 'VERTEX_'))}
 
 
     # launchd and ssh do not inherit the interactive PATH.
@@ -323,16 +326,19 @@ def command(name, folder, prompt, env):
                 '--json','--output-schema','schema.json',prompt]
     if name!='neon':
         provider=policy_rules.guard(name)
-        if provider=='antigravity':
-            return [str(Path.home()/'.local/bin/agy'),'--model',policy_rules.GOOGLE,'--effort','high',
-                    '--disable-slash-commands','--output-format','json','--json-schema',str(folder/'schema.json'),
-                    '--print-timeout','90m','--add-dir',str(folder),'-p',prompt]
+        if provider!='claude-max':
+            raise ValueError('Direct included Claude subscription required')
     if name == 'neon':
         return ['agy','--model',model,'--disable-slash-commands','--output-format','json',
                 '--json-schema',str(folder/'schema.json'),'--print-timeout','90m','--add-dir',str(folder),'-p',prompt]
-    auth = json.loads(status('claude','auth','status'))
-    if not auth.get('loggedIn') or auth.get('authMethod') != 'claude.ai' or auth.get('subscriptionType') != 'max':
-        raise ValueError('Claude Max login required')
+    auth = sp.run(['claude','auth','status'],env=env,cwd=folder,capture_output=True,text=True,timeout=30)
+    info = json.loads(auth.stdout or '{}')
+    if (auth.returncode or info.get('loggedIn') is not True or info.get('authMethod')!='claude.ai'
+            or info.get('apiProvider')!='firstParty' or info.get('subscriptionType') not in ('max','ultra')
+            or info.get('apiKeySource')):
+        raise ValueError('Direct Claude subscription login required on '+policy_rules.HOST)
+    # Record only the verified plan and provider, never an account identifier.
+    policy_rules.CONTEXT.get()['subscription']={k:info[k] for k in ('authMethod','apiProvider','subscriptionType')}
     agents = folder/'.claude/agents'
     agents.mkdir(parents=True)
     shutil.copyfile(HERE.parents[2]/'agents/ra-reviewer.md', agents/'ra-reviewer.md')
@@ -383,6 +389,9 @@ def response(name, file, record):
         else:
             if event.get('is_error') or set(event.get('modelUsage', {}))!={MODELS[name]}:
                 raise ValueError('Claude review failed or wrong model: ' + str(event.get('result'))[:300])
+            if event.get('isExtraUsage') or event.get('is_extra_usage') or event.get('billing_source') in ('extra_usage','api'):
+                raise ValueError('Unexpected Claude billing route')
+            record['returned_model']=MODELS[name]
             text = event['result']
     if isinstance(text, dict):
         return text
@@ -523,8 +532,11 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                 if signal:
                     signal('start',model=name)
                 if name not in WATCH:
+                    if sha(Path(c['file']))!=digest:
+                        raise ValueError('Original video changed before Claude launch')
                     policy_rules.guard(name,consume=True)
                     if not google:
+                        rec['subscription']=c['subscription']
                         env['ABS_REVIEW_PACKET']=str(folder)
                         (folder/'.launch.json').write_text(json.dumps(dict(pid=os.getpid(),model=name,
                             expires=time.time()+60,sha256=digest,prompt=hashlib.sha256(prompt.encode()).hexdigest())))
@@ -625,7 +637,7 @@ def prior_watch(out,name,proof,duration):
             r=read(file)
             if r.get('error') or r['model']!=proof['model'] or r['sha256']!=proof['file']:
                 continue
-            if m.get('review_route',{}).get('policy')==policy_rules.POLICY and m.get('review_proof',{}).get(name)!=fingerprint(proof):
+            if m.get('review_route',{}).get('policy') in (policy_rules.OLD_POLICY,policy_rules.POLICY) and m.get('review_proof',{}).get(name)!=fingerprint(proof):
                 continue  # newer receipts require the full evidence key
             verify({k:r[k] for k in read(HERE/'schema.json')['required']},name,duration)
             return r
@@ -676,11 +688,17 @@ def run(a):
         kind = job_kind(job, a.kind)
         ident=os.getenv('EDIT_REVIEW_JOB') or os.getenv('EDIT_BATCH_JOB') or os.getenv('GATE_GROUP','').removeprefix('work:') or job.name
         label=ident+' '+job.name
+        # Nested review folders and queue variants inherit the exact source job.
+        for parent in video.parents:
+            if parent.parent.name=='_edit_work':
+                if parent.name.upper() in policy_rules.MAIN:
+                    label=parent.name+' '+label
+                break
         kind+=' '+(a.title or '')
         tier='critical' if a.tier=='critical' or policy_rules.eligible(label,kind) else classify(label,kind)
         checks = Path(a.checks) if a.checks else SKILLS/skill(ident, kind)/'SKILL.md'
         names,policy=review_route(a.editor,tier,a.only,False,label,kind,policy_rules.now(),
-                                  title=a.title or job.name,number=a.round,digest=digest)
+                                  title=a.title or job.name,number=a.round,digest=digest,source=str(video))
         # Dan's standing permission. This path consumes only a private receipt, never uploads
         # or starts Duet. A missing or invalid receipt cannot clear any reviewer.
         duet_source=out
@@ -713,7 +731,7 @@ def run(a):
         inputs={k:sha(v) for k,v in [('plan.md',brief),('checks.md',checks),('VIDEO-RULES.md',rules)]}
         # Legacy client wrappers look for comparison reports in their own job
         # directory. Preserve that contract without overwriting a production receipt.
-        if a.only=='duet' or (a.only and (out/'merged.json').exists() and not read(out/'merged.json')['test_only']):
+        if a.only in ('duet','fable') or (a.only and (out/'merged.json').exists() and not read(out/'merged.json')['test_only']):
             out=out/'comparisons'/fingerprint(sorted(names))
             out.mkdir(parents=True,exist_ok=True)
         current=out/'merged.json'
@@ -726,6 +744,16 @@ def run(a):
                 if expected==m['reviewers'] and all(sha(out/(n+'.json'))==m['hashes'][n] for n in expected):
                     print('Existing exact review retained',current)
                     return int(bool(m['findings']) or m['verdict']!='SHIP')
+            # Never relaunch a completed Claude pass just to repair AV on an
+            # exact legacy packet. Keep the original receipt and route for this retry.
+            if (not a.only and not m['test_only'] and m['failures'] and m['editor']==a.editor
+                    and m['sha256']==digest and m['round']==a.round and m['inputs']==inputs
+                    and m['tier']==tier and set(m['failures']) <= WATCH|{'watch'}
+                    and m.get('review_route',{}).get('policy')==policy_rules.OLD_POLICY):
+                original=receipt_route(m,a.editor,job.name)
+                if set(original) & {'opus','duet'}:
+                    policy=m['review_route']
+                    names=original
         # Invalidate old clearance even if a new preflight subsequently fails.
         prior = [p for p in out.iterdir() if p.name in {*(n+'.json' for n in MODELS), 'merged.json','merged.md','answers.json'}]
         if prior:
@@ -763,7 +791,7 @@ def run(a):
                 def group(models):
                     for model in models:
                         proof={'comparison':bool(a.only),'inputs':inputs,'file':digest,'round':a.round,'editor':a.editor,'model':MODELS[model],
-                               'tier':tier,'provider':policy['provider'] if model in ('opus','duet') else None,
+                               'tier':tier,'provider':policy['provider'] if model in ('opus','duet','fable') else None,
                                'evidence':{'schema.json':evidence['schema.json']} if model in WATCH else evidence,
                                'instructions':sha(HERE/'BRIEF.md')}
                         key=hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()
@@ -776,12 +804,15 @@ def run(a):
                             reports[model]=r
                             print(MODELS[model],r['verdict'],r.get('error',''),flush=True)
                             continue
-                        if memo.exists() and model!='fable':
+                        reusable=model!='fable' or (policy.get('authorization') or '').startswith('standing:')
+                        if memo.exists() and reusable:
                             cached=read(memo)
                             if cached['proof']==proof and cached['hash']==fingerprint(cached['report']):
                                 r=cached['report']
                         if not r and model in WATCH:
                             r=prior_watch(out,model,proof,duration)
+                        if r and model in ('opus','fable') and policy['provider']=='claude-max' and policy['policy']==policy_rules.POLICY:
+                            verify_direct(r,model)
                         if r:
                             verify({k:r[k] for k in read(HERE/'schema.json')['required']},model,duration)
                             print('Retained exact review',model,flush=True)
@@ -794,14 +825,14 @@ def run(a):
                                 r = review(model, packet, clip, duration, digest, a.timeout, event)
                             finally:
                                 policy_rules.CONTEXT.reset(token)
-                            if not r.get('error') and model!='fable':
+                            if not r.get('error') and reusable:
                                 save(memo,dict(proof=proof,report=r,hash=fingerprint(r)))
                         save(out/(model+'.json'), r)
                         reports[model] = r
                         print(model, r['seconds'], r['verdict'], r.get('error',''), flush=True)
                 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-                    # Neon and subscription Opus use the same exclusive official CLI.
-                    # Finish the watching pass first. Neither may collide with the other.
+                    # Historical replay keeps its original ordering. Current direct
+                    # Claude work runs independently of Google's viewing slot.
                     google=[n for n in ('neon','opus') if n in names and (n=='neon' or policy['provider']=='antigravity')]
                     jobs=[pool.submit(group,google)] if google else []
                     if 'astra' in names:
@@ -810,6 +841,12 @@ def run(a):
                     for future in jobs:
                         future.result()
             merged = merge(reports, names)
+            if not a.only and policy['policy']==policy_rules.POLICY and 'fable' not in names:
+                expected,_=policy_rules.select(a.editor,tier,label,kind,
+                    dt.datetime.fromisoformat(policy['at']),policy['paused'],number=a.round)
+                if 'fable' in expected:
+                    merged['failures']['fable']='Pending verified main VSL authorization, source and round'
+                    merged['verdict']='INCOMPLETE'
             if sha(video) != digest:
                 merged['failures']['delivery'] = 'Video changed during review'
                 merged['verdict'] = 'INCOMPLETE'
@@ -835,6 +872,14 @@ def run(a):
             return 2 if merged['failures'] else int(bool(merged['findings']) or merged['verdict'] != 'SHIP')
 
 
+def verify_direct(r,n):
+    sub=r.get('subscription') or {}
+    if (r.get('provider')!='claude-max' or r.get('returned_model')!=MODELS[n]
+            or sub.get('authMethod')!='claude.ai' or sub.get('apiProvider')!='firstParty'
+            or sub.get('subscriptionType') not in ('max','ultra')):
+        raise ValueError('Unverified direct Claude review')
+
+
 def clearance(path, digest, editor, critical=False):
     path = Path(path)
     m = read(path)
@@ -854,9 +899,11 @@ def clearance(path, digest, editor, critical=False):
             if stamp.get('provider')!='duet-promo-only':
                 raise ValueError('Wrong Duet route')
             verified_duet(r,digest,m['round'],m['duration'])
-        if n=='opus' and stamp.get('policy')==policy_rules.POLICY:
+        if n in ('opus','fable') and stamp.get('policy') in (policy_rules.OLD_POLICY,policy_rules.POLICY):
+            if stamp['policy']==policy_rules.POLICY and dt.datetime.fromisoformat(stamp['at'])>=policy_rules.DIRECT:
+                verify_direct(r,n)
             if r.get('provider')!=stamp['provider']:
-                raise ValueError('Wrong Opus provider')
+                raise ValueError('Wrong Claude provider')
             if stamp['provider']=='antigravity' and (r.get('returned_model')!=policy_rules.GOOGLE or
                     not r.get('conversation_id') or r['quota'].get('access')!='consumer' or r['quota']['weekly']['remaining_fraction']<=0):
                 raise ValueError('No verified Google Opus pass')
