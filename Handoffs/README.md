@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [AD | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, paid setup](handoff-20261217-ra43-aag-s01-ad-setup.md) · December 17, 2026. Portrait finalized. Dan starts Codex on M6, GPT-6.3 Astra, High. Eight blind portrait thumbnails first.
+
 - [AD | All American Greens L04: Gummy Bears vs. Greens Powder, Round 4](video-editing/RA-39-round-4-locked-counter.md) · 2026-12-16. Dan starts Codex on M6. Counter 01, the entire right side and gummy pile 2 are locked.
 
 
@@ -23,7 +25,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 
 
-- [All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, Round 5](video-editing/RA-43-round-5-capsules-and-pads.md), 2026-12-15. **OPEN for Dan to start now in Codex on M6.** GPT-6.3 Astra, High. Continue on M2 with counter C. Keep set 2 sand stoneware and the sprouts. Revise only the charcoal pile and pad alignment in motion. Full render held.
 
 - [AD | All American Greens: Does Your Soup Contain Toxins?, Round 5](handoff-20261214-RA-55-round5-aag-l08.md), December 14, 2026. [Round 4 reviewed](http://127.0.0.1:18960/). Dan starts on M2 in Codex. Three hand grips, a direct cut and three full-screen phone designs. No full render.
 
@@ -44,7 +45,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [AD | All American Greens Upsell 1: Pre-Paid Packs, website setup](handoff-20261216-wv09-aag-pre-paid-packs-website-setup.md), 2026-12-16. Round 5 approved. Dan starts Codex on the M6. Unlisted YouTube hosting, one fallback image and first upsell preview. No live change.
 
-- [All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, Round 3](video-editing/RA-43-round-3-lower-counter.md), December 13, 2026. Dan starts now in Codex with GPT-6.3 Astra, High. Existing M2 edit. Compare three lower counters in motion before the full render.
 
 
 
