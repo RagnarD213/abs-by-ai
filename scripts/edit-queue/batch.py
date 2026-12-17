@@ -422,7 +422,9 @@ def fingerprints(fresh_probe=False):
 
 # ---- Background file access (2026-11-18). The launchd Python, not a chat's shell, must be able to use the
 # drives: on Nov 17-18 it could not write the M2 work drive or the M6's Videos to Review folder.
-PROBE_DIR = '.absbyai-batch-probe'   # + '-<host>': one private folder per Mac per checked folder, never a link
+# Both original names return EINVAL on the shared review drive. Use a
+# fresh private namespace and leave the unreadable entries untouched.
+PROBE_DIR = '.absbyai-batch-check'   # + '-<host>': one private folder per Mac per checked folder, never a link
 PROBE_FILES = ('probe.txt','probe-renamed.txt')   # the only names cleanup ever removes
 REQUIRED_PROBE_LABELS = ('Videos to Review', 'internal work folder')
 PROBE_TIMEOUT_S = 60
