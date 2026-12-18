@@ -18,11 +18,12 @@ import sys
 import tempfile
 import time
 import uuid
+import conservation as policy_rules
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get('EDIT_QUEUE_PROJECT_ROOT', HERE.parents[3]))
 SKILLS = ROOT/'.claude/skills'
-MODELS = dict(opus='claude-opus-5-5', fable='claude-fable-5-2',
+MODELS = dict(duet='Duet (promo-only)', opus='claude-opus-5-5', fable='claude-fable-5-2',
               astra='gpt-6.3-astra', neon='gemini-4-neon-high')
 WATCH = {'astra', 'neon'}
 PAIRS = dict(opus=['astra', 'neon'], fable=['astra', 'neon'],
@@ -32,6 +33,10 @@ ALERT = re.compile(r'\bwarn(?:ing)?\b|⚠|suspend(?:ed)?|suspension|unusual acti
 
 
 def route(editor, tier, only=None, short=False):
+    return policy_rules.route(editor,tier,only,'','',policy_rules.now())[0]
+
+
+def legacy_route(editor, tier, only=None, short=False):
     if only:
         names = only.split(',')
         if len(set(names)) != len(names) or set(names) - MODELS.keys():
@@ -51,6 +56,87 @@ def classify(job, kind=''):
     if re.search(r'\b(CLIENT|SRM|JV|JOINT VIGOR|VSL|UPSELLS?|OTO|WEBSITE|WEB VIDEO|WV|RA|AV|AS|SA|AD|ADS|PAID ADVERTISING|SHORTAD)(?=\d|\b)', label):
         return 'critical'
     return 'routine'
+
+
+# Daniel's temporary Claude-budget exception, expressed in UTC (Central: Sat
+# Dec 12 6:44:33 p.m. through Thu Dec 17 10:00 a.m.). The old routing table
+# resumes automatically; a completed in-window review remains hash-valid.
+ORGANIC_PAUSE_START = dt.datetime(2026, 12, 13, 0, 44, 33, tzinfo=dt.timezone.utc)
+ORGANIC_PAUSE_END = dt.datetime(2026, 12, 17, 16, tzinfo=dt.timezone.utc)
+ORGANIC_ROUTE = 'codex-organic-astra-neon-20261212'
+
+
+def organic_exception(editor, job, kind, at):
+    if editor not in ('astra', 'sol') or not ORGANIC_PAUSE_START <= at < ORGANIC_PAUSE_END:
+        return False
+    if classify(job, kind) != 'routine':
+        return False  # No ad, website video, upsell, VSL or client exception.
+    label = re.sub(r'[^A-Z0-9]+', ' ', (job + ' ' + kind).upper())
+    return bool(re.search(r'\b(?:(?:RO|DS|SL) \d+|SFC|SFL|LFC|ORGANIC|'
+                          r'SHORT FORM CONTENT|LONG FORM CONTENT)\b', label))
+
+
+def review_route(editor,tier,only,short,job,kind,at,**kw):
+    return policy_rules.route(editor,tier,only,job,kind,at,**kw)
+
+
+def receipt_route(m, editor, job_name):
+    stamp = m.get('review_route')
+    if not stamp:
+        if not m.get('reviewed_at') or dt.datetime.fromisoformat(m['reviewed_at']) >= policy_rules.INSTALLED:
+            raise ValueError('Missing policy evidence')
+        return legacy_route(editor, m['tier'], short=m['short'])
+    at = dt.datetime.fromisoformat(stamp['at'])
+    if stamp.get('policy') in policy_rules.RECEIPT_POLICIES:
+        if at>=policy_rules.FABLE_PAUSE and 'fable' in stamp.get('approved',[]):
+            raise ValueError('Standing Fable permission expired before this review')
+        if 'fable' in stamp.get('approved',[]) and not re.fullmatch(r'standing:[a-f0-9]{64}',stamp.get('authorization') or ''):
+            raise ValueError('Missing Fable policy evidence')
+        if stamp['policy']==policy_rules.POLICY:
+            if at<policy_rules.BY_CATEGORY:
+                raise ValueError('Invalid category policy date')
+            choice=stamp.get('assignment') or {}
+            if not choice and policy_rules.categories.scoped_viewers(stamp,m['round']):
+                names,provider=['neon','astra'],None
+            else:
+                if (not choice.get('id') or choice['id']!=stamp['job'].split()[0].upper()
+                        or choice.get('model') not in ('opus','fable','viewers','playback')
+                        or stamp.get('video_fable')!=('fable' in stamp['approved'])):
+                    raise ValueError('Missing or invalid category assignment')
+                if choice['model']=='playback':
+                    if (at<policy_rules.FABLE_PAUSE or choice!=policy_rules.categories.decision(
+                            choice['id'],m['round'],m['sha256']) or stamp.get('authorization') is not None):
+                        raise ValueError('Invalid playback assignment')
+                elif choice.get('override'):
+                    if choice!=policy_rules.categories.decision(choice['id'],m['round'],m['sha256'],historical=True):
+                        raise ValueError('Unverified reviewer exception')
+                elif policy_rules.categories.DEC17.get(choice['category'])!=choice['model']:
+                    # The earlier pinned queue assigned short ads to Opus.
+                    if not (choice['category']=='short-ad' and choice['model']=='opus'):
+                        raise ValueError('Invalid category default')
+                names,provider=policy_rules.roster(editor,m['tier'],choice,stamp['paused'])
+                if choice['model']=='viewers':
+                    if not choice.get('override') or stamp.get('authorization') is not None:
+                        raise ValueError('Missing viewing-only approval')
+                elif choice['model']!='playback' and (not provider or stamp['authorization']!=
+                        policy_rules.video_permission(stamp['job'],stamp['kind'],m['round'],m['sha256'])):
+                    raise ValueError('Incomplete Claude assignment')
+        else:
+            names,provider=policy_rules.select(editor,m['tier'],stamp['job'],stamp['kind'],at,stamp['paused'],
+                legacy=stamp['policy']==policy_rules.OLD_POLICY,previous=True,number=m['round'],video_fable=stamp.get('video_fable',False))
+        if stamp.get('video_fable') and stamp['authorization']!=policy_rules.video_permission(
+                stamp['job'],stamp['kind'],m['round'],m['sha256']):
+            raise ValueError('Wrong Fable video or round')
+        names,provider=policy_rules.with_promo(names,provider,at,stamp.get('promo_for_opus',False))
+        if (names!=stamp['approved'] or stamp['provider']!=provider or stamp['editor']!=editor or
+            stamp['tier']!=m['tier'] or stamp['number']!=m['round'] or stamp['digest']!=m['sha256'] or
+            at>dt.datetime.fromisoformat(m['reviewed_at']) or type(stamp['paused'])!=bool):
+            raise ValueError('Invalid review policy evidence')
+        return names
+    if (at.tzinfo is None or at>=policy_rules.INSTALLED or stamp.get('policy') != ORGANIC_ROUTE or not
+            organic_exception(editor, stamp['job'] + ' ' + job_name, stamp['kind'], at)):
+        raise ValueError('Review routing exception does not match job, model or authorized interval')
+    return ['astra', 'neon']
 
 
 def skill(job, kind):
@@ -100,6 +186,29 @@ def neon_slot(path=LOCK):
         # Also respect an independently launched official CLI job.
         if sp.run(['pgrep', '-x', 'agy'], stdout=sp.DEVNULL).returncode != 1:
             raise ValueError('Another agy session is active or process check failed. Retry after it ends.')
+        yield
+
+
+@contextlib.contextmanager
+def available_google_slot():
+    # Optional per-job contention retry. Always require the official exclusive
+    # lock, concurrent CLI check and manual stop check. Never retry the body.
+    delay=min(5400,max(0,int(os.environ.get('XREVIEW_WAIT_FOR_CLI','0'))))
+    deadline=time.monotonic()+delay
+    warned=False
+    with contextlib.ExitStack() as stack:
+        while True:
+            try:
+                stack.enter_context(neon_slot())
+                break
+            except (BlockingIOError,ValueError) as exc:
+                busy=(isinstance(exc,BlockingIOError) or str(exc).startswith('Another agy session is active'))
+                if not busy or time.monotonic()>=deadline:
+                    raise
+                if not warned:
+                    print('Review queued for exclusive CLI access. The open session will finish first.',flush=True)
+                    warned=True
+                time.sleep(2)
         yield
 
 
@@ -203,6 +312,10 @@ def prepare(video, packet, brief, checks, digest, frames):
     if not {'video', 'audio'} <= {s['codec_type'] for s in info['streams']}:
         raise ValueError('Both video and audio tracks required')
     duration = float(info['format']['duration'])
+    if os.environ.get('XREVIEW_NATIVE_WINDOWS')=='1':
+        import read_windows
+        read_windows.emit(clip, FF, FP)
+
     for source, dest in [(brief, 'plan.md'), (checks, 'checks.md'),
                          (SKILLS/'_shared/VIDEO-RULES.md', 'VIDEO-RULES.md'), (HERE/'schema.json', 'schema.json')]:
         shutil.copyfile(source, packet / dest)
@@ -220,10 +333,11 @@ def prepare(video, packet, brief, checks, digest, frames):
 
 def clean_env():
     env = {k:v for k,v in os.environ.items() if not k.startswith(
-        ('EDIT_OWNER','EDIT_BATCH_', 'GATE_', 'CODEX_THREAD_ID', 'CODEX_SESSION_ID', 'CLAUDE_CODE_SESSION_ID', 'CLAUDE_CODE_HOST_SESSION_ID', 'OPENAI_', 'CODEX_API_', 'ANTHROPIC_', 'CLAUDE_CODE_USE_', 'GEMINI_', 'GOOGLE_', 'VERTEX_'))}
+        ('EDIT_OWNER','EDIT_BATCH_', 'GATE_', 'CODEX_THREAD_ID', 'CODEX_SESSION_ID', 'CLAUDE_CODE_SESSION_ID', 'CLAUDE_CODE_HOST_SESSION_ID', 'OPENAI_', 'CODEX_API_', 'ANTHROPIC_', 'CLAUDE_CODE_USE_', 'CLAUDE_CODE_OAUTH_', 'CLAUDE_CONFIG_DIR', 'CLAUDE_CODE_API_KEY', 'GEMINI_', 'GOOGLE_', 'VERTEX_'))}
 
 
     # launchd and ssh do not inherit the interactive PATH.
+    env.pop('ABS_REVIEW_PACKET',None)
     env['PATH'] = os.pathsep.join([
         str(Path.home()/'.absbyai-edit-runtime/tools/0.177.1/bin'),
         str(Path.home()/'.local/bin'),
@@ -233,6 +347,8 @@ def clean_env():
 
 
 def command(name, folder, prompt, env):
+    if name=='duet':
+        raise ValueError('Duet requires a verified private promotional review in the signed-in browser')
     model = MODELS[name]
     def status(*cmd):
         p = sp.run(cmd, env=env, capture_output=True, text=True, timeout=30, check=True)
@@ -243,17 +359,26 @@ def command(name, folder, prompt, env):
         return ['codex','exec','-m',model,'-c','service_tier="default"','-c','model_reasoning_effort="high"',
                 '-c','model_provider="openai"','-s','read-only','--skip-git-repo-check','--ephemeral',
                 '--json','--output-schema','schema.json',prompt]
+    if name!='neon':
+        provider=policy_rules.guard(name)
+        if provider!='claude-max':
+            raise ValueError('Direct included Claude subscription required')
     if name == 'neon':
         return ['agy','--model',model,'--disable-slash-commands','--output-format','json',
                 '--json-schema',str(folder/'schema.json'),'--print-timeout','90m','--add-dir',str(folder),'-p',prompt]
-    auth = json.loads(status('claude','auth','status'))
-    if not auth.get('loggedIn') or auth.get('authMethod') != 'claude.ai' or auth.get('subscriptionType') != 'max':
-        raise ValueError('Claude Max login required')
+    auth = sp.run(['claude','auth','status'],env=env,cwd=folder,capture_output=True,text=True,timeout=30)
+    info = json.loads(auth.stdout or '{}')
+    if (auth.returncode or info.get('loggedIn') is not True or info.get('authMethod')!='claude.ai'
+            or info.get('apiProvider')!='firstParty' or info.get('subscriptionType') not in ('max','ultra')
+            or info.get('apiKeySource')):
+        raise ValueError('Direct Claude subscription login required on '+policy_rules.HOST)
+    # Record only the verified plan and provider, never an account identifier.
+    policy_rules.CONTEXT.get()['subscription']={k:info[k] for k in ('authMethod','apiProvider','subscriptionType')}
     agents = folder/'.claude/agents'
     agents.mkdir(parents=True)
     shutil.copyfile(HERE.parents[2]/'agents/ra-reviewer.md', agents/'ra-reviewer.md')
     return ['claude','-p','--model',model,'--agent','ra-reviewer','--effort','high','--tools','Read',
-            '--allowedTools','Read','--no-session-persistence','--output-format','json','--',prompt]
+            '--disallowedTools','Agent,Task','--allowedTools','Read','--no-session-persistence','--output-format','json','--',prompt]
 
 
 def response(name, file, record):
@@ -283,13 +408,25 @@ def response(name, file, record):
     else:
         event = json.load(file)
         record['usage'] = {k:v for k,v in (event.get('usage') or {}).items() if 'tokens' in k and type(v) == int}
-        if name == 'neon':
+        if name=='opus' and record.get('provider')=='antigravity':
+            # Some agy versions leave the routing identity out of the compact JSON.
+            # Use a second exact-match proof only for those versions. Conflicts still fail.
+            log=record.pop('_google_session_log',None)
+            if log and not all(event.get(k) for k in ('model','provider','conversation_id')):
+                import google_receipt
+                event=google_receipt.supplement(event,record,Path(log),policy_rules.GOOGLE)
+            record.update(policy_rules.returned(event))
+            text=event['response']
+        elif name == 'neon':
             if event.get('status') != 'SUCCESS':
                 raise ValueError(str(event.get('error', event.get('status')))[:400])
             text = event['response']
         else:
-            if event.get('is_error') or MODELS[name] not in event.get('modelUsage', {}):
+            if event.get('is_error') or set(event.get('modelUsage', {}))!={MODELS[name]}:
                 raise ValueError('Claude review failed or wrong model: ' + str(event.get('result'))[:300])
+            if event.get('isExtraUsage') or event.get('is_extra_usage') or event.get('billing_source') in ('extra_usage','api'):
+                raise ValueError('Unexpected Claude billing route')
+            record['returned_model']=MODELS[name]
             text = event['result']
     if isinstance(text, dict):
         return text
@@ -303,22 +440,31 @@ def clone(src, dest):
     return shutil.copyfile(src, dest)
 
 
-def stop_neon():
-    message = 'ANTIGRAVITY ALERT. Stop all agy calls on both Macs and tell Dan immediately.'
-    LOCK.with_suffix('.STOP').write_text(message + '\n')
-    print(message, file=sys.stderr, flush=True)
-    # The exclusive local job has already stopped. Propagate a failure latch to the paired Mac.
-    import socket
-    peer = {'m2':'m6','m6':'m2'}.get(socket.gethostname().split('.')[0].lower())
-    if peer:
-        try:
-            sp.run(['ssh','-oBatchMode=yes','-oConnectTimeout=4',peer,
-                    'mkdir -p ~/.absbyai-editroute && touch ~/.absbyai-editroute/agy.STOP && '
-                    'pkill -TERM -x agy; test -f ~/.absbyai-editroute/agy.STOP'],
-                   timeout=8, check=True, stdin=sp.DEVNULL)
-        except (OSError, sp.SubprocessError):
-            message += ' Remote stop unconfirmed.'
-    raise ValueError(message)
+def google_alert(stream, text):
+    """Keep real service alerts distinct from descriptions in a completed video report."""
+    if not ALERT.search(text):
+        return False
+    if stream != 'out':
+        return True
+    try:
+        envelope = json.loads(text)
+        if envelope.get('status') != 'SUCCESS' or envelope.get('error'):
+            return True
+        data = envelope.pop('response')
+        if ALERT.search(json.dumps(envelope, ensure_ascii=False)):
+            return True
+        report = json.loads(data) if isinstance(data, str) else data
+        verify(report, 'neon', float('inf'))
+        # A physical description in review evidence, e.g. powder suspended in a drink.
+        # No substitutions in the stored response, other fields, stderr or provider notices.
+        evidence = report.pop('evidence')
+        physical = re.compile(r'\bsuspended (?:(?:green |powder )?(?:streaks|specks|particles|flecks|granules|solids|sediment|bubbles|droplets|powder|pulp|clumps)\b|in (?:the )?(?:green )?(?:liquid|water|juice|drink|mixture|fluid)\b)',re.I)
+        if ALERT.search(physical.sub('', evidence)) or ALERT.search(json.dumps(report, ensure_ascii=False)):
+            return True
+        return len(physical.findall(evidence)) != len(ALERT.findall(text))
+    except Exception:
+        # Classify for logging only. Validation is separate.
+        return True
 
 
 def neon_process(args, folder, env, out, timeout):
@@ -338,23 +484,27 @@ def neon_process(args, folder, env, out, timeout):
                     if not chunk:
                         sel.unregister(key.fileobj)
                         continue
-                    data = streams[key.data]
-                    data.extend(chunk)
-                    if ALERT.search(data.decode(errors='replace')):
-                        proc.kill()
-                        proc.wait()
-                        stop_neon()
+                    streams[key.data].extend(chunk)
             code = proc.wait(timeout=max(0, deadline-time.monotonic()))
         except BaseException:
             if proc.poll() is None:
                 proc.kill()
             raise
+    # A notice is diagnostic only. Preserve the provider's exit code and full report.
+    if any(google_alert(stream, data.decode(errors='replace')) for stream, data in streams.items()):
+        print('Google notice in review output. Continuing with normal result checks.', file=sys.stderr, flush=True)
     out.write(streams['out'].decode())
     return sp.CompletedProcess(args, code, stderr=streams['err'].decode(errors='replace'))
 
 
 def workspace(job):
     # Use the job drive for large exports. Each session sees only its own private copy.
+    # XREVIEW_TMP: an internal-disk folder for reviewer CLIs launched where the job drive is unreadable
+    # (a GUI-session launchd agent has no removable-volume access on the M2).
+    if os.environ.get('XREVIEW_TMP'):
+        scratch = Path(os.environ['XREVIEW_TMP'])
+        scratch.mkdir(mode=0o700, parents=True, exist_ok=True)
+        return str(scratch)
     if str(job).startswith('/Volumes/'):
         # Stay outside the job tree so local agent discovery cannot ingest job instructions.
         scratch = Path('/Volumes') / job.parts[2] / '.xreview-tmp'
@@ -365,8 +515,14 @@ def workspace(job):
 
 def review(name, packet, clip, duration, digest, timeout, signal=None):
     start = time.monotonic()
-    rec = dict(model=MODELS[name], clip=clip, sha256=digest, usage=None)
+    rec = dict(model=MODELS[name], clip=clip, sha256=digest, usage=None,
+               provider={'neon':'antigravity','astra':'chatgpt'}.get(name))
+    c=policy_rules.CONTEXT.get()
+    logged=False
     try:
+        if name not in WATCH:
+            rec['provider']=policy_rules.guard(name)
+        google=rec.get('provider')=='antigravity'
         with tempfile.TemporaryDirectory(prefix='blind-', dir=workspace(packet.parent)) as tmp:
             folder = Path(tmp).resolve()
             shutil.copytree(packet, folder, dirs_exist_ok=True, copy_function=clone)
@@ -383,11 +539,62 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                            '0.5s per tile from 0s, black padding at end), plus audio.txt. '
                            'Last sheet: ' + sorted(folder.glob('sheet-*.jpg'))[-1].name)
             env = clean_env()
-            with (neon_slot() if name == 'neon' else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
+            with (available_google_slot() if name == 'neon' or google else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
                 args = command(name, folder, prompt, env)
+                if google:
+                    import io
+                    def probe(cmd):
+                        with io.StringIO() as stream:
+                            res=neon_process([args[0]]+cmd,folder,env,stream,35)
+                            if res.returncode:
+                                raise ValueError('Antigravity subscription check failed')
+                            return stream.getvalue()
+                    models=probe(['models'])
+                    def check_access():
+                        with tempfile.TemporaryDirectory(prefix='quota-') as tmp:
+                            log=Path(tmp)/'usage.log'
+                            data=json.loads(probe(['--log-file',str(log),'usage','--json']))
+                            auth=log.read_text(errors='replace')
+                            if not re.search(r'authMethod=consumer, quotaProject=\s*$',auth,re.M):
+                                raise ValueError('No included consumer subscription verified')
+                            if name == 'neon':
+                                result = policy_rules.neon_quota(models, data, MODELS[name])
+                            else:
+                                result = policy_rules.quota(models, data)
+                            result['access']='consumer'
+                            return result
+                    try:
+                        rec['quota']=check_access()
+                    except policy_rules.Exhausted as exc:
+                        rec['pending_until']=exc.reset
+                        raise
+                    if LOCK.with_suffix('.STOP').exists():
+                        raise ValueError('Google stopped')
                 if signal:
                     signal('start',model=name)
-                if name == 'neon':
+                if name not in WATCH:
+                    if sha(Path(c['file']))!=digest:
+                        raise ValueError('Original video changed before Claude launch')
+                    try:
+                        policy_rules.guard(name,consume=True)
+                    except policy_rules.Exhausted as exc:
+                        rec['pending_until']=exc.reset
+                        raise
+                    if c.get('assignment') or (name=='fable' and c.get('video_fable')):
+                        rec['allowance']=c['allowance']
+                    if not google:
+                        rec['subscription']=c['subscription']
+                        env['ABS_REVIEW_PACKET']=str(folder)
+                        (folder/'.launch.json').write_text(json.dumps(dict(pid=os.getpid(),model=name,
+                            expires=time.time()+60,sha256=digest,prompt=hashlib.sha256(prompt.encode()).hexdigest())))
+                if c:
+                    rec.update(launch=uuid.uuid4().hex,retry=c['retry'],started_at=policy_rules.now().isoformat())
+                    policy_rules.log(c,rec,'start')
+                    logged=True
+                if name == 'neon' or google:
+                    if name=='opus' and google:
+                        rec['_google_session_log']=str(folder/'.subscription.log')
+                        args=[args[0],'--log-file',rec['_google_session_log']]+args[1:]
                     proc = neon_process(args, folder, env, out, timeout)
                 else:
                     proc = sp.run(args, cwd=folder, env=env, stdin=sp.DEVNULL, stdout=out, stderr=sp.PIPE,
@@ -403,6 +610,8 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
     except Exception as exc:
         rec.update(error=str(exc)[:800], verdict='INCOMPLETE')
     finally:
+        if logged:
+            policy_rules.log(c,rec,'end')
         if signal:
             signal('end',model=name)
     rec['seconds'] = round(time.monotonic()-start, 2)
@@ -438,7 +647,7 @@ def plan_path(job, n, explicit):
 def job_kind(job, kind):
     if (job/'job.json').is_file():
         meta = read(job/'job.json')
-        kind += ' ' + str(meta.get('kind', '')) + (' client' if meta.get('critical') is True else '')
+        kind += ' ' + ' '.join(str(meta.get(k,'')) for k in ('id','kind','project_type','test_type','title')) + (' upsell test' if meta.get('upsell_test') is True else '') + (' client' if meta.get('critical') is True else '')
     return kind
 
 
@@ -459,12 +668,154 @@ def loan(job, number, digest, timeout):
         event('incomplete')  # idempotent after a successful result
 
 
+def fingerprint(obj):
+    return hashlib.sha256(json.dumps(obj,sort_keys=True).encode()).hexdigest()
+
+
+def prior_watch(out,name,proof,duration):
+    for path in (out/'history').glob('*/merged.json'):
+        try:
+            m=read(path)
+            file=path.parent/(name+'.json')
+            if (m['inputs']!=proof['inputs'] or m['sha256']!=proof['file'] or m['round']!=proof['round']
+                    or m['editor']!=proof['editor'] or m['tier']!=proof['tier'] or m['test_only']!=proof['comparison']
+                    or name in m['failures'] or sha(file)!=m['hashes'][name]):
+                continue
+            r=read(file)
+            if r.get('error') or r['model']!=proof['model'] or r['sha256']!=proof['file']:
+                continue
+            if m.get('review_route',{}).get('policy') in policy_rules.RECEIPT_POLICIES and m.get('review_proof',{}).get(name)!=fingerprint(proof):
+                continue  # newer receipts require the full evidence key
+            verify({k:r[k] for k in read(HERE/'schema.json')['required']},name,duration)
+            return r
+        except (ValueError,KeyError,OSError):
+            continue
+
+
+def matches_frozen(m,files,digest,number,editor):
+    return (not m['test_only'] and m['sha256']==digest and m['round']==number and m['editor']==editor
+            and m['inputs']=={k:files[k] for k in ('plan.md','checks.md','VIDEO-RULES.md')})
+
+
+def verified_duet(rec,digest,number,duration):
+    """A browser receipt covers only the specified export. It cannot supply picture and sound clearance."""
+    if (rec.get('model')!=MODELS['duet'] or rec.get('provider')!='duet-promo-only'
+            or rec.get('sha256')!=digest or rec.get('round')!=number
+            or rec.get('destination_authorized') is not True or rec.get('private_channel') is not True
+            or rec.get('paid_usage_credits') is not False or rec.get('promo_sufficient') is not True
+            or rec.get('promo_only') is not True or rec.get('paid_usd')!=0
+            or not str(rec.get('media_limits') or '').strip() or rec.get('error')):
+        raise ValueError('Unverified Duet (promo-only) receipt, file, round, permissions or media limitations')
+    verify({k:rec[k] for k in read(HERE/'schema.json')['required']},'duet',duration)
+
+
+def duet_record(out,digest,number,duration):
+    file=out/('duet-promo-'+digest+'.json')
+    try:
+        rec=read(file)
+        verified_duet(rec,digest,number,duration)
+        return dict(rec,seconds=rec.get('seconds',0),usage=None)
+    except (KeyError,OSError,ValueError,TypeError,AttributeError) as exc:
+        return dict(model=MODELS['duet'],sha256=digest,provider='duet-promo-only',
+                    usage=None,seconds=0,verdict='INCOMPLETE',
+                    error=f'Duet (promo-only) pending. See Docs/rules/claude-review-budget.md. {file.name}: {exc}'[:600])
+
+
 def run(a):
     video = Path(a.video).resolve(strict=True)
     job = resolve_job(a.job, video)
     out = job/f'round{a.round}'/'xreview'
     out.mkdir(parents=True, exist_ok=True)
     with exclusive(out/'.lock'):
+        # Check the exact file and scope before moving any receipt.
+        digest = sha(video)
+        if a.sha256 and digest != a.sha256.lower():
+            raise ValueError('Expected delivery SHA256 does not match')
+        brief = plan_path(job, a.round, a.brief)
+        kind = job_kind(job, a.kind)
+        ident=os.getenv('EDIT_REVIEW_JOB') or os.getenv('EDIT_BATCH_JOB') or os.getenv('GATE_GROUP','').removeprefix('work:') or job.name
+        # Bind inherited review directories and variants to the exact job.
+        key=policy_rules.categories.identity(ident,video)
+        if ' ' in ident and key==ident.split()[0].upper():
+            key='UNMAPPED'
+        for candidate in (job.name, read(job/'job.json').get('id') if (job/'job.json').is_file() else None):
+            if candidate and key!=candidate.upper() and policy_rules.categories.category(candidate.upper()):
+                raise ValueError('Conflicting review job IDs')
+        if not key:
+            raise ValueError('Review job conflicts with original source')
+        label=key+' '+job.name
+        kind+=' '+(a.title or '')
+        tier='critical' if a.tier=='critical' or policy_rules.eligible(label,kind) else classify(label,kind)
+        checks = Path(a.checks) if a.checks else SKILLS/skill(ident, kind)/'SKILL.md'
+        names,policy=review_route(a.editor,tier,a.only,False,label,kind,policy_rules.now(),
+                                  title=a.title or job.name,number=a.round,digest=digest,source=str(video),
+                                  video_fable=getattr(a,'fable',False))
+        # Dan's standing permission. This path consumes only a private receipt, never uploads
+        # or starts Duet. A missing or invalid receipt cannot clear any reviewer.
+        duet_source=out
+        if (not a.only and 'opus' in names and policy['provider']=='antigravity'
+                and dt.datetime.fromisoformat(policy['at'])>=policy_rules.FREE_DUET
+                and (out/('duet-promo-'+digest+'.json')).is_file()):
+            # Keep an already completed, exact-file Opus pass on an audiovisual retry.
+            keep_opus=False
+            if (out/'merged.json').exists():
+                prior_pass=read(out/'merged.json')
+                keep_opus=(prior_pass.get('sha256')==digest and prior_pass.get('round')==a.round
+                           and not prior_pass.get('test_only') and 'opus' in prior_pass.get('reviewers',[])
+                           and 'opus' not in prior_pass.get('failures',{}))
+            if not keep_opus:
+                names,provider=policy_rules.with_promo(names,policy['provider'],dt.datetime.fromisoformat(policy['at']),True)
+                policy=dict(policy,approved=names,provider=provider,promo_for_opus=True)
+        rules=SKILLS/'_shared/VIDEO-RULES.md'
+        if a.frozen:
+            frozen=Path(a.frozen).resolve()
+            recorded=read(frozen.parent/'packet_hashes.json')
+            if ({f.name:sha(f) for f in frozen.iterdir() if f.is_file()}!=recorded or
+                recorded['clip'+video.suffix.lower()]!=digest or recorded['plan.md']!=sha(brief) or
+                recorded['schema.json']!=sha(HERE/'schema.json')):
+                raise ValueError('Frozen review packet changed')
+            refs=[out/'merged.json',*(out/'history').glob('*/merged.json')]
+            if not any(r.exists() and matches_frozen(read(r),recorded,digest,a.round,a.editor) for r in refs):
+                raise ValueError('Frozen packet has no corresponding original review')
+            checks=frozen/'checks.md'
+            rules=frozen/'VIDEO-RULES.md'
+        inputs={k:sha(v) for k,v in [('plan.md',brief),('checks.md',checks),('VIDEO-RULES.md',rules)]}
+        # Legacy client wrappers look for comparison reports in their own job
+        # directory. Preserve that contract without overwriting a production receipt.
+        if a.only in ('duet','fable') or (a.only and (out/'merged.json').exists() and not read(out/'merged.json')['test_only']):
+            out=out/'comparisons'/fingerprint(sorted(names))
+            out.mkdir(parents=True,exist_ok=True)
+        current=out/'merged.json'
+        retained_fable=None
+        if current.exists():
+            m=read(current)
+            if (not a.only and not m['test_only'] and not m['failures'] and m['editor']==a.editor and m['sha256']==digest
+                    and m['round']==a.round and m['inputs']==inputs and m['tier']==tier):
+                # Retain original policy at a boundary, including unresolved findings.
+                expected=receipt_route(m,a.editor,job.name)
+                if expected==m['reviewers'] and all(sha(out/(n+'.json'))==m['hashes'][n] for n in expected):
+                    print('Existing exact review retained',current)
+                    return int(bool(m['findings']) or m['verdict']!='SHIP')
+            # Never relaunch a completed Claude pass just to repair AV on an
+            # exact legacy packet. Keep the original receipt and route for this retry.
+            if (not a.only and not m['test_only'] and m['failures'] and m['editor']==a.editor
+                    and m['sha256']==digest and m['round']==a.round and m['inputs']==inputs
+                    and m['tier']==tier and set(m['failures']) <= WATCH|{'watch'}
+                    and m.get('review_route',{}).get('policy') in policy_rules.RECEIPT_POLICIES):
+                original=receipt_route(m,a.editor,job.name)
+                if 'fable' in original and policy_rules.now()>=policy_rules.FABLE_PAUSE:
+                    # Retain findings even without a memo. Never schedule Fable for a playback retry.
+                    saved=out/'fable.json'
+                    if sha(saved)!=m['hashes']['fable']:
+                        raise ValueError('Earlier Fable report changed')
+                    prior_report=read(saved)
+                    if prior_report['sha256']!=digest or prior_report['model']!=MODELS['fable']:
+                        raise ValueError('Earlier Fable export changed')
+                    verify({k:prior_report[k] for k in read(HERE/'schema.json')['required']},'fable',m['duration'])
+                    retained_fable=prior_report
+                if set(original) & {'opus','duet','fable'}:
+                    policy=m['review_route']
+                    names=original
         # Invalidate old clearance even if a new preflight subsequently fails.
         prior = [p for p in out.iterdir() if p.name in {*(n+'.json' for n in MODELS), 'merged.json','merged.md','answers.json'}]
         if prior:
@@ -472,15 +823,7 @@ def run(a):
             history.mkdir(parents=True)
             for p in prior:
                 p.rename(history/p.name)
-        digest = sha(video)
-        if a.sha256 and digest != a.sha256.lower():
-            raise ValueError('Expected delivery SHA256 does not match')
-        brief = plan_path(job, a.round, a.brief)
-        kind = job_kind(job, a.kind)
-        tier = a.tier or classify(job.name, kind)
-        names = route(a.editor, tier, a.only, a.skip_opus_if_short)
-        checks = Path(a.checks) if a.checks else SKILLS/skill(job.name, kind)/'SKILL.md'
-        ident=os.getenv('EDIT_REVIEW_JOB') or os.getenv('EDIT_BATCH_JOB') or os.getenv('GATE_GROUP','').removeprefix('work:') or job.name
+        pending=[n for n in names if not (n=='fable' and retained_fable)]
         with loan(ident,a.round,digest,a.timeout) as event:
             reports = {}
             with tempfile.TemporaryDirectory(prefix='candidate-', dir=workspace(job)) as tmp:
@@ -492,41 +835,140 @@ def run(a):
                     os.environ['GATE_REVIEW_CHECK']='1'
                     try:
                         with renderq.slot('Review checks',pool='light',group=ident):
-                            clip, duration = prepare(video, packet, brief, checks, digest, set(names)-WATCH)
+                            clip, duration = prepare(video, packet, brief, checks, digest, set(pending)-WATCH)
                     finally:
                         if previous is None:
                             os.environ.pop('GATE_REVIEW_CHECK',None)
                         else:
                             os.environ['GATE_REVIEW_CHECK']=previous
                 else:
-                    clip, duration = prepare(video, packet, brief, checks, digest, set(names)-WATCH)
-                inputs = {p.name:sha(p) for p in packet.glob('*.md')}
+                    clip, duration = prepare(video, packet, brief, checks, digest, set(pending)-WATCH)
+                if a.frozen:
+                    shutil.copyfile(rules,packet/'VIDEO-RULES.md')
+                if inputs!={p.name:sha(p) for p in packet.glob('*.md')}:
+                    raise ValueError('Review inputs changed while preparing')
+                evidence={p.name:sha(p) for p in packet.iterdir() if p.name!=clip and p.suffix!='.md'}
+                cache=out/'completed'
+                cache.mkdir(exist_ok=True)
+                proofs={}
+                if retained_fable:
+                    shutil.copyfile(history/'fable.json',out/'fable.json')
+                    reports['fable']=retained_fable
+                    proofs['fable']=m.get('review_proof',{}).get('fable')
                 def group(models):
                     for model in models:
-                        r = review(model, packet, clip, duration, digest, a.timeout, event)
+                        proof={'comparison':bool(a.only),'inputs':inputs,'file':digest,'round':a.round,'editor':a.editor,'model':MODELS[model],
+                               'tier':tier,'provider':policy['provider'] if model in ('opus','duet','fable') else None,
+                               'evidence':{'schema.json':evidence['schema.json']} if model in WATCH else evidence,
+                               'instructions':sha(HERE/'BRIEF.md')}
+                        key=hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()
+                        proofs[model]=key
+                        memo=cache/(key+'.json')
+                        r=None
+                        if model=='duet':
+                            r=duet_record(duet_source,digest,a.round,duration)
+                            save(out/'duet.json', r)
+                            reports[model]=r
+                            print(MODELS[model],r['verdict'],r.get('error',''),flush=True)
+                            continue
+                        reusable=model!='fable' or (policy.get('authorization') or '').startswith('standing:')
+                        if memo.exists() and reusable:
+                            cached=read(memo)
+                            if cached['proof']==proof and cached['hash']==fingerprint(cached['report']):
+                                r=cached['report']
+                        if not r and model in WATCH:
+                            r=prior_watch(out,model,proof,duration)
+                        if r and model in ('opus','fable') and policy['provider']=='claude-max' and policy['policy']!=policy_rules.OLD_POLICY:
+                            verify_direct(r,model)
+                            if model=='fable' and policy.get('video_fable') and not r.get('allowance'):
+                                # An earlier, completed direct review keeps its original evidence.
+                                if dt.datetime.fromisoformat(r['started_at'])>=policy_rules.VIDEO_ACCESS:
+                                    raise ValueError('Missing Claude allowance evidence')
+                        if r:
+                            verify({k:r[k] for k in read(HERE/'schema.json')['required']},model,duration)
+                            print('Retained exact review',model,flush=True)
+                        else:
+                            attempt=cache/(key+'.attempt')
+                            retries=int(attempt.read_text()) if attempt.exists() else 0
+                            attempt.write_text(str(retries+1))
+                            token=policy_rules.CONTEXT.set(dict(policy,file=str(video),retry=retries,comparison=bool(a.only)))
+                            try:
+                                r = review(model, packet, clip, duration, digest, a.timeout, event)
+                            finally:
+                                policy_rules.CONTEXT.reset(token)
+                            if not r.get('error') and reusable:
+                                save(memo,dict(proof=proof,report=r,hash=fingerprint(r)))
                         save(out/(model+'.json'), r)
                         reports[model] = r
                         print(model, r['seconds'], r['verdict'], r.get('error',''), flush=True)
                 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-                    jobs = [pool.submit(group, [n]) for n in names if n in WATCH]
-                    jobs.append(pool.submit(group, [n for n in names if n not in WATCH]))
+                    # Historical replay keeps its original ordering. Current direct
+                    # Claude work runs independently of Google's viewing slot.
+                    google=[n for n in ('neon','opus') if n in names and (n=='neon' or policy['provider']=='antigravity')]
+                    jobs=[pool.submit(group,google)] if google else []
+                    if 'astra' in names:
+                        jobs.append(pool.submit(group,['astra']))
+                    jobs.append(pool.submit(group,[n for n in pending if n not in WATCH and n not in google]))
                     for future in jobs:
                         future.result()
             merged = merge(reports, names)
+            if reports.get('fable',{}).get('pending_until'):
+                merged['pending_fable']={'retry_after':reports['fable']['pending_until'],'provider':'claude-max'}
+            if not a.only and policy.get('assignment'):
+                if not policy['provider'] and policy['assignment']['model'] not in ('viewers','playback'):
+                    merged['failures']['claude']='Pending verified category, independent reviewer or budget hold'
+                    merged['verdict']='INCOMPLETE'
+            elif not a.only and policy['policy']==policy_rules.PREVIOUS and 'fable' not in names:
+                expected,_=policy_rules.select(a.editor,tier,label,kind,
+                    dt.datetime.fromisoformat(policy['at']),policy['paused'],number=a.round,previous=True)
+                if 'fable' in expected:
+                    merged['failures']['fable']='Pending verified main VSL authorization, source and round'
+                    merged['verdict']='INCOMPLETE'
             if sha(video) != digest:
                 merged['failures']['delivery'] = 'Video changed during review'
                 merged['verdict'] = 'INCOMPLETE'
-            merged.update(title=a.title or job.name, round=a.round, editor=a.editor, tier=tier,
+            merged.update(review_proof=proofs,title=a.title or job.name, round=a.round, editor=a.editor, tier=tier,
                           duration=duration, sha256=digest, inputs=inputs, test_only=bool(a.only),
-                          short=a.skip_opus_if_short, reviewed_at=dt.datetime.now(dt.timezone.utc).isoformat(),
+                          short=False, reviewed_at=policy_rules.now().isoformat(),
                           stats={n:{k:reports[n][k] for k in ('seconds','usage','verdict')} for n in names},
                           hashes={n:sha(out/(n+'.json')) for n in names})
+            if policy:
+                merged['review_route'] = policy
+            if reports.get('opus',{}).get('pending_until') and policy.get('assignment'):
+                merged['pending_opus']={'retry_after':reports['opus']['pending_until'],'provider':'claude-max'}
+            elif reports.get('opus',{}).get('pending_until'):
+                merged['pending_opus']={'retry_after':reports['opus']['pending_until'],
+                    'provider':'antigravity','same_authorized_job_only':True}
+                if policy_rules.now()>=policy_rules.FREE_DUET:
+                    print('Opus quota exhausted. Use a private Duet (promo-only) receipt for the missing pass when verified. Google reset',reports['opus']['pending_until'])
+                else:
+                    print('Opus pending. Retry the missing pass in this job after',reports['opus']['pending_until'])
             save(out/'merged.json', merged)
             (out/'merged.md').write_text(markdown(merged))
             print(out/'merged.md')
             if event:
                 event('incomplete' if merged['failures'] else 'feedback')
             return 2 if merged['failures'] else int(bool(merged['findings']) or merged['verdict'] != 'SHIP')
+
+
+def verify_allowance(r,n='fable'):
+    a=r.get('allowance') or {}
+    if a.get('usage_credits') is not False or not ({'weekly','fable'} if n=='fable' else {'weekly'})<=set(a.get('limits',{})):
+        raise ValueError('Missing Claude allowance evidence')
+    start=dt.datetime.fromisoformat(r['started_at'])
+    if abs((start-dt.datetime.fromisoformat(a['observed'])).total_seconds())>90:
+        raise ValueError('Stale Claude allowance evidence')
+    for meter in a['limits'].values():
+        if type(meter['used']) not in (int,float) or not 0<=meter['used']<100 or dt.datetime.fromisoformat(meter['reset'].replace('Z','+00:00'))<=start:
+            raise ValueError('No included allowance at launch')
+
+
+def verify_direct(r,n):
+    sub=r.get('subscription') or {}
+    if (r.get('provider')!='claude-max' or r.get('returned_model')!=MODELS[n]
+            or sub.get('authMethod')!='claude.ai' or sub.get('apiProvider')!='firstParty'
+            or sub.get('subscriptionType') not in ('max','ultra')):
+        raise ValueError('Unverified direct Claude review')
 
 
 def clearance(path, digest, editor, critical=False):
@@ -536,13 +978,30 @@ def clearance(path, digest, editor, critical=False):
         raise ValueError('Test, failed, or mismatched review')
     if critical and m['tier'] != 'critical':
         raise ValueError('Critical review required')
-    expected = route(editor, m['tier'], short=m['short'])
+    expected = receipt_route(m, editor, path.parents[2].name if len(path.parents) > 2 else '')
     reports = {}
     for n in expected:
         file = path.parent/(n+'.json')
         if sha(file) != m['hashes'][n]:
             raise ValueError('Review changed: ' + n)
         r = read(file)
+        stamp=m.get('review_route') or {}
+        if n=='duet':
+            if stamp.get('provider')!='duet-promo-only':
+                raise ValueError('Wrong Duet route')
+            verified_duet(r,digest,m['round'],m['duration'])
+        if n in ('opus','fable') and stamp.get('policy') in policy_rules.RECEIPT_POLICIES:
+            if stamp['policy']!=policy_rules.OLD_POLICY and dt.datetime.fromisoformat(stamp['at'])>=policy_rules.DIRECT:
+                verify_direct(r,n)
+            if stamp.get('assignment') and dt.datetime.fromisoformat(r['started_at'])>=policy_rules.BY_CATEGORY:
+                verify_allowance(r,n)
+            elif n=='fable' and stamp.get('video_fable') and dt.datetime.fromisoformat(r['started_at'])>=policy_rules.VIDEO_ACCESS:
+                verify_allowance(r)
+            if r.get('provider')!=stamp['provider']:
+                raise ValueError('Wrong Claude provider')
+            if stamp['provider']=='antigravity' and (r.get('returned_model')!=policy_rules.GOOGLE or
+                    not r.get('conversation_id') or r['quota'].get('access')!='consumer' or r['quota']['weekly']['remaining_fraction']<=0):
+                raise ValueError('No verified Google Opus pass')
         if r['sha256'] != digest or r['model'] != MODELS[n]:
             raise ValueError('Reviewer or video mismatch')
         verify({k:r[k] for k in read(HERE/'schema.json')['required']}, n, m['duration'])
@@ -573,9 +1032,11 @@ def main():
     ap.add_argument('--tier', choices=('routine','critical'))
     ap.add_argument('--kind', default='')
     ap.add_argument('--only')
+    ap.add_argument('--fable',action='store_true',help='Legacy flag, ignored while Fable reviews are paused')
     ap.add_argument('--skip-opus-if-short', action='store_true')
     ap.add_argument('--brief')
     ap.add_argument('--checks')
+    ap.add_argument('--frozen',help='Original verified review packet for a missing check')
     ap.add_argument('--title')
     ap.add_argument('--sha256')
     ap.add_argument('--timeout', type=int, default=5500)
@@ -590,10 +1051,14 @@ def main():
     digest = sha(video)
     if a.sha256 and digest != a.sha256.lower():
         raise ValueError('Wrong video')
+    if a.fable and policy_rules.now()<policy_rules.FABLE_PAUSE and 'fable' not in read(path)['reviewers']:
+        raise ValueError('No Fable review for this export')
     if read(path)['round'] != a.round:
         raise ValueError('Wrong review round')
     if a.brief and sha(a.brief) != read(path)['inputs']['plan.md']:
         raise ValueError('Plan changed since review')
+    if a.checks and sha(a.checks)!=read(path)['inputs']['checks.md']:
+        raise ValueError('Checklist changed since review')
     clearance(path, digest, a.editor, (a.tier or classify(job.name, job_kind(job, a.kind))) == 'critical')
     print('All reviews accounted for and findings addressed:', path)
     return 0
