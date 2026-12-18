@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [AD | All American Greens VSL, Gemini website setup](handoff-20261218-wv08-all-american-greens-vsl-gemini-setup.md) · December 18, 2026. **OPEN. Dan starts Gemini 4 Neon High in Antigravity on the M6.** Approved Round 12 master. One Unlisted upload, fallback image and verified installation on the main Greens sales page. Keep test mode and the launch hold.
+
 - [AD | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, paid setup](handoff-20261217-ra43-aag-s01-ad-setup.md) · December 17, 2026. Portrait finalized. Dan starts Codex on M6, GPT-6.3 Astra, High. Eight blind portrait thumbnails first.
 
 
@@ -33,12 +35,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [AD | All American Greens: 3 Toxin-Containing Foods You Should Avoid, Round 2](handoff-20261213-ra37-aag-l02-ad-r2.md), December 13, 2026. [Round 1 reviewed](http://127.0.0.1:14372/). Dan can start the M2 counter comparison now. Full render on hold.
 
 - [All American Greens Upsell 4: Abs By AI, Round 3](handoff-20261213-wv12-aag-upsell4-r3-codex.md), December 13, 2026. Dan starts in Codex with GPT-6.3 Astra Max. M2. Compare stand heights and three car motions before the full render. Astra and Neon reviews only.
-
-- [All American Greens VSL round 6](handoff-20261213-wv08-aag-vsl-round6-codex.md), December 13, 2026. **OPEN. Dan starts in Codex with GPT-6.3 Astra Max. Priority edit on M2.** Round 5 reviewed. Carry the recorded picks into the five cloth lifts, matching counter returns and remaining revisions. Verify the M6 checkpoint transfer before editing.
-
-
-
-
 
 - [How To Do Lat Pulldowns SFC Setup](handoff-20261212-ds86-how-to-do-lat-pulldowns-setup.md), 2026-12-12. **OPEN. Dan starts in Codex on the M6, GPT-6.3 Astra High.** Round 3 edit approved. Blind cover review, setup backups and organic release placement pending.
 
@@ -500,6 +496,9 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | [handoff-20260902-google-ads-engagement-champion-automation.md](handoff-20260902-google-ads-engagement-champion-automation.md) | built 09-03, switched ON 2026-09-08 (first live run 22:00 UTC); operating doc `Docs/YTADS.md` |
 
 ## All dated handoffs (newest first) — executed / superseded unless listed as Open above
+
+- [AD | All American Greens VSL, earlier edit](handoff-20261213-wv08-aag-vsl-round6-codex.md) · Edit completed. Dan finalized Round 12 on December 18, 2026. Website setup is separate.
+
 - [Great Again T L22: The Scene, The Rewind, The Explanation, paid ad setup](handoff-20261213-ra25-gat-l22-ad-setup.md), December 13, 2026. [Unlisted HD with X1](https://youtu.be/gOEPpw2CI5I) verified December 14. Paid placement pending. [Receipt](../Docs/RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md).
 
 

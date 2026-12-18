@@ -1,11 +1,12 @@
 {
   "_README": "THE STANDARD IS DAN'S WORDS, NOT OUR PARAPHRASE. Every entry quotes him verbatim. See README.md.",
   "version": 2,
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "roots": {
     "repo": ".",
     "ssd": "/Volumes/Extreme/_edit_work",
-    "expansion": "/Volumes/Expansion/_edit_work"
+    "expansion": "/Volumes/Expansion/_edit_work",
+    "ssk": "/Volumes/SSK SSD/_edit_work"
   },
   "entries": [
     {
@@ -4730,6 +4731,42 @@
       "must_pass": [],
       "measured": "Only the sip and smile insert. Its 62 decoded frames match frames 680 through 741 of the Round 5 preview at 30000/1001. No audio in this picture segment.",
       "notes": "Taste reaction reference for any smoothie promise. See Docs/rules/video-editing.md and the shot selection in RA-45/round5-plan/sip-approved-20261215.json. No full render or whole-take approval."
+    },
+    {
+      "id": "wv08-r12-smudge-rejected",
+      "verdict": "rejected",
+      "date": "2026-12-17",
+      "root": "ssk",
+      "path": "WV-08/r12/updated/review/clips/All-American-Greens-VSL-Updated.mp4",
+      "sha256": "8d67181b28cda27e1f91654bd201b71c9f507d205c602640e585dffb5e8c57b0",
+      "bytes": 1975476546,
+      "excerpt": [
+        716.2,
+        5.5
+      ],
+      "dan": "Okay go ahead and fix the smudge everywhere it appears throughout the video. Keep everything else the same and get me the updated full video for final review.",
+      "must_trigger": [],
+      "must_pass": [],
+      "measured": "Smudge only. Original product cutout contained 4,837 nonzero alpha pixels above its allowed area in six islands over moving fabric.",
+      "notes": "Paired visual reference for the smudge procedure in _shared/smudge/README.md. This alpha check uses the layered source. No new encoded-file threshold or delivery stamp."
+    },
+    {
+      "id": "wv08-r12-smudge-approved",
+      "verdict": "approved",
+      "date": "2026-12-18",
+      "root": "repo",
+      "path": "Codex Ad Videos/All American Greens VSL/All American Greens VSL - R12 - FINAL.mp4",
+      "sha256": "f6267e0dab0f8e5c57b4c55850fd97f66889811f1fe03691bc4ee06783ad1638",
+      "bytes": 1930653390,
+      "excerpt": [
+        716.2,
+        5.5
+      ],
+      "dan": "Okay this looks good. Let's finalize the All American Greens VSL.",
+      "must_trigger": [],
+      "must_pass": [],
+      "measured": "Approved exact portrait master. Zero residual opacity above the product, preserved intentional foreground. Checked all 45,770 frames and both framings.",
+      "notes": "Paired visual reference for the smudge procedure in _shared/smudge/README.md. This alpha check uses the layered source. No new encoded-file threshold or delivery stamp."
     }
   ]
 }
