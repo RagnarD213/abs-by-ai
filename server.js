@@ -5521,13 +5521,22 @@ async function sendWelcomeEmail(email, idx) {
 }
 
 const BLUEPRINT_PDF_URL = `${SITE_URL}/downloads/90-day-six-pack-blueprint.pdf`;
+const BLUEPRINT_AVATAR_URL = `${SITE_URL}/img/dan-yt-avatar.jpg`;
+const BLUEPRINT_FROM = process.env.BLUEPRINT_FROM || 'Dan from sixpackabs.com <dan@sixpackabs.com>';
+const BLUEPRINT_REPLY_TO = 'dan@sixpackabs.com';
+const BLUEPRINT_RESEND_KEY = process.env.GAT_RESEND_API_KEY || RESEND_API_KEY;
 
 async function buildBlueprintEmailPayload(email, { includePreview = false } = {}) {
   const showPreview = includePreview && await hasWelcomeImages(email);
   const previewBlock = showPreview
     ? `${welcomeImageBlockHtml(email)}<p style="font-size:12px;color:#666;margin:6px 0 18px;text-align:center">The preview is an AI-generated visualization for motivation, not real results.</p>`
     : '';
-  const innerHtml = `<p>Hey, it's Dan.</p>
+  const senderHeader = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px;border-collapse:collapse"><tr>
+  <td style="padding-right:12px;vertical-align:middle"><img src="${BLUEPRINT_AVATAR_URL}" alt="Dan Rose" width="48" height="48" style="width:48px;height:48px;border-radius:50%;display:block;object-fit:cover"></td>
+  <td style="vertical-align:middle"><div style="font-size:15px;font-weight:700;color:#111;line-height:1.25">Dan from sixpackabs.com</div><div style="font-size:12.5px;color:#666;line-height:1.25">dan@sixpackabs.com</div></td>
+</tr></table>`;
+  const innerHtml = `${senderHeader}
+<p>Hey, it's Dan.</p>
 <p>Your 90-Day Six-Pack Blueprint is ready. Click below to download it:</p>
 <p style="margin:20px 0"><a href="${BLUEPRINT_PDF_URL}" style="display:inline-block;padding:13px 22px;background:#15803d;color:#ffffff;font-weight:700;text-decoration:none;border-radius:10px">Download Your 90-Day Six-Pack Blueprint</a></p>
 <p style="font-size:13px;color:#555;word-break:break-all"><a href="${BLUEPRINT_PDF_URL}" style="color:#2f5fe0">${BLUEPRINT_PDF_URL}</a></p>
@@ -5588,16 +5597,16 @@ Unsubscribe in one click: ${unsubscribeUrl(email)}`;
 
 async function sendBlueprintEmail(email, { includePreview = false } = {}) {
   if (/@example\.com$/i.test(email)) return false;
-  if (!RESEND_API_KEY) { console.warn('RESEND_API_KEY not set, blueprint email skipped for', email); return false; }
+  if (!BLUEPRINT_RESEND_KEY) { console.warn('RESEND_API_KEY not set, blueprint email skipped for', email); return false; }
   try {
     const payload = await buildBlueprintEmailPayload(email, { includePreview });
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
-      headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      headers: { 'Authorization': `Bearer ${BLUEPRINT_RESEND_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: MARKETING_FROM,
+        from: BLUEPRINT_FROM,
         to: [email],
-        reply_to: MARKETING_REPLY_TO,
+        reply_to: BLUEPRINT_REPLY_TO,
         subject: payload.subject,
         html: payload.html,
         text: payload.text,
@@ -5615,7 +5624,6 @@ async function sendBlueprintEmail(email, { includePreview = false } = {}) {
     return false;
   }
 }
-
 
 // Ensure a subscriber entry has the welcome-sequence fields. Test/junk addresses
 // (@example.com) are marked excluded so they never enter the sequence. Returns
