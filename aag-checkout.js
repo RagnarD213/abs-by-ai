@@ -76,6 +76,11 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
   const ALERT_FROM = env.AAG_ALERT_FROM || env.GAT_ALERT_FROM || env.RESET_FROM || FROM;
   const LINK_SECRET = env.AAG_LINK_SECRET || (WH ? crypto.createHash('sha256').update('aag-link:' + WH).digest('hex') : '');
   const TEST_KEY = MODE === 'test' ? (env.AAG_TEST_KEY || '') : '';
+  const TRIAL_DAYS_LIVE = Math.max(30, Number(env.AAG_TRIAL_DAYS) || TRIAL_DAYS);
+  const BACKORDER_DELAY = clean(env.AAG_BACKORDER_DELAY || '', 80);
+  const BACKORDER_MODE = env.AAG_BACKORDER_MODE === '1' || !!BACKORDER_DELAY;
+  const IMMEDIATE_VARIANTS = new Set(['68049477796162', VARIANTS.ebAm, VARIANTS.ebPm, ...(packs['2:1'] || []), ...(packs['2:3'] || []), ...(packs['2:6'] || [])]
+    .filter(Boolean).map(id => 'gid://shopify/ProductVariant/' + id));
 
   let stripeClient = null;
   const stripe = () => {
@@ -272,7 +277,7 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
         const sub = await s.subscriptions.create({
           customer: customer.id,
           items: [{ price: cat.monthly }],
-          trial_period_days: TRIAL_DAYS,
+          trial_period_days: TRIAL_DAYS_LIVE,
           add_invoice_items: [{ price: cat.ship }],
           payment_behavior: 'default_incomplete',
           payment_settings: { save_default_payment_method: 'on_subscription', payment_method_types: ['card'] },
@@ -341,10 +346,13 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
     const data = await shopify(`query($ids:[ID!]!){nodes(ids:$ids){... on ProductVariant {
       id availableForSale inventoryQuantity inventoryPolicy inventoryItem { tracked requiresShipping } product { status }
     }}}`,{ids});
+    const backorderOk = BACKORDER_MODE && (step === 0 || step === 1 || step === 3 || step === 'extra-unit');
     for (const id of ids) {
       const v = data.nodes.find(item=>item?.id===id);
-      if (!v?.availableForSale || !v.inventoryItem?.requiresShipping || v.product?.status !== 'ACTIVE' ||
-          (v.inventoryItem.tracked && v.inventoryPolicy === 'DENY' && !(v.inventoryQuantity >= needed.get(id))))
+      if (!v || !v.inventoryItem?.requiresShipping || v.product?.status !== 'ACTIVE')
+        throw new AagError(409,'This item is currently unavailable.');
+      if (!backorderOk && (!v.availableForSale ||
+          (v.inventoryItem.tracked && v.inventoryPolicy === 'DENY' && !(v.inventoryQuantity >= needed.get(id)))))
         throw new AagError(409,'This item is currently unavailable.');
     }
   }
@@ -373,10 +381,12 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
     const addr = (a, first, last) => ({ firstName: first, lastName: last, address1: a.address1, address2: a.address2 || null, city: a.city,
       provinceCode: a.state, countryCode: 'US', zip: a.zip, phone: order.phone || null });
     const label = upgrade ? upgrade.title : { first: 'Free month (first order)', renewal: 'Monthly refill', single: 'One tub, one time' }[kind];
+    const orderLines = upgrade ? upgrade.lines : [line];
+    const isBackorder = !testOrder && BACKORDER_MODE && orderLines.some(l => l.variantId && !IMMEDIATE_VARIANTS.has(l.variantId));
     const input = {
       email: order.email,
       customer: { toUpsert: { email: order.email, firstName: order.first_name, lastName: order.last_name } },
-      lineItems: upgrade ? upgrade.lines : [line],
+      lineItems: orderLines,
       shippingAddress: addr(ship, order.first_name, order.last_name),
       billingAddress: bill ? addr(bill, bill.firstName || order.first_name, bill.lastName || order.last_name) : addr(ship, order.first_name, order.last_name),
       shippingLines: [{ title: shipping ? 'Standard' : 'Standard (free)', code: 'Standard', priceSet: usd(shipping) }],
@@ -384,8 +394,14 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
       financialStatus: 'PAID',
       currency: 'USD',
       test: testOrder,
-      tags: ['All American Greens', 'aag-one-page', 'aag-' + kind, tag].concat(testOrder ? ['aag-test'] : [], (kind === 'first' || kind === 'renewal') ? ['Subscription'] : []),
-      note: `${label}. Paid on the All American Greens one-page order form through Stripe.` + (testOrder ? ' TEST MODE: no real money, do not ship.' : ''),
+      tags: ['All American Greens', 'aag-one-page', 'aag-' + kind, tag].concat(
+        testOrder ? ['aag-test'] : [],
+        isBackorder ? ['aag-backorder'] : [],
+        (kind === 'first' || kind === 'renewal') ? ['Subscription'] : []
+      ),
+      note: `${label}. Paid on the All American Greens one-page order form through Stripe.`
+        + (testOrder ? ' TEST MODE: no real money, do not ship.' : '')
+        + (isBackorder ? ` Temporary backorder (${BACKORDER_DELAY || '4 to 6 weeks'} shipping delay notice shown). Ship once stock is live.` : ''),
       customAttributes: [
         ...(upgrade?.receiptParent ? [{key:'Original Shopify order',value:upgrade.receiptParent}] : []),
         { key: 'Order form', value: label }, { key: 'Stripe invoice', value: invoice.id },
@@ -405,7 +421,8 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
     }
     const data = await shopify(`mutation($order: OrderCreateOrderInput!, $options: OrderCreateOptionsInput) {
       orderCreate(order: $order, options: $options) { order { id name } userErrors { field message } } }`,
-      { order: input, options: { sendReceipt: false, sendFulfillmentReceipt: false, inventoryBehaviour: testOrder ? 'BYPASS' : 'DECREMENT_OBEYING_POLICY' } });
+      { order: input, options: { sendReceipt: false, sendFulfillmentReceipt: false,
+        inventoryBehaviour: testOrder ? 'BYPASS' : (isBackorder ? 'DECREMENT_IGNORING_POLICY' : 'DECREMENT_OBEYING_POLICY') } });
     const res = data.orderCreate;
     if (res.userErrors && res.userErrors.length) throw new Error('Shopify orderCreate: ' + JSON.stringify(res.userErrors).slice(0, 400));
     return res.order;
@@ -441,6 +458,10 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     `<tr><td style="padding:7px 0;border-bottom:1px solid #e3e5df${bold ? ';font-weight:700' : ''}">${a}</td><td style="padding:7px 0;border-bottom:1px solid #e3e5df;text-align:right${bold ? ';font-weight:700' : ''}">${b}</td></tr>`).join('') + '</table>';
   const arrival = `<h2 style="font-size:18px;margin:22px 0 8px;color:#061E14">When your order will arrive</h2>
 <p>Your order ships within 2 to 5 business days and usually arrives 5 to 10 business days after you order. We will email you a live tracking link as soon as it leaves our warehouse.</p>`;
+  const arrivalDelayed = BACKORDER_DELAY
+    ? `<h2 style="font-size:18px;margin:22px 0 8px;color:#061E14">When your order will arrive</h2>
+<p>Shipping is temporarily delayed due to high demand. Please expect to receive your order in <b>${esc(BACKORDER_DELAY)}</b>. Your order is confirmed and reserved, and it will ship out automatically as soon as our next batch is back in stock. We will email you a live tracking link the moment it leaves our warehouse.</p>`
+    : arrival;
   const howTo = `<h2 style="font-size:18px;margin:22px 0 8px;color:#061E14">How to use All American Greens</h2><p>${HOW_TO_USE}</p>`;
 
   function confirmationEmail(o, kind, orderName, firstCharge) {
@@ -449,15 +470,18 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       return ['Your All American Greens order ' + orderName, shell(`Thank you, ${esc(o.first_name)}. Your order is confirmed.`,
         `<p>Order ${esc(orderName)}</p>` + rows([['All American Greens, one tub', money(PRICE.single)], ['Shipping and handling', '$0.00'], ['Total charged today', money(PRICE.single), true]])
         + `<p>This is a one time order. There are no monthly shipments and you will not be charged again.</p>
-<p><b>Shipping to</b><br>${shipTo(o)}</p>` + arrival + howTo + `
+<p><b>Shipping to</b><br>${shipTo(o)}</p>` + arrivalDelayed + howTo + `
 <p>The charge appears on your statement as ${DESCRIPTOR}.</p>
 <p>You are covered by our one year money back guarantee. Details: <a href="${PAGES.returns}">Shipping and Returns</a>.</p>`)];
     }
-    return ['Your free tub of All American Greens is on the way (order ' + orderName + ')', shell(`Thank you, ${esc(o.first_name)}. Your free tub is confirmed.`,
+    const trialCopy = TRIAL_DAYS_LIVE > 30
+      ? `Because of the temporary shipping delay, we have extended your free first month window to ${TRIAL_DAYS_LIVE} days so you are not billed before your first tub arrives. If you continue after that, we ship you a fresh tub every 30 days and charge your card ${money(PRICE.monthly)} per tub, shipping included, until you cancel.`
+      : `You have 30 days to try All American Greens. If you continue, we ship you a fresh tub every 30 days and charge your card ${money(PRICE.monthly)} per tub, shipping included, until you cancel.`;
+    return ['Your free tub of All American Greens is confirmed (order ' + orderName + ')', shell(`Thank you, ${esc(o.first_name)}. Your free tub is confirmed.`,
       `<p>Order ${esc(orderName)}</p>` + rows([['All American Greens, free month’s supply (one tub)', '$0.00'], ['Shipping and handling', money(PRICE.ship)], ['Total charged today', money(PRICE.ship), true]])
-      + `<p><b>Shipping to</b><br>${shipTo(o)}</p>` + arrival + howTo + `
+      + `<p><b>Shipping to</b><br>${shipTo(o)}</p>` + arrivalDelayed + howTo + `
 <h2 style="font-size:18px;margin:22px 0 8px;color:#061E14">How your monthly delivery works</h2>
-<p>You have 30 days to try All American Greens. If you continue, we ship you a fresh tub every 30 days and charge your card ${money(PRICE.monthly)} per tub, shipping included, until you cancel.</p>
+<p>${trialCopy}</p>
 <p><b>Your first ${money(PRICE.monthly)} charge is on ${longDate(firstCharge)}.</b> We will email you a reminder at least 7 days before it.</p>
 <p>You can cancel, skip a month or update your card at any time on your account page. If you cancel before ${longDate(firstCharge)}, you keep your free tub and you are not billed again.</p>`
       + button(link, 'Open My Account Page')
@@ -502,10 +526,11 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
         + button('https://absbyai.com/', 'Open Abs By AI')
         + `<p>The charge appears on your statement as ${DESCRIPTOR}.</p>`)];
     }
+    const upgradeArrival = (row.step === 1 || row.step === 3 || row.step === 'extra-unit') ? arrivalDelayed : arrival;
     return [`Added to your order: ${offer.title} (order ${shop.name})`, shell(`${esc(o.first_name)}, your upgrade is confirmed.`,
       `<p>Order ${esc(shop.name)}</p>` + rows([[`${offer.title}, ${row.quantity} ${offer.unit}${row.quantity > 1 ? 's' : ''}`, money(invoice.amount_paid)], ['Shipping and handling', '$0.00'], ['Total charged', money(invoice.amount_paid), true]])
       + (replaced ? `<p><b>Your prepaid pack replaces your monthly delivery.</b> You have no further monthly charges.</p>` : '')
-      + `<p><b>Shipping to</b><br>${shipTo(o)}</p>` + arrival
+      + `<p><b>Shipping to</b><br>${shipTo(o)}</p>` + upgradeArrival
       + `<p>The charge appears on your statement as ${DESCRIPTOR}.</p>`)];
   }
   async function sendUpgradeEmail(o, row, invoice, shop) {
@@ -736,7 +761,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       firstCharge: sub && !sub.canceled_at && sub.first_charge_at ? longDate(sub.first_charge_at) : null,
       monthly: order.option === 'trial' && !(sub && sub.canceled_at) ? PRICE.monthly / 100 : null,
       offers, chargedTodayCents: order.amount_cents + offers.reduce((sum, o) => sum + (o.chargedCents || 0), 0),
-      descriptor: DESCRIPTOR,
+      descriptor: DESCRIPTOR, trialDays: TRIAL_DAYS_LIVE, backorderDelay: BACKORDER_DELAY || null,
     };
   }
 
@@ -815,6 +840,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     r.get('/api/aag/config', (req, res) => {
       res.set('Cache-Control', 'no-store');
       res.json({ mode: MODE, checkoutVersion: 3, offerVersion: 2, open: open(), publishableKey: PK || null, upsells: upgrades.enabled(),
+        trialDays: TRIAL_DAYS_LIVE, backorderDelay: BACKORDER_DELAY || null,
         prices: { single: PRICE.single, shipping: PRICE.ship, monthly: PRICE.monthly },
         offers: Object.fromEntries(Object.entries(OFFERS).map(([k, o]) => [k, { title: o.title, packages: o.packages }])), states: STATES });
     });
