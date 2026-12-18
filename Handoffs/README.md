@@ -13,7 +13,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [AD | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, paid setup](handoff-20261217-ra43-aag-s01-ad-setup.md) · December 17, 2026. Portrait finalized. Dan starts Codex on M6, GPT-6.3 Astra, High. Eight blind portrait thumbnails first.
 
-- [AD | All American Greens L04: Gummy Bears vs. Greens Powder, paid setup](handoff-20261217-ra39-aag-l04-ad-setup.md) · 2026-12-17. Dan approved Round 4 in 16:9. Dan starts Codex on M6, GPT-6.3 Astra High. First stop is eight blind thumbnails.
 
 
 - [AD | All American Greens: Can This Green Powder Fight Hunger?, paid setup](handoff-20261216-ra45-aag-s03-ad-setup.md) · 2026-12-16. Dan approved the full portrait cut. He starts Codex on M6 for eight blind cover options.

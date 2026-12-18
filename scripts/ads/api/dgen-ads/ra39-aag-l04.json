@@ -1,0 +1,25 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "job": "RA-39",
+  "label": "Gummy Bears vs. Greens Powder",
+  "accountId": null,
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "authorizedBudget": null,
+  "requestedStatusWhenPlaced": null,
+  "youtubeId": "ErMLDcSsRNA",
+  "channel": "UC236gjadarHAhEhOMYNGJ9g",
+  "privacy": "unlisted",
+  "synthetic": true,
+  "masterSha256": "f26444552e7c5dec799e5b9f6355285dc1714bc9eb972fa8bc4ee07ccf229195",
+  "captionSha256": "a2415dc9bea44e48e6df1d6da9bcf93e9a1f5d1b54928e37e42b88bd2bb6f7f3",
+  "thumbnailChoice": "Round 3 X3",
+  "entryRoute": "https://shop.sixpackabs.com/pages/greens",
+  "finalUrl": "https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-l04&utm_content=16x9-r4",
+  "thumbnailApprovedSha256": "df43316f909d173edaa106b6db9d4bf8dd3185cf979b292d5bff484815115c1b",
+  "pending": [
+    "Restore presentation playback and confirm smoothie recipe, checkout and purchase attribution",
+    "Identify matching campaign, ad group, approved wording, budget and launch authorization"
+  ]
+}

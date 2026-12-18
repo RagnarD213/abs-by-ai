@@ -424,6 +424,7 @@ handoff (`handoff-20260909-audio-match-muhammad.md`, waiting on your spray-tan s
 
 | ad | 16:9 | 9:16 | 9:16 ≤0:59 | 1:1 | 1:1 ≤0:59 |
 |---|---|---|---|---|---|
+| RA-39 All American Greens L04: Gummy Bears vs. Greens Powder | [Approved R4](https://youtu.be/ErMLDcSsRNA) | AV-15 held | AV-15 held | AS-15 held | AS-15 held |
 | 1 This Picture Got Me Abs (Muhammad) | ✅ | ✅ | ✅ (uploaded 09-18) | ✅ | ✅ |
 | 1 This Picture Got Me Abs (Zeeshan) | ✅ | 🟡 | 🟡 | ❌ AS-01 | ❌ AS-01 |
 | 2 Stop Wasting Money On Nutritionists | ✅ | ✅ | ❌ AV-02 | ✅ | ❌ AV-02 |
@@ -458,6 +459,7 @@ handoff (`handoff-20260909-audio-match-muhammad.md`, waiting on your spray-tan s
 | [AV-12](AV-12-ad15-vertical.md) | Ad 15: T-Shirt Dad | READY | M |
 | [AV-13](AV-13-arms-shoulders-vertical.md) | Arms & Shoulders Home Workout (Zeeshan, ORGANIC, not an ad) | READY | L |
 | [AV-14](AV-14-gat-l07-vertical.md) | Great Again T L07: Low-Fat Diet (9:16) | ON HOLD | M |
+| [AV-15](AV-15-aag-l04-vertical.md) | All American Greens L04: Gummy Bears vs. Greens Powder (9:16) | ON HOLD | M |
 
 **Squares (each builds full + ≤0:59, from the approved vertical)**
 
@@ -477,6 +479,7 @@ handoff (`handoff-20260909-audio-match-muhammad.md`, waiting on your spray-tan s
 | [AS-12](AS-12-arms-shoulders-square.md) | Arms & Shoulders Home Workout (Zeeshan, ORGANIC, not an ad) | BLOCKED: AV-13 approved | L |
 | [AS-13](AS-13-ra01-square.md) | RA-01: The AI Trick That Got Me Abs (1:1 only, 57 s) | UPLOADED | S |
 | [AS-14](AS-14-gat-l07-square.md) | Great Again T L07: Low-Fat Diet (1:1) | ON HOLD | M |
+| [AS-15](AS-15-aag-l04-square.md) | All American Greens L04: Gummy Bears vs. Greens Powder (1:1) | ON HOLD | M |
 
 Ads 8, 9, 13 and 15 were finalized and installed on YouTube + Demand Gen 09-16; their AV + AS jobs above now carry
 the remaining vertical, square and ≤0:59 variants. Also every RA-01 … RA-16 once approved needs its square + any hook variants.

@@ -12,6 +12,7 @@ goal images of Dan). Every video was read back after upload: processed, HD, embe
 
 | Ad | Version | Aspect | Length | Link | Approved? | Thumbnail |
 |---|---|---|---|---|---|---|
+| Gummy Bears vs. Greens Powder | All American Greens L04 · RA-39 R4 | 16:9 | 1:58.95 | [Unlisted HD](https://youtu.be/ErMLDcSsRNA) | yes (2026-12-17) | [Round 3 X3 installed and verified](RA39_AAG_L04_AD_SETUP_RECEIPT_20261217.md) |
 | The Scene, The Rewind, The Explanation | Great Again T L22 · RA-25 Round 19 | 16:9 | 3:03 | [Unlisted HD](https://youtu.be/gOEPpw2CI5I) | [Approved 2026-12-13](RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md) | [Round 2 X1](https://i.ytimg.com/vi/gOEPpw2CI5I/maxresdefault.jpg) |
 | Great Again T S13: How To Keep Your Gut After 40 | RA-34 Round 11 | 9:16 | 0:50.35 | [Unlisted HD](https://youtu.be/N36HQt874qM) | yes (2026-12-11) | [Round 3 X2 installed and verified](RA34_GAT_S13_AD_SETUP_RECEIPT_20261211.md) |
 | Ad 2 Stop Wasting Money On Nutritionists | Claude vertical of Muhammad's V2 | 9:16 | 4:37 | https://youtu.be/7XgHxn59Tsg | yes (09-08) | `ad2-vertical-7XgHxn59Tsg_C-jeans-black-9x16-FINAL.jpg` (set + read back 09-10) |
