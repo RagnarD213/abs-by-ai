@@ -64,6 +64,10 @@ Dan chose **Great Again T S05 (RA-32) Round 10, Mirrored B** on December 10, 202
 
 Use this closing design for new or revised Great Again T ads. The approved C invitation remains the reference for earlier in-film sales-video invitations.
 
+### All American Greens ad end screens (Dan, 2026-12-18)
+
+All American Greens ads across all AIs (both long and short formats: 16:9 landscape, 9:16 vertical, 1:1 square) also always end with this exact standard waving American flag + realistic iPhone end screen (`flag-motion.mp4` + `motion-grade.png`, stars on the left, bold white Poppins Bold CTA headline with dark edge, white down arrow, realistic iPhone playing the ad's actual destination). For VSL-destination ads, play the opening of the finalized All American Greens VSL (`All American Greens VSL - R12 - FINAL.mp4`) featuring the camera pan down over the 5 numbered mystery dishes revealing `"The Five Most Powerful Detox Foods"` on the counter. See [All American Greens ad end screens](../../../Docs/rules/video-editing.md#all-american-greens-ad-end-screens-standard-american-flag-end-screen-dan-2026-12-18) and memory `aag-american-flag-endscreen-standard`.
+
 ## Lists and phones alongside Dan
 
 **Round-4 clarification from Dan, 2026-09-26:** the standard left-third text/list treatment is one rounded Soft Blue Light blue/glass rectangle immediately behind the text, with padding and visible margins on every side. Keep large bold type readable. His earlier "remove the background" instruction removed only the secondary field that extended to the left edge and the full frame height; it did not remove the local rounded card. Floating text directly over the camera scene was rejected. Do not add a second field behind the card. Apply this to the five-benefit and custom-plan lists. The One App treatment remains just the approved phone alongside Dan, without a title or background panel. Other approved phone demos and lower thirds remain unchanged.
