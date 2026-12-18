@@ -28,7 +28,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**RA-40:R1:M2:Codex01a2848e:2026-12-17.** [Dan’s pick](http://127.0.0.1:18441/)?
 
 **RA-45:R5-M2:Codex:2026-12-14.**
 
