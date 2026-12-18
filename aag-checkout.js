@@ -28,6 +28,38 @@ const crypto = require('crypto');
 const { createOffers, offers: OFFERS, itemsFor, variantsReady, schema: offerSchema } = require('./aag-offers');
 
 const PRICE = { single: 9700, ship: 999, monthly: 6700 };
+// Gross profit per item in cents (revenue minus COGS, fulfillment, shipping, and Stripe fees; Dan 2026-12-18).
+const GROSS_PROFIT = {
+  trialActive: 5000,     // $50 projected gross profit on active Free First Month ($67/mo) subscription
+  trialReplaced: -1800,  // -$18 Day-0 tub 1 cost when Upsell 1 Prepaid Pack cancels monthly delivery
+  single: 6800,          // $68 gross profit on $97 one-time tub (no subscription projection)
+  extraUnit: 2100,       // $21 gross profit on $47 single extra tub downsell
+  receiptUnit: 3000,     // $30 gross profit on $47 Great Again T receipt add-on
+  offers: {
+    1: { 3: 10200, 6: 6800, 9: 10200 },
+    2: { 1: 6800, 3: 8000, 6: 12000 },
+    3: { 1: 1800, 3: 3600, 6: 5400 },
+    4: { 1: 6500 },
+  },
+};
+function computeGrossProfit({ option, monthlyReplaced = false, offers = [], addonDone = false, receiptUnitDone = false }) {
+  const initialGpCents = option === 'single' ? GROSS_PROFIT.single : GROSS_PROFIT.trialActive;
+  let total = option === 'single'
+    ? GROSS_PROFIT.single
+    : (monthlyReplaced ? GROSS_PROFIT.trialReplaced : GROSS_PROFIT.trialActive);
+  for (const r of offers) {
+    const step = Number(r.step);
+    const qty = Number(r.quantity);
+    if (GROSS_PROFIT.offers[step] && GROSS_PROFIT.offers[step][qty] != null) {
+      total += GROSS_PROFIT.offers[step][qty];
+    }
+  }
+  if (addonDone) total += GROSS_PROFIT.extraUnit;
+  if (receiptUnitDone) total += GROSS_PROFIT.receiptUnit;
+  return { initialGpCents, finalGpCents: Math.max(100, total) };
+}
+const GOOGLE_ADS_CID = '3427170837';
+const GOOGLE_ADS_AAG_ACTION = `customers/${GOOGLE_ADS_CID}/conversionActions/7948474222`;
 const TRIAL_DAYS = 30;
 const CYCLE_DAYS = 30;
 const DESCRIPTOR = 'SIXPACKABS.COM';
@@ -114,6 +146,8 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
           state TEXT NOT NULL DEFAULT 'creating', shopify_order_id TEXT, shopify_order_name TEXT, email_sent_at TIMESTAMPTZ,
           last_error TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
         ALTER TABLE aag_orders ADD COLUMN IF NOT EXISTS addon_eligible BOOLEAN;
+        ALTER TABLE aag_orders ADD COLUMN IF NOT EXISTS ads_restated_cents INTEGER;
+        ALTER TABLE aag_orders ADD COLUMN IF NOT EXISTS ads_restated_at TIMESTAMPTZ;
         ${offerSchema};
         CREATE INDEX IF NOT EXISTS aag_orders_sub ON aag_orders (stripe_subscription_id);
         CREATE INDEX IF NOT EXISTS aag_orders_invoice ON aag_orders (stripe_invoice_id);
@@ -218,7 +252,8 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
         if (row.status === 'paid' || ['succeeded','processing','requires_capture'].includes(pi.status)) {
           // A public receipt ID alone never confers a new one-click credential.
           if (!digest || row.email !== p.email) throw new AagError(409,'Please return to your order confirmation.');
-          result = { orderId:id, mode:MODE, resume:true, option:row.option,
+          const initialGpCents = row.option === 'single' ? GROSS_PROFIT.single : GROSS_PROFIT.trialActive;
+          result = { orderId:id, mode:MODE, resume:true, option:row.option, initialGrossProfitCents: initialGpCents,
             processing:row.status !== 'paid' && pi.status !== 'succeeded', ...upgrades.session(id) };
         } else if (row.status !== 'pending' || !['requires_payment_method','requires_confirmation','requires_action','canceled'].includes(pi.status)) {
           throw new AagError(409,'This checkout session has ended.');
@@ -259,13 +294,14 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
       };
       const amount = p.option === 'trial' ? PRICE.ship : PRICE.single;
 
+      const initialGpCents = p.option === 'single' ? GROSS_PROFIT.single : GROSS_PROFIT.trialActive;
       if (retry) {
         const {row,pi} = retry;
         await s.customers.update(row.stripe_customer_id, customerFields);
         await conn.query(`UPDATE aag_orders SET email=$2, first_name=$3, last_name=$4, phone=$5, sms_opt_in=$6, ship=$7, bill=$8,
           agreed_at = CASE WHEN $9 THEN now() ELSE agreed_at END WHERE id=$1`,
           [id, p.email, p.firstName, p.lastName, p.phone, p.sms, p.ship, p.bill, p.agree]);
-        return {orderId:id, clientSecret:pi.client_secret, amount, mode:MODE, ...upgrades.session(id)};
+        return {orderId:id, clientSecret:pi.client_secret, amount, initialGrossProfitCents: initialGpCents, mode:MODE, ...upgrades.session(id)};
       }
 
       const cat = await prices();
@@ -303,7 +339,7 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, CASE WHEN $11 THEN now() END, $12,$13,$14,$15,$16,$17,$18,$19,$20,true)`,
         [id, MODE, p.option, p.email, p.firstName, p.lastName, p.phone, p.sms, p.ship, p.bill, p.agree, p.agree ? TERMS_VERSION : null,
           clean(meta.ip, 60), clean(meta.ua, 300), p.attribution, customer.id, subId, invoice.id, pi.id, amount]);
-      return { orderId: id, clientSecret: pi.client_secret, amount, mode: MODE, ...upgrades.session(id) };
+      return { orderId: id, clientSecret: pi.client_secret, amount, initialGrossProfitCents: initialGpCents, mode: MODE, ...upgrades.session(id) };
     }
   }
 
@@ -651,7 +687,95 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     for (const r of stale.rows) {
       if (r.option === 'single') await stripe().invoices.voidInvoice(r.stripe_invoice_id).catch(() => {});
     }
-    return { due: due.rowCount, sent, resent, expired: stale.rowCount };
+    // Restate Google Ads conversion value to final Gross Profit once the 2-hour upsell window closes (live mode only).
+    const restated = await restateGoogleAdsGrossProfit(now).catch(e => { log.error('AAG Google Ads restatement sweep failed:', e.message); return 0; });
+    return { due: due.rowCount, sent, resent, expired: stale.rowCount, restated };
+  }
+
+  async function restateGoogleAdsGrossProfit(now = new Date()) {
+    if (MODE !== 'live' || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || !env.GOOGLE_ADS_REFRESH_TOKEN) return 0;
+    const candidates = await db.query(`
+      SELECT id, option, paid_at, stripe_subscription_id, ads_restated_cents, ads_restated_at
+      FROM aag_orders
+      WHERE mode = 'live' AND status = 'paid' AND paid_at IS NOT NULL
+        AND paid_at <= $1::timestamptz - interval '3 hours'
+        AND paid_at > $1::timestamptz - interval '55 days'
+        AND (ads_restated_at IS NULL OR paid_at > $1::timestamptz - interval '14 days')
+      ORDER BY paid_at DESC LIMIT 25`, [now]);
+    if (!candidates.rowCount) return 0;
+
+    let accessToken = null;
+    async function getAdsToken() {
+      if (accessToken) return accessToken;
+      const tr = await fetchImpl('https://oauth2.googleapis.com/token', {
+        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET,
+          refresh_token: env.GOOGLE_ADS_REFRESH_TOKEN, grant_type: 'refresh_token',
+        }),
+      });
+      const tj = await tr.json();
+      if (!tr.ok || !tj.access_token) throw new Error('Google Ads OAuth token failed');
+      accessToken = tj.access_token;
+      return accessToken;
+    }
+
+    let updated = 0;
+    for (const o of candidates.rows) {
+      const sub = o.stripe_subscription_id
+        ? await one('SELECT replaced_at FROM aag_subscriptions WHERE stripe_subscription_id=$1', [o.stripe_subscription_id])
+        : null;
+      const { rows: doneOffers } = await db.query(`SELECT step, quantity FROM aag_offer_choices WHERE order_id=$1 AND state='done'`, [o.id]);
+      const addonRow = await one(`SELECT state FROM aag_addon WHERE order_id=$1`, [o.id]);
+      const receiptRow = await one(`SELECT shop_order FROM aag_receipt_units WHERE order_id=$1`, [o.id]).catch(() => null);
+      const gp = computeGrossProfit({
+        option: o.option,
+        monthlyReplaced: Boolean(sub && sub.replaced_at),
+        offers: doneOffers,
+        addonDone: Boolean(addonRow && addonRow.state === 'done'),
+        receiptUnitDone: Boolean(receiptRow && receiptRow.shop_order),
+      });
+      if (o.ads_restated_cents === gp.finalGpCents) continue;
+      // If no upsell/replacement changed the initial value sent at checkout, mark synced with no API call.
+      if (o.ads_restated_cents == null && gp.finalGpCents === gp.initialGpCents) {
+        await db.query('UPDATE aag_orders SET ads_restated_cents=$2, ads_restated_at=$3 WHERE id=$1', [o.id, gp.finalGpCents, now]);
+        continue;
+      }
+      const token = await getAdsToken();
+      const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'login-customer-id': GOOGLE_ADS_CID };
+      if (env.GOOGLE_ADS_DEVELOPER_TOKEN) headers['developer-token'] = env.GOOGLE_ADS_DEVELOPER_TOKEN;
+      const adjTime = new Date(now).toISOString().replace('T', ' ').slice(0, 19) + '+00:00';
+      const body = {
+        conversionAdjustments: [{
+          conversionAction: GOOGLE_ADS_AAG_ACTION,
+          adjustmentType: 'RESTATEMENT',
+          orderId: o.id,
+          adjustmentDateTime: adjTime,
+          restatementValue: { adjustedValue: Number((gp.finalGpCents / 100).toFixed(2)), currencyCode: 'USD' },
+        }],
+        partialFailure: true,
+      };
+      const r = await fetchImpl(`https://googleads.googleapis.com/v25/customers/${GOOGLE_ADS_CID}:uploadConversionAdjustments`, {
+        method: 'POST', headers, body: JSON.stringify(body),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { log.error('AAG Google Ads restatement HTTP', r.status, o.id, JSON.stringify(j).slice(0, 200)); continue; }
+      const pf = j.partialFailureError;
+      if (!pf) {
+        await db.query('UPDATE aag_orders SET ads_restated_cents=$2, ads_restated_at=$3 WHERE id=$1', [o.id, gp.finalGpCents, now]);
+        updated++;
+      } else {
+        const msg = JSON.stringify(pf);
+        const ageHours = (new Date(now).getTime() - new Date(o.paid_at).getTime()) / 3600000;
+        if (msg.includes('CONVERSION_NOT_FOUND') && ageHours >= 48) {
+          // Non-Google-Ads buyer (or never clicked an ad): stop retrying after 48h.
+          await db.query('UPDATE aag_orders SET ads_restated_cents=$2, ads_restated_at=$3 WHERE id=$1', [o.id, gp.finalGpCents, now]);
+        } else {
+          log.warn('AAG Google Ads restatement deferred', o.id, msg.slice(0, 240));
+        }
+      }
+    }
+    return updated;
   }
 
   async function syncSubscription(sub) {
@@ -753,6 +877,13 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     const addon = await upgrades.addon.receipt(id);
     if (addon) offers.unshift(addon);
     const monthlyReplaced = Boolean(sub && sub.replaced_at);
+    const gp = computeGrossProfit({
+      option: order.option,
+      monthlyReplaced,
+      offers: done,
+      addonDone: Boolean(addon),
+      receiptUnitDone: Boolean(receiptUnit),
+    });
     return {
       mode: MODE, status: order.status, option: order.option, total: order.amount_cents / 100, currency: 'USD', firstName: order.first_name,
       ...(receiptUnit ? {receiptUnit} : {}),
@@ -761,6 +892,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       firstCharge: sub && !sub.canceled_at && sub.first_charge_at ? longDate(sub.first_charge_at) : null,
       monthly: order.option === 'trial' && !(sub && sub.canceled_at) ? PRICE.monthly / 100 : null,
       offers, chargedTodayCents: order.amount_cents + offers.reduce((sum, o) => sum + (o.chargedCents || 0), 0),
+      initialGrossProfitCents: gp.initialGpCents, grossProfitCents: gp.finalGpCents,
       descriptor: DESCRIPTOR, trialDays: TRIAL_DAYS_LIVE, backorderDelay: BACKORDER_DELAY || null,
     };
   }
@@ -878,7 +1010,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
         if (final.status !== 'paid' || !final.orderName) return res.json({first:false});
         const q = await db.query(`UPDATE aag_orders SET tracked_at=now() WHERE id=$1 AND mode=$2 AND status='paid' AND tracked_at IS NULL RETURNING id`,
           [clean(req.params.id, 40), MODE]);
-        res.json({ first: q.rowCount === 1, chargedTodayCents:final.chargedTodayCents });
+        res.json({ first: q.rowCount === 1, chargedTodayCents:final.chargedTodayCents, grossProfitCents: final.grossProfitCents, initialGrossProfitCents: final.initialGrossProfitCents });
       } catch (e) { fail(res, e, 'tracked'); }
     });
 
@@ -926,7 +1058,8 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
   }
 
   return { router, sweep, mode: MODE, internals: { createOrder, processPaidInvoice, handleEvent, summary, account, accountLink, prices, createShopifyOrder,
-    confirmationEmail, reminderEmail, renewalEmail, cancelEmail, failedEmail, upgradeEmail, upgrades, variantsReady: () => variantsReady(VARIANTS) } };
+    confirmationEmail, reminderEmail, renewalEmail, cancelEmail, failedEmail, upgradeEmail, upgrades, restateGoogleAdsGrossProfit, computeGrossProfit,
+    variantsReady: () => variantsReady(VARIANTS) } };
 }
 
-module.exports = { createAagCheckout, PRICE, STATES, PAGES };
+module.exports = { createAagCheckout, PRICE, GROSS_PROFIT, computeGrossProfit, STATES, PAGES };
