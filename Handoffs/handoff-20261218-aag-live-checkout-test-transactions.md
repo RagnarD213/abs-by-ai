@@ -21,7 +21,7 @@
   - Confirmation page (`/pages/greens-thank-you`) displays the **4 to 6 weeks** temporary shipping delay and **60 days** extended free trial notice.
   - Backorder Shopify orders (`All American Greens` `ROC937` variant `68915171754306` and `ACV Detox Gummies` `ROC930` variant `68915171950914`) use `DECREMENT_IGNORING_POLICY` and get tagged `aag-backorder`.
 - **Google Ads Conversion Tracking (Option 1 Gross Profit + Tab-Close Fix):**
-  - Account `342-717-0837`, tag `AW-18361229851`, label `j8k8CJn-upwdENvL8JhD` (`All American Greens Purchase`, conversion action `7948474222`).
+  - Account `342-717-0837`, tag `AW-18361229851`, label `gn-sCO6ukM4dEJvEqLNE` (`All American Greens Purchase`, conversion action `7948474222`).
   - `/pages/greens-order` preloads `gtag.js` with `allow_enhanced_conversions: true`.
   - Immediately upon Stripe payment confirmation (before redirecting to Upsell 1), `aag-pay.js` fires `gtag('set', 'user_data', ...)` + `gtag('event', 'conversion', { send_to, value, currency: 'USD', transaction_id: orderId })` with initial Gross Profit (`$50.00` for Free First Month, `$68.00` for One Tub `$97`).
   - `/pages/greens-thank-you` keeps a deduplicated fallback (`sessionStorage['aag-ads-fired-' + orderId]`) so the conversion does NOT double-fire when the buyer reaches the Thank-You page.
@@ -51,7 +51,7 @@
 2. **Verify Immediate Checkout Conversion Fire (BEFORE moving past Upsell 1):**
    - Inspect the captured Network requests triggered on `/pages/greens-order` right after Stripe confirmation (before `/pages/greens-offer-1` finishes loading).
    - Confirm an outgoing request to `googleadservices.com/pagead/conversion/18361229851/` returned **HTTP `200`** with:
-     - `label=j8k8CJn-upwdENvL8JhD`
+     - `label=gn-sCO6ukM4dEJvEqLNE`
      - `value=50` (NOT `9.99`)
      - `currency_code=USD`
      - `oid=<orderId>` matching the live `aag_orders.id` returned by `/api/aag/order`
@@ -78,7 +78,7 @@
 2. Select **One tub, one time (`$97`)**, pre-fill Dan's details (`danroseconsulting+aagtest2@gmail.com`), and pause for Dan to enter his real card and click Pay (`$97`).
 3. **Verify Immediate Checkout Conversion Fire:**
    - Confirm outgoing `googleadservices.com/pagead/conversion/18361229851/` request returned **HTTP `200`** BEFORE Upsell 1 loaded, with:
-     - `label=j8k8CJn-upwdENvL8JhD`
+     - `label=gn-sCO6ukM4dEJvEqLNE`
      - `value=68` (NOT `97` and NO `$50` subscription projection)
      - `currency_code=USD`
      - `oid=<orderId>` matching the live order ID
