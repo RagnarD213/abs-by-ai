@@ -5522,8 +5522,8 @@ async function sendWelcomeEmail(email, idx) {
 
 const BLUEPRINT_PDF_URL = `${SITE_URL}/downloads/90-day-six-pack-blueprint.pdf`;
 const BLUEPRINT_AVATAR_URL = `${SITE_URL}/img/dan-yt-avatar.jpg`;
-const BLUEPRINT_FROM = process.env.BLUEPRINT_FROM || 'Dan from sixpackabs.com <dan@sixpackabs.com>';
-const BLUEPRINT_REPLY_TO = 'dan@sixpackabs.com';
+const BLUEPRINT_FROM = process.env.BLUEPRINT_FROM || 'Dan from sixpackabs.com <danrose@sixpackabs.com>';
+const BLUEPRINT_REPLY_TO = 'danrose@sixpackabs.com';
 const BLUEPRINT_RESEND_KEY = process.env.GAT_RESEND_API_KEY || RESEND_API_KEY;
 
 async function buildBlueprintEmailPayload(email, { includePreview = false } = {}) {
@@ -5533,7 +5533,7 @@ async function buildBlueprintEmailPayload(email, { includePreview = false } = {}
     : '';
   const senderHeader = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px;border-collapse:collapse"><tr>
   <td style="padding-right:12px;vertical-align:middle"><img src="${BLUEPRINT_AVATAR_URL}" alt="Dan Rose" width="48" height="48" style="width:48px;height:48px;border-radius:50%;display:block;object-fit:cover"></td>
-  <td style="vertical-align:middle"><div style="font-size:15px;font-weight:700;color:#111;line-height:1.25">Dan from sixpackabs.com</div><div style="font-size:12.5px;color:#666;line-height:1.25">dan@sixpackabs.com</div></td>
+  <td style="vertical-align:middle"><div style="font-size:15px;font-weight:700;color:#111;line-height:1.25">Dan from sixpackabs.com</div><div style="font-size:12.5px;color:#666;line-height:1.25">danrose@sixpackabs.com</div></td>
 </tr></table>`;
   const innerHtml = `${senderHeader}
 <p>Hey, it's Dan.</p>
