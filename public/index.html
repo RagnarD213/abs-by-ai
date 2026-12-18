@@ -1449,8 +1449,138 @@ html.cart-v2 body { background: #ffffff; }
    page, which is what it is there for. */
 .member-mode #formSection #formMarketingHero,
 .member-mode #formSection #proofStrip,
+.member-mode #formSection #homeBlueprintCard,
 .native-app #formSection #formMarketingHero,
-.native-app #formSection #proofStrip { display: none; }
+.native-app #formSection #proofStrip,
+.native-app #formSection #homeBlueprintCard { display: none; }
+
+/* ── 90 Day Six Pack Abs Blueprint Lead Magnet Cards (A1 + A2-A) ── */
+.abs-bp-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+.abs-bp-visual {
+  background: linear-gradient(180deg, #eef3fa 0%, #e3ebf6 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.abs-bp-cover {
+  display: block;
+  width: 142px;
+  height: auto;
+  border-radius: 7px;
+  box-shadow: -4px 10px 22px rgba(13,38,84,0.25);
+}
+.abs-bp-body {
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.abs-bp-h {
+  font-size: 19.5px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.35px;
+  color: var(--ink);
+}
+.abs-bp-sub {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--disc);
+}
+.abs-bp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+.abs-bp-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line2);
+  border-radius: 12px;
+  background: #faf9f7;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15.5px;
+}
+.abs-bp-input::placeholder { color: #7a766e; opacity: 1; }
+.abs-bp-input:focus { outline: none; border-color: var(--acc); background: #fff; box-shadow: 0 0 0 3px rgba(47,95,224,0.14); }
+.abs-bp-input[aria-invalid="true"] { border-color: #cf2420; }
+.cta-btn--green {
+  background: #15803d !important;
+  box-shadow: 0 6px 18px rgba(21,128,61,0.26) !important;
+}
+.cta-btn--green:hover { background: #126932 !important; }
+.abs-bp-consent {
+  font-size: 11.5px;
+  color: #73706a;
+  line-height: 1.45;
+}
+.abs-bp-consent a {
+  color: #73706a;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.abs-bp-consent a:hover { color: var(--ink); }
+.abs-bp-msg {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.abs-bp-msg:empty { display: none; }
+.abs-bp-msg[data-kind="success"] {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #eaf7ef;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+.abs-bp-msg[data-kind="error"] {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.abs-pair-banner {
+  background: linear-gradient(180deg, #eef3fa 0%, #e3ebf6 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.abs-pair-img {
+  width: 82px;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(13,38,84,0.2);
+  border: 1px solid rgba(255,255,255,0.65);
+  background: #fff;
+}
+.abs-pair-img img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
+.abs-pair-img--book { aspect-ratio: 680 / 880; }
+.abs-pair-img--book img { object-position: top; }
+.abs-pair-plus {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; color: var(--acc); border: 1px solid var(--acc-line);
+  display: grid; place-items: center; font-size: 17px; font-weight: 800; flex: none;
+}
 
 .app-only-note.app-note-box { margin: 18px 0; padding: 16px; border-radius: 12px; background: var(--acc-soft); border: 1px solid var(--acc-line); text-align: center; font-weight: 600; }
 .locked-cta-card { border: 1.5px solid var(--acc); border-radius: 15px; padding: 17px 16px; margin: 16px 0; background: rgba(47,95,224,0.05); }
@@ -1967,6 +2097,23 @@ html.cart-v2 body { background: #ffffff; }
       <div class="form-legal" style="font-size:11.5px;text-align:center;margin-top:8px;line-height:1.5">Your photo and details are sent securely to our AI partners (Anthropic, Google, Replicate) to create your result — never sold, delete anytime. <a href="/privacy" style="color:inherit;text-decoration:underline">Privacy Policy</a></div>
     </div>
 
+    <!-- 90 Day Six Pack Abs Blueprint Lead Magnet (Placement A1) -->
+    <section id="homeBlueprintCard" class="abs-bp-card" aria-labelledby="homeBlueprintTitle">
+      <div class="abs-bp-visual">
+        <img class="abs-bp-cover" src="/img/blueprint-cover.webp" width="680" height="880" loading="lazy" alt="90-Day Six-Pack Blueprint by Dan Rose" />
+      </div>
+      <div class="abs-bp-body">
+        <h2 class="abs-bp-h" id="homeBlueprintTitle">FREE GIFT: Your 90 Day Six Pack Abs Blueprint</h2>
+        <p class="abs-bp-sub">Get the exact workout routine and simple, delicious six pack abs eating plan dozens of Dan's clients have used, completely free. Pairs seamlessly with Abs By AI.</p>
+        <form id="homeBlueprintForm" class="abs-bp-form" novalidate>
+          <input type="email" id="homeBlueprintEmail" class="abs-bp-input" placeholder="Enter your email" aria-label="Enter your email" autocomplete="email" inputmode="email" required />
+          <button type="submit" id="homeBlueprintSubmit" class="cta-btn cta-btn--green" style="margin:0">Send Me the Free Blueprint</button>
+        </form>
+        <p id="homeBlueprintMsg" class="abs-bp-msg" role="status" aria-live="polite"></p>
+        <p class="abs-bp-consent">Sent immediately. One-click unsubscribe anytime. Individual results vary. By entering your email, you agree to receive the free Blueprint and email updates. <a href="/privacy">Privacy Policy</a></p>
+      </div>
+    </section>
+
     <div class="form-legal" style="font-size:12px;text-align:center;margin-top:20px;line-height:1.5">AbsByAI is an app for generating an image of your fitness goal. <strong>The examples shown above are not real fitness transformations.</strong> They are examples of the type of images our app can make. Abs By AI does not change your body and does not promise any physical result.</div>
     <div class="footer" style="margin-top:28px"><a href="/terms" style="color:inherit">Terms</a> &middot; <a href="/privacy" style="color:inherit">Privacy</a> &middot; <a href="/refunds" style="color:inherit">Refunds</a> &middot; <a href="/contact" style="color:inherit">Contact</a> &middot; <a href="/sources" style="color:inherit">Sources</a></div>
   </div>
@@ -2084,6 +2231,26 @@ html.cart-v2 body { background: #ffffff; }
         <button class="ghost-btn" id="moreSubtleBtn">More subtle</button>
       </div>
       <button type="button" id="shareBeforeAfterBtn" class="try-diff-btn" style="margin-top:10px">📸 Share your goal image</button>
+
+      <!-- Preview + 90 Day Six Pack Abs Blueprint Pairing (Option A2-A) -->
+      <section id="resultBlueprintCard" class="abs-bp-card" style="margin-top:16px" aria-labelledby="resultBlueprintTitle">
+        <div class="abs-pair-banner">
+          <div class="abs-pair-img"><img id="resultBlueprintPreviewImg" src="/img/proof/male-after.webp" alt="Your AI goal preview" /></div>
+          <span class="abs-pair-plus" aria-hidden="true">+</span>
+          <div class="abs-pair-img abs-pair-img--book"><img src="/img/blueprint-cover.webp" width="680" height="880" loading="lazy" alt="90-Day Six-Pack Blueprint by Dan Rose" /></div>
+        </div>
+        <div class="abs-bp-body">
+          <h2 class="abs-bp-h" id="resultBlueprintTitle">Save Your Preview + Get Your Free 90 Day Six Pack Abs Blueprint</h2>
+          <p class="abs-bp-sub">Get your free AI goal image plus Dan's exact workout routine and simple, delicious six pack abs eating plan sent straight to your inbox.</p>
+          <form id="resultBlueprintForm" class="abs-bp-form" novalidate>
+            <input type="email" id="resultBlueprintEmail" class="abs-bp-input" placeholder="Enter your email" aria-label="Enter your email" autocomplete="email" inputmode="email" required />
+            <button type="submit" id="resultBlueprintSubmit" class="cta-btn cta-btn--green" style="margin:0">Send My Preview and Blueprint</button>
+          </form>
+          <p id="resultBlueprintMsg" class="abs-bp-msg" role="status" aria-live="polite"></p>
+          <p class="abs-bp-consent">Sent immediately. Unsubscribe anytime. Individual results vary. The preview is an AI-generated visualization for motivation, not real results. <a href="/privacy">Privacy Policy</a></p>
+        </div>
+      </section>
+
       <div id="fixItSection" style="display:none">
         <div class="lbl" style="margin-top:14px"><span class="lbl-text">Still not right? Tell us what to fix</span></div>
         <div id="fixChipRow">
@@ -2282,12 +2449,13 @@ html.cart-v2 body { background: #ffffff; }
     </div>
 
     <form id="anEmailForm" class="an-email">
-      <div class="an-email-title" id="anEmailTitle">Email me my picture + my analysis</div>
-      <input type="email" id="anEmailInput" class="text-field" placeholder="you@example.com" required autocomplete="email" />
-      <button type="submit" class="cta-btn" style="margin-top:10px;font-size:14px;padding:11px 16px;background:var(--ink);box-shadow:none">Send it to me</button>
-      <div class="an-email-fine" id="anEmailFine">We'll email your image plus fitness tips and offers. Unsubscribe anytime.</div>
+      <div class="an-email-title" id="anEmailTitle">Save Your Preview + Get Your Free 90 Day Six Pack Abs Blueprint</div>
+      <div class="abs-bp-sub" style="margin-bottom:10px">Get your free AI goal image plus Dan's exact workout routine and simple, delicious six pack abs eating plan sent straight to your inbox.</div>
+      <input type="email" id="anEmailInput" class="text-field" placeholder="Enter your email" aria-label="Enter your email" required autocomplete="email" inputmode="email" />
+      <button type="submit" class="cta-btn cta-btn--green" style="margin-top:10px;font-size:14.5px;padding:12px 16px">Send My Preview and Blueprint</button>
+      <div class="abs-bp-consent" id="anEmailFine" style="margin-top:8px">Sent immediately. Unsubscribe anytime. Individual results vary. The preview is an AI-generated visualization for motivation, not real results. <a href="/privacy">Privacy Policy</a></div>
     </form>
-    <div id="anEmailDone" class="an-email-fine" style="display:none;text-align:center;margin:0 0 8px">✓ On its way — check your inbox.</div>
+    <div id="anEmailDone" class="an-email-fine" style="display:none;text-align:center;margin:0 0 8px">Check your inbox. Your preview and 90 Day Six Pack Abs Blueprint are on the way. Don't see it? Check spam or promotions.</div>
 
     <button type="button" id="anHubLink" class="an-text-link">Continue to my hub →</button>
     <div class="footer" style="margin-top:8px"><a href="/terms" style="color:inherit">Terms</a> &middot; <a href="/privacy" style="color:inherit">Privacy</a> &middot; <a href="/refunds" style="color:inherit">Refunds</a> &middot; <a href="/contact" style="color:inherit">Contact</a> &middot; <a href="/sources" style="color:inherit">Sources</a></div>
@@ -5761,7 +5929,15 @@ function wireAnalysisScreen() {
     fetch(`${BACKEND_URL}/api/subscribe`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, deviceId: getDeviceId(), before: before || undefined, after: analysisLocked() ? undefined : (after || undefined), source: 'analysis' }),
+      body: JSON.stringify({
+        email,
+        deviceId: getDeviceId(),
+        before: before || undefined,
+        after: analysisLocked() ? undefined : (after || undefined),
+        source: 'analysis-blueprint',
+        leadMagnet: '90-day-six-pack-blueprint',
+        includePreview: !analysisLocked(),
+      }),
     }).catch(() => {});
     $('anEmailForm').style.display = 'none';
     $('anEmailDone').style.display = '';
@@ -13313,6 +13489,104 @@ function initMealTracker() {
         if (!/cancel/i.test(String(e && e.message))) console.error('Native share failed', e);
       }
     }, true);
+  }
+})();
+</script>
+<script>
+// 90 Day Six Pack Abs Blueprint opt-in handlers (Placement A1 + Option A2-A)
+(function () {
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function setMsg(el, text, kind) {
+    if (!el) return;
+    el.textContent = text;
+    if (kind) el.setAttribute('data-kind', kind);
+    else el.removeAttribute('data-kind');
+  }
+  function wireBlueprintForm(cfg) {
+    var form = document.getElementById(cfg.formId);
+    if (!form) return;
+    var input = document.getElementById(cfg.inputId);
+    var btn = document.getElementById(cfg.btnId);
+    var msg = document.getElementById(cfg.msgId);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = (input.value || '').trim();
+      if (!EMAIL_RE.test(email)) {
+        input.setAttribute('aria-invalid', 'true');
+        setMsg(msg, 'Please enter a valid email address.', 'error');
+        input.focus();
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      btn.disabled = true;
+      setMsg(msg, 'Sending...', '');
+      try { localStorage.setItem('absbyai_email', email); } catch (err) {}
+      var payload = {
+        email: email,
+        deviceId: typeof getDeviceId === 'function' ? getDeviceId() : '',
+        source: cfg.source,
+        leadMagnet: '90-day-six-pack-blueprint',
+        includePreview: !!cfg.includePreview
+      };
+      if (cfg.includePreview) {
+        var beforeEl = document.getElementById('beforeImg');
+        var afterEl = document.getElementById('afterImg');
+        if (beforeEl && beforeEl.src && beforeEl.src.indexOf('data:') === 0) payload.before = beforeEl.src;
+        if (afterEl && afterEl.src && afterEl.src.indexOf('data:') === 0) payload.after = afterEl.src;
+      }
+      var baseUrl = typeof BACKEND_URL === 'string' ? BACKEND_URL : '';
+      fetch(baseUrl + '/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { return r.ok && d && d.ok; });
+      }).then(function (ok) {
+        if (ok) {
+          setMsg(msg, cfg.thanks, 'success');
+          form.reset();
+          if (window.posthog && typeof window.posthog.capture === 'function') {
+            window.posthog.capture('blueprint_optin', { source: cfg.source });
+          }
+        } else {
+          setMsg(msg, 'Something went wrong. Please try again in a moment.', 'error');
+        }
+      }).catch(function () {
+        setMsg(msg, 'Something went wrong. Please try again in a moment.', 'error');
+      }).finally(function () {
+        btn.disabled = false;
+      });
+    });
+  }
+
+  wireBlueprintForm({
+    formId: 'homeBlueprintForm',
+    inputId: 'homeBlueprintEmail',
+    btnId: 'homeBlueprintSubmit',
+    msgId: 'homeBlueprintMsg',
+    source: 'absbyai-blueprint',
+    includePreview: false,
+    thanks: "Check your inbox. Your 90 Day Six Pack Abs Blueprint is on the way. Don't see it? Check spam or promotions."
+  });
+  wireBlueprintForm({
+    formId: 'resultBlueprintForm',
+    inputId: 'resultBlueprintEmail',
+    btnId: 'resultBlueprintSubmit',
+    msgId: 'resultBlueprintMsg',
+    source: 'absbyai-preview-blueprint',
+    includePreview: true,
+    thanks: "Check your inbox. Your preview and 90 Day Six Pack Abs Blueprint are on the way. Don't see it? Check spam or promotions."
+  });
+
+  // Keep the Result Screen Blueprint pairing preview thumbnail synced to the live generated goal image
+  var afterImg = document.getElementById('afterImg');
+  var pairImg = document.getElementById('resultBlueprintPreviewImg');
+  if (afterImg && pairImg) {
+    var syncPair = function () {
+      if (afterImg.src && afterImg.src !== location.href) pairImg.src = afterImg.src;
+    };
+    syncPair();
+    new MutationObserver(syncPair).observe(afterImg, { attributes: true, attributeFilter: ['src'] });
   }
 })();
 </script>

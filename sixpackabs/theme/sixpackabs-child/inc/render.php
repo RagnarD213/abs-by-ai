@@ -41,6 +41,8 @@ function spa_url( $key, $campaign = '' ) {
 			return home_url( '/blog/' );
 		case 'disclaimer':
 			return 'https://absbyai.com/disclaimer';
+		case 'privacy':
+			return 'https://absbyai.com/privacy';
 		case 'shop':
 			return SPA_SHOP_URL;
 		case 'shop_all':

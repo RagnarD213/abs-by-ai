@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 
 const SPA_BLOCKS = array(
 	'site-header', 'site-footer', 'featured-video', 'video-list', 'shorts-rail', 'instagram-grid',
-	'bio', 'newsletter', 'subscribe-button', 'subscribe-cta', 'video-hero', 'video-grid', 'more-videos',
+	'bio', 'newsletter', 'blueprint', 'subscribe-button', 'subscribe-cta', 'video-hero', 'video-grid', 'more-videos',
 	'supplements',
 );
 
@@ -113,11 +113,12 @@ function spa_render_site_footer() {
 	$con = '<a href="' . esc_url( spa_url( 'contact' ) ) . '">Contact</a>';
 	$arc = '<a href="' . esc_url( spa_url( 'archive' ) ) . '">Blog</a>';
 	$dis = '<a href="' . esc_url( spa_url( 'disclaimer' ) ) . '">Disclaimer</a>';
+	$prv = '<a href="' . esc_url( spa_url( 'privacy' ) ) . '" target="_blank" rel="noopener">Privacy Policy</a>';
 	$shp = spa_shop_live() ? '<a href="' . esc_url( spa_url( 'shop' ) ) . '"' . spa_track( 'shop', 'footer' ) . '>Shop</a>' : '';
 	return '<div class="spa-footer"><div class="spa-wrap spa-footer__inner">'
 		. spa_logo( 'spa-logo--footer', 'lazy' )
-		. '<nav class="spa-footer__m" aria-label="Footer">' . $yt . $ig . $app . $cal . $con . $arc . $shp . '</nav>'
-		. '<nav class="spa-footer__d" aria-label="Footer"><div class="spa-footer__group">' . $yt . $ig . $con . $app . $shp . '</div><div class="spa-footer__group">' . $arc . $cal . $dis . '</div></nav>'
+		. '<nav class="spa-footer__m" aria-label="Footer">' . $yt . $ig . $app . $cal . $con . $arc . $shp . $dis . $prv . '</nav>'
+		. '<nav class="spa-footer__d" aria-label="Footer"><div class="spa-footer__group">' . $yt . $ig . $con . $app . $shp . '</div><div class="spa-footer__group">' . $arc . $cal . $dis . $prv . '</div></nav>'
 		. '<p class="spa-footer__copy">© ' . esc_html( wp_date( 'Y' ) ) . ' SixPackAbs.com · Georgetown, TX</p>'
 		. '</div></div>';
 }
@@ -284,6 +285,57 @@ function spa_render_newsletter( $attrs ) {
 		. '<button class="spa-news__btn" type="submit">Join</button>'
 		. '</form>'
 		. '<p class="spa-news__msg" id="' . esc_attr( $uid ) . '-msg" role="status" aria-live="polite"></p>'
+		. '</div></div></div></section>';
+}
+
+/**
+ * 90 Day Six Pack Abs Blueprint lead magnet opt-in (approved Phase 1 R2 design).
+ * variant = "home" (full S1 card with 3 bullets) or "compact" (video/article inline card, no bullets).
+ */
+function spa_render_blueprint( $attrs ) {
+	$placement = isset( $attrs['placement'] ) ? sanitize_key( $attrs['placement'] ) : 'home';
+	$variant   = ( isset( $attrs['variant'] ) && 'compact' === $attrs['variant'] ) ? 'compact' : 'home';
+	$uid       = wp_unique_id( 'spa-bp-' );
+	$cover     = esc_url( spa_img_uri( 'blueprint-cover.jpg' ) );
+	$privacy   = esc_url( spa_url( 'privacy' ) );
+
+	if ( 'compact' === $variant ) {
+		$thanks = 'Sent. Check your inbox, spam, or promotions.';
+		$wrap   = 'article' === $placement ? 'spa-bp-inline-wrap spa-bp-inline-wrap--article' : 'spa-wrap spa-bp-inline-wrap';
+		return '<section class="spa-bp-inline-sec" aria-labelledby="' . esc_attr( $uid ) . '-h"><div class="' . esc_attr( $wrap ) . '"><div class="spa-bp-inline">'
+			. '<div class="spa-bp-inline__visual"><img class="spa-bp-inline__cover" src="' . $cover . '" width="680" height="880" alt="90-Day Six-Pack Blueprint by Dan Rose" loading="lazy" decoding="async"></div>'
+			. '<div class="spa-bp-inline__body">'
+			. '<h2 class="spa-bp-inline__h" id="' . esc_attr( $uid ) . '-h">FREE GIFT: Your 90 Day Six Pack Abs Blueprint</h2>'
+			. '<p class="spa-bp-inline__sub">Get the exact workout routine and simple, delicious eating plan dozens of my clients have used to get ripped six pack abs. Completely free.</p>'
+			. '<form class="spa-bp__form" data-endpoint="https://absbyai.com/api/subscribe" data-source="sixpackabs-blueprint" data-lead-magnet="90-day-six-pack-blueprint" data-placement="' . esc_attr( $placement ) . '" data-thanks="' . esc_attr( $thanks ) . '" novalidate>'
+			. '<label class="screen-reader-text" for="' . esc_attr( $uid ) . '-email">Enter your email</label>'
+			. '<input class="spa-bp__input" id="' . esc_attr( $uid ) . '-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" inputmode="email" required aria-describedby="' . esc_attr( $uid ) . '-msg">'
+			. '<button class="spa-bp__submit" type="submit">Send Me the Free Blueprint</button>'
+			. '</form>'
+			. '<p class="spa-bp__msg" id="' . esc_attr( $uid ) . '-msg" role="status" aria-live="polite"></p>'
+			. '<p class="spa-bp__consent">Sent immediately. Unsubscribe anytime. Individual results vary. By submitting your email, you agree to receive the free Blueprint and email updates. <a class="spa-bp__privacy" href="' . $privacy . '" target="_blank" rel="noopener">Privacy Policy</a></p>'
+			. '</div></div></div></section>';
+	}
+
+	$check = '<svg class="spa-bp__check" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#E8F0FE"/><path d="M6.2 10.3l2.5 2.5 5.1-5.4" stroke="#1854B4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+	$thanks = "Check your inbox. Your 90 Day Six Pack Abs Blueprint is on the way. Don't see it? Check spam or promotions.";
+	return '<section class="spa-bp-band" id="blueprint-optin" aria-labelledby="' . esc_attr( $uid ) . '-h"><div class="spa-wrap"><div class="spa-bp-card">'
+		. '<div class="spa-bp-visual"><img class="spa-bp-cover" src="' . $cover . '" width="680" height="880" alt="90-Day Six-Pack Blueprint by Dan Rose" loading="lazy" decoding="async"></div>'
+		. '<div class="spa-bp-body">'
+		. '<h2 class="spa-bp-h" id="' . esc_attr( $uid ) . '-h">FREE GIFT: Your 90 Day Six Pack Abs Blueprint</h2>'
+		. '<p class="spa-bp-sub">Get the exact plan that dozens of my clients have used to get ripped six pack abs. It\'s simple, easy to follow, and completely free.</p>'
+		. '<ul class="spa-bp-bullets">'
+		. '<li>' . $check . '<span>Get the exact workout routine I personally follow, and the exact workouts I teach my beginner clients.</span></li>'
+		. '<li>' . $check . '<span>Get a six pack abs eating plan that\'s simple, delicious, and effective.</span></li>'
+		. '<li>' . $check . '<span>Plus form tips for exercises, a guide to working out at home, and much more.</span></li>'
+		. '</ul>'
+		. '<form class="spa-bp__form" data-endpoint="https://absbyai.com/api/subscribe" data-source="sixpackabs-blueprint" data-lead-magnet="90-day-six-pack-blueprint" data-placement="' . esc_attr( $placement ) . '" data-thanks="' . esc_attr( $thanks ) . '" novalidate>'
+		. '<label class="screen-reader-text" for="' . esc_attr( $uid ) . '-email">Enter your email</label>'
+		. '<input class="spa-bp__input" id="' . esc_attr( $uid ) . '-email" type="email" name="email" placeholder="Enter your email" autocomplete="email" inputmode="email" required aria-describedby="' . esc_attr( $uid ) . '-msg">'
+		. '<button class="spa-bp__submit" type="submit">Send Me the Free Blueprint</button>'
+		. '</form>'
+		. '<p class="spa-bp__msg" id="' . esc_attr( $uid ) . '-msg" role="status" aria-live="polite"></p>'
+		. '<p class="spa-bp__consent">Sent immediately. One-click unsubscribe anytime. Individual results vary. By entering your email, you agree to receive the free Blueprint and email updates. <a class="spa-bp__privacy" href="' . $privacy . '" target="_blank" rel="noopener">Privacy Policy</a></p>'
 		. '</div></div></div></section>';
 }
 

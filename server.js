@@ -4708,43 +4708,56 @@ async function pushToMailerLite(email) {
 app.post('/api/subscribe', async (req, res) => {
   const email = String(req.body?.email || '').trim().toLowerCase();
   const deviceId = String(req.body?.deviceId || '');
-  // Optional attribution tag (e.g. "sixpackabs") for list-growth reporting.
+  // Optional attribution tag (e.g. "sixpackabs-blueprint") for list-growth reporting.
   // Whitelisted to short alnum/dash/underscore so an arbitrary string can't be stashed here.
   const sourceRaw = String(req.body?.source || '').trim().toLowerCase();
   const source = /^[a-z0-9_-]{1,40}$/.test(sourceRaw) ? sourceRaw : undefined;
+  const leadMagnetRaw = String(req.body?.leadMagnet || '').trim().toLowerCase();
+  const leadMagnet = /^[a-z0-9_-]{1,60}$/.test(leadMagnetRaw) ? leadMagnetRaw : undefined;
+  const wantsBlueprint = leadMagnet === '90-day-six-pack-blueprint' || (source && source.includes('blueprint'));
+  const includePreview = !!req.body?.includePreview;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
     return res.status(400).json({ error: 'Invalid email' });
   }
 
-  // Capture the user's freshly-generated before/after (sent by the download
-  // screen) so the welcome email can embed it. Best-effort, keyed by email;
-  // runs before the early-return so a repeat submit can still backfill images.
-  saveWelcomeImages(email, String(req.body?.before || ''), String(req.body?.after || '')).catch(() => {});
+  // Capture the user's freshly-generated before/after (sent by the result/analysis
+  // screens) so the instant Blueprint + Preview email or welcome email can embed it.
+  const saveImgPromise = saveWelcomeImages(email, String(req.body?.before || ''), String(req.body?.after || '')).catch(() => {});
+  if (wantsBlueprint && includePreview) {
+    await saveImgPromise;
+  }
 
   const existing = subscribersStore.emails[email];
-  if (existing?.synced) return res.json({ ok: true }); // already captured + synced
+  if (existing?.synced && !wantsBlueprint) return res.json({ ok: true }); // already captured + synced
 
-  const synced = await pushToMailerLite(email);
-  const entry = {
-    subscribedAt: existing?.subscribedAt || new Date().toISOString(),
-    deviceId: existing?.deviceId || deviceId,
-    synced,
-  };
-  if (existing?.source || source) entry.source = existing?.source || source;
-  // Preserve any existing welcome-sequence progress on a retry; initialize it
-  // (welcomeStep 0, due now) only for a genuinely new subscriber.
-  if (existing && existing.welcomeStep !== undefined) {
-    entry.welcomeStep   = existing.welcomeStep;
-    entry.welcomeNextAt = existing.welcomeNextAt;
-    entry.welcomeSentAt = existing.welcomeSentAt;
-    entry.unsubscribed  = existing.unsubscribed;
-    if (existing.excluded) entry.excluded = true;
-  } else {
-    ensureWelcomeFields(email, entry); // new subscriber → Email 1 on next sweep
+  if (!existing || !existing.synced) {
+    const synced = existing?.synced ? true : await pushToMailerLite(email);
+    const entry = {
+      subscribedAt: existing?.subscribedAt || new Date().toISOString(),
+      deviceId: existing?.deviceId || deviceId,
+      synced,
+    };
+    if (existing?.source || source) entry.source = existing?.source || source;
+    // Preserve any existing welcome-sequence progress on a retry; initialize it
+    // (welcomeStep 0, due now) only for a genuinely new subscriber.
+    if (existing && existing.welcomeStep !== undefined) {
+      entry.welcomeStep   = existing.welcomeStep;
+      entry.welcomeNextAt = existing.welcomeNextAt;
+      entry.welcomeSentAt = existing.welcomeSentAt;
+      entry.unsubscribed  = existing.unsubscribed;
+      if (existing.excluded) entry.excluded = true;
+    } else {
+      ensureWelcomeFields(email, entry); // new subscriber -> Email 1 on next sweep
+    }
+    subscribersStore.emails[email] = entry;
+    persistSubscribersStore([email]); // fire-and-forget; in-memory copy is source of truth
+    console.log(`Subscriber ${existing ? 'retried' : 'added'}: ${email} (source: ${entry.source || 'default'}, MailerLite sync: ${synced})`);
   }
-  subscribersStore.emails[email] = entry;
-  persistSubscribersStore([email]); // fire-and-forget; in-memory copy is source of truth
-  console.log(`Subscriber ${existing ? 'retried' : 'added'}: ${email} (MailerLite sync: ${synced})`);
+
+  if (wantsBlueprint) {
+    const blueprintSent = await sendBlueprintEmail(email, { includePreview });
+    return res.json({ ok: true, blueprintSent });
+  }
   res.json({ ok: true });
 });
 
@@ -5506,6 +5519,103 @@ async function sendWelcomeEmail(email, idx) {
     return false;
   }
 }
+
+const BLUEPRINT_PDF_URL = `${SITE_URL}/downloads/90-day-six-pack-blueprint.pdf`;
+
+async function buildBlueprintEmailPayload(email, { includePreview = false } = {}) {
+  const showPreview = includePreview && await hasWelcomeImages(email);
+  const previewBlock = showPreview
+    ? `${welcomeImageBlockHtml(email)}<p style="font-size:12px;color:#666;margin:6px 0 18px;text-align:center">The preview is an AI-generated visualization for motivation, not real results.</p>`
+    : '';
+  const innerHtml = `<p>Hey, it's Dan.</p>
+<p>Your 90-Day Six-Pack Blueprint is ready. Click below to download it:</p>
+<p style="margin:20px 0"><a href="${BLUEPRINT_PDF_URL}" style="display:inline-block;padding:13px 22px;background:#15803d;color:#ffffff;font-weight:700;text-decoration:none;border-radius:10px">Download Your 90-Day Six-Pack Blueprint</a></p>
+<p style="font-size:13px;color:#555;word-break:break-all"><a href="${BLUEPRINT_PDF_URL}" style="color:#2f5fe0">${BLUEPRINT_PDF_URL}</a></p>
+${previewBlock}
+<p>Here's what's inside:</p>
+<ul style="padding-left:20px;margin:10px 0 16px">
+  <li style="margin-bottom:8px"><strong>Page 1:</strong> Your step-by-step daily clock and core rules (AI photo calorie tracking, 0.8g protein per pound, daily morning weigh-ins, and the 3-pound rule to keep it off).</li>
+  <li style="margin-bottom:8px"><strong>Page 2:</strong> My Daily Lunch Salad ($4/bowl, stays fresh 7 days) plus a full Monday through Sunday eating plan with weekday meal prep and weekend restaurant dinner macros.</li>
+  <li style="margin-bottom:8px"><strong>Page 3:</strong> Complete 7-day workout schedules for both Beginners (20 minutes a day) and Advanced lifters (my full 60-minute daily routine).</li>
+  <li style="margin-bottom:8px"><strong>Page 4:</strong> Exact form cues for all 10 weekly exercises, my $58 home workout setup, and a step-by-step Sunday prep to Monday night checklist so you know exactly where to start.</li>
+</ul>
+<p>Don't try to change everything at once. Start with the Sunday prep checklist on Page 4, prep your seven lunch salads, and knock out Monday's workout.</p>
+<p>Talk soon,<br>Dan Rose</p>
+<p style="font-size:14px;color:#444">P.S. Want to see an AI visualization of your goal physique and track meals from a photo? Try the free preview at <a href="${SITE_URL}" style="color:#2f5fe0">${SITE_URL}</a> (the preview image is an AI visualization for motivation, not real results).</p>`;
+
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;color:#111;max-width:560px">
+${innerHtml}
+<hr style="border:none;border-top:1px solid #e5e5e5;margin:28px 0 14px">
+<p style="font-size:12px;color:#888;line-height:1.5">
+You're receiving this because you requested the 90-Day Six-Pack Blueprint.<br>
+<a href="${unsubscribeUrl(email)}" style="color:#888">Unsubscribe in one click</a> at any time. <a href="${SITE_URL}/privacy" style="color:#888">Privacy Policy</a><br>
+${MARKETING_ADDRESS}
+</p>
+</div>`;
+
+  const text = `Hey, it's Dan.
+
+Your 90-Day Six-Pack Blueprint is ready. Click below to download it:
+
+${BLUEPRINT_PDF_URL}
+
+Here's what's inside:
+
+- Page 1: Your step-by-step daily clock and core rules (AI photo calorie tracking, 0.8g protein per pound, daily morning weigh-ins, and the 3-pound rule to keep it off).
+- Page 2: My Daily Lunch Salad ($4/bowl, stays fresh 7 days) plus a full Monday through Sunday eating plan with weekday meal prep and weekend restaurant dinner macros.
+- Page 3: Complete 7-day workout schedules for both Beginners (20 minutes a day) and Advanced lifters (my full 60-minute daily routine).
+- Page 4: Exact form cues for all 10 weekly exercises, my $58 home workout setup, and a step-by-step Sunday prep to Monday night checklist so you know exactly where to start.
+
+Don't try to change everything at once. Start with the Sunday prep checklist on Page 4, prep your seven lunch salads, and knock out Monday's workout.
+
+Talk soon,
+Dan Rose
+
+P.S. Want to see an AI visualization of your goal physique and track meals from a photo? Try the free preview at ${SITE_URL} (the preview image is an AI visualization for motivation, not real results).
+
+Abs By AI
+3520 Cavu Rd.
+Georgetown, TX 78628
+
+Unsubscribe in one click: ${unsubscribeUrl(email)}`;
+
+  return {
+    subject: showPreview ? 'Your AI Preview and 90-Day Six-Pack Blueprint PDF' : 'Your 90-Day Six-Pack Blueprint PDF',
+    html,
+    text,
+  };
+}
+
+async function sendBlueprintEmail(email, { includePreview = false } = {}) {
+  if (/@example\.com$/i.test(email)) return false;
+  if (!RESEND_API_KEY) { console.warn('RESEND_API_KEY not set, blueprint email skipped for', email); return false; }
+  try {
+    const payload = await buildBlueprintEmailPayload(email, { includePreview });
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: MARKETING_FROM,
+        to: [email],
+        reply_to: MARKETING_REPLY_TO,
+        subject: payload.subject,
+        html: payload.html,
+        text: payload.text,
+        headers: {
+          'List-Unsubscribe': `<${unsubscribeUrl(email)}>`,
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        },
+      }),
+    });
+    if (!res.ok) { console.error('Resend error (blueprint):', res.status, (await res.text()).slice(0, 300)); return false; }
+    console.log(`Blueprint email sent to ${email} (includePreview: ${includePreview})`);
+    return true;
+  } catch (e) {
+    console.error('sendBlueprintEmail error:', e.message);
+    return false;
+  }
+}
+
 
 // Ensure a subscriber entry has the welcome-sequence fields. Test/junk addresses
 // (@example.com) are marked excluded so they never enter the sequence. Returns

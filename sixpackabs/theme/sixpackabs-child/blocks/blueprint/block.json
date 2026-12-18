@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "spa/blueprint",
+	"title": "SixPackAbs: 90 Day Blueprint Opt-In",
+	"category": "theme",
+	"icon": "email-alt",
+	"description": "Free 90 Day Six Pack Abs Blueprint lead magnet opt-in card (home or compact inline variant).",
+	"textdomain": "sixpackabs-child",
+	"attributes": {
+		"placement": {
+			"type": "string",
+			"default": "home"
+		},
+		"variant": {
+			"type": "string",
+			"default": "home"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	}
+}

@@ -141,10 +141,14 @@
 	/* ---------------------------------------------------------- newsletter */
 
 	var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-	Array.prototype.forEach.call( document.querySelectorAll( 'form.spa-news__form' ), function ( form ) {
+	Array.prototype.forEach.call( document.querySelectorAll( 'form.spa-news__form, form.spa-bp__form' ), function ( form ) {
+		var isBlueprint = form.classList.contains( 'spa-bp__form' );
 		var input = form.querySelector( 'input[type="email"]' );
 		var button = form.querySelector( 'button[type="submit"]' );
 		var msg = document.getElementById( input.getAttribute( 'aria-describedby' ) );
+		var invalidMsg = isBlueprint ? 'Please enter a valid email address.' : 'Enter a valid email address.';
+		var errorMsg = isBlueprint ? 'Something went wrong. Please try again in a moment.' : 'Something went wrong. Please try again.';
+		var thanksMsg = form.getAttribute( 'data-thanks' ) || "You're in! Check your inbox soon.";
 
 		var say = function ( text, kind ) {
 			if ( ! msg ) {
@@ -169,7 +173,7 @@
 			var v = input.value.trim();
 			if ( v && ! EMAIL.test( v ) ) {
 				invalid( true );
-				say( 'Enter a valid email address.', 'error' );
+				say( invalidMsg, 'error' );
 			} else {
 				invalid( false );
 				if ( msg && msg.getAttribute( 'data-kind' ) === 'error' ) {
@@ -183,30 +187,41 @@
 			var v = input.value.trim();
 			if ( ! EMAIL.test( v ) ) {
 				invalid( true );
-				say( 'Enter a valid email address.', 'error' );
+				say( invalidMsg, 'error' );
 				input.focus();
 				return;
 			}
 			invalid( false );
 			button.disabled = true;
 			form.setAttribute( 'aria-busy', 'true' );
-			say( 'Joining…', '' );
+			say( isBlueprint ? 'Sending...' : 'Joining...', '' );
+			var payload = {
+				email: v,
+				source: form.getAttribute( 'data-source' ) || 'sixpackabs'
+			};
+			var leadMagnet = form.getAttribute( 'data-lead-magnet' );
+			if ( leadMagnet ) {
+				payload.leadMagnet = leadMagnet;
+			}
 			fetch( form.getAttribute( 'data-endpoint' ) || 'https://absbyai.com/api/subscribe', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify( { email: v, source: 'sixpackabs' } )
+				body: JSON.stringify( payload )
 			} ).then( function ( r ) {
 				return r.json().catch( function () { return {}; } ).then( function ( d ) { return r.ok && d && d.ok; } );
 			} ).then( function ( ok ) {
 				if ( ok ) {
-					say( "You're in! Check your inbox soon.", 'success' );
+					say( thanksMsg, 'success' );
 					form.reset();
-					capture( 'newsletter_signup', { placement: form.getAttribute( 'data-placement' ) || '' } );
+					capture( isBlueprint ? 'blueprint_optin' : 'newsletter_signup', {
+						placement: form.getAttribute( 'data-placement' ) || '',
+						source: payload.source
+					} );
 				} else {
-					say( 'Something went wrong — please try again.', 'error' );
+					say( errorMsg, 'error' );
 				}
 			}, function () {
-				say( 'Something went wrong — please try again.', 'error' );
+				say( errorMsg, 'error' );
 			} ).then( function () {
 				button.disabled = false;
 				form.removeAttribute( 'aria-busy' );

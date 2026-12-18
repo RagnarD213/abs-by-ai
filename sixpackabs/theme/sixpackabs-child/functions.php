@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SPA_THEME_VERSION', '1.0.0' );
+define( 'SPA_THEME_VERSION', '1.1.0' );
 define( 'SPA_DIR', get_stylesheet_directory() );
 define( 'SPA_URI', get_stylesheet_directory_uri() );
 

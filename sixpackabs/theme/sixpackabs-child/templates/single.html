@@ -52,6 +52,8 @@
 
 		<!-- wp:post-content {"align":"full","layout":{"type":"constrained"}} /-->
 
+<!-- wp:spa/blueprint {"placement":"article","variant":"compact"} /-->
+
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"backgroundColor":"contrast","textColor":"base","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-base-color has-contrast-background-color has-text-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 
@@ -89,46 +91,6 @@
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->
-
-<!-- wp:html -->
-<div style="max-width:420px;margin:24px auto 0;text-align:center;">
-  <p style="font-weight:600;margin-bottom:8px;">Receive site updates by email</p>
-  <form id="absbyai-endpost-form" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
-    <input type="email" id="absbyai-endpost-email" required placeholder="you@email.com" aria-label="Email address" style="flex:1;min-width:200px;padding:9px 12px;border-radius:6px;border:1px solid #ccc;font-size:15px;color:#111;background:#fff;">
-    <button type="submit" style="padding:9px 16px;border-radius:6px;border:none;background:#fff;color:#111;font-weight:600;cursor:pointer;">Subscribe</button>
-  </form>
-  <p id="absbyai-endpost-msg" style="font-size:12px;margin-top:6px;"></p>
-</div>
-<script>
-(function(){
-  var form = document.getElementById('absbyai-endpost-form');
-  if(!form) return;
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var emailEl = document.getElementById('absbyai-endpost-email');
-    var msg = document.getElementById('absbyai-endpost-msg');
-    var email = emailEl.value.trim();
-    if(!email){ return; }
-    msg.textContent = 'Submitting...';
-    fetch('https://absbyai.com/api/subscribe', {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({email: email, source: 'sixpackabs'})
-    }).then(function(r){ return r.json(); }).then(function(data){
-      if(data && data.ok){
-        msg.textContent = "You're in! Check your inbox soon.";
-        form.reset();
-      } else {
-        msg.textContent = 'Something went wrong — please try again.';
-      }
-    }).catch(function(){
-      msg.textContent = 'Something went wrong — please try again.';
-    });
-  });
-})();
-</script>
-<!-- /wp:html -->
-
 
 <!-- wp:paragraph {"align":"center","fontSize":"small","style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}}} -->
 <p class="has-text-align-center has-small-font-size" style="margin-top:var(--wp--preset--spacing--30)">Example images are AI-generated illustrations of a possible outcome, not guarantees of results. See our <a href="https://absbyai.com/disclaimer">disclaimer</a>.</p>
