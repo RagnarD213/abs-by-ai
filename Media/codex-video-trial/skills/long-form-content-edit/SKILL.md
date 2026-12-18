@@ -9,6 +9,8 @@ For any smoothie promise, use the [approved sip and smile or a similar shot](../
 
 **Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
 
+**Technical reuse (2026-12-15).** For authorized edits use .claude/skills/_shared/production/README.md at intake and before export. Start retained native ranges when known, use verified intermediates and keep every admission, approval and independent review. Only Dan starts rounds.
+
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
 
 
@@ -17,12 +19,15 @@ For transformation photos, use the framing, live-camera break and first-person l
 Keep the viewer’s reason for watching in focus. Handle routine study details within the edit, following the [shared rule for proof and owner questions](../../../../.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing).
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../../../../.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
 
-For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 
-For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](../../../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+On studio shots, put teaching graphics, photos and clips inside the TV or video wall. Review the whole cut for repeated visuals and give each distinct after-photo beat a new verified original. Follow the [shared studio rule](../../../../.claude/skills/_shared/VIDEO-RULES.md#studio-graphics-stay-inside-the-screen).
 
-Choose the next review milestone using [daytime and overnight review pacing](../../../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
+Use a single phone-readable gray disclosure at the absolute bottom center of the frame for generated people or misleading evidence. Follow the [shared scene disclosure](../../../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures) for the exact moving, still and live-presenter variants.
 
+Choose the next review milestone using [daytime and overnight review pacing](../../../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting, resuming and before pausing an edit. Check the [overnight rule](../../../../Docs/rules/video-editing.md#overnight-editing-and-provisional-motion-tests-dan-2026-12-17) before stopping on frames, including an unanswered evening request. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
+
+
+Follow the [review handoff](../../../../.claude/skills/_shared/VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) for every reviewable round, including a separate worker on either Mac.
 
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 
@@ -37,9 +42,7 @@ Use the [shared video editing sidebar naming rule](../../../../.claude/skills/_s
 At most 5 edits (Claude and Codex together) do production at once. Before this edit's first production step
 (render-queue job, AI generation, build) and on every resume, run `python3 .claude/skills/_shared/editcap/editcap.py
 acquire <JOB> --title "<title>" --type <LFC|SFC|SFL|AD>` from the project folder. Exit 3 = waiting: no rendering,
-generating, building or spending (read-only prep is fine). Create a heartbeat automation on this thread, every 10
-minutes, whose prompt runs that same `acquire` command, ends the turn silently on exit 3, and on exit 0 pauses itself and
-continues the edit from its handoff. Tell Dan the place in line in one line, then stop. Review page up or stopping for
+generating, building or spending (read-only prep is fine). Report the queue position and wait in the requesting chat for the existing job to advance. Review page up or stopping for
 Dan: `editcap.py release <JOB> --review`. Edit finished: `editcap.py release <JOB>`. Rule: [VIDEO-RULES.md](../../../../.claude/skills/_shared/VIDEO-RULES.md),
 "Active edit cap"; tool: `.claude/skills/_shared/editcap/README.md`.
 
@@ -53,9 +56,7 @@ Every new long-form first round, including studio footage, includes a playable d
 
 Show every proposed graphic and existing clip in its intended edit with actual narration and about 3–5 seconds before and after, including entrances/exits. A silent four-second animation, isolated B-roll or still is not enough. Use the shared review-page pattern: first minute at top, one floating scrubbable context player, timeline-ordered cards with “Play in context”, and selectable colour/audio comparisons on the same source passage. Test playback, seeking and audible narration. Read the maintained shared review-page instructions, not an old simplified Codex page.
 
-Real-photo label rule (Dan, 2026-10-17): use “Real photo(s) of me, not AI-generated” for verified real photographs, including retouched/touched-up photos; do not substitute “Retouched photo(s) of me.” Apply the shared November 15, 2026 deception-risk disclosure rule to AI imagery: people almost always need a label; harmless food, landscapes and other non-person illustrations usually do not. Preserve existing thumbnail and moving-footage exceptions.
-
-Real-photo label rule (Dan, 2026-10-17): use “Real photo(s) of me, not AI-generated” for verified real photographs, including retouched/touched-up photos; do not substitute “Retouched photo(s) of me.” Apply the shared November 15, 2026 deception-risk disclosure rule to AI imagery: people almost always need a label; harmless food, landscapes and other non-person illustrations usually do not. Preserve existing thumbnail and moving-footage exceptions.
+Use **Real Photo of Me** or **Real Photos of Me** for verified photographs. Ordinary cosmetic touch-ups preserve that attribution. Follow the shared deception-risk disclosure rule for AI imagery.
 
 Verify photo provenance before applying a real-picture disclosure. Read `Docs/memory/ro26-ai-pool-photo-correction.md`; Dan explicitly identified RO-26 O01 as AI-generated. Never infer authenticity from a photo folder, realistic appearance or old label.
 
@@ -86,6 +87,8 @@ Follow section 5 of the Abs By AI project's `.claude/skills/_shared/CUT-CONTINUI
 
 # Edit organic Abs By AI long-form
 
+Run assigned Neon High reviews and retries automatically. Never ask Dan for permission to review. See [Automatic Neon reviews](<../../../../Docs/rules/video-editing.md#automatic-neon-reviews-dan-2026-12-14>).
+
 Use **GPT-6 Sol for the entire organic edit**, including planning, previews, rendering, QA, independent review and revisions. Raise its effort for a difficult section instead of switching models. Use the accepted organic editing/audio components and separately accepted color sample. This Codex adapter reuses existing production modules and private trial recipes; it does not promote a partial color result to a finished full-film master.
 
 Use **Soft Blue Light HyperFrames motion for all new or revised graphics** and the approved **Motivation format for all lower thirds**. Read the [current graphics standard](references/shared/standards.md#approved-graphics-and-layout-standards-updated-2026-09-26) before choosing graphic components. This overrides older ad palettes and olive/white graphic recipes; preserve source-specific audio, camera color and caption rules.
@@ -94,7 +97,7 @@ Use **Soft Blue Light HyperFrames motion for all new or revised graphics** and t
 2. Find the accepted components in [the recipe registry](references/recipes/recipe-registry-v1/recipe.json). Preserve historical sample v1, proposed v1.1 and color addendum as separate records. Measure microphone, posture, framing and color on the actual footage.
 3. Use [the runner guide](references/runner.md) to record the video manifest, source/output cut map and scene-to-speech review. Keep one short authoritative list of requested changes and approved elements to preserve. Protect complete teaching demonstrations while removing failed performance and repeated lines.
 4. Follow the [organic pre-render path](../../../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#decision-budget-for-organic-and-other-non-vsl-videos). Use the approved studio framing, colour and audio profile as the source-checked baseline, and show first-round colour and voice alternatives; reuse Soft Blue Light graphics and Motivation lower thirds. Internally inspect every graphic on its real frame and every clip in context, then present the first-minute draft, colour/audio choices and contextual asset previews together in round 1. Refine that draft after Dan’s choices; render the complete video only after required approvals. New AI motion still needs Dan's approval of start and end frames before generation and a contextual motion check afterward. Lock all assets before full assembly; pending choices stay in plans or isolated previews, not a full placeholder film.
-5. Adapt the existing workflow in an isolated directory and preflight. Reuse fingerprint-matching scenes, accepted audio, transcripts and assets. After approval, insert the exact approved choices and rebuild only affected scenes/layers/joins. Submit long rendering/waiting to the existing edit queue and do not spend model turns polling it; until its placeholder states exist, persist the packet, park in a supported waiting state and exit.
+5. Adapt the existing workflow in an isolated directory and preflight. Reuse fingerprint-matching scenes, accepted audio, transcripts and assets. After approval, insert the exact approved choices and rebuild only affected scenes/layers/joins. Submit long renders to the existing edit queue, save the packet and keep the requesting chat attached through review delivery.
 6. Remove every placeholder and deliver an SRT sidecar, with no running burned captions or watermark. After editor self-QA, obtain one independent full-candidate review with one consolidated verdict. Keep all exact-file gates and full picture/audio review requirements. Report the revision number, provider charges and available editor/reviewer usage; mark measurements unavailable when the runtime does not expose them.
 
 See [workflow boundaries](references/shared/workflow-boundaries.md) for Shorts or format adaptation. Phase 5's small component replay proves packaging/cache behavior; transfer to a new full video still needs its own build and review.

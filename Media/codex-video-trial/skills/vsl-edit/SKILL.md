@@ -9,6 +9,8 @@ For any smoothie promise, use the [approved sip and smile or a similar shot](../
 
 **Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
 
+**Technical reuse (2026-12-15).** For authorized edits use .claude/skills/_shared/production/README.md at intake and before export. Start retained native ranges when known, use verified intermediates and keep every admission, approval and independent review. Only Dan starts rounds.
+
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
 
 For high-priority edits with difficult or connected actions, use the [complex motion review template](../../../../.claude/skills/_shared/CRITICAL-MOTION-REVIEW.md). Apply the [presenter and photo checks](../../../../Docs/rules/video-editing.md#presenter-and-photo-checks) before choosing a before image or adding an AI label.
@@ -19,12 +21,13 @@ For transformation photos, use the framing, live-camera break and first-person l
 For sales-video work, follow the [direct-response editing rule](../../../../.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../../../../.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
 
-For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 
 For scenes that warrant disclosure, use the [shared wording and placement](../../../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures) on the finished composition.
 
-Choose the next review milestone using [daytime and overnight review pacing](../../../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
+Choose the next review milestone using [daytime and overnight review pacing](../../../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting, resuming and before pausing an edit. Check the [overnight rule](../../../../Docs/rules/video-editing.md#overnight-editing-and-provisional-motion-tests-dan-2026-12-17) before stopping on frames, including an unanswered evening request. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
 
+
+Follow the [review handoff](../../../../.claude/skills/_shared/VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) for every reviewable round, including a separate worker on either Mac.
 
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 
@@ -39,9 +42,7 @@ Use the [shared video editing sidebar naming rule](../../../../.claude/skills/_s
 At most 5 edits (Claude and Codex together) do production at once. Before this edit's first production step
 (render-queue job, AI generation, build) and on every resume, run `python3 .claude/skills/_shared/editcap/editcap.py
 acquire <JOB> --title "<title>" --type <LFC|SFC|SFL|AD>` from the project folder. Exit 3 = waiting: no rendering,
-generating, building or spending (read-only prep is fine). Create a heartbeat automation on this thread, every 10
-minutes, whose prompt runs that same `acquire` command, ends the turn silently on exit 3, and on exit 0 pauses itself and
-continues the edit from its handoff. Tell Dan the place in line in one line, then stop. Review page up or stopping for
+generating, building or spending (read-only prep is fine). Report the queue position and wait in the requesting chat for the existing job to advance. Review page up or stopping for
 Dan: `editcap.py release <JOB> --review`. Edit finished: `editcap.py release <JOB>`. Rule: [VIDEO-RULES.md](../../../../.claude/skills/_shared/VIDEO-RULES.md),
 "Active edit cap"; tool: `.claude/skills/_shared/editcap/README.md`.
 
@@ -65,6 +66,8 @@ Follow section 5 of the Abs By AI project's `.claude/skills/_shared/CUT-CONTINUI
 
 # Edit an Abs By AI website VSL
 
+Run assigned Neon High reviews and retries automatically. Never ask Dan for permission to review. See [Automatic Neon reviews](<../../../../Docs/rules/video-editing.md#automatic-neon-reviews-dan-2026-12-14>).
+
 Use the WV-01 website video process: develop the sales presentation in small, reviewable rounds; get Dan's approval for material creative assets; render the complete film only after those choices are locked. The number of rounds follows the work. A long VSL can justify many rounds, while a revision reuses everything already approved.
 
 ## Start with the brief and standing rules
@@ -79,7 +82,7 @@ Use one focused round per session, with a decisions file and handoff. The VSL-sp
 
 1. **Look and opening.** Show comparable frames and moving samples for source-specific color, crop and audio. Confirm the opening concept and treatment. Reuse a locked look for a revision unless Dan asks to change it.
 2. **Graphics.** Use the approved Soft Blue Light system. Show each new or changed graphic as a still on its real graded frame, with exact text, output time and speech before, during and after it. Check phone readability and clearance over the full shot. After the still is approved, show its moving entrance, reveal and exit in context. Reuse unchanged graphic components.
-3. **Footage and demonstrations.** Show the exact trim and crop of each material photo, stock clip, app demonstration and proof scene within surrounding narration. For every new AI motion clip, approve its intended action and start and end frames before generating motion, then review the finished motion in context. Track generation costs across rounds.
+3. **Footage and demonstrations.** Show the exact trim and crop of each material photo, stock clip, app demonstration and proof scene within surrounding narration. Check [VSL casting](../../../../Docs/rules/video-editing.md#casting-for-customer-scenes-2026-12-13) for every option. Get Dan’s action and frame picks before motion except for the private overnight tests above. Review all motion in context. Track generation costs across rounds.
 4. **Integrated opening and close.** Show the finished first minute with approved audio, graphics and clips, plus any separately affected offer or CTA tail. Revisions should show only changed sections and joins. A labelled placeholder may appear in an opening review where the shared rules permit it; it never authorizes a complete placeholder film.
 5. **Full-film authorization.** Confirm that all required choices are locked and Dan has approved moving to the complete render. Preserve requested deferrals between versions. A full render is the final assembly step, not an early draft used to discover the visual style.
 

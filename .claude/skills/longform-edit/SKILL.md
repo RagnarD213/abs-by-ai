@@ -32,8 +32,13 @@ For transformation photos, use the framing, live-camera break and first-person l
 Keep the viewer’s reason for watching in focus. Handle routine study details within the edit, following the [shared rule for proof and owner questions](../_shared/VIDEO-RULES.md#direct-response-video-editing).
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
 
-Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
 
+For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](../_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
+Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting, resuming and before pausing an edit. Check the [overnight rule](../../../Docs/rules/video-editing.md#overnight-editing-and-provisional-motion-tests-dan-2026-12-17) before stopping on frames, including an unanswered evening request. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
+
+
+Follow the [review handoff](../_shared/VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) for every reviewable round, including a separate worker on either Mac.
 
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 
@@ -48,8 +53,7 @@ Before acquiring an edit slot or building any cut, verify that spoken narration 
 At most 5 edits do production at once. Before this edit's first production step (render-queue job, AI generation,
 build) and on every resume, run `python3 .claude/skills/_shared/editcap/editcap.py acquire <JOB> --title "<title>"
 --type <LFC|SFC|SFL|AD>`. Exit 3 = waiting: no rendering, generating, building or spending (read-only prep is fine);
-run `python3 .claude/skills/_shared/editcap/editcap.py wait <JOB>` with `run_in_background`, tell Dan the place in line
-in one line, end the turn, and continue when it exits. Review page up or stopping for Dan: `editcap.py release <JOB>
+Report the queue position and wait in the requesting chat for the existing job to advance. Review page up or stopping for Dan: `editcap.py release <JOB>
 --review`. Edit finished: `editcap.py release <JOB>` (if it prints `WAKE claude <id>`, send that session the message).
 Rule: `_shared/VIDEO-RULES.md`, "Active edit cap"; tool: `_shared/editcap/README.md`.
 
@@ -94,6 +98,7 @@ Older text further down that disagrees with these loses. Each rule lives in `_sh
 - Keep a fresh `frame-reviewer` on every AI frame pair and motion take. Use xreview for the full candidate.
 - Voice: start from the +3 dB lift at 120 Hz ("A subtle bass lift on his voice is the standard", 2026-10-12).
 - Review copies of 45 s or longer also go in `Videos to Review/`; pages are served with `review_server.py` ("Review videos also go in `Videos to Review/`", 2026-10-08).
+- Studio shots: fit supporting media to the TV or video wall. Select a different genuine original at every separate after-photo beat. Check every studio appearance and use the [shared studio rule](../_shared/VIDEO-RULES.md#studio-graphics-stay-inside-the-screen) and [bottom-center disclosure](../_shared/VIDEO-RULES.md#ai-generated-scene-disclosures).
 - Green screen: a long-form green-screen film is built the way Reacting To Celebrity Ozempic Transformations R5 was built; read `reference/longform-greenscreen-standard/README.md` first (Dan, 2026-10-30).
 - After Dan finalizes: write the one `/video-setup` handoff with five Codex thumbnails, not /youtube-packaging ("Thumbnails: the five, each its own design", 2026-10-13).
 
@@ -156,6 +161,8 @@ For long-form: full-screen cards, lists and photo displays come from the HyperFr
 > a touched surface, Codex redrawing hair and gloves, people walking toward the camera).
 
 # Editing a longform video from raw shoot footage
+
+Run assigned Neon High reviews and retries automatically. Never ask Dan for permission to review. See [Automatic Neon reviews](<../../../Docs/rules/video-editing.md#automatic-neon-reviews-dan-2026-12-14>).
 
 ## Edit queue status — REQUIRED when this video is a job on Dan's edit queue
 
