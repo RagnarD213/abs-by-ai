@@ -115,22 +115,22 @@ CFG = {
         'upsell-3': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
         'upsell-4': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
     },
-    # Drop exported film still filenames (relative to prototype/assets or prototype/letter-art) here when ready:
+    # Drop exported film still filenames (relative to prototype/assets, prototype/letter-art, or live/) here when ready:
     'filmStills': {
-        'L2': '',
-        'L9': '',
-        'L10': '',
-        'L11': '',
-        'L12': '',
-        'L13': '',
-        'L14': '',
-        'L15': '',
-        'L16_glass': '',
-        'L17_1': '',
-        'L17_2': '',
-        'L17_3': '',
-        'L18': '',
-        'L23_store': '',
+        'L2': 'assets/still-l2-five-foods.jpg',
+        'L9': 'assets/still-l9-corvettes.jpg',
+        'L10': 'assets/still-l10-spirulina.jpg',
+        'L11': 'assets/still-l11-wheatgrass.jpg',
+        'L12': 'assets/still-l12-broccoli-sprouts.jpg',
+        'L13': 'assets/still-l13-chlorella.jpg',
+        'L14': 'assets/still-l14-artichoke.jpg',
+        'L15': 'assets/still-l15-counter-foods.jpg',
+        'L16_glass': 'assets/still-l16-glass.jpg',
+        'L17_1': 'assets/still-l17-1-scoop.jpg',
+        'L17_2': 'assets/still-l17-2-mix.jpg',
+        'L17_3': 'assets/still-l17-3-glass.jpg',
+        'L18': 'assets/still-l18-watermelon.jpg',
+        'L23_store': 'assets/still-l23-store-97.jpg',
     },
     'showBuyerReviews': False,  # Keep L20b hidden until real verified buyer reviews exist
     'links': {k: f'/pages/{h}' for k, h in HANDLES.items()},
@@ -425,15 +425,21 @@ def build_sales_body(data, links):
     def l23_store():
         img_file = stills.get('L23_store', '')
         if img_file:
-            inner = f'<img src="{esc(img_file)}" alt="SixPackAbs.com All American Greens $97 store listing" style="width:100%;display:block;" loading="lazy" decoding="async">'
-        else:
-            inner = (
-                '<div class="store-frame-screen">'
-                '<span class="film-slot-tag">Store Listing Capture Pending</span>'
-                '<p class="film-slot-title">Reserved for verified SixPackAbs.com shop capture of All American Greens at $97</p>'
-                '<p class="film-slot-sub">Product name, approved tub photo, and regular $97 listing price</p>'
+            return (
+                '<div class="store-frame-shell" data-film-slot="L23_store" '
+                'aria-label="SixPackAbs.com All American Greens $97 store listing">'
+                '<div class="store-frame-chrome"><div class="store-frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>'
+                '<span>sixpackabs.com</span><span aria-hidden="true"></span></div>'
+                f'<img src="{esc(img_file)}" alt="SixPackAbs.com All American Greens $97 store listing" style="width:100%;display:block;border-radius:12px;" loading="lazy" decoding="async">'
                 '</div>'
             )
+        inner = (
+            '<div class="store-frame-screen">'
+            '<span class="film-slot-tag">Store Listing Capture Pending</span>'
+            '<p class="film-slot-title">Reserved for verified SixPackAbs.com shop capture of All American Greens at $97</p>'
+            '<p class="film-slot-sub">Product name, approved tub photo, and regular $97 listing price</p>'
+            '</div>'
+        )
         return (
             '<div class="store-frame-shell" data-film-slot="L23_store" role="img" '
             'aria-label="Reserved frame for verified SixPackAbs.com All American Greens $97 store listing capture">'
@@ -756,7 +762,7 @@ def build_sales_body(data, links):
       <section id="L11" class="num-block">
         <p class="num-eyebrow">{esc(f2_eye)}</p>
         <h3 class="num-title">{esc(f2_title)}</h3>
-        {film_slot('L11', 'Tray of bright green wheatgrass and wheatgrass leaf powder')}
+        {film_slot('L11', 'Tray of fresh bright green wheatgrass')}
         <p class="letter-p">{esc(clean(153))}</p>
         <p class="letter-p">{esc(clean(154))}</p>
         {study_card(8, 'Kumar & Iyer, 2017, Journal of Dietary Supplements', '10 weeks, 3.5 g a day of wheatgrass powder. Lower total cholesterol, triglycerides (-9.5%), and ApoB.')}
@@ -766,7 +772,7 @@ def build_sales_body(data, links):
       <section id="L12" class="num-block">
         <p class="num-eyebrow">{esc(f3_eye)}</p>
         <h3 class="num-title">{esc(f3_title)}</h3>
-        {film_slot('L12', 'Daniel Rose holding up a jar of broccoli sprouts')}
+        {film_slot('L12', 'Fresh broccoli sprouts in a glass jar')}
         <p class="letter-p">{esc(clean(161))}</p>
         <p class="letter-p">{esc(clean(162))}</p>
         <p class="letter-p">{esc(clean(163))}</p>
@@ -787,7 +793,7 @@ def build_sales_body(data, links):
       <section id="L14" class="num-block">
         <p class="num-eyebrow">{esc(f5_eye)}</p>
         <h3 class="num-title">{esc(f5_title)}</h3>
-        {film_slot('L14', 'Whole globe artichoke with the outer leaves highlighted')}
+        {film_slot('L14', 'Whole globe artichoke and outer leaves')}
         <p class="letter-p">{esc(clean(176))}</p>
         <p class="letter-p">{esc(clean(177))}</p>
         {study_card(11, 'Holtmann et al., 2003, Alimentary Pharmacology & Therapeutics', '247 adults, 6 weeks, placebo controlled. Less bloating and smoother digestion vs. placebo.')}
@@ -2115,11 +2121,12 @@ LIVE_PLAYER_CSS = '''
 .film-still-fig{margin:20px 0 24px;border:1.5px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--white);box-shadow:var(--shadow-sm)}
 .film-still-fig img{width:100%;display:block;height:auto}
 .film-still-cap{padding:10px 14px;background:var(--cream-50);border-top:1px solid var(--cream-200);font-size:13px;font-weight:700;color:var(--ink-700);text-align:center}
-.reveal-glass-slot.has-img{padding:0;overflow:hidden;border-style:solid;background:transparent}
+.reveal-glass-slot.has-img{padding:0;overflow:hidden;border-style:solid;border-color:rgba(216,182,110,0.7);background:transparent}
 .reveal-glass-slot.has-img img{width:100%;height:100%;object-fit:cover;display:block}
-.mini-still-slot.has-img{padding:0;overflow:hidden;margin:0}
+.mini-still-slot.has-img{aspect-ratio:auto;padding:0;overflow:hidden;margin:0;border:1.5px solid var(--border);background:var(--cream-50);justify-content:flex-start}
 .mini-still-slot.has-img img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.mini-still-slot.has-img figcaption{padding:6px 8px;text-align:center}
+.mini-still-slot.has-img figcaption{padding:6px 8px;text-align:center;color:var(--ink-900);border-top:1px solid var(--cream-200);width:100%}
+.film-still-fig[data-film-slot="L15"]{max-width:440px;margin-left:auto;margin-right:auto}
 '''
 
 LIVE_SALES_CSS = LIVE_PLAYER_CSS + '''

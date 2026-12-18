@@ -11,7 +11,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [All American Greens sales page: fill 14 pending film stills](handoff-20261218-aag-sales-page-film-stills.md) · December 18, 2026. **OPEN. Dan starts Codex GPT-6.3 Astra High (Standard speed) on the M6.** Fill all 14 `filmStills` slots (`L2`, `L9` through `L18`, `L23_store`) on `shop.sixpackabs.com/pages/greens` from approved WV-08 R12 clean film assets, push narrowly to prelaunch theme `#196663869762`, and verify phone (390 px) and desktop (1440 px) visually. Keep test mode and launch hold.
+- [All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 5](video-editing/RA-38-round-5-open-hands.md), 2026-12-18. **OPEN. Dan starts Codex GPT-6.3 Astra Max on M6 for M2.** A, open hands, selected. Compare three lower pile 08 variations.
 
 - Joint Vigor Upsell 1 AD R7, December 18, 2026. **OPEN for Dan to start in Codex on M6.** GPT-6.3 Astra, High. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261218-OTO1-AD-R7-CODEX.md`. M2 private review of thinner, worn cartilage and the corrected overlay.
 
