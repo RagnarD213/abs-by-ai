@@ -1,7 +1,7 @@
 ---
-id: TBD
-post_id: TBD
-slug: TBD
+id: TsFfHZvQHx0
+post_id: 1527
+slug: i-crashed-my-tesla-because-i-didnt-trust-fsd
 title: I Crashed My Tesla Because I Didn't Trust FSD
 cta_path: /
 excerpt: I crashed my Tesla on FSD because I hit the brake instead of trusting it. Here is why using and trusting Full Self-Driving is now a health issue.
