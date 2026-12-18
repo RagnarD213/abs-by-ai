@@ -2,7 +2,18 @@
 name: ad-edit
 description: "Cut or revise a filmed ad from Dan's camera footage and spoken script. Use for “edit an ad,” “cut ad footage” or “build the ad from a shoot,” including demos, captions, color and audio. Check the ad pause first. Excludes AI ads, organic content and approved-master adaptations."
 ---
+
+For every video edit, run the [smudge check](../_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
+
+For any smoothie promise, use the [approved sip and smile or a similar shot](../../../Docs/rules/video-editing.md#smoothie-promises-dan-2026-12-15).
+
+**Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
+
+**Technical reuse (2026-12-15).** For authorized edits use .claude/skills/_shared/production/README.md at intake and before export. Start retained native ranges when known, use verified intermediates and keep every admission, approval and independent review. Only Dan starts rounds.
+
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md` from the project root.
+
+For high-priority edits with difficult or connected actions, use the [complex motion review template](../_shared/CRITICAL-MOTION-REVIEW.md). Apply the [presenter and photo checks](../../../Docs/rules/video-editing.md#presenter-and-photo-checks) before choosing a before image or adding an AI label.
 
 ## When to use
 
@@ -19,14 +30,26 @@ Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA 
 
 Before delivering before-and-after cards, apply the shared “Verify the original photo, not an inherited crop” check. Record original/crop/reference data and inspect every panel for centering and intact arms in the final film; inherited derivative crops do not count as approved framing.
 
+
+For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
+
+Apply its “Study details do not hold up approved edits” rule in production and reviewer briefs. Keep approved lines locked, close resolved study questions in the packet and queue, and proceed with the sales edit instead of requesting another citation decision or pickup.
+
 For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
 
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
 
-Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit.
+For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
+
+For complex generated scenes, apply the [human performance check](../_shared/VIDEO-RULES.md#realistic-human-performance-in-complex-ai-scenes) to the moving shot in the edit. Regenerate visible failures in skin, weight transfer, contact or background behavior before presenting the shot.
+
+For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](../_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
+Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting, resuming and before pausing an edit. Check the [overnight rule](../../../Docs/rules/video-editing.md#overnight-editing-and-provisional-motion-tests-dan-2026-12-17) before stopping on frames, including an unanswered evening request. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
 
 
+Follow the [review handoff](../_shared/VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) for every reviewable round, including a separate worker on either Mac.
 For complex generated scenes, apply the [human performance check](../_shared/VIDEO-RULES.md#realistic-human-performance-in-complex-ai-scenes) to the moving shot in the edit. Regenerate visible failures in skin, weight transfer, contact or background behavior before presenting the shot.
 
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
@@ -38,8 +61,7 @@ Whenever proposing spoken-line cuts, trims, or cutdowns (to fit a Short under 66
 At most 5 edits do production at once. Before this edit's first production step (render-queue job, AI generation,
 build) and on every resume, run `python3 .claude/skills/_shared/editcap/editcap.py acquire <JOB> --title "<title>"
 --type <LFC|SFC|SFL|AD>`. Exit 3 = waiting: no rendering, generating, building or spending (read-only prep is fine);
-run `python3 .claude/skills/_shared/editcap/editcap.py wait <JOB>` with `run_in_background`, tell Dan the place in line
-in one line, end the turn, and continue when it exits. Review page up or stopping for Dan: `editcap.py release <JOB>
+Report the queue position and wait in the requesting chat for the existing job to advance. Review page up or stopping for Dan: `editcap.py release <JOB>
 --review`. Edit finished: `editcap.py release <JOB>` (if it prints `WAKE claude <id>`, send that session the message).
 Rule: `_shared/VIDEO-RULES.md`, "Active edit cap"; tool: `_shared/editcap/README.md`.
 
@@ -108,6 +130,8 @@ Every new or revised graphic uses the approved Soft Blue Light family, and every
 For ads: the CTA device, end card and product-demo labels come from the HyperFrames templates (`lower-third`, `cta`, `media-card`). Step 5's J2 lock and lessons 25/83 describe approved historical ads.
 
 For Great Again T ad endings, follow the [S05 Round 10 end-screen standard](../_shared/GRAPHICS-STANDARDS.md#great-again-t-end-screens) in both vertical and horizontal layouts. For earlier in-film sales-video invitations, use the [approved C food-swap template](../_shared/hyperframes/gat-vsl-invitation/README.md) with the real VSL in the iPhone, the Archivo headline “To Learn All the Food Swaps That Boost T” and the exact action “Watch The Free Video,” subject to Dan's wording for the ad.
+
+**All American Greens ads (Dan, 2026-12-18):** Use Codex's **Tub Forest Green + Gold** higher-transparency frosted-glass graphics set instead of Soft Blue Light (`aag-green-and-gold-graphics-standard`), and always end every All American Greens ad across all AIs (long and short formats) with our [standard waving American flag + realistic iPhone end screen](../_shared/GRAPHICS-STANDARDS.md#all-american-greens-ad-end-screens-dan-2026-12-18) (`aag-american-flag-endscreen-standard`, showing the finalized All American Greens VSL opening panning down onto `"The Five Most Powerful Detox Foods"` on the counter for VSL ads, or the real quiz for quiz ads).
 
 **Left-third text/list graphics (Dan, 2026-09-28):** use the approved 3A card exactly in every horizontal video (new or revised: the HyperFrames `side-list` template; static `softblue.left_third` / `shift_presenter` only for re-exports); squares put the full-width card at the bottom; verticals keep the full-frame camera crop with the card over it at the bottom (locked 2026-09-28); never the card mid-frame over Dan. Spec and references: the 3A section of [GRAPHICS-STANDARDS.md](../_shared/GRAPHICS-STANDARDS.md). Adapt only the heading and points, and show one short contextual sample before a full edit.
 
