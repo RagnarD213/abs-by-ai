@@ -30,9 +30,11 @@ import os
 from pathlib import Path
 import plistlib
 import re
+import socket
 import socketserver
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.request
@@ -157,6 +159,50 @@ VIDEO_SUFFIXES = {'.mp4', '.mov', '.m4v', '.webm', '.mkv'}
 PLAYERS = (('VLC', Path('/Applications/VLC.app')), ('QuickTime Player', Path('/System/Applications/QuickTime Player.app')))
 
 
+def enter_vlc_fullscreen(control):
+    """Wait for VLC's active input, then switch its video window to full screen."""
+    deadline = time.monotonic() + 7
+    while time.monotonic() < deadline:
+        try:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as conn:
+                conn.settimeout(0.35)
+                conn.connect(str(control))
+                # A zoom query succeeds only once VLC has an active video output.
+                conn.sendall(b'vzoom\n')
+                with conn.makefile('rb') as replies:
+                    for line in replies:
+                        if not line.startswith(b'vzoom:') or time.monotonic() >= deadline:
+                            if time.monotonic() >= deadline:
+                                break
+                            continue
+                        if line.startswith(b'vzoom: returned 0 '):
+                            conn.sendall(b'fullscreen on\nget_time\n')
+                            for reply in replies:
+                                if reply.strip().isdigit():
+                                    return
+                                if time.monotonic() >= deadline:
+                                    break
+                        break
+        except OSError:
+            pass
+        time.sleep(0.12)
+    raise RuntimeError('VLC did not accept a full-screen command')
+
+
+def launch_vlc(app, media, start, launch):
+    # This short-lived private socket belongs to the new review player only.
+    # The owner may already have another copy of VLC open.
+    with tempfile.TemporaryDirectory(prefix='abs-vlc-', dir='/tmp') as runtime:
+        control = Path(runtime) / 'control'
+        cmd = ['/usr/bin/open', '-n', '-a', str(app), '--args', '--no-fullscreen',
+               '--no-macosx-nativefullscreenmode',
+               '--extraintf=oldrc', '--rc-fake-tty', f'--rc-unix={control}',
+               '--macosx-continue-playback=2', '--no-video-title-show',
+               f'--start-time={start:.2f}', '--play-and-exit', media]
+        launch(cmd, check=True, timeout=20, capture_output=True)
+        enter_vlc_fullscreen(control)
+
+
 def open_fullscreen(directory, request, launch=None):
     """Owner's Full screen (Dan, 2026-11-16): the Claude app's side pane refuses true full screen, so open the page's
     own video file in VLC on this Mac, full screen, from the moment the page player was at (review_player.js calls this
@@ -178,13 +224,12 @@ def open_fullscreen(directory, request, launch=None):
     for name, app in PLAYERS:
         if not app.exists():
             continue
-        if name == 'VLC':
-            cmd = ['/usr/bin/open', '-n', '-a', str(app), '--args', '--fullscreen', '--no-video-title-show',
-                   f'--start-time={t:.2f}', '--play-and-exit', real]
-        else:   # QuickTime: no start time or full screen without Apple Events; it opens at the start
-            cmd = ['/usr/bin/open', '-a', str(app), real]
+        run = launch or subprocess.run
         try:
-            (launch or subprocess.run)(cmd, check=True, timeout=20, capture_output=True)
+            if name == 'VLC':
+                launch_vlc(app, real, t, run)
+            else:   # QuickTime opens at the start.
+                run(['/usr/bin/open', '-a', str(app), real], check=True, timeout=20, capture_output=True)
         except Exception as error:
             return {'ok': False, 'error': f'{name} did not open: {error}'}
         return {'ok': True, 'player': name, 'file': Path(real).name, 't': round(t, 2)}
@@ -609,6 +654,29 @@ def mirror_to_dans_mac(port, root):
         print(f'Note: could not check whether to open this page on the M6 too ({e}).')
 
 
+def ensure_panel_sound():
+    """Dan, 2026-12-18 (RA-44 R3: "No sound in the review panel again ... Fix this going forward"). The Claude
+    desktop app mutes every tab of its built-in browser panel, where Dan watches reviews, unless its
+    launchPreviewSound preference is true. The page cannot see that mute. Turn the preference on (that one key
+    only, atomic write) whenever a review page is published. The app reads it when it starts and when a panel tab
+    opens; review_player.js also gives every panel page a "Play in VLC with sound" button as a fallback."""
+    cfg = Path.home() / 'Library/Application Support/Claude/claude_desktop_config.json'
+    try:
+        data = json.loads(cfg.read_text())
+        prefs = data.setdefault('preferences', {})
+        if prefs.get('launchPreviewSound') is True:
+            return
+        prefs['launchPreviewSound'] = True
+        tmp = cfg.with_name(cfg.name + '.abs-review.tmp')
+        tmp.write_text(json.dumps(data, indent=2))
+        os.replace(tmp, cfg)
+        print('Claude panel sound preference turned on (launchPreviewSound).')
+    except FileNotFoundError:
+        return
+    except Exception as e:  # never block a review over this
+        print(f'Note: could not check the Claude panel sound preference: {e}')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('port', type=int)
@@ -629,6 +697,7 @@ def main():
     if sys.platform == 'darwin' and not a.serve and not legacy_agent:
         managed(a.port, root, a.remove)
         if not a.remove:
+            ensure_panel_sound()
             mirror_to_dans_mac(a.port, root)
     elif a.remove:
         p.error('--remove requires macOS launchd')

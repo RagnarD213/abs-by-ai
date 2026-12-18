@@ -395,3 +395,30 @@
   document.addEventListener('loadstart', enableNative, true);   // videos added later (media events do not bubble; capture sees them)
   window.AbsReviewFullscreen = {open: v => open(v), pick};
 })();
+
+/* Sound in the Claude app's side panel (Dan, 2026-12-18, RA-44 R3: "No sound in the review panel again. Fix that.
+   Fix this going forward"). The Claude desktop app mutes every tab of its built-in browser panel at the app level
+   unless its "launchPreviewSound" preference is on (claude_desktop_config.json, preferences). The page cannot see
+   or undo that mute: the player reports unmuted at full volume while nothing is heard. So in the panel (user agent
+   contains "Claude/") the page shows a one-click way to hear the cut that never depends on the panel: VLC on the
+   Mac, same file, same moment, with sound (the full-screen hand-off above). Silent checks never trigger it. */
+(() => {
+  'use strict';
+  if (window.__absReviewPanelSoundLoaded) return;
+  window.__absReviewPanelSoundLoaded = true;
+  if (typeof navigator === 'undefined' || !/\bClaude\//.test(navigator.userAgent || '')) return;
+  function add() {
+    const bar = document.querySelector('.review-audio-workflow');
+    if (!bar || bar.querySelector('[data-abs-panel-sound]') || !document.querySelector('video')) return !!bar;
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.setAttribute('data-review-fullscreen', ''); btn.setAttribute('data-abs-panel-sound', '1');
+    btn.textContent = 'No sound? Play in VLC with sound';
+    btn.style.cssText = 'font-weight:600';
+    bar.append(btn);
+    return true;
+  }
+  if (!add()) {
+    const mo = new MutationObserver(() => { if (add()) mo.disconnect(); });
+    mo.observe(document.documentElement, {childList: true, subtree: true});
+  }
+})();
