@@ -442,6 +442,77 @@ async function runSubsPass({ ads, db, apply, now = new Date(), log = console.log
   return results;
 }
 
+// Dan 2026-12-18: One-time scheduled budget transitions (America/Chicago date, Postgres-guarded).
+// Holiday trim (Dec 18-25): $15/day each Views, $5/day each Subscribers ($40/day active).
+// Day after Christmas (Dec 26): ramp to $20/day each Views + $20/day each Subscribers ($80/day active).
+const SCHEDULED_BUDGET_RAMPS = [
+  {
+    id: 'budget_ramp_20261226',
+    dateCT: '2026-12-26',
+    budgets: [
+      { campaignId: '24634217434', amount: 20, label: 'views-us-infeed' },
+      { campaignId: '24623167563', amount: 20, label: 'views-tier1-infeed' },
+      { campaignId: '24627807761', amount: 20, label: 'views-us-rescue' },
+      { campaignId: '24627814454', amount: 20, label: 'views-tier1-rescue' },
+      { campaignId: '24422704023', amount: 20, label: 'subs-us' },
+      { campaignId: '24163535721', amount: 20, label: 'subs-tier1' },
+    ],
+  },
+];
+
+function centralDateStr(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Chicago',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
+}
+
+function dueBudgetRamps({ now = new Date(), doneIds = new Set(), ramps = SCHEDULED_BUDGET_RAMPS } = {}) {
+  const todayCT = centralDateStr(now);
+  return ramps.filter(r => todayCT >= r.dateCT && !doneIds.has(r.id));
+}
+
+async function runScheduledBudgetsPass({ ads, db, pool, apply, now = new Date(), log = console.log, ramps = SCHEDULED_BUDGET_RAMPS }) {
+  const doneIds = new Set();
+  if (pool) {
+    const rows = (await pool.query("SELECT detail->>'rampId' AS id FROM ytads_events WHERE event = 'v2:budget_ramp'")).rows;
+    for (const r of rows) if (r.id) doneIds.add(r.id);
+  }
+  const due = dueBudgetRamps({ now, doneIds, ramps });
+  if (!due.length) return [];
+
+  const applied = [];
+  for (const ramp of due) {
+    const cids = ramp.budgets.map(b => b.campaignId).join(',');
+    const rows = await ads.search(
+      `SELECT campaign.id, campaign_budget.resource_name, campaign_budget.amount_micros FROM campaign WHERE campaign.id IN (${cids})`
+    );
+    const byId = new Map(rows.map(r => [String(r.campaign.id), r.campaignBudget.resourceName]));
+    const ops = [];
+    for (const b of ramp.budgets) {
+      const rn = byId.get(b.campaignId);
+      if (!rn) throw new Error(`budget ramp ${ramp.id}: missing campaign ${b.campaignId}`);
+      ops.push({
+        campaignBudgetOperation: {
+          update: { resourceName: rn, amountMicros: String(b.amount * 1e6) },
+          updateMask: 'amount_micros',
+        },
+      });
+    }
+    log(`YTADS v2 budget-ramp [${ramp.id}]: updating ${ops.length} campaign budgets for ${ramp.dateCT}${apply ? '' : ' (dry run)'}`);
+    if (apply) {
+      await ads.mutate(ops, { note: `v2 scheduled budget ramp ${ramp.id} (${ramp.dateCT})`, reason: 'ytads-v2-budget' });
+      if (db) await db.event(null, 'budget', null, 'v2:budget_ramp', { rampId: ramp.id, dateCT: ramp.dateCT, budgets: ramp.budgets });
+    }
+    applied.push(ramp.id);
+  }
+  return applied;
+}
+
 function start({ pool, db, writeHeadlinesFor, writeTameHeadlinesFor, config, ads = require('../api/client.js') }) {
   const done = new Set();
   const failures = new Map();
@@ -570,6 +641,7 @@ function start({ pool, db, writeHeadlinesFor, writeTameHeadlinesFor, config, ads
       await withLock(LOCK_VIEWS, async () => {
         if (VIEW_KEYS.length) await runViewsPass({ ads, db, pool, apply: true });
         await runPolicyHealPass({ ads, db, pool, writeTameHeadlinesFor, apply: true });
+        await runScheduledBudgetsPass({ ads, db, pool, apply: true });
       });
     } catch (e) {
       console.error('YTADS v2 tickViews:', e.message);
@@ -599,9 +671,9 @@ function start({ pool, db, writeHeadlinesFor, writeTameHeadlinesFor, config, ads
 }
 
 module.exports = {
-  start, runViewsPass, runSubsPass, runPolicyHealPass,
-  planAdds, planViews, planSubs, planPolicyHeals, isDrugRestricted, finalUrlFor, keyFor, targetKeysForVideo,
-  TARGETS, VIEW_KEYS, SUB_KEYS, VIEW_THRESHOLD, RESCUE_HOURS, EARLY_RESCUE_IDS, SPEND_LIMIT, MAX_AGE_DAYS, TOP_N,
+  start, runViewsPass, runSubsPass, runPolicyHealPass, runScheduledBudgetsPass,
+  planAdds, planViews, planSubs, planPolicyHeals, dueBudgetRamps, centralDateStr, isDrugRestricted, finalUrlFor, keyFor, targetKeysForVideo,
+  TARGETS, VIEW_KEYS, SUB_KEYS, VIEW_THRESHOLD, RESCUE_HOURS, EARLY_RESCUE_IDS, SPEND_LIMIT, MAX_AGE_DAYS, TOP_N, SCHEDULED_BUDGET_RAMPS,
 };
 
 if (require.main === module) {
