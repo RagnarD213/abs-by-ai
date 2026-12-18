@@ -83,9 +83,9 @@ function createOp({ cid, adGroupId, name, set, template, videoAsset, isShort, st
   // Dan 2026-09-13: long-form runs in-feed only; Shorts keep the default (no preference).
   if (!isShort) video.adVideoAssetInfo = { adVideoAssetInventoryPreferences: IN_FEED_ONLY };
   const dg = {
-    headlines: set.headlines.map(text => ({ text })),
-    longHeadlines: set.longHeadlines.map(text => ({ text })),
-    descriptions: set.descriptions.map(text => ({ text })),
+    headlines: (set.headlines || []).slice(0, 5).map(text => ({ text })),
+    longHeadlines: (set.longHeadlines || []).slice(0, 5).map(text => ({ text })),
+    descriptions: (set.descriptions || []).slice(0, 5).map(text => ({ text })),
     businessName: { text: template.businessName },
     videos: [video],
     logoImages: template.logoImages.map(asset => ({ asset })),
