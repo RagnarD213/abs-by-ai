@@ -16,7 +16,10 @@ CATEGORIES = {
     'short-ad': ids('RA',1,16) | ids('RA',28,35) | ids('RA',43,54) | {'AS-13'},
     'content': ids('RO',1,44) | ids('DS',1,109) | ids('SL',1,39) | {'RO-20B','RO-20C','DS-44B'},
 }
-DEFAULT = {'vsl':'fable','upsell':'fable','long-ad':'fable','short-ad':'opus','content':'opus'}
+DEC17 = {'vsl':'fable','upsell':'fable','long-ad':'fable','short-ad':'fable','content':'opus'}
+# Fable permissions were revoked. Keep only the already assigned playback
+# reviewers. Do not substitute Opus. DEC17 is for historical receipts only.
+DEFAULT = {key:('playback' if model=='fable' else model) for key,model in DEC17.items()}
 GROUPS = {'Dedicated shorts':'content','Organic long-form':'content','Shorts from long-forms':'content',
           'Shorts from long-form':'content','Long-form ads':'long-ad','VSLs':'vsl','Upsells':'upsell'}
 # Only reviewed, authenticated decisions go in this source-controlled ledger.
@@ -78,10 +81,10 @@ def category(key):
                 found.add(GROUPS[row['group']])
     return next(iter(found)) if len(found)==1 and found<=DEFAULT.keys() else None
 
-def decision(key, number, digest):
+def decision(key, number, digest, *, historical=False):
     group=category(key)
     record=OVERRIDES.get(key)
-    result=dict(id=key,category=group,model=DEFAULT.get(group),override=None)
+    result=dict(id=key,category=group,model=(DEC17 if historical else DEFAULT).get(group),override=None)
     if (key,number) in SCOPES:
         model,proof=SCOPES[key,number]
         result.update(model=model,override=proof)
@@ -90,4 +93,7 @@ def decision(key, number, digest):
                 not re.fullmatch(r'Sentinel_[0-9a-f]{32}',record.get('owner_message',''))):
             raise ValueError('Unverified reviewer exception')
         result.update(model=record['model'],override=record['owner_message'])
+    # A stale Fable exception must never reopen access, even on content.
+    if not historical and result['model']=='fable':
+        result.update(model=DEFAULT.get(group),override=None)
     return result

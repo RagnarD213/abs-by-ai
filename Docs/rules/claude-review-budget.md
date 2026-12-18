@@ -1,7 +1,21 @@
 # Claude review and production policy
 Dan, December 13, 2026. Applies to both Macs and every editor, worker, agent, handoff and reviewer.
 
-## Video reviewer by category, December 17, 2026, 5:34 p.m. Central
+## Fable reviews paused, December 18, 2026, 7:48 a.m. Central
+
+Dan said, “Okay pause on Fable reviews until I explicitly authorize them. No more Fable reviews unless I explicitly request them.”
+
+- Both Macs. This revokes every standing Fable approval, including both main VSLs. No category, prior turn, round approval, retry, flag, queue setting or earlier handoff authorizes Fable. Only a new explicit request from Dan may authorize one exact review. Verify the owner, job, round and export before any future one-time permit. Keep the global block in place.
+- Continue the assigned Astra and Neon viewing and listening checks without requesting or waiting for Fable. Keep existing Opus assignments and private viewing-only restrictions. Never replace a paused review with another Claude model, provider or paid review. Retain completed receipts and findings. Start no new edit or repeat pass to change reviewers. Leave the 24-hour budget timer unchanged.
+
+## Earlier video reviewer by category, December 17, 2026, 5:55 p.m. Central
+
+Dan said, "Also I just want to make sure that we're doing Fable reviews on all ads, VSLs, and upsells going forward, and Opus reviews on all content."
+
+- For each new substantive checkpoint on either Mac use production xreview on Dan's direct Claude subscription. Assign **Fable 5.2 High** to **all ads (both long-form and short-form), all VSLs, and all upsells**. Assign **Opus 5.5 High** to **all content** (organic long-form content, Shorts from long-form, and dedicated Shorts). Keep Dan's explicit verified job decisions within their original scope. This updates the 5:34 p.m. rule below by moving short-form ads from Opus to Fable.
+- Direct Claude subscription only (`authMethod: claude.ai`, `apiProvider: firstParty`, `subscriptionType: max`). Verify sign-in, available included weekly allowance (both account and Fable where applicable), and paid Usage Credits off at launch. No paid API, Google-hosted Opus, duplicate Claude pass or substitute provider. Keep required independent Astra and Neon viewing and listening checks.
+
+## Earlier category rule, December 17, 2026, 5:34 p.m. Central
 
 Dan said, “Okay I want to go back to doing Fable reviews on all VSLs, upsells, and long-form ads, except where I've explicitly requested something else. Keep short-form ads and all content on Opus”.
 

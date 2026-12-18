@@ -135,26 +135,15 @@ def offline(root,cfg,row):
                 names,provider=c.select(editor,'critical','sample',kind,t)
                 if 'fable' in names or not set(names)&c.AV or ('opus' in names and kind=='VSL' and provider!='antigravity'):
                     raise ValueError('Unsafe reviewer selection')
-        for job,kind,number,reviewer in [('RA-40','ad',1,'opus'),('WV-08','VSL',12,'fable'),
-                                        ('SRM-JV-R5','VSL',35,'fable'),('SRM-JV-OTO1-R2','upsell',6,'opus')]:
-            names,provider=c.select(editor,'critical',job,kind,c.DIRECT,number=number)
-            if provider!='claude-max' or set(names)-c.AV!={reviewer} or not c.AV.intersection(names):
-                raise ValueError('Wrong direct review selection')
-        for kind in ('ad','content','upsell','client'):
-            names,provider=c.select(editor,'critical','sample',kind,c.VIDEO_ACCESS,number=1,video_fable=True)
-            if provider!='claude-max' or set(names)-c.AV!={'fable'} or not c.AV.intersection(names):
-                raise ValueError('Wrong subscription Fable selection')
-        for job,expected in [('WV-08','fable'),('SRM-JV-R5','fable'),('WV-03','fable'),
-                             ('SRM-JV-OTO1-R2','fable'),('WV-11','fable'),('RA-38','fable'),
-                             ('RA-43','opus'),('RO-40','opus'),('DS-95','opus'),('UNKNOWN',None)]:
-            names,provider=c.select(editor,'critical',job,'',c.BY_CATEGORY,number=1)
+        # Test the deployed policy, including obsolete queue flags and scoped holds.
+        for job,n,expected in [('WV-08',13,None),('SRM-JV-R5',36,None),('WV-03',1,None),
+                               ('SRM-JV-OTO1-R2',7,None),('WV-11',8,None),('RA-38',4,None),
+                               ('RA-43',1,None),('RO-40',1,'opus'),('DS-95',1,'opus'),('UNKNOWN',1,None),
+                               ('WV-08',12,'opus'),('WV-12',5,None),('WV-12',6,None)]:
+            names,provider=c.select(editor,'critical',job,'',c.now(),number=n,video_fable=True)
             if (not set(names)&c.AV or set(names)-c.AV!=({expected} if expected else set())
                     or provider!=('claude-max' if expected else None)):
-                raise ValueError('Incorrect Claude category route for '+job)
-        for job,n,expected in [('WV-08',12,'opus'),('WV-12',5,None),('WV-12',6,'fable')]:
-            names,provider=c.select(editor,'critical',job,'',c.BY_CATEGORY,number=n)
-            if set(names)-c.AV!=({expected} if expected else set()) or (not expected and set(names)!=c.AV):
-                raise ValueError('Wrong scoped review selection')
+                raise ValueError('Incorrect paused review route for '+job)
         for name in ('queue_review.py','xreview.py','conservation.py','review_categories.py'):
             compile((xr/name).read_text(),name,'exec')
         row['model']='xreview'

@@ -16,6 +16,8 @@ UTC = dt.timezone.utc
 INSTALLED = dt.datetime(2026,12,13,20,18,21,tzinfo=UTC)
 EARLY = dt.datetime(2026,12,14,19,56,52,280000,tzinfo=UTC)
 RESET = dt.datetime(2026,12,17,16,tzinfo=UTC)
+FABLE_PAUSE = dt.datetime(2026,12,18,13,48,42,tzinfo=UTC)
+FABLE_STOP = 'Fable reviews are paused. Only a new explicit owner request for this exact review can reopen it.'
 BY_CATEGORY = dt.datetime(2026,12,17,23,34,42,tzinfo=UTC)
 OLD_POLICY = 'review-budget-20261213'
 PREVIOUS = 'review-direct-20261217'
@@ -92,11 +94,14 @@ def roster(editor,tier,choice,hold):
         return watches,None
     if choice['id'] not in MAIN and editor in ('astra','sol','neon'):
         watches=watches[:1]
+    if model=='playback':
+        return watches,None
     return watches+[model],'claude-max'
 
 
-def assignment(job,source,number,digest):
-    return categories.decision(categories.identity(job,source),number,digest)
+def assignment(job,source,number,digest,at=None):
+    return categories.decision(categories.identity(job,source),number,digest,
+                               historical=(at or now())<FABLE_PAUSE)
 
 
 def select(editor,tier,job,kind,at,hold=False,*,legacy=False,number=None,video_fable=False,previous=False):
@@ -107,8 +112,8 @@ def select(editor,tier,job,kind,at,hold=False,*,legacy=False,number=None,video_f
             # The existing private-destination wrapper supplies a local hold.
             # Its exact handoff and scope are required again at receipt validation.
             return ['neon','astra'],None
-        names,provider=roster(editor,tier,assignment(job,None,number,None),hold)
-        if video_fable and 'fable' not in names:
+        names,provider=roster(editor,tier,assignment(job,None,number,None,at),hold)
+        if video_fable and at<FABLE_PAUSE and 'fable' not in names:
             raise ValueError('Fable conflicts with the verified job assignment')
         return names,provider
     if video_fable:
@@ -152,6 +157,8 @@ def historical(editor,tier,job,kind,at,hold=False):
     return names, ('antigravity' if google else 'claude-max') if 'opus' in names else None
 
 def grant(title,number,digest,consume=False):
+    if now()>=FABLE_PAUSE:
+        raise ValueError(FABLE_STOP)
     # Only a fresh, complete first-party user turn qualifies. Never read a generated
     # brief, forwarded text, flag, transcript of an agent, or assistant response.
     thread=os.getenv('CODEX_THREAD_ID','')
@@ -194,6 +201,8 @@ APPROVAL_HASHES={
 }
 
 def standing(job,kind,number,digest,source):
+    if now()>=FABLE_PAUSE:
+        return None
     # Use the actual resolved source tree. A title, environment or flag alone
     # cannot expand an exception to a different job or an earlier round.
     key=main_film(job,kind)
@@ -232,10 +241,12 @@ def video_permission(job,kind,number,digest):
 
 def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=None,video_fable=False):
     hold=paused() if at>=EARLY else False
-    if only and video_fable:
+    if at>=FABLE_PAUSE and only and 'fable' in only.split(','):
+        raise ValueError(FABLE_STOP)
+    if only and video_fable and at<FABLE_PAUSE:
         raise ValueError('Choose either a production review or a comparison')
     if at>=BY_CATEGORY:
-        choice=assignment(job,source,number,digest)
+        choice=assignment(job,source,number,digest,at)
         if choice['id'] and choice['id']!=job.split()[0].upper():
             job=choice['id']+' '+job
         names,provider=roster(editor,tier,choice,hold)
@@ -247,7 +258,7 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=N
             names=requested
             if set(names)<=AV:
                 provider=None
-        if video_fable and 'fable' not in names:
+        if video_fable and at<FABLE_PAUSE and 'fable' not in names:
             raise ValueError('Fable conflicts with the verified job assignment')
         if provider and (not source or not Path(source).is_file()):
             raise ValueError('Original video required')
@@ -294,6 +305,9 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=N
                       approved=names,authorization=auth,editor=editor,tier=tier,title=title,number=number,digest=digest)
 
 def guard(name,consume=False):
+    # Use the actual launch time even if an older selection is replayed.
+    if name=='fable' and now()>=FABLE_PAUSE:
+        raise ValueError(FABLE_STOP)
     c=CONTEXT.get()
     if not c or name not in c['approved']:
         raise ValueError('Direct Claude reviews disabled. Use xreview.')

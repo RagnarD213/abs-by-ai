@@ -88,6 +88,8 @@ def receipt_route(m, editor, job_name):
         return legacy_route(editor, m['tier'], short=m['short'])
     at = dt.datetime.fromisoformat(stamp['at'])
     if stamp.get('policy') in policy_rules.RECEIPT_POLICIES:
+        if at>=policy_rules.FABLE_PAUSE and 'fable' in stamp.get('approved',[]):
+            raise ValueError('Standing Fable permission expired before this review')
         if 'fable' in stamp.get('approved',[]) and not re.fullmatch(r'standing:[a-f0-9]{64}',stamp.get('authorization') or ''):
             raise ValueError('Missing Fable policy evidence')
         if stamp['policy']==policy_rules.POLICY:
@@ -98,19 +100,26 @@ def receipt_route(m, editor, job_name):
                 names,provider=['neon','astra'],None
             else:
                 if (not choice.get('id') or choice['id']!=stamp['job'].split()[0].upper()
-                        or choice.get('model') not in ('opus','fable','viewers')
+                        or choice.get('model') not in ('opus','fable','viewers','playback')
                         or stamp.get('video_fable')!=('fable' in stamp['approved'])):
                     raise ValueError('Missing or invalid category assignment')
-                if choice.get('override'):
-                    if choice!=policy_rules.categories.decision(choice['id'],m['round'],m['sha256']):
+                if choice['model']=='playback':
+                    if (at<policy_rules.FABLE_PAUSE or choice!=policy_rules.categories.decision(
+                            choice['id'],m['round'],m['sha256']) or stamp.get('authorization') is not None):
+                        raise ValueError('Invalid playback assignment')
+                elif choice.get('override'):
+                    if choice!=policy_rules.categories.decision(choice['id'],m['round'],m['sha256'],historical=True):
                         raise ValueError('Unverified reviewer exception')
-                elif policy_rules.categories.DEFAULT.get(choice['category'])!=choice['model']:
-                    raise ValueError('Invalid category default')
+                elif policy_rules.categories.DEC17.get(choice['category'])!=choice['model']:
+                    # The earlier pinned queue assigned short ads to Opus.
+                    if not (choice['category']=='short-ad' and choice['model']=='opus'):
+                        raise ValueError('Invalid category default')
                 names,provider=policy_rules.roster(editor,m['tier'],choice,stamp['paused'])
                 if choice['model']=='viewers':
                     if not choice.get('override') or stamp.get('authorization') is not None:
                         raise ValueError('Missing viewing-only approval')
-                elif not provider or stamp['authorization']!=policy_rules.video_permission(stamp['job'],stamp['kind'],m['round'],m['sha256']):
+                elif choice['model']!='playback' and (not provider or stamp['authorization']!=
+                        policy_rules.video_permission(stamp['job'],stamp['kind'],m['round'],m['sha256'])):
                     raise ValueError('Incomplete Claude assignment')
         else:
             names,provider=policy_rules.select(editor,m['tier'],stamp['job'],stamp['kind'],at,stamp['paused'],
@@ -771,6 +780,7 @@ def run(a):
             out=out/'comparisons'/fingerprint(sorted(names))
             out.mkdir(parents=True,exist_ok=True)
         current=out/'merged.json'
+        retained_fable=None
         if current.exists():
             m=read(current)
             if (not a.only and not m['test_only'] and not m['failures'] and m['editor']==a.editor and m['sha256']==digest
@@ -787,6 +797,16 @@ def run(a):
                     and m['tier']==tier and set(m['failures']) <= WATCH|{'watch'}
                     and m.get('review_route',{}).get('policy') in policy_rules.RECEIPT_POLICIES):
                 original=receipt_route(m,a.editor,job.name)
+                if 'fable' in original and policy_rules.now()>=policy_rules.FABLE_PAUSE:
+                    # Retain findings even without a memo. Never schedule Fable for a playback retry.
+                    saved=out/'fable.json'
+                    if sha(saved)!=m['hashes']['fable']:
+                        raise ValueError('Earlier Fable report changed')
+                    prior_report=read(saved)
+                    if prior_report['sha256']!=digest or prior_report['model']!=MODELS['fable']:
+                        raise ValueError('Earlier Fable export changed')
+                    verify({k:prior_report[k] for k in read(HERE/'schema.json')['required']},'fable',m['duration'])
+                    retained_fable=prior_report
                 if set(original) & {'opus','duet','fable'}:
                     policy=m['review_route']
                     names=original
@@ -797,6 +817,7 @@ def run(a):
             history.mkdir(parents=True)
             for p in prior:
                 p.rename(history/p.name)
+        pending=[n for n in names if not (n=='fable' and retained_fable)]
         with loan(ident,a.round,digest,a.timeout) as event:
             reports = {}
             with tempfile.TemporaryDirectory(prefix='candidate-', dir=workspace(job)) as tmp:
@@ -808,14 +829,14 @@ def run(a):
                     os.environ['GATE_REVIEW_CHECK']='1'
                     try:
                         with renderq.slot('Review checks',pool='light',group=ident):
-                            clip, duration = prepare(video, packet, brief, checks, digest, set(names)-WATCH)
+                            clip, duration = prepare(video, packet, brief, checks, digest, set(pending)-WATCH)
                     finally:
                         if previous is None:
                             os.environ.pop('GATE_REVIEW_CHECK',None)
                         else:
                             os.environ['GATE_REVIEW_CHECK']=previous
                 else:
-                    clip, duration = prepare(video, packet, brief, checks, digest, set(names)-WATCH)
+                    clip, duration = prepare(video, packet, brief, checks, digest, set(pending)-WATCH)
                 if a.frozen:
                     shutil.copyfile(rules,packet/'VIDEO-RULES.md')
                 if inputs!={p.name:sha(p) for p in packet.glob('*.md')}:
@@ -824,6 +845,10 @@ def run(a):
                 cache=out/'completed'
                 cache.mkdir(exist_ok=True)
                 proofs={}
+                if retained_fable:
+                    shutil.copyfile(history/'fable.json',out/'fable.json')
+                    reports['fable']=retained_fable
+                    proofs['fable']=m.get('review_proof',{}).get('fable')
                 def group(models):
                     for model in models:
                         proof={'comparison':bool(a.only),'inputs':inputs,'file':digest,'round':a.round,'editor':a.editor,'model':MODELS[model],
@@ -877,14 +902,14 @@ def run(a):
                     jobs=[pool.submit(group,google)] if google else []
                     if 'astra' in names:
                         jobs.append(pool.submit(group,['astra']))
-                    jobs.append(pool.submit(group,[n for n in names if n not in WATCH and n not in google]))
+                    jobs.append(pool.submit(group,[n for n in pending if n not in WATCH and n not in google]))
                     for future in jobs:
                         future.result()
             merged = merge(reports, names)
             if reports.get('fable',{}).get('pending_until'):
                 merged['pending_fable']={'retry_after':reports['fable']['pending_until'],'provider':'claude-max'}
             if not a.only and policy.get('assignment'):
-                if not policy['provider'] and policy['assignment']['model']!='viewers':
+                if not policy['provider'] and policy['assignment']['model'] not in ('viewers','playback'):
                     merged['failures']['claude']='Pending verified category, independent reviewer or budget hold'
                     merged['verdict']='INCOMPLETE'
             elif not a.only and policy['policy']==policy_rules.PREVIOUS and 'fable' not in names:
@@ -1001,7 +1026,7 @@ def main():
     ap.add_argument('--tier', choices=('routine','critical'))
     ap.add_argument('--kind', default='')
     ap.add_argument('--only')
-    ap.add_argument('--fable',action='store_true',help='Require an existing verified Fable assignment')
+    ap.add_argument('--fable',action='store_true',help='Legacy flag, ignored while Fable reviews are paused')
     ap.add_argument('--skip-opus-if-short', action='store_true')
     ap.add_argument('--brief')
     ap.add_argument('--checks')
@@ -1020,7 +1045,7 @@ def main():
     digest = sha(video)
     if a.sha256 and digest != a.sha256.lower():
         raise ValueError('Wrong video')
-    if a.fable and 'fable' not in read(path)['reviewers']:
+    if a.fable and policy_rules.now()<policy_rules.FABLE_PAUSE and 'fable' not in read(path)['reviewers']:
         raise ValueError('No Fable review for this export')
     if read(path)['round'] != a.round:
         raise ValueError('Wrong review round')
