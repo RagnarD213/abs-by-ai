@@ -52,7 +52,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - Joint Vigor Upsell 1 AD R4, 2026-12-12. **OPEN. Dan starts now in Codex.** Private SRM client folder, joint-vigor-vsl/HANDOFF-20261212-OTO1-AD-R4-CODEX.md. CTA spacing and whole-film review.
 
-- [5. Both confirmation-page cross-sells](handoff-20261211-both-receipt-cross-sells.md), 2026-12-11. **OPEN. Dan starts after #4's code changes in Codex on M6.** Offer each product on the other receipt. Suppress repeats for buyers who already bought it.
 
 
 - [All American Greens four-question quiz](handoff-20261211-aag-quiz.md), 2026-12-11. **LOCAL READY.** Original Codex thread owns installation from Dec 21 at 6:30 PM Central, once initial Google Ads review clears. No duplicate launch.

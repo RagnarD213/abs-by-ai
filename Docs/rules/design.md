@@ -14,6 +14,7 @@ For contest design read “Contest task names in the sidebar” in handoffs-and-
 
 ## Supplement upsells (Dan, 2026-12-12)
 
+- **Receipt exception (Dan, 2026-12-17).** The two approved $47 one-time offers on the final paid receipts, All American Greens after Great Again T and Great Again T after All American Greens, may use their short product blocks without a long-form page or video. They use the original card and address, a linked second order and a combined confirmation. Stock controls visibility after both checkouts launch. This exception covers no other upsell.
 - Every supplement upsell must have **both a long-form direct-response sales page and a long-form sales video** before it goes live. Explain what the supplement is, what it does, and why it belongs with the purchase before asking the buyer to add it. Match the existing supplement upsells in voice, structure and depth. The written page must stand on its own for anyone who reads instead of watching. A product photo, price and one-click purchase button alone never qualify. Verify both formats in the actual buyer flow before activation. If either is missing, keep the offer staged.
 
 ## Design work: Astra first (Dan, 2026-11-17, replaces the 2026-10-02 Opus-first line)

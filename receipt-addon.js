@@ -26,8 +26,8 @@ function createReceiptUnit({f, db, mode, env, stripe, shopify, makeOrder, onPaid
     const row = await read(db,id);
     return row?.shop_order ? paid(row) : null;
   };
-  // Keep each direction off until both the supplier route and the buyer's
-  // long-form page and video have been verified for this exact offer.
+  // Dan approved the two short receipt offers on 2026-12-17. Keep the
+  // launch and inventory checks independent of the earlier upsell steps.
   const inventory = `query ReceiptVariant($id: ID!) {
   productVariant(id: $id) {
     sku
