@@ -40,6 +40,7 @@ Read AGENTS.md and the matching Docs/rules/ packs first. Entries not listed here
 - [Ask before Codex fast mode](ask-before-codex-fast-mode.md): 11-24: never use the priority (fast) tier without asking Dan, especially when usage is low
 - [Never stall; verify agent results](never-stall-verify-agent-results.md): 12-11: "finished" agent notice is not proof, open its output; /eta resumes own stalled work; agents never end on "waiting"; no self-matching pgrep loops
 - [No raw HTML preview links](antigravity-no-raw-html-links.md): 12-11: raw .html links open as source code in Antigravity; render desktop+phone screenshots in a visual Markdown artifact instead
+- [No YouTube AI label on VSL and upsells](no-youtube-ai-label-vsl-upsells.md): 12-18: keep YouTube Studio "AI use" / containsSyntheticMedia OFF (No) on all VSL and upsell embeds so the "(i) AI" badge never appears on the player
 - [Breaking News studio for fear-based hooks](gat-breaking-news-fear-hooks.md): 12-05: Dan approved the Great Again T L23 newsroom and wants the perspective-matched video-wall graphics used again for future fear-based hooks.
 - [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert
