@@ -125,7 +125,7 @@ CFG = {
         'L13': 'assets/still-l13-chlorella.jpg',
         'L14': 'assets/still-l14-artichoke.jpg',
         'L15': 'assets/still-l15-counter-foods.jpg',
-        'L16_glass': 'assets/still-l16-glass.jpg',
+        'L16_glass': 'assets/still-l16-reveal-counter.jpg',
         'L17_1': 'assets/still-l17-1-scoop.jpg',
         'L17_2': 'assets/still-l17-2-mix.jpg',
         'L17_3': 'assets/still-l17-3-glass.jpg',
@@ -320,33 +320,57 @@ def build_sales_body(data, links):
         return s[:pos].strip(), s[pos + 1:].strip()
 
     cta_notes = clean(29, 'Notes under every button:')
-    seal = seal_svg('gSeal1')
+    gold_seal_html = (
+        '<img src="assets/seal-365-gold.png" alt="365 Day 100% Refund Guarantee" '
+        'class="guarantee-seal-img" width="128" height="128" loading="lazy" decoding="async">'
+    )
 
     def cta_block():
         return (
             '<div class="letter-cta-wrap">'
-            f'<a href="{checkout_href}" class="letter-cta-btn" data-letter-cta="true">Claim My Free Month’s Supply</a>'
+            f'<a href="{checkout_href}" class="letter-cta-btn" data-letter-cta="true">'
+            '<span>Claim My Free Month’s Supply</span>'
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>'
+            '</a>'
             f'<p class="cta-notes">{esc(cta_notes)}</p>'
             '</div>'
         )
 
     def offer_card(include_note):
         note_html = f'<p class="offer-note">{esc(clean(21))}</p>' if include_note else ''
+        counter_img = stills.get('L16_glass', 'assets/still-l16-reveal-counter.jpg')
         return (
-            '<div class="offer-card"><div class="offer-card-grid">'
-            '<div class="offer-tub-col">'
-            '<span class="free-tub-burst">FREE TUB</span>'
-            '<img src="letter-art/web-front.png" alt="All American Greens Detox Greens Powder Watermelon tub front" class="offer-tub-img" data-open-tub="true">'
-            '<button type="button" class="offer-tub-zoom-hint" data-open-tub="true">Inspect front label</button>'
+            '<div class="offer-card offer-card-v2">'
+            '<div class="offer-head-band">'
+            '<span class="offer-head-kicker">Special First-Month Offer</span>'
+            '<div class="offer-head-row">'
+            '<strong class="offer-head-brand">All American Greens</strong>'
+            '<span class="offer-head-meta">Watermelon · 30 Servings</span>'
             '</div>'
-            '<div>'
+            '</div>'
+            '<div class="offer-card-grid offer-card-grid-v2">'
+            '<div class="offer-visual-col">'
+            '<div class="offer-counter-frame">'
+            f'<img src="{esc(counter_img)}" alt="All American Greens Watermelon tub beside a mixed glass of dark green drink and the five detox superfoods on a marble counter" class="offer-counter-img" data-open-tub="true" loading="lazy" decoding="async">'
+            '<img src="assets/seal-365-gold.png" alt="365 Day 100% Refund Guarantee" class="offer-counter-seal" width="96" height="96" loading="lazy" decoding="async">'
+            '</div>'
+            '<div class="offer-visual-foot">'
+            '<button type="button" class="offer-label-link" data-open-tub="true">Inspect front label</button>'
+            '</div>'
+            '<ul class="offer-facts-list" aria-label="Formula highlights">'
+            '<li><span class="offer-fact-check" aria-hidden="true">&#10003;</span><span>7,000 mg organic wheatgrass &amp; spirulina</span></li>'
+            '<li><span class="offer-fact-check" aria-hidden="true">&#10003;</span><span>31 superfood greens, fruits &amp; probiotic</span></li>'
+            '<li><span class="offer-fact-check" aria-hidden="true">&#10003;</span><span>365-day 100% money-back guarantee</span></li>'
+            '</ul>'
+            '</div>'
+            '<div class="offer-body-col">'
             f'{note_html}'
-            '<div class="offer-price-box">'
+            '<div class="offer-price-lockup">'
             '<p class="price-reg">Regular price <del>$97</del></p>'
             '<p class="price-free">First month FREE, just $9.99 shipping</p>'
             '<p class="price-sub">Then $67 a month</p>'
             '</div>'
-            '<div class="terms-box">'
+            '<div class="terms-box offer-terms-v2">'
             f'<p class="terms-box-title">{esc(clean(23, "Terms box title:"))}</p>'
             f'<p>{esc(clean(24))}</p><p>{esc(clean(25))}</p><p>{esc(clean(26))}</p><p>{esc(clean(27))}</p>'
             '</div>'
@@ -377,10 +401,10 @@ def build_sales_body(data, links):
             '</div></aside>'
         )
 
-    def film_slot(slot_key, title, sub=''):
+    def film_slot(slot_key, title, sub='', show_caption=True):
         img_file = stills.get(slot_key, '')
         if img_file:
-            cap = f'<figcaption class="film-still-cap">{esc(title)}</figcaption>' if title else ''
+            cap = f'<figcaption class="film-still-cap">{esc(title)}</figcaption>' if (show_caption and title) else ''
             return (
                 f'<figure class="film-still-fig" data-film-slot="{esc(slot_key)}">'
                 f'<img src="{esc(img_file)}" alt="{esc(title)}" loading="lazy" decoding="async">{cap}</figure>'
@@ -392,19 +416,15 @@ def build_sales_body(data, links):
             f'<p class="film-slot-title">{esc(title)}</p>{sub_html}</div>'
         )
 
-    def l16_glass():
-        img_file = stills.get('L16_glass', '')
-        if img_file:
-            return (
-                '<div class="reveal-glass-slot has-img" data-film-slot="L16_glass">'
-                f'<img src="{esc(img_file)}" alt="A glass of the mixed All American Greens drink beside the tub" loading="lazy" decoding="async">'
-                '</div>'
-            )
+    def l16_reveal_hero():
+        img_file = stills.get('L16_glass', 'assets/still-l16-reveal-counter.jpg')
         return (
-            '<div class="reveal-glass-slot" data-film-slot="L16_glass" role="img" '
-            'aria-label="Film still pending: a glass of the mixed All American Greens drink beside the tub">'
-            '<span class="reveal-glass-kicker">Film still pending</span>'
-            '<span>A glass of the mixed drink</span></div>'
+            '<div class="reveal-hero-wrap" data-film-slot="L16_glass">'
+            '<div class="reveal-hero-frame">'
+            f'<img src="{esc(img_file)}" alt="All American Greens Watermelon tub beside a mixed glass of dark green drink and the five detox superfoods on a marble counter" class="reveal-hero-img" data-open-tub="true" loading="lazy" decoding="async">'
+            '<img src="assets/seal-365-gold.png" alt="365 Day 100% Refund Guarantee" class="reveal-hero-seal" width="124" height="124" loading="lazy" decoding="async">'
+            '</div>'
+            '</div>'
         )
 
     def l17_trio():
@@ -485,10 +505,6 @@ def build_sales_body(data, links):
         f'<div class="panel-grid-row"><span class="panel-ing-name">{esc(name)}</span>'
         f'<span class="panel-ing-mg">{mg:,} mg</span></div>'
         for name, mg in ING[2:]
-    )
-    chips_html = ''.join(
-        f'<span class="food-chip"><span class="food-chip-dot" aria-hidden="true">{idx + 1}</span>{esc(f)}</span>'
-        for idx, f in enumerate(['Spirulina', 'Wheatgrass', 'Broccoli sprouts', 'Chlorella', 'Artichoke leaf extract'])
     )
 
     sound_icon_off = (
@@ -581,7 +597,7 @@ def build_sales_body(data, links):
       <p class="letter-p large-opener">{esc(clean(55))}</p>
       <p class="letter-p">{esc(clean(56))}</p>
       <p class="letter-p bold-line">{esc(clean(57))}</p>
-      {film_slot('L2', 'The five detox foods laid out on the kitchen counter', 'Spirulina, wheatgrass, broccoli sprouts, chlorella, and artichoke leaf in bowls and trays')}
+      {film_slot('L2', 'The Five Most Powerful Detox Foods', 'Spirulina, wheatgrass, broccoli sprouts, chlorella, and artichoke leaf in bowls and trays', show_caption=True)}
     </div>
   </section>
 
@@ -723,7 +739,7 @@ def build_sales_body(data, links):
     <div class="col">
       <h2 class="subhead">{esc(clean(129))}</h2>
       <p class="letter-p">{esc(clean(130))}</p>
-      {film_slot('L9', 'Two 1967 Corvettes, split screen', 'Gleaming maintained 1967 Corvette on the left vs. neglected rusting 1967 Corvette under a tarp on the right')}
+      {film_slot('L9', 'Two 1967 Corvettes, split screen', 'Gleaming maintained 1967 Corvette on the left vs. neglected rusting 1967 Corvette under a tarp on the right', show_caption=False)}
       <p class="letter-p">{esc(clean(132))}</p>
 
       <div class="pair-grid">
@@ -749,7 +765,7 @@ def build_sales_body(data, links):
         <div class="num-block">
           <p class="num-eyebrow">{esc(f1_eye)}</p>
           <h3 class="num-title">{esc(f1_title)}</h3>
-          {film_slot('L10', 'Close-up of deep blue-green spirulina powder')}
+          {film_slot('L10', 'Close-up of deep blue-green spirulina powder', show_caption=False)}
           <p class="letter-p">{esc(clean(144))}</p>
           <p class="letter-p">{esc(clean(145))}</p>
           <p class="letter-p">{esc(clean(146))}</p>
@@ -762,7 +778,7 @@ def build_sales_body(data, links):
       <section id="L11" class="num-block">
         <p class="num-eyebrow">{esc(f2_eye)}</p>
         <h3 class="num-title">{esc(f2_title)}</h3>
-        {film_slot('L11', 'Tray of fresh bright green wheatgrass')}
+        {film_slot('L11', 'Tray of fresh bright green wheatgrass', show_caption=False)}
         <p class="letter-p">{esc(clean(153))}</p>
         <p class="letter-p">{esc(clean(154))}</p>
         {study_card(8, 'Kumar & Iyer, 2017, Journal of Dietary Supplements', '10 weeks, 3.5 g a day of wheatgrass powder. Lower total cholesterol, triglycerides (-9.5%), and ApoB.')}
@@ -772,7 +788,7 @@ def build_sales_body(data, links):
       <section id="L12" class="num-block">
         <p class="num-eyebrow">{esc(f3_eye)}</p>
         <h3 class="num-title">{esc(f3_title)}</h3>
-        {film_slot('L12', 'Fresh broccoli sprouts in a glass jar')}
+        {film_slot('L12', 'Fresh broccoli sprouts in a glass jar', show_caption=False)}
         <p class="letter-p">{esc(clean(161))}</p>
         <p class="letter-p">{esc(clean(162))}</p>
         <p class="letter-p">{esc(clean(163))}</p>
@@ -783,7 +799,7 @@ def build_sales_body(data, links):
       <section id="L13" class="num-block">
         <p class="num-eyebrow">{esc(f4_eye)}</p>
         <h3 class="num-title">{esc(f4_title)}</h3>
-        {film_slot('L13', 'Bowl of deep green chlorella powder')}
+        {film_slot('L13', 'Bowl of deep green chlorella powder', show_caption=False)}
         <p class="letter-p">{esc(clean(169))}</p>
         <p class="letter-p">{esc(clean(170))}</p>
         <p class="letter-p">{esc(clean(171))}</p>
@@ -793,7 +809,7 @@ def build_sales_body(data, links):
       <section id="L14" class="num-block">
         <p class="num-eyebrow">{esc(f5_eye)}</p>
         <h3 class="num-title">{esc(f5_title)}</h3>
-        {film_slot('L14', 'Whole globe artichoke and outer leaves')}
+        {film_slot('L14', 'Whole globe artichoke and outer leaves', show_caption=False)}
         <p class="letter-p">{esc(clean(176))}</p>
         <p class="letter-p">{esc(clean(177))}</p>
         {study_card(11, 'Holtmann et al., 2003, Alimentary Pharmacology & Therapeutics', '247 adults, 6 weeks, placebo controlled. Less bloating and smoother digestion vs. placebo.')}
@@ -804,7 +820,7 @@ def build_sales_body(data, links):
 
   <section class="band band-white l15-band" id="L15">
     <div class="col">
-      {film_slot('L15', 'The five detox foods sitting on the kitchen counter', 'Same counter setup as opening')}
+      {film_slot('L15', 'The five detox foods sitting on the kitchen counter', 'Same counter setup as opening', show_caption=False)}
       <p class="letter-p">{esc(clean(183))}</p>
       <h2 class="subhead" style="margin-top:28px;">{esc(clean(184))}</h2>
       <p class="letter-p">{esc(clean(185))}</p>
@@ -822,13 +838,7 @@ def build_sales_body(data, links):
 
   <section class="band reveal-band" id="L16">
     <div class="col">
-      <div class="reveal-stage-row">
-        <div class="reveal-tub-box">
-          <img src="letter-art/web-front.png" width="1539" height="1956" alt="All American Greens Detox Greens Powder Watermelon tub" data-open-tub="true" loading="lazy" decoding="async">
-          <div class="reveal-seal" aria-hidden="true">{seal}</div>
-        </div>
-        {l16_glass()}
-      </div>
+      {l16_reveal_hero()}
       <h2 class="reveal-heading">{esc(clean(193))}</h2>
       <p class="reveal-copy">{esc(clean(194))}</p>
     </div>
@@ -838,7 +848,6 @@ def build_sales_body(data, links):
     <div class="col">
       <h2 class="subhead">{esc(clean(197))}</h2>
       <p class="letter-p">{esc(clean(198))}</p>
-      <div class="food-chips-row" aria-label="Five featured detox foods">{chips_html}</div>
       <p class="letter-p">{esc(clean(200))}</p>
       <p class="letter-p">{esc(clean(201))}</p>
       <p class="letter-p bold-line">{esc(clean(202))}</p>
@@ -909,13 +918,50 @@ def build_sales_body(data, links):
 
       <div class="group-cards-grid">
         <article class="group-card" data-step="01">
-          <p class="group-card-lead"><strong>First, for your daily green detox, you get</strong> <span class="ing-chips"><span class="ing-chip">Organic Broccoli Sprout Powder,</span> <span class="ing-chip">Organic Chlorella,</span> <span class="ing-chip">Artichoke Leaf Extract,</span> <span class="ing-chip">Organic Barley Grass,</span> <span class="ing-chip">Organic Alfalfa Grass,</span> <span class="ing-chip">Organic Kale,</span> <span class="ing-chip">Spinach,</span> <span class="ing-chip">Cabbage,</span> <span class="ing-conn">and</span> <span class="ing-chip">Parsley Leaf.</span></span></p>
+          <p class="group-card-lead"><strong>First, for your daily green detox, you get:</strong></p>
+          <ul class="ing-bullet-list">
+            <li>Organic Broccoli Sprout Powder</li>
+            <li>Organic Chlorella</li>
+            <li>Artichoke Leaf Extract</li>
+            <li>Organic Barley Grass</li>
+            <li>Organic Alfalfa Grass</li>
+            <li>Organic Kale</li>
+            <li>Spinach</li>
+            <li>Cabbage</li>
+            <li>Parsley Leaf</li>
+          </ul>
         </article>
         <article class="group-card" data-step="02">
-          <p class="group-card-lead"><strong>Second, for everyday antioxidant protection, you get</strong> a superfruit and vegetable blend with <span class="ing-chips"><span class="ing-chip">Organic Pomegranate,</span> <span class="ing-chip">Acai Berry,</span> <span class="ing-chip">Blueberry,</span> <span class="ing-chip">Acerola Cherry standardized for Vitamin C,</span> <span class="ing-chip">Red Raspberry Seed,</span> <span class="ing-conn">and</span> <span class="ing-chip">Beet Root.</span> <span class="ing-conn-sentence">It also includes</span> <span class="ing-chip">Mango,</span> <span class="ing-chip">Papaya,</span> <span class="ing-chip">Pineapple,</span> <span class="ing-chip">Organic Carrot,</span> <span class="ing-chip">Organic Apple,</span> <span class="ing-chip">Organic Tomato,</span> <span class="ing-conn">and</span> <span class="ing-chip">Watermelon Juice Powder.</span></span></p>
+          <p class="group-card-lead"><strong>Second, for everyday antioxidant protection, you get</strong> a superfruit and vegetable blend with:</p>
+          <ul class="ing-bullet-list">
+            <li>Organic Pomegranate</li>
+            <li>Acai Berry</li>
+            <li>Blueberry</li>
+            <li>Acerola Cherry standardized for Vitamin C</li>
+            <li>Red Raspberry Seed</li>
+            <li>Beet Root</li>
+          </ul>
+          <p class="group-card-sublead">It also includes:</p>
+          <ul class="ing-bullet-list">
+            <li>Mango</li>
+            <li>Papaya</li>
+            <li>Pineapple</li>
+            <li>Organic Carrot</li>
+            <li>Organic Apple</li>
+            <li>Organic Tomato</li>
+            <li>Watermelon Juice Powder</li>
+          </ul>
         </article>
         <article class="group-card" data-step="03">
-          <p class="group-card-lead"><strong>Third, to help keep your digestion moving smoothly, we included</strong> natural plant fibers and gut support like <span class="ing-chips"><span class="ing-chip">Flaxseed Powder,</span> <span class="ing-chip">Apple Pectin,</span> <span class="ing-chip">Guar Gum,</span> <span class="ing-chip">Fibersol-2,</span> <span class="ing-chip">Oat Flour,</span> <span class="ing-conn">and the probiotic</span> <span class="ing-chip">Lactobacillus acidophilus.</span></span></p>
+          <p class="group-card-lead"><strong>Third, to help keep your digestion moving smoothly, we included</strong> natural plant fibers and gut support like:</p>
+          <ul class="ing-bullet-list">
+            <li>Flaxseed Powder</li>
+            <li>Apple Pectin</li>
+            <li>Guar Gum</li>
+            <li>Fibersol-2</li>
+            <li>Oat Flour</li>
+            <li>Lactobacillus acidophilus (probiotic)</li>
+          </ul>
         </article>
       </div>
 
@@ -1015,7 +1061,7 @@ def build_sales_body(data, links):
       <p class="letter-p lead-in">{esc(clean(289))}</p>
 
       <div class="guarantee-card">
-        <div class="guarantee-seal-wrap">{seal}</div>
+        <div class="guarantee-seal-wrap">{gold_seal_html}</div>
         <div>
           <h3 class="guarantee-title">{esc(clean(290))}</h3>
           <p class="letter-p">{esc(clean(291))}</p>
@@ -2139,11 +2185,74 @@ LIVE_SALES_CSS = LIVE_PLAYER_CSS + '''
 .signoff-avatar{width:118px;height:162px;border-radius:12px;object-fit:cover;object-position:center 40%}
 .signoff-row .founder-name{font-size:19px}
 .signoff-row .founder-role{font-size:14.5px;margin-top:3px}
+
+/* ---------- L16 unified counter reveal + embossed gold 365-day seal (mobile-first) ---------- */
+.reveal-hero-wrap{margin:6px auto 26px;padding-bottom:22px;border-bottom:1.5px solid rgba(216,182,110,0.52);max-width:540px}
+.reveal-hero-frame{position:relative;border-radius:16px;border:2px solid rgba(216,182,110,0.82);background:#072217;box-shadow:0 18px 42px rgba(0,0,0,0.38),0 0 0 1px rgba(255,255,255,0.06) inset}
+.reveal-hero-img{width:100%;height:auto;display:block;border-radius:14px;cursor:pointer}
+.reveal-hero-seal{position:absolute;right:10px;bottom:-22px;width:94px;height:94px;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.42));pointer-events:none}
+
+/* ---------- L20 clean bullet lists (no AI-slop pills) ---------- */
+.ing-bullet-list{margin:10px 0 0;padding-left:19px;list-style:disc;color:var(--ink-900)}
+.ing-bullet-list li{font-size:14.5px;font-weight:600;line-height:1.45;margin-bottom:5px;color:var(--ink-900)}
+.ing-bullet-list li::marker{color:var(--gold-600)}
+.ing-bullet-list li:last-child{margin-bottom:0}
+.group-card-sublead{margin:14px 0 0;font-size:14.5px;font-weight:800;color:var(--green-950)}
+
+/* ---------- L25 embossed gold 365-day guarantee seal ---------- */
+.guarantee-seal-img{width:124px;height:124px;display:block;filter:drop-shadow(0 6px 14px rgba(9,42,29,0.22))}
+
+/* ---------- Redesigned Offer / CTA cards (#A5, #L24, #L27) - Mobile-first 390px -> Desktop 1440px ---------- */
+.offer-card.offer-card-v2{background:var(--white);border:2px solid var(--gold-500);border-radius:18px;padding:0;overflow:hidden;box-shadow:0 16px 40px rgba(9,42,29,0.13)}
+.offer-head-band{background:linear-gradient(135deg,#061E14 0%,#0E3928 100%);padding:16px 18px 15px;border-bottom:2px solid var(--gold-400);color:var(--ivory)}
+.offer-head-kicker{display:block;font-size:11.5px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-400);margin-bottom:4px}
+.offer-head-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.offer-head-brand{font-size:21px;font-weight:900;letter-spacing:-0.015em;color:var(--white);line-height:1.15}
+.offer-head-meta{font-size:13px;font-weight:700;color:#E6D7B2}
+.offer-card-grid.offer-card-grid-v2{display:grid;grid-template-columns:1fr;gap:0;align-items:stretch}
+.offer-visual-col{background:linear-gradient(180deg,#0A2C1E 0%,#123C2B 100%);padding:16px 16px 12px;display:flex;flex-direction:column;justify-content:center}
+.offer-counter-frame{position:relative;border-radius:12px;border:1.5px solid rgba(216,182,110,0.72);overflow:visible;box-shadow:0 10px 26px rgba(0,0,0,0.28)}
+.offer-counter-img{width:100%;height:auto;display:block;border-radius:10.5px;cursor:pointer}
+.offer-counter-seal{position:absolute;right:8px;bottom:-16px;width:82px;height:82px;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.38));pointer-events:none}
+.offer-visual-foot{margin-top:14px;display:flex;align-items:center;justify-content:flex-start}
+.offer-label-link{background:none;border:0;padding:4px 0;color:#EFE0B8;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.offer-label-link:hover{color:var(--white)}
+.offer-facts-list{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid rgba(216,182,110,0.28);display:grid;gap:7px}
+.offer-facts-list li{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:600;line-height:1.38;color:#F5F0E4}
+.offer-fact-check{color:var(--gold-400);font-weight:900;flex-shrink:0}
+.offer-body-col{padding:20px 18px 22px;background:var(--white);display:flex;flex-direction:column;justify-content:center}
+.offer-body-col .offer-note{margin:0 0 14px;font-size:15px;line-height:1.48;color:var(--green-950);font-weight:700}
+.offer-price-lockup{padding-bottom:14px;margin-bottom:14px;border-bottom:1.5px solid var(--cream-200)}
+.offer-price-lockup .price-reg{margin:0 0 4px;font-size:14.5px;font-weight:700;color:var(--ink-500)}
+.offer-price-lockup .price-reg del{color:var(--ribbon-600);font-weight:800}
+.offer-price-lockup .price-free{margin:0 0 4px;font-size:clamp(22px,5.6vw,26px);font-weight:900;line-height:1.15;letter-spacing:-0.015em;color:var(--green-950)}
+.offer-price-lockup .price-sub{margin:0;font-size:14.5px;font-weight:700;color:var(--ink-700)}
+.terms-box.offer-terms-v2{background:var(--cream-50);border:1px solid var(--cream-200);border-left:4px solid var(--gold-600);border-radius:10px;padding:13px 14px;margin:0 0 18px}
+.terms-box.offer-terms-v2 .terms-box-title{font-size:12.5px;letter-spacing:0.07em;color:var(--green-900);margin-bottom:7px}
+.terms-box.offer-terms-v2 p{font-size:13.8px;line-height:1.48;color:var(--ink-700);margin:0 0 7px}
+.terms-box.offer-terms-v2 p:last-child{margin-bottom:0}
+.offer-card-v2 .letter-cta-btn{min-height:60px;padding:14px 16px;font-size:clamp(15.5px,4.2vw,18px);white-space:nowrap;background:linear-gradient(180deg,#0E3D2A 0%,#08261A 100%);border:2px solid var(--gold-400);box-shadow:0 10px 24px rgba(9,42,29,0.26)}
+.offer-card-v2 .letter-cta-btn:hover{background:linear-gradient(180deg,#134F37 0%,#0C3424 100%)}
+.offer-card-v2 .cta-notes{margin-top:10px;font-size:13px;font-weight:700;color:var(--ink-500)}
+
+@media (min-width:720px){
+  .reveal-hero-seal{right:-18px;bottom:-22px;width:118px;height:118px}
+  .offer-head-band{padding:16px 24px}
+  .offer-head-brand{font-size:23px}
+  .offer-card-grid.offer-card-grid-v2{grid-template-columns:306px 1fr}
+  .offer-visual-col{padding:22px 20px 22px;border-right:1px solid rgba(216,182,110,0.32);justify-content:flex-start}
+  .offer-counter-seal{right:8px;bottom:-18px;width:86px;height:86px}
+  .offer-visual-foot{margin-top:14px;justify-content:flex-start}
+  .offer-facts-list{margin-top:auto;padding-top:16px;gap:10px}
+  .offer-facts-list li{font-size:13.2px}
+  .offer-body-col{padding:22px 24px 24px}
+  .offer-price-lockup .price-free{font-size:24px}
+}
 @media (min-width:1024px){
   .band{padding:36px 0}
   .band.l1-wrap{padding-top:36px;padding-bottom:36px}
   .band.l15-band{padding-bottom:0}
-  .band.reveal-band{padding:28px 0 36px}
+  .band.reveal-band{padding:32px 0 40px}
   .band-white+.band-white{padding-top:0}
   .band>.col>.film-slot:last-child,.band>.col>.film-still-fig:last-child{margin-bottom:0}
   .founder-card{display:inline-flex;gap:18px;min-width:360px;max-width:100%;padding:12px 26px 12px 12px;margin-bottom:22px}
@@ -2627,7 +2736,7 @@ def check():
         assert len(btns) >= 2, f'Upsell {n} missing buy buttons: {btns}'
         assert all(b == 'Yes, Upgrade My Order' for b in btns), f'Upsell {n} wrong CTA text: {btns}'
 
-    # 5. Sales page checks: L20b hidden, 20 studies, no Supplement Facts img in L19
+    # 5. Sales page checks: L20b hidden, 20 studies, no Supplement Facts img in L19, no AI-slop pills, gold 365 seal, captions
     sales_raw = (PREVIEW / 'greens.html').read_text(encoding='utf-8')
     assert 'id="L20b" hidden aria-hidden="true"' in sales_raw, 'L20b must be hidden'
     a6 = sales_raw[sales_raw.index('id="A6"'):sales_raw.index('id="L1"')]
@@ -2635,6 +2744,13 @@ def check():
     l19 = sales_raw[sales_raw.index('id="L19"'):sales_raw.index('id="L20"')]
     assert 'supplier-facts' not in l19, 'Supplement Facts image must not be in L19'
     assert '[P]' not in re.sub(r'<[^>]+>', ' ', sales_raw), 'Sales page contains [P]'
+    assert 'food-chips-row' not in sales_raw and 'ing-chip' not in sales_raw, 'AI-slop pill chips must stay removed from sales page'
+    assert 'aag-seal-365-gold.png' in sales_raw, 'Gold 365-day seal missing from sales page'
+    assert 'aag-still-l16-reveal-counter.jpg' in sales_raw, 'Unified counter hero missing from sales page'
+    assert '<figcaption class="film-still-cap">The Five Most Powerful Detox Foods</figcaption>' in sales_raw, 'L2 caption mismatch'
+    for sk in ('L9', 'L10', 'L11', 'L12', 'L13', 'L14', 'L15'):
+        m = re.search(rf'<figure[^>]*data-film-slot="{sk}"[^>]*>(.*?)</figure>', sales_raw, re.S)
+        assert m and '<figcaption' not in m.group(1), f'Slot {sk} must not have a figcaption'
 
     # 6. Order page checks: Stripe Elements mounts, both options, agree box, SIXPACKABS.COM
     order_raw = (PREVIEW / 'greens-order.html').read_text(encoding='utf-8')

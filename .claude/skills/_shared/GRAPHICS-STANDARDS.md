@@ -10,6 +10,10 @@ Use Dan’s first-person label **Real Photos of Me** for a group and **Real Phot
 
 Dan locked these treatments while reviewing WV-01 round 3. On 2026-09-26 he expanded Soft Blue Light from website videos to all videos. Apply this family prospectively to website VSLs, paid ads, organic long-form, dedicated Shorts, extracted Shorts and square/vertical adaptations when creating or revising graphics. These specific approvals supersede older conflicting graphic examples. Do not reopen an approved film or treat approval of a style as approval of every source or layout in its demonstration.
 
+## Avoid AI-slop pill badges and chips (Dan, 2026-12-18)
+
+Do not build pill-heavy video graphics (rounded tag chips, pill ingredient rows, or floating pill stickers). Dan flagged them as recognizably AI slop. Prefer clean bullet/numbered list rows, structured editorial typography, and cohesive cards; keep any pill element very sparing. See [Docs/rules/video-editing.md](../../../Docs/rules/video-editing.md#avoid-ai-slop-pill-badges-in-video-graphics-dan-2026-12-18) and memory `avoid-ai-slop-pills`.
+
 ## Capitalization (Dan, reaffirmed 2026-10-16)
 
 For full-screen text, including dictated prompts, and for the shared gold seal, follow the current [full-screen graphics and guarantee seals](../../../Docs/rules/video-editing.md#full-screen-graphics-and-guarantee-seals) rule first. The defaults below apply to other graphics.

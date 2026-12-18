@@ -75,3 +75,7 @@ Blind contest, two phone designs each from Fable 5.2, Opus 5.5 and Codex GPT-6 A
 - **A sticky offer button that appears at the reveal is a good idea, but execution decides trust.** Several designs, the winner included, did it "in a very clunky way that looked untrustworthy" (D's cream strip with a white background that popped in under the dark header). Build it as part of the design: the same dark family as the header, a smooth slide, product thumbnail, one short line and the standard button.
 - **Sans-serif** for headlines and body for this audience; serif only for a reference list or a personal note.
 - **Verdict:** "Overall, decent job by all models here, but Astra's design was a clear winner." Design work now defaults to Astra (AGENTS.md, "Design work: Astra first").
+
+## Avoid AI-slop pill badges and chips (Dan, December 18, 2026)
+
+During All American Greens sales page review, Dan established a standing design and video-graphics rule: avoid rounded pill badges, tag chips, and floating pill stickers (ingredient chips, numbered topic pills, floating `FREE TUB` or `Inspect front label` pill buttons). They read as recognizably AI-generated slop. Use clean bullet point lists for ingredients/features, integrated banner headers and cohesive product hero photography for offer sections, and clean text links for secondary actions. Keep pills very sparing or avoid them altogether. Memory: `avoid-ai-slop-pills`.

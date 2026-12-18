@@ -6,11 +6,16 @@ Use the newest available Astra at High. Before cart or page design read `Docs/DE
 
 For contest design read “Contest task names in the sidebar” in handoffs-and-models.md. The title, including the separate coordinator title, is only for Dan’s local sidebar. Keep blind reviews blind.
 
+- Avoid AI-slop pill badges and chips (Dan, 2026-12-18)
 - Supplement upsells (Dan, 2026-12-12)
 - Design work: Astra first (Dan, 2026-11-17, replaces the 2026-10-02 Opus-first line)
 - Mobile-first website design (Dan, 2026-11-04)
 - Multi-AI design process and SixPackAbs lock (Dan, 2026-11-03)
 - Cart and page design quality (Dan, 2026-10-02)
+
+## Avoid AI-slop pill badges and chips (Dan, 2026-12-18)
+
+Avoid rounded pill badges, tag chips, and floating pill stickers across websites, sales pages, funnels, and graphic layouts. Dan flagged them as recognizably AI-generated slop ("we avoid these types of pills because they look like AI slop and they're very recognizably AI"). Use clean bullet point lists (`<ul><li>`) for ingredient/feature lists, integrated typography or clean editorial banners for offer callouts, and plain text links for secondary actions. Keep any pill element very sparing and only when functionally needed. Memory: `avoid-ai-slop-pills`.
 
 ## Supplement upsells (Dan, 2026-12-12)
 
