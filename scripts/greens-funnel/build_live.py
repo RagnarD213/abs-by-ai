@@ -109,7 +109,7 @@ CFG = {
     'ads': {'id': 'AW-18361229851', 'label': ''},  # OPEN: add All American Greens Google Ads conversion label when created
     # Drop final YouTube IDs or Shopify CDN mp4 URLs + revealAt seconds here when videos finish editing:
     'videos': {
-        'sales': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
+        'sales': {'youtubeId': 'M-fQKJHsmgc', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-sales-poster.jpg', 'revealAt': 1024.5},
         'upsell-1': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
         'upsell-2': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
         'upsell-3': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
@@ -516,7 +516,7 @@ def build_sales_body(data, links):
 
     <section class="hero-player-wrap" id="A3" aria-label="Video presentation">
       <div class="player-stage" id="hero-player-btn" role="button" tabindex="0" data-sound="off" aria-pressed="false" aria-label="Your video is playing. Tap for sound.">
-        <img src="letter-art/presentation.jpg" width="1350" height="760" alt="Daniel Rose presenting in the kitchen" class="player-poster">
+        <img src="assets/sales-poster.jpg" width="1080" height="1920" alt="Daniel Rose presenting All American Greens in the kitchen" class="player-poster">
         <div class="player-scrim" aria-hidden="true"></div>
         <span class="sound-box-btn" id="sound-toggle-pill">
           <span class="sound-icon" aria-hidden="true">{sound_icon_off}</span>
@@ -2239,6 +2239,10 @@ def flat_name(basename):
 
 
 def find_source_asset(rel_path):
+    bn = pathlib.Path(rel_path).name
+    live_cand = HERE / 'live' / bn
+    if live_cand.is_file():
+        return live_cand
     p = PROTO / rel_path
     if p.is_file():
         return p

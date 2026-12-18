@@ -326,9 +326,9 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 
 | job | video | rolls | status | size |
 |---|---|---|---|---|
-| [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | FINALIZED | L |
+| [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | UPLOADED | L |
 | [WV-09](WV-09-all-american-greens-upsell-1-pre-paid-packs.md) | All American Greens Upsell 1: Pre-Paid Packs | C1990 | UPLOADED | M |
-| [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | DELIVERED: awaiting Dan | M |
+| [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | FINALIZED | M |
 | [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | DELIVERED: awaiting Dan | M |
 | [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | DELIVERED: awaiting Dan | M |
 | [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | DRAFT: asset choices waiting for Dan | M |
@@ -336,7 +336,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [RA-38](RA-38-round-4-pile08.md) | All American Greens L03: Are Vegans And Vegetarians Healthy? | C1997 | DELIVERED: awaiting Dan | M |
 | [RA-39](RA-39-all-american-greens-l04-gummy-bears-vs-greens-powder.md) | All American Greens L04: Gummy Bears vs. Greens Powder | C1997 | FINALIZED | M |
 | [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | DRAFT: asset choices waiting for Dan | M |
-| [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | DRAFT: asset choices waiting for Dan | M |
+| [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | IN PROGRESS | M |
 | [RA-42](RA-42-all-american-greens-l07-why-90-of-americans-must-detox.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | READY | M |
 | [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | FINALIZED | S |
 | [RA-44](RA-44-all-american-greens-s02-are-vegans-healthier.md) | All American Greens S02: Are Vegans Healthier? | C1994 | DELIVERED: awaiting Dan | S |

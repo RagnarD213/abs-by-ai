@@ -12,19 +12,59 @@ Anything not in the Open table is executed, superseded or dead — history only.
 ## OPEN — not yet executed
 
 
-- [AD | All American Greens Upsell 1: Pre-Paid Packs, website setup](handoff-20261216-wv09-aag-pre-paid-packs-website-setup.md), 2026-12-16. Round 5 approved. Dan starts Codex on the M6. Unlisted YouTube hosting, one fallback image and first upsell preview. No live change.
-
-- [All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, Round 3](video-editing/RA-43-round-3-lower-counter.md), December 13, 2026. Dan starts now in Codex with GPT-6.3 Astra, High. Existing M2 edit. Compare three lower counters in motion before the full render.
+- Joint Vigor Upsell 1 AD R7, December 18, 2026. **OPEN for Dan to start in Codex on M6.** GPT-6.3 Astra, High. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261218-OTO1-AD-R7-CODEX.md`. M2 private review of thinner, worn cartilage and the corrected overlay.
 
 
-- [All American Greens L08: Does Your Soup Contain Toxins? Round 2](handoff-20261212-RA-55-round2-aag-l08.md), 2026-12-12. **OPEN.** Dan starts on M2 after the [opening review](http://127.0.0.1:18957/).
 
 
-- [AAG Upsell 4 AD R2](handoff-20261212-wv12-aag-upsell4-r2-codex.md), 2026-12-12. **OPEN. Dan starts in Codex (GPT-6.3 Astra, High) on M2.** WV-12 R1 reviewed; options page first: counter samples, 0:19 results clips, 0:39 and 0:53 options, taco/burger screen, VSL-style graphics, flag end screen.
+- [January testimonials | Unified Follow-ups](handoff-20261216-testimonials-unified.md) · 2026-12-16. Dan starts in the existing M6 Unified Follow-ups task. Use its single tracker. GPT-6.3 Astra, High.
 
-- Joint Vigor Upsell 1 AD R4, 2026-12-12. **OPEN. Dan starts now in Codex.** Private SRM client folder, joint-vigor-vsl/HANDOFF-20261212-OTO1-AD-R4-CODEX.md. CTA spacing and whole-film review.
 
-- [All American Greens VSL round 5](handoff-20261212-wv08-aag-vsl-round5-codex.md), 2026-12-12. **OPEN. Dan starts in Codex on M6, GPT-6.3 Astra Max.** Critical AD. Round 4 reviewed. Prioritize realistic wide and tight counter shots, Dan’s hand reveals and watermelon beside the tub. Includes Dan’s full notes and the timed options list.
+- [How To Use The Glute Bridge Machine, SFC Setup](handoff-20261215-ds85-glute-bridge-machine-setup.md), 2026-12-15. Round 4 approved. Dan starts Codex on M6 with eight blind covers.
+
+
+
+
+
+
+
+
+
+
+
+- Joint Vigor VSL AD R36, December 17, 2026. **OPEN for Dan to start now on M6.** Codex GPT-6.3 Astra, Max effort, Standard speed. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261217-JOINT-VIGOR-VSL-AD-R36.md`. Check motion and complete Fable and Neon reviews before Dan sees the hosted page.
+
+
+
+
+
+
+
+
+
+
+
+
+
+- Joint Vigor VSL AD R32, December 14, 2026. **OPEN for Dan to start in Codex on M6.** GPT-6.3 Astra, Max effort, Standard speed. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261214-JOINT-VIGOR-VSL-AD-R32.md`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - [5. Both confirmation-page cross-sells](handoff-20261211-both-receipt-cross-sells.md), 2026-12-11. **OPEN. Dan starts after #4's code changes in Codex on M6.** Offer each product on the other receipt. Suppress repeats for buyers who already bought it.
 
 
@@ -67,7 +107,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [All American Greens Upsell 1 (WV-09) round 3 on the M2](video-editing/WV-09-round-3-revisions.md), 2026-12-12. **STARTED 2026-12-12. Dan started the M2 edit. Codex GPT-6.3 Astra, High, on the M2; Opus + Neon reviews.** Options page first (story clips S1-S18, counter variants, 365-Day guarantee, flag end screen), then the full R3 to Dan's picks. Dan's R2 notes: `/Volumes/Extreme/_edit_work/WV-09/r3/DAN_NOTES_R2.md`.
 - [All American Greens Upsell 1: Pre-Paid Packs R1 on the M2 (WV-09)](handoff-20261209-wv09-aag-upsell-1-r1-m2.md), 2026-12-09. **DONE (R1, R2 delivered). Claude Opus 5.5 high, new session on SSH `m2`.** Routed to the M2 (chroma key, M6 slots full); sidecar and approved WV-04 R5 model located; nothing claimed or rendered. Same usage guard as WV-08.
 
-- [All American Greens VSL R1 on the M2 (WV-08)](handoff-20261209-wv08-aag-vsl-r1-m2.md), 2026-12-09. **OPEN: Dan starts it. Claude Opus 5.5 high, new session on SSH `m2`.** Prep done on the M6 (routing, sidecar, approved WV-03 R16 model located); nothing claimed or rendered. Usage guard: stop at 90% weekly, Joint Vigor OTO1 first.
 
 - Joint Vigor VSL AD R29 (Eric's Feedback 6 picks into the full draft), 2026-12-08. **OPEN: start now. Claude Opus 5.5 high, M6. Due to Eric Fri 12-11.** Handoff is private: SRM job folder, `HANDOFF-20261208-JOINT-VIGOR-R29-ERIC-PICKS.md`.
 
@@ -404,7 +443,53 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## Recently retired (do not run)
 
+- [AD | All American Greens: Does Your Soup Contain Toxins?](handoff-20261217-ra55-aag-l08-ad-setup.md), 2026-12-17. Started by Dan on M6. See AI_COORDINATION.md.
+
+- [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 4](video-editing/RA-38-round-4-pile08.md), 2026-12-17. Started by Dan on M6, continuing on M2.
+
+- [AD | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, paid setup](handoff-20261217-ra43-aag-s01-ad-setup.md) · December 17, 2026. [Unlisted HD, Round 3 X2 installed](../Docs/RA43_AAG_S01_AD_SETUP_RECEIPT_20261217.md). Ads draft held for destination and campaign.
+
+- [All American Greens Upsell 4: Abs By AI, Round 5](handoff-20261217-wv12-aag-upsell4-r5-codex.md). Started by Dan on M2, 2026-12-17.
+
+- [All American Greens Upsell 4: Abs By AI, Round 4](handoff-20261214-wv12-aag-upsell4-r4-codex.md), [reviewed December 17](http://127.0.0.1:11264/). Dan requested revisions. Full-film approval pending.
+
+- [AD | All American Greens Upsell 2: Eternal Burn AM/PM, Round 6](handoff-20261217-WV-10-round6-aag-upsell2.md). Dan started [this edit](codex://threads/01a28647-ad10-7781-a804-348694b466e7) on December 17, 2026. “Packing • B, keep me on camera.” Palm B and spaced layout A. M2 owns the work. Approved by Dan December 18, 2026. Editing complete.
+
+- [AD | All American Greens Upsell 2: Eternal Burn AM/PM, Round 5](handoff-20261216-WV-10-round5-aag-upsell2.md). Dan started [this edit](codex://threads/01a2852c-05b9-7721-99a9-2a224ea1f500) on December 17, 2026. M2 owns the work.
+
+- Joint Vigor Upsell 1 AD R5, December 14, 2026. **DELIVERED December 15.** Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261214-OTO1-AD-R5-CODEX.md`. Follow-up is R6.
+
+- [What To Do Your First Day At The Gym Setup](handoff-20261213-ds95-first-day-at-the-gym-setup.md), 2026-12-16. Completed on M6. [Scheduled for February 18](../Docs/DS95_SETUP_RECEIPT_20261216.md).
+
 - [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 3](video-editing/RA-38-round-3-pile.md), 2026-12-16. Started by Dan in Codex on M6, continuing on M2.
+- [AD | All American Greens: Can This Green Powder Fight Hunger?, paid setup](handoff-20261216-ra45-aag-s03-ad-setup.md) · Started on M6 December 16. [X2 installed, Unlisted HD verified, Ads pending](../Docs/RA45_AAG_S03_AD_SETUP_RECEIPT_20261216.md).
+
+- [AD | All American Greens: Can This Green Powder Fight Hunger?, unused Round 7](handoff-20261216-RA-45-round7-aag-s03.md) · 2026-12-16. Dan approved Round 6. No further edit was requested.
+
+- [AD | All American Greens Upsell 1: Pre-Paid Packs, website setup](handoff-20261216-wv09-aag-pre-paid-packs-website-setup.md), 2026-12-16. Started on M6. Unlisted upload and local preview only. [Receipt](../Docs/WV09_AAG_PRE_PAID_PACKS_SETUP_20261216.md)
+
+
+- [How To Do Chest Flies With Dumbbells, SFC Setup](handoff-20261215-ds79-chest-flies-with-dumbbells-setup.md), 2026-12-16. X3-C installed. [Three schedules verified for February 16, 2027](../Docs/DS79_SETUP_RECEIPT_20261216.md).
+
+- [AD | All American Greens: Can This Green Powder Fight Hunger?, Round 6](handoff-20261215-RA-45-round6-aag-s03.md) Dan started Round 6 on M2 on December 15, 2026 and authorized the full review cut with all recorded script content.
+
+- [AD | All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 2](video-editing/RA-38-round-2-counter.md), 2026-12-15. Started by Dan in Codex on M6, continuing on M2.
+
+- [AD | All American Greens: Does Your Soup Contain Toxins?, Round 6](handoff-20261215-RA-55-round6-aag-l08.md), 2026-12-15. **Started by Dan on M2.** Private can and phone comparison only.
+
+- [AD | All American Greens Upsell 1: Pre-Paid Packs, Round 5](video-editing/WV-09-round-5-revisions.md) approved by Dan on 2026-12-16. Exact M2 master and M6 delivery verified. Editing complete.
+
+- [Faster green-screen edits on both Macs](20261215-edit-speed/RESULTS.md), December 15, 2026. Four phases run. See measured results, installed changes and remaining verification limits.
+
+- [AD | All American Greens: Can This Green Powder Fight Hunger?](handoff-20261214-RA-45-round5-aag-s03.md) Dan started Round 5 on M2, December 14, 2026. Replace only the stir. Full render held.
+
+- [All American Greens: Does Your Soup Contain Toxins?, Round 5](handoff-20261214-RA-55-round5-aag-l08.md) started by Dan on M2, 2026-12-14.
+
+- [All American Greens Upsell 1: Pre-Paid Packs, Round 4](video-editing/WV-09-round-4-revisions.md), 2026-12-14. **REVIEWED 2026-12-15.** Dan requested only the two opening torso replacements in the [full Round 4 draft](http://127.0.0.1:11259/). X2 and opening glass stay locked.
+
+- [All American Greens Upsell 4: Abs By AI, Round 3](handoff-20261213-wv12-aag-upsell4-r3-codex.md), [reviewed December 14](http://127.0.0.1:11225/). Dan selected the lower stand and Corvette X1.
+
+- [All American Greens Upsell 4: Abs By AI, Round 2](handoff-20261212-wv12-aag-upsell4-r2-codex.md) reviewed December 13. Picks carried into Round 3.
 
 - [Startup instructions slimdown](handoff-20261211-startup-instructions-slimdown.md), 2026-12-11. All three stages executed. Dan handles the Claude connector settings. See [one-week watch](../Docs/rules/MISSES.md) before planning any video rulebook split.
 
@@ -461,6 +546,22 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | [handoff-20260902-google-ads-engagement-champion-automation.md](handoff-20260902-google-ads-engagement-champion-automation.md) | built 09-03, switched ON 2026-09-08 (first live run 22:00 UTC); operating doc `Docs/YTADS.md` |
 
 ## All dated handoffs (newest first) — executed / superseded unless listed as Open above
+
+- [AD | All American Greens VSL, Round 12](handoff-20261216-wv08-aag-vsl-round12-codex.md) · Edit completed. Dan finalized Round 12 on December 18, 2026. Website setup is separate.
+
+- [AD | All American Greens VSL, Round 11](handoff-20261216-wv08-aag-vsl-round11-codex.md), 2026-12-16. Dan started the M6 edit in [Codex](codex://threads/01a27f7a-f28d-7e13-a5d6-409633a0657d).
+
+- [All American Greens VSL, Round 10](handoff-20261215-wv08-aag-vsl-round10-codex.md), December 16, 2026. Dan reviewed the [full private film](http://127.0.0.1:11290/) and supplied 20 choices and revisions in [Codex](codex://threads/01a27c15-add0-7723-81e4-aec9f2453b64). Final approval remains open.
+
+- [All American Greens VSL round 9](handoff-20261215-wv08-aag-vsl-round9-codex.md), December 15, 2026. Dan started the M2 priority edit in [Codex](codex://threads/01a27bba-d9d1-7f20-902c-e19cc01228c7). G1, K1 for the full line, B for all five reveals and driver I are locked. Dan approved the [Round 9 clips](http://127.0.0.1:11289/) and authorized the complete Round 10 review film on December 15.
+
+- [All American Greens VSL round 8](handoff-20261215-wv08-aag-vsl-round8-codex.md), December 15, 2026. [Private options](http://127.0.0.1:11288/) delivered in [Codex](codex://threads/01a275aa-0d33-7770-b3ef-411fe072b029). Dan chose G1 and K1. The M2 slot was released.
+
+- [All American Greens VSL round 7](handoff-20261214-wv08-aag-vsl-round7-codex.md), December 14, 2026. Dan started this M2 priority edit in [Codex](codex://threads/01a275aa-0d33-7770-b3ef-411fe072b029).
+
+- [Great Again T L22: The Scene, The Rewind, The Explanation, paid ad setup](handoff-20261213-ra25-gat-l22-ad-setup.md), December 13, 2026. [Unlisted HD with X1](https://youtu.be/gOEPpw2CI5I) verified December 14. Paid placement pending. [Receipt](../Docs/RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md).
+
+- [All American Greens VSL round 6](handoff-20261213-wv08-aag-vsl-round6-codex.md), December 13, 2026. Dan started this priority edit on the M2 in [Codex](codex://threads/01a27001-d5da-7562-afcd-ffe38f1554c0).
 
 - [Music licensing: check for replies from the two song creators](handoff-20261206-music-licensing-reply-check.md): **DONE 2026-12-06: Mind Over Chaos replied (open to discussing); Street Delight none. See music brief.** Claude Sonnet 5 medium. Read-only check of YouTube notifications, the 12 @danrosefit comment threads and Gmail for replies about licensing "Do It Tired" or "Version 2.0"; reports exact words, updates the music brief.
 - [handoff-20261113-flow-credits-ai-clips-batch-2-3.md](handoff-20261113-flow-credits-ai-clips-batch-2-3.md), **Executed 2026-11-13 to 11-15, Claude.** Batch 2 (A0255-A0262) and batch 3 (A0263-A0271) made, approved by Dan and filed; receipt `Docs/FLOW_CREDITS_CLIPS_RECEIPT_20261128.md`; next: batch 4 handoff.
