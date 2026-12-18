@@ -19,7 +19,8 @@
   }
   function param(name) {
     var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search);
-    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    try { return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; }
+    catch (e) { return ''; }
   }
 
   /* Capture attribution params on EVERY page so /greens -> /pages/greens redirects preserve them. */
@@ -46,6 +47,39 @@
       }
     } catch (e) {}
     return attr;
+  }
+
+  // Load the destination on the landing page so Google can associate the
+  // initial ad click with a later purchase. Never initialize it on test builds.
+  var adsReady = false;
+  function adsTag() {
+    if (!CFG.launched || !CFG.ads || !CFG.ads.id || !CFG.ads.label || param('preview') === '1') return;
+    var cp = window.Shopify && window.Shopify.customerPrivacy;
+    if (cp && ((cp.saleOfDataAllowed && !cp.saleOfDataAllowed()) ||
+        (cp.marketingAllowed && !cp.marketingAllowed()))) return;
+    window.dataLayer = window.dataLayer || [];
+    function tag() { window.dataLayer.push(arguments); }
+    if (!adsReady) {
+      adsReady = true;
+      if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+        var g = document.createElement('script');
+        g.async = true;
+        g.src = 'https://www.googletagmanager.com/gtag/js?id=' + CFG.ads.id;
+        document.head.appendChild(g);
+        tag('js', new Date());
+      }
+      tag('config', CFG.ads.id, {send_page_view:false, allow_enhanced_conversions:true});
+    }
+    return tag;
+  }
+  if (CFG.launched && page !== 'thanks' && param('preview') !== '1' &&
+      (page === 'order' || param('gclid') || param('gbraid') || param('wbraid'))) {
+    fetch(CFG.api + '/config',{cache:'no-store',referrerPolicy:'no-referrer'})
+      .then(function(r){return r.json();}).then(function(c){
+        if (c.mode !== 'live' || !c.open) return;
+        adsTag();
+        document.addEventListener('visitorConsentCollected', adsTag);
+      }).catch(function(){});
   }
 
   function syncStickyHeight() {
@@ -311,6 +345,7 @@
     store: store,
     param: param,
     getAttribution: getAttribution,
+    adsTag: adsTag,
     syncStickyHeight: syncStickyHeight,
     testBar: testBar,
     mountPlayer: mountPlayer
@@ -497,7 +532,7 @@
     var readLink = $('#a4-read-link');
     if (readLink) readLink.addEventListener('click', function () { track('aag_read_click'); });
 
-    $$('a.letter-cta-btn, a.pinned-cta').forEach(function (a) {
+    $$('a.letter-cta-btn, a.aag-o5-claim, a.pinned-cta').forEach(function (a) {
       a.addEventListener('click', function () {
         var sec = a.closest('section[id]');
         var pos = a.closest('.pinned-offer-bar') ? 'top-bar' : (sec ? sec.id : 'other');
