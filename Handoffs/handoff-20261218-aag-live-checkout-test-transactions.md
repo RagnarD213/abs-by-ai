@@ -44,6 +44,7 @@
    - Recurring line + plan terms display **`60 days`** and the exact first `$67` charge date **60 days from today** (~February 16, 2027, NOT 30 days).
    - "When your order will arrive" card clearly displays **"Shipping is temporarily delayed"** and **"4 to 6 weeks"**, plus the **60 days** extended free trial note.
    - No `TEST MODE` banner, zero console/page errors, clean layout.
+   - Confirm `/pages/greens-order` preloaded `gtag.js` (`AW-18361229851`) and fired the conversion immediately upon payment confirmation with Gross Profit (`$50` for Free First Month, `$68` for One Tub `$97`, deduplicated by `transaction_id: orderId`).
 5. **Verify Backend, Stripe, Shopify & Email:**
    - **Stripe live API:** Confirm paid `$9.99` invoice (`SIXPACKABS.COM` descriptor) and subscription status `trialing` with `trial_end` = **60 days** after creation.
    - **Shopify Admin API:** Confirm paid, unfulfilled order `#1xxx` exists with `All American Greens` (`ROC937`, variant `68915171754306`), tag `aag-backorder`, and backorder note.
