@@ -9,6 +9,7 @@ metadata:
 
 Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loads whole. Same one-line pointers; open the entry before relying on it.
 
+- [All American Greens green & gold graphics](aag-green-and-gold-graphics-standard.md): 12-18: all AAG videos use Codex's Tub Forest Green + Gold higher-transparency frosted glass set instead of Soft Blue Light
 - [Soft Blue everywhere](old-graphics-retired-soft-blue-hyperframes.md): all new work incl. Shorts from round 1; olive retired
 - [HyperFrames](hyperframes-decision.md): graphics layer only
 - [One setup handoff](organic-setup-codex-thumbnail-split.md): Claude does images; replaces covers task

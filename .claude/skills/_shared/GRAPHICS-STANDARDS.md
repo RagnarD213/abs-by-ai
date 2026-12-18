@@ -1,14 +1,24 @@
 For before-and-after cards, follow VIDEO-RULES.md “Verify the original photo, not an inherited crop.” Source-image identity alone cannot clear centering or cut-off arms; inspect each original beside its rendered panel and the approved reference, including the tightest zoom.
 
+## Transformation photos in every video edit (Dan, December 2, 2026)
+
+Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
+
+Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
+
 # Approved video graphics, updated 2026-09-26
 
 Dan locked these treatments while reviewing WV-01 round 3. On 2026-09-26 he expanded Soft Blue Light from website videos to all videos. Apply this family prospectively to website VSLs, paid ads, organic long-form, dedicated Shorts, extracted Shorts and square/vertical adaptations when creating or revising graphics. These specific approvals supersede older conflicting graphic examples. Do not reopen an approved film or treat approval of a style as approval of every source or layout in its demonstration.
 
 ## Capitalization (Dan, reaffirmed 2026-10-16)
 
+For full-screen text, including dictated prompts, and for the shared gold seal, follow the current [full-screen graphics and guarantee seals](../../../Docs/rules/video-editing.md#full-screen-graphics-and-guarantee-seals) rule first. The defaults below apply to other graphics.
+
 Use title capitalization for all new or revised graphic text. **Eyebrow exception (Dan, 2026-10-20, from a side-by-side sample): the small label line above a graphic's main point (the eyebrow: "KEY POINT", "MOTIVATION", "REASON 2 OF 3", "THE LESSON") stays in CAPITALS; that is the standard.** The main point, headings, cards and list items stay in title capitalization. Preserve acronyms such as AI, ADHD and JAMA. Rare full-capital emphasis requires a specific reason; do not use an automatic uppercase transform. Historical screenshots and sample strings below are layout references, not instructions to reproduce their all-capital copy. See VIDEO-RULES.md for the current shared rule.
 
 ## Soft Blue Light: all videos
+
+> **All American Greens exception (Dan, 2026-12-18):** All American Greens videos going forward use Codex's **Tub Forest Green + Gold** higher-transparency frosted-glass graphics system (matching the All American Greens VSL) instead of Soft Blue Light. See [All American Greens graphics: Tub Forest Green and Gold](../../../Docs/rules/video-editing.md#all-american-greens-graphics-tub-forest-green-and-gold-dan-2026-12-18) and memory `aag-green-and-gold-graphics-standard`.
 
 Use **Soft Blue Light**, option 1 from WV-01 round 3, for graphics across all videos going forward. The reference has a deep navy field, restrained drifting blue light, soft depth, pale readable type and purposeful entrances. Motion should be visible but quiet. This is a selected treatment, not permission to invent another Blue Glass variation.
 
@@ -22,6 +32,10 @@ Use the approved **Motivation lower-third format for all lower thirds going forw
 
 Exact visual reference: `graphics/G-motivation.mp4` under the root above; implementation is `lower_layer` in `recipe/blueglass.py`. WV-01's revised copy is `#1 AI got me back in the gym`, keeping `MOTIVATION`. The old word `One` is superseded. Topic labels, numbering and explicit user copy remain allowed under the shared key-point rule. Check the lower third over moving footage and preserve caption clearance where captions apply.
 
+## Artwork on studio screens
+
+Route every supporting picture, clip and teaching graphic on a studio shot to the physical screen inside the composition. Use the [studio screen and visual variety rule](VIDEO-RULES.md#studio-graphics-stay-inside-the-screen) to plan distinct source material and review the full cut. When the visual needs the whole frame, cut to it as a separate shot.
+
 ## Photo formats and choices
 
 - A three-photo screen always contains **three vertical portraits**, with consistent frame proportions filled by portrait imagery. Never put two horizontal photographs and one vertical into these three tall frames. Do not stretch photos to fit.
@@ -34,6 +48,10 @@ Exact visual reference: `graphics/G-motivation.mp4` under the root above; implem
 Phone demos must read as a real modern iPhone: rounded outer body and display, coherent bezel, integrated Dynamic Island/sensor treatment, correct proportions and screen content clipped precisely to the rounded display. No square pasted rectangle, white corner spill, duplicate bezel or phone inside a phone. Do not draw both an obsolete full-width notch and a second Dynamic Island. Use one coherent modern device model.
 
 Preserve approved screen content, actions and timing when the requested change is the surrounding device. An approved simulation remains internally identified as simulated; a better device frame does not establish live functionality. Inspect the whole moving demo at display size, including its corners, scrolling and touch transitions. Validate one short working prototype before applying the device treatment across the remaining demonstrations.
+
+### Quiz interfaces in video
+
+Dan's December 10, 2026 standing rule applies to every new or revised video showing a quiz. Put the quiz interface inside the approved realistic iPhone frame, including short inserts beside Dan and standalone shots. Keep the quiz itself legible at playback size. Carry over the approved screen, taps, and timing. When the quiz sits beside Dan, use the standalone phone treatment against the existing camera background, with caption clearance.
 
 ## Great Again T end screens
 

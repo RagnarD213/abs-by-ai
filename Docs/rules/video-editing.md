@@ -2,6 +2,11 @@
 
 Before review read “Every B-roll insert is corrected and checked in the finished film” and “Benchmark every video against approved Claude/Codex masters”. Inspect the actual final rendered appearance. If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan.
 
+
+## Smudges and stray opacity
+
+Dan, December 18, 2026. For every future video edit and revision on both Macs, including client work, variants and reused shots, follow the [shared smudge check](../../.claude/skills/_shared/smudge/README.md) before compositing and on the exact export. Test each layer's intended clear areas at full precision. Inspect against contrasting backgrounds and inspect motion at native size with normal and lifted shadows in every framing. Compare any fixed speck against aligned sources and check all affected frames and transitions after repair. Record the evidence during ordinary review. Missing transparency data requires a source and motion check. Keep approved films intact.
+
 ## Sell the click in ads leading to a VSL (Dan, 2026-12-14)
 
 Choose the shot for the reason someone would tap. Before approving a cutaway, name what the viewer hopes to learn or experience. Show why that outcome is worth the click. Keep the answer for the next video. Avoid shots that announce a sales presentation or turn the invitation into a product demonstration.
@@ -45,6 +50,10 @@ Dan, after Claude's All American Greens L01 Round 1: the virtual counter "looks 
 - **Virtual counters:** follow "First-round realism for virtual counters" above exactly, as Codex does: many fully realistic options in Round 1, maximum effort, tested on the actual footage. A single Claude-built set offered as the default does not meet it.
 - **Same product family, reuse first:** when an approved Codex video of the same brand already has a counter, props, reveals or graphics that fit, reproduce those assets and recipes as closely as the format allows before building anything new. Example: All American Greens L01 reuses the VSL's quartz counter, towel-covered numbered dishes and hand reveals.
 - **Graphics:** use the graphics system of the approved Codex videos for that brand (VSL and Codex ads): layouts, type, colours, motion and caption style. Read their recipes and match them at native size beside the Codex master before review.
+
+## All American Greens graphics: Tub Forest Green and Gold (Dan, 2026-12-18)
+
+For every All American Greens video going forward (VSL, upsells, landscape ads, vertical/square adaptations, and revisions), use Codex's **Tub Forest Green + Gold** graphics set with **higher transparency** instead of Soft Blue Light. Match the approved All American Greens VSL / Codex ad references (`WV-08`, `RA-55`, `RA-36` `green_theme.py` and `forest-support.template.htm`): deep forest fill (`#0B3022`), frosted tint (`#173D2B`), tub gold border (`#C9A766`), gold accents/eyebrows (`#E5C886`), specular sweep (`#F0D696`), warm white text (`#FAF7EE`), real frosted backdrop blur (`sigma=14`) over footage (~75% opacity on overlay cards, ~54% opacity on lower thirds) with dark text shadow halos for readability over bright kitchens, generous symmetric horizontal padding on every card (never crowd the right edge), Title Capitalization (ALL CAPS eyebrows only), and zero em dashes. Keep AI disclosures (`#C8CDD1`) and meaningful red bad/down icons un-recolored. Existing approved exports stay approved unless Dan requests a revision. Memory: `aag-green-and-gold-graphics-standard`.
 
 ## When to ask Dan for video review
 
