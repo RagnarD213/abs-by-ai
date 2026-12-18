@@ -4,7 +4,11 @@
 
 Demand Gen `[1.2K VIEWS]` (`24611435493` US, `24611435691` Tier 1) were **PAUSED** on 2026-12-13 after switching to `YOUTUBE_FOLLOW_ON_VIEWS` logged 0 conversions and paid $0.44 to $1.22/view. Geo Tier 2 (`24122099676`) and both remarketing campaigns (`24316408288`, `24437265255`) remain **PAUSED permanently**.
 
-Traffic now runs across two clean engines ($60/day active total; zero Geo Tier 2):
+**Holiday budget schedule (Dan 2026-12-18):**
+- **Dec 18 through Dec 25 ($40/day active):** US & Tier 1 Video Views In-Feed (and paused In-Stream Rescues) trimmed to **$15/day each**; US & Tier 1 Demand Gen Subscribers trimmed to **$5/day each**.
+- **Starting Dec 26, 2026 CT ($80/day active, automatic):** `scripts/ads/ytads/v2.js` (`runScheduledBudgetsPass`, event `v2:budget_ramp` / `budget_ramp_20261226`) automatically raises all 4 Video Views campaigns (`24634217434`, `24623167563`, `24627807761`, `24627814454`) and both Subscriber campaigns (`24422704023`, `24163535721`) to **$20/day each** right after midnight CT on Dec 26 for the January Blitz.
+
+Traffic now runs across two clean engines ($40/day active Dec 18-25; $80/day starting Dec 26; zero Geo Tier 2):
 
 1. **`[1.2K VIEWS]` Real Video Views (Target CPV) Engine ($40/day total: $20 US + $20 Tier 1):**
    - Managed by `scripts/ads/ytads/video-views.js` (`video-views.test.js`) + hourly Google Ads Script `scripts/ads/ytads/video-views-script.js` (`Abs by AI - 1.2K Video Views Pacing` -> `POST /api/ytads/video-views/sync` & `/results`), because Google's REST API returns `MUTATE_NOT_ALLOWED` on `VIDEO` campaigns.

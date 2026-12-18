@@ -70,4 +70,24 @@ assert.strictEqual(v2.TOP_N, 3);
   assert.deepStrictEqual(res.keep.map(a => a.adId).sort(), ['10', '11', '12', '15', '17']);
 }
 
+// 5. Scheduled budget ramp (Dec 26, 2026 CT -> $20/day each across Views + Subscribers, runs once)
+{
+  // 2026-12-25 23:59 CT = 2026-12-26T05:59:00Z -> NOT due yet
+  const before = new Date('2026-12-26T05:59:00Z');
+  assert.strictEqual(v2.centralDateStr(before), '2026-12-25');
+  assert.deepStrictEqual(v2.dueBudgetRamps({ now: before, doneIds: new Set() }), []);
+
+  // 2026-12-26 00:01 CT = 2026-12-26T06:01:00Z -> DUE
+  const after = new Date('2026-12-26T06:01:00Z');
+  assert.strictEqual(v2.centralDateStr(after), '2026-12-26');
+  const due = v2.dueBudgetRamps({ now: after, doneIds: new Set() });
+  assert.strictEqual(due.length, 1);
+  assert.strictEqual(due[0].id, 'budget_ramp_20261226');
+  assert.strictEqual(due[0].budgets.length, 6);
+  assert.ok(due[0].budgets.every(b => b.amount === 20));
+
+  // Once recorded in Postgres -> NOT due again
+  assert.deepStrictEqual(v2.dueBudgetRamps({ now: after, doneIds: new Set(['budget_ramp_20261226']) }), []);
+}
+
 console.log('ALL YTADS V2 TESTS PASSED');
