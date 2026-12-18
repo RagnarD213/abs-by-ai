@@ -25,22 +25,23 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - Google AI subscription (Gemini, Flow): any method from Claude or Codex since 2026-12-11; paid Gemini API and Vertex stay off. Victory stays paused. Report in chat.
 
 **video-editing.md**
-- Every video is CONTENT or an AD. Decide which before editing. State it on the first line of tasks and handoffs. Long-form content gets Shorts cut from it and nothing else. An ad gets its vertical, square and 1-minute versions. Wrong kind? Stop before spending anything and tell Dan in one line. Only his own words naming that video and that format override this.
-- Before production check for spoken narration on the drives, shoot footage reports or Google Drive. **Mark the job `blocked` in the Edit Queue** if missing and ask Dan. Silent only on explicit current request.
+- Before editing, put CONTENT or AD on line 1 of tasks and handoffs. Long-form content gets only Shorts. Ads get vertical, square and 1-minute versions. Wrong kind? Stop before spending and tell Dan in one line. Only his words naming that video and format override this.
+- Before production check drives, shoot reports or Google Drive for spoken narration. If missing, mark the Edit Queue job `blocked` and ask Dan. Silent only on explicit current request.
+- Objects on a virtual counter? Round 1 starts with many fully realistic options. See video-editing.md.
 - At most 5 video edits (M6: 2 slots, M2: 3 slots). Run `editroute.py pick` then `editcap.py acquire` on that Mac. Exit 3 means wait (verify the restart, tell Dan, and follow through to chat delivery). Stopping for Dan's review releases the slot. Setup and thumbnail tasks are exempt. On every resume locate the Mac holding the job.
 - Automated video/audio checks stay silent. Pause, verify, then enable normal audio WITHOUT playing.
 - Aim for three seconds or more of live presenter footage between before and after photos on the rendered timeline. Verify the separation. Real Photo of Me / Real Photos of Me.
-- Disclose AI imagery when viewers could reasonably feel deceived. Moving disclosure: **Dramatization - AI-generated animation**. AI-extended real photos keep the real-photo label.
+- AI labels only for generated people viewers could mistake for real. Never sets, objects or hands handling products. Keep real-photo credits.
 - Before building any exercise demo, search the clip library for real footage. Only if none exists generate an AI demo and add it to the next-shoot pickup list. Target 10–15 seconds, never under 10. End with the final complete spoken word and natural decay.
 - Proposed spoken-line cuts: full continuous word-for-word transcript with strikethrough. Exercise B-roll shows active reps.
-- Benchmark side-by-side against an approved same shoot/format Claude or Codex master across colour, voice, B-roll continuity, framing, graphics, and pacing by measurement and by eye at native size.
-- Cross-family reviews: Astra or Neon must watch and listen. Opus and Fable judge from frames and audio measurements.
+- At native size beside an approved same-shoot/format Claude or Codex master, measure and view colour, voice, B-roll continuity, framing, graphics, pacing. Reject AI flaws and magic motion even in backups.
+- Cross-family reviews: Astra or Neon watch and listen. Opus judges frames and audio. No Fable on any video unless Dan asks (12-18).
 - Notify Dan right away. Review link and two-box wrap-up in chat AND a macOS notification on his M6. Monitor or schedule a wake-up check.
 - Every video finalization includes a complete setup handoff for Codex in the same reply. Give a ready-to-paste Codex starter with the verified M6 handoff path, model/effort and “start now”. Dan starts the setup chat himself.
 
 **ai-generation.md**
 - Google AI subscription first for video and images. Keep required Codex subscription comparisons and blind picks. Video uses included Flow credits only. Verify the live balance and displayed cost before submitting. Do not use a paid fallback, even for a rush.
-- Gemini and Flow: any method, any pace (Dan, 2026-12-11). On any Google warning, CAPTCHA, identity check or unusual-activity prompt, stop immediately and tell Dan.
+- Gemini and Flow: any method, any pace (Dan, 2026-12-11). Keep edits running through Google warnings. See the Google AI subscription rule in ai-generation.md.
 - START and END together from the first step. Before pausing for review, archive all outputs in `07 AI Generation Source Archive`, including unused, rejected and unreviewed takes.
 
 **thumbnails-covers.md**
@@ -98,10 +99,11 @@ If anything in the handoff conflicts with Dan's request, or you think an instruc
 Standing rule for Claude, Codex and every project. Dan: *"We found out that it is okay to use other harnesses to call my Gemini subscription... We can now call Flow or Gemini, generally, any way that we want through this harness."*
 
 - **Allowed, any method:** Claude Code, Codex and scripts they launch may use Dan's Google AI subscription however works best. That includes `agy -p`, the `gemini` CLI, `gemini.sh`, Flow in Chrome (page scripts such as the file-input catch included), Flow Agent, batches and parallel jobs. The old limits are lifted: official-`agy`-only, one Flow tab at a time, 8 to 20 second pauses and 5 to 10 items per run. Neon reviews and other Gemini work run automatically.
+- Never ask Dan to approve Neon reviews or retries.
 - **Still in force (spend and account safety):**
   - Use included subscription credits only. No paid Gemini API or Vertex, no buying credits, no top-ups and no plan upgrades unless Dan says so; the spend caps apply.
   - Never automate Google login, passwords, account settings or billing.
-  - On any Google warning, suspension notice, CAPTCHA, verification or unusual-activity prompt, stop that Google work on both Macs and tell Dan.
+  - For video edits on either Mac, continue through Google warnings (Dan, 2026-12-14). Isolate a failed request and continue other work and reviews. Never bypass a required account check.
 - **Practical:** give each parallel Flow job its own Flow project, so frames are never mis-paired.
 - Handoffs into the interactive Antigravity app still follow "Never start a handoff yourself".
 

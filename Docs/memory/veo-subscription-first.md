@@ -32,5 +32,5 @@ Veo Fast remains the default; use Quality only when Dan requests it by name. Kee
 
 ## Pacing lifted (Dan, 2026-12-11)
 
-The 2026-11-29 Flow pacing rule (one tab, 8 to 20 second pauses, small batches, Chrome-only) is replaced: Claude and Codex may drive Flow and Gemini any way that works. Still: included credits only, never automate login or billing, stop on any Google warning or CAPTCHA. See [[no-google-subscription-from-third-party-apps]].
+The 2026-11-29 Flow pacing rule (one tab, 8 to 20 second pauses, small batches, Chrome-only) is replaced: Claude and Codex may drive Flow and Gemini any way that works. Still: included credits only, never automate login or billing, continue edits through warnings (12-14). See [[no-google-subscription-from-third-party-apps]].
 

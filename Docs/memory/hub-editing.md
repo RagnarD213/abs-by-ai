@@ -7,6 +7,8 @@ metadata:
 
 # Editing detail
 
+- [Realistic liquid motion](realistic-liquid-motion.md) and the approved mixed greens assets.
+
 - [Cross-family video reviews](cross-family-video-reviews.md) covers reviewer routing and the December 11 two-video blind test.
 
 Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loads whole. Same one-line pointers; open the entry before relying on it.

@@ -123,7 +123,7 @@ Exercise demos: search the clip library for real footage of that movement. Gener
 
 Active edit cap checklist, from routing through release: at most 5 video edits, M6 (2 slots) and M2 Pro (3 slots). Run `editroute.py pick`, then `editcap.py acquire` on the selected Mac. Exit 3 means wait (verify the restart, tell Dan, and follow through to chat delivery). Stopping for Dan’s review releases the slot. Setup and thumbnail tasks are exempt.
 
-For reviews, follow the cross-family table below. Astra or Neon must actually watch and listen. Opus and Fable judge from frames and audio measurements. For the Google subscription, see the core and ai-generation.md.
+For reviews, follow the cross-family table below. Astra or Neon must actually watch and listen. Opus judges from frames and audio measurements. No Fable review on any video unless Dan explicitly requests it (Dan, 2026-12-18; claude-review-budget.md). For the Google subscription, see the core and ai-generation.md.
 
 Before spending on cutdowns or pipeline tests read “Categorize every video before editing it”. An ad (`AD`) gets its vertical, square and 1-minute versions and nothing else. Long-form content (`LFC`) gets Shorts cut from it and nothing else. Stop a wrong-kind request and tell Dan in one line. Only his own words naming that video and that format override this.
 
