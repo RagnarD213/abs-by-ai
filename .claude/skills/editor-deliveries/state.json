@@ -7,7 +7,7 @@
     "sharkimageryproduction@gmail.com"
    ],
    "upwork_room": "room_49041dfecc20c11fb2d7b9b0b8aac744",
-   "shares_by": "individual files — BUT his 09-14 batch (7 files, links ending usp=drivesdk) has NO sharedWithMeTime and every Drive search (sharedWithMe + owner + modifiedTime) returned {} for it on 09-15; found only by resolving the Gmail message links + get_file_metadata. Always resolve his message links; do not trust search for him either."
+   "shares_by": "individual files \u2014 BUT his 09-14 batch (7 files, links ending usp=drivesdk) has NO sharedWithMeTime and every Drive search (sharedWithMe + owner + modifiedTime) returned {} for it on 09-15; found only by resolving the Gmail message links + get_file_metadata. Always resolve his message links; do not trust search for him either."
   },
   "Zeeshan": {
    "upwork_name": "Zeeshan Haider",
@@ -26,7 +26,7 @@
     },
     {
      "id": "1UpJwDPWplSH_Sf1HctTZwEXd28gn_fnI",
-     "title": "content batch video 1 (ab wheel workout only) — rev 1"
+     "title": "content batch video 1 (ab wheel workout only) \u2014 rev 1"
     },
     {
      "id": "1mvqEowzfNNprOCxPta6DASIT20MdYfvX",
@@ -49,7 +49,7 @@
      "title": "Video 5 (abs at 40 vs 25)"
     }
    ],
-   "shares_by": "folder — files inside are INVISIBLE to every Drive query until opened; list the folders in the browser every run",
+   "shares_by": "folder \u2014 files inside are INVISIBLE to every Drive query until opened; list the folders in the browser every run",
    "folder_scan_expected": 10,
    "batch_note": "Five-video content batch closed 2026-10-10: all five finals filed, each his latest revision, each 1920x1080 at about 10 Mbps."
   },
@@ -60,7 +60,7 @@
     "waleedatwork124@gmail.com"
    ],
    "upwork_room": "room_6238c4790346683db7c5ddf3f3d48122",
-   "shares_by": "individual files (each gets sharedWithMeTime) — Drive search finds these",
+   "shares_by": "individual files (each gets sharedWithMeTime) \u2014 Drive search finds these",
    "owner_note": "Delivered from info.taimoormirzaa@gmail.com through 09-05; the 09-12 round-4 cut came from waleedatwork124@gmail.com. Query BOTH owners."
   }
  },
@@ -496,6 +496,28 @@
    "sha256": "6d9b56d89d70f5cf7e1c035079ec8e5e426a74bb580ad1daa2698ef946994c5d",
    "note": "V3 HD directly delivered by Muhammad; Dan approved HQ in Upwork. Matches V3 timeline."
   },
+  {
+   "drive_id": "1HtiDkaR-cZt6QuLlrcR5H99gPlvicgDq",
+   "editor": "Codex",
+   "title": "Great Again T L01: Eat More of This, Less of This",
+   "kind": "ad",
+   "number": "RA-17",
+   "path": "Codex Ad Videos/Great Again T L01 - Eat More of This, Less of This - RA-17/Eat More of This, Less of This | Great Again T L01 | Codex | 16x9 | RA-17 R13 FINAL.mp4",
+   "size": 542099729,
+   "filed_on": "2026-12-02",
+   "sha256": "9dff0b3974361c59b35220ce9b4a516bee8f2441ee9741ac3e39eb68013aff9b"
+  },
+  {
+   "drive_id": "13Z_7DYUtk4jUBDZQFqGZM5ToS5iWvz06",
+   "editor": "Codex",
+   "title": "Great Again T L07: Your Low-Fat Diet Is Lowering Your Testosterone",
+   "kind": "ad",
+   "number": "RA-22",
+   "path": "Codex Ad Videos/Great Again T L07 - RA-22/Great Again T L07 - Low-Fat Diet | codex | 16x9 | RA-22.mp4",
+   "size": 76756701,
+   "filed_on": "2026-12-04",
+   "sha256": "d6d367bde6946fa680900e5bc0f67039d49680e75dccb5fac67f1912f36091a5"
+  },
  {
  "drive_id": "13Z_7DYUtk4jUBDZQFqGZM5ToS5iWvz06",
  "editor": "Codex",
@@ -506,14 +528,58 @@
  "size": 76756701,
  "filed_on": "2026-12-04",
  "sha256": "d6d367bde6946fa680900e5bc0f67039d49680e75dccb5fac67f1912f36091a5"
-}
-],
+},
+{
+ "drive_id": "1pcsrudYJG50EMFx5h7UtJ7PINmQj2x2S",
+ "editor": "Codex",
+ "title": "Great Again T L22: The Scene, The Rewind, The Explanation",
+ "kind": "ad",
+ "number": "RA-25",
+ "path": "Codex Ad Videos/Great Again T L22 - The Scene, The Rewind, The Explanation - RA-25/R19 Full Cut/Great Again T L22 - The Scene, The Rewind, The Explanation | codex | 16x9 | RA-25.mp4",
+ "size": 224438823,
+ "filed_on": "2026-12-13",
+ "sha256": "3803f9226c6aaf31ff1a5b348f80a722b8caecd74f50374e93c40e897f14a6cc"
+},
+  {
+   "drive_id": "1td8wlRWkHYaIh_QTJ1vUgUvLY80KZo14",
+   "editor": "Codex",
+   "title": "All American Greens: Can This Green Powder Fight Hunger?",
+   "kind": "ad",
+   "number": "RA-45",
+   "path": "Codex Ad Videos/All American Greens S03 - Can This Green Powder Fight Hunger - RA-45/R6 Full Cut/All American Greens S03 - Can This Green Powder Fight Hunger | codex | 9x16 | RA-45.mp4",
+   "size": 62729576,
+   "filed_on": "2026-12-16",
+   "sha256": "354a6cc934aa347ec0ec794352882f6ac6a3d2f25345053c62119a0966e9198b"
+  },
+  {
+   "drive_id": "1Flc_OkXh9QwCcDTeDo7aRUL93HM4RD9D",
+   "editor": "Codex",
+   "title": "All American Greens L04: Gummy Bears vs. Greens Powder",
+   "kind": "ad",
+   "number": "RA-39",
+   "path": "Codex Ad Videos/All American Greens L04 - Gummy Bears vs Greens Powder - RA-39/R4 Full Cut/All American Greens L04 - Gummy Bears vs Greens Powder | codex | 16x9 | RA-39.mp4",
+   "size": 104096933,
+   "filed_on": "2026-12-17",
+   "sha256": "f26444552e7c5dec799e5b9f6355285dc1714bc9eb972fa8bc4ee07ccf229195"
+  },
+  {
+   "drive_id": "1mmiiTufk4SIK_rxFEklA3MECMarLAVBT",
+   "editor": "Codex",
+   "title": "All American Greens L08: Does Your Soup Contain Toxins?",
+   "kind": "ad",
+   "number": "RA-55",
+   "path": "Codex Ad Videos/All American Greens L08 - Does Your Soup Contain Toxins - RA-55/R6 Full Cut/All American Greens L08 - Does Your Soup Contain Toxins | codex | 16x9 | RA-55.mp4",
+   "size": 153642277,
+   "filed_on": "2026-12-17",
+   "sha256": "9f3ea0cc28ad0d60aff91057b564ea8383a01d134fd48c0d9fec6c305bc46c65"
+  }
+ ],
  "not_final_seen": [
   {
    "drive_id": "1o96syme-vP549sjtgfdtezvFXtwz-_n2",
    "editor": "Zeeshan",
    "file": "Test Video 2 Revision 2.mp4",
-   "why": "$17 ab wheel round 3 — 8 revision items open 2026-09-08 (superseded by Rev 3, filed 09-10)"
+   "why": "$17 ab wheel round 3 \u2014 8 revision items open 2026-09-08 (superseded by Rev 3, filed 09-10)"
   },
   {
    "drive_id": "1YtpMv-U9sSMbHqEEiUsDKDS82S51xldz",
@@ -529,7 +595,7 @@
    "file": "Video  2.mov (double space)",
    "size": 770091180,
    "delivered_on": "2026-08-27",
-   "why": "NOT a new delivery — 770,091,180 B near-duplicate of video-2.mov (770,091,169 B), same Aug 27 round-1 ab-wheel cut re-uploaded. Recorded so folder_scan.py does not re-flag it every run."
+   "why": "NOT a new delivery \u2014 770,091,180 B near-duplicate of video-2.mov (770,091,169 B), same Aug 27 round-1 ab-wheel cut re-uploaded. Recorded so folder_scan.py does not re-flag it every run."
   },
   {
    "drive_id": "1KqmGfSPQkXRiXdvPkt9c419KMlmvz6YW",
@@ -715,7 +781,7 @@
    "file": "Video 3.mp4",
    "size": 276692587,
    "delivered_on": "2026-09-11",
-   "why": "content batch VIDEO 1 (ab wheel workout only) round-1 cut — 'Video 3' is his own running count, his message says 'the first video'. Round-1 revisions written 2026-09-11 at the top of 'Zeeshan Video Revisions'. Shared as a single file (has sharedWithMeTime), not in a folder."
+   "why": "content batch VIDEO 1 (ab wheel workout only) round-1 cut \u2014 'Video 3' is his own running count, his message says 'the first video'. Round-1 revisions written 2026-09-11 at the top of 'Zeeshan Video Revisions'. Shared as a single file (has sharedWithMeTime), not in a folder."
   },
   {
    "drive_id": "1vKp_AVbHapPFkg2prpNI2Sh4x5p5Mlwj",
@@ -787,7 +853,7 @@
    "file": "Daniel HQ Ad 8 V3.mp4",
    "size": 26183989,
    "delivered_on": "2026-09-14",
-   "why": "26 MB review cut, answers Ad 8 round 2 (09-10). Not reviewed yet — needs /revisions."
+   "why": "26 MB review cut, answers Ad 8 round 2 (09-10). Not reviewed yet \u2014 needs /revisions."
   },
   {
    "drive_id": "1JBEwPZWuDy7nTlIRlCO4Bpjpu5EsxjBo",
@@ -795,7 +861,7 @@
    "file": "Daniel HQ Ad 9 v3.mp4",
    "size": 24166217,
    "delivered_on": "2026-09-14",
-   "why": "24 MB review cut, answers Ad 9 round 2 (09-10). Not reviewed yet — needs /revisions."
+   "why": "24 MB review cut, answers Ad 9 round 2 (09-10). Not reviewed yet \u2014 needs /revisions."
   },
   {
    "drive_id": "1WWdDs4RXQWGAxRDKaQ4PXg8pNAK49J48",
@@ -803,7 +869,7 @@
    "file": "Daniel HQ Ad 13 V3.mp4",
    "size": 30359315,
    "delivered_on": "2026-09-14",
-   "why": "30 MB review cut, answers Ad 13 round 2 (09-10). Not reviewed yet — needs /revisions."
+   "why": "30 MB review cut, answers Ad 13 round 2 (09-10). Not reviewed yet \u2014 needs /revisions."
   },
   {
    "drive_id": "1jSdEMnAlng1td8LDyuVl3nFaUxSFCERi",
@@ -811,7 +877,7 @@
    "file": "Daniel HQ Ad 15 V2.mp4",
    "size": 25756346,
    "delivered_on": "2026-09-14",
-   "why": "26 MB review cut, answers Ad 15 round 1 (09-10). Not reviewed yet — needs /revisions."
+   "why": "26 MB review cut, answers Ad 15 round 1 (09-10). Not reviewed yet \u2014 needs /revisions."
   },
   {
    "drive_id": "1OdafvhzbHiCPw14Iqs8vDnBhqxiv58xi",
@@ -832,15 +898,15 @@
  ],
  "pending": [],
  "resolved_2026-09-10": [
-  "Zeeshan 'thread unread' — room read in Chrome 09-10: Dan called Rev 3 finalized 09-09 10:15; filed.",
-  "Romaisa R. (room_3a0dd1a1…) — not an editor on the job: an applicant following up ('I hope you've found a good editor… available to work'). Same for Abdul W. (room_549d5bcc…, proposal) and Gbadamosi I. (room_3f398d8b…, 'How are you?'). None delivered anything."
+  "Zeeshan 'thread unread' \u2014 room read in Chrome 09-10: Dan called Rev 3 finalized 09-09 10:15; filed.",
+  "Romaisa R. (room_3a0dd1a1\u2026) \u2014 not an editor on the job: an applicant following up ('I hope you've found a good editor\u2026 available to work'). Same for Abdul W. (room_549d5bcc\u2026, proposal) and Gbadamosi I. (room_3f398d8b\u2026, 'How are you?'). None delivered anything."
  ],
  "last_run": "2026-09-16",
  "watch": [
-  "Zeeshan's 5-video content batch ($30/video, started 09-10): batch VIDEO 1 (ab wheel workout only) round 1 landed 09-11 as 'Video 3.mp4', shared as a single FILE, not in a folder — so an owner query finds it, but check his two folders too. His file names are his own running count, not the brief's numbers: identify each by content and his Upwork message. Finals file under 'Zeeshan Content Videos/<title> - video N/'. A first cut is a draft, not a final.",
+  "Zeeshan's 5-video content batch ($30/video, started 09-10): batch VIDEO 1 (ab wheel workout only) round 1 landed 09-11 as 'Video 3.mp4', shared as a single FILE, not in a folder \u2014 so an owner query finds it, but check his two folders too. His file names are his own running count, not the brief's numbers: identify each by content and his Upwork message. Finals file under 'Zeeshan Content Videos/<title> - video N/'. A first cut is a draft, not a final.",
   "Zeeshan's content batch VIDEO 2 first cut (Video2.mp4, 848 MB) landed 09-13 16:30Z in a NEW folder (1mvqEowzfNNprOCxPta6DASIT20MdYfvX), announced 09-14 00:52Z. It needs a /revisions review; nothing to file until Dan calls a later cut final.",
   "Muhammad batch: Ads 8 V4, 9 V3, 13 V4, 14 V3 and 15 V3 HD filed/uploaded 09-16 after Dan finalized the delivered exports; Ad 6 V4 HD filed 09-15. Second Ad 7 V4 HD still needs classification.",
-  "Waleed 09-14 18:17Z: proposes ending the job at video 1 for the $50 milestone and asks for 5-star feedback. No new delivery; his round-4 cut (1Q-cmEcX…) stays not final. Nothing to file unless Dan accepts that cut as final.",
-  "Zeeshan 09-16: arms & shoulders Rev 1 (09-15) got round-2 revisions; he promised a revised cut and asked 07:17Z 'Do we need to change the entire music, or just the music underneath the sets?' — Dan's answer needed. Also 09-15 17:49Z explained a framing/crop limit (little headroom in raw). Muhammad 09-16 03:21Z 'Thanks Sure.' — no delivery."
+  "Waleed 09-14 18:17Z: proposes ending the job at video 1 for the $50 milestone and asks for 5-star feedback. No new delivery; his round-4 cut (1Q-cmEcX\u2026) stays not final. Nothing to file unless Dan accepts that cut as final.",
+  "Zeeshan 09-16: arms & shoulders Rev 1 (09-15) got round-2 revisions; he promised a revised cut and asked 07:17Z 'Do we need to change the entire music, or just the music underneath the sets?' \u2014 Dan's answer needed. Also 09-15 17:49Z explained a framing/crop limit (little headroom in raw). Muhammad 09-16 03:21Z 'Thanks Sure.' \u2014 no delivery."
  ]
 }

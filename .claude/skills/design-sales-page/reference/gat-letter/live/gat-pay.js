@@ -11,8 +11,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function track(name, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props || {}); } catch (e) {} }
-  function store(k, v) { try { if (v === undefined) return window.localStorage.getItem(k); window.localStorage.setItem(k, v); } catch (e) { return null; } }
-  function param(name) { var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search); return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : ''; }
+  function param(name) { return new URLSearchParams(window.location.search).get(name) || ''; }
   function api(path, data) {
     var opt = data === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) };
     return fetch(API + path, opt).then(function (r) {
@@ -27,13 +26,6 @@
     b.innerHTML = 'TEST MODE. No real charge. <span>Card 4242 4242 4242 4242,</span> <span>any future date, any CVV.</span>';
     body.insertBefore(b, body.firstChild);
   }
-
-  /* Where the visitor came from (ad click id and campaign tags), kept so the order can carry it. Never a name or an answer. */
-  try {
-    var seen = JSON.parse(store('gat_attr') || '{}'), changed = false;
-    ['gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { var v = param(k); if (v) { seen[k] = v.slice(0, 200); changed = true; } });
-    if (changed) store('gat_attr', JSON.stringify(seen));
-  } catch (e) {}
 
   /* ---------------- one-page order form ---------------- */
   if (page === 'order' && body.classList.contains('op')) {
@@ -161,8 +153,7 @@
       setBusy(true);
       var value = o === 'trial' ? CFG.shipping / 100 : CFG.singlePrice / 100;
       track('gat_checkout_start', { option: o, value: value, currency: 'USD', flow: 'one-page' });
-      var attr = {};
-      try { attr = JSON.parse(store('gat_attr') || '{}'); } catch (x) {}
+      var attr = Object.assign({}, window.gatCampaign);
       try { if (window.posthog && window.posthog.get_distinct_id) attr.ph = window.posthog.get_distinct_id(); } catch (x) {}
       var ship = { address1: val('op-addr1'), address2: val('op-addr2'), city: val('op-city'), state: val('op-state'), zip: val('op-zip') };
       var billing = billdiff.checked ? { address1: val('op-b-addr1'), address2: val('op-b-addr2'), city: val('op-b-city'), state: val('op-b-state'), zip: val('op-b-zip') } : null;
@@ -172,9 +163,14 @@
           phone: val('op-phone'), shipping: ship, billing: billing, agree: o === 'trial' ? agree.checked : false, sms: $('#op-sms').checked, attribution: attr });
       }).then(function (r) {
         orderId = r.orderId;
+        try { if (r.offerToken) sessionStorage.setItem('gat-upgrades-' + orderId,r.offerToken); } catch (e) {}
+        if (r.quote && !window.confirm('Subtotal $' + (r.quote.base/100).toFixed(2) + ' · Sales tax $' + (r.quote.tax/100).toFixed(2) + ' · Pay $' + (r.quote.total/100).toFixed(2) + ' today?')) {
+          setBusy(false); return {cancelled:true};
+        }
         return stripe.confirmCardPayment(r.clientSecret, { payment_method: { card: card.number, billing_details: { name: val('op-name'), email: val('op-email'), phone: val('op-phone'),
           address: { line1: b.address1, line2: b.address2 || undefined, city: b.city, state: b.state, postal_code: b.zip, country: 'US' } } } });
       }).then(function (res) {
+        if (res.cancelled) return;
         if (res.error) { var ce = new Error(res.error.message || 'Your card was declined.'); ce.card = res.error.code || res.error.type; throw ce; }
         track('gat_payment_done', { option: o, flow: 'one-page' });
         if (crossSell) crossSell.bind(orderId);
@@ -201,13 +197,9 @@
         var props = { order_id: d.orderName || id, value: d.total, currency: d.currency, option: d.option, flow: 'one-page' };
         if (d.mode !== 'live') { track('gat_purchase_test', props); return; }
         track('gat_purchase', props);
-        var cp = window.Shopify && window.Shopify.customerPrivacy;
-        if (cp && cp.saleOfDataAllowed && cp.saleOfDataAllowed() === false) return;
-        var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + CFG.ads.id; document.head.appendChild(g);
-        window.dataLayer = window.dataLayer || [];
-        var gtag = function () { window.dataLayer.push(arguments); };
-        gtag('js', new Date()); gtag('config', CFG.ads.id);
-        gtag('event', 'conversion', { send_to: CFG.ads.id + '/' + CFG.ads.label, value: d.total, currency: d.currency, transaction_id: d.orderName || id });
+        if (window.gatWithAds) window.gatWithAds(function (gtag) {
+          gtag('event', 'conversion', { send_to: CFG.ads.id + '/' + CFG.ads.label, value: d.total, currency: d.currency, transaction_id: d.orderName || id });
+        });
       }).catch(function () {});
     };
     var draw = function (d) {
@@ -215,7 +207,26 @@
       ty.classList.toggle('is-trial', d.option === 'trial'); ty.classList.toggle('is-single', d.option === 'single');
       $('#ty-title').textContent = 'Thank you' + (d.firstName ? ', ' + d.firstName : '') + '. Your order is confirmed.';
       $('#ty-order').textContent = d.orderName || 'being prepared';
+      if (Number.isInteger(d.taxCents)) {
+        var totalRow = $('#ty-done .sum.' + (d.option === 'trial' ? 'trial-only' : 'single-only') + ' .tot');
+        if (totalRow) {
+          var taxRow = totalRow.parentNode.querySelector('[data-sales-tax]');
+          if (!taxRow) {
+            taxRow = document.createElement('tr');
+            taxRow.setAttribute('data-sales-tax', '');
+            taxRow.insertCell().textContent = 'Sales tax';
+            taxRow.insertCell();
+            totalRow.parentNode.insertBefore(taxRow, totalRow);
+          }
+          taxRow.cells[1].textContent = '$' + (d.taxCents / 100).toFixed(2);
+          totalRow.cells[1].textContent = '$' + d.total.toFixed(2);
+        }
+      }
       if ($('#ty-first')) $('#ty-first').textContent = d.firstCharge || 'about 30 days from today';
+      if (d.subscriptionCanceled) {
+        var terms = $('#ty-done .trial.trial-only');
+        if (terms) terms.textContent = 'Your monthly delivery is canceled. You have no further monthly charges.';
+      }
       show($('#ty-wait'), false); show($('#ty-done'), true);
       /* the hook for the one-click upsells (GAT Upsell 1 to 4): they mount here, on the saved card, when they are built */
       var up = $('#gat-upsell'); if (up) up.setAttribute('data-order', id);
