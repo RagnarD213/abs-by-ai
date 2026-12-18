@@ -496,16 +496,6 @@ def build_sales_body(data, links):
     f5_eye, f5_title = split_colon(174)
 
     studies_html = ''.join(f'<li>{esc(item)}</li>' for item in (R[33:45] + EXTRA_STUDIES))
-    top_two_html = ''.join(
-        f'<div class="panel-grid-row top-dose"><span class="panel-ing-name">{esc(name)}</span>'
-        f'<span class="panel-ing-mg">{mg:,} mg</span></div>'
-        for name, mg in ING[:2]
-    )
-    rem_29_html = ''.join(
-        f'<div class="panel-grid-row"><span class="panel-ing-name">{esc(name)}</span>'
-        f'<span class="panel-ing-mg">{mg:,} mg</span></div>'
-        for name, mg in ING[2:]
-    )
 
     sound_icon_off = (
         '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
@@ -963,19 +953,6 @@ def build_sales_body(data, links):
             <li>Lactobacillus acidophilus (probiotic)</li>
           </ul>
         </article>
-      </div>
-
-      <div class="panel-grid-box" aria-label="Complete 31-ingredient Supplement Facts breakdown">
-        <div class="panel-grid-head">
-          <h3 class="panel-grid-title">All 31 Ingredients Per Scoop</h3>
-          <span class="panel-grid-serv">1 Scoop (11.4 g) · 30 Servings</span>
-        </div>
-        <div class="panel-grid-body">
-          <p class="panel-tier-label">Core Organic Greens (7,000 mg)</p>
-          <div class="panel-grid-list">{top_two_html}</div>
-          <p class="panel-tier-label">29 Supporting Superfoods, Plant Fibers &amp; Probiotic</p>
-          <div class="panel-grid-list compact-29">{rem_29_html}</div>
-        </div>
       </div>
 
       <p class="letter-p bold-line">{esc(clean(233))}</p>
@@ -2749,6 +2726,7 @@ def check():
     assert 'supplier-facts' not in l19, 'Supplement Facts image must not be in L19'
     assert '[P]' not in re.sub(r'<[^>]+>', ' ', sales_raw), 'Sales page contains [P]'
     assert 'food-chips-row' not in sales_raw and 'ing-chip' not in sales_raw, 'AI-slop pill chips must stay removed from sales page'
+    assert 'All 31 Ingredients Per Scoop' not in sales_raw and 'panel-grid-box' not in sales_raw, '31-ingredients table must stay removed from L20'
     assert 'aag-seal-365-gold.png' in sales_raw, 'Gold 365-day seal missing from sales page'
     assert 'aag-still-l16-reveal-counter.jpg' in sales_raw, 'Unified counter hero missing from sales page'
     assert '<figcaption class="film-still-cap">The Five Most Powerful Detox Foods</figcaption>' in sales_raw, 'L2 caption mismatch'
