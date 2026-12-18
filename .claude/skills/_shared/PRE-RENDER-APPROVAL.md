@@ -1,3 +1,5 @@
+Run the [smudge check](smudge/README.md) before compositing any original or reused layer. Recheck the final pictures in motion. Resolve findings inside the current review.
+
 **Review timing for Dan’s own edits.** Apply [When to ask Dan for video review](../../../Docs/rules/video-editing.md#when-to-ask-dan-for-video-review) before older approval sequences. Bring new backgrounds, counters and critical decisions to Dan. Once settled, finish and check the full film in this round unless an explicit hold or a required permission still applies. Client approvals stay separate.
 
 **Round 1 check.** If anything sits on a virtual counter, confirm the [counter comparison](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters) came first. Include the strongest distinct, tested arrangements together in the normal review as one decision. Preserve approved setups unless a change is requested.

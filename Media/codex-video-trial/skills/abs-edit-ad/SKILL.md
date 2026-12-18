@@ -3,6 +3,8 @@ name: abs-edit-ad
 description: Edit or revise filmed Abs By AI ads from raw camera footage and a spoken script, using the accepted ad treatment and shared video standards. Use for original ad editing; an approved master needing new dimensions or a shorter cut uses the existing adaptation workflow.
 ---
 
+For every edit, run the [smudge check](../../../../.claude/skills/_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
+
 For any smoothie promise, use the [approved sip and smile or a similar shot](../../../../Docs/rules/video-editing.md#smoothie-promises-dan-2026-12-15).
 
 **Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.

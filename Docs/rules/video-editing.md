@@ -2,6 +2,11 @@
 
 Before review read “Every B-roll insert is corrected and checked in the finished film” and “Benchmark every video against approved Claude/Codex masters”. Inspect the actual final rendered appearance. If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan.
 
+
+## Smudges and stray opacity
+
+Dan, December 18, 2026. For every future video edit and revision on both Macs, including client work, variants and reused shots, follow the [shared smudge check](../../.claude/skills/_shared/smudge/README.md) before compositing and on the exact export. Test each layer's intended clear areas at full precision. Inspect against contrasting backgrounds and inspect motion at native size with normal and lifted shadows in every framing. Compare any fixed speck against aligned sources and check all affected frames and transitions after repair. Record the evidence during ordinary review. Missing transparency data requires a source and motion check. Keep approved films intact.
+
 ## Sell the click in ads leading to a VSL (Dan, 2026-12-14)
 
 Choose the shot for the reason someone would tap. Before approving a cutaway, name what the viewer hopes to learn or experience. Show why that outcome is worth the click. Keep the answer for the next video. Avoid shots that announce a sales presentation or turn the invitation into a product demonstration.

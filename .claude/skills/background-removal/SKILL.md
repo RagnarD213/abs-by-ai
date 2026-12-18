@@ -2,6 +2,9 @@
 name: background-removal
 description: "Cut Dan out of a finished photo at full resolution. Use for “remove the background,” “key out the backdrop,” “transparent PNG” or a batch of cutouts for covers, thumbnails and composites. Retouching the subject and designing the finished artwork are separate tasks."
 ---
+
+For every video edit, run the [smudge check](../_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
+
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ai-generation.md` from the project root.
 
 ## When to use

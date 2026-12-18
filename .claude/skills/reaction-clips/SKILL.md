@@ -2,6 +2,9 @@
 name: reaction-clips
 description: "Find source clips for green-screen reaction Shorts and present a playable review page cued to the moment Dan reacts. Use for “find reaction clips,” influencer or celebrity examples and new reaction ideas. Excludes writing the script and assembling the shoot-day clip list."
 ---
+
+For every video edit, run the [smudge check](../_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
+
 For Abs By AI, first read `Docs/rules/video-editing.md` from the project root.
 
 ## When to use

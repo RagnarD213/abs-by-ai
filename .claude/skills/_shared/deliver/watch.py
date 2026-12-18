@@ -132,7 +132,7 @@ CHECKLIST = [
     ("wide_level", "a wide level where none should exist (head under ~27 % of the frame height)",
      "website-rev1 ('don't ever use this super wide crop')"),
     ("visual_junk", "visual junk with no audio signature: a look-away, adjusting glasses, drinking, "
-                    "recomposing while already talking, a repeated take",
+                    "recomposing while already talking, a repeated take, or a smudge fixed over moving texture",
      "longform-edit SKILL.md junk passes 1-5 and 7: 'the 14:30 junk had NO audio signature'"),
     ("graphic_missing", "a declared lower third, card, flash or CTA that never appears",
      "the build that shipped 7 lower thirds, 3 CTA pills and 11 flashes invisible"),
@@ -165,6 +165,9 @@ been looked at by a person yet; you are that person. Be skeptical: the session t
    two seconds before the target or put `-ss` after `-i`; a short input seek can expose undecoded H.264 delta
    blocks that are not in sequential playback. Never judge a defect from a downscaled tile. `personmask`
    (shorts/reference/recentre/personmask) gives a person mask if you need to measure where he sits.
+   Check for smudges at native size in motion, at normal contrast and with shadows lifted. Include hands
+   crossing dark clothing, all framings and blends. Compare to aligned clean source when available.
+   Record fixed residue under visual_junk with time and location. Report missing coverage explicitly.
 5. Write `{os.path.dirname(os.path.abspath(log))}/findings.json`:
    {{"entries": [{{"image": "<file name>", "verdict": "clean"|"defect"|"expected", "item": "<checklist key, for a
    defect>", "t": <seconds>, "note": "<what you saw; for expected, what the plan declares there>"}}, ...]}}

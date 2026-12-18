@@ -1,5 +1,7 @@
 # Default jump-cut and junk-footage QC
 
+Inspect [smudges and stray opacity](smudge/README.md) at source, through each placement and across the encoded joins. Include both sides of a reframe and every blend.
+
 Dan requested this default for every video edit and revision on 2026-09-29, after reviewing WV-01 round13. Apply it during source selection, before approval previews, and again to the exact final candidate. Do not wait for Dan to identify a bad cut or noise. This procedure supplements the shared delivery gates and complete picture/audio review; it does not change their thresholds or grant motion, full-render or publishing permission.
 
 ## 1. Remove confirmed junk while selecting the speech

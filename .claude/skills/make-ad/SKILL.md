@@ -3,6 +3,8 @@ name: make-ad
 description: "AI-generated ad production and revisions, including MadMuscles-style vertical ads with generated characters, voiceover and clips. Matches “make an AI video ad” or “ad variant.” Check the Abs By AI production pause first. Filmed ads and organic edits use other skills."
 ---
 
+For every video edit, run the [smudge check](../_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
+
 **Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
 
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md`, `Docs/rules/copy-and-scripts.md` from the project root.

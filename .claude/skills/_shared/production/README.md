@@ -1,5 +1,7 @@
 # CONTENT and AD technical reuse
 
+For each reused or new composite include the [smudge check](../smudge/README.md). Match the exact layer, allowed area and placement before reusing evidence.
+
 **Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
 
 Use only for an already authorized edit. Keep the existing intake, admission, private asset search, calibration, selections, approval milestone, audiovisual checks and final exact-file review. Never open a new round. Preserve each client's original choice, exact feedback and in-context time range beside the change.

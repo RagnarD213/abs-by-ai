@@ -3,6 +3,8 @@ name: website-video
 description: "Edit a filmed Abs By AI website conversion video in approved stages through the final 16:9 master. Use for “website video,” “trust video,” “post-lock-in” or the /start page video before purchase. Excludes paid ads, YouTube content, Shorts and client VSLs."
 ---
 
+For every video edit, run the [smudge check](../_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
+
 For any smoothie promise, use the [approved sip and smile or a similar shot](../../../Docs/rules/video-editing.md#smoothie-promises-dan-2026-12-15).
 
 **Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
