@@ -10,7 +10,7 @@
   "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/d5507bc0-79a1-4af1-aa5f-a0506b623c73.jpg",
   "main": "2026-12-31T15:00:00.000Z",
   "keyword": "FOOD",
-  "ai_generated": true,
+  "ai_generated": false,
   "hook": "Here's why you should work out every single morning.",
   "body": "Most guys go to the gym two or three times a week for an hour and a half, get sore, miss a day, and within a month they're not going at all. A short workout every day means you never have to decide if today is a gym day. Even 10 or 15 minutes is fine. Do it first thing, before anybody needs anything from you.",
   "close": "Save this and start tomorrow morning.",

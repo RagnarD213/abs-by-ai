@@ -4,6 +4,7 @@ Read `Docs/memory/hub-publishing.md`, `Docs/memory/hub-ads.md`. Read `.claude/sk
 
 Check `Docs/LONGFORM_RELEASE_CALENDAR.md` and `scripts/blotato/release_phases.py`, then inspect the live Blotato YouTube queue. Long-form checklist: one YouTube release per day at 9 AM America/Chicago. For kitchen content check the phase 1 and 3 exclusions, phase 2 (never Christmas Day), phase 4 (Sunday only) and salad exceptions. Verify the YouTube video is public before the other platforms release the next day at noon. If it is not, postpone those posts. Re-read every saved schedule after a move.
 
+- YouTube AI upload disclosure: deception risk only (Dan, 2026-12-18)
 - A video made private comes off sixpackabs.com the same day (Dan, 2026-11-18)
 - Organic engagement after ManyChat (Dan, 2026-11-17)
 - Long-form YouTube release cadence (Dan, 2026-10-28, replaces 2026-10-17)
@@ -11,6 +12,14 @@ Check `Docs/LONGFORM_RELEASE_CALENDAR.md` and `scripts/blotato/release_phases.py
 - One routine queues waiting videos (Dan, 2026-10-11)
 - An AD is never published organically (Dan, 2026-09-17)
 - YouTube visibility — never upload Public (Dan, 2026-09-16)
+
+## YouTube AI upload disclosure: deception risk only (Dan, 2026-12-18)
+
+Standing rule for Antigravity, Claude, and Codex (supersedes the 2026-09-27 upload AI-label rule). Default YouTube's **AI use** / `containsSyntheticMedia` flag (and Blotato `ai_generated`) to **false / No**. Set it to **true / Yes** ONLY when a video contains a realistic-looking fabricated scene or person with real deception risk:
+- **Keep ON (`true`):** AI-modifying Dan to look fatter, skinnier, or more muscular than he is in reality (beyond normal photo touch-ups); AI-modifying another person or focusing on a realistic AI person transforming; or a realistic fabricated scene viewers could mistake for a real-world event.
+- **Keep OFF (`false`):** All VSLs and post-purchase upsells on funnel pages, AI B-roll of objects/food/products/sets, AI background music, AI-touched-up real photos, labeled AI goal stills, thumbnails, captions, graphics, and color grading.
+
+Full rule: `.claude/skills/_shared/VIDEO-RULES.md` ("AI label on uploads"). Memory: `no-youtube-ai-label-vsl-upsells`.
 
 ## A video made private comes off sixpackabs.com the same day (Dan, 2026-11-18)
 

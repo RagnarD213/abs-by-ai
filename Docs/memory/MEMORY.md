@@ -26,7 +26,8 @@ Read AGENTS.md and the matching Docs/rules/ packs first. Entries not listed here
 - [Fable in Max](fable-included-in-max.md): costs allowance, not dollars
 - [Fable 5.2 release](fable-5-2-release.md): 11-09: beats Opus on coding/agents/charts, not writing/design; adopted: hard coding, code review, 3-round reviewer trial
 - [Blind Claude vs Codex idea picks](blind-claude-vs-codex-idea-picks.md): 11-12: both AIs' ideas go on ONE shuffled pick page, authors hidden, scorecard only when asked; next-shoot page + key location
-- [Google subscription, any method](no-google-subscription-from-third-party-apps.md): 12-11: Gemini/Flow any way from Claude or Codex, no pacing; credits only, stop on Google warnings
+- [No Fable video reviews](no-fable-video-reviews.md): 12-18: no Fable review on any video unless Dan explicitly asks; Opus/Astra/Neon/Duet stay
+- [Google subscription, any method](no-google-subscription-from-third-party-apps.md): 12-11: Gemini/Flow any way from Claude or Codex, no pacing; credits only, continue edits through warnings (12-14)
 ## More by topic (open the hub, then the entry)
 - [Workflow](hub-workflow.md): Standing process rules, many also in AGENTS.md: batch approval, downloads, handoffs, dashboard pause, task chips, planning
 - [Editing detail](hub-editing.md): Formats and per-shoot facts: green-screen standards, chroma key, shoots, audio demos, edit kit, Muhammad workout model
@@ -39,6 +40,8 @@ Read AGENTS.md and the matching Docs/rules/ packs first. Entries not listed here
 - [Ask before Codex fast mode](ask-before-codex-fast-mode.md): 11-24: never use the priority (fast) tier without asking Dan, especially when usage is low
 - [Never stall; verify agent results](never-stall-verify-agent-results.md): 12-11: "finished" agent notice is not proof, open its output; /eta resumes own stalled work; agents never end on "waiting"; no self-matching pgrep loops
 - [No raw HTML preview links](antigravity-no-raw-html-links.md): 12-11: raw .html links open as source code in Antigravity; render desktop+phone screenshots in a visual Markdown artifact instead
+- [No YouTube AI label on VSL and upsells](no-youtube-ai-label-vsl-upsells.md): 12-18: keep YouTube Studio "AI use" / containsSyntheticMedia OFF (No) on all VSL and upsell embeds so the "(i) AI" badge never appears on the player
+- [Google Flow uploads and generations always authorized](flow-upload-and-generation-always-authorized.md): 12-18: standing authorization across all AIs and video tasks to upload frames to Google Flow and generate needed clips on included credits without ever asking permission
 - [Breaking News studio for fear-based hooks](gat-breaking-news-fear-hooks.md): 12-05: Dan approved the Great Again T L23 newsroom and wants the perspective-matched video-wall graphics used again for future fear-based hooks.
 - [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert

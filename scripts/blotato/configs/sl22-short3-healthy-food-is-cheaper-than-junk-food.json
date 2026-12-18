@@ -6,7 +6,7 @@
   "title": "Healthy Food Is Cheaper Than Junk Food",
   "main": "2027-02-26T15:00:00.000Z",
   "parent_config": "scripts/blotato/configs/ro20c-what-to-buy.json",
-  "ai_generated": true,
+  "ai_generated": false,
   "kitchen": true,
   "gym": false,
   "filming_set": "kitchen (RO-20C)",

@@ -10,7 +10,7 @@
   "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/e769998a-8a00-4eb3-9e9f-34c158b0b170.jpg",
   "main": "2027-01-18T15:00:00.000Z",
   "keyword": "FOOD",
-  "ai_generated": true,
+  "ai_generated": false,
   "hook": "I don't eat anything until 2 in the afternoon, and here's why I love it.",
   "body": "I break my fast with a big salad, then I eat dinner in the evening. If your number is 2,000 calories, breakfast, a snack and lunch can leave you with very little for dinner. But when you fast until 2, you can sit down with your family, eat a big dinner and still be under your number for the day.",
   "close": "Would you rather save more of your calories for dinner?",

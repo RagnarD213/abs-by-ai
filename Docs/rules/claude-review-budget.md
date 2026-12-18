@@ -1,6 +1,12 @@
 # Claude review and production policy
 Dan, December 13, 2026. Applies to both Macs and every editor, worker, agent, handoff and reviewer.
 
+## No Fable review on any video unless Dan requests it, December 18, 2026 (WV-11 R8 prompt)
+
+Dan said, "Going forward, I want to eliminate Fable review on all videos unless I specifically request Fable review because it uses too much usage."
+
+- Confirms and makes permanent the 7:48 a.m. pause below for every video, every category, both Macs, Claude and Codex. Default reviewers: Opus, Astra, Neon and Duet as each job's rules assign. Fable only on Dan's own explicit request naming that video.
+
 ## Fable reviews paused, December 18, 2026, 7:48 a.m. Central
 
 Dan said, “Okay pause on Fable reviews until I explicitly authorize them. No more Fable reviews unless I explicitly request them.”

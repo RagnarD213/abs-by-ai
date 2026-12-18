@@ -9,9 +9,9 @@ For Abs By AI, first read `Docs/rules/thumbnails-covers.md`, `Docs/rules/publish
 Take a FINISHED ad video (usually an editor's HD final shared as a Google Drive link) all the way to running — file it in the project folder, upload it to YouTube unlisted with a description, chapters, tags, the AI-content disclosure and a clean thumbnail, then add it to the Google Ads Demand Gen conversion campaign (one ad group per landing page, its own audience, compliant copy) and record the ids. Use whenever Dan says an ad is "complete", "final", "approved", sends an HD link and asks to "upload it", "set it up", "add it to the campaign", "put it in Google Ads", or adds a new version (a vertical) of an ad already running — even if he doesn't say "/ad-setup". Reviewing a cut is /revisions; filing alone is /editor-deliveries; thumbnails alone are /youtube-packaging.
 
 
-## Setup handoff (Dan, 2026-11-29)
+## Setup handoff (Dan, 2026-12-10)
 
-Claude and Codex write video setup handoffs for Gemini in the official Antigravity app. Give Dan the starter prompt and let him start the session himself. Read the current [setup routing and blind thumbnail rules](../_shared/VIDEO-RULES.md#video-setup-handoffs-go-to-gemini-in-antigravity-dan-2026-11-29) before handing off or carrying out explicitly assigned setup. Reuse existing work and preserve approvals, cover picks and category-specific publishing rules.
+Every AI gives Dan a Codex starter for video setup. Dan starts the chat. Follow the [current setup ownership rule](../_shared/VIDEO-RULES.md#video-setup-handoffs-go-to-codex-dan-2026-12-10). Use approved marketing wording verbatim and flag any missing wording for Dan. Continue with the remaining technical steps.
 
 Read `_shared/VIDEO-RULES.md` first.
 
@@ -112,7 +112,7 @@ of creative corrections. Dan then decides whether the changed HD itself is the n
 `--allow-window MM:SS-MM:SS` is only for a different task: verifying a known, explicitly approved revision between two
 versions. Never use allowed windows to make a non-identical HD export pass this resolution-only identity check.
 
-> **Current thumbnail mix (Dan, 2026-11-29):** Show the shared blind eight-option review with five Codex designs and three native Antigravity designs. Wait for Dan’s pick before upload. Use the older clean-thumbnail recipe as an asset reference.
+> **Current thumbnail mix (Dan, 2026-11-29):** Show the shared blind eight-option review with five Codex designs and three Google Flow designs. Wait for Dan’s pick before upload. Use the older clean-thumbnail recipe as an asset reference.
 
 ## 2. Title and tags
 
@@ -175,8 +175,7 @@ node scripts/youtube/set-thumbnail.js --video <id> --file "<thumb FINAL.jpg>" --
   failed one.
 - Read back with `videos?part=status,processingDetails` until `processingStatus: succeeded`, `embeddable: true`,
   privacy `unlisted`. Google Ads accepts the id before processing finishes, but check before you report.
-- `--synthetic true` ONLY when the ad contains realistic AI-generated footage (AI clips/scenes, AI-Dan motion, AI music).
-  An ad whose only AI content is a labeled AI goal still is `false`. Rule: `_shared/VIDEO-RULES.md` "AI label on uploads".
+- `--synthetic true` ONLY when the ad contains a realistic fabricated scene or AI-modified person with real deception risk (e.g., AI-modifying Dan or a focused person to look fatter, skinnier, or more muscular than reality, or faking a real event). Leave `false` for VSLs/upsells, object/food/product B-roll, sets, AI music, touched-up photos, and labeled AI goal stills. Rule: `_shared/VIDEO-RULES.md` "AI label on uploads".
 
 ## 6. Google Ads — the Demand Gen conversion campaign
 

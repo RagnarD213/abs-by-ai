@@ -9,6 +9,8 @@ For every video edit, run the [smudge check](../_shared/smudge/README.md) on new
 
 For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/ads.md` from the project root.
 
+**All American Greens ads (Dan, 2026-12-18):** Use Codex's Tub Forest Green + Gold higher-transparency frosted-glass graphics set (`aag-green-and-gold-graphics-standard`) and always end every All American Greens ad across all AIs (long and short formats, 9:16 vertical, 1:1 square, and 16:9) with our [standard waving American flag + realistic iPhone end screen](../_shared/GRAPHICS-STANDARDS.md#all-american-greens-ad-end-screens-dan-2026-12-18) (`aag-american-flag-endscreen-standard`).
+
 ## When to use
 
 ADS ONLY. Rebuild a FINISHED, approved AD as its vertical 9:16, its 1:1 square and its ≤0:59 cutdown, reproducing the finished ad's style: first verify the editor's HD export is the draft Dan approved with no new errors (so Dan never has to watch the export), then recover its edit, measure its grade and graphics, and re-lay them out for a phone or a square feed. Use whenever Dan asks for a vertical, 9:16, square, 1:1 or 1-minute version of a finished ad, to "make a short ad from" an ad cut, or for a square and its ≤0:59 cutdown for Google Ads Demand Gen / Meta feed, even if he doesn't say "/shortad-from-longform". Never for content videos (LFC, SFC, SFL): their Shorts come from /shorts. For editing an ad from raw shoot footage use /ad-edit.
@@ -21,8 +23,13 @@ For transformation photos, use the framing, live-camera break and first-person l
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
 
+
+For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](../_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
 Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
 
+
+Follow the [review handoff](../_shared/VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) for every reviewable round, including a separate worker on either Mac.
 
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 
@@ -33,8 +40,7 @@ Whenever proposing spoken-line cuts, trims, or cutdowns (to fit a Short under 66
 At most 5 edits do production at once. Before this edit's first production step (render-queue job, AI generation,
 build) and on every resume, run `python3 .claude/skills/_shared/editcap/editcap.py acquire <JOB> --title "<title>"
 --type <LFC|SFC|SFL|AD>`. Exit 3 = waiting: no rendering, generating, building or spending (read-only prep is fine);
-run `python3 .claude/skills/_shared/editcap/editcap.py wait <JOB>` with `run_in_background`, tell Dan the place in line
-in one line, end the turn, and continue when it exits. Review page up or stopping for Dan: `editcap.py release <JOB>
+Report the queue position and wait in the requesting chat for the existing job to advance. Review page up or stopping for Dan: `editcap.py release <JOB>
 --review`. Edit finished: `editcap.py release <JOB>` (if it prints `WAKE claude <id>`, send that session the message).
 Rule: `_shared/VIDEO-RULES.md`, "Active edit cap"; tool: `_shared/editcap/README.md`.
 
@@ -137,6 +143,8 @@ For format conversions of an editor's master: `kit_run.py --master HIS.mp4 --sbl
 **Left-third text/list graphics (Dan, 2026-09-28):** use the approved 3A card exactly in every horizontal video (today the HyperFrames `side-list/` template, `_shared/hyperframes/side-list/`); squares put the full-width card at the bottom; verticals keep the full-frame camera crop with the card over it at the bottom (locked 2026-09-28); never the card mid-frame over Dan. Spec and references: the 3A section of [GRAPHICS-STANDARDS.md](../_shared/GRAPHICS-STANDARDS.md). Adapt only the heading and points, and show one short contextual sample before a full edit.
 
 # /shortad-from-longform — a finished long-form cut, rebuilt vertical
+
+Run assigned Neon High reviews and retries automatically. Never ask Dan for permission to review. See [Automatic Neon reviews](<../../../Docs/rules/video-editing.md#automatic-neon-reviews-dan-2026-12-14>).
 
 ## Edit queue status — REQUIRED when this video is a job on Dan's edit queue
 

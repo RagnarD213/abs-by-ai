@@ -3,6 +3,10 @@
 Before review read “Every B-roll insert is corrected and checked in the finished film” and “Benchmark every video against approved Claude/Codex masters”. Inspect the actual final rendered appearance. If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan.
 
 
+## Avoid AI-slop pill badges in video graphics (Dan, 2026-12-18)
+
+Avoid rounded pill badges and tag chips in video graphics (ingredient callouts, topic pills, badge rows, and card headers) unless Dan explicitly asks for one. Dan flagged pill-heavy layouts as recognizably AI-generated slop. Use clean bullet/numbered rows, crisp editorial typography, and cohesive cards instead; keep any pill treatment very sparing. Memory: `avoid-ai-slop-pills`.
+
 ## Smudges and stray opacity
 
 Dan, December 18, 2026. For every future video edit and revision on both Macs, including client work, variants and reused shots, follow the [shared smudge check](../../.claude/skills/_shared/smudge/README.md) before compositing and on the exact export. Test each layer's intended clear areas at full precision. Inspect against contrasting backgrounds and inspect motion at native size with normal and lifted shadows in every framing. Compare any fixed speck against aligned sources and check all affected frames and transitions after repair. Record the evidence during ordinary review. Missing transparency data requires a source and motion check. Keep approved films intact.
@@ -50,6 +54,14 @@ Dan, after Claude's All American Greens L01 Round 1: the virtual counter "looks 
 - **Virtual counters:** follow "First-round realism for virtual counters" above exactly, as Codex does: many fully realistic options in Round 1, maximum effort, tested on the actual footage. A single Claude-built set offered as the default does not meet it.
 - **Same product family, reuse first:** when an approved Codex video of the same brand already has a counter, props, reveals or graphics that fit, reproduce those assets and recipes as closely as the format allows before building anything new. Example: All American Greens L01 reuses the VSL's quartz counter, towel-covered numbered dishes and hand reveals.
 - **Graphics:** use the graphics system of the approved Codex videos for that brand (VSL and Codex ads): layouts, type, colours, motion and caption style. Read their recipes and match them at native size beside the Codex master before review.
+
+## All American Greens graphics: Tub Forest Green and Gold (Dan, 2026-12-18)
+
+For every All American Greens video going forward (VSL, upsells, landscape ads, vertical/square adaptations, and revisions), use Codex's **Tub Forest Green + Gold** graphics set with **higher transparency** instead of Soft Blue Light. Match the approved All American Greens VSL / Codex ad references (`WV-08`, `RA-55`, `RA-36` `green_theme.py` and `forest-support.template.htm`): deep forest fill (`#0B3022`), frosted tint (`#173D2B`), tub gold border (`#C9A766`), gold accents/eyebrows (`#E5C886`), specular sweep (`#F0D696`), warm white text (`#FAF7EE`), real frosted backdrop blur (`sigma=14`) over footage (~75% opacity on overlay cards, ~54% opacity on lower thirds) with dark text shadow halos for readability over bright kitchens, generous symmetric horizontal padding on every card (never crowd the right edge), Title Capitalization (ALL CAPS eyebrows only), and zero em dashes. Keep AI disclosures (`#C8CDD1`) and meaningful red bad/down icons un-recolored. Existing approved exports stay approved unless Dan requests a revision. Memory: `aag-green-and-gold-graphics-standard`.
+
+## All American Greens ad end screens: standard American flag end screen (Dan, 2026-12-18)
+
+Every All American Greens ad across all AIs (Claude, Codex, Gemini) for both long and short formats (16:9 landscape, 9:16 vertical, 1:1 square) must end with our standard waving American flag end screen, following the approved Great Again T end-screen template (`Media/ad-assets/great-again-t/end-screen/flag-motion.mp4` + `motion-grade.png`, stars on the left, muted grade, bold white Poppins Bold headline with dark edge, white downward arrow, and realistic iPhone playing the ad's actual destination: `RA-27/r9-horizontal/build.py` for 16:9, `RA-32` Mirrored B `gat-quiz-end-screen-9x16.mp4` for 9:16). For VSL-destination ads, play the real opening of the finalized All American Greens VSL (`All American Greens VSL - R12 - FINAL.mp4`) showing the camera pan down onto the counter with `"The Five Most Powerful Detox Foods"` over the five mystery dishes (e.g. 10-second hold on RA-41, continuous music bed with clean fade-out). For quiz-destination ads, show the real All American Greens quiz inside the iPhone. Existing approved exports stay approved unless Dan requests a revision. Memory: `aag-american-flag-endscreen-standard`.
 
 ## When to ask Dan for video review
 
@@ -119,7 +131,7 @@ Exercise demos: search the clip library for real footage of that movement. Gener
 
 Active edit cap checklist, from routing through release: at most 5 video edits, M6 (2 slots) and M2 Pro (3 slots). Run `editroute.py pick`, then `editcap.py acquire` on the selected Mac. Exit 3 means wait (verify the restart, tell Dan, and follow through to chat delivery). Stopping for Dan’s review releases the slot. Setup and thumbnail tasks are exempt.
 
-For reviews, follow the cross-family table below. Astra or Neon must actually watch and listen. Opus and Fable judge from frames and audio measurements. For the Google subscription, see the core and ai-generation.md.
+For reviews, follow the cross-family table below. Astra or Neon must actually watch and listen. Opus judges from frames and audio measurements. No Fable review on any video unless Dan explicitly requests it (Dan, 2026-12-18; claude-review-budget.md). For the Google subscription, see the core and ai-generation.md.
 
 Before spending on cutdowns or pipeline tests read “Categorize every video before editing it”. An ad (`AD`) gets its vertical, square and 1-minute versions and nothing else. Long-form content (`LFC`) gets Shorts cut from it and nothing else. Stop a wrong-kind request and tell Dan in one line. Only his own words naming that video and that format override this.
 

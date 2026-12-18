@@ -10,7 +10,7 @@
   "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/e93c7ff6-0e38-4b22-a54e-d2caa97f87af.jpg",
   "main": "2027-01-04T15:00:00.000Z",
   "keyword": "FOOD",
-  "ai_generated": true,
+  "ai_generated": false,
   "hook": "If you never look at your bank account, you're probably going to be poor. Same thing applies to your calories.",
   "body": "Weighing your food and looking up every ingredient was way too much work for normal people. With AI, you just take a picture of your food and get the calories, protein, carbs and fat in a few seconds. It's not perfect, but it's far better than not tracking at all.",
   "close": "Try it on your next meal.",

@@ -1,6 +1,6 @@
 ---
 name: review-page-plays-in-side-pane
-description: "Review pages must play in the Claude app's side browser pane (about 800-1150 px wide), with a video already loaded in the player"
+description: "Review pages must play in the Claude app's side browser pane (about 800-1150 px wide), with a video loaded; the app mutes the pane unless launchPreviewSound is on"
 metadata:
   node_type: memory
   type: feedback
@@ -20,3 +20,5 @@ Dan opens review pages in the Claude app's built-in browser pane beside the chat
 (real full screen, same moment, sound) from the page's "Full screen" button, a double-click, the hover chip or the native icon.
 Never rely on in-pane enlargement as "full screen". After changing review_player.js / review_server.py run
 `.claude/skills/_shared/review_refresh.py` so every existing page gets it. See VIDEO-RULES "Review pages: Full screen opens the video in VLC".
+
+**No sound in the panel (2026-12-18, RA-44 R3; also R2 on 12-17, misdiagnosed then as an old tab):** Dan: "No sound in the review panel again. Fix that. Fix this going forward." Cause: the Claude desktop app mutes every tab of its built-in browser panel at the app level (Electron `setAudioMuted`) unless the preference `launchPreviewSound` is true in `~/Library/Application Support/Claude/claude_desktop_config.json` → `preferences`. The page cannot see it: the player reports unmuted, volume 1, while nothing is heard. File, page and Mac volume were all fine. Fix: (1) preference set true on the M6; `review_server.py` `ensure_panel_sound()` re-sets it whenever a review is published; the app applies it at its next start; (2) `review_player.js` adds a "No sound? Play in VLC with sound" button on every page opened in the panel (user agent contains `Claude/`). **How to apply:** when Dan reports no sound, check that preference first, never blame the page or an old tab without checking it.

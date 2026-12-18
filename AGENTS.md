@@ -31,11 +31,11 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - At most 5 video edits (M6: 2 slots, M2: 3 slots). Run `editroute.py pick` then `editcap.py acquire` on that Mac. Exit 3 means wait (verify the restart, tell Dan, and follow through to chat delivery). Stopping for Dan's review releases the slot. Setup and thumbnail tasks are exempt. On every resume locate the Mac holding the job.
 - Automated video/audio checks stay silent. Pause, verify, then enable normal audio WITHOUT playing.
 - Aim for three seconds or more of live presenter footage between before and after photos on the rendered timeline. Verify the separation. Real Photo of Me / Real Photos of Me.
-- Disclose AI imagery when viewers could reasonably feel deceived. Moving disclosure: **Dramatization - AI-generated animation**. AI-extended real photos keep the real-photo label.
+- AI labels only for generated people viewers could mistake for real. Never sets, objects or hands handling products. Keep real-photo credits.
 - Before building any exercise demo, search the clip library for real footage. Only if none exists generate an AI demo and add it to the next-shoot pickup list. Target 10–15 seconds, never under 10. End with the final complete spoken word and natural decay.
 - Proposed spoken-line cuts: full continuous word-for-word transcript with strikethrough. Exercise B-roll shows active reps.
 - At native size beside an approved same-shoot/format Claude or Codex master, measure and view colour, voice, B-roll continuity, framing, graphics, pacing. Reject AI flaws and magic motion even in backups.
-- Cross-family reviews: Astra or Neon must watch and listen. Opus and Fable judge from frames and audio measurements.
+- Cross-family reviews: Astra or Neon watch and listen. Opus judges frames and audio. No Fable on any video unless Dan asks (12-18).
 - Notify Dan right away. Review link and two-box wrap-up in chat AND a macOS notification on his M6. Monitor or schedule a wake-up check.
 - Every video finalization includes a complete setup handoff for Codex in the same reply. Give a ready-to-paste Codex starter with the verified M6 handoff path, model/effort and “start now”. Dan starts the setup chat himself.
 
@@ -100,6 +100,7 @@ If anything in the handoff conflicts with Dan's request, or you think an instruc
 Standing rule for Claude, Codex and every project. Dan: *"We found out that it is okay to use other harnesses to call my Gemini subscription... We can now call Flow or Gemini, generally, any way that we want through this harness."*
 
 - **Allowed, any method:** Claude Code, Codex and scripts they launch may use Dan's Google AI subscription however works best. That includes `agy -p`, the `gemini` CLI, `gemini.sh`, Flow in Chrome (page scripts such as the file-input catch included), Flow Agent, batches and parallel jobs. The old limits are lifted: official-`agy`-only, one Flow tab at a time, 8 to 20 second pauses and 5 to 10 items per run. Neon reviews and other Gemini work run automatically.
+- Never ask Dan to approve Neon reviews or retries.
 - **Still in force (spend and account safety):**
   - Use included subscription credits only. No paid Gemini API or Vertex, no buying credits, no top-ups and no plan upgrades unless Dan says so; the spend caps apply.
   - Never automate Google login, passwords, account settings or billing.

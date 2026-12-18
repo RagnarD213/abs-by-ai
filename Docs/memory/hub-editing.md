@@ -7,6 +7,8 @@ metadata:
 
 # Editing detail
 
+- [Realistic liquid motion](realistic-liquid-motion.md) and the approved mixed greens assets.
+
 - [Cross-family video reviews](cross-family-video-reviews.md) covers reviewer routing and the December 11 two-video blind test.
 
 Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loads whole. Same one-line pointers; open the entry before relying on it.
@@ -57,7 +59,7 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [No next round until review is finished](no-next-round-until-review-finished.md): 11-16: notes still coming or a decision open = write the handoff and wait; never start the next chat on partial feedback
 - [Review page](review-page-what-i-decided.md): "What I decided"
 - [Review pages seek](review-page-must-seek.md): review_server.py only; http.server cannot scrub
-- [Review page plays in side pane](review-page-plays-in-side-pane.md): 11-14: Dan reviews in the app's side pane; load a video into the player at start, side panel from 760 px, test at 800 and 1150 px
+- [Review page plays in side pane](review-page-plays-in-side-pane.md): 11-14: Dan reviews in the app's side pane; load a video into the player at start, side panel from 760 px, test at 800 and 1150 px; 12-18: no sound = the app mutes the pane unless launchPreviewSound is on (check that first)
 - [Select, not kill](review-pages-select-not-kill.md): 11-12: on pick pages he clicks what he WANTS (Select/Pick); untouched = out; clip template changed
 - [Edit Queue page](edit-queue-artifact-is-working-list.md): show every change
 - [Self bake-off](self-bakeoff-before-dan-reviews.md): judge first

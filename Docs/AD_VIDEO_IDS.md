@@ -12,7 +12,11 @@ goal images of Dan). Every video was read back after upload: processed, HD, embe
 
 | Ad | Version | Aspect | Length | Link | Approved? | Thumbnail |
 |---|---|---|---|---|---|---|
+| All American Greens VSL | WV-08 R12 | 9:16 | 25:27.19 | [Unlisted HD](https://youtu.be/M-fQKJHsmgc) | yes (2026-12-18) | [Fallback frame 1336.63s installed and verified](WV08_AAG_VSL_WEBSITE_SETUP_20261218.md) |
 | Gummy Bears vs. Greens Powder | All American Greens L04 · RA-39 R4 | 16:9 | 1:58.95 | [Unlisted HD](https://youtu.be/ErMLDcSsRNA) | yes (2026-12-17) | [Round 3 X3 installed and verified](RA39_AAG_L04_AD_SETUP_RECEIPT_20261217.md) |
+| Does Your Soup Contain Toxins? | All American Greens L08 · RA-55 R6 | 16:9 | 2:55.809 | [Unlisted HD](https://youtu.be/HIBHxVe1z9M) | yes (2026-12-17) | [Round 3 X7 image and X1 text installed and verified](RA55_AAG_L08_AD_SETUP_RECEIPT_20261217.md) |
+| Yes or Nope: 3 Viral Detox Hacks | All American Greens S01 · RA-43 R7 | 9:16 | 0:54.62 | [Unlisted HD](https://youtu.be/RCEutGN_cEk) | yes (2026-12-17) | [Round 3 X2 installed and verified](RA43_AAG_S01_AD_SETUP_RECEIPT_20261217.md) |
+| Can This Green Powder Fight Hunger? | All American Greens S03 · RA-45 R6 | 9:16 | 0:45.45 | [Unlisted HD](https://youtu.be/nfK9A3y_ZWc) | yes (2026-12-16) | [Round 2 X2 installed and verified](RA45_AAG_S03_AD_SETUP_RECEIPT_20261216.md) |
 | The Scene, The Rewind, The Explanation | Great Again T L22 · RA-25 Round 19 | 16:9 | 3:03 | [Unlisted HD](https://youtu.be/gOEPpw2CI5I) | [Approved 2026-12-13](RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md) | [Round 2 X1](https://i.ytimg.com/vi/gOEPpw2CI5I/maxresdefault.jpg) |
 | Great Again T S13: How To Keep Your Gut After 40 | RA-34 Round 11 | 9:16 | 0:50.35 | [Unlisted HD](https://youtu.be/N36HQt874qM) | yes (2026-12-11) | [Round 3 X2 installed and verified](RA34_GAT_S13_AD_SETUP_RECEIPT_20261211.md) |
 | Ad 2 Stop Wasting Money On Nutritionists | Claude vertical of Muhammad's V2 | 9:16 | 4:37 | https://youtu.be/7XgHxn59Tsg | yes (09-08) | `ad2-vertical-7XgHxn59Tsg_C-jeans-black-9x16-FINAL.jpg` (set + read back 09-10) |
@@ -329,6 +333,14 @@ English captions (`AUieDaZIH8q_uFn8lNAnA_IK3PrYR_7lpbDavfB5-ql6z2-fGfSfSILf`), H
 
 English captions, Unlisted visibility, embedding, processing and the served Y5 cover are verified. Paid placement remains pending. [Setup record](../Handoffs/handoff-20261209-ra33-gat-s11-ad-setup.md)
 
+## 2026-12-09 · RA-35 Great Again T S21
+
+| Ad | Version | Format | Length | Video | Approved cover |
+|---|---|---|---|---|---|
+| Great Again T S21: The Frog Study In 45 Seconds | Codex R2 | 9:16 | 0:59.93 | [Unlisted HD](https://youtu.be/V5attF4ZvVo) | [Revised Y1](https://i.ytimg.com/vi/V5attF4ZvVo/maxresdefault.jpg) |
+
+The live quiz link, English captions, HD processing, embedding, Unlisted visibility and installed cover are verified. Paid placement remains a local draft. [Setup record](../Handoffs/handoff-20261209-ra35-gat-s21-ad-setup.md)
+
 ## 2026-12-10 · RA-23 Great Again T L17
 
 | Ad | Version | Format | Length | Video | Approved cover |
@@ -336,3 +348,28 @@ English captions, Unlisted visibility, embedding, processing and the served Y5 c
 | Fix This Hormone (That Helps You Attract Women) | Approved full Round 4 | 16:9 | 2:58.800 | [Unlisted HD](https://youtu.be/FKqp3dn4ZnU) | [Y1, How Men 40+ Boost Masculinity](https://i.ytimg.com/vi/FKqp3dn4ZnU/maxresdefault.jpg) |
 
 YouTube is serving English captions, and Studio confirms AI-use disclosure. Paid placement is a local draft. [Setup receipt](RA23_GAT_L17_AD_SETUP_RECEIPT_20261210.md)
+
+
+## 2026-12-10 · RA-32 Great Again T S05
+
+| Ad | Version | Aspect | Length | Link | Thumbnail |
+|---|---|---|---|---|---|
+| 3 Swaps, 10 Seconds | Codex R10, Mirrored B | 9:16 | 0:58.725 | [Unlisted HD](https://youtu.be/8AAo_Kjr0ZA) | [Revised C](https://i.ytimg.com/vi/8AAo_Kjr0ZA/maxresdefault.jpg) |
+
+English captions and embedding verified. Paid placement is saved as a local draft pending campaign settings and attribution. Exclude from organic scheduling. [Setup receipt](RA32_GAT_S05_AD_SETUP_RECEIPT_20261210.md)
+
+## 2026-12-11 · RA-27 Great Again T L30
+
+| Ad | Version | Aspect | Length | Link | Thumbnail selection |
+|---|---|---|---|---|---|
+| Great Again T L30: 3 Roots Men Have Used For Centuries | Round 4 | 16:9 | 2:29.85 | [Unlisted](https://youtu.be/oeesmYgOzqA) | [X1 and X4](http://127.0.0.1:10728/) · 3 Roots That Boost Masculinity |
+
+Paid placement is a local draft. Exclude from organic scheduling. [Setup receipt](RA27_GAT_L30_AD_SETUP_RECEIPT_20261211.md)
+
+## 2026-12-16 website upsell only
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| All American Greens Upsell 1: Pre-Paid Packs | Round 5 | 9:16 | 9:16.589 | https://youtu.be/5zL-DM-cGCg | Dan, Dec 16 | One fallback frame at 106.51 seconds |
+
+Unlisted website hosting only. No organic distribution or campaign. [Setup receipt](WV09_AAG_PRE_PAID_PACKS_SETUP_20261216.md)

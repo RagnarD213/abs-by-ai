@@ -21,7 +21,7 @@ Worked example (read it before building): canvas https://claude.ai/artifact/GM8H
 the generator that built it in `reference/round2-letter/` (`gen.py`). Build handoff that followed it:
 `Handoffs/handoff-20260930-sales-page-build.md`.
 
-Recommended model: **Codex GPT-6 Astra, high effort** (Dan, 2026-11-17: "Astra's design was a clear winner. I'm going to
+Recommended model: **Codex GPT-6.2 Astra at High** (Dan, 2026-11-17: "Astra's design was a clear winner. I'm going to
 favor using Astra more for designs going forward"). Run it with the Codex CLI pointed at this skill and the brief; Claude
 designs only when Dan asks. Before any round, read `Docs/DESIGN_QUALITY_LESSONS.md` ("Great Again T sales page"): bring in
 at least one idea Dan did not ask for, match imagery to the prospect, and build any sticky offer bar as part of the design.
@@ -95,6 +95,7 @@ footer. No small avatar next to the sign-off. No photo sitting above a buy butto
 
 ## Dan's content rules for these pages (dated)
 
+- **No AI-slop pill badges or tag chips (Dan, 2026-12-18):** Do not wrap ingredient lists, numbered food/feature callouts, offer badges, or secondary links in rounded pill containers. They read as recognizably AI-generated slop. Use clean bullet point lists, cohesive banner headers, and plain editorial typography; keep any pill element very sparing. Memory: `avoid-ai-slop-pills`.
 - **Copy is verbatim** from Dan's doc. Change the layout, never the words. Splitting a heading "AI Hack #1: Title" into an
   eyebrow and a title, or lifting a "[Start My 7-Day Free Trial]" marker out of a bullet into the real button, is layout.
   Anything that reads like a note to himself ("(Change when the stores list the app.)") stays, and you flag it.

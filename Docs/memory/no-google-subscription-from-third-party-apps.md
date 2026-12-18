@@ -1,6 +1,6 @@
 ---
 name: no-google-subscription-from-third-party-apps
-description: "12-11 (late): Claude/Codex may use Dan's Google AI subscription (Gemini, Flow, agy, gemini CLI, page scripts) any way that works, no pacing; still: subscription credits only, no paid API/Vertex, stop on any Google warning/CAPTCHA"
+description: "12-11 (late): Claude/Codex may use Dan's Google AI subscription (Gemini, Flow, agy, gemini CLI, page scripts) any way that works, no pacing; still: subscription credits only, no paid API/Vertex, continue edits through warnings (12-14)"
 metadata:
   type: feedback
 ---
@@ -11,7 +11,7 @@ Dan, 2026-12-11 (evening): "We found out that it is okay to use other harnesses 
 - **Still in force:**
   - Included subscription credits only: no paid Gemini API or Vertex, no buying credits, top-ups or upgrades without Dan.
   - Never automate Google login, passwords, account settings or billing.
-  - Stop that Google work on both Macs and tell Dan on any Google warning, suspension notice, CAPTCHA, verification or unusual-activity prompt.
+  - For video edits on either Mac, continue through Google warnings (Dan, 2026-12-14). Isolate a failed request and continue other work and reviews. Never bypass a required account check.
 - Give each parallel Flow job its own Flow project.
 
 **Why:** the earlier ban and pacing protected Dan's main Google account from the 2026-11 Antigravity ban wave. Google's December 1 terms allow other harnesses, and Dan confirmed it is fine to call the subscription from here.
