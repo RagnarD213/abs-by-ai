@@ -21,7 +21,7 @@ Standing rule for Claude, Codex, and Gemini. Whenever a new **All American Green
 - Use `node scripts/ads/api/dgen-aag-add-ad.js --config <json>` (validateOnly dry run first, then `--apply`).
 - Match the ad group domain (`https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-<code>&utm_content=<16x9|9x16>-r<round>`), use business name `SixPackAbs.com`, square logo asset `449578767152`, and CTA `LEARN_MORE` (`449678381521`).
 - Keep all ad text ultra-conservative and tame: every headline, long headline, and description must pass `scripts/ads/ytads/lint.js` with `{ tame: true }`, with zero em or en dashes and zero medical, toxin, detox, weight-loss, hunger, or clickbait claims.
-- Do not change campaign status, budget, bidding, exclusions, or `Optimized Targeting: OFF` when adding an ad. Never publish paid ads organically (Unlisted YouTube only). Read back the created ad ID and policy status (`node scripts/ads/api/client.js policy 24652323751`). Memory: `aag-auto-add-ads-to-campaign`.
+- Do not change campaign status, budget, bidding, exclusions, or `Optimized Targeting: OFF` when adding an ad. **Campaign `24652323751` is manually managed by Dan (2026-12-18):** never auto-pause ads, adjust bids, or change targeting. Morning Brief (`scripts/brief/aag_ad_watch.js`) flags any enabled ad above `$200` spend with `0` purchases and links Dan directly to it for manual review. Never publish paid ads organically (Unlisted YouTube only). Read back the created ad ID and policy status (`node scripts/ads/api/client.js policy 24652323751`). Memory: `aag-auto-add-ads-to-campaign`.
 
 ## Advertised videos: no Zepbound or GLP-1 imagery in title, description, thumbnail or ad text (Dan, 2026-11-18)
 
