@@ -326,27 +326,27 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 
 | job | video | rolls | status | size |
 |---|---|---|---|---|
-| [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | DRAFT: asset choices waiting for Dan | L |
+| [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | FINALIZED | L |
 | [WV-09](WV-09-all-american-greens-upsell-1-pre-paid-packs.md) | All American Greens Upsell 1: Pre-Paid Packs | C1990 | UPLOADED | M |
-| [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | IN PROGRESS | M |
+| [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | DELIVERED: awaiting Dan | M |
 | [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | DELIVERED: awaiting Dan | M |
-| [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | IN PROGRESS | M |
-| [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | BLOCKED | M |
-| [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | IN PROGRESS | M |
-| [RA-38](RA-38-round-4-pile08.md) | All American Greens L03: Are Vegans And Vegetarians Healthy? | C1997 | IN PROGRESS | M |
+| [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | DELIVERED: awaiting Dan | M |
+| [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | DRAFT: asset choices waiting for Dan | M |
+| [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | DRAFT: asset choices waiting for Dan | M |
+| [RA-38](RA-38-round-4-pile08.md) | All American Greens L03: Are Vegans And Vegetarians Healthy? | C1997 | DELIVERED: awaiting Dan | M |
 | [RA-39](RA-39-all-american-greens-l04-gummy-bears-vs-greens-powder.md) | All American Greens L04: Gummy Bears vs. Greens Powder | C1997 | FINALIZED | M |
-| [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | IN PROGRESS | M |
-| [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | IN PROGRESS | M |
+| [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | DRAFT: asset choices waiting for Dan | M |
+| [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | DRAFT: asset choices waiting for Dan | M |
 | [RA-42](RA-42-all-american-greens-l07-why-90-of-americans-must-detox.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | READY | M |
 | [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | FINALIZED | S |
-| [RA-44](RA-44-all-american-greens-s02-are-vegans-healthier.md) | All American Greens S02: Are Vegans Healthier? | C1994 | DRAFT: asset choices waiting for Dan | S |
+| [RA-44](RA-44-all-american-greens-s02-are-vegans-healthier.md) | All American Greens S02: Are Vegans Healthier? | C1994 | DELIVERED: awaiting Dan | S |
 | [RA-45](RA-45-all-american-greens-s03-can-this-green-powder-fight-hunger.md) | All American Greens S03: Can This Green Powder Fight Hunger? | C1994 | FINALIZED | S |
 | [RA-46](RA-46-all-american-greens-s04-take-the-detox-quiz.md) | All American Greens S04: Take The Detox Quiz | C1994 | DELIVERED: awaiting Dan | S |
 | [RA-47](RA-47-all-american-greens-s05-top-3-superfoods.md) | All American Greens S05: Top 3 Superfoods | C1995 | READY | S |
 | [RA-48](RA-48-all-american-greens-s06-3-toxin-containing-foods-you-should.md) | All American Greens S06: 3 Toxin-Containing Foods You Should Avoid | C1995 | READY | S |
 | [RA-49](RA-49-all-american-greens-s07-stop-eating-broccoli-eat-this-instea.md) | All American Greens S07: Stop Eating Broccoli! Eat This Instead | C1995 | READY | S |
-| [RA-50](RA-50-all-american-greens-s08-why-90-of-americans-must-detox.md) | All American Greens S08: Why 90% Of Americans Must Detox | C1995 | READY | S |
-| [RA-51](RA-51-all-american-greens-s09-3-healthy-green-foods-that-dont-actu.md) | All American Greens S09: 3 "Healthy" Green Foods That Don't Actually Detox You | C1995 | READY | S |
+| [RA-50](RA-50-all-american-greens-s08-why-90-of-americans-must-detox.md) | All American Greens S08: Why 90% Of Americans Must Detox | C1995 | IN PROGRESS | S |
+| [RA-51](RA-51-all-american-greens-s09-3-healthy-green-foods-that-dont-actu.md) | All American Greens S09: 3 "Healthy" Green Foods That Don't Actually Detox You | C1995 | IN PROGRESS | S |
 | [RA-52](RA-52-all-american-greens-s10-the-bitter-leaf-you-throw-away-that.md) | All American Greens S10: The Bitter Leaf You Throw Away That Beats Bloating | C1995 | READY | S |
 | [RA-53](RA-53-all-american-greens-s11-need-all-that-coffee-just-to-make-it.md) | All American Greens S11: Need All That Coffee Just To Make It Through The Afternoon? | C1995 | READY | S |
 | [RA-54](RA-54-all-american-greens-s12-top-3-signs-you-need-to-detox.md) | All American Greens S12: Top 3 Signs You Need To Detox | C1995 | READY | S |
@@ -424,6 +424,7 @@ handoff (`handoff-20260909-audio-match-muhammad.md`, waiting on your spray-tan s
 
 | ad | 16:9 | 9:16 | 9:16 ≤0:59 | 1:1 | 1:1 ≤0:59 |
 |---|---|---|---|---|---|
+| RA-39 All American Greens L04: Gummy Bears vs. Greens Powder | [Approved R4](https://youtu.be/ErMLDcSsRNA) | AV-15 held | AV-15 held | AS-15 held | AS-15 held |
 | RA-55 All American Greens: Does Your Soup Contain Toxins? | Approved R6 | Pending, not started | Pending, not started | After vertical approval | After vertical approval |
 | 1 This Picture Got Me Abs (Muhammad) | ✅ | ✅ | ✅ (uploaded 09-18) | ✅ | ✅ |
 | 1 This Picture Got Me Abs (Zeeshan) | ✅ | 🟡 | 🟡 | ❌ AS-01 | ❌ AS-01 |
@@ -459,6 +460,7 @@ handoff (`handoff-20260909-audio-match-muhammad.md`, waiting on your spray-tan s
 | [AV-12](AV-12-ad15-vertical.md) | Ad 15: T-Shirt Dad | READY | M |
 | [AV-13](AV-13-arms-shoulders-vertical.md) | Arms & Shoulders Home Workout (Zeeshan, ORGANIC, not an ad) | READY | L |
 | [AV-14](AV-14-gat-l07-vertical.md) | Great Again T L07: Low-Fat Diet (9:16) | ON HOLD | M |
+| [AV-15](AV-15-aag-l04-vertical.md) | All American Greens L04: Gummy Bears vs. Greens Powder (9:16) | ON HOLD | M |
 
 **Squares (each builds full + ≤0:59, from the approved vertical)**
 
@@ -478,6 +480,7 @@ handoff (`handoff-20260909-audio-match-muhammad.md`, waiting on your spray-tan s
 | [AS-12](AS-12-arms-shoulders-square.md) | Arms & Shoulders Home Workout (Zeeshan, ORGANIC, not an ad) | BLOCKED: AV-13 approved | L |
 | [AS-13](AS-13-ra01-square.md) | RA-01: The AI Trick That Got Me Abs (1:1 only, 57 s) | UPLOADED | S |
 | [AS-14](AS-14-gat-l07-square.md) | Great Again T L07: Low-Fat Diet (1:1) | ON HOLD | M |
+| [AS-15](AS-15-aag-l04-square.md) | All American Greens L04: Gummy Bears vs. Greens Powder (1:1) | ON HOLD | M |
 
 Ads 8, 9, 13 and 15 were finalized and installed on YouTube + Demand Gen 09-16; their AV + AS jobs above now carry
 the remaining vertical, square and ≤0:59 variants. Also every RA-01 … RA-16 once approved needs its square + any hook variants.
