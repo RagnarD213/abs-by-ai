@@ -31,3 +31,9 @@ Review files live in JOB/roundN/xreview. Each run archives prior reports and res
 Astra uses ChatGPT at default service tier. Neon uses official agy on the main Google subscription. Use the provider selected by the current review policy. All run at High. No metered provider. No audible playback. The local agy.lock also checks existing CLI processes. Google warnings are informational. Keep edits running on both Macs. A failed or incomplete review remains pending. Preserve explicit manual stops. See the [Google AI subscription rule](../../../../Docs/rules/ai-generation.md).
 
 Run `python3 -B -m unittest discover -s .claude/skills/_shared/xreview` for offline tests. See [verified methods and timings](RESULTS.md).
+
+## Optional full-rate frame details
+
+For a blind review that requires native close-ups, set XREVIEW_NATIVE_WINDOWS=1 and XREVIEW_NATIVE_DETAILS to JSON containing exactly the film's sha256 and a regions array. Each region is an array of six integers in this order, first frame, exclusive end, left, top, width and height. Count from zero. Use even coordinates and dimensions. Use a constant frame rate. Match the hash of the exact file under review. No extra text, file paths or external images are accepted.
+
+The packet keeps the complete film, native viewing windows, standard sheets and audio report. Every selected frame appears unscaled on a lossless sheet. details.json identifies each region and maps consecutive cells to frame, time and pixel hash. Ask the frame reviewer to inspect this index and all native sheets in the approved scope. These sheets cannot clear any watch or listening requirement. Leave the option unset for ordinary reviews.

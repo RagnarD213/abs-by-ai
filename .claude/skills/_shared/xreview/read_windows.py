@@ -27,4 +27,11 @@ def emit(clip,ff,fp):
         items.append({'part':p.name,**channels})
     if pos!=[len(original[k])for k in (0,1)]:raise ValueError('Incomplete native reading windows')
     (folder/'windows.json').write_text(json.dumps(items,indent=1))
+
+    # Additional lossless detail sheets derived from clip pixels only, in the standard hashed packet.
+    import os
+    request = os.environ.get('XREVIEW_NATIVE_DETAILS')
+    if request:
+        from review_details import emit as add_details
+        add_details(clip, ff, fp, json.loads(request))
     return items
