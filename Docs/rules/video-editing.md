@@ -38,6 +38,14 @@ In realistic footage, never make a prop move by itself through AI or editing. Fo
 
 Reference comparisons include *All American Greens: Can This Green Powder Fight Hunger?* (twelve sets, X2 speckled stoneware), *All American Greens: 3 Toxin-Containing Foods You Should Avoid* (twelve landscape sets, 05 lowered stone), the *All American Greens VSL* (white quartz and ingredient styling) and *All American Greens Upsell 1: Pre-Paid Packs* (counter 5, then glass 5C and Round 4 motion). Use the method and relevant assets. Respect the current spot’s own product, packaging and creative direction.
 
+## Claude matches the Codex standard for sets and graphics (Dan, 2026-12-17)
+
+Dan, after Claude's All American Greens L01 Round 1: the virtual counter "looks like AI-generated graphics, not something real. Nobody would think this is a real thing." "Everything Codex did in the VSL and the other graphics looks much better than what you did. Just copy what Codex did to the maximum possible degree. Get your edit up to the Codex standard."
+
+- **Virtual counters:** follow "First-round realism for virtual counters" above exactly, as Codex does: many fully realistic options in Round 1, maximum effort, tested on the actual footage. A single Claude-built set offered as the default does not meet it.
+- **Same product family, reuse first:** when an approved Codex video of the same brand already has a counter, props, reveals or graphics that fit, reproduce those assets and recipes as closely as the format allows before building anything new. Example: All American Greens L01 reuses the VSL's quartz counter, towel-covered numbered dishes and hand reveals.
+- **Graphics:** use the graphics system of the approved Codex videos for that brand (VSL and Codex ads): layouts, type, colours, motion and caption style. Read their recipes and match them at native size beside the Codex master before review.
+
 ## When to ask Dan for video review
 
 **Dan, December 15, 2026.** For Dan’s own videos, finish the full film for review once the critical choices are settled. This applies across formats, editors, revisions and handoffs, day and night. It supersedes older instructions to approve every clip, every routine fix or the full render as a separate step by default.
@@ -47,6 +55,37 @@ Reference comparisons include *All American Greens: Can This Green Powder Fight 
 - **Example.** For *All American Greens: Can This Green Powder Fight Hunger?*, the counter and background merited review. With those settled, keep the sip and smile once at 0:23 and include both invitations. Finish the last 12 seconds on the presenter with the same bowl. Show the complete ad together.
 - **Keep explicit limits.** Honor a specific request to stop before a render or show an isolated check until Dan changes it. Keep required AI frame and motion permissions, client approval procedures, missing narration stops, spending limits, technical checks and independent audiovisual review. A full review cut still needs Dan’s final approval. It authorizes no setup, upload, publishing or new round.
 
+## Overnight editing and provisional motion tests (Dan, 2026-12-17)
+
+**Scope.** Dan authorized this change for future overnight edits of his own videos only. All American Greens VSL Round 12 stays on Dan’s frame picks, including any replacement sets. Client work, explicit holds and reserved choices keep their existing approvals. A new round still starts only when Dan starts it.
+
+- **Check before stopping.** During the day, show Dan the usual grouped choices. Continue every independent task, including motion for sets he already chose. When Dan designates an overnight edit or says he is going to bed, switch immediately. Otherwise use 10 p.m. to 7 a.m. America/Chicago. Dan saying he is available restores daytime review. Recheck at each proposed stop, even for jobs started in daylight.
+- **Cover the evening gap.** If a daytime frame request would leave work idle that becomes authorized tonight, checkpoint the pending shots and verify a one-time check at 10 p.m. Central in the original conversation before standing down. Use the existing monitor if it covers that time. In Codex use a current-thread heartbeat. Record the check ID, active state, next run time, round, first pending action and stop conditions in the checkpoint. A reminder that only checks for replies is insufficient. Release an idle slot. At the check, reread Dan’s messages, job owner, picks, outputs and active requests. Cancel on a hold, completion, superseding instructions or another active worker. Resume only this authorized round, on the owning Mac under normal admission. Retire the check once resolved or transferred to a verified running step. If the check cannot run, report the gap and complete everything already allowed. Never open a handoff, launch a new edit or restart archived jobs.
+- **Test requested shots privately.** Overnight, when a routine frame pick alone would stall a requested shot, the editor may provisionally choose a complete, checked pair for a private motion test. Keep the blind comparison, matched START and END, contact frame where needed, independent frame review and verified hashes. Log the provisional choice, reason and source separately from Dan’s picks. Never record it as his vote. Verify the live included Flow balance and displayed cost before each submission. Included credits only. No purchases or paid fallback. A later pick from Dan overrides the provisional take.
+- **Keep cutting.** Retain the approved baseline. In a separate draft place the strongest verified takes against the real narration, finish the other scenes, graphics, captions and sound, then render and check the full film where feasible. If a test fails, retry within scope or keep the best cleared fallback and flag the time. Inspect the raw and finished motion, including faces through contact and release. Reject morphing and impossible motion even in alternates. Keep all independent audiovisual checks and archive requirements.
+- **Give Dan one playable review.** Deliver as soon as ready. If the whole cut is genuinely blocked, deliver the longest coherent checked section and state exactly what remains. For each open shot include the exact spoken words before, during and after it, matched playable options where available, blind frames, the editor’s recommendation and the decision needed. Stills alone are insufficient when playable context exists. Save evidence of what ran and what was verified. Dan keeps final frame, clip and film approval. No setup, upload or publication follows from a test.
+
+## Counter continuity in All American Greens ads (Dan, 2026-12-14)
+
+Dan’s standing rule for all these ads, also called Athletic Greens in his feedback, is “But no magical disappears with editing. That is banned from here on out.”
+
+Keep the food, dishes and props in place whenever the camera shows the counter. Return from close-ups to the same arrangement. Never slide, fade, shrink, pop, swap or otherwise remove items through an effect while the counter is visible. A tighter crop can leave the counter out of view.
+
+If the scene calls for a different arrangement, including five plates at the end, cut to a relevant full-screen clip before anything changes. Keep the entire change hidden. Cut back to the presenter only once the new counter is in place. Otherwise keep the original arrangement through the end. Check both sides of every return to camera.
+
+## Realistic liquid motion
+
+Dan, December 14, 2026. Use the approved glass and X2 stir in All American Greens Upsell 1: Pre-Paid Packs, Round 4 as the reference for greens and other liquids. A prepared glass starts with very subtle residual movement that naturally slows. Keep the same elapsed time across cuts. As rotation dies away, show small, irregular changes in the surface, suspended flecks, bubbles or exterior moisture appropriate to the drink. Avoid perpetual rotation, repeated loops and frozen holds.
+
+The spoon leads. Show a partial mix as the liquid follows, then the fully dispersed drink. The surface and reflections keep moving after withdrawal. For these greens keep a rich, even dark green down to the base, without a sediment layer. Check the last moving frames at normal speed and final display size. See [realistic-liquid-motion](../memory/realistic-liquid-motion.md) for the approved assets, clock and footage.
+
+## Full-screen graphics and guarantee seals
+
+Dan, December 14, 2026. Applies to every video editor and reviewer, on both Macs.
+
+- Use title capitalization for **all full-screen graphic text**, including prompts, supporting lines, headings, lists and closing cards. Dan dictates with Wispr Flow. Apply title capitalization even when he quotes a line or it arrives in lowercase. Preserve his words, proper names, brand spellings and acronyms. Follow his example **Claim Your Free Tub of Greens** with a lowercase “of”. Check the actual rendered text at each appearance, including reused graphics and alternate versions. Older sentence-case examples and general styling defaults yield to this instruction on full-screen graphics. Leave original packaging and recorded speech intact.
+- Across VSLs and upsells using the embossed gold 365 day seal, use the shared **365 DAY** artwork. No dash between 365 and DAY. Raise the entire interior group together so 365 DAY sits at or just above the center. Keep the seal itself in place. The stars, 365 DAY and 100% REFUND are already raised by 33 units in the 904-unit design. Do this once. Use each offer’s own wording, conditions and staging. Match the actual artwork on the M2 at `/Volumes/Extreme/_edit_work/WV-09/r3/film/medal.png` (SHA-256 `cd75ff45c209cd1d29acb761882fae53ced2bfe2117854d76002331329843d59`, prepared by `r3/recipe/sealB.py` for All American Greens Upsell 1, Pre-Paid Packs). Verify it against the rendered seal on the phone. This artwork does not add a guarantee to another offer.
+
 ## Presenter and photo checks
 
 Dan, December 13, 2026. For a filmed presenter, a composited set, ordinary props or a camera move alone do not call for an AI animation label. Check the actual picture for deception risk first. Use the scene wording below only for material that warrants it. Keep genuine photo credits. Review generated people, performances, transformations and apparent evidence separately. Check the intro, embedded previews and exported film for stale labels.
@@ -54,6 +93,12 @@ Dan, December 13, 2026. For a filmed presenter, a composited set, ordinary props
 For a shirtless before shot of Dan, verify the standard sunglasses deck-chair photo against [standard-before-picture](../memory/standard-before-picture.md) before adjusting the crop. Never use the celebratory cabana shot with drinks or any version of it as a before image. Keep the approved source and adapt the panel to it. Inspect the finished montage for the same person, pose and emotional context.
 
 For a difficult, high-priority edit with several important motions, use the [complex motion review template](../../.claude/skills/_shared/CRITICAL-MOTION-REVIEW.md).
+
+## Casting for customer scenes (2026-12-13)
+
+**Dan, 2026-12-17.** For his VSL B-roll, including All American Greens VSL, use Black people only at Dan’s specific request. Check stock and generated scenes, including alternatives, against his directions before review. For the 10:53 pulp bowl in All American Greens VSL, show two new options featuring white women in their 50s.
+
+For Dan’s customer examples in B-roll and AI-generated clips, match the intended viewer’s age, setting and activity. For All American Greens, favor men around their 50s in relatable work, fitness and everyday scenes. Preserve specific casting directions for each scene. Check the actual footage across the full sequence, including alternate clips, before presenting or rendering it.
 
 ## Private library search for all new AI edits (2026-12-11)
 
@@ -96,7 +141,7 @@ Before spending on cutdowns or pipeline tests read “Categorize every video bef
 - Every B-roll insert is corrected and checked in the finished film (Dan, 2026-11-16)
 - Narrated exercise demo timing (Dan, 2026-11-16)
 - Source footage length (Dan, 2026-11-15)
-- AI imagery disclosures depend on deception risk (Dan, 2026-11-15)
+- AI imagery disclosures depend on deception risk (Dan, 2026-12-14)
 - Active edit cap: 5 edits at once (Dan, 2026-10-21)
 - Meal showcases: appetizing food and visible photos (Dan, 2026-11-14)
 - Exercise demos: real B-roll first, AI only without it (Dan, 2026-11-13)
@@ -117,6 +162,21 @@ Before spending on cutdowns or pipeline tests read “Categorize every video bef
 - Categorize every video before editing it (Dan, 2026-10-04)
 
 ## Video reviews: cross-family reviewers (Dan, 2026-12-13)
+
+## Private Astra and Neon reviews (Dan, 2026-12-16)
+
+Dan said, “You're always authorized for Astra Neon reviews anytime you want them in the future. Unless I specifically tell you not to use them.”
+
+Across projects, run private Astra and Neon reviews and retries without asking again, unless Dan specifically excludes them. This includes sending the review file and the review instructions to those reviewers for private processing. A general no-upload instruction still applies everywhere else. Keep all independent picture and sound checks, selected-source and motion approval stops, and restrictions on distribution, publishing and scheduling.
+
+## Automatic Neon reviews (Dan, 2026-12-14)
+
+Dan's standing authorization applies across projects and on both Macs. “Never ask me for permission for a Neon review again.”
+
+- Start assigned Neon High reviews and resume incomplete reviews automatically through production xreview. Use the included subscription and check the Gemini allowance for Neon. Check Claude/GPT capacity separately for any assigned Opus pass. Keep the required reviewers, independent evidence and delivery checks.
+- If the service is busy or temporarily unavailable, keep completed checks for identical inputs, retry when available and continue independent work. A rejected generation stays out of the generation queue. A review of existing footage needs no separate Flow authorization.
+- Follow [Google warnings during editing](ai-generation.md#google-ai-subscription-claude-and-codex-may-use-gemini-and-flow-any-way-that-works-dan-2026-12-11-replaces-the-agy-only-rule-and-the-2026-11-29-flow-pacing-rule). Continue available reviews and editing. Review authorization does not approve new rounds, purchases, uploads or publication.
+
 
 Use Docs/rules/claude-review-budget.md and the production xreview route for all video checks, including client work, comparisons, revisions and retries. This supersedes all older model lists and automatic Claude agent instructions.
 
@@ -159,9 +219,13 @@ Standing rule for Antigravity, Claude and Codex across all video editing formats
 
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](.claude/skills/_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
 
+### Upload age in authority clips (Dan, 2026-12-12)
+
+For every Six Pack Shortcuts or SixPackAbs.com authority clip, crop out the upload age, such as “15 years ago”. Keep the genuine view count, subscriber count, title and channel visible. If the age shares a line with views, crop just the age portion of that row. Check the finished clip throughout playback at phone size.
+
 ## AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)
 
-For moving AI scenes that require disclosure, use **Dramatization - AI-generated animation** (`scene_text(motion=True)` from `.claude/skills/_shared/scene_disclosure.py`) in small phone-readable light-gray (`#C8CDD1`) Poppins Medium text with a dark edge and subtle shadow, horizontally centered near the bottom of the finished frame for its full duration (clear of captions and watermarks). Never use old top-left `AI-GENERATED` corner pills on any format (including Shorts). Follow the [shared scene disclosure standard](.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+For moving AI scenes that require disclosure, use **Dramatization - AI-generated animation**. Follow the [December 14 people-only rule and Joint Vigor VSL treatment](#ai-imagery-disclosures-depend-on-deception-risk-dan-2026-12-14) for all formats, including inserts.
 
 ## Transformation photos in every video edit (Dan, December 2, 2026)
 
@@ -223,9 +287,15 @@ Full shared policy: `.claude/skills/_shared/VIDEO-RULES.md`, "Narrated exercise 
 
 Preserve the full take when clean. Remove only obvious junk or visible AI/physics/text faults, with exact excluded frame ranges and reasons. Keep every usable clean section, separately when a fault interrupts the shot; do not concatenate a fake continuous take or impose an arbitrary 2–5 second crop. The final editor chooses length in context. This applies to new/revised source-clip reviews and clip-library filing, including Flow batches; preserve existing approvals. Full policy: `.claude/skills/_shared/VIDEO-RULES.md`, "Preserve clean source footage".
 
-## AI imagery disclosures depend on deception risk (Dan, 2026-11-15)
+## AI imagery disclosures depend on deception risk (Dan, 2026-12-14)
 
-Applies to every new or revised video made by Claude or Codex. Disclose AI imagery when viewers could reasonably feel deceived if they mistook it for a real image. Images of people almost always need disclosure, especially fabricated physiques, transformations, before/after pictures or apparent real-world proof. Ordinary illustrative food, landscapes and other non-person shots usually do not need an on-screen AI disclaimer when they are not deceptive. Non-person imagery still needs disclosure when its presentation could mislead viewers about actual evidence, events or results. Do not add blanket AI labels to harmless food or landscape illustrations.
+Use an on-screen AI disclosure only when **both** conditions hold. A generated person appears as a person, and viewers could reasonably mistake that portrayal for a real person and feel misled. Assess the finished shot in context. An image source, generation method, camera move or motion flag alone never qualifies. Review realistic fictional customers, transformations, physiques, study participants and people in picture inserts individually. Keep a real presenter free of an AI label for a set, zoom or props.
+
+Never label sets, backgrounds, objects, packaging, product graphics, food, ingredients, landscapes or drinks. Incidental hands or partial arms packing a box, setting down bottles or stirring a drink are product shots. Leave those shots clean. This supersedes older instructions to label non-person imagery or all generated clips, including in source notes. Keep real-photo credits separate. Respect client-specific instructions.
+
+For **all videos going forward**, use the Joint Vigor VSL fine print on every qualifying person, for exactly the frames in which the portrayal appears. One small gray line centered below captions, a fine dark edge and a soft shadow. No badge or separate inset labels. Match the final Joint Vigor VSL bottom line at 13:56 and 14:10 for scale and placement. Use Montserrat SemiBold in the house light gray #C8CDD1 with a 21 px font and 14 px bottom clearance at 1920 × 1080. Scale to height and limit to 32 px at 1080 portrait width. Clear faces, captions, controls and watermarks. Apply the same risk test to a generated person inside another shot. Use `for_scene` in [.claude/skills/_shared/scene_disclosure.py](../../.claude/skills/_shared/scene_disclosure.py) to decide and the [wording table](../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures) for stills, moving scenes and live-presenter combinations.
+
+Before rendering, record the visible subject and the deception risk for each proposed label. Use the wording helper only after both checks pass. For qualifying portrayals use one small gray line in the style Dan referenced from the Joint Vigor VSL. Check actual size at phone scale. Examine the finished frames across the whole interval, including cuts, previews, nested footage and cached overlays. Reject labels in excluded scenes as well as missing labels on qualifying people. Give independent reviewers the same criteria.
 
 Keep internal source/provenance records even when no on-screen label is needed. Preserve the real-physique-photo wording “Real photo(s) of me, not AI-generated”, existing thumbnail/moving-footage exceptions, and safe placement for labels that are needed. Apply this risk-based rule before older blanket instructions to label every AI image or clip. Previously approved exports stay unchanged unless Dan requests revision. DS-39's ending food labels are explicitly removed at his request.
 
@@ -306,7 +376,7 @@ Every green-screen video is keyed with Claude's Bill Maher Fat 90-Year-Old R2 ke
 
 ## Real-photo disclosure wording (Dan, 2026-10-17)
 
-Real photographs remain labelled “Real photo(s) of me, not AI-generated” even if retouched or touched up. Do not label them “retouched photos.” AI imagery follows the November 15, 2026 deception-risk rule below; images of people almost always need the AI label. Preserve internal provenance and existing thumbnail/real-moving-footage exceptions. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`.
+Real photographs remain labelled “Real photo(s) of me, not AI-generated” even if retouched or touched up. Do not label them “retouched photos.” Use the December 14, 2026 person and deception-risk test for any AI label. Preserve internal provenance and existing thumbnail/real-moving-footage exceptions. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`.
 
 ## Video graphics use Soft Blue Light HyperFrames motion (Dan, 2026-10-17)
 

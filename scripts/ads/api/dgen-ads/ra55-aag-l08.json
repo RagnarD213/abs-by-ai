@@ -1,0 +1,27 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "job": "RA-55",
+  "label": "Does Your Soup Contain Toxins?",
+  "accountId": null,
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "authorizedBudget": null,
+  "requestedStatusWhenPlaced": null,
+  "youtubeId": null,
+  "channel": "UC236gjadarHAhEhOMYNGJ9g",
+  "privacy": "unlisted",
+  "synthetic": true,
+  "masterSha256": "9f3ea0cc28ad0d60aff91057b564ea8383a01d134fd48c0d9fec6c305bc46c65",
+  "captionSha256": "9f90ff614094ac06b8742783151ecad9bd4cd06ed12813fa0a2751babdbd492a",
+  "thumbnailChoice": null,
+  "thumbnailApprovedSha256": null,
+  "entryRoute": "https://shop.sixpackabs.com/pages/greens",
+  "proposedFinalUrl": "https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-l08&utm_content=16x9-r6",
+  "finalUrl": null,
+  "pending": [
+    "Dan thumbnail pick then Unlisted upload with captions and verification",
+    "Presentation playback, five foods and smoothie recipe, live checkout and purchase attribution",
+    "Confirm customer, campaign, ad group and URL domain, approved creative fields, budget and explicit activation authority"
+  ]
+}
