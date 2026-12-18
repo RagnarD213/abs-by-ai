@@ -1,0 +1,868 @@
+{
+  "at": "2026-12-18T18:57:22.822Z",
+  "campaignId": "24652323751",
+  "customGoalRn": "customers/3427170837/customConversionGoals/6460604319",
+  "audienceRn": "customers/3427170837/audiences/368577257",
+  "logoAssetRn": "customers/3427170837/assets/449578767152",
+  "ctaAssetRn": "customers/3427170837/assets/449678381521",
+  "campaign": [
+    {
+      "campaign": {
+        "resourceName": "customers/3427170837/campaigns/24652323751",
+        "status": "PAUSED",
+        "biddingStrategyType": "MAXIMIZE_CONVERSIONS",
+        "geoTargetTypeSetting": {
+          "positiveGeoTargetType": "PRESENCE",
+          "negativeGeoTargetType": "PRESENCE"
+        },
+        "name": "[AAG] [DGEN] [PURCHASE] MU 35-65+ | US excl Naperville | DR VSL Competitors",
+        "id": "24652323751"
+      },
+      "campaignBudget": {
+        "resourceName": "customers/3427170837/campaignBudgets/16183675433",
+        "amountMicros": "5000000"
+      }
+    }
+  ],
+  "goalConfig": [
+    {
+      "conversionGoalCampaignConfig": {
+        "resourceName": "customers/3427170837/conversionGoalCampaignConfigs/24652323751",
+        "goalConfigLevel": "CAMPAIGN",
+        "customConversionGoal": "customers/3427170837/customConversionGoals/6460604319"
+      }
+    }
+  ],
+  "campaignCriteria": [
+    {
+      "campaignCriterion": {
+        "resourceName": "customers/3427170837/campaignCriteria/24652323751~30000",
+        "type": "DEVICE",
+        "device": {
+          "type": "DESKTOP"
+        },
+        "negative": false
+      }
+    },
+    {
+      "campaignCriterion": {
+        "resourceName": "customers/3427170837/campaignCriteria/24652323751~30001",
+        "type": "DEVICE",
+        "device": {
+          "type": "MOBILE"
+        },
+        "negative": false
+      }
+    },
+    {
+      "campaignCriterion": {
+        "resourceName": "customers/3427170837/campaignCriteria/24652323751~30002",
+        "type": "DEVICE",
+        "device": {
+          "type": "TABLET"
+        },
+        "negative": false
+      }
+    },
+    {
+      "campaignCriterion": {
+        "resourceName": "customers/3427170837/campaignCriteria/24652323751~30004",
+        "type": "DEVICE",
+        "device": {
+          "type": "CONNECTED_TV"
+        },
+        "negative": false
+      }
+    }
+  ],
+  "groups": [
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "status": "ENABLED",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts",
+        "demandGenAdGroupSettings": {
+          "channelControls": {
+            "channelConfig": "SELECTED_CHANNELS",
+            "selectedChannels": {
+              "youtubeShorts": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "status": "ENABLED",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream",
+        "demandGenAdGroupSettings": {
+          "channelControls": {
+            "channelConfig": "SELECTED_CHANNELS",
+            "selectedChannels": {
+              "youtubeInStream": true
+            }
+          }
+        }
+      }
+    }
+  ],
+  "groupCriteria": [
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1000",
+        "type": "LANGUAGE",
+        "negative": false,
+        "language": {
+          "languageConstant": "languageConstants/1000"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~2840",
+        "type": "LOCATION",
+        "negative": false,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/2840"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016280",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016280"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016310",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016310"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016418",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016418"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016500",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016500"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016626",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016626"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016690",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016690"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016710",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016710"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016749",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016749"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016774",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016774"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016818",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016818"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016934",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016934"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016949",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016949"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016956",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016956"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016964",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016964"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~1016971",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016971"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~9057537",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/9057537"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~9057560",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/9057560"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~9057562",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/9057562"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~9057613",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/9057613"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/202992926797~2517984191271",
+        "type": "AUDIENCE",
+        "negative": false,
+        "audience": {
+          "audience": "customers/3427170837/audiences/368577257"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1000",
+        "type": "LANGUAGE",
+        "negative": false,
+        "language": {
+          "languageConstant": "languageConstants/1000"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~2840",
+        "type": "LOCATION",
+        "negative": false,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/2840"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016280",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016280"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016310",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016310"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016418",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016418"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016500",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016500"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016626",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016626"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016690",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016690"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016710",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016710"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016749",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016749"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016774",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016774"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016818",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016818"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016934",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016934"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016949",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016949"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016956",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016956"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016964",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016964"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~1016971",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/1016971"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~9057537",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/9057537"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~9057560",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/9057560"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~9057562",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/9057562"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~9057613",
+        "type": "LOCATION",
+        "negative": true,
+        "location": {
+          "geoTargetConstant": "geoTargetConstants/9057613"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupCriterion": {
+        "resourceName": "customers/3427170837/adGroupCriteria/204592528764~2515054263587",
+        "type": "AUDIENCE",
+        "negative": false,
+        "audience": {
+          "audience": "customers/3427170837/audiences/368577257"
+        }
+      }
+    }
+  ],
+  "ads": [
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupAd": {
+        "resourceName": "customers/3427170837/adGroupAds/202992926797~835093537599",
+        "status": "ENABLED",
+        "ad": {
+          "resourceName": "customers/3427170837/ads/835093537599",
+          "id": "835093537599",
+          "finalUrls": [
+            "https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-s01&utm_content=9x16-r7"
+          ],
+          "name": "RA-43 AAG S01 | Daily Wellness Trends | 9x16"
+        },
+        "policySummary": {
+          "reviewStatus": "REVIEW_IN_PROGRESS",
+          "approvalStatus": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/202992926797",
+        "id": "202992926797",
+        "name": "Shorts 9x16 | Shorts"
+      },
+      "adGroupAd": {
+        "resourceName": "customers/3427170837/adGroupAds/202992926797~835093537602",
+        "status": "ENABLED",
+        "ad": {
+          "resourceName": "customers/3427170837/ads/835093537602",
+          "id": "835093537602",
+          "finalUrls": [
+            "https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-s03&utm_content=9x16-r6"
+          ],
+          "name": "RA-45 AAG S03 | Morning Greens Mix | 9x16"
+        },
+        "policySummary": {
+          "reviewStatus": "REVIEW_IN_PROGRESS",
+          "approvalStatus": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupAd": {
+        "resourceName": "customers/3427170837/adGroupAds/204592528764~835093564227",
+        "status": "ENABLED",
+        "ad": {
+          "resourceName": "customers/3427170837/ads/835093564227",
+          "id": "835093564227",
+          "finalUrls": [
+            "https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-l04&utm_content=16x9-r4"
+          ],
+          "name": "RA-39 AAG L04 | Gummy Bears vs Greens | 16x9"
+        },
+        "policySummary": {
+          "reviewStatus": "REVIEW_IN_PROGRESS",
+          "approvalStatus": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "adGroup": {
+        "resourceName": "customers/3427170837/adGroups/204592528764",
+        "id": "204592528764",
+        "name": "Long-Form 16x9 | In-Stream"
+      },
+      "adGroupAd": {
+        "resourceName": "customers/3427170837/adGroupAds/204592528764~835093564230",
+        "status": "ENABLED",
+        "ad": {
+          "resourceName": "customers/3427170837/ads/835093564230",
+          "id": "835093564230",
+          "finalUrls": [
+            "https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-l08&utm_content=16x9-r6"
+          ],
+          "name": "RA-55 AAG L08 | Packaged Soup Labels | 16x9"
+        },
+        "policySummary": {
+          "reviewStatus": "REVIEW_IN_PROGRESS",
+          "approvalStatus": "UNKNOWN"
+        }
+      }
+    }
+  ]
+}

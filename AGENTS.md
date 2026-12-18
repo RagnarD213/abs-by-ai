@@ -55,6 +55,7 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 
 **ads.md**
 - Stop new Abs By AI ad production, including raw ad cuts and vertical/square ad adaptations. Use organic content for future new work. SixPackAbs and client work keep their own instructions.
+- Every finished All American Greens ad (Unlisted HD + approved thumbnail) is added automatically across Claude, Codex, and Gemini to campaign `24652323751` (16:9 -> ad group `204592528764` In-Stream; 9:16 -> ad group `202992926797` Shorts) using `scripts/ads/api/dgen-aag-add-ad.js`, SixPackAbs.com branding, and tame-linted copy (Dan, 2026-12-18).
 - Advertised videos use a neutral title and thumbnail from the start. No drug names, needles, syringes, pens, vials or pharmacy imagery in title, description, thumbnail, ad text or final-URL page text we control.
 - New engagement ads go in all five engagement campaigns, every ad group, seven ads in all. Check the live account for missing instances. Match the ad group's existing URLs.
 

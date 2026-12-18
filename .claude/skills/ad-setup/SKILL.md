@@ -180,6 +180,11 @@ node scripts/youtube/set-thumbnail.js --video <id> --file "<thumb FINAL.jpg>" --
 
 ## 6. Google Ads — the Demand Gen conversion campaign
 
+**All American Greens ads (standing rule across Claude, Codex, and Gemini, Dan 2026-12-18):** Every finished All American Greens ad (Unlisted HD + approved thumbnail installed) is added automatically to Demand Gen campaign **`24652323751`** (`[AAG] [DGEN] [PURCHASE] MU 35-65+ | US excl Naperville | DR VSL Competitors`, account `342-717-0837`) using `node scripts/ads/api/dgen-aag-add-ad.js --config <json>` (dry run first, then `--apply`):
+- **16:9 horizontal / long-form ads** go into ad group **`204592528764`** (`Long-Form 16x9 | In-Stream`, YouTube In-Stream ONLY).
+- **9:16 vertical / short-form ads** go into ad group **`202992926797`** (`Shorts 9x16 | Shorts`, YouTube Shorts ONLY).
+- Uses `SixPackAbs.com` branding (`449578767152` square logo, `449678381521` `LEARN_MORE` CTA), final URL `https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-<code>&utm_content=<16x9|9x16>-r<round>`, and strictly tame copy (`lint.js` `{ tame: true }`). Never change campaign status, budget, exclusions, or `Optimized Targeting: OFF`. Read back the created ad ID and `node scripts/ads/api/client.js policy 24652323751`.
+
 **A short ad going into the TRIAL campaign `24316364155` (every current RA- ad) uses `scripts/ads/api/dgen-trial-group.js <key>`**
 (config `dgen-ads/<key>.json`, copy `ra05.json`): one ad group per ad, target CPA checked live against a reference group,
 the reference group's Audience, final URL on absbyai.com/start, budget read before and after. Dry run, then `--apply`.

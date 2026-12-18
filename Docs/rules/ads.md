@@ -6,10 +6,22 @@ Read `Docs/memory/hub-ads.md`, `Docs/memory/hub-publishing.md`. Read `.claude/sk
 
 “No new Abs By AI ads” includes adaptations. Use organic content for future new work. SixPackAbs and client work keep their own instructions. Existing campaigns, published posts and approved schedules keep their recorded state unless Dan requests a change.
 
+- All American Greens finished ads: auto-add to campaign 24652323751 (Dan, 2026-12-18)
 - Advertised videos: no Zepbound or GLP-1 imagery in title, description, thumbnail or ad text (Dan, 2026-11-18)
 - No new Abs By AI ads (Dan, 2026-11-15)
 - YouTube engagement & 1.2K views: Video Views Target CPV ($20 US + $20 Tier 1 In-Feed + paused 48h/<500 In-Stream rescue) + Demand Gen Subscribers ($10 US + $10 Tier 1); Geo Tier 2 & remarketing PAUSED (Dan, 2026-12-13; supersedes 2026-10-18/11-03/11-07)
 - Google Ads final URLs within ad groups (Dan, 2026-10-05)
+
+## All American Greens finished ads: auto-add to campaign 24652323751 (Dan, 2026-12-18)
+
+Standing rule for Claude, Codex, and Gemini. Whenever a new **All American Greens** paid video ad is finalized and uploaded Unlisted HD to YouTube with Dan's approved thumbnail installed, automatically add it to Google Ads Demand Gen campaign **`24652323751`** (`[AAG] [DGEN] [PURCHASE] MU 35-65+ | US excl Naperville | DR VSL Competitors`, account `342-717-0837`) in the matching ad group without waiting to ask Dan:
+
+- **16:9 horizontal / long-form ads** go into ad group **`204592528764`** (`Long-Form 16x9 | In-Stream`, YouTube In-Stream ONLY).
+- **9:16 vertical / short-form ads** go into ad group **`202992926797`** (`Shorts 9x16 | Shorts`, YouTube Shorts ONLY).
+- Use `node scripts/ads/api/dgen-aag-add-ad.js --config <json>` (validateOnly dry run first, then `--apply`).
+- Match the ad group domain (`https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-<code>&utm_content=<16x9|9x16>-r<round>`), use business name `SixPackAbs.com`, square logo asset `449578767152`, and CTA `LEARN_MORE` (`449678381521`).
+- Keep all ad text ultra-conservative and tame: every headline, long headline, and description must pass `scripts/ads/ytads/lint.js` with `{ tame: true }`, with zero em or en dashes and zero medical, toxin, detox, weight-loss, hunger, or clickbait claims.
+- Do not change campaign status, budget, bidding, exclusions, or `Optimized Targeting: OFF` when adding an ad. Never publish paid ads organically (Unlisted YouTube only). Read back the created ad ID and policy status (`node scripts/ads/api/client.js policy 24652323751`). Memory: `aag-auto-add-ads-to-campaign`.
 
 ## Advertised videos: no Zepbound or GLP-1 imagery in title, description, thumbnail or ad text (Dan, 2026-11-18)
 
