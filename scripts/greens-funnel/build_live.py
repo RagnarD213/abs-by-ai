@@ -537,7 +537,7 @@ def build_sales_body(data, links):
     </section>
 
     <section class="hero-player-wrap" id="A3" aria-label="Video presentation">
-      <div class="player-stage" id="hero-player-btn" role="button" tabindex="0" data-sound="off" aria-pressed="false" aria-label="Your video is playing. Tap for sound.">
+      <div class="player-stage" id="hero-player-btn" data-muted-preview="assets/sales-preview-muted.mp4" role="button" tabindex="0" data-sound="off" aria-pressed="false" aria-label="Your video is playing. Tap for sound.">
         <img src="assets/sales-poster.jpg" width="1080" height="1920" alt="Daniel Rose presenting All American Greens in the kitchen" class="player-poster">
         <div class="player-scrim" aria-hidden="true"></div>
         <span class="sound-box-btn" id="sound-toggle-pill">
@@ -2156,8 +2156,12 @@ LIVE_PLAYER_CSS = '''
 .op-test{background:#8f2f25;color:#fff;text-align:center;font-size:14px;font-weight:700;line-height:1.4;padding:9px 14px}
 .op-test span{font-weight:500;white-space:nowrap}
 .player-stage .aag-video-el{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#06150E;z-index:2}
+.player-stage .aag-preview-el{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#06150E;z-index:2;pointer-events:none}
+.player-stage.sound-active .aag-preview-el{display:none}
 .player-stage .yt-box{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .25s ease;background:#06150E}
+.player-stage.has-muted-preview .yt-box{z-index:1;opacity:0;pointer-events:none}
 .player-stage.is-playing .yt-box{opacity:1}
+.player-stage.has-muted-preview.sound-active .yt-box{z-index:2;opacity:1;pointer-events:auto}
 .player-stage .yt-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .player-stage .yt-shield{position:absolute;inset:0;z-index:3;cursor:pointer;background:transparent}
 .player-stage .yt-shield[hidden]{display:none}
@@ -2338,7 +2342,7 @@ LIVE_APP_CSS = '''
 
 
 # ---------------------------------------------------------------- asset flattening & optimization
-ASSET_REF_RE = re.compile(r'(src|srcset|href)="((?:assets|letter-art)/([^"]+))"')
+ASSET_REF_RE = re.compile(r'(src|srcset|href|data-muted-preview)="((?:assets|letter-art)/([^"]+))"')
 GENERATED_ASSETS = {'assets/founder-portrait.jpg'}
 IMG_MAX = {
     'web-front.png': 900,
@@ -2700,7 +2704,7 @@ def check():
     assert len(liq_files) == 16, f'Expected 16 Liquid files, got {len(liq_files)}'
     for f in liq_files:
         raw = f.read_text(encoding='utf-8')
-        assert 'src="assets/' not in raw and 'srcset="assets/' not in raw and 'src="letter-art/' not in raw, f'Unconverted asset src in {f.name}'
+        assert 'src="assets/' not in raw and 'srcset="assets/' not in raw and 'src="letter-art/' not in raw and 'data-muted-preview="assets/' not in raw, f'Unconverted asset src in {f.name}'
         assert 'href="./' not in raw and '.html"' not in raw, f'Prototype .html link in {f.name}'
         assert f.stat().st_size < 250_000, f'Template too large ({f.stat().st_size}): {f.name}'
         # Ensure zero model/designer names leaked anywhere (carbon appears literally in Dan's L9 Corvette engine copy)
@@ -2768,7 +2772,7 @@ def check():
     # 8. Preview asset integrity + JS forbidden word check
     for f in sorted(PREVIEW.glob('*.html')):
         raw = f.read_text(encoding='utf-8')
-        for src in re.findall(r'(?:src|href)="(aag-[^"]+)"', raw):
+        for src in re.findall(r'(?:src|href|data-muted-preview)="(aag-[^"]+)"', raw):
             assert (PREVIEW / src).exists(), f'{f.name} missing local asset {src}'
     for js_name in ('aag.js', 'aag-pay.js', 'aag-upgrades.js'):
         jtxt = (THEME / 'assets' / js_name).read_text(encoding='utf-8')

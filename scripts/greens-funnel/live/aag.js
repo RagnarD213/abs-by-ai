@@ -130,6 +130,9 @@
     }
 
     if (hasYt) {
+      var mutedPreviewSrc = stage.getAttribute('data-muted-preview') || '';
+      var blockAuto = /[?&]noautoplay=1(&|$)/.test(window.location.search);
+      var pv = null;
       var ytBox = document.createElement('div');
       ytBox.className = 'yt-box';
       var ytTarget = document.createElement('div');
@@ -139,15 +142,36 @@
       shield.className = 'yt-shield';
       shield.setAttribute('aria-hidden', 'true');
       stage.appendChild(ytBox);
+      if (mutedPreviewSrc) {
+        stage.classList.add('has-muted-preview');
+        pv = document.createElement('video');
+        pv.className = 'aag-preview-el';
+        pv.muted = true;
+        pv.defaultMuted = true;
+        pv.playsInline = true;
+        pv.loop = true;
+        pv.preload = 'auto';
+        pv.setAttribute('muted', '');
+        pv.setAttribute('playsinline', '');
+        pv.setAttribute('webkit-playsinline', '');
+        pv.setAttribute('aria-hidden', 'true');
+        var posterImg = stage.querySelector('.player-poster');
+        if (posterImg && posterImg.src) pv.poster = posterImg.src;
+        pv.src = mutedPreviewSrc;
+        stage.appendChild(pv);
+        if (!blockAuto) {
+          var pPrev = pv.play();
+          if (pPrev && pPrev.catch) pPrev.catch(function () {});
+        }
+      }
       stage.appendChild(shield);
 
       var ySound = false, yt = null, ytReady = false, pendingStart = false;
-      var blockAuto = /[?&]noautoplay=1(&|$)/.test(window.location.search);
 
       var activateSound = function () {
         if (!yt || !ytReady) return;
         try {
-          yt.seekTo(0, true);
+          if (!mutedPreviewSrc) yt.seekTo(0, true);
           yt.unMute();
           yt.setVolume(100);
           yt.playVideo();
@@ -158,6 +182,9 @@
         ySound = true;
         if (overlay) overlay.hidden = true;
         shield.hidden = true;
+        if (pv) {
+          try { pv.pause(); pv.removeAttribute('src'); pv.load(); } catch (e) {}
+        }
         stage.classList.add('is-playing', 'sound-active');
         stage.setAttribute('data-sound', 'on');
         track(prefix + '_video_play');
@@ -184,7 +211,7 @@
       var mountYt = function () {
         if (yt || !window.YT || !window.YT.Player) return;
         var vars = {
-          autoplay: blockAuto ? 0 : 1,
+          autoplay: (blockAuto || mutedPreviewSrc) ? 0 : 1,
           mute: 1,
           playsinline: 1,
           controls: 1,
@@ -216,7 +243,7 @@
               if (pendingStart) {
                 pendingStart = false;
                 activateSound();
-              } else if (!blockAuto) {
+              } else if (!blockAuto && !mutedPreviewSrc) {
                 try { yt.mute(); yt.playVideo(); } catch (e) {}
               }
             },
@@ -225,7 +252,7 @@
               if (!S) return;
               if (ev.data === S.PLAYING) {
                 if (!ySound) { try { yt.setOption('captions', 'track', {}); } catch (e) {} }
-                stage.classList.add('is-playing');
+                if (ySound || !mutedPreviewSrc) stage.classList.add('is-playing');
               } else if (ev.data === S.ENDED) {
                 if (!ySound) {
                   try { yt.seekTo(0, true); yt.playVideo(); } catch (e) {}
