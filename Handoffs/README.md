@@ -11,6 +11,11 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens sales page: fill 14 pending film stills](handoff-20261218-aag-sales-page-film-stills.md) · December 18, 2026. **OPEN. Dan starts Codex GPT-6.3 Astra High (Standard speed) on the M6.** Fill all 14 `filmStills` slots (`L2`, `L9` through `L18`, `L23_store`) on `shop.sixpackabs.com/pages/greens` from approved WV-08 R12 clean film assets, push narrowly to prelaunch theme `#196663869762`, and verify phone (390 px) and desktop (1440 px) visually. Keep test mode and launch hold.
+
+- [AD | All American Greens Upsell 4: Abs By AI, website setup](handoff-20261218-wv12-aag-abs-by-ai-gemini-website-setup.md), 2026-12-18. Dan approved Round 5. Dan starts Gemini 4 Neon High on M6. Setup pending.
+
+
 
 - Joint Vigor Upsell 1 AD R7, December 18, 2026. **OPEN for Dan to start in Codex on M6.** GPT-6.3 Astra, High. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261218-OTO1-AD-R7-CODEX.md`. M2 private review of thinner, worn cartilage and the corrected overlay.
 
@@ -449,7 +454,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [AD | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks, paid setup](handoff-20261217-ra43-aag-s01-ad-setup.md) · December 17, 2026. [Unlisted HD, Round 3 X2 installed](../Docs/RA43_AAG_S01_AD_SETUP_RECEIPT_20261217.md). Ads draft held for destination and campaign.
 
-- [All American Greens Upsell 4: Abs By AI, Round 5](handoff-20261217-wv12-aag-upsell4-r5-codex.md). Started by Dan on M2, 2026-12-17.
+- [All American Greens Upsell 4: Abs By AI, Round 5](handoff-20261217-wv12-aag-upsell4-r5-codex.md). Started by Dan on M2, 2026-12-17. Approved by Dan December 18, 2026. Edit finalized.
 
 - [All American Greens Upsell 4: Abs By AI, Round 4](handoff-20261214-wv12-aag-upsell4-r4-codex.md), [reviewed December 17](http://127.0.0.1:11264/). Dan requested revisions. Full-film approval pending.
 
