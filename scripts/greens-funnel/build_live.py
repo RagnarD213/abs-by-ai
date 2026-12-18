@@ -337,45 +337,52 @@ def build_sales_body(data, links):
         )
 
     def offer_card(include_note):
-        note_html = f'<p class="offer-note">{esc(clean(21))}</p>' if include_note else ''
+        a5_raw = clean(21)
+        a5_split = 'FREE.'
+        if include_note and a5_split in a5_raw:
+            idx = a5_raw.index(a5_split) + len(a5_split)
+            note_html = (
+                f'<p class="aag-o5-intro"><strong>{esc(a5_raw[:idx])}</strong> '
+                f'{esc(a5_raw[idx:].strip())}</p>'
+            )
+        elif include_note:
+            note_html = f'<p class="aag-o5-intro">{esc(a5_raw)}</p>'
+        else:
+            note_html = ''
         counter_img = stills.get('L16_glass', 'assets/still-l16-reveal-counter.jpg')
+        arrow_svg = (
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+            '<path d="M3 12h17m-7-7 7 7-7 7"/></svg>'
+        )
         return (
-            '<div class="offer-card offer-card-v2">'
-            '<div class="offer-head-band">'
-            '<span class="offer-head-kicker">Special First-Month Offer</span>'
-            '<div class="offer-head-row">'
-            '<strong class="offer-head-brand">All American Greens</strong>'
-            '<span class="offer-head-meta">Watermelon · 30 Servings</span>'
-            '</div>'
-            '</div>'
-            '<div class="offer-card-grid offer-card-grid-v2">'
-            '<div class="offer-visual-col">'
-            '<div class="offer-counter-frame">'
-            f'<img src="{esc(counter_img)}" alt="All American Greens Watermelon tub beside a mixed glass of dark green drink and the five detox superfoods on a marble counter" class="offer-counter-img" data-open-tub="true" loading="lazy" decoding="async">'
-            '<img src="assets/seal-365-gold.png" alt="365 Day 100% Refund Guarantee" class="offer-counter-seal" width="96" height="96" loading="lazy" decoding="async">'
-            '</div>'
-            '<div class="offer-visual-foot">'
-            '<button type="button" class="offer-label-link" data-open-tub="true">Inspect front label</button>'
-            '</div>'
-            '<ul class="offer-facts-list" aria-label="Formula highlights">'
-            '<li><span class="offer-fact-check" aria-hidden="true">&#10003;</span><span>7,000 mg organic wheatgrass &amp; spirulina</span></li>'
-            '<li><span class="offer-fact-check" aria-hidden="true">&#10003;</span><span>31 superfood greens, fruits &amp; probiotic</span></li>'
-            '<li><span class="offer-fact-check" aria-hidden="true">&#10003;</span><span>365-day 100% money-back guarantee</span></li>'
-            '</ul>'
-            '</div>'
-            '<div class="offer-body-col">'
             f'{note_html}'
-            '<div class="offer-price-lockup">'
-            '<p class="price-reg">Regular price <del>$97</del></p>'
-            '<p class="price-free">First month FREE, just $9.99 shipping</p>'
-            '<p class="price-sub">Then $67 a month</p>'
+            '<article class="offer-card aag-o5-showcase">'
+            '<figure class="aag-o5-figure">'
+            f'<img class="aag-o5-photo" src="{esc(counter_img)}" width="1080" height="920" '
+            'alt="All American Greens, a glass of mixed greens and superfoods on the counter" loading="lazy" decoding="async">'
+            '<figcaption class="aag-o5-figcap">'
+            '<img class="aag-o5-seal" src="assets/seal-365-gold.png" width="400" height="400" '
+            'alt="365 day 100% refund" loading="lazy" decoding="async">'
+            '</figcaption>'
+            '</figure>'
+            '<div class="aag-o5-purchase">'
+            '<p class="aag-o5-regular">Regular price <s>$97</s></p>'
+            '<h2 class="aag-o5-price-head">First month FREE, <span>just $9.99 shipping</span></h2>'
+            '<p class="aag-o5-renewal">Then $67 a month</p>'
+            '<div class="aag-o5-action">'
+            f'<a class="aag-o5-claim" href="{checkout_href}" data-letter-cta="true">'
+            f'Claim My Free Month’s Supply{arrow_svg}</a>'
+            f'<p class="aag-o5-notes">{esc(cta_notes)}</p>'
             '</div>'
-            '<div class="terms-box offer-terms-v2">'
-            f'<p class="terms-box-title">{esc(clean(23, "Terms box title:"))}</p>'
+            '</div>'
+            '<div class="aag-o5-terms">'
+            f'<h3 class="aag-o5-terms-title">{esc(clean(23, "Terms box title:"))}</h3>'
+            '<div class="aag-o5-details">'
             f'<p>{esc(clean(24))}</p><p>{esc(clean(25))}</p><p>{esc(clean(26))}</p><p>{esc(clean(27))}</p>'
             '</div>'
-            f'{cta_block()}'
-            '</div></div></div>'
+            '</div>'
+            '</article>'
         )
 
     def study_card(num, source, finding, bars=None):
@@ -418,11 +425,23 @@ def build_sales_body(data, links):
 
     def l16_reveal_hero():
         img_file = stills.get('L16_glass', 'assets/still-l16-reveal-counter.jpg')
+        h_raw = clean(193)
+        lead_word = 'It’s called '
+        if h_raw.startswith(lead_word):
+            h_inner = f'{esc(lead_word.strip())} <span>{esc(h_raw[len(lead_word):])}</span>'
+        else:
+            h_inner = esc(h_raw)
         return (
-            '<div class="reveal-hero-wrap" data-film-slot="L16_glass">'
-            '<div class="reveal-hero-frame">'
-            f'<img src="{esc(img_file)}" alt="All American Greens Watermelon tub beside a mixed glass of dark green drink and the five detox superfoods on a marble counter" class="reveal-hero-img" data-open-tub="true" loading="lazy" decoding="async">'
-            '<img src="assets/seal-365-gold.png" alt="365 Day 100% Refund Guarantee" class="reveal-hero-seal" width="124" height="124" loading="lazy" decoding="async">'
+            '<div class="aag-o5-reveal" data-film-slot="L16_glass">'
+            '<figure class="aag-o5-reveal-fig">'
+            f'<img class="aag-o5-photo" src="{esc(img_file)}" width="1080" height="920" '
+            'alt="All American Greens, a glass of mixed greens and superfoods on the counter" loading="lazy" decoding="async">'
+            '<img class="aag-o5-seal" src="assets/seal-365-gold.png" width="400" height="400" '
+            'alt="365 day 100% refund" loading="lazy" decoding="async">'
+            '</figure>'
+            '<div class="aag-o5-reveal-desc">'
+            f'<h2>{h_inner}</h2>'
+            f'<p>{esc(clean(194))}</p>'
             '</div>'
             '</div>'
         )
@@ -555,7 +574,7 @@ def build_sales_body(data, links):
     </div>
   </section>
 
-  <section class="band band-cream band-compact" id="A5" aria-label="Special offer" hidden>
+  <section class="band band-white aag-o5-band-a5" id="A5" aria-label="Special offer" hidden>
     <div class="col">
       <div class="reveal-arrows" aria-hidden="true">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
@@ -826,12 +845,8 @@ def build_sales_body(data, links):
     </div>
   </section>
 
-  <section class="band reveal-band" id="L16">
-    <div class="col">
-      {l16_reveal_hero()}
-      <h2 class="reveal-heading">{esc(clean(193))}</h2>
-      <p class="reveal-copy">{esc(clean(194))}</p>
-    </div>
+  <section class="band reveal-band aag-o5-reveal-band" id="L16">
+    {l16_reveal_hero()}
   </section>
 
   <section class="band band-white" id="L17">
@@ -1100,16 +1115,13 @@ def build_sales_body(data, links):
       </div>
     </div>
 
-    <div class="band band-cream" style="padding-top:34px;">
+    <div class="band band-white aag-o5-band-l27" style="padding-top:26px;">
       <div class="col">
         {offer_card(False)}
-        <div class="signoff-row">
-          <img src="letter-art/story-after-2.jpg" alt="Daniel Rose" class="signoff-avatar" loading="lazy" decoding="async">
-          <div>
-            <span class="founder-name">Daniel Rose</span>
-            <span class="founder-role">Founder, SixPackAbs.com</span>
-          </div>
-        </div>
+        <figure class="aag-o5-signoff">
+          <img src="letter-art/story-after-2.jpg" alt="Daniel Rose" width="932" height="1400" loading="lazy" decoding="async">
+          <figcaption><strong>Daniel Rose</strong>Founder, SixPackAbs.com</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -2167,12 +2179,6 @@ LIVE_SALES_CSS = LIVE_PLAYER_CSS + '''
 .signoff-row .founder-name{font-size:19px}
 .signoff-row .founder-role{font-size:14.5px;margin-top:3px}
 
-/* ---------- L16 unified counter reveal + embossed gold 365-day seal (mobile-first) ---------- */
-.reveal-hero-wrap{margin:6px auto 26px;padding-bottom:22px;border-bottom:1.5px solid rgba(216,182,110,0.52);max-width:540px}
-.reveal-hero-frame{position:relative;border-radius:16px;border:2px solid rgba(216,182,110,0.82);background:#072217;box-shadow:0 18px 42px rgba(0,0,0,0.38),0 0 0 1px rgba(255,255,255,0.06) inset}
-.reveal-hero-img{width:100%;height:auto;display:block;border-radius:14px;cursor:pointer}
-.reveal-hero-seal{position:absolute;right:10px;bottom:-22px;width:94px;height:94px;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.42));pointer-events:none}
-
 /* ---------- L20 clean bullet lists (no AI-slop pills) ---------- */
 .ing-bullet-list{margin:10px 0 0;padding-left:19px;list-style:disc;color:var(--ink-900)}
 .ing-bullet-list li{font-size:14.5px;font-weight:600;line-height:1.45;margin-bottom:5px;color:var(--ink-900)}
@@ -2183,63 +2189,91 @@ LIVE_SALES_CSS = LIVE_PLAYER_CSS + '''
 /* ---------- L25 embossed gold 365-day guarantee seal ---------- */
 .guarantee-seal-img{width:124px;height:124px;display:block;filter:drop-shadow(0 6px 14px rgba(9,42,29,0.22))}
 
-/* ---------- Redesigned Offer / CTA cards (#A5, #L24, #L27) - Mobile-first 390px -> Desktop 1440px ---------- */
-.offer-card.offer-card-v2{background:var(--white);border:2px solid var(--gold-500);border-radius:18px;padding:0;overflow:hidden;box-shadow:0 16px 40px rgba(9,42,29,0.13)}
-.offer-head-band{background:linear-gradient(135deg,#061E14 0%,#0E3928 100%);padding:16px 18px 15px;border-bottom:2px solid var(--gold-400);color:var(--ivory)}
-.offer-head-kicker{display:block;font-size:11.5px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-400);margin-bottom:4px}
-.offer-head-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
-.offer-head-brand{font-size:21px;font-weight:900;letter-spacing:-0.015em;color:var(--white);line-height:1.15}
-.offer-head-meta{font-size:13px;font-weight:700;color:#E6D7B2}
-.offer-card-grid.offer-card-grid-v2{display:grid;grid-template-columns:1fr;gap:0;align-items:stretch}
-.offer-visual-col{background:linear-gradient(180deg,#0A2C1E 0%,#123C2B 100%);padding:16px 16px 12px;display:flex;flex-direction:column;justify-content:center}
-.offer-counter-frame{position:relative;border-radius:12px;border:1.5px solid rgba(216,182,110,0.72);overflow:visible;box-shadow:0 10px 26px rgba(0,0,0,0.28)}
-.offer-counter-img{width:100%;height:auto;display:block;border-radius:10.5px;cursor:pointer}
-.offer-counter-seal{position:absolute;right:8px;bottom:-16px;width:82px;height:82px;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.38));pointer-events:none}
-.offer-visual-foot{margin-top:14px;display:flex;align-items:center;justify-content:flex-start}
-.offer-label-link{background:none;border:0;padding:4px 0;color:#EFE0B8;font:inherit;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.offer-label-link:hover{color:var(--white)}
-.offer-facts-list{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid rgba(216,182,110,0.28);display:grid;gap:7px}
-.offer-facts-list li{display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:600;line-height:1.38;color:#F5F0E4}
-.offer-fact-check{color:var(--gold-400);font-weight:900;flex-shrink:0}
-.offer-body-col{padding:20px 18px 22px;background:var(--white);display:flex;flex-direction:column;justify-content:center}
-.offer-body-col .offer-note{margin:0 0 14px;font-size:15px;line-height:1.48;color:var(--green-950);font-weight:700}
-.offer-price-lockup{padding-bottom:14px;margin-bottom:14px;border-bottom:1.5px solid var(--cream-200)}
-.offer-price-lockup .price-reg{margin:0 0 4px;font-size:14.5px;font-weight:700;color:var(--ink-500)}
-.offer-price-lockup .price-reg del{color:var(--ribbon-600);font-weight:800}
-.offer-price-lockup .price-free{margin:0 0 4px;font-size:clamp(22px,5.6vw,26px);font-weight:900;line-height:1.15;letter-spacing:-0.015em;color:var(--green-950)}
-.offer-price-lockup .price-sub{margin:0;font-size:14.5px;font-weight:700;color:var(--ink-700)}
-.terms-box.offer-terms-v2{background:var(--cream-50);border:1px solid var(--cream-200);border-left:4px solid var(--gold-600);border-radius:10px;padding:13px 14px;margin:0 0 18px}
-.terms-box.offer-terms-v2 .terms-box-title{font-size:12.5px;letter-spacing:0.07em;color:var(--green-900);margin-bottom:7px}
-.terms-box.offer-terms-v2 p{font-size:13.8px;line-height:1.48;color:var(--ink-700);margin:0 0 7px}
-.terms-box.offer-terms-v2 p:last-child{margin-bottom:0}
-.offer-card-v2 .letter-cta-btn{min-height:60px;padding:14px 16px;font-size:clamp(15.5px,4.2vw,18px);white-space:nowrap;background:linear-gradient(180deg,#0E3D2A 0%,#08261A 100%);border:2px solid var(--gold-400);box-shadow:0 10px 24px rgba(9,42,29,0.26)}
-.offer-card-v2 .letter-cta-btn:hover{background:linear-gradient(180deg,#134F37 0%,#0C3424 100%)}
-.offer-card-v2 .cta-notes{margin-top:10px;font-size:13px;font-weight:700;color:var(--ink-500)}
+/* ---------- Option 5 Full-Bleed Architectural Storefront (#A5, #L16, #L24, #L27) - Mobile-first 390px -> Desktop 1440px ---------- */
+#A5.aag-o5-band-a5{background:var(--white);padding:26px 0 42px}
+#L24.band-cream{background:#FAF7F0}
+.aag-o5-band-l27{background:var(--white);padding-bottom:46px}
+.aag-o5-intro{margin:0 auto 24px;max-width:650px;text-align:center;text-wrap:balance;color:var(--green-900);font-size:18px;line-height:1.5;font-weight:450}
+.aag-o5-intro strong{font-weight:700}
+.offer-card.aag-o5-showcase{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none;max-width:720px;margin:0 auto}
+.aag-o5-figure{margin:0 -20px;position:relative}
+.aag-o5-photo{width:100%;height:auto;display:block}
+.aag-o5-figcap{display:flex;align-items:center;position:relative;margin-inline:6%;padding-top:7px;min-height:44px}
+.aag-o5-figcap::after{content:"";height:1px;flex:auto;background:var(--gold-500);margin-right:30%}
+.aag-o5-seal{filter:drop-shadow(0 3px 3px rgba(59,37,0,0.16));display:block;height:auto}
+.aag-o5-figcap .aag-o5-seal{position:absolute;right:0;bottom:-1px;width:27%}
+.aag-o5-purchase{text-align:center;margin:20px auto 0}
+.aag-o5-regular{margin:0;font-size:16px;color:var(--ink-700);font-weight:500}
+.aag-o5-regular s{text-decoration-thickness:1.5px;color:var(--ink-700)}
+.aag-o5-price-head{margin:8px 0 0;color:var(--green-900);font-size:clamp(31px,9.2vw,47px);font-weight:750;line-height:1.1;letter-spacing:-0.04em;text-wrap:balance}
+.aag-o5-price-head span{display:block;font-size:0.74em;font-weight:560;letter-spacing:-0.03em;margin-top:4px}
+.aag-o5-renewal{margin:11px 0 0;font-weight:500;color:var(--ink-700);font-size:18px}
+.aag-o5-action{max-width:440px;margin:23px auto 0}
+.aag-o5-claim{text-decoration:none;display:flex;align-items:center;justify-content:center;gap:0.6em;background:var(--green-900);color:var(--white);font-size:clamp(15px,4.5vw,19.5px);font-weight:700;letter-spacing:-0.02em;white-space:nowrap;line-height:1.2;min-height:62px;padding:12px 12px;border-radius:2px;transition:background-color 0.18s ease}
+.aag-o5-claim:hover{background:#164732}
+.aag-o5-claim:active{background:var(--ink-900)}
+.aag-o5-claim svg{display:block;width:1.15em;height:1.15em;flex:none;color:var(--gold-400)}
+.aag-o5-notes{color:var(--ink-700);font-size:14px;text-align:center;line-height:1.45;margin:12px auto 0;text-wrap:balance;font-weight:500}
+.aag-o5-terms{max-width:580px;margin:30px auto 0}
+.aag-o5-terms::before,.aag-o5-reveal-desc h2::after{content:"";display:block;width:58px;height:2px;margin:0 auto 24px;background:var(--gold-500)}
+.aag-o5-terms-title{margin:0 0 18px;text-align:center;color:var(--green-900);font-size:clamp(22px,6vw,27px);font-weight:750;line-height:1.15;letter-spacing:-0.03em}
+.aag-o5-details{color:var(--ink-700);font-size:16.5px;line-height:1.58}
+.aag-o5-details p{margin:0}
+.aag-o5-details p+p{margin-top:13px}
+.aag-o5-signoff{display:flex;align-items:center;justify-content:center;gap:17px;margin:36px auto 0;padding-top:28px;border-top:1px solid var(--gold-500);max-width:580px}
+.aag-o5-signoff img{width:82px;height:96px;object-fit:cover;object-position:50% 13%;display:block;flex:none}
+.aag-o5-signoff figcaption{color:var(--ink-700);font-size:15px;line-height:1.4}
+.aag-o5-signoff strong{display:block;font-size:21px;font-weight:800;letter-spacing:-0.025em;color:var(--green-900);margin-bottom:2px}
 
-@media (min-width:720px){
-  .reveal-hero-seal{right:-18px;bottom:-22px;width:118px;height:118px}
-  .offer-head-band{padding:16px 24px}
-  .offer-head-brand{font-size:23px}
-  .offer-card-grid.offer-card-grid-v2{grid-template-columns:306px 1fr}
-  .offer-visual-col{padding:22px 20px 22px;border-right:1px solid rgba(216,182,110,0.32);justify-content:flex-start}
-  .offer-counter-seal{right:8px;bottom:-18px;width:86px;height:86px}
-  .offer-visual-foot{margin-top:14px;justify-content:flex-start}
-  .offer-facts-list{margin-top:auto;padding-top:16px;gap:10px}
-  .offer-facts-list li{font-size:13.2px}
-  .offer-body-col{padding:22px 24px 24px}
-  .offer-price-lockup .price-free{font-size:24px}
+/* L16 Full-Bleed Architectural Reveal */
+.band.reveal-band.aag-o5-reveal-band{padding:0;background:var(--green-900);background-image:none;border-top:none;border-bottom:none}
+.aag-o5-reveal-fig{margin:0;position:relative}
+.aag-o5-reveal-fig .aag-o5-seal{position:absolute;left:50%;bottom:0;transform:translate(-50%,55%);width:25%;max-width:124px}
+.aag-o5-reveal-desc{padding:19% 22px 42px;text-align:center}
+.aag-o5-reveal-desc h2{margin:0;color:var(--white);font-weight:460;font-size:21px;line-height:1.15;letter-spacing:-0.03em;text-wrap:balance}
+.aag-o5-reveal-desc h2::after{margin:21px auto;height:1px}
+.aag-o5-reveal-desc h2 span{display:block;font-size:clamp(26px,8vw,42px);font-weight:750;letter-spacing:-0.04em;margin-top:7px}
+.aag-o5-reveal-desc p{margin:0 auto;font-size:18px;line-height:1.55;color:#FAF7F0;text-wrap:balance;max-width:520px}
+
+@media (max-width:359px){
+  .aag-o5-claim svg{display:none}
+  .aag-o5-notes{font-size:12.5px}
+}
+@media (min-width:570px){
+  .aag-o5-figure{margin:0}
+  .aag-o5-intro{font-size:20px;margin-bottom:28px}
+  .aag-o5-figcap{margin-inline:0;padding-top:14px;min-height:52px}
+  .aag-o5-figcap::after{margin-right:25%}
+  .aag-o5-figcap .aag-o5-seal{width:19%;bottom:-7px;right:3%}
+  .aag-o5-purchase{margin-top:14px}
+  .aag-o5-price-head{font-size:46px}
+  .aag-o5-price-head span{font-size:32px}
+  .aag-o5-regular{font-size:18px}
+  .aag-o5-renewal{font-size:20px}
+  .aag-o5-terms{margin-top:32px}
+  .aag-o5-details{font-size:18px}
+  .aag-o5-signoff{margin-top:42px}
+  .aag-o5-reveal-desc{padding:92px 10% 50px}
+}
+@media (min-width:880px){
+  .aag-o5-reveal{display:grid;grid-template-columns:50% 50%;max-width:1600px;margin:0 auto;align-items:center}
+  .aag-o5-reveal-fig .aag-o5-seal{left:100%;bottom:50%;transform:translate(-50%,50%);width:20%;max-width:146px}
+  .aag-o5-reveal-desc{padding:38px 9% 38px 16%}
+  .aag-o5-reveal-desc h2{font-size:25px}
+  .aag-o5-reveal-desc h2 span{font-size:clamp(33px,3.65vw,54px)}
+  .aag-o5-reveal-desc h2::after{margin:28px auto;width:74px}
+  .aag-o5-reveal-desc p{font-size:clamp(18px,1.55vw,22px);max-width:490px}
 }
 @media (min-width:1024px){
   .band{padding:36px 0}
   .band.l1-wrap{padding-top:36px;padding-bottom:36px}
   .band.l15-band{padding-bottom:0}
-  .band.reveal-band{padding:32px 0 40px}
+  .band.reveal-band.aag-o5-reveal-band{padding:0}
   .band-white+.band-white{padding-top:0}
   .band>.col>.film-slot:last-child,.band>.col>.film-still-fig:last-child{margin-bottom:0}
   .founder-card{display:inline-flex;gap:18px;min-width:360px;max-width:100%;padding:12px 26px 12px 12px;margin-bottom:22px}
   .founder-avatar{width:90px;height:120px}
   .founder-card .founder-name{font-size:19px}
-  .signoff-row{margin-top:32px;padding-top:26px}
 }
 '''
 
@@ -2726,6 +2760,7 @@ def check():
     assert 'supplier-facts' not in l19, 'Supplement Facts image must not be in L19'
     assert '[P]' not in re.sub(r'<[^>]+>', ' ', sales_raw), 'Sales page contains [P]'
     assert 'food-chips-row' not in sales_raw and 'ing-chip' not in sales_raw, 'AI-slop pill chips must stay removed from sales page'
+    assert 'Inspect front label' not in sales_raw, 'Inspect front label link must stay removed from sales page'
     assert 'All 31 Ingredients Per Scoop' not in sales_raw and 'panel-grid-box' not in sales_raw, '31-ingredients table must stay removed from L20'
     assert 'aag-seal-365-gold.png' in sales_raw, 'Gold 365-day seal missing from sales page'
     assert 'aag-still-l16-reveal-counter.jpg' in sales_raw, 'Unified counter hero missing from sales page'
