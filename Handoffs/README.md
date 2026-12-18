@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 5](video-editing/RA-38-round-5-open-hands.md), 2026-12-18. **OPEN. Dan starts Codex GPT-6.3 Astra Max on M6 for M2.** A, open hands, selected. Compare three lower pile 08 variations.
+
 - [All American Greens L05: Stop Eating Broccoli! Eat This Instead, Round 2](video-editing/RA-40-aag-l05-r2-celadon.md), 2026-12-18. **OPEN. Dan starts Codex GPT-6.3 Astra High on M2.** Counter 10, celadon dishes, selected. Finish the full 16:9 ad for review.
 
 - [AD | All American Greens VSL, Gemini website setup](handoff-20261218-wv08-all-american-greens-vsl-gemini-setup.md) · December 18, 2026. **OPEN. Dan starts Gemini 4 Neon High in Antigravity on the M6.** Approved Round 12 master. One Unlisted upload, fallback image and verified installation on the main Greens sales page. Keep test mode and the launch hold.
