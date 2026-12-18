@@ -11,7 +11,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 5](video-editing/RA-38-round-5-open-hands.md), 2026-12-18. **OPEN. Dan starts Codex GPT-6.3 Astra Max on M6 for M2.** A, open hands, selected. Compare three lower pile 08 variations.
+- [All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 5](video-editing/RA-38-round-5-open-hands.md), 2026-12-18. **OPEN. Dan opens Codex on M6 (GPT-6.3 Astra, Max). M2 renders.** The M6 chat verifies sole ownership and access at manual start. Keep A, open hands. Show three revised pile 08 options, then wait for Dan's pick. No Fable.
 
 - [All American Greens L05: Stop Eating Broccoli! Eat This Instead, Round 2](video-editing/RA-40-aag-l05-r2-celadon.md), 2026-12-18. **OPEN. Dan starts Codex GPT-6.3 Astra High on M2.** Counter 10, celadon dishes, selected. Finish the full 16:9 ad for review.
 
