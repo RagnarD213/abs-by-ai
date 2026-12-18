@@ -499,6 +499,12 @@ def neon_process(args, folder, env, out, timeout):
 
 def workspace(job):
     # Use the job drive for large exports. Each session sees only its own private copy.
+    # XREVIEW_TMP: an internal-disk folder for reviewer CLIs launched where the job drive is unreadable
+    # (a GUI-session launchd agent has no removable-volume access on the M2).
+    if os.environ.get('XREVIEW_TMP'):
+        scratch = Path(os.environ['XREVIEW_TMP'])
+        scratch.mkdir(mode=0o700, parents=True, exist_ok=True)
+        return str(scratch)
     if str(job).startswith('/Volumes/'):
         # Stay outside the job tree so local agent discovery cannot ingest job instructions.
         scratch = Path('/Volumes') / job.parts[2] / '.xreview-tmp'
