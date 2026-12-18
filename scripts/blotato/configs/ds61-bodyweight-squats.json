@@ -31,7 +31,7 @@
   "tiktok_video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/07b5414a-ca03-415d-92e6-c20d9d91a3d0.mp4",
   "instagram_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/96d0d5cc-6c79-4afa-af99-ebfb067bc03b.jpg",
   "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/c1853f02-cf05-448e-a08f-9cc826444871.jpg",
-  "ai_generated": true,
+  "ai_generated": false,
   "realistic_ai_footage": true,
   "kitchen": false,
   "gym": false,

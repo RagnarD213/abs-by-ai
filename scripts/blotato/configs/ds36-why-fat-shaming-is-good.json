@@ -10,7 +10,7 @@
   "gym": false,
   "filming_set": "studio green screen, 10/15 C1730",
   "keyword": "TRACK",
-  "ai_generated": true,
+  "ai_generated": false,
   "realistic_ai_footage": true,
   "captions_burned_in": true,
   "duplicate_captions": false,

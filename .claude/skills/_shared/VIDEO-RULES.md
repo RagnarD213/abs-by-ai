@@ -1,3 +1,9 @@
+**Smudges on every edit.** Editors follow the [shared check](smudge/README.md) before compositing and on the actual export, including reused plates. Reviewers inspect for faint screen-fixed remnants over moving hands and dark clothing at native size in every framing and transition. Compare normal and lifted shadows. Report timed evidence or missing coverage in the existing scene review. A small contact sheet cannot clear this check.
+
+**Review timing for Dan’s own edits.** Apply [When to ask Dan for video review](../../../Docs/rules/video-editing.md#when-to-ask-dan-for-video-review) before older approval sequences. Bring new backgrounds, counters and critical decisions to Dan. Once settled, finish and check the full film in this round unless an explicit hold or a required permission still applies. Client approvals stay separate.
+
+**Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
+
 ## Three checks before Dan sees a draft (Dan, 2026-12-11)
 
 ## Private asset search before every AI edit (2026-12-11)
@@ -17,9 +23,13 @@ For new CONTENT and AD edit jobs on either Mac, every editor (Claude, Codex, Gem
 
 ## Cross-family video review (December 11, 2026)
 
-After the editor's self bake-off, existing gates and asset checks, use [xreview](xreview/README.md) for the independent review of each exact delivered file. Follow the explicit reviewer table in AGENTS.md. A new blind session for each reviewer gets the approved plan, rules, applicable skill checks and the same verified delivery. Never send editor notes, previous findings or other reviewers' reports. At least one successful audiovisual reviewer is mandatory. The editor fixes or answers every merged finding before Dan sees the cut. Run the documented check command. Preserve separate client verification requirements. This supersedes single-reviewer instructions and the Fable trial.
+Use Docs/rules/claude-review-budget.md and the production xreview route for all video checks, including client work, comparisons, revisions and retries. This supersedes all older model lists and automatic Claude agent instructions.
+
+After the editor's self bake-off, existing gates and asset checks, use [xreview](xreview/README.md) for the independent review of each exact delivered file. Follow the current review policy above. A new blind session for each reviewer gets the approved plan, rules, applicable skill checks and the same verified delivery. Never send editor notes, previous findings or other reviewers' reports. At least one successful audiovisual reviewer is mandatory. The editor fixes or answers every merged finding before Dan sees the cut. Run the documented check command. Preserve separate client verification requirements. This supersedes single-reviewer instructions and the Fable trial.
 
 ## Exercise B-roll shows active reps, not sitting in the machine (Dan, 2026-12-06)
+
+See [the approved clean rep and timed arrows example](../../../Docs/rules/video-editing.md#when-the-exercise-library-lacks-the-exact-movement-dan-2026-12-15) when Dan’s own footage lacks the exact variation.
 
 Standing rule across Antigravity, Claude and Codex for every video edit (Shorts, long-form, ads, website videos, and VSLs). Dan, reviewing DS-82 Round 1: *"There's no reason to ever just use a clip of sitting in the machine unless I'm specifically talking about that. We basically always want to use clips of active reps unless there's a very strong reason to not do that."*
 
@@ -39,11 +49,17 @@ For every client video, check current notes against all earlier directions and r
 
 ## Direct-response video editing
 
+Use the [complex motion review template](CRITICAL-MOTION-REVIEW.md) for difficult, high-priority sequences. Keep each placement tied to its approved source through the last return.
+
 Dan, December 4, 2026. Conversion is the first creative review criterion for ads, VSLs, upsells and sales cutdowns. The job is to turn the right viewer into a buyer, not to grade the footnotes. Start with the buyer, offer and desired next action. Use the viewer's reason for watching for organic edits.
 
 **Review the actual cut as a direct-response marketer.** Does the first beat earn attention from the right person? Is the benefit concrete, and do we show it quickly? Do the pacing, demonstration and customer proof make the offer believable? Is the reason to act compelling, and does the CTA make the next step obvious? Watch the key sequence in motion at phone size. Lead the review with the one highest-impact conversion change, its timestamp and recommended fix; if nothing material remains, say it is ready. Prefer an existing take, trim or visual change over a new pickup. Where campaign data is available, use retention, click-through and conversion to guide the next test; don't present a creative judgment as measured lift.
 
+For any smoothie promise, use the [approved sip and smile or a similar shot](../../../Docs/rules/video-editing.md#smoothie-promises-dan-2026-12-15). For ads leading to a sales video, apply [Sell the click in ads leading to a VSL](../../../Docs/rules/video-editing.md#sell-the-click-in-ads-leading-to-a-vsl-dan-2026-12-14) when selecting and reviewing each invitation shot. Check every mention against the [green superfood smoothie rule](../../../Docs/rules/video-editing.md#every-green-superfood-smoothie-mention-dan-2026-12-15), including the closing lines.
+
 ### Study details do not hold up approved edits
+
+**Study graphics in sales videos (Dan, 2026-12-13).** Lead with the result that helps the buyer understand the offer. Use the broadest accurate description of the activity that fits the spoken point. Before adding a method, intensity, group or other detail, ask whether the buyer needs it to understand the result or its limits. Keep incidental detail in the production notes. In particular, naming a single exercise can make a varied program sound irrelevant. When the point is exercise generally, use Dan’s approved wording for the duration and exercise. Preserve the numbers and what they measure. Never turn a study result into a promise about the product. Keep approved speech and captions intact. Apply this check at graphic planning and review.
 
 **No research gate.** Across Codex, Claude and Antigravity, editors, independent reviewers, queue runners and handoffs must not pause, demote, open a review item, request a pickup, rerun QA, or notify Dan about a sample size, study method, percentage, citation, wording nuance or uncertain transcript that does not meaningfully change what the buyer understands. This applies before and after approval. Do not launch unsolicited source audits. Keep approved spoken lines and captions locked. Use the existing script and proof pack; simplify an optional graphic quietly, never invent proof, and keep cutting. Remove study-only holds from the current packet and queue without clearing any unrelated hold.
 
@@ -223,7 +239,7 @@ all these images you're generating going forward in the first step, not just a s
   (the blind Codex and Google test), make two complete pairs, each END from its own START on the same model, and show them as two
   unlabeled pairs (X1 = one START + END, X2 = the other).
 - Every pair runs the full routine before the page: frame spec, `framecheck/gate.py START END`, a fresh `frame-reviewer`, `--verify`. A pair
-  whose END fails twice is dropped like any failed frame. Motion still waits for Dan's pick of a whole pair.
+  whose END fails twice is dropped like any failed frame. Motion waits for Dan's pick of a whole pair except for [authorized private overnight tests](../../../Docs/rules/video-editing.md#overnight-editing-and-provisional-motion-tests-dan-2026-12-17).
 - This replaces the RO-31 round-1 shortcut ("blind pairs, START only; END frames wait for the pick"). Plan the time: two frames and two
   reviews per version.
 
@@ -298,10 +314,7 @@ Do not interrupt another active editor or launch a new job merely to install thi
 *"I've changed my mind about that rule of doing green screen on Codex because this edit was so good. I haven't tested
 Codex yet, but let's not have any rule for which one. Codex is untested, but I think Claude is our likely champion for
 long-form green screen, probably Codex for the short form."* A video stays with the AI it started on (2026-10-20 rule).
-For new green-screen long-form, recommend Claude Opus 5.5 High. Use GPT-6.2 Astra High for the first cut of the next
-new, unowned reaction Short (Dan, 2026-11-17). Follow R5 and the normal review and verification process. Record the
-finished result and revision effort for Dan before shifting more editing off Claude. After the one-job trial, the normal
-lean is Codex Sol High for new reaction Shorts pending Dan's decision.
+For new main edits, use the production defaults in Docs/rules/claude-review-budget.md.
 
 ## Long-form green-screen backgrounds: the locked template (Dan, 2026-10-27, RO-24 R3)
 
@@ -438,6 +451,7 @@ serves Dan's pages (the M6; M2 pages are mirrored there): it updates every exist
 - Every new video's first review round includes visible colour-correction choices and playable, level-matched voice choices, including studio videos. Start from the approved source-specific look/sound, but show meaningful alternatives and recommend one. This replaces the 2026-10-14 studio exemption from options; an internal blind comparison does not replace Dan's audition controls. Preserve choices already approved for that exact film unless Dan reopens them. **Superseded November 16: Shorts from approved films also show colour and voice options on actual vertical drafts in their first review. Parent look/voice remains a useful recommended baseline.**
 - Offer a broad range of funny, entertaining AI clip ideas tied to the actual spoken lines, following the 2026-10-11 ideation rule below. Literal illustrations are still useful where they fit. Give each idea a clear visual setup and payoff, with a short name and the surrounding speech; keep the action understandable in one viewing. Read the current Claude longform reference before adapting an older Codex recipe. Codex must not silently reduce the selection to one cautious idea.
 - If Dan asks to choose text concepts first, deliver the ideas before generating their start/end frames. Frame selection and motion approval remain separate. A requested count applies to that job: RO-25 asks for ten ideas per each of six points and one selected AI clip per point; that does not impose sixty ideas on every video. His explicit six-point plan overrides the older approximate five-clip preference for RO-25 only. Generation spending limits still apply.
+- For full-screen cards and prompts, apply the current [full-screen graphics and guarantee seals](../../../Docs/rules/video-editing.md#full-screen-graphics-and-guarantee-seals) rule first, including dictated wording and repeated appearances. The capitalization defaults below apply to other graphics.
 - All new or revised graphic copy uses title capitalization, including lower-third main points, headings, cards, and recap rows. **Eyebrow exception (Dan, 2026-10-20, from a side-by-side sample): the small label line above a graphic's main point (the eyebrow: "KEY POINT", "MOTIVATION", "REASON 2 OF 3", "THE LESSON") stays in CAPITALS; that is the standard.** The main point, headings, cards and list items stay in title capitalization. Do not uppercase text automatically in code or CSS. Preserve genuine acronyms and proper names; ALL CAPS emphasis is rare and deliberate, never a default on every card. This reaffirms the 2026-10-09 rule and replaces older uppercase topic/KEY POINT defaults.
 - Offer colour options that vary a useful property on matching frames, and voice options on the same continuous spoken passage with matched loudness. If Dan asks for more saturation at the existing brightness or more bass, vary that requested property rather than substituting an unrelated adjustment. Keep source-specific quality checks and report actual gate outcomes.
 
@@ -1357,6 +1371,8 @@ Dan’s reference is the Great Again T L17 front pool exit, approved December 4,
 
 ## AI-generated scene disclosures
 
+First apply the [presenter and photo checks](../../../Docs/rules/video-editing.md#presenter-and-photo-checks) to determine whether a label belongs on this shot.
+
 Apply the disclosure criteria below to Dan’s videos and to client projects with no stated preference or an explicit request for labels. For client work, check the project style lock first. Eric’s Joint Vigor project omits all on-screen AI, dramatization and illustration labels on stills and moving pictures, including insets, private previews and final exports. Keep provenance in the production records. Dan confirmed this project-specific preference on December 5, 2026.
 
 December 5, 2026. Show one disclosure at the absolute horizontal center of the finished frame, near the bottom, from the first through the last frame with the AI material that needs it. Use a single line for all the generated content in the composition, including items inside a TV, a phone or a picture card.
@@ -1371,11 +1387,11 @@ December 5, 2026. Show one disclosure at the absolute horizontal center of the f
 
 Apply the risk criteria below. An ordinary generated studio plate behind the live presenter needs no disclosure. Preserve individual **Real Photo of Me** credits on genuine result photographs. Keep provenance in the shot records.
 
-Use Poppins Medium in light gray `#C8CDD1`, a dark edge and subtle shadow. Start with 54 px at 1920×1080 and about 35 px clear below the letters. Fit the full phrase into the safe width at phone size. Check the first and last visible frames, clear of captions, faces, the demonstrated action and controls. This supersedes older corner pills and inset-specific AI labels. Use `scene_text()` from the [shared style helper](scene_disclosure.py) for the current wording and the delivery-size type and margins for the final overlay.
+Use the [December 14 people-only rule and Joint Vigor VSL treatment](../../../Docs/rules/video-editing.md#ai-imagery-disclosures-depend-on-deception-risk-dan-2026-12-14) for every new or revised video. Apply the [scene helper](scene_disclosure.py) only to qualifying portrayals.
 
 ## AI imagery disclosures depend on deception risk (Dan, 2026-11-15)
 
-Applies to every new or revised video made by Claude, Codex or Antigravity. Disclose AI imagery when viewers could reasonably feel deceived if they mistook it for a real image. Images of people almost always need disclosure, especially fabricated physiques, transformations, before/after pictures or apparent real-world proof. Dan reaffirmed on December 5, 2026 that ordinary illustrative objects such as a baked potato must appear without an on-screen AI label. The same rule applies to ordinary food and landscape illustrations. Disclose non-person imagery only when its presentation could mislead viewers about actual evidence, events or results.
+See the [December 14 people-only rule and Joint Vigor VSL treatment](../../../Docs/rules/video-editing.md#ai-imagery-disclosures-depend-on-deception-risk-dan-2026-12-14). Both a generated person and a realistic risk of mistaking that person for real are required. Leave product shots with incidental hands, objects, sets and every other nonqualifying scene clean.
 
 Keep internal source/provenance records even when no on-screen label is needed. Preserve the current real-physique-photo wording **Real Photo of Me** or **Real Photos of Me**, existing thumbnail/moving-footage exceptions, and safe placement for labels that are needed. Apply this risk-based rule before older blanket instructions to label every AI image or clip. Previously approved exports stay unchanged unless Dan requests revision. DS-39's ending food labels are explicitly removed at his request.
 
@@ -1388,11 +1404,12 @@ Keep internal source/provenance records even when no on-screen label is needed. 
 
 Apply [AI-generated scene disclosures](#ai-generated-scene-disclosures) to new and revised films. Use the mixed-presenter wording when Dan is live on screen. Keep inset-specific labels only when reproducing a historical approved master or when an explicit client instruction calls for them.
 
-## AI label on uploads: only for real AI footage (Dan, 2026-09-27)
+## AI label on uploads: deception risk only (Dan, 2026-12-18; supersedes 2026-09-27)
 
-- YouTube's altered/synthetic flag (`--synthetic`, Blotato `containsSyntheticMedia`) and TikTok's `isAiGenerated` (Blotato config `ai_generated`) are set to **true ONLY when the video contains realistic AI-generated footage**: AI video clips or scenes, AI-Dan exercise demos, AI B-roll of people or places, AI-generated music, or an AI voice of someone other than Dan.
-- **A still AI goal image that carries the on-screen AI-GENERATED label does NOT trigger the flag**, and neither does the absbyai.com CTA showing one. YouTube exempts AI-written scripts, titles, thumbnails, captions, infographics, color or upscaling, and cloning Dan's own voice. Keep the one-line AI-image sentence in the description.
-- Before 2026-09-27 every video with an AI goal picture was flagged, so plain workout videos showed YouTube's "AI" badge. Decide per video from the actual edit; when unsure, check the edit recipe or contact sheet for AI clips.
+- YouTube's altered/synthetic flag (`--synthetic`, Studio **AI use**, Blotato `containsSyntheticMedia`) and TikTok's `isAiGenerated` (Blotato config `ai_generated`) are set to **true ONLY when the video contains a realistic-looking fabricated scene or person with real deception risk** (something viewers could mistake for a real event or a real person's actual body/actions):
+  - **Requires disclosure (`true`):** AI-modifying Dan to look fatter, skinnier, or more muscular than he is in reality (beyond normal photo touch-ups); AI-modifying another person or focusing on a realistic AI person transforming; or a realistic fabricated scene viewers could mistake for a real-world event (e.g., a realistic AI crash or news event).
+  - **Does NOT require disclosure (`false`):** All VSLs and post-purchase upsell videos on funnel pages (never put YouTube's `(i) AI` player badge on VSL/upsell embeds), AI B-roll of objects/food/products/places/sets, AI background music, AI-touched-up real photos, labeled AI goal stills, thumbnails, captions, graphics, color grading, or cloning Dan's own voice.
+- Default to `false` unless the specific video clearly crosses the deception-risk line above. Memory: `no-youtube-ai-label-vsl-upsells`.
 
 ## Never show stick-figure exercise demos (Dan, 2026-09-25)
 
@@ -1429,7 +1446,7 @@ Apply [AI-generated scene disclosures](#ai-generated-scene-disclosures) to new a
 - Show Dan the **start and end frames plus the intended action** for approval before generating motion. Budget authorization does not replace frame approval. Materially different replacement frames require approval again.
 - Current stock choice (Dan, 2026-09-15): **Pexels and existing assets with known usage rights only; no paid stock service or subscription.** Use AI where the intended scene needs it. Keep a per-video generation total, including paid unsuccessful attempts. Gemini quality-review spend remains governed by its separate standing authorization.
 
-## The round method: small approval rounds, full render last (Dan, 2026-09-28)
+## Historical round method for decisions that still need review (Dan, 2026-09-28)
 
 - *"The reason why Codex is making way better videos than you is that it's taking a way more stepwise approach. Rather than trying
   to one-shot it and edit the video all in one, there are many small rounds of approval. I want you to copy this approach going

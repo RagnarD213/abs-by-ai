@@ -15,8 +15,8 @@ Config (JSON):
     "youtube_cover_url": "https://database.blotato.io/...jpg",
     "main": "2026-09-20T14:00:00.000Z",        # FB / IG main / TikTok
     "mirror": "2026-09-21T14:00:00.000Z",      # IG @abs.by.ai
-    "keyword": "ABS",                          # ManyChat keyword, Docs/MANYCHAT_KEYWORDS.md
-    "ai_generated": true,                      # YouTube + TikTok AI label: realistic AI footage only, not a labeled AI still (VIDEO-RULES.md)
+    "engagement_prompt": "Follow for more exercises you can do at home.",
+    "ai_generated": false,                     # YouTube + TikTok AI label: deception risk only (AI-modified person/transformation or fake real event, not object B-roll or AI music; VIDEO-RULES.md)
     "hook": "...", "body": "...", "close": "...",
     "tags": "#a #b",
     "youtube_description": "...",
@@ -49,6 +49,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ad_guard import AdGuardError, assert_organic  # noqa: E402
+from organic_engagement import apply_engagement, record_verified_release, schedule_matches
 from danrosefit_migration import api_key, call, fetch_schedules  # noqa: E402
 import release_phases as rp  # noqa: E402
 
@@ -97,10 +98,11 @@ def posts(v: dict) -> list:
     def cta(platform, fallback):
         template = (v.get("platform_ctas") or {}).get(platform, fallback)
         source = "instagram" if platform == "instagram_first_comment" else platform
-        return template.replace("{link}", link(source)).replace("{keyword}", v["keyword"])
-    lede = f"{v['hook']}\n\n{v['body']}\n\n{v['close']}\n\n"
-    ig = {"targetType": "instagram", "mediaType": "reel", "shareToFeed": True,
-          "firstComment": cta("instagram_first_comment", "See what you'd look like with a six-pack: {link}")}
+        return template.replace("{link}", link(source)).replace("{keyword}", v.get("keyword", ""))
+    lede = f"{v['hook']}\n\n{v['body']}\n\n{v.get('close', '')}\n\n"
+    ig = {"targetType": "instagram", "mediaType": "reel", "shareToFeed": True}
+    if (v.get("platform_ctas") or {}).get("instagram_first_comment"):
+        ig["firstComment"] = cta("instagram_first_comment", "")
     if v.get("instagram_cover_url"):
         ig["coverImageUrl"] = v["instagram_cover_url"]
     tiktok = {"targetType": "tiktok", "privacyLevel": "PUBLIC_TO_EVERYONE",
@@ -117,7 +119,7 @@ def posts(v: dict) -> list:
          lede + cta("facebook", "See what you'd look like with a six-pack. Free AI preview:\n{link}") + f"\n\n{v['tags']}",
          v["video_url"]),
         (IG_MAIN, "instagram", social_when, dict(ig),
-         lede + cta("instagram", "Comment {keyword} and I'll send you the free AI preview 👇") + f"\n\n{v['tags']}",
+         lede + cta("instagram", "") + f"\n\n{v['tags']}",
          v.get("instagram_video_url", v["video_url"])),
         (TIKTOK, "tiktok", social_when, tiktok,
          lede + cta("tiktok", "Free AI preview of your own six-pack, link in bio at AbsByAI.com 👇\n\n{link}") + f"\n\n{v['tags']}",
@@ -126,7 +128,10 @@ def posts(v: dict) -> list:
         (YOUTUBE, "youtube", v["main"], youtube, v["youtube_description"], v["video_url"]),
     ]
     # A film TikTok cannot take through Blotato is uploaded directly in TikTok Studio instead (Dan, 2026-10-14).
-    return [p for p in out if not (v.get("tiktok_direct") and p[1] == "tiktok")]
+    from platform_policy import platform_enabled
+    return [(account, platform, when, target, apply_engagement(v, platform, target, text), media)
+            for account, platform, when, target, text, media in out
+            if platform_enabled(platform) and not (v.get("tiktok_direct") and platform == "tiktok")]
 
 
 def tiktok_caption(v: dict) -> str:
@@ -175,8 +180,8 @@ def main() -> int:
         return 1
 
     required = ["content_type", "source", "slug", "title", "video_url",
-                "youtube_cover_url", "main", "keyword", "ai_generated",
-                "hook", "body", "close", "tags", "youtube_description"]
+                "youtube_cover_url", "main", "ai_generated",
+                "hook", "body", "tags", "youtube_description"]
     missing = [key for key in required if key not in v or v[key] in (None, "")]
     if missing:
         print("REFUSING - missing config fields: " + ", ".join(missing))
@@ -215,7 +220,7 @@ def main() -> int:
     plan, bad = [], 0
     for acct, platform, when, target, text, media in posts(v):
         clash = [i for i in items if acct_of(i) == acct and (i.get("scheduledAt") or "")[:16] == when[:16]]
-        done = [i for i in clash if marker in json.dumps(i)]
+        done = [i for i in clash if schedule_matches(i, marker, text, target)]
         if done:
             print(f"  done   {platform:9} {acct} {when}  (schedule {done[0]['id']})"); continue
         if clash:
@@ -239,10 +244,12 @@ def main() -> int:
     after = fetch_schedules(key); missing = 0
     for acct, platform, when, target, text, media in posts(v):
         hit = [i for i in after if acct_of(i) == acct and (i.get("scheduledAt") or "")[:16] == when[:16]
-               and marker in json.dumps(i)]
+               and schedule_matches(i, marker, text, target)]
         ok = (len(hit) == 1 and hit[0]["draft"]["content"]["text"] == text
               and same_media(hit[0]["draft"]["content"].get("mediaUrls") or [], media)
               and hit[0]["draft"].get("target") == target)
+        if ok:
+            record_verified_release(hit[0], v, "long-form")
         missing += 0 if ok else 1
         print(f"  {'OK  ' if ok else 'FAIL'} {platform:9} {when}  {hit[0]['id'] if hit else '—'}")
     print(f"\nverified: queue {len(after)} of {QUEUE_CAP}, {missing} problem(s)")

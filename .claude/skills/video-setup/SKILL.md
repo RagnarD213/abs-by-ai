@@ -9,9 +9,9 @@ For Abs By AI, first read `Docs/rules/thumbnails-covers.md`, `Docs/rules/publish
 Take a FINISHED organic/content video, long-form or a dedicated Short (usually an editor's final shared as a Google Drive link) all the way to scheduled on every platform: download and file it (project folder, Extreme drive and Google Drive), add it to the Edit Queue, prepare eight blind thumbnail choices with the shared Codex and Gemini mix and stop for Dan's pick, write the title, description with chapters and tags, and queue YouTube, Facebook, Instagram @danrosefit, and TikTok for release through Blotato. Use whenever Dan says a content video is "finished", "done", "final", sends a Drive link and asks to "queue it up", "set it up on all platforms", "put it in Blotato", "schedule it", or "get it on YouTube and everything else", even if he doesn't say "/video-setup". Paid ads go through /ad-setup; reviewing a cut is /revisions; thumbnails alone are /youtube-packaging; cutting Shorts is /shorts.
 
 
-## Setup handoff (Dan, 2026-11-29)
+## Setup handoff (Dan, 2026-12-10)
 
-Claude and Codex write video setup handoffs for Gemini in the official Antigravity app. Give Dan the starter prompt and let him start the session himself. Read the current [setup routing and blind thumbnail rules](../_shared/VIDEO-RULES.md#video-setup-handoffs-go-to-gemini-in-antigravity-dan-2026-11-29) before handing off or carrying out explicitly assigned setup. Reuse existing work and preserve approvals, cover picks and category-specific publishing rules.
+Every AI gives Dan a Codex starter for video setup. Dan starts the chat. Follow the [current setup ownership rule](../_shared/VIDEO-RULES.md#video-setup-handoffs-go-to-codex-dan-2026-12-10). Use approved marketing wording verbatim and flag any missing wording for Dan. Continue with the remaining technical steps.
 
 ## Setup is not a video edit (Dan, 2026-11-16)
 
@@ -23,7 +23,7 @@ Follow `AGENTS.md` and `_shared/VIDEO-RULES.md`, "Review-panel testing stays sil
 
 > **Shared writing rules (2026-10-06):** before writing, read `.claude/skills/_shared/WRITING-RULES.md`. It holds the rules every writing skill follows and the list of memory entries (`Docs/memory/`) to read. Where it and this skill disagree, the newer dated line wins.
 
-> **Image generation:** Follow the shared blind thumbnail rule for five Codex designs and three native Antigravity designs. See `_shared/VIDEO-RULES.md` and `_shared/IMAGE-GENERATION.md` for source rules.
+> **Image generation:** Follow the shared blind thumbnail rule for five Codex designs and three Google Flow designs. See `_shared/VIDEO-RULES.md` and `_shared/IMAGE-GENERATION.md` for source rules.
 
 Read `_shared/VIDEO-RULES.md` first.
 
@@ -35,7 +35,7 @@ descriptions and thumbnails… Before setting it up, though, make the thumbnail 
 Everything below ran end to end that day. Historical result: YouTube `b_bS9NdmL-g` (scheduled under the retired native-publication workflow for Sun 09-20 9 AM CT, thumbnails 5 vs 1 in Test & Compare), Blotato
 schedules 4413699 / 4413701 / 4413702 / 4413703; record in `BLOTATO_QUEUE_PROGRESS.md`.
 
-**Thumbnails.** Use the shared blind eight-option review with five distinct Codex designs and three distinct native Antigravity designs. Review actual past picks and preserve approved covers.
+**Thumbnails.** Use the shared blind eight-option review with five distinct Codex designs and three distinct Google Flow designs. Review actual past picks and preserve approved covers.
 
 **Blotato-only YouTube (Dan, 2026-10-01): there is NO Private holding upload any more. Blotato creates the one public
 YouTube video at release time (title, description, thumbnail, AI flag all travel in its YouTube target). Never upload to
@@ -107,7 +107,7 @@ upload master + TikTok copy + cover PNG with `blotato_create_presigned_upload_ur
 write `scripts/blotato/configs/<slug>.json` (copy `ds18-kettlebell-deadlift.json`), then
 `python3 scripts/blotato/organic_short_queue.py <config>` and `--apply`. It queues FB, IG @danrosefit, TikTok and the
 public YouTube release (Blotato account 46963) and verifies all four. The config also carries `"pinned_comment"`
-(Step 6c; the queue script ignores the field, the daily pinned-comment routine reads it). Shorts go out at the date and time in `Docs/SHORTS_RELEASE_CALENDAR.md` (9 AM, plus 6 PM in the two-a-day phases; dedicated and cut Shorts share slots; after the parent is public; no kitchen footage in phases 1 and 3); pick a slot with no
+(Step 6c; the queue script ignores the field, the YouTube pin backstop reads it). Shorts go out at the date and time in `Docs/SHORTS_RELEASE_CALENDAR.md` (9 AM, plus 6 PM in the two-a-day phases; dedicated and cut Shorts share slots; after the parent is public; no kitchen footage in phases 1 and 3); pick a slot with no
 same-minute post on those accounts.
 
 **Fixing a wrong-path upload:** the upload token cannot change an existing video's visibility (no `youtube` scope).
@@ -145,7 +145,7 @@ Switch it in Studio (`studio.youtube.com/video/<id>/edit` → Visibility → Pri
 
 **YouTube thumbnail capitalization (Dan, 2026-10-28): capitalize the first letter of every word, including short words such as At, In, To, Me and And; preserve proper names and acronyms. Example: "This Boring Daily Routine Got Me Abs At 41." This replaces the older all-caps recipe below.**
 
-The Antigravity setup owner uses three native designs and five Codex designs under the shared blind rule. If the Codex set is missing, give Dan the image-only starter prompt. Show all eight together and record Dan’s pick. The pick is saved as `<title> - thumbnail FINAL.jpg` (1280x720 JPEG, under 2 MB) in
+Codex prepares five designs and three Google Flow designs under the shared blind rule. Show all eight together and record Dan’s pick. The pick is saved as `<title> - thumbnail FINAL.jpg` (1280x720 JPEG, under 2 MB) in
 `social media graphics/youtube/thumbnails/<title>/` and used for Blotato's `youtube_cover_url`.
 
 Dan's standing mix (updated 2026-10-25): **two distinct AI images of Dan in the topic, one real pool OR studio photograph, and two history-guided Codex choices.** The discretionary choices may also be AI Dan; do not fill them mechanically with no-Dan concepts. All five must be different designs. Review actual recent picks and selected images first; the five Calories Shorts C picks are a current reference. Read `/coverimage` and `/youtube-packaging` for the full quality and source rules. The older recipe below is an asset reference, not the current required source count or mix.
@@ -186,10 +186,8 @@ It imports the Ad 5 `build_clean.py` for the studio looks and reuses assets, so 
   sheet** (set starts, rests, the CTA — the editor's .srt is often from an earlier cut); a how-to paragraph; a link to
   the related explainer video when one exists; the AI-image disclosure line when an AI goal image appears; subscribe
   CTA; 3–5 hashtags.
-- **Pinned question comment (Dan, 2026-10-11), every video, long-form and Short:** write one question about this
-  video's topic that a viewer can answer in a few words, and save it in the config as `"pinned_comment": "<text>"`.
-  Rules for the question: `Docs/PINNED_COMMENTS.md` (through `dan-voice-writer`, under 180 characters, no link, no em
-  dash). YouTube has no video to comment on until Blotato releases it, so nothing is posted now: see Step 6c.
+- **Engagement:** Choose either one question viewers can answer from experience or one concrete follow benefit. Use the Dan-voice workflow and save the plain text as `"engagement_prompt"`. The queue helpers adapt the wording to each platform. See [the engagement policy](../../../Docs/PINNED_COMMENTS.md).
+
 - **Schedule (Dan, 2026-10-28, replaces the 10-17 Sunday+Wednesday rule):** 9 AM America/Chicago, one long-form per day, on the long-form days of the dated phase (Sun+Wed to Nov 25; Sun+Wed+Fri Nov 26 to Jan 31, never Dec 25; Sunday from Feb 1; code `scripts/blotato/release_phases.py`). A revised replacement uses one slot. The dated calendar Dan approved is `Docs/LONGFORM_RELEASE_CALENDAR.md`: use the date it gives this video. **Kitchen footage (the fridge/cabinet kitchen set) never goes in phase 1 (before Nov 26) or phase 3 (Dec 26 to Jan 31)** except How I Make My Daily Salad and its Shorts: set `"kitchen": true` on its waitlist entry and book it in phase 2 or later. A video not on the calendar goes on the next free long-form day of an allowed phase; Sundays get the stronger films and Wednesdays the weaker ones (memory `longform-strength-ranking`). Facebook, Instagram and TikTok follow the next day at noon (Monday after Sunday, Thursday after Wednesday, Saturday after Friday; 9 AM is a Shorts slot); `longform_queue.py` sets both. Read back every saved time. Verify the YouTube video is public on release day; if it is not, postpone the other platform posts before they go out. @abs.by.ai retired 2026-09-24; never queue it.
 
 ## Step 4: RETIRED (2026-10-01), no YouTube holding upload
@@ -198,7 +196,7 @@ Dan dropped the Private holding copy: it duplicated what Blotato's YouTube targe
 thumbnail via `youtube_cover_url`, `ai_generated`), and it was a separate video that nothing carried over to the public
 one. Do not run `scripts/youtube/upload.js` for organic content. Check the title, description, chapters and thumbnail
 file carefully before the Blotato write instead, since the first YouTube id exists only after release.
-(`--synthetic` rule still applies: `ai_generated` true ONLY for realistic AI footage, per `_shared/VIDEO-RULES.md`
+(`--synthetic` rule still applies: `ai_generated` true ONLY for genuine deception risk (AI-modified Dan/person transformations or realistic fabricated real-world events, never object/food B-roll, sets, or AI music), per `_shared/VIDEO-RULES.md`
 "AI label on uploads".)
 
 ## Step 5 — Blotato release queue (YouTube + Facebook + IG + TikTok)
@@ -214,8 +212,7 @@ incomplete organic setup. Confirm the schedule by reading it back before reporti
    stream-copied) for Blotato only; YouTube still gets the master. Confirm frame count, duration and audio packets
    match the master.
 2. Write `scripts/blotato/configs/<slug>.json` (fields documented at the top of `scripts/blotato/longform_queue.py`):
-   hook / body / close in Dan's voice, ManyChat keyword per topic (`ABS` for ab content; the table is in
-   `Docs/MANYCHAT_KEYWORDS.md`), `ai_generated` same as YouTube's synthetic flag (same rule: AI footage only, not a labeled AI still).
+   hook / body / close in Dan's voice, `engagement_prompt`, `ai_generated` same as YouTube's synthetic flag (same rule: AI footage only, not a labeled AI still).
 3. `python3 scripts/blotato/longform_queue.py <config>` (dry run: slot clashes + the 200-post cap), then `--apply`.
    The current helper covers the four non-YouTube accounts. Queue the connected YouTube account through Blotato too,
    using the same release time and media, and verify all five schedules on a fresh pull. Do not fall back to YouTube
@@ -252,20 +249,12 @@ Runs AFTER release, on the public Blotato-created video (Dan 2026-10-01). Worked
      test and upload the English captions" line in the coordination entry for the publish day (captions: Studio
      Subtitles, **Upload file**, never the Languages page: setting the video language there turned on auto-dubbing, 09-30).
 
-## Step 6c: the pinned question comment (written now; the daily routine posts and pins it)
+## Step 6c: Engagement and verification after release
 
-Every public video carries one pinned comment from the channel that asks the viewer a question (Dan, 2026-10-11). It can
-only be posted after release, and only in Chrome: the YouTube API cannot pin. Full procedure: `Docs/PINNED_COMMENTS.md`.
-
-1. **Now:** the config has `"pinned_comment"` (Step 3; for a Short, add it when you write its config). No field, no "done".
-2. **Receipt row, required:** `Pinned comment: "<text>". Posts and pins automatically after release (routine
-   youtube-pinned-comment-daily).`
-3. **After release it is automatic.** The Claude routine `youtube-pinned-comment-daily` runs
-   `node scripts/youtube/pinned_comment_gap.js` every day at 9:40 AM Central, posts and pins the question on each new
-   public video, and records it in `scripts/youtube/pinned_comments.json`. Do not put "pin the comment" on the board.
-4. **Release check:** whoever verifies the release runs `node scripts/youtube/pinned_comment_gap.js`. The video must
-   not be listed more than 24 hours after release. If it is, the routine failed: do it by hand per the doc and report it.
-5. Content videos only. Ads are unlisted and get no comment.
+1. Save the exact first comment or caption prompt and placement in the setup receipt. Use `engagement_prompt` for new work. Record whether the approved film itself contains the ask.
+2. Instagram and Facebook carry the prompt in the caption and scheduled first comment. TikTok uses the caption. YouTube uses “subscribe” and the release check attempts the matching comment once the video is public.
+3. Read back the scheduled caption and supported first-comment field and compare the media, cover, account and date. Confirm actual comment and pin separately after release.
+4. Follow [the engagement policy](../../../Docs/PINNED_COMMENTS.md) for retries, visible YouTube pins and measurement.
 
 ## Step 6b: the sixpackabs.com article (write and commit now; the daily routine publishes it)
 

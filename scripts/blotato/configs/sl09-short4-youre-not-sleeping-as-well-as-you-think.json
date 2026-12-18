@@ -10,7 +10,7 @@
   "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/2d32b3d1-5a66-44a5-8230-5b5466a16f19.jpg",
   "main": "2026-11-23T15:00:00.000Z",
   "keyword": "SLEEP",
-  "ai_generated": true,
+  "ai_generated": false,
   "hook": "You're probably not sleeping as well as you think. You've got to buy a sleep tracker, even if it's not the Oura Ring.",
   "body": "Most of you are where I was a few years ago: in denial. You think you're sleeping okay and getting enough, but if you're like the average person you probably aren't. Getting a sleep tracker is like going from never weighing yourself to weighing yourself every day, you see the problem, and you see the specific things triggering it, like how your REM sleep changes when you drink alcohol, eat late at night or get stressed out. You'll be surprised, and you can adjust based on the data.",
   "close": "Share this with a friend who swears he sleeps fine.",

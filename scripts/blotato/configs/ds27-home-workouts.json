@@ -4,7 +4,7 @@
   "slug": "ds27-home-workouts",
   "title": "Too Busy To Work Out? Cancel Your Gym Membership",
   "master_sha256": "2b67b02fb7eb2bf4f911dcb7c3cbf7dce1dd5cc55317dc859357becb5ed130a6",
-  "ai_generated": true,
+  "ai_generated": false,
   "kitchen": false,
   "gym": false,
   "captions_burned_in": true,

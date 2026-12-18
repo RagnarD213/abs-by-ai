@@ -10,7 +10,7 @@
   "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/f39b2c6a-710b-40fc-9992-75e16a02e3e1.jpg",
   "main": "2027-01-03T00:00:00.000Z",
   "keyword": "FOOD",
-  "ai_generated": true,
+  "ai_generated": false,
   "realistic_ai_footage": true,
   "kitchen": false,
   "gym": false,
