@@ -7,6 +7,8 @@ Read by the morning brief (`Docs/BOARD_MORNING_MAINTENANCE.md`, decide-or-drop a
 
 ---
 
+- **All American Greens S05: Top 3 Superfoods (Decision since: 2026-12-19).** [Choose from the 12 revised counter pairs](http://127.0.0.1:19472/) before the full vertical render. Watch the change at 0:13 to 0:16. I recommend 03, maple with white plates.
+
 
 
 
