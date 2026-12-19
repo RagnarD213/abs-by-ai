@@ -128,6 +128,7 @@ try {
     }
   });
   app.use(aagCheckout.router());
+  aagCheckout.startStoreNotices();
   setInterval(() => { aagCheckout.sweep().catch(e => console.error('AAG sweep error:', e.message)); }, 60 * 60 * 1000).unref?.();
   setTimeout(() => { aagCheckout.sweep().catch(e => console.error('AAG sweep error:', e.message)); }, 120 * 1000).unref?.();
   console.log('All American Greens order form mounted (' + aagCheckout.mode + ' mode)');

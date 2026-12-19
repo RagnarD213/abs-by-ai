@@ -1057,7 +1057,23 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     return r;
   }
 
-  return { router, sweep, mode: MODE, internals: { createOrder, processPaidInvoice, handleEvent, summary, account, accountLink, prices, createShopifyOrder,
+  function startStoreNotices() {
+    if (MODE !== 'live' || !db || !RESEND || SHOP !== '1yar3v-ie.myshopify.com' ||
+        !BACKORDER_DELAY || VARIANTS.greens !== '68915171754306') return;
+    const check = require('./shopify-greens-notice').createStoreNotices({
+      db, shopify, log,
+      deliver: (order, key) => send(order.email, 'Shipping update for order ' + order.name,
+        shell('All American Greens shipping update',
+          '<p>The All American Greens in order <b>' + esc(order.name) + '</b> is on backorder. ' +
+          'Please expect a shipping delay of <b>' + esc(BACKORDER_DELAY) + '</b>.</p>' +
+          '<p>This delay applies only to All American Greens.</p>'), FROM, key)
+    });
+    const run = () => check().catch(() => log.error('Shopify Greens backorder check failed. Will retry.'));
+    setTimeout(run, 15000).unref();
+    setInterval(run, 120000).unref();
+  }
+
+  return { router, sweep, startStoreNotices, mode: MODE, internals: { createOrder, processPaidInvoice, handleEvent, summary, account, accountLink, prices, createShopifyOrder,
     confirmationEmail, reminderEmail, renewalEmail, cancelEmail, failedEmail, upgradeEmail, upgrades, restateGoogleAdsGrossProfit, computeGrossProfit,
     variantsReady: () => variantsReady(VARIANTS) } };
 }
