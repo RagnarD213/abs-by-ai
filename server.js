@@ -5531,12 +5531,7 @@ async function buildBlueprintEmailPayload(email, { includePreview = false } = {}
   const previewBlock = showPreview
     ? `${welcomeImageBlockHtml(email)}<p style="font-size:12px;color:#666;margin:6px 0 18px;text-align:center">The preview is an AI-generated visualization for motivation, not real results.</p>`
     : '';
-  const senderHeader = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px;border-collapse:collapse"><tr>
-  <td style="padding-right:12px;vertical-align:middle"><img src="${BLUEPRINT_AVATAR_URL}" alt="Dan Rose" width="48" height="48" style="width:48px;height:48px;border-radius:50%;display:block;object-fit:cover"></td>
-  <td style="vertical-align:middle"><div style="font-size:15px;font-weight:700;color:#111;line-height:1.25">Dan from sixpackabs.com</div><div style="font-size:12.5px;color:#666;line-height:1.25">danrose@sixpackabs.com</div></td>
-</tr></table>`;
-  const innerHtml = `${senderHeader}
-<p>Hey, it's Dan.</p>
+  const innerHtml = `<p>Hey, it's Dan.</p>
 <p>Your 90-Day Six-Pack Blueprint is ready. Click below to download it:</p>
 <p style="margin:20px 0"><a href="${BLUEPRINT_PDF_URL}" style="display:inline-block;padding:13px 22px;background:#15803d;color:#ffffff;font-weight:700;text-decoration:none;border-radius:10px">Download Your 90-Day Six-Pack Blueprint</a></p>
 <p style="font-size:13px;color:#555;word-break:break-all"><a href="${BLUEPRINT_PDF_URL}" style="color:#2f5fe0">${BLUEPRINT_PDF_URL}</a></p>
@@ -5610,10 +5605,6 @@ async function sendBlueprintEmail(email, { includePreview = false } = {}) {
         subject: payload.subject,
         html: payload.html,
         text: payload.text,
-        headers: {
-          'List-Unsubscribe': `<${unsubscribeUrl(email)}>`,
-          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
-        },
       }),
     });
     if (!res.ok) { console.error('Resend error (blueprint):', res.status, (await res.text()).slice(0, 300)); return false; }
