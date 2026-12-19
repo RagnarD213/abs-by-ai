@@ -32,7 +32,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [January testimonials | Unified Follow-ups](handoff-20261216-testimonials-unified.md) · 2026-12-16. Dan starts in the existing M6 Unified Follow-ups task. Use its single tracker. GPT-6.3 Astra, High.
 
 
-- [How To Use The Glute Bridge Machine, SFC Setup](handoff-20261215-ds85-glute-bridge-machine-setup.md), 2026-12-15. Round 4 approved. Dan starts Codex on M6 with eight blind covers.
 
 
 

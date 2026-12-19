@@ -4852,13 +4852,13 @@
    "claude": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-85.json, then execute Handoffs/video-editing/DS-85-how-to-use-the-glute-bridge-machine.md for \"How To Use The Glute Bridge Machine\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
    "codexModel": "GPT-6.1 Sol, high",
    "codex": "Read Handoffs/video-editing/00-RULES.md and Media/footage-index/shoot-20261023/queue-jobs/DS-85.json, then execute Handoffs/video-editing/DS-85-how-to-use-the-glute-bridge-machine.md for \"How To Use The Glute Bridge Machine\". Use its verified Extreme working sources and approved shared library IDs. Select the best performance across all recorded takes and hooks; preserve the filmed wording and any correction noted in the map. Follow the applicable first-review/first-minute and asset approval stages, run required checks, deliver the review, and update the queue. No publishing or setup in this editing task.",
-   "state": "finalized",
+   "state": "uploaded",
    "note": "Dan approved How To Use The Glute Bridge Machine on 2026-12-15. Round 4 master 59.4594 s, SHA-256 75a57133cc40716f48377e4b7de881f478f51a88b933d803b924e4fbce6c089d. Dedicated organic Short. Setup pending in Handoffs/handoff-20261215-ds85-glute-bridge-machine-setup.md. Cover choice pending.",
    "unattended": false,
    "intakeKey": "SHOOT-20261023-10",
    "order": 187,
-   "updated": "2026-12-15",
-   "rev": 14,
+   "updated": "2026-12-19",
+   "rev": 15,
    "syncedRev": 2,
    "by": "Codex",
    "hold": "",
@@ -4866,7 +4866,7 @@
    "gemini": "Read `AGENTS.md` (all of it: from line 110 to the end if the startup hook did not load it) and `Handoffs/video-editing/00-RULES.md`, then execute the handoff `Handoffs/video-editing/DS-85-how-to-use-the-glute-bridge-machine.md` for DS-85 \"How To Use The Glute Bridge Machine\". Use `.claude/skills/longform-edit/SKILL.md` for take selection, audio and colour, and `.claude/skills/shorts/SKILL.md` for vertical finishing as the method, plus any skill the handoff names. Before any render, pick the Mac with `editroute.py pick` and take a slot with `editcap.py acquire DS-85`. Follow every standing video rule in `.claude/skills/_shared/VIDEO-RULES.md`, run every gate and an independent review, then deliver a review page, set `queue.py set DS-85 delivered --by Gemini` and stop for my review. Never upload, schedule or publish.",
    "editor": "Codex",
    "needs": "",
-   "completed_at": 1797380978.665982
+   "completed_at": 1797713028.02057
   },
   {
    "id": "DS-86",
