@@ -11,18 +11,24 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [All American Greens Upsell 3: ACV Detox Gummies (WV-11), Round 10](video-editing/WV-11-round-10-Codex-M2.md), December 19, 2026. **OPEN for Dan to start in Codex, GPT-6.3 Astra, Max effort, on M2.** 06 plate and 07 kitchen on camera, smile ends after the second nod, Codex redoes the 09 gummies as real objects in the palm with an A/B against camera. No Flow 1080p upscales; sparkle check required.
-- [I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape.](handoff-20261219-ro40-im-41-lfc-setup.md) December 19, 2026. **OPEN for Dan to start now on M6 in Codex.** Organic setup, GPT-6.3 Astra, High effort, Standard speed. Round 10 approved. Present eight blind thumbnails and wait for his choice.
+- [Great Again T • all finished ads](handoff-20261219-gat-finished-ads.md), Dec 19. **Dan starts on M6 now.** Existing $5/day campaign. Reconcile 18 uploads with eight submitted ads. This supersedes old campaign selection, budget and in-feed setup notes for these placements.
+- [Skydive • remaining Great Again T and All American Greens checkout tests](handoff-20261219-skydive-funnel-tests.md), Dec 19. **Dan starts when both funnels are ready.** Includes the two Greens live cases. The December 18 technical checklist is reference only. Do not run it separately.
 
-- [All American Greens L01: Top 3 Superfoods That Detox Your Body (RA-36), Round 3](handoff-20261218-ra36-aag-l01-r3-counter-title-codex.md), 2026-12-18. **OPEN for Dan to start in Codex, GPT-6.3 Astra High on M2.** Replace the opening card with the VSL-style camera pan down onto the counter titled "Top 3 Green Superfoods You Need To Eat Every Day", keep the rest of Round 2, verify Claude's arsenic card without the two tags, review and stop before the full film.
+- [Why Bulking Is a Scam, Round 7](handoff-20261219-ro42-bulking-r7-disclosures.md), December 19, 2026. **OPEN for Dan to start on M6.** Correct on-screen AI lines only. Round 6 is unapproved. Setup is on hold.
+
+
+
+
+
+- Joint Vigor VSL AD R38, December 19, 2026. **OPEN for Dan to start in Codex on M6.** GPT-6.3 Astra, Max effort, Standard speed. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261219-JOINT-VIGOR-VSL-AD-R38.md`.
+
+- [All American Greens L01: Top 3 Superfoods That Detox Your Body (RA-36), Round 3](handoff-20261218-ra36-aag-l01-r3-counter-title-codex.md), updated 2026-12-19. **OPEN for Dan to start in Codex, GPT-6.3 Astra High on M2.** Open on a three-item counter: the VSL plates plus at least ten different options, with the VSL-style pan and counter title "Top 3 Green Superfoods You Need To Eat Every Day". Show the hidden change to the five-food counter (three revealed, two concealed). Keep the rest of Round 2. Stop for Dan's counter pick before the full film.
 
 - [All American Greens S08: Why 90% Of Americans Must Detox (RA-50), Round 3](handoff-20261218-ra50-round3-w2-v3-opening-pointing-takes.md), 2026-12-18. **OPEN for Dan to start in Codex, GPT-6.3 Astra High (or Gemini 4 Neon High) on M2.** Lock Round 2 picks (`W2` Light European White Oak counter, `V3` Rich Broadcast Bass voice, Colour `B`, Tub Forest Green & Gold VSL graphics, 4.94s waving American flag VSL end screen), inspect all alternate opening pointing takes in `C1995.MP4` (`705-793s`), present playable `W2+V3` pointing-take comparisons alongside the full ~58s Round 3 cut, pass gates and independent `xreview`, and stop for Dan's approval.
 
 - [All American Greens S04: Take The Detox Quiz (RA-46), Paid Ad Setup](handoff-20261218-ra46-aag-s04-ad-setup.md), 2026-12-18. **OPEN for Dan to start in Codex, GPT-6.3 Astra High on M6.** Round 4 final master (`58.73s`, `9:16`, Option A `A0447` locked) ready on M6. Present eight blind vertical thumbnails first, upload Unlisted HD after Dan's pick, and verify Detox Quiz destination URL before adding to campaign `24652323751` ad group `202992926797`.
 
-- [All American Greens: 3 Toxin-Containing Foods You Should Avoid, Round 7](handoff-20261218-ra37-aag-l02-ad-r7.md), 2026-12-18. **OPEN for Dan to start in Codex, GPT-6.2 Sol High.** M2 on Extreme only. Append the standard 10-second flag and iPhone end graphic to the reviewed landscape ad.
 
-- [All American Greens live checkout test transactions (2 live tests)](handoff-20261218-aag-live-checkout-test-transactions.md), 2026-12-18. **OPEN: start now. Codex on M6, GPT-6.3 Astra, Medium effort, Standard speed.** Run 2 live checkout tests (Free First Month `$9.99` with 60-day trial plus One Tub `$97`), verify confirmation page and emails (4 to 6 week delay plus 60-day rebill) and `aag-backorder` Shopify orders, then refund in Stripe and cancel test subscription and Shopify orders. Never accept Supliful SKUs (Eternal Burn or Great Again T).
 
 
 - Joint Vigor Upsell 1 AD R7, December 18, 2026. **OPEN for Dan to start in Codex on M6.** GPT-6.3 Astra, High. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261218-OTO1-AD-R7-CODEX.md`. M2 private review of thinner, worn cartilage and the corrected overlay.
@@ -33,7 +39,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 - [January testimonials | Unified Follow-ups](handoff-20261216-testimonials-unified.md) · 2026-12-16. Dan starts in the existing M6 Unified Follow-ups task. Use its single tracker. GPT-6.3 Astra, High.
 
 
-- [How To Use The Glute Bridge Machine, SFC Setup](handoff-20261215-ds85-glute-bridge-machine-setup.md), 2026-12-15. Round 4 approved. Dan starts Codex on M6 with eight blind covers.
 
 
 
@@ -45,7 +50,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 
 
-- Joint Vigor VSL AD R36, December 17, 2026. **OPEN for Dan to start now on M6.** Codex GPT-6.3 Astra, Max effort, Standard speed. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261217-JOINT-VIGOR-VSL-AD-R36.md`. Check motion and complete Fable and Neon reviews before Dan sees the hosted page.
 
 
 
@@ -455,6 +459,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 6](video-editing/RA-38-round-6-stacked-cookies.md), 2026-12-19. Started by Dan on M6. Codex 01a28fa4, production on M2.
 
 - [All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 5](video-editing/RA-38-round-5-open-hands.md), 2026-12-18. Started by Dan on M6. Sole editor Codex 01a28a8a, production on M2.
 
