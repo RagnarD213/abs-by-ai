@@ -60,7 +60,7 @@ EXPECTED_SHA256 = {
 }
 
 # ---------------------------------------------------------------- central configuration
-LAUNCHED = False  # False => noindex,nofollow on every page. Flip to True at launch, rebuild, push.
+LAUNCHED = True  # Synced with live Shopify theme #196663869762 (launched 2026-12-18).
 POSTHOG_KEY = 'phc_s3ZXKWHRFQVqK6pYRBRBKtc2ex7LL78CFMHtCfENEQrU'
 SUPPORT = 'support@sixpackabs.com'
 
@@ -106,14 +106,14 @@ CFG = {
     'shipping': 999,
     'monthly': 6700,
     'support': SUPPORT,
-    'ads': {'id': 'AW-18361229851', 'label': ''},  # OPEN: add All American Greens Google Ads conversion label when created
+    'ads': {'id': 'AW-18361229851', 'label': 'gn-sCO6ukM4dEJvEqLNE'},
     # Drop final YouTube IDs or Shopify CDN mp4 URLs + revealAt seconds here when videos finish editing:
     'videos': {
         'sales': {'youtubeId': 'M-fQKJHsmgc', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-sales-poster.jpg', 'revealAt': 1024.5},
-        'upsell-1': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
-        'upsell-2': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
+        'upsell-1': {'youtubeId': '5zL-DM-cGCg', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-packs.jpg', 'revealAt': 459.192},
+        'upsell-2': {'youtubeId': 'QIn7LiWXKrM', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-eternal-burn.jpg', 'revealAt': 594.56},
         'upsell-3': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
-        'upsell-4': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
+        'upsell-4': {'youtubeId': '65_YpOk2t2w', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-abs-by-ai-poster.jpg', 'revealAt': 309.65},
     },
     # Drop exported film still filenames (relative to prototype/assets, prototype/letter-art, or live/) here when ready:
     'filmStills': {
