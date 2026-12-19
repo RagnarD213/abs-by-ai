@@ -51,7 +51,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 
 
-**[RO-40:R10:M6:Codex01a27c3d:2026-12-16:Dan-review](http://127.0.0.1:10750/)**
 
 
 

@@ -75,6 +75,7 @@ The opening and four 1080p chapter clips passed independent inspection. The open
 **Codex: GPT-6.1 Sol, high effort.**
 > CONTENT (LFC). Name this chat "I'm 41. If I LFC R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md`: cut "I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape." from the 11/13 green-screen shoot, rolls C1914 + C1915. Use `$long-form-content-edit` with the long-form green-screen standard (`.claude/skills/longform-edit/reference/longform-greenscreen-standard/README.md`). Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.
 
+
 ## Round 3 opening review, December 2
 
 [Play the 62-second opening and four later list reveals](http://127.0.0.1:10242/). Balanced color and Voice C fitted with bass lift carry forward. Dan’s opening, graphics and eating-scene decisions are pending.
@@ -140,3 +141,74 @@ December 5. [Watch the revised 6:15 film](http://127.0.0.1:10580/). The full 108
 ## R8 background selection and revised scenes on M2
 
 December 6. [Review the five backgrounds and three revisions](http://127.0.0.1:10648/). Dan requested three clear gym choices and two other settings before applying one throughout the presenter footage, including the closing. A is the daylight machine gym, B the industrial gym, C the free-weight room, D the walnut studio and E the pool terrace. The same final line uses the existing house key and bass-lifted Voice C. Updated scenes show a steadier cable curl at 2:13, poolside lunges before the handle push-ups at 2:29, and chips, trail mix and dried fruit on the left of the 4:11 snack comparison. Eggs and sardines stay on the right. The full cut awaits the background choice. M2 working folder is /Volumes/Extreme/_edit_work/RO-40/r8. Carry the existing 1:50 hand reset and 3:04 framing checks into the new presenter pass.
+
+## R8 Daylight Gym approval
+
+December 10. Dan chose **A, the Daylight Gym**, for all presenter backgrounds including the closing. Finish the full R8 on M2 with the three revised scenes and existing approvals. The five-option page contains samples only.
+
+## December 11 · Full R8 review
+
+[Watch the full Daylight Gym cut](http://127.0.0.1:10660/). The 6:15 M2 export matches the served file, SHA-256 608e4b1b00d70595112783548beaf2b40c9fe8bb533a9ac4b4117d540a62730f. Dan received the link in the requesting chat. Check 2:09–2:17, 2:25–2:37, 4:09–4:24 and 6:10–6:15. The before-card crops, optional captions over the food-card time ranges and 34.9% cutaway coverage are open for review. Final clearance pending.
+
+## R9 | Full editorial review and repair plan
+
+December 11, 2026. Dan requested GPT-6.3 Astra for this revision. R8 is the timing reference. The new background is still a choice. Use the same presenter take, lighting, sound and graphic timing across the alternatives. Compare both a clean presenter passage and a list reveal, so the choice works in both compositions. Keep a clear background with room around the head and hands. Retain the house key, Balanced presenter color and fitted Voice C with bass lift.
+
+### Picture and sound
+
+| R8 time | What changes | How to judge the result |
+|---|---|---|
+| 0:04–0:15 | C1914 S01 runs continuously. Hold one position and scale from the list entrance through the cut to the photos. Animate the list independently. | No sideways step at 0:08.94 or size change at 0:09.94. Check the board title, blur, margin and progress bar during motion. |
+| 0:15–1:59 | Remove the timer-driven crop changes. Use the original medium shot through each thought. Bridge actual take changes with relevant detail shots where a hand or posture resets. | Check the before/after gap and full body framing in each photo. Match both lifting shots for exposure. Keep the two individual X marks. Remove the 0.70 s tight return after the machine footage. |
+| 2:09–2:18 | Extend the strict curl through the source join at 2:15.97. If the working range ends, extend the preceding exercise and move the curl later. | Return directly to one settled shot. No 13-frame presenter flash, pause between reps or duplicate footage. |
+| 2:23–2:54 | Match the pool lunges, handle push-ups, squat and elevated push-ups from source. Hold the same framing through the list exit. Extend the second workout over the 2:48.20–2:49.10 flash. | Natural skin, detail in sunlit paving and shaded arms, consistent pool color. Confirm active exercise every 0.5 seconds. |
+| 2:58–3:10 | Bridge the change from C1914 to C1915 with the 15 to 20 to 25 minute progression. Tighten the breath after “up” and before “You build up gradually.” | The spoken gap measures about 0.68 s in the R8 transcript. Check the waveform and keep the full consonants. Recheck the first word and lip sync after the cut. |
+| 3:19–4:31 | Check the salad and all three food graphics. Use one continuous, full-frame shot of visibly colored electrolyte mix dissolving in water. Remove the split screen. Widen the label area at 3:48 and 4:26 and check every row at 4:11. | The powder, pour and change in the water must be obvious. No generic white scoop. The last letter of “Hard-Boiled” crosses the row edge on both the drinks and recap versions. Verify padding at full resolution and on a phone with optional captions. |
+| 4:36–5:19 | Remove the discouraged reaction at 4:47. Illustrate tracking a small change with a neutral scale detail or simple progress graphic. Eliminate automatic reframes at 4:55.36 and 5:04.64. | The picture communicates catching a change early. No negative reaction, repeated scale footage, or unsupported actual weigh-in data. |
+| 5:19–6:15 | Lift the dark shoulder press, use fresh training detail for the frequency claim and the real supplement stack on the supplements line. Check the full 5:41–5:48 area, including the 4:3 concern. Maintain a stable close. | One consistent 16:9 canvas. Preserve gesture continuity, source proportions and clear study attribution. Check the end of the last sentence. |
+
+### How R9 will be judged
+
+1. Compare equivalent passages against Claude’s approved RO-24 R5 and the best verified available Neon example. Match shot purpose, pace, graphic readability and foreground separation. Record any missing comparison honestly.
+2. Examine every real take boundary, every change of crop and every transition into and out of a graphic. Flag every presenter return shorter than 1.5 seconds for visual review. Watch several seconds on both sides in motion at normal speed. A cut listed in the edit plan can still be a defect.
+3. Judge each cutaway against the spoken words and adjacent shots. Check light and dark detail, skin, neutral surfaces and saturation individually. Check the pool footage together. Replace a shot if the correct action or usable color is absent. Aim for the house coverage target with useful examples.
+4. Inspect every graphic at entry, full hold and exit, at 1080p and phone size. Check the actual text against its own container, captions, picture edges, face and hands. Check all references to a repeated template.
+5. Review the actual export silently end to end, including sound measurements, speech, subtitle timing and sync. Get a separate independent review of the same file. Resolve all defects before calling it ready for publication. Verify the owner link and post it in the requesting chat with changes and time ranges.
+
+## R9 review samples, December 11
+
+[Compare A through E and watch the repair reel](http://127.0.0.1:10749/). The 2:57.177 sample is ready for Dan's background choice. It is not the full movie. The M2 working directory is /Volumes/Extreme/_edit_work/RO-40/r9. The exact review file is samples/RO-40-R9-Choices.mp4 with SHA-256 c808db2193ed3b3089cb6c9f8d43e049048c360c5f670ba8a1f79c61798e2e39. All 5,310 frames decoded. Normal-speed muted playback and 17 scene buttons passed, the owner player was returned to paused and sound-ready, and the M6 mirror hash matches. Independent review and answers passed xreview check for this sample file only.
+
+The first 36 seconds compare Window gym, City loft gym, White gym, Sunlit home and Slate & oak. E illustrates the later excerpts. Dan preferred B and requested darker alternatives on December 12. Review the 2:04 to 3:07 workout passage in continuity, the drink and snack boards, the continuous yellow electrolyte illustration with disclosure, the weigh-in, and the 5:45 return. The deck-chair before uses the complete original, which ends above the waistband. The wider ride frame retains the available arm. The earlier drinking pause now has a reduced mouth click. Keep the approved bass lift.
+
+For the next stage, use r9/recipe/repair.py, nine.py, art.py and the updated r9/qa/voice-c-r9.wav, including the cleanup in finish.py. Never run audio() alone over the corrected WAV. The R8 clock loses frames 5528–5535 of room tone. R9 source conform checks report 11,239 frames, 43.89% planned cutaway coverage and no presenter return under 1.935 s. These are plan measurements. Confirm them on the full movie, recheck the drinks pause, the 0:27 board-to-bulk join, the corrected sidecars and the approved footage in context. Run full gates including exact-file independent review before calling it ready for publication.
+
+## December 12, 2026 | Darker gym comparison
+
+Dan preferred City Loft Gym and then asked to compare darker gyms that keep daylight and contrast with his gray tank. [Compare original B, Warm City Loft B1, Oak & Steel B2 and Factory Loft B3](http://127.0.0.1:20749/). Centered and off-center stills checked. Dan made the final choice on December 15.
+
+## December 15, 2026 | A, Window Gym confirmed
+
+Dan chose the first seven seconds of the [round 9 reel](http://127.0.0.1:10749/). Use Window Gym from `r9/assets/A.jpg`, Pexels 7031706, throughout the keyed presenter scenes including the close. This replaces all previous background decisions. Preserve the approved Balanced picture and fitted Voice C with bass lift. Apply the current people-only disclosure rule. Dan started [Round 10](RO-40-R10-window-gym.md) in Codex chat 01a27c3d-09eb-74e0-9cc8-8ec098e13e66. Initially queued on M2. Source image, comparison film, A excerpt and clean narration hashes verified. Next, check admission and build the full cut in a fresh r10 folder, then verify and deliver it in the same chat.
+
+## December 15, 2026 | Round 10 moved to M6
+
+Dan said “Move this edit to the M6”. This replaces the machine and runtime instructions in the original brief. Same chat and same original Round 9 A, Window Gym. M2 waiter stopped and released before transfer. Keep the originals and earlier review pages. The verified M6 working copy is `/Users/danrrose/Projects/_edit_work/RO-40`. 2,094 files, 23,899,403,525 bytes, SHA-256 matched to M2. See `transfer/checkpoint.json`, `transfer/verified.json` and `transfer/active-paths.json`. 127 local inputs checked including 75 foreground pieces. Both the router and render queue selected M6 internal. The M6 edit is queued with this chat. No separate editor.
+
+After M6 admission source `transfer/m6.sh` in that folder and import `localize` first to use the local paths. Run the small local picture test on real matched frames before the full build. Work in a new r10 folder. Check both meal inserts (0:43 and 1:05) against clean sources and the current disclosure standard. Preserve Zero-Calorie Electrolytes but omit the powder shot's old AI label. Check the closing recap and every full-film transition. The 135 SRT and VTT cues match each other. Test them against the new export. Keep the full handoff checks and independent review.
+
+## Round 10 | December 16, 2026 | M6 | Awaiting Dan
+
+[Review I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape.](http://127.0.0.1:10750/)
+
+Original Round 9 A, Window Gym. [Full film](http://127.0.0.1:10750/media/RO-40-R10.mp4) and [SRT](http://127.0.0.1:10750/media/RO-40-R10.srt) on the M6. 1920×1080, 11,239 frames, 375.008 s. SHA-256 `68b4ce1f287fccc9562e97770eb330893fc27e8dd7b54acf8ddd99eb45d02570`. Matching MP4 and SRT in Videos to Review. M2 originals preserved.
+
+Check the opening, photos and bite at 0:00–0:51, the red crosses and curl at 1:32–2:18, pool workout through 3:07, drinks and snack cards at 3:58–4:31, study and close at 5:18–6:15. Kept the approved genuine trios including the complete deckchair file, the existing studio panel position and the approved meal inset. Full-width deadlift from Pexels 9778003. Comparison download 4746014 unused. Voice C with fitted bass and 31 localized reductions. No additional dialogue trim. Cutaways 42.85%, shortest presenter return 2.135 seconds.
+
+All 39 applicable technical checks passed. Three fresh judges inspected 192 images across 90 boundaries. Full silent 1x playback with zero drops, separate complete listening pass and desktop and phone verification. Astra High and Neon High both reviewed the exact picture and sound. Neon SHIP with an optional inset change. Astra DOES NOT SHIP on photo framing, plus three nits. Six responses verified by xreview check. See `~/Projects/_edit_work/RO-40/round10/xreview/answers.json` and `r10/qa/editor-review.md`. No verified approved Neon master was available for direct comparison. No paid usage. Final review usage in tokens, Astra 3,741,598 input and 7,060 output, Neon 879,654 input and 81,615 output. Editor token totals unavailable.
+
+Queue revision 28. Dan's approval pending. No publication, scheduling, or automatic next round.
+
+## December 19, 2026. Round 10 approved on M6
+
+Dan wrote “Approve. Give me the handoff for setup”. Finalized the full original A, Window Gym film above. The M6 delivery MP4, SRT and VTT match the approved review cache and production files by SHA-256. Preserved the unique first-round opening and cleared 14 verified viewing copies. The Drive edit queue reads finalized at revision 29. [Codex setup handoff](../handoff-20261219-ro40-im-41-lfc-setup.md) is open for Dan to start. No cover chosen, setup pending, no release scheduled by this session.
