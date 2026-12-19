@@ -28,6 +28,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**[RA-47:R1:M2:Codex01a28f8d:2026-12-19:Counter-pick.](http://127.0.0.1:19471/)**
+
 
 **RA-45:R5-M2:Codex:2026-12-14.**
 
