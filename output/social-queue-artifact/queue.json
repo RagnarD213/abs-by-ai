@@ -1,16 +1,7 @@
 {
-"generated": "2026-12-18T12:22:14+00:00",
+"generated": "2026-12-19T12:21:37+00:00",
 "cap": 200,
 "scheduled": [
-{
-"id": "7919637",
-"platform": "youtube",
-"when": "2026-12-18T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "I crashed my Tesla on the highway because I panicked, hit the brake, and didn't trust Full Self-Driving. Here ",
-"batch": ""
-},
 {
 "id": "7919631",
 "platform": "facebook",
