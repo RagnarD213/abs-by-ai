@@ -52,13 +52,14 @@ from _shared.deliver.checks import junk as JK              # noqa: E402
 from _shared.deliver.checks import compliance as COMP        # noqa: E402
 from _shared.deliver.checks import picture as PIC            # noqa: E402
 from _shared.deliver.checks import process as PROC           # noqa: E402
+from _shared.deliver.checks import texture as TEX            # noqa: E402
 from _shared.deliver.common import Row                       # noqa: E402
 
 # ⚠ BUMP THIS ON ANY CHANGE TO A CHECK OR A BOUND. Every stamp at an older version is invalid.
 #   1.0.0  2026-09-11  first version. Folds in the rows of the seventeen per-video QC forks, adds
 #                      audio:lipsync and the compliance rows, and moves every bound into formats.py
 #                      with the file and date it was measured on.
-GATE_VERSION = "2.6.3"        # 2.6.3: source-verified graphic ink; validate both caption layer and SRT runtime
+GATE_VERSION = "2.7.0"        # 2.6.3: source-verified graphic ink; validate both caption layer and SRT runtime
                               # (a card hangs its chip off the card, not at the full-bleed waistline)
                               # 1.2.0  2026-09-12  Phase 2: five framing: rows on a portable tracker
                               # (FaceMesh + Apple Vision, no set-specific background) and stage 3 of
@@ -105,6 +106,9 @@ GATE_VERSION = "2.6.3"        # 2.6.3: source-verified graphic ink; validate bot
 # full stop, and the second copy changes the item slot right after the repeat to a contrasting number, time or
 # name (_shared/cut/junk.py `_parallel`). SL-16 short 1 failed on "...lunch at 2 o'clock.[0.66 s] If you wake
 # up at 7am". Cut-off first copies, the same sentence twice and corrected later numbers still fail. Bounds unchanged.
+# 2.7.0 (2026-12-19): new row ai:texture_shimmer. Every beat the plan marks as an AI-generated person is measured for
+# frame-to-frame glitter against camera footage (framecheck/sparkle.py) and fails above 1.35x. WV-11 R8/R9 passed every
+# row and three reviewers with hair that sparkled. A plan that marks no AI person is unaffected; no bound changed.
 STAMP_SUFFIX = ".deliver_gate.json"
 
 PLAN_KEYS = """
@@ -120,6 +124,12 @@ PLAN_KEYS = """
                                    talking_head_windows schedule below)
   graphics         [{name, beat:[a,b], mov}]        lower thirds and cards, with their own MOVs
   ai_inserts       [{name, beat:[a,b], chip?, pos?}] AI imagery of Dan
+  ai_people        [{name, beat:[a,b], rect?:[x,y,w,h], camera_ref?}] EVERY beat that shows a generated
+                                   person, Dan or not; `ai_inserts` are included without repeating them.
+                                   rect is the hair and face in delivered pixels, found automatically
+                                   when a face is visible.  [] says the AI footage shows nobody.
+  camera_ref       {beat:[a,b]} an on-camera stretch of THIS film, or {video, beat?}; rect? as above.
+                                   What ai:texture_shimmer compares every moving AI person with
   real_photos      [{name, beat:[a,b], chip?, pos?}] REAL photographs of Dan
   cards            [[a, b], ...]   full-screen beats a caption may not sit on
   label_chips      {ai: png, real: png}             label_pos {ai: [x,y], real: [x,y]}
@@ -205,6 +215,7 @@ ROWS = {
     "watch:pass":                 ("work", PROC.watch_pass),
     "srt:present":                ("work", PROC.srt_present),
     "srt:shape":                  ("work", PROC.srt_shape),
+    "ai:texture_shimmer":         ("work", TEX.shimmer),
 }
 
 # Every row formats.py knows about must have an implementation, and vice versa. A row named in one
@@ -239,6 +250,13 @@ def load_plan(path, video):
         for b in (plan.get("ai_inserts") or []) + (plan.get("real_photos") or []):
             if b.get("chip") and not os.path.isabs(b["chip"]):
                 b["chip"] = os.path.normpath(os.path.join(base, b["chip"]))
+        for owner in [plan] + (plan.get("ai_people") or []) + (plan.get("ai_inserts") or []):
+            ref = owner.get("camera_ref")
+            ref = dict(video=ref) if isinstance(ref, str) else ref
+            if ref and ref.get("video") and not os.path.isabs(ref["video"]):
+                ref["video"] = os.path.normpath(os.path.join(base, ref["video"]))
+            if ref:
+                owner["camera_ref"] = ref
         CONTRACT.resolve_paths(plan, base)
     plan["_sha256"] = C.sha256(video)
     plan["_contract_error"] = CONTRACT.validate(plan, plan["_sha256"])
@@ -273,7 +291,9 @@ def run(video, fmt, plan_path=None, only=None, library_check=True):
             out.append(Row.na(key, na[key]))
             continue
         # 2. this BUILD says it does not apply -- a written reason in its own plan.json
-        if key in declared and key != "compliance:placeholder":
+        #    Never for the placeholder check, nor for shimmer once the same plan marks an AI person.
+        marked = key == "ai:texture_shimmer" and (plan.get("ai_people") or plan.get("ai_inserts"))
+        if key in declared and key != "compliance:placeholder" and not marked:
             out.append(Row.na(key, f"declared by this build: {declared[key]}"))
             continue
         # 3. the format never answered for it. That is the bug, and it fails.

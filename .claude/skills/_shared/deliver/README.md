@@ -101,6 +101,24 @@ unchanged. In particular, `longform` still requires no burned captions and deliv
 claim v2 coverage for `ad16x9`, `longform`, `short`, `website`, or `exercise-demo` until that
 format's renderer exports these facts.
 
+## AI people must not glitter (gate 2.7.0, 2026-12-19)
+
+`ai:texture_shimmer` measures every beat the plan marks as an AI-generated person against camera footage with `_shared/framecheck/sparkle.py`, on the delivered pixels, and fails above 1.35x, or when any one second runs above 2x. WV-11 R8/R9 passed every row and three reviewers with hair and beard that sparkled, because each still looked sharp.
+
+```json
+"ai_people": [{"name": "dinner plate", "beat": [40.0, 44.0]}],
+"camera_ref": {"beat": [3.0, 9.0]}
+```
+
+- `ai_people` is every beat that shows a generated person, Dan or not. `ai_inserts` are included automatically. `[]` says the AI footage shows nobody.
+- `camera_ref` is an on-camera stretch of the same film, or `{"video": "camera.mp4"}`. One AI shot can carry its own.
+- The hair and face are found automatically, and with several people in the shot the least steady one counts. Give `rect: [x, y, w, h]` in delivered pixels for the back of a head or any shot without a visible face.
+- Give each clip its own beat. The 1.35x reading is the middle value of the beat, so a steady clip can dilute a bad one beside it. Shimmer shorter than a second is left to the reviewers' sheets.
+- A `camera_ref` that itself flickers above 10 is refused: camera footage reads 2.5 to 8.5, the bad upscale 16.
+- `declare` cannot switch the row off while the plan marks an AI person.
+- A plan that marks no AI person is unaffected. A plan whose placeholders or label tracks prove it carries AI footage, with no `ai_people` list, is NOT MEASURED.
+- A fail is fixed with the generator's native take and a plain bicubic resize, never by changing the limit or the reference.
+
 ## Where a number may live
 
 Gate2.6.3 distinguishes an empty burned-caption ASS layer from the required subtitle
@@ -147,6 +165,7 @@ python3 .claude/skills/_shared/deliver/tests/test_contract_v2.py
 python3 .claude/skills/_shared/deliver/tests/test_watch_scan.py
 python3 .claude/skills/_shared/deliver/tests/test_placeholder_gate.py
 python3 .claude/skills/_shared/deliver/tests/test_click_at_joins.py
+python3 .claude/skills/_shared/deliver/tests/test_texture_shimmer.py
 python3 .claude/skills/_shared/buildcap.py --selftest           # the two-build wait the gate's Whisper step uses
 python3 .claude/skills/_shared/deliver/gate.py --audit          # no format has a hole
 python3 .claude/skills/_shared/qc_corpus/run.py                 # must stay green (~15 min)

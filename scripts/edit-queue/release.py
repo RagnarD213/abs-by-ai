@@ -16,6 +16,7 @@ BOOTSTRAP = BASE / 'launch.py'
 SHARED = '.claude/skills/_shared/'
 QUEUE = 'scripts/edit-queue/'
 ROOTS = [QUEUE, '.claude/agents/ra-reviewer.md', *(SHARED + n for n in ('editroute', 'editcap', 'renderq', 'deliver', 'audio', 'xreview')),
+         *(SHARED + 'framecheck/' + n for n in ('sparkle.py', 'texture.py')),  # the gate and xreview measure shimmer with these
          *(SHARED + n for n in ('review_server.py', 'review_player.js', 'review_hub.py', 'notify_review.py', 'buildcap.py', '__init__.py'))]
 PROMPTS = {'.claude/agents/ra-reviewer.md', QUEUE + 'preamble.md', QUEUE + 'reviewer-brief.md', SHARED + 'xreview/BRIEF.md'}
 ENTRIES = {'batch': 'batch.py', 'dispatcher': 'dispatcher.py', 'review': 'review_page.py', 'canary': 'canary.py'}

@@ -48,6 +48,12 @@ Dan, on the Google AI Ultra upgrade: "two sets of starting frames for all clips 
 
 **Standing approval to delete superseded film masters (Dan, 2026-11-26):** once a newer round of a client film is built and its captioned copies are verified on Drive, the full-length MP4 masters of the older rounds (not the current round, not the one before it, not R18, R14 paced copies, R15, approved openings, sources, audio or review evidence) may be deleted with literal-path `find` commands, without asking again. Record each deletion in the job notes. Dan: "yes" to deleting R22, R23, R24 and treating it as standing for older rounds.
 
+## AI people must be as steady as camera footage (2026-12-19)
+
+- Never cut a person from Flow's "1080p Upscaled" download. It redraws hair and beard on every frame, so they sparkle in motion while stills look sharp. Use the native take enlarged with a plain bicubic resize.
+- Run `.claude/skills/_shared/framecheck/sparkle.py CLIP CAMERA_REF` on each AI clip of a person before building with it. 1.35 or less passes.
+- List every such beat in the delivery plan under `ai_people`, with a `camera_ref`. The delivery gate measures them and fails above 1.35x. See `_shared/deliver/README.md`.
+
 ## Every generated AI clip is filed before the job closes (Dan, 2026-11-16)
 
 For business production footage, every newly generated video take from Flow, a paid API or any other model goes into the existing clip library system, including unused, rejected and unreviewed takes. Preserve each full original promptly in `07 AI Generation Source Archive`, with SHA-256, original path, job/shot/model, generation or collection time and its review disposition; merge its entry into `source-register.json` on the M2 master without replacing other jobs' entries. Use the M2 `clip_library.catalog_lock()` for the complete register read/merge/atomic-write transaction. Duplicate content points to the existing source rather than creating another copy. Keep rejected/unreviewed sources outside the usable catalog.

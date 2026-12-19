@@ -50,6 +50,7 @@ ALL_ROWS = (
     "compliance:negative_events", "compliance:script_fidelity", "compliance:placeholder",
     "watch:pass", "srt:present", "srt:shape",
     "junk:repeated_take", "junk:dead_air",
+    "ai:texture_shimmer",
 )
 
 # ---------------------------------------------------------------------------- shared fragments
@@ -72,6 +73,15 @@ _LIPSYNC = dict(tolerance_ms=1.0, checkpoints=5)
 _NEGEV = dict(min_frames=24)
 # 24 frames: one sample every ~10 s of a 4-minute ad. The scan is a person's judgment (see
 # checks/compliance.py); this row only enforces that it happened on THIS render and was written down.
+
+_SHIMMER = dict(max_ratio=1.35, max_second=2.0, max_camera=10.0, max_frames=360, min_pairs=3)
+# 1.35 times camera: WV-11 R8, measured 2026-12-19 with framecheck/sparkle.py against its own camera footage. The Flow
+# 1080p upscale Dan rejected for sparkling hair reads 2.96 (3.31 on the automatic face box), the fridge clip he
+# rejected with it 1.96, and the native 720p take of the same clip 1.15 (1.21). Three moving pairs is the shortest
+# beat with a middle value. max_second holds the worst single second to camera: that native take peaks at 1.51, the
+# upscale at 4.1, and the worst second of steady camera stretches from nine films ran 1.12 to 1.38 times their own
+# middle. Under a second, a hand passing the face reads like shimmer, so shorter bursts are the reviewers' to catch.
+# max_camera: the same stretches read 2.5 to 8.5, the upscale 16, so a reference above 10 is not camera footage.
 
 _LABELS = dict(min_corr=0.85, min_track_corr=0.60, wrong_margin=0.03, max_search_px=4,
                clearance_px=8)
@@ -165,6 +175,7 @@ def _common(drop=(), **over):
         "compliance:negative_events": dict(_NEGEV),
         "compliance:script_fidelity": dict(min_ratio=0.95),
         "compliance:placeholder": dict(required=True),
+        "ai:texture_shimmer": dict(_SHIMMER),
         "junk:repeated_take": dict(model="small", verify_model="medium.en"),
         # the detectors' proven settings (repeat_scan.py / orphan_scan.py, 2026-08/09) are inside
         # _shared/cut/junk.py; the bound here is ZERO confirmed restarts, and "confirmed" means the

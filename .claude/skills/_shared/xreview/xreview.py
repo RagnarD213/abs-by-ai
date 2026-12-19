@@ -300,7 +300,7 @@ def markdown(m):
     return '\n'.join(lines) + '\n'
 
 
-def prepare(video, packet, brief, checks, digest, frames):
+def prepare(video, packet, brief, checks, digest, frames, segments=None):
     sys.path.insert(0, str(HERE.parent))
     from deliver.common import FF, FP
     clip = packet / ('clip' + video.suffix.lower())
@@ -328,6 +328,13 @@ def prepare(video, packet, brief, checks, digest, frames):
                       '-q:v', '2', str(packet/'sheet-%05d.jpg')], check=True)
         if not list(packet.glob('sheet-*.jpg')):
             raise ValueError('No frame sheets')
+    # Neighbouring frames at full size, for every reviewer. The sheets above cannot show texture that flickers.
+    import texture_frames
+    stamp = Path(str(video) + '.deliver_gate.json')
+    wanted = texture_frames.segments(read(segments), digest, duration) if segments else []
+    if stamp.is_file():
+        wanted += [s for s in texture_frames.segments(read(stamp), digest, duration) if s not in wanted]
+    texture_frames.emit(clip, FF, wanted)
     return clip.name, duration
 
 
@@ -529,8 +536,11 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
             if sha(folder/clip) != digest:
                 raise ValueError('Review copy hash mismatch')
             prompt = (HERE/'BRIEF.md').read_text() + f'\nFile {clip}, {duration:.3f} seconds. SHA256 {digest}. '
+            sheets = len(list(folder.glob('texture-*-frames.png')))
+            prompt += (f'Open texture.json and all {sheets} pairs of texture-NN-frames.png and texture-NN-change.png. '
+                       if sheets else 'This film has no texture sheets. ')
             if name in WATCH:
-                prompt += ('Use actual moving video and sound, method video+audio. Ignore the still sheets. ' +
+                prompt += ('Use actual moving video and sound, method video+audio. Ignore the sheet-*.jpg contact sheets. ' +
                     ('Use video_understanding.get_metadata on the local file then video_view with frames AND audio. Cover the full timeline in windows. '
                      if name == 'astra' else 'Use native read_file directly on the local MP4 with audio. ') +
                     'Report actual words heard and timed actions. No ASR or transcript substitute.')
@@ -790,7 +800,8 @@ def run(a):
         if current.exists():
             m=read(current)
             if (not a.only and not m['test_only'] and not m['failures'] and m['editor']==a.editor and m['sha256']==digest
-                    and m['round']==a.round and m['inputs']==inputs and m['tier']==tier):
+                    and m['round']==a.round and m['inputs']==inputs and m['tier']==tier
+                    and (not getattr(a,'segments',None) or m.get('segments')==fingerprint(read(a.segments)))):
                 # Retain original policy at a boundary, including unresolved findings.
                 expected=receipt_route(m,a.editor,job.name)
                 if expected==m['reviewers'] and all(sha(out/(n+'.json'))==m['hashes'][n] for n in expected):
@@ -824,6 +835,7 @@ def run(a):
             for p in prior:
                 p.rename(history/p.name)
         pending=[n for n in names if not (n=='fable' and retained_fable)]
+        extra=[a.segments] if getattr(a,'segments',None) else []
         with loan(ident,a.round,digest,a.timeout) as event:
             reports = {}
             with tempfile.TemporaryDirectory(prefix='candidate-', dir=workspace(job)) as tmp:
@@ -835,14 +847,14 @@ def run(a):
                     os.environ['GATE_REVIEW_CHECK']='1'
                     try:
                         with renderq.slot('Review checks',pool='light',group=ident):
-                            clip, duration = prepare(video, packet, brief, checks, digest, set(pending)-WATCH)
+                            clip, duration = prepare(video, packet, brief, checks, digest, set(pending)-WATCH, *extra)
                     finally:
                         if previous is None:
                             os.environ.pop('GATE_REVIEW_CHECK',None)
                         else:
                             os.environ['GATE_REVIEW_CHECK']=previous
                 else:
-                    clip, duration = prepare(video, packet, brief, checks, digest, set(pending)-WATCH)
+                    clip, duration = prepare(video, packet, brief, checks, digest, set(pending)-WATCH, *extra)
                 if a.frozen:
                     shutil.copyfile(rules,packet/'VIDEO-RULES.md')
                 if inputs!={p.name:sha(p) for p in packet.glob('*.md')}:
@@ -859,7 +871,7 @@ def run(a):
                     for model in models:
                         proof={'comparison':bool(a.only),'inputs':inputs,'file':digest,'round':a.round,'editor':a.editor,'model':MODELS[model],
                                'tier':tier,'provider':policy['provider'] if model in ('opus','duet','fable') else None,
-                               'evidence':{'schema.json':evidence['schema.json']} if model in WATCH else evidence,
+                               'evidence':{k:evidence[k] for k in ('schema.json','texture.json') if k in evidence} if model in WATCH else evidence,
                                'instructions':sha(HERE/'BRIEF.md')}
                         key=hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()
                         proofs[model]=key
@@ -932,6 +944,8 @@ def run(a):
                           short=False, reviewed_at=policy_rules.now().isoformat(),
                           stats={n:{k:reports[n][k] for k in ('seconds','usage','verdict')} for n in names},
                           hashes={n:sha(out/(n+'.json')) for n in names})
+            if extra:
+                merged['segments'] = fingerprint(read(a.segments))
             if policy:
                 merged['review_route'] = policy
             if reports.get('opus',{}).get('pending_until') and policy.get('assignment'):
@@ -1037,6 +1051,8 @@ def main():
     ap.add_argument('--brief')
     ap.add_argument('--checks')
     ap.add_argument('--frozen',help='Original verified review packet for a missing check')
+    ap.add_argument('--segments',help='JSON list of changed or AI time ranges, or the delivery plan. A passed '
+                    'delivery gate beside the video already supplies the AI ones')
     ap.add_argument('--title')
     ap.add_argument('--sha256')
     ap.add_argument('--timeout', type=int, default=5500)
@@ -1044,6 +1060,8 @@ def main():
     if a.round < 1 or a.timeout < 1:
         ap.error('Round and timeout must be positive')
     if a.action == 'run':
+        if a.segments and not Path(a.segments).is_file():
+            ap.error('--segments is not on disk')
         return run(a)
     video = Path(a.video).resolve(strict=True)
     job = resolve_job(a.job, video)

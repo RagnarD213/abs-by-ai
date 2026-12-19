@@ -32,6 +32,12 @@ Astra uses ChatGPT at default service tier. Neon uses official agy on the main G
 
 Run `python3 -B -m unittest discover -s .claude/skills/_shared/xreview` for offline tests. See [verified methods and timings](RESULTS.md).
 
+## Consecutive-frame texture sheets (2026-12-19)
+
+Every packet now holds pairs of sheets that show shimmer, such as hair or beard that sparkles. texture-NN-frames.png is six consecutive native frames. texture-NN-change.png shows what changed between them with motion removed, brightened eight times. texture.json maps each pair to its time. All reviewers are told to open them and to report shimmer on an AI-generated person as a blocker. The film's own least steady face shots are always included, so an undeclared AI clip still surfaces, along with its calmest one for comparison.
+
+A passed delivery gate beside the video supplies the AI people automatically. For changed shots, or a film without a gate stamp, add `--segments FILE`, a JSON list such as `[[12.5, 16.0], {"beat": [30, 34], "rect": [x, y, width, height]}]` or the delivery plan. Asking for new ranges reopens a finished review; the same ranges never cost a second one. Only times and rectangles are read, so no editor note reaches a reviewer. The packet changed, so a partly finished review started before this date repeats its earlier passes once.
+
 ## Optional full-rate frame details
 
 For a blind review that requires native close-ups, set XREVIEW_NATIVE_WINDOWS=1 and XREVIEW_NATIVE_DETAILS to JSON containing exactly the film's sha256 and a regions array. Each region is an array of six integers in this order, first frame, exclusive end, left, top, width and height. Count from zero. Use even coordinates and dimensions. Use a constant frame rate. Match the hash of the exact file under review. No extra text, file paths or external images are accepted.
