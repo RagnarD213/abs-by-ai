@@ -29,6 +29,7 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - Before production check drives, shoot reports or Google Drive for spoken narration. If missing, mark the Edit Queue job `blocked` and ask Dan. Silent only on explicit current request.
 - Objects on a virtual counter? Round 1 starts with many fully realistic options. See video-editing.md.
 - At most 5 video edits (M6: 2 slots, M2: 3 slots). Run `editroute.py pick` then `editcap.py acquire` on that Mac. Exit 3 means wait (verify the restart, tell Dan, and follow through to chat delivery). Stopping for Dan's review releases the slot. Setup and thumbnail tasks are exempt. On every resume locate the Mac holding the job.
+- Full-screen graphic text: always Title Capitalization, whatever case Dan's prompt used (12-19).
 - Automated video/audio checks stay silent. Pause, verify, then enable normal audio WITHOUT playing.
 - Aim for three seconds or more of live presenter footage between before and after photos on the rendered timeline. Verify the separation. Real Photo of Me / Real Photos of Me.
 - AI labels only for generated people viewers could mistake for real. Never sets, objects or hands handling products. Keep real-photo credits.
@@ -161,7 +162,6 @@ sessions (and any other assistant, if one is in use).
   `Docs/DAN_DECISIONS.md`, lasting facts in memory, standing rules here.
 - Before doing project work, inspect the current Git state.
 - The table at the top of `AI_COORDINATION.md` is the routing guide.
-- Follow the delivery, deployment, security, and communication requirements imported from `AGENTS.md`.
 - Set-up videos that are only waiting for a scheduled release or the automatic top-up move word for word to `Docs/RELEASE_LEDGER.md`. Read it for setup, release and top-up. Keep in progress, review, blocked and waiting on Dan on `AI_COORDINATION.md`.
 
 ## Standing authorization for downloads (Dan, 2026-10-21)

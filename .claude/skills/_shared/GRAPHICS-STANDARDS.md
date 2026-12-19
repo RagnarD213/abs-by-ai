@@ -16,7 +16,7 @@ Do not build pill-heavy video graphics (rounded tag chips, pill ingredient rows,
 
 ## Capitalization (Dan, reaffirmed 2026-10-16)
 
-For full-screen text, including dictated prompts, and for the shared gold seal, follow the current [full-screen graphics and guarantee seals](../../../Docs/rules/video-editing.md#full-screen-graphics-and-guarantee-seals) rule first. The defaults below apply to other graphics.
+For full-screen text, including dictated prompts, and for the shared gold seal, follow the current [full-screen graphics and guarantee seals](../../../Docs/rules/video-editing.md#full-screen-graphics-and-guarantee-seals) rule first. No full-screen line is ever all lowercase or sentence case, whatever capitalization Dan's prompt used (Dan, 2026-12-19). The defaults below apply to other graphics.
 
 Use title capitalization for all new or revised graphic text. **Eyebrow exception (Dan, 2026-10-20, from a side-by-side sample): the small label line above a graphic's main point (the eyebrow: "KEY POINT", "MOTIVATION", "REASON 2 OF 3", "THE LESSON") stays in CAPITALS; that is the standard.** The main point, headings, cards and list items stay in title capitalization. Preserve acronyms such as AI, ADHD and JAMA. Rare full-capital emphasis requires a specific reason; do not use an automatic uppercase transform. Historical screenshots and sample strings below are layout references, not instructions to reproduce their all-capital copy. See VIDEO-RULES.md for the current shared rule.
 

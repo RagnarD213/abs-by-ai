@@ -89,7 +89,7 @@ Older text in this file that disagrees with these loses. Section titles are in `
 - Round order, decision budget, review page: `_shared/PRE-RENDER-APPROVAL.md`; "Organic content approval budget" (2026-09-29); "Round 1 always reviews every graphic, stock item and clip" (2026-10-08).
 - Nearly approved ads: "Short-form and ads: build the whole video instead of only the first 30 seconds when it is nearly approved" (2026-10-14).
 - Round 1 colour and voice options, studio sets included: "First-round options and AI ideas: Claude and Codex use the same standard" (2026-10-16).
-- Graphics: "All new or revised video graphics move in Soft Blue Light HyperFrames" (2026-10-17); title case for all graphic copy (2026-10-16, same section as above).
+- Graphics: "All new or revised video graphics move in Soft Blue Light HyperFrames" (2026-10-17); title case for all graphic copy (2026-10-16, same section as above); every full-screen line, including small lead-in lines and closing cards, whatever case Dan's prompt used (2026-12-19, video-editing.md "Full-screen graphics and guarantee seals").
 - Analysis card: "The analysis card is Soft Blue Light, built with HyperFrames, in every video" (2026-10-14).
 - Real-photo label: "Real-photo labels include touched-up photographs" (2026-10-17).
 - AI video: "AI video clips: Google Flow subscription first, paid API only on \"rush\"" (2026-10-17); per-job Kling/Replicate `gen_motion*.py` is the paid path.
