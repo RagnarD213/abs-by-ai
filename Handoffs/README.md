@@ -11,7 +11,16 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
-- [All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 5](video-editing/RA-38-round-5-open-hands.md), 2026-12-18. **OPEN. Dan starts Codex GPT-6.3 Astra Max on M6 for M2.** A, open hands, selected. Compare three lower pile 08 variations.
+- [All American Greens L01: Top 3 Superfoods That Detox Your Body (RA-36), Round 3](handoff-20261218-ra36-aag-l01-r3-counter-title-codex.md), 2026-12-18. **OPEN for Dan to start in Codex, GPT-6.3 Astra High on M2.** Replace the opening card with the VSL-style camera pan down onto the counter titled "Top 3 Green Superfoods You Need To Eat Every Day", keep the rest of Round 2, verify Claude's arsenic card without the two tags, review and stop before the full film.
+
+- [All American Greens S08: Why 90% Of Americans Must Detox (RA-50), Round 3](handoff-20261218-ra50-round3-w2-v3-opening-pointing-takes.md), 2026-12-18. **OPEN for Dan to start in Codex, GPT-6.3 Astra High (or Gemini 4 Neon High) on M2.** Lock Round 2 picks (`W2` Light European White Oak counter, `V3` Rich Broadcast Bass voice, Colour `B`, Tub Forest Green & Gold VSL graphics, 4.94s waving American flag VSL end screen), inspect all alternate opening pointing takes in `C1995.MP4` (`705-793s`), present playable `W2+V3` pointing-take comparisons alongside the full ~58s Round 3 cut, pass gates and independent `xreview`, and stop for Dan's approval.
+
+- [All American Greens S04: Take The Detox Quiz (RA-46), Paid Ad Setup](handoff-20261218-ra46-aag-s04-ad-setup.md), 2026-12-18. **OPEN for Dan to start in Codex, GPT-6.3 Astra High on M6.** Round 4 final master (`58.73s`, `9:16`, Option A `A0447` locked) ready on M6. Present eight blind vertical thumbnails first, upload Unlisted HD after Dan's pick, and verify Detox Quiz destination URL before adding to campaign `24652323751` ad group `202992926797`.
+
+- [All American Greens: 3 Toxin-Containing Foods You Should Avoid, Round 7](handoff-20261218-ra37-aag-l02-ad-r7.md), 2026-12-18. **OPEN for Dan to start in Codex, GPT-6.2 Sol High.** M2 on Extreme only. Append the standard 10-second flag and iPhone end graphic to the reviewed landscape ad.
+
+- [All American Greens live checkout test transactions (2 live tests)](handoff-20261218-aag-live-checkout-test-transactions.md), 2026-12-18. **OPEN: start now. Codex on M6, GPT-6.3 Astra, Medium effort, Standard speed.** Run 2 live checkout tests (Free First Month `$9.99` with 60-day trial plus One Tub `$97`), verify confirmation page and emails (4 to 6 week delay plus 60-day rebill) and `aag-backorder` Shopify orders, then refund in Stripe and cancel test subscription and Shopify orders. Never accept Supliful SKUs (Eternal Burn or Great Again T).
+
 
 - Joint Vigor Upsell 1 AD R7, December 18, 2026. **OPEN for Dan to start in Codex on M6.** GPT-6.3 Astra, High. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261218-OTO1-AD-R7-CODEX.md`. M2 private review of thinner, worn cartilage and the corrected overlay.
 
@@ -443,6 +452,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 5](video-editing/RA-38-round-5-open-hands.md), 2026-12-18. Started by Dan on M6. Sole editor Codex 01a28a8a, production on M2.
 
 - [AD | All American Greens: Does Your Soup Contain Toxins?](handoff-20261217-ra55-aag-l08-ad-setup.md), 2026-12-17. Started by Dan on M6. See AI_COORDINATION.md.
 
