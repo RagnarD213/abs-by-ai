@@ -35,7 +35,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-36:IN-PROGRESS:2026-12-11:Claude:M2.** AAG L01 R1 first review in prep.
 
-**[RA-44:REVIEW:2026-12-11:Claude:M6.](http://127.0.0.1:11444/)**
+**[RA-44:R3b:2026-12-18:Claude:M6:Dan-review](http://127.0.0.1:14245/).** 10 s flag end screen added (0:53). Gates PASS, Astra SHIP, Neon cut claims rebutted. Next: Dan approves, picks green table.
 
 **[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
 
