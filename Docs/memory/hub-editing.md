@@ -60,6 +60,7 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Review page](review-page-what-i-decided.md): "What I decided"
 - [Review pages seek](review-page-must-seek.md): review_server.py only; http.server cannot scrub
 - [Review page plays in side pane](review-page-plays-in-side-pane.md): 11-14: Dan reviews in the app's side pane; load a video into the player at start, side panel from 760 px, test at 800 and 1150 px; 12-18: no sound = the app mutes the pane unless launchPreviewSound is on (check that first)
+- [Neon review needs picture first](neon-review-needs-picture-first.md): 12-18: Neon can't read MP4s over ~40 MB; render picture as stream 0 and run xreview with XREVIEW_NATIVE_WINDOWS=1 XREVIEW_SMALL_WINDOWS=1
 - [Select, not kill](review-pages-select-not-kill.md): 11-12: on pick pages he clicks what he WANTS (Select/Pick); untouched = out; clip template changed
 - [Edit Queue page](edit-queue-artifact-is-working-list.md): show every change
 - [Self bake-off](self-bakeoff-before-dan-reviews.md): judge first

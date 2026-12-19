@@ -18,6 +18,9 @@ import eq_common as eq                                          # noqa: E402
 eq.unshadow()
 q, d, runner, review_page = (eq.sibling("queue"), eq.sibling("dispatcher"), eq.sibling("runner"),
                              eq.sibling("review_page"))
+if os.path.realpath(q.DIR) != os.path.realpath(TMP):     # 2026-12-19: a shared test process overwrote the live queue
+    raise RuntimeError("Refusing to run: the queue module is bound to %s, not this test's temp folder. "
+                       "Run each edit-queue test file in its own process." % q.DIR)
 
 NOW = datetime.datetime(2026, 9, 18, 2, 0, 0)          # 2 AM: Dan is asleep
 CFG = eq.load_config()

@@ -12,6 +12,9 @@ os.environ.update(EDIT_QUEUE_DIR=TMP, EDIT_QUEUE_NO_DRIVE="1",
 sys.path.insert(0,PKG)
 import eq_common as eq  # noqa: E402
 eq.unshadow(); q=eq.sibling("queue"); asset=eq.sibling("asset_approval"); page=eq.sibling("review_page")
+if os.path.realpath(q.DIR) != os.path.realpath(TMP):     # 2026-12-19: a shared test process overwrote the live queue
+    raise RuntimeError("Refusing to run: the queue module is bound to %s, not this test's temp folder. "
+                       "Run each edit-queue test file in its own process." % q.DIR)
 
 
 class ReviewPagePhase2(unittest.TestCase):

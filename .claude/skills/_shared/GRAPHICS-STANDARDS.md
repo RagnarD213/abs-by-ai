@@ -16,7 +16,7 @@ Do not build pill-heavy video graphics (rounded tag chips, pill ingredient rows,
 
 ## Capitalization (Dan, reaffirmed 2026-10-16)
 
-For full-screen text, including dictated prompts, and for the shared gold seal, follow the current [full-screen graphics and guarantee seals](../../../Docs/rules/video-editing.md#full-screen-graphics-and-guarantee-seals) rule first. The defaults below apply to other graphics.
+For full-screen text, including dictated prompts, and for the shared gold seal, follow the current [full-screen graphics and guarantee seals](../../../Docs/rules/video-editing.md#full-screen-graphics-and-guarantee-seals) rule first. No full-screen line is ever all lowercase or sentence case, whatever capitalization Dan's prompt used (Dan, 2026-12-19). The defaults below apply to other graphics.
 
 Use title capitalization for all new or revised graphic text. **Eyebrow exception (Dan, 2026-10-20, from a side-by-side sample): the small label line above a graphic's main point (the eyebrow: "KEY POINT", "MOTIVATION", "REASON 2 OF 3", "THE LESSON") stays in CAPITALS; that is the standard.** The main point, headings, cards and list items stay in title capitalization. Preserve acronyms such as AI, ADHD and JAMA. Rare full-capital emphasis requires a specific reason; do not use an automatic uppercase transform. Historical screenshots and sample strings below are layout references, not instructions to reproduce their all-capital copy. See VIDEO-RULES.md for the current shared rule.
 
@@ -70,7 +70,7 @@ Use this closing design for new or revised Great Again T ads. The approved C inv
 
 ### All American Greens ad end screens (Dan, 2026-12-18)
 
-All American Greens ads across all AIs (both long and short formats: 16:9 landscape, 9:16 vertical, 1:1 square) also always end with this exact standard waving American flag + realistic iPhone end screen (`flag-motion.mp4` + `motion-grade.png`, stars on the left, bold white Poppins Bold CTA headline with dark edge, white down arrow, realistic iPhone playing the ad's actual destination). For VSL-destination ads, play the opening of the finalized All American Greens VSL (`All American Greens VSL - R12 - FINAL.mp4`) featuring the camera pan down over the 5 numbered mystery dishes revealing `"The Five Most Powerful Detox Foods"` on the counter. See [All American Greens ad end screens](../../../Docs/rules/video-editing.md#all-american-greens-ad-end-screens-standard-american-flag-end-screen-dan-2026-12-18) and memory `aag-american-flag-endscreen-standard`.
+All American Greens ads across all AIs (both long and short formats: 16:9 landscape, 9:16 vertical, 1:1 square) also always end with this exact standard waving American flag + realistic iPhone end screen (`flag-motion.mp4` + `motion-grade.png`, stars on the left, bold white Poppins Bold CTA headline with dark edge, white down arrow, realistic iPhone playing the ad's actual destination). For VSL-destination ads, play the opening of the finalized All American Greens VSL (`All American Greens VSL - R12 - FINAL.mp4`) featuring the camera pan down over the 5 numbered mystery dishes revealing `"The Five Most Powerful Detox Foods"` on the counter. It runs 10 seconds, or the most a short format's length cap allows after the complete spoken ending (Dan, 2026-12-18). See [All American Greens ad end screens](../../../Docs/rules/video-editing.md#all-american-greens-ad-end-screens-standard-american-flag-end-screen-dan-2026-12-18) and memory `aag-american-flag-endscreen-standard`.
 
 ## Lists and phones alongside Dan
 

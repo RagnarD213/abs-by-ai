@@ -11,7 +11,7 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 
 - [Avoid AI-slop pill badges and chips](avoid-ai-slop-pills.md): 12-18: avoid rounded pill badges/tag chips in websites, sales pages, and video graphics (read as recognizably AI slop); use clean bullet lists and editorial typography instead
 - [All American Greens green & gold graphics](aag-green-and-gold-graphics-standard.md): 12-18: all AAG videos use Codex's Tub Forest Green + Gold higher-transparency frosted glass set instead of Soft Blue Light
-- [All American Greens American flag end screens](aag-american-flag-endscreen-standard.md): 12-18: all AAG ads (long and short formats) always end with the standard waving American flag + iPhone destination end screen
+- [All American Greens American flag end screens](aag-american-flag-endscreen-standard.md): 12-18: all AAG ads (long and short formats) always end with the standard waving American flag + iPhone destination end screen, 10 s or the most a short fits
 - [Soft Blue everywhere](old-graphics-retired-soft-blue-hyperframes.md): all new work incl. Shorts from round 1; olive retired
 - [HyperFrames](hyperframes-decision.md): graphics layer only
 - [One setup handoff](organic-setup-codex-thumbnail-split.md): Claude does images; replaces covers task
