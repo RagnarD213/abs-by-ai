@@ -11,6 +11,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens Upsell 3: ACV Detox Gummies (WV-11), Round 10](video-editing/WV-11-round-10-Codex-M2.md), December 19, 2026. **OPEN for Dan to start in Codex, GPT-6.3 Astra, Max effort, on M2.** 06 plate and 07 kitchen on camera, smile ends after the second nod, Codex redoes the 09 gummies as real objects in the palm with an A/B against camera. No Flow 1080p upscales; sparkle check required.
 - [I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape.](handoff-20261219-ro40-im-41-lfc-setup.md) December 19, 2026. **OPEN for Dan to start now on M6 in Codex.** Organic setup, GPT-6.3 Astra, High effort, Standard speed. Round 10 approved. Present eight blind thumbnails and wait for his choice.
 
 - [All American Greens L01: Top 3 Superfoods That Detox Your Body (RA-36), Round 3](handoff-20261218-ra36-aag-l01-r3-counter-title-codex.md), 2026-12-18. **OPEN for Dan to start in Codex, GPT-6.3 Astra High on M2.** Replace the opening card with the VSL-style camera pan down onto the counter titled "Top 3 Green Superfoods You Need To Eat Every Day", keep the rest of Round 2, verify Claude's arsenic card without the two tags, review and stop before the full film.

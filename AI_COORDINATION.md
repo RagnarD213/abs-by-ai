@@ -32,7 +32,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **[RA-40:R2:M2:2026-12-18:Dan-review](http://127.0.0.1:18442/)**
 
-**[WV-11:R9:M2:Claude:2026-12-18:Dan-review](http://127.0.0.1:11119/)**
+**WV-11:R10-HANDOFF:M2:2026-12-19:Claude.** Dan rejected R9 plate/fridge sparkle and gummies; R10 goes to Codex (Handoffs/README.md).
 
 **[RA-50:R2:M2:Gemini:2026-12-18:Dan-review](http://127.0.0.1:9874/)**
 

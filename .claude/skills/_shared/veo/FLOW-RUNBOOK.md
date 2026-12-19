@@ -121,6 +121,8 @@ Use the actual browser host’s Downloads folder. A supported browser download-e
 
 Request a provider 1080p export only within the job’s budget and preserve it as a separate output. Inspect **both frame count and actual endpoint chronology** against the native file. In CLIPLIB-V2, five exports contained 188 frames versus 190 native, while one preserved all 192. These are actual job results, not proof that future exports will truncate. If an export drops clean source frames, make the required 1080p review copy from the complete native original without retiming, interpolation or added holds, and gate/review that exact derivative. Never shorten the archived original to match an export. Record the upscale method honestly.
 
+**Trap: the "1080p Upscaled" download sparkles on people (WV-11, 2026-12-19).** Flow's upscaler invents hair and stubble detail that changes every frame. Stills look sharp, but in motion the hair and beard glitter. Measured face-box flicker: camera 4.7, native 720p 5.4, 1080p upscale 13.9. Never cut a person shot from the upscale; enlarge the native take with a plain bicubic resize. Run `_shared/framecheck/sparkle.py CLIP CAMERA_REF` on every AI shot of a person before any review (ratio must be 1.35 or less). xreview's 2 fps 480 px sheets cannot see this.
+
 Historical upscaling took 50 seconds to six minutes. Collect one export before starting another, checking the filesystem rather than a lingering toast. Download names and UI positions vary; use the actual observed file, never a guessed filename. Then:
 
 ```bash
