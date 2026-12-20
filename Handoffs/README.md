@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens L07: Why 90% Of Americans Must Detox, Round 2](video-editing/RA-42-round-2-selected-counter.md), December 20, 2026. **Dan starts in Codex after his [Round 1 choice](http://127.0.0.1:18444/).** Use the selected counter on M2. GPT-6.3 Astra, High.
+
 - [All American Greens S02: Are Vegans Healthier? (RA-44), Round 4](video-editing/RA-44-round-4-greens-counter-and-clip.md), December 19, 2026. **OPEN for Dan to start in Codex, GPT-6.3 Astra High on M6.** Twelve realistic greens counter options, a greens-only clip at 0:11, title capitalization on both full-screen graphics. Keep the rest of Round 3b.
 
 - [Great Again T • all finished ads](handoff-20261219-gat-finished-ads.md), Dec 19. **Dan starts on M6 now.** Existing $5/day campaign. Reconcile 18 uploads with eight submitted ads. This supersedes old campaign selection, budget and in-feed setup notes for these placements.
