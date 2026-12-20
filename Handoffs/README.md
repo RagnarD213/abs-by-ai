@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens S02: Are Vegans Healthier? (RA-44), Round 5](video-editing/RA-44-round-5-original-counter-and-three-pans.md), 2026-12-20. **Dan starts the final edit round in Codex on M6, GPT-6.3 Astra High.** Keep the original counter layout, remove the tablet bowl, improve realism and show three new 0:11 clips with the full ad. Graphics and end screen approved.
+
 
 - [Great Again T • all finished ads](handoff-20261219-gat-finished-ads.md), Dec 19. **Dan starts on M6 now.** Existing $5/day campaign. Reconcile 18 uploads with eight submitted ads. This supersedes old campaign selection, budget and in-feed setup notes for these placements.
 - [Skydive • remaining Great Again T and All American Greens checkout tests](handoff-20261219-skydive-funnel-tests.md), Dec 19. **Dan starts when both funnels are ready.** Includes the two Greens live cases. The December 18 technical checklist is reference only. Do not run it separately.
