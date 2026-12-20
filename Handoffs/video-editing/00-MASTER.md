@@ -335,7 +335,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | DRAFT: asset choices waiting for Dan | M |
 | [RA-38](RA-38-round-5-open-hands.md) | All American Greens L03: Are Vegans And Vegetarians Healthy? | C1997 | **NEEDS DAN** | M |
 | [RA-39](RA-39-all-american-greens-l04-gummy-bears-vs-greens-powder.md) | All American Greens L04: Gummy Bears vs. Greens Powder | C1997 | FINALIZED | M |
-| [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | ASSETS APPROVED: finishing queued | M |
+| [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | FINALIZED | M |
 | [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | DRAFT: asset choices waiting for Dan | M |
 | [RA-42](RA-42-all-american-greens-l07-why-90-of-americans-must-detox.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | DRAFT: asset choices waiting for Dan | M |
 | [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | FINALIZED | S |
