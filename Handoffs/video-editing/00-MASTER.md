@@ -337,7 +337,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [RA-39](RA-39-all-american-greens-l04-gummy-bears-vs-greens-powder.md) | All American Greens L04: Gummy Bears vs. Greens Powder | C1997 | FINALIZED | M |
 | [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | ASSETS APPROVED: finishing queued | M |
 | [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | DRAFT: asset choices waiting for Dan | M |
-| [RA-42](RA-42-all-american-greens-l07-why-90-of-americans-must-detox.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | DRAFT: asset choices waiting for Dan | M |
+| [RA-42](RA-42-round-2-selected-counter.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | **NEEDS DAN** to start Round 2 (04 / D / C approved) | M |
 | [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | FINALIZED | S |
 | [RA-44](RA-44-all-american-greens-s02-are-vegans-healthier.md) | All American Greens S02: Are Vegans Healthier? | C1994 | DELIVERED: awaiting Dan | S |
 | [RA-45](RA-45-all-american-greens-s03-can-this-green-powder-fight-hunger.md) | All American Greens S03: Can This Green Powder Fight Hunger? | C1994 | FINALIZED | S |
