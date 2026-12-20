@@ -9,7 +9,7 @@ Read by the morning brief (`Docs/BOARD_MORNING_MAINTENANCE.md`, decide-or-drop a
 
 - **All American Greens L07: Why 90% Of Americans Must Detox (Decision since: 2026-12-20).** [Choose one bowl and counter](http://127.0.0.1:18444/) after the first 12 seconds. Recommend 04, picture D and voice D. Full render on hold.
 
-- **All American Greens S05: Top 3 Superfoods (Decision since: 2026-12-19).** [Choose a five-plate counter](http://127.0.0.1:19473/) before the full vertical render. Watch 0:13 through 0:18. I recommend 03, maple with white plates.
+- **All American Greens S05: Top 3 Superfoods (Decision since: 2026-12-20).** [Review the full vertical ad](http://127.0.0.1:19474/). Check the raised maple counter at 0:00 to 0:06 and five plates at 0:23 to 0:30. Approve or give changes.
 
 
 
