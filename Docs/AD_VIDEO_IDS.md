@@ -12,6 +12,7 @@ goal images of Dan). Every video was read back after upload: processed, HD, embe
 
 | Ad | Version | Aspect | Length | Link | Approved? | Thumbnail |
 |---|---|---|---|---|---|---|
+| Check Your Food Labels | All American Greens L02 · RA-37 R7 | 16:9 | 3:12.159 | [Unlisted HD](https://youtu.be/wVLNbvTSy3Y) | yes (2026-12-20) | [X4 revision D installed and verified](RA37_AAG_L02_AD_SETUP_RECEIPT_20261220.md) |
 | All American Greens VSL | WV-08 R12 | 9:16 | 25:27.19 | [Unlisted HD](https://youtu.be/M-fQKJHsmgc) | yes (2026-12-18) | [Fallback frame 1336.63s installed and verified](WV08_AAG_VSL_WEBSITE_SETUP_20261218.md) |
 | Gummy Bears vs. Greens Powder | All American Greens L04 · RA-39 R4 | 16:9 | 1:58.95 | [Unlisted HD](https://youtu.be/ErMLDcSsRNA) | yes (2026-12-17) | [Round 3 X3 installed and verified](RA39_AAG_L04_AD_SETUP_RECEIPT_20261217.md) |
 | Does Your Soup Contain Toxins? | All American Greens L08 · RA-55 R6 | 16:9 | 2:55.809 | [Unlisted HD](https://youtu.be/HIBHxVe1z9M) | yes (2026-12-17) | [Round 3 X7 image and X1 text installed and verified](RA55_AAG_L08_AD_SETUP_RECEIPT_20261217.md) |
