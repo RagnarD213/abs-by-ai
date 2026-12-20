@@ -65,7 +65,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-36:R3-HANDOFF:M2:2026-12-18:Claude.** Dan's R2 notes in. R3 counter-title pan goes to Codex (Handoffs/README.md). Arsenic card rendered and checked; slot released.
 
-**RA-44:R4-HANDOFF:M6:2026-12-19:Claude.** R4 goes to Codex: realistic greens counter options, greens-only 0:11 clip, title caps (Handoffs/README.md). Dan starts it.
+**RA-44:R4:M6:Codex01a293ea:2026-12-20:review**[Pick-counter/clip](http://127.0.0.1:14246/)
 
 
 
