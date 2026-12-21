@@ -112,7 +112,7 @@ CFG = {
         'sales': {'youtubeId': 'M-fQKJHsmgc', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-sales-poster.jpg', 'revealAt': 1024.5},
         'upsell-1': {'youtubeId': '5zL-DM-cGCg', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-packs.jpg', 'revealAt': 459.192},
         'upsell-2': {'youtubeId': 'QIn7LiWXKrM', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-eternal-burn.jpg', 'revealAt': 594.56},
-        'upsell-3': {'youtubeId': '', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-presentation.jpg', 'revealAt': 0},
+        'upsell-3': {'youtubeId': '1FVZds6k1fQ', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-offer-3-poster.jpg', 'revealAt': 386.15},
         'upsell-4': {'youtubeId': '65_YpOk2t2w', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-abs-by-ai-poster.jpg', 'revealAt': 309.65},
     },
     # Drop exported film still filenames (relative to prototype/assets, prototype/letter-art, or live/) here when ready:
@@ -1942,7 +1942,7 @@ def build_upsell_body(U, links):
 
     <section class="hero-player-wrap" id="U{step}-A3" aria-label="Upsell video presentation">
       <div class="player-stage" id="hero-player-btn" role="button" tabindex="0" data-sound="off" aria-pressed="false" aria-label="Your video is playing. Tap for sound.">
-        <img src="assets/presentation.jpg" width="1350" height="760" alt="{esc(U['videoAlt'])}" class="player-poster">
+        <img {'src="assets/offer-3-poster.jpg" width="1080" height="1920"' if int(step) == 3 else 'src="assets/presentation.jpg" width="1350" height="760"'} alt="{esc(U['videoAlt'])}" class="player-poster">
         <div class="player-scrim" aria-hidden="true"></div>
         <span class="sound-box-btn">
           <span class="sound-icon" aria-hidden="true">{sound_icon_off}</span>
