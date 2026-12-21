@@ -555,11 +555,20 @@ function planVideoViews({
   return { commands, needCopy, needTameCopy, warnings, report };
 }
 
+function trimWords(text, maxLen) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= maxLen) return s;
+  const cut = s.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(' ');
+  const trimmed = (lastSpace > Math.floor(maxLen * 0.6) ? cut.slice(0, lastSpace) : cut).replace(/[,;:\-\s]+$/, '');
+  return trimmed;
+}
+
 function buildVideoResponsiveAdOp({ cid, cmd, videoAssetRn, logoAssetRn }) {
   const copy = cmd.copy || {};
-  const shortHeadline = ((copy.headlines && copy.headlines[0]) || 'Watch Video').slice(0, 15);
-  const longHeadline = ((copy.longHeadlines && copy.longHeadlines[0]) || (copy.headlines && copy.headlines[0]) || 'Practical Fitness Breakdown').slice(0, 90);
-  const description = ((copy.descriptions && copy.descriptions[0]) || 'Practical training and nutrition walkthrough by Daniel Rose.').slice(0, 70);
+  const shortHeadline = trimWords((copy.headlines && copy.headlines[0]) || 'Watch Video', 15);
+  const longHeadline = trimWords((copy.longHeadlines && copy.longHeadlines[0]) || (copy.headlines && copy.headlines[0]) || 'Practical Fitness Breakdown', 90);
+  const description = trimWords((copy.descriptions && copy.descriptions[0]) || 'Practical training and nutrition walkthrough by Daniel Rose.', 70);
   const finalUrl = `https://sixpackabs.com/?utm_source=google&utm_medium=video_ad&utm_campaign=vv-${cmd.geo || 'us'}-${cmd.role || 'infeed'}&utm_content=yt-${cmd.videoId}`;
   const videoResponsiveAd = {
     businessName: { text: DEFAULT_BUSINESS_NAME },
