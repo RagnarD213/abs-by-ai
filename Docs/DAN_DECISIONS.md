@@ -9,7 +9,7 @@ Read by the morning brief (`Docs/BOARD_MORNING_MAINTENANCE.md`, decide-or-drop a
 
 - **All American Greens L07: Why 90% Of Americans Must Detox (Decision since: 2026-12-20).** [Choose one bowl and counter](http://127.0.0.1:18444/) after the first 12 seconds. Recommend 04, picture D and voice D. Full render on hold.
 
-- **All American Greens S05: Top 3 Superfoods (Decision since: 2026-12-20).** [Check the fixed counter](http://127.0.0.1:19475/) at 0:12 to 0:15 and 0:28 to 0:35. Free Duet remains pending. Confirm the correction or give changes.
+- **All American Greens S05: Top 3 Superfoods (Decision since: 2026-12-20).** [Review the smoother cut and five linen covers](http://127.0.0.1:19476/) at 0:03 to 0:07 and 0:25 to 0:29. Approve or give changes.
 
 
 
