@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [All American Greens S05: Top 3 Superfoods, paid vertical setup](handoff-20261221-ra47-aag-s05-gemini-ad-setup.md), 2026-12-21. **Dan starts Gemini 4 Neon High in Antigravity on M6.** R6 approved. Eight blind thumbnail choices first. Wait for the pick before Unlisted HD and the All American Greens Shorts placement.
+
 - [All American Greens L05: Stop Eating Broccoli! Eat This Instead, paid ad setup](handoff-20261220-ra40-aag-l05-gemini-ad-setup.md), 2026-12-20. **Dan starts Gemini 4 Neon High on M6.** Round 3 landscape approved. Master and English captions verified. Show eight blind thumbnails and wait for his pick before upload.
 
 - [All American Greens L07: Why 90% Of Americans Must Detox, Round 2](video-editing/RA-42-round-2-selected-counter.md), December 20, 2026. **Dan starts in Codex after his [Round 1 choice](http://127.0.0.1:18444/).** Use the selected counter on M2. GPT-6.3 Astra, High.
