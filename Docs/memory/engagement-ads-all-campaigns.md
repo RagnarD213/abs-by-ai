@@ -3,8 +3,10 @@ name: engagement-ads-all-campaigns
 description: "2026-12-13 V3: [1.2K VIEWS] moved off Demand Gen to separate US ($20/d) + Tier 1 ($20/d) In-Feed Video Views (Target CPV) campaigns + paused 48h/<500 In-Stream Rescue; [SUBSCRIBERS] stays on 2 Demand Gen campaigns ($10/d each) with auto r2 policy self-heal; Geo Tier 2 permanently PAUSED"
 metadata:
   type: feedback
-  modified: 2026-12-13T15:18:00-06:00
+  modified: 2026-12-21T10:04:00-06:00
 ---
+
+Updated 2026-12-21 (7-day check complete): Real Video Views In-Feed went 3 for 3 on clean fitness videos (`-YVGqBSwpZM` 1,617, `4a55jDzpPL0` 2,401, `JcHZYuqyn0M` 1,708 views) at $0.017 to $0.040/view (~10x cheaper than Demand Gen, 0 Tier 2, 0 policy flags). Two videos were silently shadow-throttled to 0 impressions despite showing `APPROVED` across In-Feed, In-Stream Rescue, and Subscribers: `qvNGMIko6qQ` (TRT, testosterone, hormones metadata + shirtless split thumbnail; unlisted and drafted off sixpackabs.com) and `TsFfHZvQHx0` (car crash dashcam footage and crash/death/accident metadata; kept public on YouTube, skipped in `skiplist.json`). Server-side REST API (`routes.js` + `video-views.js`) creates `VIDEO_RESPONSIVE_AD`s with `SixPackAbs.com` + logo asset `447257134735` while the hourly script owns campaign/adGroup status.
 
 Updated 2026-12-13 (Dan): Demand Gen `[1.2K VIEWS]` (`24611435493` US, `24611435691` Tier 1) switched to `YOUTUBE_FOLLOW_ON_VIEWS` logged 0 conversions and bled $0.44 to $1.22/view. Both are **PAUSED**. Replaced by real **Video Views (Target CPV)** campaigns ($40/day views + $20/day subs = **$60/day total**, **zero Geo Tier 2**):
 
