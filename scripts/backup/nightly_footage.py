@@ -32,6 +32,8 @@ STATE_DIR = Path.home() / "Library/Application Support/Abs By AI"
 STATE_FILE = STATE_DIR / "nightly-footage.json"
 LOCK_FILE = STATE_DIR / "nightly-footage.lock"
 SEAGATE_PAUSE_FILE = STATE_DIR / "seagate-offload-paused"
+# 2026-12-21: the Seagate damages files. While this file exists nothing is copied to it.
+SEAGATE_STOP_FILE = STATE_DIR / "seagate-do-not-write"
 DRIVE_MARKER = ARCHIVE / ".absbyai-footage-archive-id"
 READY_MARKER = "READY_TO_ARCHIVE"
 READY_MAX_AGE = 24 * 60 * 60
@@ -319,6 +321,9 @@ def process_shoot(shoot, config, state, deadline, dry_run):
 
 def copy_only_to_seagate(state, deadline, dry_run):
     """Copy every shoot's raw files to Seagate without removing source files."""
+    if SEAGATE_STOP_FILE.exists() and not dry_run:
+        say("Seagate copies are stopped: the drive is damaging files. Run --copy-only-drive instead.")
+        return 0
     if not dry_run:
         seagate_id = archive_id()
         if not seagate_id:
