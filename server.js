@@ -5523,7 +5523,7 @@ async function sendWelcomeEmail(email, idx) {
 
 const BLUEPRINT_PDF_URL = `${SITE_URL}/downloads/90-day-six-pack-blueprint.pdf`;
 const BLUEPRINT_AVATAR_URL = `${SITE_URL}/img/dan-yt-avatar.jpg`;
-const BLUEPRINT_FROM = process.env.BLUEPRINT_FROM || 'Dan from sixpackabs.com <danrose@sixpackabs.com>';
+const BLUEPRINT_FROM = process.env.BLUEPRINT_FROM || 'Daniel Rose - SixPackAbs.com <danrose@sixpackabs.com>';
 const BLUEPRINT_REPLY_TO = 'danrose@sixpackabs.com';
 const BLUEPRINT_RESEND_KEY = process.env.GAT_RESEND_API_KEY || RESEND_API_KEY;
 
