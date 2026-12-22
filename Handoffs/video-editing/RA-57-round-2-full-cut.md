@@ -1,0 +1,58 @@
+AD | All American Greens L10: How To Age Like A Classic Corvette | Round 2
+
+# Full landscape ad from Dan's Round 1 picks
+
+Dan starts this round himself after he picks on the [first review page](http://127.0.0.1:12557/). This file starts nothing by itself. Continue in the Round 1 chat ("AAG L10 AD R1") if it is still open. Otherwise use Claude Opus 5.6, High. Claude is the editor by Dan's choice.
+
+## Dan's picks
+
+Paste his reply here word for word before any production: garage number, the four AI clip picks, colour letter, voice letter, and every requested change. Round 1 recommended garage 7 (1960s Service Station), colour A and voice E. Round 1 approval covers samples only. It does not finalize the ad.
+
+## Where everything is
+
+- Job RA-57 on the **M2**, `/Volumes/Extreme/_edit_work/RA-57/r1/`. Use `ssh m2`, never the M6 mount. Make `r2/` for new exports and leave reviewed files unchanged.
+- Every resume: `editroute/resume.py check RA-57`, then `editcap.py acquire RA-57` on the M2. Round 1 released its slot for review.
+- Source: roll C2000 only, landscape, `/Volumes/Extreme/12:08 dan rose fitness shoot - green screen/`. Read only.
+- `source/plan.json` (first 53.95 s, 25 shots) and `source/later.json` (later samples), both written by `recipe/plan57.py`. The final take map is below.
+- `key/plates/<ID>_fg_straight_alpha_ungraded.mov`: finished cutouts for H1, H2, A1a, A1b, A1c, A3, B1a, B1b, B2, B3, B4, B5, C2a, F4b, F5m, G2, T2. Key the rest with `recipe/lines.sh` as the pattern (`key/chain_piece.sh ID SEEK DUR`).
+- `set/`: the twelve garages and the AI picture pairs. Answer keys stay hidden until Dan picks; then run `blind.py pick`.
+- `recipe/comp57.py` builds each shot, `recipe/finish57.py` joins picture, captions and sound, `recipe/audio57.py first later end` builds the mixes, `recipe/gfx57.py` renders the seven graphics, `end/` holds the finished flag end screen.
+- `ASSET_PLAN.json` holds the clip library plan. File `ASSET_EDL.json` and run the library delivery check with the full film.
+- `recipe/checks57.sh` runs every measured check on an exact export.
+
+## Final take map (seconds into C2000)
+
+H 883.42 to 891.32 · A1+A2 907.78 to 921.92 · A3 926.57 to 930.32 · B1+B2 933.72 to 943.98 · B3+B4 954.30 to 968.16 · B5 985.26 to 989.26 · C1 1027.42 to 1032.0 · C2 1032.58 to about 1054 (trim the pause 1037.2 to 1038.08) · D1 1060.74 to 1066.02 · D2 1070.93 to 1073.33 · D3 1081.89 to 1088.2 · D4 1099.50 to 1101.81 · E1 1102.38 to 1106.6 · E2 1111.15 to 1117.2 · E3 1117.76 to 1123.07 · E4 1144.83 to about 1151.1, then 1154.5 to 1159.45 · F1 1176.94 to 1183.5 · F2 1187.86 to 1192.3 · F3 1207.51 to 1211.5 · F4 1211.71 to 1226.0 (remove the false start 1222.49 to 1222.82) · F5 1226.38 to 1243.40 · G1 1285.33 to 1292.2 · G2 1319.89 to 1323.5 · G3 1339.88 to 1344.82 · Z 1352.20 to 1357.13. Total about 3:30 with the 10 second end screen.
+
+## Rules that already bite on this film
+
+- Before photo: the deck chair and sunglasses picture only. At least three seconds of live Dan between it and the photo at 41, measured on the export.
+- Never show the tub, label, scoop or powder near a smoothie mention. Use the approved sip and smile. Never name the five foods.
+- The oil change line shows real oil footage.
+- The AI label goes only on full-screen, entirely AI-made scenes with a realistic person.
+- Full-screen and card text in Title Case. "abs" stays lowercase in captions. No em dashes.
+- The cars are 1967 Corvettes: one group of five upright vent slots behind each front wheel, and a fiberglass body (faded, stained, peeling paint, never rusted-through panels). The four close-up and barn pictures are already corrected. Garage 7's background cars are corrected too (`recipe/ventfix.py` removes the crossbar that split each vent; the untouched picture is `set/raw/g07_before_vents.png`). The other eleven garages still have split vents, soft and out of focus. If Dan picks one of those, correct its two cars the same way before the full render. The later samples (items 15 to 23) were rendered before the garage 7 correction, so re-render those shots.
+- Stock clips: keep every head inside the frame. The good moments are already set in `recipe/plan57.py`.
+- Captions over a lower third sit at y 800 in `finish57.py`, so letters such as "g" clear the green band. A caption that meets a graphic is raised for its whole time, never partway through.
+- Clicks and cut-off breaths are repaired at the source in `recipe/audio57.py` (`REP`, in source seconds). Scan the later lines with `keep/scripts/scan.py` and add their repairs to that list, so no join carries half a breath.
+- "One of them was expertly maintained" holds the first and last frame of AI idea 4 in the draft, with the small AI line. If Dan declines that idea, use the backup: Pexels 4482242 (cottonbro studio, free license, `assets/stock/px_4482242_4k.mp4`), an older man working on a 1960s classic, shown on the page as the "no" choice. Register whichever stock ships in the clip library after approval.
+- Three captions came up early because speech recognition placed the word too soon. `LATE` in `recipe/plan57.py` times them to his voice. Add three more small ones for the final render: "let's look at" +0.17, "But after decades" +0.12, "it's now rusted" +0.22. Measure every later caption the same way (voice onset on the sound file, not the speech recognition time, which often starts inside the silence before a word).
+- A caption lingers one frame past the picture cut at 7.908, 22.055, 25.826, 44.278 and 49.950. End each on the last frame before its cut.
+- Draft gate, `--no-stamp`, on the reviewed opening: 36 rows pass. `captions:sync` fails on the timing above. `compliance:labels` fails because the small AI line crosses the stairs man's shoes, not his face or body. Two rows need plan entries (`banned_source`, `negative_events_scan`). `ASSET_EDL.json` is still to be filed. All of this must pass on the full film.
+- Green-screen grains: `clean()` in `recipe/comp57.py` removes loose specks below his hair. Two or three faint pixels can remain beside the pointing fingertip (frames 81 and 82 of the opening), joined to the finger by nearly clear pixels. Raise the join threshold from .012 to about .05 for the final render and look at that fingertip again.
+- Bench press clip (12.0 to 12.9): the bar leaves the top of the frame as he presses. The source is already shown whole, so start it at a part of the rep where the bar comes down (now `at=0.7`).
+- The voice setting that passed the audio check is in `look/voice_fit.json` (the approved L08 setting with a small lift at both ends).
+
+## Finish
+
+1. Animate only Dan's picked START and END pairs in Google Flow on included credits, each pair in its own Flow project. Check each take with `framecheck/clipcheck.py` and an independent reviewer before it enters the film.
+2. Render with his picks. Run the watch pass, `gate.py --format ad16x9`, `audio_gate.py`, the edit sheet, the smudge check, hair clearance, the asset delivery check, a native-size comparison against an approved Codex ad, and `xreview.py run` and `check` on the exact file. Answer every finding. Run `xreview.py` on the **M6**, with the film copied to `/Users/danrrose/Projects/_edit_work/RA-57/`: Opus cannot sign in over ssh on the M2. Use `XREVIEW_NATIVE_WINDOWS=1 XREVIEW_SMALL_WINDOWS=1 XREVIEW_WAIT_FOR_CLI=5400`, because Neon refuses the film as one large file.
+3. Serve the full ad with `_shared/review_server.py`, copy it to `Videos to Review/`, notify Dan on the M6, post the link in chat, update the queue, release the slot, and stop for his approval.
+4. Only after Dan says it is final: file it under `Claude Ad Videos/`, set `finalized`, and write the Codex setup handoff. Vertical, square, one-minute version, thumbnails and upload are separate jobs.
+
+## Starter for Dan
+
+```text
+AD | All American Greens L10: How To Age Like A Classic Corvette | Round 2
+Name this chat "AAG L10 AD R2". Start now on the M2. Follow "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/video-editing/RA-57-round-2-full-cut.md". My picks: garage __, AI clips __ __ __ __, colour __, voice __. Changes: __. Build and check the full 16:9 ad, send me the review link and stop for my approval.
+```
