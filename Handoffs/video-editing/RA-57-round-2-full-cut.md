@@ -2,7 +2,7 @@ AD | All American Greens L10: How To Age Like A Classic Corvette | Round 2
 
 # Full landscape ad from Dan's Round 1 picks
 
-Dan starts this round himself after he picks on the [first review page](http://127.0.0.1:12557/). This file starts nothing by itself. Continue in the Round 1 chat ("AAG L10 AD R1") if it is still open. Otherwise use Claude Opus 5.6, High. Claude is the editor by Dan's choice.
+Dan starts this round himself. He picked on the [first review page](http://127.0.0.1:12557/). All picks are in. This file starts nothing by itself. Continue in the Round 1 chat ("AAG L10 AD R1") if it is still open. Otherwise use Claude Opus 5.6, High. Claude is the editor by Dan's choice.
 
 ## Dan's picks
 
@@ -11,7 +11,19 @@ Dan starts this round himself after he picks on the [first review page](http://1
 - **Garage 7 (1960s Service Station) is locked.** Do not offer garages again.
 - **All four AI ideas are in, and both looks of each are already animated and checked.** See "The eight AI clips" below. Do not pick for him: Round 2 shows both looks of each idea.
 - The color player on the Round 1 page is fixed.
-- **Still open:** color letter, voice letter and any other changes. Paste his next reply here word for word before production. Defaults for anything he leaves out: color A, voice E.
+
+**Reply 2, December 22, word for word:** "Let's go with C warmer for the color. Voice E VSL Studio Mix"
+
+- **Color C (Warmer, more contrast) is locked.** Do not offer colors again and do not drift back toward A, even if a reviewer calls it warmer than the other All American Greens ads. That is his pick.
+- **Voice E (VSL Studio Mix) is locked.** Do not offer voices again.
+- He gave no other changes. If his starter message lists any, they win over this file.
+
+## Color C and voice E in the build
+
+- **Color:** `LOOKS["C"]` in `recipe/comp57.py`: gains 1.07 / 1.0 / 0.94, saturation 1.08, exposure 1.08, contrast 1.12, applied to Dan only and never to the garage plate. Checked December 22: today's code redraws the exact picture he picked (`tight_C.jpg`).
+- **Every shot built so far is in color A.** `comp/g07A` and `comp/later` cannot be reused for any shot with Dan in it. Re-render all of them. The default in `comp57.py` is now C, so shots land in `comp/g07C`. Pass `comp/g07C` to `finish57.py`: the old `line*.sh` scripts still name `comp/g07A`, so do not rerun them as they are.
+- The sip and smile shot has its own fixed color (`sip()` in `comp57.py`). Look at it beside the color C shots around it, and at the stock and AI clips with skin in them, so no cut jumps from warm to cool. Match those clips to him, never him to them.
+- **Voice:** `recipe/audio57.py` already uses voice E (`voices.STUDIO`, read from `look/voice_fit.json`), the same setting as the sample he heard. Keep it for every line. The tone row passed on the opening film and missed on the 20 second sample alone, so judge it on the full film.
 
 Round 1 approval covers samples only. It does not finalize the ad.
 
@@ -79,5 +91,5 @@ H 883.42 to 891.32 · A1+A2 907.78 to 921.92 · A3 926.57 to 930.32 · B1+B2 933
 
 ```text
 AD | All American Greens L10: How To Age Like A Classic Corvette | Round 2
-Name this chat "AAG L10 AD R2". Start now on the M2. Follow "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/video-editing/RA-57-round-2-full-cut.md". I reviewed Round 1. Garage 7. Show me both versions of all four AI clips inside the ad so I can pick. Color A, voice E. Changes: none. Build and check the full 16:9 ad, send me the review link and stop for my approval.
+Name this chat "AAG L10 AD R2". Start now on the M2. Follow "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/video-editing/RA-57-round-2-full-cut.md". I reviewed Round 1. Garage 7. Show me both versions of all four AI clips inside the ad so I can pick. Color C (warmer), voice E (VSL Studio Mix). Changes: none. Build and check the full 16:9 ad, send me the review link and stop for my approval.
 ```
