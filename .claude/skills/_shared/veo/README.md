@@ -116,3 +116,14 @@ The background agent itself is not free: the 5-clip test used about 205,000 Sonn
 - **Downloads:** after about five downloads from one Flow page load Chrome silently stops saving. Navigate freshly to each tile's URL
   and download once per page load; never click Chrome's multiple-downloads prompt.
 - Measure tremor and mouth before review: `shorts/reference/softblue-sl06/round6/qc_take.py` and `tremor.py`.
+
+## Traps (RA-56 R2, 2026-12-22): smoke, steam and still kitchens
+
+- **The first puffs of smoke on a gas stove come out violet-blue**, like flame showing through the pan. It happened in both models. Look at the
+  first half second frame by frame. Fix: turn whatever was added to the clean pan into gray of the same brightness, inside the pan only
+  (RA-56 `gen/ai-r2/smokegray.py`). Subtracting blue alone turns the smoke green.
+- **Steam or smoke can start in the wrong place.** Two egg-walk takes steamed at the sink tap, and `clipcheck.py` did not flag it. Ask where every
+  wisp starts.
+- **`clipcheck.py` reports false movement** on smooth black plastic, window glass and plain lampshades. Measure the flagged area directly
+  before rejecting a take.
+- **Create the Drive folder before parallel uploads.** Several `rclone` uploads at once into a new folder each make their own folder with the same name.
