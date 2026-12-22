@@ -4,6 +4,16 @@ Set-up videos waiting only for scheduled release or automatic top-up. Read the [
 
 ## Setup records
 
+**DS-45:QUEUED:2026-12-22:M6.** Mr. Olympia Shows The Vacuum. Here's How To Do It At Home. Approved Round 2 off-the-cuff (59.1 s) and blind cover pick X2. March 5, 2027 at 9 AM Central. YouTube 9032469, Instagram 9032468, Facebook 9032466 (TikTok paused). Verify public covers and pin at release. [Receipt](DS45_SETUP_RECEIPT_20261222.md).
+
+**RO-40:QUEUED:2026-12-19:M6.** I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. Round 10, R5. February 7 2027, 9 AM Central YouTube 8855994. February 8 noon Facebook 8855992, Instagram 8855993. Verify public before socials, captions, covers and pin. [Receipt](RO40_SETUP_RECEIPT_20261219.md).
+
+**DS-85:QUEUED:2026-12-19:M6.** How To Use The Glute Bridge Machine. Approved Round 4, revised X2-C and spoken wording. March 4, 2027 at 9 AM Central. YouTube 8855966, Instagram 8855969, Facebook 8855970. Verify covers and pin at release. [Receipt](DS85_SETUP_RECEIPT_20261219.md).
+
+**DS-95:QUEUED:2026-12-16:M6.** What To Do Your First Day At The Gym. Unchanged Round 2 and cover C. February 18, 2027, 9 AM Central. YouTube 8707039, Facebook 8707041, Instagram @danrosefit 8707042. Check public covers and pins after release. [Receipt](DS95_SETUP_RECEIPT_20261216.md).
+
+**DS-79:QUEUED:2026-12-16:M6.** How To Do Chest Flies With Dumbbells. Round 5 unchanged and X3-C. February 16, 2027, 9 AM Central. YouTube 8706729, Facebook 8706726, Instagram @danrosefit 8706728. Check public tiles, captions and comments after release. [Receipt](DS79_SETUP_RECEIPT_20261216.md).
+
 **DS-34 HOLD 2026-11-14, Codex.** Setup complete; A installed; Jan11-9AM shared waitlist. Next: automatic top-up. `Docs/DS34_SETUP_COMPLETION_20261114.md`.
 
 **SL13:HOLD:2026-11-08:Codex01a1b65a.** `Docs/SL13_SETUP_RECEIPT_20261108.md`;Jan28-6PM,Jan30-9AM/6PM-waitlist;shared-top-up-next.
@@ -107,3 +117,8 @@ Set-up videos waiting only for scheduled release or automatic top-up. Read the [
 **RO-03 - QUEUED 2026-10-10, Claude.** YouTube Dec 20, socials Dec 21. Then: captions, article. `Docs/RO03_SETUP_RECEIPT_20261010.md`.
 
 ## Verified queue updates
+- 2026-12-17 `ds79-chest-flies-with-dumbbells` queued for 2027-02-16T15:00:00+00:00
+- 2026-12-17 `ds95-first-day-at-the-gym` queued for 2027-02-18T15:00:00+00:00
+- 2026-12-19 `ds85-glute-bridge-machine` queued for 2027-03-04T15:00:00+00:00
+- 2026-12-19 `ro40-if-i-were-25-again` queued for 2027-02-07T15:00:00+00:00
+- 2026-12-22 `ds45-mr-olympia-vacuum` queued for 2027-03-05T15:00:00+00:00

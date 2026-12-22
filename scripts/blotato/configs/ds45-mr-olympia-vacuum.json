@@ -1,0 +1,43 @@
+{
+  "content_type": "organic",
+  "source": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Short-form video content/Mr Olympia Vacuum - DS-45/Mr Olympia Vacuum SFC R2 - off the cuff.mp4",
+  "master_sha256": "076abfaef9814f43e97f1bc7d52dbf63817e3eae2258fb571e2318d37602664e",
+  "captions": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Short-form video content/Mr Olympia Vacuum - DS-45/Mr Olympia Vacuum SFC R2 - off the cuff.srt",
+  "title": "Mr. Olympia Shows The Vacuum. Here's How To Do It At Home.",
+  "slug": "ds45-mr-olympia-vacuum",
+  "campaign": "mr-olympia-vacuum",
+  "parent": null,
+  "kitchen": false,
+  "gym": false,
+  "ai_generated": false,
+  "cover_pick": "X2",
+  "facebook_cover": "scripts/blotato/fb_covers/ds45-X2-approved.png",
+  "facebook_match": "Chris Bumstead's vacuum is insane. But this exercise is even better for guys with a little bit of belly fat. Suck your belly button towards your spine as hard as you can for 30 seconds, rest 30 seconds, and do 3 sets. It makes your waist look smaller, and it gets you dialed in to losing that belly fat.",
+  "video_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/a36e1971-cd34-4ed2-927f-ee10aa809fc1.mp4",
+  "youtube_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/adc79103-1b90-4fe3-af49-506a9bd1625a.jpg",
+  "instagram_cover_url": "https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/5153bdff-5e4f-4109-9529-b83744276feb.png",
+  "main": "2027-03-05T15:00:00.000Z",
+  "hook": "Chris Bumstead's vacuum is insane. But this exercise is even better for guys with a little bit of belly fat.",
+  "body": "Suck your belly button towards your spine as hard as you can for 30 seconds, rest 30 seconds, and do 3 sets. It makes your waist look smaller, and it gets you dialed in to losing that belly fat.",
+  "close": "More at absbyai.com",
+  "tags": "#abs #stomachvacuum #cbum #bellyfat",
+  "youtube_description": "That's Chris Bumstead, 6-time Classic Physique Mr. Olympia, doing one of the most impressive vacuums I've ever seen. But this exercise isn't just for bodybuilders. It's even more effective for guys with a little bit of belly fat. Most ab exercises can't actually shrink your belly. This is the only one that can.\n\nTake your shirt off, focus on your abs, and suck your belly button towards your spine as hard as you can for 30 seconds. Rest 30 seconds. Do 3 sets.\n\nIt makes your waist look smaller, and it gets you dialed in to losing that belly fat.\n\nHave you ever tried holding a stomach vacuum for 30 seconds? How long did you last on your first try?\n\nGet your plan here: https://absbyai.com/?utm_source=youtube&utm_medium=shorts&utm_campaign=ds45-mr-olympia-vacuum\n\n#abs #stomachvacuum #cbum #bellyfat",
+  "engagement_prompt": "Have you ever tried holding a stomach vacuum for 30 seconds? How long did you last on your first try?",
+  "engagement_spoken": false,
+  "engagement_topic": "Mr. Olympia Vacuum",
+  "pinned_comment": "Have you ever tried holding a stomach vacuum for 30 seconds? How long did you last on your first try?",
+  "instagram_first_comment": "Have you ever tried holding a stomach vacuum for 30 seconds? How long did you last on your first try?",
+  "facebook_first_comment": "Have you ever tried holding a stomach vacuum for 30 seconds? How long did you last on your first try?",
+  "caption_overrides": {
+    "facebook": "Chris Bumstead's vacuum is insane. But this exercise is even better for guys with a little bit of belly fat. Suck your belly button towards your spine as hard as you can for 30 seconds, rest 30 seconds, and do 3 sets. It makes your waist look smaller, and it gets you dialed in to losing that belly fat.\n\nHave you ever tried holding a stomach vacuum for 30 seconds? How long did you last on your first try?\n\nMore at absbyai.com\n\n#abs #stomachvacuum #cbum #bellyfat",
+    "instagram": "Chris Bumstead's vacuum is insane. But this exercise is even better for guys with a little bit of belly fat. Suck your belly button towards your spine as hard as you can for 30 seconds, rest 30 seconds, and do 3 sets. It makes your waist look smaller, and it gets you dialed in to losing that belly fat.\n\nHave you ever tried holding a stomach vacuum for 30 seconds? How long did you last on your first try?\n\nMore at absbyai.com\n\n#abs #stomachvacuum #cbum #bellyfat"
+  },
+  "approved_by": "Dan",
+  "approval_date": "2026-12-22",
+  "approval": "Approved. Proceed to setup / Set it up here / x2",
+  "verified_short_schedules": {
+    "facebook": "9032466",
+    "instagram": "9032468",
+    "youtube": "9032469"
+  }
+}

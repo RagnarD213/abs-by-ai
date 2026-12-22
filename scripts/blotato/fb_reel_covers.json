@@ -1974,5 +1974,64 @@
     "w": 1080,
     "h": 1920,
     "approval": "Dan approved R3-A on 2026-12-08"
+  },
+  {
+    "job": "DS-106",
+    "when": "2027-03-03T15:00:00.000Z",
+    "match": "Here's why sardines beat protein bars and why I eat them every day.",
+    "cover": "scripts/blotato/fb_covers/ds106-X7-approved.jpg",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved Cover X7 on 2026-12-01 and R3 film on 2026-12-08"
+  },
+  {
+    "job": "DS-79",
+    "match": "How To Do Chest Flies With Dumbbells",
+    "cover": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ds79-X3-C-approved.png",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved X3-C on 2026-12-16",
+    "schedule": "8706726",
+    "when": "2027-02-16T15:00:00.000Z"
+  },
+  {
+    "job": "DS-95",
+    "match": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the leg press, the chest press machine, and the seated cable rows. On each exercise, do one easy warm-up set of 10-15 reps, then 2 working sets of 8-12 reps.",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved C on 2026-12-16",
+    "when": "2027-02-18T15:00:00.000Z",
+    "schedule": "8707041",
+    "cover": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ds95-R2-C-approved.png"
+  },
+  {
+    "job": "RO-40",
+    "schedule": "8855992",
+    "match": "I'm 41, and I'm more ripped right now than I was at 25. Here are the five things I'd do differently if I could start over, in the exact order I'd do them.",
+    "w": 1280,
+    "h": 720,
+    "approval": "Dan approved R5 and the release package on 2026-12-19",
+    "when": "2027-02-08T18:00:00.000Z",
+    "cover": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ro40-R5-approved.jpg"
+  },
+  {
+    "job": "DS-85",
+    "match": "First, put your upper back against the pad and then put that belt across your hips. Then put your feet flat on the platform, shoulder width apart. Second, push your hips up until your body is in a straight line from your shoulders to your knees. And squeeze your glutes at the top.",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan approved revised X2-C on 2026-12-19",
+    "when": "2027-03-04T15:00:00.000Z",
+    "schedule": "8855970",
+    "cover": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ds85-X2-C-approved.png"
+  },
+  {
+    "job": "DS-45",
+    "match": "Chris Bumstead's vacuum is insane. But this exercise is even better for guys with a little bit of belly fat. Suck your belly button towards your spine as hard as you can for 30 seconds, rest 30 seconds, and do 3 sets. It makes your waist look smaller, and it gets you dialed in to losing that belly fat.",
+    "w": 1080,
+    "h": 1920,
+    "approval": "Dan picked X2 on 2026-12-22",
+    "when": "2027-03-05T15:00:00.000Z",
+    "cover": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/scripts/blotato/fb_covers/ds45-X2-approved.png",
+    "schedule": "9032466"
   }
 ]
