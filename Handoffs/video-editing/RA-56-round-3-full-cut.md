@@ -8,7 +8,7 @@ Dan starts this round himself after he picks on the [Round 2 review page](http:/
 
 - Round 1, his words: "for the counter, I like 3 the best, but I want you to show me a few variations of 3 where it's blocking slightly less of my body." "Let's go with C: warmer, more contrast for the color." "Generate both options for all four AI clips."
 - **Settled:** colour C.
-- **Open until he answers Round 2:** the counter version (3A to 3E, or setup 3 as it was), Option 1 or 2 or no clip for each of the four AI clips, and the opening. Paste his reply here word for word before any production.
+- **Open until he answers Round 2:** the counter version (3B, 3C, 3D, 3E, or setup 3 as it was), Option 1 or 2 or no clip for each of the four AI clips, and the opening. Paste his reply here word for word before any production.
 - He has not commented on the voice (E is in use) or on the Round 1 previews of the rest of the ad. The Round 2 page says both stay unless he objects.
 - If he leaves a choice blank after his review: counter 3C, smoking pan Option 2, egg walk Option 1, stove fan Option 2, push-up Option 2.
 
@@ -16,9 +16,9 @@ Dan starts this round himself after he picks on the [Round 2 review page](http:/
 
 - Job RA-56 on the **M2**, `/Volumes/Extreme/_edit_work/RA-56/`. Use `ssh m2`, never an M6 mount. Read `RESUME.md` there first. Leave `review/` (Round 1) and `r2/review/` (Round 2) unchanged and make `r3/` for new exports.
 - Every resume: `editroute/resume.py check RA-56`, then `editcap.py acquire RA-56` on the M2. Round 2 released its slot for review.
-- Round 2 opening: `r2/review/opening.mp4`, 1883 frames, 62.83 s, sha256 `a153e561a9ff928eb8c09a73406487ec04550004eb9082325bf286deb44c392a`. It uses colour C, counter 3C and the default clip picks above.
-- AI clips in the ad: `r2/review/ai/A{1..4}{p,q}.mp4` (p is Option 1, q is Option 2). Finished frames per clip: `work-r2/ai/<key>/`. Source takes, scripts and the two repaired takes: `gen/ai-r2/`.
-- Counter versions: layers in `sets/r2/{now,3A,3B,3C,3D,3E,plates}.npy`, playable tests in `r2/review/sets/`.
+- Round 2 opening: `r2/review/opening.mp4`, 1883 frames, 62.83 s, sha256 `6d0c8823e032a7b1cd16eb8b2ab989be728fe6d44b97bb2a868b9acba5c3482e`. It uses colour C, counter 3C and the default clip picks above.
+- AI clips in the ad: `r2/review/ai/A{1..4}{p,q}.mp4` (p is Option 1, q is Option 2). Finished frames per clip: `work-r2/ai/<key>/`. Source takes, scripts (`conform.py` holds the exact take, start frame and grade of every clip) and the repaired takes: `gen/ai-r2/`. The push-up clips now come from the calmer takes `A4p1` and `A4q1-nocollar`. The first ones (`A4p2`, `A4q2`) shimmered in the hair on the fast head drop: do not go back to them.
+- Counter versions: layers in `sets/r2/{now,3B,3C,3D,3E,plates}.npy` (3A, the same pans with only the crop, was dropped because it still covered 32% of him), playable tests in `r2/review/sets/`.
 - Builder: `recipe/film2.py`. It holds the new framing (more of his body, lower counter) and colour C. `film2.py dan open|body SHOT...` draws him, `film2.py mix OUT LAYER open|body A B` exports. AI clips go in through the `CLIPS` variable, see `_scratch/open2.sh` and `_scratch/ctx.sh`. `plates` is the covered foods layer, already moved to the new framing.
 - Checks: `recipe/filecheck2.sh` (cuts, hair room, stray marks, sound). Page: `recipe/page2.py`.
 - Round 1 page stays at http://127.0.0.1:9859/. The link serves a cached copy, so rerun `review_server.py 9956 .../r2/review` after any page change, and name every file in the page itself or it is not copied.
@@ -31,8 +31,9 @@ Dan starts this round himself after he picks on the [Round 2 review page](http:/
 1. Apply his picks. A new counter pick means one new `mix` of the opening. He does not need redrawing.
 2. Redo the cutout for the rest of the ad at full quality, then draw it with `film2.py dan body`.
 3. Shorten the pause at body frames 1159 to 1177 by about 7 frames, then redo captions and cuts after it. The push-up clip sits after that point, so move its slot (2138 to 2248) by the same amount.
-4. Optional ideas from the Round 1 reviewers, for the editor to judge: a gold lower third that states the promise at about 9.5 to 12.5 s, and a rules card that grows as each rule lands.
-5. When the clips are picked, register the keepers with `clip_library.py add`. All 16 takes and both repaired copies are already filed in the source archive (`gen/ai-r2/archive-receipt.json`).
+4. From the Round 2 reviews: tighten the cutout edge slightly at his neck and ears without thinning the hair. The gray AI line already has its soft shadow (built into the clip frames).
+5. Optional ideas from the Round 1 reviewers, for the editor to judge: a gold lower third that states the promise at about 9.5 to 12.5 s, and a rules card that grows as each rule lands.
+6. When the clips are picked, register the keepers with `clip_library.py add`. All 16 takes and the three repaired copies are already filed in the source archive (`gen/ai-r2/archive-receipt.json`).
 
 ## Rules that already bite on this film
 
@@ -43,6 +44,8 @@ Dan starts this round himself after he picks on the [Round 2 review page](http:/
 - Smoothie line: the approved sip only. Never show a tub, scoop or powder. Never name the five foods.
 - Behind the covered foods, use wide and tight shots only. The medium shot cuts the cloths off at the bottom edge.
 - The egg walk and push-up clips carry the one small gray AI line. The pan and fan clips carry none.
+- Run `framecheck/sparkle.py` on every take that shows a person, before choosing one. Real camera footage in this ad scores about 5.3. The first push-up takes scored 9.8.
+- Egg walk Option 2 runs source frames 5 to 108 and must end before 112: after that he lifts a carton while an identical one stays on the shelf. Both fan clips start at source frame 0 so the press shows.
 - `clipcheck.py` reports false movement on smooth black plastic, window glass and the plain lamp in these clips. Measure the flagged area directly before you reject a take. Look for steam or smoke that starts somewhere other than the pan: two takes had it at the sink tap and the tool missed it.
 - Full-screen and card text in Title Case. No em dashes. Captions never touch a graphic.
 - The flag end screen runs its full 10 seconds. The last caption ends on the cut to the flag.

@@ -126,4 +126,9 @@ The background agent itself is not free: the 5-clip test used about 205,000 Sonn
   wisp starts.
 - **`clipcheck.py` reports false movement** on smooth black plastic, window glass and plain lampshades. Measure the flagged area directly
   before rejecting a take.
+- **Hair and skin shimmer on a fast head drop, even in the native 720p take.** Run `framecheck/sparkle.py` on every take that shows a person
+  before choosing one, with the presenter's own footage as the reference. A take where the person drops and then lies still scored 3.7 to 4.1;
+  one with a long fast drop scored 9.8 (camera 5.3). Prefer the still one.
+- **An object the hand picks up can leave a copy behind.** An egg carton was lifted while the same carton stayed on the shelf. Compare the shelf
+  before and after every pick-up, and end the clip before it if the beat still reads.
 - **Create the Drive folder before parallel uploads.** Several `rclone` uploads at once into a new folder each make their own folder with the same name.
