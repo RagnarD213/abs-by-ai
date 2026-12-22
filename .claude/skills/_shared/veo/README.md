@@ -45,10 +45,10 @@ and there aren't per-clip generation costs."*
 - **New models from any company** are tracked by the monthly watch: `Docs/VIDEO_MODEL_WATCH.md` (baseline, test rules,
   standard frame pairs, `bakeoff.py` blind-page builder, verdicts).
 
-**Current UI observation, December 22, 2026 (RA-57 Round 2 clips, 28 takes, Ultra; newer than the November 17 note):**
+**Current UI observation, December 22, 2026 (RA-57 Round 2 clips, 32 takes, Ultra; newer than the November 17 note):**
 - **Veo 3.1 Fast is no longer in the model menu.** It offered Omni 1.2 Flash, Veo 3.1 Lite and Lite [Lower Priority]. Read the menu before planning; where a rule says "Fast", use an Omni take plus Lite takes and compare. Displayed costs: Lite 5 per take (4 or 8 s), Omni 720p 9 for 3 s, 12 for 4 s, 24 for 8 s.
 - **Start and End slots:** type `/animate` in the prompt box. Fill End first, then Start, search the exact file name, then "Add to prompt". The slots clear after each submit; the settings stay. The Omni length slider moves one second per arrow key.
-- **Time-lapses: Omni, not Lite.** All four Lite takes of a car aging over decades overshot into ruin and then "healed" back to the END picture. Both Omni takes aged in one direction and held.
+- **Time-lapses: Omni, not Lite.** All four Lite takes of a car aging over decades overshot into ruin and then "healed" back to the END picture. Omni ages in one direction, but look for a hidden cross-fade: one Omni take jumped from new to ruined in 0.67 s with doubled wheels and see-through weeds, and `clipcheck.py` passed it because nothing moved. Run `framecheck/fadecheck.py TAKE` on every time-lapse. The fix was a second-by-second prompt ("Seconds 0 to 2: ... Seconds 2 to 4: ...", "plants grow upward from their roots, they never fade in", "no dissolve, no cross-fade, no double exposure"), four takes.
 - **A START/END pair with little difference gives almost no motion.** Two cars rolling out grew 3 % in 4 s. START only, no END, with "already moving on the very first frame and keep coming until the last frame", gave 10 to 19 % in the last 1.7 s. Measure the motion inside the seconds the edit uses, not over the whole take. One of four such takes first rolled backwards: check the direction too.
 - **Downloads:** the arrow on a tile saves the native 720p file directly. Several selected tiles save as one `download.zip`; unpack it with Python (`unzip` stops on a non-UTF8 file name).
 
