@@ -31,7 +31,7 @@ Dan starts this round himself after he picks on the [Round 2 review page](http:/
 1. Apply his picks. A new counter pick means one new `mix` of the opening. He does not need redrawing.
 2. Redo the cutout for the rest of the ad at full quality, then draw it with `film2.py dan body`.
 3. Shorten the pause at body frames 1159 to 1177 by about 7 frames, then redo captions and cuts after it. The push-up clip sits after that point, so move its slot (2138 to 2248) by the same amount.
-4. From the Round 2 reviews: tighten the cutout edge slightly at his neck and ears without thinning the hair. The gray AI line already has its soft shadow (built into the clip frames).
+4. From the Round 2 reviews: tighten the cutout edge slightly at his neck and ears, and remove the faint gray fringe on the right side of his hair in the tight framing, without thinning the hair. If the hand still feels parked on the fan button, shorten that hold. If Dan picks push-up Option 1, watch the dog's front leg at the step onto the man at normal speed. The gray AI line already has its soft shadow (built into the clip frames).
 5. Optional ideas from the Round 1 reviewers, for the editor to judge: a gold lower third that states the promise at about 9.5 to 12.5 s, and a rules card that grows as each rule lands.
 6. When the clips are picked, register the keepers with `clip_library.py add`. All 22 takes and the five repaired copies are already filed in the source archive (`gen/ai-r2/archive-receipt.json`).
 
