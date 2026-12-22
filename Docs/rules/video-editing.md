@@ -173,7 +173,7 @@ Before spending on cutdowns or pipeline tests read “Categorize every video bef
 - Silent checks, sound-ready owner handoff (Dan, 2026-10-28)
 - Green-screen editing and reaction format (Dan, 2026-10-25; routing changed 2026-10-27)
 - Approved chroma key for all green-screen videos (Dan, 2026-10-21, replaces 2026-10-20)
-- Video rounds: automatically start, verify and transfer pins (Dan, 2026-10-20)
+- Video rounds stay in the same chat (Dan, 2026-12-22, replaces the 2026-10-20 fresh-task rounds)
 - Standing authorization for render-queue checks (Dan, 2026-10-20)
 - Real-photo disclosure wording (Dan, 2026-10-17)
 - Video graphics use Soft Blue Light HyperFrames motion (Dan, 2026-10-17)
