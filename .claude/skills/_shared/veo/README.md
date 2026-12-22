@@ -131,4 +131,9 @@ The background agent itself is not free: the 5-clip test used about 205,000 Sonn
   one with a long fast drop scored 9.8 (camera 5.3). Prefer the still one.
 - **An object the hand picks up can leave a copy behind.** An egg carton was lifted while the same carton stayed on the shelf. Compare the shelf
   before and after every pick-up, and end the clip before it if the beat still reads.
+- **Start the hand before the contact.** If START already shows the finger on the button, the clip reads as "nothing happens".
+  Show the reach in START and the press in END, and build both on one empty-room picture so the room cannot change (RA-56).
+- **Steam near a fan can run backwards.** Omni dropped it out of the hood for eight frames before it rose. Read the frames after the
+  press one by one. Retiming only the steam region over a clean background fixed it. Veo Lite pressed the wrong button on the same frames.
+- **A closed carton can open by itself** a few frames after it is lifted. End the shot on the reach.
 - **Create the Drive folder before parallel uploads.** Several `rclone` uploads at once into a new folder each make their own folder with the same name.
