@@ -160,7 +160,7 @@ RO-25's exact R7 film was approved by Dan on 2026-10-17. YouTube is scheduled fo
 | [DS-42](DS-42-post-malone-lost-55-pounds-by-cutting-out-one-drink-hes-righ.md) | Post Malone Lost 55 Pounds By Cutting Out One Drink. He's Right. | 10/15 C1730 | UPLOADED | S |
 | [DS-43](DS-43-terry-crews-doesnt-eat-until-2-pm-hes-right.md) | Terry Crews Doesn't Eat Until 2 PM. He's Right. | 10/15 C1730 | FINALIZED | S |
 | [DS-44](DS-44-alex-hormozi-asks-a-fat-guy-why-he-isnt-200-pounds-heavier-h.md) | Alex Hormozi Asks A Fat Guy Why He Isn't 200 Pounds Heavier. He's Right. | 10/15 C1730 | UPLOADED | S |
-| [DS-45](DS-45-mr-olympia-shows-the-vacuum-heres-how-to-do-it-at-home.md) | Mr. Olympia Shows The Vacuum. Here's How To Do It At Home. | 10/15 C1730 | DELIVERED: awaiting Dan | S |
+| [DS-45](DS-45-mr-olympia-shows-the-vacuum-heres-how-to-do-it-at-home.md) | Mr. Olympia Shows The Vacuum. Here's How To Do It At Home. | 10/15 C1730 | FINALIZED | S |
 | [DS-46](DS-46-the-only-2-exercises-you-need-for-lower-abs.md) | The Only 2 Exercises You Need For Lower Abs | 10/15 C1755-C1756 | FINALIZED | S |
 | [DS-47](DS-47-the-only-2-exercises-you-need-for-a-v-taper.md) | The Only 2 Exercises You Need For A V-Taper | 10/15 C1756 | FINALIZED | S |
 | [DS-48](DS-48-why-jump-rope-beats-the-treadmill-for-fat-loss.md) | Why Jump Rope Beats The Treadmill For Fat Loss | 10/15 C1758 | FINALIZED | S |
@@ -227,7 +227,7 @@ Thirty dedicated Shorts and two long-form recordings. Working content sources: E
 | [DS-82](DS-82-the-only-3-leg-exercises-i-do-every-week.md) | The Only 3 Leg Exercises I Do Every Week | 10/23 C1885, C1886 | FINALIZED | S |
 | [DS-83](DS-83-how-to-use-the-leg-press-without-wrecking-your-knees.md) | How To Use The Leg Press Without Wrecking Your Knees | 10/23 C1886 | FINALIZED | S |
 | [DS-84](DS-84-how-to-do-hamstring-curls.md) | How To Do Hamstring Curls | 10/23 C1887 | UPLOADED | S |
-| [DS-85](DS-85-how-to-use-the-glute-bridge-machine.md) | How To Use The Glute Bridge Machine | 10/23 C1887 | FINALIZED | S |
+| [DS-85](DS-85-how-to-use-the-glute-bridge-machine.md) | How To Use The Glute Bridge Machine | 10/23 C1887 | UPLOADED | S |
 | [DS-86](DS-86-how-to-do-lat-pulldowns.md) | How To Do Lat Pulldowns | 10/23 C1887 | FINALIZED | S |
 | [DS-87](DS-87-how-to-do-seated-cable-rows.md) | How To Do Seated Cable Rows | 10/23 C1887 | READY | S |
 | [DS-88](DS-88-how-to-use-the-chest-press-machine.md) | How To Use The Chest Press Machine | 10/23 C1887, C1888 | READY | S |
@@ -310,9 +310,9 @@ Dan approved the RO-39 R2 visual pass and Round 2 thumbnail X1 on December 2, 20
 | [RA-34](RA-34-great-again-t-s13-how-to-keep-your-gut-after-40.md) | Great Again T S13: How To Keep Your Gut After 40 | C1906 | FINALIZED | S |
 | [RA-35](RA-35-great-again-t-s21-the-frog-study-in-45-seconds.md) | Great Again T S21: The Frog Study In 45 Seconds | C1906 | FINALIZED | S |
 | [RO-39](RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md) | I Crashed My Tesla Because I Didn't Trust FSD | C1914 | UPLOADED | L |
-| [RO-40](RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. | C1914 + C1915 | FINALIZED | L |
-| [RO-41](RO-41-i-ranked-15-healthy-foods-from-actually-healthy-to-basically.md) | I Ranked 15 "Healthy" Foods From Actually Healthy To Basically Candy | C1915 | BLOCKED | L |
-| [RO-42](RO-42-why-bulking-is-a-scam.md) | Why Bulking Is a Scam | C1915 | [R5 full film, awaiting Dan](http://127.0.0.1:10917/?at=214.5) · [Beginning](http://127.0.0.1:10917/) | L |
+| [RO-40](RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. | C1914 + C1915 | UPLOADED | L |
+| [RO-41](RO-41-i-ranked-15-healthy-foods-from-actually-healthy-to-basically.md) | I Ranked 15 "Healthy" Foods From Actually Healthy To Basically Candy | C1915 | DRAFT: asset choices waiting for Dan | L |
+| [RO-42](RO-42-why-bulking-is-a-scam.md) | Why Bulking Is a Scam | C1915 | [R7 disclosure corrections, Dan starts](../handoff-20261219-ro42-bulking-r7-disclosures.md) · [R6 unapproved](http://127.0.0.1:10918/?at=137) | L |
 | [RO-43](RO-43-7-fitness-rules-that-are-completely-made-up.md) | 7 Fitness Rules That Are Completely Made Up | C1915 | READY | L |
 | [DS-106](DS-106-the-best-protein-snack-costs-2-and-comes-in-a-can.md) | The Best Protein Snack Costs $2 And Comes In A Can | C1908 + C1907 | FINALIZED | S |
 | [DS-107](DS-107-your-metabolism-is-not-the-reason-youre-fat.md) | Your Metabolism Is Not The Reason You're Fat | C1908 | FINALIZED | S |
@@ -329,30 +329,30 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [WV-08](WV-08-all-american-greens-vsl.md) | All American Greens VSL | C1989 | UPLOADED | L |
 | [WV-09](WV-09-all-american-greens-upsell-1-pre-paid-packs.md) | All American Greens Upsell 1: Pre-Paid Packs | C1990 | UPLOADED | M |
 | [WV-10](WV-10-all-american-greens-upsell-2-eternal-burn-am-pm.md) | All American Greens Upsell 2: Eternal Burn AM/PM | C1991 | UPLOADED | M |
-| [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | DELIVERED: awaiting Dan | M |
+| [WV-11](WV-11-all-american-greens-upsell-3-acv-detox-gummies.md) | All American Greens Upsell 3: ACV Detox Gummies | C1992 | UPLOADED | M |
 | [WV-12](WV-12-all-american-greens-upsell-4-abs-by-ai.md) | All American Greens Upsell 4: Abs By AI | C1993 | UPLOADED | M |
-| [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | DRAFT: asset choices waiting for Dan | M |
-| [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | DRAFT: asset choices waiting for Dan | M |
-| [RA-38](RA-38-round-4-pile08.md) | All American Greens L03: Are Vegans And Vegetarians Healthy? | C1997 | DELIVERED: awaiting Dan | M |
+| [RA-36](RA-36-all-american-greens-l01-top-3-superfoods-that-detox-your-bod.md) | All American Greens L01: Top 3 Superfoods That Detox Your Body | C1996 | UPLOADED | M |
+| [RA-37](RA-37-all-american-greens-l02-3-toxin-containing-foods-you-should.md) | All American Greens L02: 3 Toxin-Containing Foods You Should Avoid | C1996 | UPLOADED | M |
+| [RA-38](RA-38-round-7-smoothie-order.md) | All American Greens L03: Are Vegans And Vegetarians Healthy? | C1997 | DELIVERED: awaiting Dan | M |
 | [RA-39](RA-39-all-american-greens-l04-gummy-bears-vs-greens-powder.md) | All American Greens L04: Gummy Bears vs. Greens Powder | C1997 | FINALIZED | M |
-| [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | DRAFT: asset choices waiting for Dan | M |
-| [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | DRAFT: asset choices waiting for Dan | M |
-| [RA-42](RA-42-all-american-greens-l07-why-90-of-americans-must-detox.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | READY | M |
+| [RA-40](RA-40-all-american-greens-l05-stop-eating-broccoli-eat-this-instea.md) | All American Greens L05: Stop Eating Broccoli! Eat This Instead | C1997 | UPLOADED | M |
+| [RA-41](RA-41-all-american-greens-l06-stop-eating-artichoke-hearts-eat-thi.md) | All American Greens L06: Stop Eating Artichoke Hearts! Eat This Instead | C1998 | UPLOADED | M |
+| [RA-42](RA-42-round-4-opening-b-lower-counter.md) | All American Greens L07: Why 90% Of Americans Must Detox | C1998 + C1999 | IN PROGRESS | M |
 | [RA-43](RA-43-all-american-greens-s01-yes-or-nope-3-viral-detox-hacks.md) | All American Greens S01: Yes or Nope: 3 Viral Detox Hacks | C1994 | FINALIZED | S |
-| [RA-44](RA-44-round-5-original-counter-and-three-pans.md) | All American Greens S02: Are Vegans Healthier? | C1994 | **NEEDS DAN** | S |
+| [RA-44](RA-44-round-5-original-counter-and-three-pans.md) | All American Greens S02: Are Vegans Healthier? | C1994 | UPLOADED | S |
 | [RA-45](RA-45-all-american-greens-s03-can-this-green-powder-fight-hunger.md) | All American Greens S03: Can This Green Powder Fight Hunger? | C1994 | FINALIZED | S |
-| [RA-46](RA-46-all-american-greens-s04-take-the-detox-quiz.md) | All American Greens S04: Take The Detox Quiz | C1994 | DELIVERED: awaiting Dan | S |
-| [RA-47](RA-47-all-american-greens-s05-top-3-superfoods.md) | All American Greens S05: Top 3 Superfoods | C1995 | READY | S |
-| [RA-48](RA-48-all-american-greens-s06-3-toxin-containing-foods-you-should.md) | All American Greens S06: 3 Toxin-Containing Foods You Should Avoid | C1995 | READY | S |
-| [RA-49](RA-49-all-american-greens-s07-stop-eating-broccoli-eat-this-instea.md) | All American Greens S07: Stop Eating Broccoli! Eat This Instead | C1995 | READY | S |
-| [RA-50](RA-50-all-american-greens-s08-why-90-of-americans-must-detox.md) | All American Greens S08: Why 90% Of Americans Must Detox | C1995 | DELIVERED: awaiting Dan | S |
+| [RA-46](RA-46-all-american-greens-s04-take-the-detox-quiz.md) | All American Greens S04: Take The Detox Quiz | C1994 | UPLOADED | S |
+| [RA-47](RA-47-all-american-greens-s05-top-3-superfoods.md) | All American Greens S05: Top 3 Superfoods | C1995 | UPLOADED | S |
+| [RA-48](RA-48-round-2-selected-counter.md) | All American Greens S06: 3 Toxin-Containing Foods You Should Avoid | C1995 | UPLOADED | S |
+| [RA-49](RA-49-all-american-greens-s07-stop-eating-broccoli-eat-this-instea.md) | All American Greens S07: Stop Eating Broccoli! Eat This Instead | C1995 | FINALIZED | S |
+| [RA-50](RA-50-all-american-greens-s08-why-90-of-americans-must-detox.md) | All American Greens S08: Why 90% Of Americans Must Detox | C1995 | UPLOADED | S |
 | [RA-51](RA-51-all-american-greens-s09-3-healthy-green-foods-that-dont-actu.md) | All American Greens S09: 3 "Healthy" Green Foods That Don't Actually Detox You | C1995 | IN PROGRESS | S |
-| [RA-52](RA-52-all-american-greens-s10-the-bitter-leaf-you-throw-away-that.md) | All American Greens S10: The Bitter Leaf You Throw Away That Beats Bloating | C1995 | READY | S |
+| [RA-52](RA-52-all-american-greens-s10-the-bitter-leaf-you-throw-away-that.md) | All American Greens S10: The Bitter Leaf You Throw Away That Beats Bloating | C1995 | FINALIZED | S |
 | [RA-53](RA-53-all-american-greens-s11-need-all-that-coffee-just-to-make-it.md) | All American Greens S11: Need All That Coffee Just To Make It Through The Afternoon? | C1995 | READY | S |
 | [RA-54](RA-54-all-american-greens-s12-top-3-signs-you-need-to-detox.md) | All American Greens S12: Top 3 Signs You Need To Detox | C1995 | READY | S |
 | [RA-55](RA-55-all-american-greens-l08-does-your-soup-contain-toxins.md) | All American Greens L08: Does Your Soup Contain Toxins? | C2000 | FINALIZED | M |
-| [RA-56](RA-56-all-american-greens-l09-is-your-pan-poisoning-you.md) | All American Greens L09: Is Your Pan Poisoning You? | C2000 | READY | M |
-| [RA-57](RA-57-all-american-greens-l10-how-to-age-like-a-classic-corvette.md) | All American Greens L10: How To Age Like A Classic Corvette | C2000 | READY | M |
+| [RA-56](RA-56-all-american-greens-l09-is-your-pan-poisoning-you.md) | All American Greens L09: Is Your Pan Poisoning You? | C2000 | DRAFT: asset choices waiting for Dan | M |
+| [RA-57](RA-57-all-american-greens-l10-how-to-age-like-a-classic-corvette.md) | All American Greens L10: How To Age Like A Classic Corvette | C2000 | DRAFT: asset choices waiting for Dan | M |
 | [RO-44](RO-44-you-dont-need-200-grams-of-protein-heres-the-real-number.md) | You Don't Need 200 Grams Of Protein. Here's The Real Number. | C2001 | READY | L |
 
 ---
@@ -404,6 +404,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [SL-37](SL-37-glycine-shorts.md) | Sleep Better With Glycine (RO-15; 3 Shorts; parent Dec 23 9AM Central planned) | READY: propose segments before rendering | S |
 | [SL-38](SL-38-ten-exercises-shorts.md) | I'm 41. Here Are The 10 Exercises I Do Every Week (RO-32; 3 Shorts; parent Jan29 9AM Central) | READY: propose segments before rendering | S |
 | [SL-39](SL-39-i-crashed-my-tesla-shorts.md) | I Crashed My Tesla Because I Didn't Trust FSD (RO-39; 3 Shorts; parent Dec 18 9AM Central, scheduled) | READY: propose segments before rendering | S |
+| [SL-40](SL-40-if-i-were-25-again-shorts.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. (RO-40, parent scheduled Feb 7 2027, verify public first) | READY | S |
 
 **Will need shorts once final (no handoff yet; add one when the long-form is approved):**
 * Your Belly Fat Is An Emergency (Codex, revision in progress)
