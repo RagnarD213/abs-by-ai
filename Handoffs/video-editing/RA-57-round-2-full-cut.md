@@ -6,7 +6,7 @@ Dan starts this round himself after he picks on the [first review page](http://1
 
 ## Dan's picks
 
-Paste his reply here word for word before any production: garage number, the four AI clip picks, colour letter, voice letter, and every requested change. Round 1 recommended garage 7 (1960s Service Station), colour A and voice E. Round 1 approval covers samples only. It does not finalize the ad.
+Paste his reply here word for word before any production: garage number, the four AI clip picks, colour letter, voice letter, and every requested change. Round 1 recommended garage 7 (1960s Service Station), colour A and voice E. Defaults, used for anything he does not change after his review: garage 7, colour A, voice E, Decades By The Barn X2, Two New Corvettes Roll Out X2, Sniffing The Old Milk X2, The Owner Who Took Care Of It X1. Round 1 approval covers samples only. It does not finalize the ad.
 
 ## Where everything is
 
@@ -54,5 +54,5 @@ H 883.42 to 891.32 · A1+A2 907.78 to 921.92 · A3 926.57 to 930.32 · B1+B2 933
 
 ```text
 AD | All American Greens L10: How To Age Like A Classic Corvette | Round 2
-Name this chat "AAG L10 AD R2". Start now on the M2. Follow "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/video-editing/RA-57-round-2-full-cut.md". My picks: garage __, AI clips __ __ __ __, colour __, voice __. Changes: __. Build and check the full 16:9 ad, send me the review link and stop for my approval.
+Name this chat "AAG L10 AD R2". Start now on the M2. Follow "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/video-editing/RA-57-round-2-full-cut.md". I reviewed Round 1. Use your defaults (garage 7, AI clips X2 X2 X2 X1, colour A, voice E). Changes: none. Build and check the full 16:9 ad, send me the review link and stop for my approval.
 ```
