@@ -81,7 +81,7 @@ This file used to contradict these; where older text below disagrees, the rule n
 - Analysis card: VIDEO-RULES "The analysis card is Soft Blue Light, built with HyperFrames, in every video" (2026-10-14).
 - Fill the frame: VIDEO-RULES "Verticals and squares: fill as much of the screen as the clip allows" and "Squares and verticals: fill the frame, no boxes without a reason" (2026-10-02).
 - Crop motion: VIDEO-RULES "Verticals: the camera lands on Dan, then holds" (2026-10-03, locked 2026-10-05).
-- Rounds: PRE-RENDER-APPROVAL.md decision budget; VIDEO-RULES "Short-form and ads: build the whole video instead of only the first 30 seconds when it is nearly approved" (2026-10-14) and "Video rounds start automatically; editor chooses same task or fresh handoff" (2026-10-20).
+- Rounds: PRE-RENDER-APPROVAL.md decision budget; VIDEO-RULES "Short-form and ads: build the whole video instead of only the first 30 seconds when it is nearly approved" (2026-10-14) and "Video rounds stay in the same chat" (2026-12-22).
 - Audio: VIDEO-RULES "Audio: one standard, enforced by a stamp" (editor's mix untouched, 2026-09-10); our own mixes: "A subtle bass lift on his voice is the standard" (2026-10-12).
 - Gate: VIDEO-RULES "One delivery gate, versioned, on the delivered file" (2026-09-11; `qc.py` retired 2026-09-16).
 - Real-photo label: VIDEO-RULES "Real-photo labels include touched-up photographs" (2026-10-17).
@@ -132,7 +132,7 @@ Follow [CUT-CONTINUITY-QC.md](../_shared/CUT-CONTINUITY-QC.md) during source sel
 
 ## Approval before the full render (Dan, 2026-09-26)
 
-> **ROUND METHOD, READ FIRST:** follow [PRE-RENDER-APPROVAL.md](../_shared/PRE-RENDER-APPROVAL.md) (Codex's stepwise approach, Dan 2026-09-28) and its decision budget; never one-shot a video. **For a vertical or square of an APPROVED ad**, round 1 is the graphic-lock page (`reference/kit9x16/sbl_page.py --media`) plus the WHOLE video, unless it brings a new graphic family or an AI clip Dan has not seen (VIDEO-RULES "Short-form and ads: build the whole video instead of only the first 30 seconds when it is nearly approved", 2026-10-14). Rounds advance on their own (VIDEO-RULES "Video rounds start automatically; editor chooses same task or fresh handoff", 2026-10-20).
+> **ROUND METHOD, READ FIRST:** follow [PRE-RENDER-APPROVAL.md](../_shared/PRE-RENDER-APPROVAL.md) (Codex's stepwise approach, Dan 2026-09-28) and its decision budget; never one-shot a video. **For a vertical or square of an APPROVED ad**, round 1 is the graphic-lock page (`reference/kit9x16/sbl_page.py --media`) plus the WHOLE video, unless it brings a new graphic family or an AI clip Dan has not seen (VIDEO-RULES "Short-form and ads: build the whole video instead of only the first 30 seconds when it is nearly approved", 2026-10-14). Rounds continue in the same chat (VIDEO-RULES "Video rounds stay in the same chat", 2026-10-20).
 
 ## Graphics: Soft Blue Light in every video (Dan, 2026-09-26)
 

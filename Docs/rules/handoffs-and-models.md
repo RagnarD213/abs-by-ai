@@ -1,6 +1,6 @@
 # Task ownership, contests and model choice
 
-For every handoff, include the verified M6 path, ready-to-paste starter prompt and recommended model + effort in chat. Read “Never start a handoff yourself”: Dan starts every video edit round himself (2026-12-12).
+For every handoff, include the verified M6 path, ready-to-paste starter prompt and recommended model + effort in chat. Read “Never start a handoff yourself”: video edit rounds stay in the same chat, and Dan starts any handoff himself (2026-12-22).
 
 Read `Docs/memory/hub-workflow.md`. Read “Never start a handoff yourself” in AGENTS.md first. That rule overrides older auto-start wording. Read video-editing.md for cross-family reviews. Memory: `claude-codex-major-decision-template`.
 
@@ -58,7 +58,8 @@ Use `Docs/MAJOR_DECISION_COLLABORATION_TEMPLATE.md` for consequential business d
 
 - Dan prefers a proactive handoff over automatic context compaction. Do not intentionally continue a task until it nears the model context limit.
 - Codex does not expose an exact live context percentage, so use a conservative practical threshold: around half of the model's advertised context window. For the common 400k-token Codex models, treat this as about 200k tokens of effective task context, with a margin for tool-heavy work.
-- For video edits, write the next-round handoff and starter prompt and stop: Dan starts every round himself (AGENTS.md, Dan 2026-12-12). For other work, at that threshold or after a major phase, suggest a handoff and obtain approval before creating a new task.
+- **Video edits stay in the same chat (Dan, 2026-12-22, all video edits, every AI).** The half-context threshold and the preference for a handoff over compaction do not apply to them. Compaction is acceptable because the job's `RESUME.md` carries the record: update it before every review stop (Dan's picks, rejections and why, locked files with hashes, failed fixes, exact next action) and reread it when resuming or after compaction. Hand off only for the four reasons in AGENTS.md, "Video edit rounds stay in the same chat".
+- For other work, at that threshold or after a major phase, suggest a handoff and obtain approval before creating a new task.
 - Do not suggest a handoff merely because the threshold is reached if only a small, well-defined amount of work remains. Finish that work first, unless doing so risks approaching compaction.
 - If Dan chooses a handoff, write a concise, self-contained file in `Handoffs/` recording: goal, decisions, completed work and verification, relevant file paths/URLs/IDs, current state, open risks, and the exact next action. Then continue in a fresh task using that handoff. Do not wait for quality to degrade or for compaction to occur.
 - **Every handoff delivery — this workflow or the built-in `/handoff` skill — always states a ready-to-paste starter prompt and a recommended model + effort level directly in the chat message, never only inside the doc.** No exceptions, even for a small handoff (Dan's rule, reaffirmed 2026-09-14; memory: `handoff-starter-prompt-rule`).

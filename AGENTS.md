@@ -78,7 +78,7 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - Always inspect a screenshot of the populated Gmail compose box before clicking Send. Always check Google Calendar and avoid existing commitments.
 
 **handoffs-and-models.md**
-- Suggest a handoff at half context. Give a ready-to-paste starter prompt, verified M6 path and recommended model + effort. Default to newest available GPT.
+- Video edits: same video and same AI stay in the same chat. Save `RESUME.md` every round. Hand off only for the four reasons in the core. Other work: suggest a handoff at half context. Give a ready-to-paste starter prompt, verified M6 path and recommended model + effort. Default to newest available GPT.
 
 **CLAUDE.md**
 - A step Claude can't do goes to Codex and Grokbot. Do every other step first.
@@ -115,7 +115,7 @@ Memory: `no-google-subscription-from-third-party-apps`.
 
 Dan: "Never start handoffs yourself by default going forward." "Only if I authorize." Write the handoff, give the ready-to-paste starter prompt and recommended model, and wait. Start it only when Dan says to, or asked for it in the same request. This covers new sessions, background CLI launches, scheduled auto-starts and automatic fresh-task video rounds, and overrides older auto-start wording. Continuing your own task in the same chat is not a handoff. Memory: `never-start-handoffs-yourself`.
 
-**Video edit rounds: Dan starts every next round himself (Dan, 2026-12-12; replaces the 2026-12-03 Codex edit queue exception).** Dan: "I don't want you starting the next round on your own because a lot of times this task gets lost, and I don't know how to find it. Just give me the handoff, and I'll start those tasks from now on." For every video edit round, Claude, Codex and every other AI write the handoff, give the ready-to-paste starter prompt with the verified M6 path, model and effort, and stop. No AI starts it: no new session, no background `codex exec` or `claude -p`, no edit-queue auto-open, no scheduled start, even when a slot is free or a stop hook flags it. Memory: `never-start-handoffs-yourself`.
+**Video edit rounds stay in the same chat (Dan, 2026-12-22; replaces the 2026-12-12 handoff after every round).** All video edits, every AI: same video and same AI means the next round continues in the same chat. Dan starts it by replying there with his notes, once his review is complete. Update the job's `RESUME.md` before every review stop: picks, rejections and why, locked files with hashes, failed fixes, exact next action. Reread it when resuming or after compaction. Hand off only when: (1) the video moves to another AI, or to a Mac this chat can't work on; (2) the approved edit moves to setup; (3) the chat has already compacted once and a big round is still ahead; (4) the chat repeats mistakes, forgets picks or brings back rejected shots. For a handoff, give Dan the starter prompt with the verified M6 path, model and effort, and stop. He starts it. No AI opens a new session, background CLI run, queue auto-open or scheduled start for a round, even when a slot is free or a stop hook flags it. Details: `Docs/rules/handoffs-and-models.md`, "Context preservation". Memory: `never-start-handoffs-yourself`.
 
 ## Imported Claude Cowork project instructions
 

@@ -1,5 +1,7 @@
 # Automatic video rounds
 
+**RETIRED for video rounds (Dan, 2026-12-22).** Rounds stay in the same chat, and Dan starts any needed handoff himself. Do not run this controller. See VIDEO-RULES.md, "Video rounds stay in the same chat". The text below is history.
+
 Dan authorized this workflow on 2026-10-20. His revisions trigger the next round. The editor chooses same task or fresh task and operates the supported task tools itself. Dan does not fire cards or manage pins. This module is invoked by the editor on a real revision; it is not a background watcher, scheduled task, or a replacement for media approvals.
 
 ## Invocation in a Codex turn

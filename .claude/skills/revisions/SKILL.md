@@ -37,7 +37,7 @@ Read `_shared/VIDEO-RULES.md` first.
 - Every picture slot carries the picture and its link (rule 59, 2026-10-05).
 - The render queue enforces the build cap: start every job, never hand-limit ("Video builds: the render queue", 2026-10-20).
 - ffmpeg only from `Media/video_edit/bin/`, the render-queue wrapper (same section, 2026-10-20).
-- Review docs are written on Opus 5.5 high; a session executing the fixes defaults to Sol high, `gpt-6.1-sol` ("Video rounds start automatically", 2026-10-20).
+- Review docs are written on Opus 5.5 high; a session executing the fixes defaults to Sol high, `gpt-6.1-sol` ("Video rounds stay in the same chat", 2026-12-22).
 - Still images only through `_shared/codex-image.sh` (AGENTS.md "Image generation goes through Codex", 2026-10-01).
 - AI disclosure is the AI-GENERATED chip (lesson 47 build, lesson 48 placement).
 - A picture that contradicts or misses its line, or junk footage between takes, is an item on any round (rule 76, 2026-10-16).
@@ -151,7 +151,7 @@ Two audiences, same skill:
   same document plus exact source timecodes, local asset paths, and script names.
   When the cut is a pipeline session's output, write BOTH layers: the human-readable item and,
   indented under it, the machine-actionable detail. The session executing the fixes runs under
-  VIDEO-RULES "Video rounds start automatically" (2026-10-20; Sol high by default).
+  VIDEO-RULES "Video rounds stay in the same chat" (2026-12-22; Sol high by default).
 
 ## Dan's document format (learned from his own revision docs)
 

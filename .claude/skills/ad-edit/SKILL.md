@@ -81,7 +81,7 @@ Read `_shared/VIDEO-RULES.md` first.
 ## Audit 2026-10-20: rules that now govern
 
 Older text in this file that disagrees with these loses. Section titles are in `_shared/VIDEO-RULES.md` unless named otherwise.
-- Rounds and model: "Video rounds start automatically; editor chooses same task or fresh handoff" (2026-10-20); newest stable Sol, high effort.
+- Rounds and model: "Video rounds stay in the same chat" (2026-12-22); newest stable Sol, high effort.
 - Round order, decision budget, review page: `_shared/PRE-RENDER-APPROVAL.md`; "Organic content approval budget" (2026-09-29); "Round 1 always reviews every graphic, stock item and clip" (2026-10-08).
 - Nearly approved ads: "Short-form and ads: build the whole video instead of only the first 30 seconds when it is nearly approved" (2026-10-14).
 - Round 1 colour and voice options, studio sets included: "First-round options and AI ideas: Claude and Codex use the same standard" (2026-10-16).
@@ -117,7 +117,7 @@ builds and shows the WHOLE ad instead. Rule and his words: `_shared/VIDEO-RULES.
 
 ## Approval before the full render (Dan, 2026-09-26)
 
-> **ROUND METHOD, READ FIRST:** follow [PRE-RENDER-APPROVAL.md](../_shared/PRE-RENDER-APPROVAL.md) for round order, the decision budget and the review page, and VIDEO-RULES "Video rounds start automatically; editor chooses same task or fresh handoff" (2026-10-20) for how rounds continue. Never one-shot a video. Graphics: VIDEO-RULES "All new or revised video graphics move in Soft Blue Light HyperFrames" (2026-10-17). This overrides any older "one shot", "full v1 then revise" or "sample then full cut" instruction below.
+> **ROUND METHOD, READ FIRST:** follow [PRE-RENDER-APPROVAL.md](../_shared/PRE-RENDER-APPROVAL.md) for round order, the decision budget and the review page, and VIDEO-RULES "Video rounds stay in the same chat" (2026-12-22) for how rounds continue. Never one-shot a video. Graphics: VIDEO-RULES "All new or revised video graphics move in Soft Blue Light HyperFrames" (2026-10-17). This overrides any older "one shot", "full v1 then revise" or "sample then full cut" instruction below.
 
 ## Graphics: Soft Blue Light in every video (Dan, 2026-09-26)
 
@@ -646,8 +646,7 @@ assertions, re-transcribe flagged joints from the FINISHED render) **plus:**
 - The compliance scan above.
 
 **Review loop = the round method: [PRE-RENDER-APPROVAL.md](../_shared/PRE-RENDER-APPROVAL.md)** (round order, decision
-budget, review page). Rounds continue per VIDEO-RULES "Video rounds start automatically; editor chooses same task or fresh
-handoff" (2026-10-20); a nearly approved ad is shown whole per "Short-form and ads: build the whole video..." (2026-10-14).
+budget, review page). Rounds continue per VIDEO-RULES "Video rounds stay in the same chat" (2026-12-22); a nearly approved ad is shown whole per "Short-form and ads: build the whole video..." (2026-10-14).
 Take selection: Step 2. Revisions re-render off the segment cache. Other formats: Step 8.
 
 **Review delivery:** pass the hair clearance check before any preview (2026-10-20); serve pages with

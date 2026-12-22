@@ -179,7 +179,7 @@ Each step is its own round unless the items are ready together. Nothing later st
 
 Use the [shared video editing sidebar naming rule](VIDEO-RULES.md#video-editing-task-names-dan-2026-12-12) for the chat and every handoff starter. Preserve the actual round, ownership, and all non-title fields.
 
-- **The editor chooses same task versus fresh task automatically** under VIDEO-RULES.md, automatic video rounds. A new round advances the round/title even when it stays in the same task; small follow-ups do not require a fresh session. A new session starts from the previous round's handoff, reads the decisions file, and re-hashes every locked file
+- **Rounds stay in the same chat** (VIDEO-RULES.md, "Video rounds stay in the same chat", 2026-12-22). A new round advances the round/title and updates `RESUME.md`. If one of the four handoff reasons applies, the new session starts from the previous round's handoff, reads the decisions file, and re-hashes every locked file
   (record expected vs actual) before touching anything. It builds in a new `roundN/` folder and never overwrites a reviewed round.
 - **Show only what changed or is still pending.** Locked items appear as a record list, never as a question. Stay inside the decision
   budget above (20 in round 1, then 10 or fewer a round); items Claude checked are listed as decided, not asked. Group outstanding choices using [When to ask Dan for video review](../../../Docs/rules/video-editing.md#when-to-ask-dan-for-video-review).
@@ -192,10 +192,10 @@ Use the [shared video editing sidebar naming rule](VIDEO-RULES.md#video-editing-
 - **Record every decision** when Dan replies, in `round(N+1)-plan/decisions.json`: per item its ID, path, sha256, verdict (approved /
   approved-with-notes / rejected), Dan's exact words, scope (for example "frames only", "text approved, timing pending") and next action,
   plus `motion_authorized` and `new_frames_before_motion` lists. A locked item is never reopened unless Dan reopens it.
-- **Close every round that moves to a new session with a handoff, and start that session yourself** (VIDEO-RULES.md, "Video rounds start automatically", 2026-10-20) (`Handoffs/handoff-YYYYMMDD-<job>-roundN-<topic>.md`): scope; files to read; locks with hashes
+- **When one of the four handoff reasons applies, write a handoff and let Dan start the new session** (VIDEO-RULES.md, "Video rounds stay in the same chat", 2026-12-22) (`Handoffs/handoff-YYYYMMDD-<job>-roundN-<topic>.md`): scope; files to read; locks with hashes
   and Dan's words; each requested change anchored to heard words and output times; exact authorizations per AI item; cuts already
   applied (so none is applied twice); gate status stated honestly; a cost ledger (known, unknown, cap); the recommended model and effort;
-  the exact next action; a ready-to-paste starter prompt; stable round/revision IDs and production-owner/superseded pointers. Use `video-rounds/README.md` to create/start, pin and verify the child before unpinning only its predecessor. Same-task continuations advance the round, retain the pin and use the supported next-turn Sol/high override when necessary. Never ask Dan to fire the card or manage pins after a successful automatic transfer. On unavailable or uncertain operations retain the old pin and reconcile, never duplicate. Then stop the old editor. No session stays alive polling for Dan's answer.
+  the exact next action; a ready-to-paste starter prompt; stable round/revision IDs and production-owner/superseded pointers. Same-chat rounds advance the round and retain the pin. No session stays alive polling for Dan's answer.
 
 ## Forbidden
 
