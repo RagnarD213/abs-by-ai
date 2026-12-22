@@ -45,3 +45,4 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Gray-shirt before photo](gray-shirt-before-photo-ai-extended.md): 12-10: AI-extended version approved as real and stays everywhere; only WV-08 uses the unextended crop
 - [Clip library](clip-library.md): find first, add after
 - [B-roll first](broll-library-first.md): scan the library
+- [Mixkit has two licenses](mixkit-two-licenses.md): 12-22: check data-license on the clip page; videoRestricted = never in ads or client work
