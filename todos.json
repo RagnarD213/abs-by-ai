@@ -324,13 +324,6 @@
       "boardRank": 0
     },
     {
-      "text": "Clean kitchen counters",
-      "priority": "key",
-      "recurring": false,
-      "addedAt": "2026-12-15",
-      "boardRank": 1
-    },
-    {
       "text": "Load dishwasher",
       "priority": "key",
       "recurring": true,
@@ -350,20 +343,6 @@
       ],
       "addedAt": "2026-12-15",
       "boardRank": 3
-    },
-    {
-      "text": "Fold laundry",
-      "priority": "key",
-      "recurring": false,
-      "addedAt": "2026-12-15",
-      "boardRank": 4
-    },
-    {
-      "text": "Change sheets",
-      "priority": "key",
-      "recurring": false,
-      "addedAt": "2026-12-15",
-      "boardRank": 5
     },
     {
       "text": "Put all non-cardboard trash items in junk room into trash bags. Leave in spare room, do not put in trash yet",
