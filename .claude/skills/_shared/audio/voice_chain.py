@@ -33,6 +33,11 @@ import reference as R
 from dereverb import dereverb
 
 EXPAND = "agate=threshold=0.012:ratio=1.8:range=0.35:attack=4:release=250:knee=6"
+# ⚠ FLOATING POINT FROM THE FIRST FILTER (2026-12-22, RA-52). ffmpeg runs `equalizer`, `highpass` and `treble` in
+# the format they are fed, and the lav WAV is 16-bit. A boost then clipped loud syllables INSIDE the EQ, before the
+# measured gain and the limiter could bring them down. This goes first in every chain, so nothing can clip before the
+# final write. It changes no tone, gain or limiter setting.
+FLOAT = "aformat=sample_fmts=dblp"
 COMPRESS = "acompressor=threshold=0.126:ratio=1.5:attack=12:release=220:makeup=1.0"
 # ⚠ APPROVED BY DAN'S EAR 2026-09-09 from a four-way A/B. The previous values
 # (alpha 0.62, d2 150, floor -24) are what he rejected as "underwater": they hit EDT 32 ms,
@@ -113,7 +118,7 @@ def fit_eq(lav_wav, ref, work, iters=10):
     rb = np.array(ref["bands"])
     chain = eq_chain
     def err_of(af):
-        b, _, _, _ = C.analyse(C.pcm(lav_wav, af=af, ss=ss, dur=dur)); return b - rb
+        b, _, _, _ = C.analyse(C.pcm(lav_wav, af=f"{FLOAT},{af}", ss=ss, dur=dur)); return b - rb
     score = lambda e: max(np.abs(e).mean() / 1.2, np.abs(e).max() / 2.5)
     g = np.zeros(10); err = err_of("highpass=f=70")
     step = np.full(10, 0.75); step[-1] = 0.35
@@ -247,6 +252,7 @@ def main():
 
     out = A.out
     def render(voice):
+        voice = f"{FLOAT},{voice}"
         log["voice"] = voice
         # ---- graph: [0]=lav wav, [1]=bed?, [2]=extra?
         inputs = ["-i", lav]; n = 1; parts = []; total = len(x) / C.SR
