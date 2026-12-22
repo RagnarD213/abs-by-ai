@@ -6,7 +6,32 @@ Dan starts this round himself after he picks on the [first review page](http://1
 
 ## Dan's picks
 
-Paste his reply here word for word before any production: garage number, the four AI clip picks, colour letter, voice letter, and every requested change. Round 1 recommended garage 7 (1960s Service Station), colour A and voice E. Defaults, used for anything he does not change after his review: garage 7, colour A, voice E, Decades By The Barn X2, Two New Corvettes Roll Out X2, Sniffing The Old Milk X2, The Owner Who Took Care Of It X1. Round 1 approval covers samples only. It does not finalize the ad.
+**Reply 1, December 22, word for word:** "Generate both clips for all AI clips, and let's see which one turns out better next round. Let's go with 7, the 1960s restoration studio. The player isn't working for the color, though. Fix that, and then I'll review the rest here."
+
+- **Garage 7 (1960s Service Station) is locked.** Do not offer garages again.
+- **All four AI ideas are in, and both looks of each are already animated and checked.** See "The eight AI clips" below. Do not pick for him: Round 2 shows both looks of each idea.
+- The color player on the Round 1 page is fixed.
+- **Still open:** color letter, voice letter and any other changes. Paste his next reply here word for word before production. Defaults for anything he leaves out: color A, voice E.
+
+Round 1 approval covers samples only. It does not finalize the ad.
+
+## The eight AI clips (made December 22, included Flow credits)
+
+All on the M2 in `/Volumes/Extreme/_edit_work/RA-57/r2/clips/veo/`, copied on the M6 in `/Users/danrrose/Projects/_edit_work/RA-57/r2-clips/veo/`. Native 1280x720, 24 fps. Each one passed `clipcheck.py` and a blind Neon review; the stamps sit beside the files (`clipcheck.py TAKE [--frames A:B] --verify` must exit 0; use `30:71` for the two roll-out clips and `20:150` for barn X2). Mute their sound.
+
+| Idea | Place in the ad | X1 | X2 | Best part |
+|---|---|---|---|---|
+| Decades By The Barn | 0:47 to 0:54, about 5 s | `n1X1o-flow-t1.mp4` | `n1X2p-flow-t1.mp4` | X1: any part, the aging runs from about frame 32 to 130. X2: frames 20 to 150 ONLY, because leaves pop onto the glass at frame 157. Start both near frame 20 so "Nobody noticed" plays on the clean car. |
+| Two New Corvettes Roll Out | 0:33 to 0:34, about 1.5 s | `n2X1d-flow-t1.mp4` | `n2X2d-flow-t1.mp4` | Frames 30 to 71 only. The cars stand still before that. End on frame 71. |
+| Sniffing The Old Milk | 0:28 to 0:30, about 1.5 s | `n3X1o-flow-t1.mp4` | `n3X2o-flow-t1.mp4` | Start a few frames before he recoils: about frame 12 in X1. In X2 use about frames 10 to 45, which ends before a small second shake of the jug. |
+| The Owner Who Took Care Of It | 0:41 to 0:44, about 3.5 s | `n4X1o-flow-t1.mp4` | `n4X2o-flow-t1.mp4` | Frames 0 to 84. X1 ends on his smile, X2 ends standing back to look at the car. |
+
+- Fill the 16:9 frame with a plain bicubic resize from these files. Never use Flow's "1080p Upscaled" download: it makes hair glitter. The four clips with men passed `sparkle.py` (0.64 to 0.74 of Dan's own footage).
+- Ideas 3 and 4 show realistic men full screen, so each carries the small gray AI line. Ideas 1 and 2 show only cars, so they carry none.
+- Backups if he wants a bigger, funnier milk reaction: `n3X1-flow-t1.mp4` and `n3X2-flow-t2.mp4` (motion check passed; run the independent review before showing them).
+- Never use `n1X2o-flow-t1.mp4`: it cross-fades from new to ruined. For any new time-lapse also run `framecheck/fadecheck.py`.
+- Prompts, all 32 takes and the reasons for each rejection: `prompts/`, `veo/job.json`, `dispositions.json` in the same folder, and the source archive folder "RA-57 R2 AI clips 2026-12-22".
+- 332 included Flow credits were shown for these 32 takes. No money was spent.
 
 ## Where everything is
 
@@ -15,7 +40,7 @@ Paste his reply here word for word before any production: garage number, the fou
 - Source: roll C2000 only, landscape, `/Volumes/Extreme/12:08 dan rose fitness shoot - green screen/`. Read only.
 - `source/plan.json` (first 53.95 s, 25 shots) and `source/later.json` (later samples), both written by `recipe/plan57.py`. The final take map is below.
 - `key/plates/<ID>_fg_straight_alpha_ungraded.mov`: finished cutouts for H1, H2, A1a, A1b, A1c, A3, B1a, B1b, B2, B3, B4, B5, C2a, F4b, F5m, G2, T2. Key the rest with `recipe/lines.sh` as the pattern (`key/chain_piece.sh ID SEEK DUR`).
-- `set/`: the twelve garages and the AI picture pairs. Answer keys stay hidden until Dan picks; then run `blind.py pick`.
+- `set/`: the twelve garages and the AI picture pairs. The garage key can open now (he picked 7). The AI picture key stays hidden until he picks between the finished clips; then run `blind.py pick`.
 - `recipe/comp57.py` builds each shot, `recipe/finish57.py` joins picture, captions and sound, `recipe/audio57.py first later end` builds the mixes, `recipe/gfx57.py` renders the seven graphics, `end/` holds the finished flag end screen.
 - `ASSET_PLAN.json` holds the clip library plan. File `ASSET_EDL.json` and run the library delivery check with the full film.
 - `recipe/checks57.sh` runs every measured check on an exact export.
@@ -31,11 +56,11 @@ H 883.42 to 891.32 · A1+A2 907.78 to 921.92 · A3 926.57 to 930.32 · B1+B2 933
 - The oil change line shows real oil footage.
 - The AI label goes only on full-screen, entirely AI-made scenes with a realistic person.
 - Full-screen and card text in Title Case. "abs" stays lowercase in captions. No em dashes.
-- The cars are 1967 Corvettes: one group of five upright vent slots behind each front wheel, and a fiberglass body (faded, stained, peeling paint, never rusted-through panels). The four close-up and barn pictures are already corrected. Garage 7's background cars are corrected too (`recipe/ventfix.py` removes the crossbar that split each vent; the untouched picture is `set/raw/g07_before_vents.png`). The other eleven garages still have split vents, soft and out of focus. If Dan picks one of those, correct its two cars the same way before the full render. The later samples (items 15 to 23) were rendered before the garage 7 correction, so re-render those shots.
+- The cars are 1967 Corvettes: one group of five upright vent slots behind each front wheel, and a fiberglass body (faded, stained, peeling paint, never rusted-through panels). The four close-up and barn pictures are already corrected. Garage 7's background cars are corrected too (`recipe/ventfix.py` removes the crossbar that split each vent; the untouched picture is `set/raw/g07_before_vents.png`). The later samples (items 15 to 23) were rendered before the garage 7 correction, so re-render those shots.
 - Stock clips: keep every head inside the frame. The good moments are already set in `recipe/plan57.py`.
 - Captions over a lower third sit at y 800 in `finish57.py`, so letters such as "g" clear the green band. A caption that meets a graphic is raised for its whole time, never partway through.
 - Clicks and cut-off breaths are repaired at the source in `recipe/audio57.py` (`REP`, in source seconds). Scan the later lines with `keep/scripts/scan.py` and add their repairs to that list, so no join carries half a breath.
-- "One of them was expertly maintained" holds the first and last frame of AI idea 4 in the draft, with the small AI line. If Dan declines that idea, use the backup: Pexels 4482242 (cottonbro studio, free license, `assets/stock/px_4482242_4k.mp4`), an older man working on a 1960s classic, shown on the page as the "no" choice. Register whichever stock ships in the clip library after approval.
+- "One of them was expertly maintained" holds the first and last frame of AI idea 4 in the Round 1 draft. The finished clips replace those stills. If Dan drops the idea, the backup is Pexels 4482242 (cottonbro studio, free license, `assets/stock/px_4482242_4k.mp4`), an older man working on a 1960s classic. Register whichever stock ships in the clip library after approval.
 - Three captions came up early because speech recognition placed the word too soon. `LATE` in `recipe/plan57.py` times them to his voice. Add three more small ones for the final render: "let's look at" +0.17, "But after decades" +0.12, "it's now rusted" +0.22. Measure every later caption the same way (voice onset on the sound file, not the speech recognition time, which often starts inside the silence before a word).
 - A caption lingers one frame past the picture cut at 7.908, 22.055, 25.826, 44.278 and 49.950. End each on the last frame before its cut.
 - Draft gate, `--no-stamp`, on the reviewed opening: 36 rows pass. `captions:sync` fails on the timing above. `compliance:labels` fails because the small AI line crosses the stairs man's shoes, not his face or body. Two rows need plan entries (`banned_source`, `negative_events_scan`). `ASSET_EDL.json` is still to be filed. All of this must pass on the full film.
@@ -45,7 +70,7 @@ H 883.42 to 891.32 · A1+A2 907.78 to 921.92 · A3 926.57 to 930.32 · B1+B2 933
 
 ## Finish
 
-1. Animate only Dan's picked START and END pairs in Google Flow on included credits, each pair in its own Flow project. Check each take with `framecheck/clipcheck.py` and an independent reviewer before it enters the film.
+1. Build the full ad with one look of each AI idea in place, and put both looks of each idea side by side on the review page, cut into the same few seconds of the film with his voice, captions and color, so he compares them as the viewer sees them. Label them X1 and X2 only. Never say which AI drew which picture. When he picks, swapping a look is one shot each. The clips are ready; generate nothing unless he asks for a change.
 2. Render with his picks. Run the watch pass, `gate.py --format ad16x9`, `audio_gate.py`, the edit sheet, the smudge check, hair clearance, the asset delivery check, a native-size comparison against an approved Codex ad, and `xreview.py run` and `check` on the exact file. Answer every finding. Run `xreview.py` on the **M6**, with the film copied to `/Users/danrrose/Projects/_edit_work/RA-57/`: Opus cannot sign in over ssh on the M2. Use `XREVIEW_NATIVE_WINDOWS=1 XREVIEW_SMALL_WINDOWS=1 XREVIEW_WAIT_FOR_CLI=5400`, because Neon refuses the film as one large file.
 3. Serve the full ad with `_shared/review_server.py`, copy it to `Videos to Review/`, notify Dan on the M6, post the link in chat, update the queue, release the slot, and stop for his approval.
 4. Only after Dan says it is final: file it under `Claude Ad Videos/`, set `finalized`, and write the Codex setup handoff. Vertical, square, one-minute version, thumbnails and upload are separate jobs.
@@ -54,5 +79,5 @@ H 883.42 to 891.32 · A1+A2 907.78 to 921.92 · A3 926.57 to 930.32 · B1+B2 933
 
 ```text
 AD | All American Greens L10: How To Age Like A Classic Corvette | Round 2
-Name this chat "AAG L10 AD R2". Start now on the M2. Follow "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/video-editing/RA-57-round-2-full-cut.md". I reviewed Round 1. Use your defaults (garage 7, AI clips X2 X2 X2 X1, colour A, voice E). Changes: none. Build and check the full 16:9 ad, send me the review link and stop for my approval.
+Name this chat "AAG L10 AD R2". Start now on the M2. Follow "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/video-editing/RA-57-round-2-full-cut.md". I reviewed Round 1. Garage 7. Show me both versions of all four AI clips inside the ad so I can pick. Color A, voice E. Changes: none. Build and check the full 16:9 ad, send me the review link and stop for my approval.
 ```
