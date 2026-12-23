@@ -1,12 +1,12 @@
 ---
 name: dashboard-paused
-description: 2026-10-05 Dan stopped using the Victory Dashboard for tasks; no reads, writes or check-offs until he says the Codex rebuild is ready
+description: 2026-12-23 Dan retired the old /dashboard for good; the only board is absbyai.com/dash, planned with /plantheday
 metadata:
   type: feedback
 ---
 
-Do not use the Victory Dashboard (absbyai.com/dashboard, `/api/todos`, `/api/task-checks`, `/api/plan`) to manage tasks: no reading it for planning, no check-offs at the end of a task, no handoff rows.
+The old Victory Dashboard (absbyai.com/dashboard, `/api/todos`, `/api/task-checks`, `/api/plan`) is retired. Never read it for planning, check tasks off on it, add rows to it or link it. The current board and calendar are at absbyai.com/dash.
 
-**Why:** Dan, 2026-10-05: "I want to stop using this dashboard moving forward to manage tasks. It's become unusable. I'm about to redo it with Codex, so stop using it now. When Codex has my new one ready, I'll let you know."
+**Why:** Dan, 2026-12-23: "I want to stop use of /dashboard. That is no longer in use." (Paused since 2026-10-05, when he called it unusable.)
 
-**How to apply:** skip the check-off step in CLAUDE.md and the dashboard reads in /prioritize and /plantheday (all carry a PAUSED note). Report finished work in chat. Plan from Dan's message, the coordination board and handoffs. Lift this only when Dan says the new dashboard is ready, then delete this memory and the PAUSED notes. Related: [[handoffs-not-auto-added-to-dashboard]].
+**How to apply:** plan days with /plantheday, which saves a ranked, realistic task board and proposed calendar at /dash. Report finished work in chat. Related: [[evening-planning-process]], [[handoffs-not-auto-added-to-dashboard]].

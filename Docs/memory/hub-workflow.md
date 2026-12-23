@@ -17,9 +17,9 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [No compliance talk](audit-focus-growth-not-compliance.md): unless asked
 - [Handoff prompt](handoff-starter-prompt-rule.md): starter + model
 - [Handoff rows](handoffs-not-auto-added-to-dashboard.md): only if asked
-- [Dashboard](dashboard-paused.md): PAUSED
+- [Dashboard](dashboard-paused.md): old /dashboard RETIRED 12-23; only absbyai.com/dash
 - [Suggested tasks](suggested-task-plain-language.md): plain title and tldr, tech in prompt
-- [Evening plan](evening-planning-process.md): /prioritize for tomorrow
+- [Day planning](evening-planning-process.md): /plantheday saves board + calendar at /dash
 - [Priority tasks](prioritization-task-naming.md): PRIORITIES - MON D YYYY
 - [Meal tasks](daily-meal-tasks.md): one recurring entry each
 - [Categorize](categorize-before-editing.md): CONTENT or AD first
@@ -32,7 +32,7 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Contest task names](contest-task-sidebar-naming.md): 12-03: contests only (funnel/label/copy/etc.) rename sidebar chat to `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS (e.g. `FUNNEL DESIGN - NEON`); include in every contest handoff starter prompt
 - [iPhone Mirroring](iphone-mirroring-control.md): Claude can drive his phone; always authorized, never ask
 - [Opus 5.5](opus-5-5-release.md): replaced as default by Opus 5.6 on 2026-12-21, see model-routing-plan
-- [Review policy](../rules/claude-review-budget.md): both Macs
+- [Reviews](reviews-on-opus-5-5.md): on Opus 5.5
 - [OpenAI plan](openai-dots-and-plan-tier.md): ChatGPT Pro, dots
 - [Astra vs Fable](astra-vs-fable-verdict.md): FCPXML bridge
 - [Thread cap off](renderq-thread-cap-off-until-keys-capped.md): renderq v3 -threads cap OFF until keys capped

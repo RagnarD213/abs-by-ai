@@ -1,5 +1,5 @@
 'use strict';
-const assert=require('node:assert/strict'),{fixture}=require('./api.test'),{createStore}=require('../store'),{simplify,makeInitial}=require('../personal'),{mutate}=require('../model'),{propose}=require('../plan-day');
+const assert=require('node:assert/strict'),{fixture}=require('./api.test'),{createStore}=require('../store'),{simplify,makeInitial}=require('../personal'),{mutate}=require('../model'),{propose,adjust}=require('../plan-day');
 (async()=>{
  const legacy={lists:['Unassigned tasks','Dan’s task queue','Codex task queue','Claude task queue','Dan in progress','Done'].map((name,i)=>({id:'l'+i,name,archived:false})),cards:[{id:'old',title:'Legacy source',listId:'l0',attachments:[{id:'file',name:'private.txt',size:4}],description:'Keep this',archived:false},{id:'dan',title:'Existing personal',listId:'l1',archived:false,attachments:[]}],activity:[{text:'keep history'}],execution:{enabled:true,paused:false}};
  const b=simplify(legacy);assert.deepEqual(b.lists.filter(l=>!l.archived).map(l=>l.name),['Planned for Today','In Progress','Completed']);assert.deepEqual(b.cards[0],legacy.cards[0]);assert.deepEqual(b.activity,legacy.activity);assert.deepEqual(b.legacyLayout.lists,legacy.lists);assert.equal(b.execution.enabled,false);assert.deepEqual(simplify(b),b);assert.equal(b.cards[1].plannedFor.length,10);assert(!legacy.personalVersion);
@@ -14,6 +14,9 @@ const assert=require('node:assert/strict'),{fixture}=require('./api.test'),{crea
   s=await store.change(s.version,'preferences.update',{rewards:false});assert.equal((await createStore(f.pool).read()).preferences.rewards,false);
   for(const p of [{date:'2026-02-31',blocks:[]},{date:'2026-11-17',blocks:[{title:'Bad',start:'25:00',end:'26:00'}]},{date:'2026-11-17',blocks:[{title:'Backwards',start:'13:00',end:'12:00'}]}])assert.throws(()=>mutate(s,'plan.save',p));
   const saved=mutate(s,'plan.save',{...s.plans[input.date],status:'accepted'}).board;assert.equal(saved.plans[input.date].status,'accepted');
+  s=await store.change(s.version,'card.create',{title:'Older task',listId:s.lists[0].id,plannedFor:'2026-11-15'});const older=s.target,before=s.version;
+  await assert.rejects(()=>adjust(store,{date:input.date,remove:['Great Again T','Missing']}));assert.equal((await store.read()).version,before);
+  s=await adjust(store,{date:input.date,remove:['Great Again T'],carry:[older]});assert(s.cards.find(c=>c.title==='Great Again T').archived);assert.equal(s.cards.find(c=>c.id===older).plannedFor,input.date);assert(!s.plans[input.date].blocks.some(b=>b.title==='Great Again T'));assert.equal(s.plans[input.date].blocks.length,2);
   console.log('PASS: lossless migration, private file retention, fixed columns, disabled dispatch, stale-version rejection, title-only creation, idempotent proposal, linked calendar cards, overlap validation, completion/reopen timestamps, persistent reward settings.');
  }finally{await f.pool.end();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

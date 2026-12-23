@@ -6,7 +6,7 @@ For Abs By AI, first read `Docs/rules/handoffs-and-models.md`, `Docs/rules/perso
 
 ## When to use
 
-Brainstorm and rank what Dan should work on next — "what should I use my limit for", "what's the priority", "help me plan my hour/day". Reads the dashboard, coordination file and open handoffs, then delivers a ranked recommendation with a ready-to-paste starter prompt per item. NEVER executes the recommended work — Dan runs execution in separate sessions to preserve tokens and context.
+Brainstorm and rank what Dan should work on next — "what should I use my limit for", "what's the priority", "help me plan my hour/day". Reads the coordination file and open handoffs, then delivers a ranked recommendation with a ready-to-paste starter prompt per item. NEVER executes the recommended work — Dan runs execution in separate sessions to preserve tokens and context.
 
 
 ## Night-before board and calendar (Dan, 2026-11-16)
@@ -21,7 +21,7 @@ Name proposed video editing chats using the shared video editing sidebar naming 
 
 # /prioritize — brainstorming & prioritization session
 
-**Dashboard PAUSED 2026-10-05 (Dan):** do not read or write the Victory Dashboard (`/api/todos`, `/api/task-checks`, `/api/plan`) until Dan says the Codex rebuild is ready. Plan from his message, `AI_COORDINATION.md`, `Docs/DAN_DECISIONS.md`, handoffs and task lists only.
+**`/dashboard` RETIRED (Dan, 2026-12-23):** never read, write, open or link the old Victory Dashboard (`/dashboard`, `/api/todos`, `/api/task-checks`, `/api/plan`). This overrides every dashboard step below, including Evening mode step 3, Dashboard intake and dashboard reads. Rank from his message, `AI_COORDINATION.md`, `Docs/DAN_DECISIONS.md`, handoffs and task lists. To plan a whole day, use `/plantheday`, which saves the board and calendar at https://absbyai.com/dash.
 
 ## The one hard rule
 

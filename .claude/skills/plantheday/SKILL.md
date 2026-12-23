@@ -1,67 +1,74 @@
 ---
 name: plantheday
-description: "Plan Dan's workday from current ideas, recent work and open priorities. Use for /plantheday, “plan today,” “plan tomorrow” or “what deserves attention today?” Provide a realistic schedule, prompts, models and effort. Leave execution to the sessions Dan starts."
+description: "Plan Dan's workday from current ideas, recent work and open priorities. Use for /plantheday, “plan today,” “plan tomorrow” or “what deserves attention today?” Save a realistic, ranked task board and proposed calendar at absbyai.com/dash. Leave execution to the sessions Dan starts."
 ---
-For Abs By AI, first read `Docs/rules/personal-ops.md` from the project root.
-
-## When to use
-
-Plan and prioritize Dan's workday for Abs By AI from his current ideas, relevant recent tasks, and a checked dashboard. Produce a realistic schedule and ready-to-paste task prompts with model and effort recommendations. Use for /plantheday, planning today or tomorrow, or deciding what deserves today's attention.
-
-
-## Night-before board and calendar (Dan, 2026-11-16)
-
-The planning deliverable is now tomorrow's proposed personal board and calendar at https://absbyai.com/dash. Plan the night before so Dan can start from the agreed plan at 8 a.m. Read `workboard/PLANNING.md` in the Abs By AI project for the saved hours, proposal mechanics and verification. This supersedes older chat-first timelines, morning planning defaults, Victory Dashboard reads/writes and automatic backlog intake below. Keep exact priorities in Dan's order, use title-only personal cards, and show the direct dated board link. The human Assistant Taskboard is the fourth column; do not put AI assignments there. Standard hours: work 8–9:30 a.m., gym routine 9:30–11:30 a.m., work 11:30 a.m.–7 p.m.; Tuesdays stop at 6:30 p.m. These hours apply every day unless Dan changes them. Check actual Google Calendar commitments. Proposed and accepted blocks are currently saved on the dashboard only; never claim Google sync. Do not create reminders or dispatch execution work as a planning side effect.
-
-**Review cadence (Dan, November 16):** Start each work session with non-video work and put video-review/decision time at its end, immediately before gym, lunch or leaving for the evening. Review whatever is ready and unblock the next edit before Dan steps away. Use flexible review blocks, never predicted render-finish deadlines. Keep the four GAT upsells as individual cards. Exclude Google Ads follow-up from personal work when its only next action is already automated or scheduled. See `workboard/PLANNING.md`.
-
-## Video editing assignments
-
-Name proposed video editing chats using the shared video editing sidebar naming rule in `/Users/danielrose/Documents/Claude/Projects/Abs By AI/.claude/skills/_shared/VIDEO-RULES.md`. This applies to the proposed editing chats, not this planning task's title.
+For Abs By AI, first read `Docs/rules/personal-ops.md` and `workboard/PLANNING.md` from the project root.
 
 # Plan the day
 
-Help Dan decide what deserves his time, contribute a few well-grounded ideas, and produce a usable day plan. Business priorities: profitability, adoption, product quality, then marketing performance. Explain decisions plainly and challenge busywork that crowds out the main outcome.
+The deliverable is a **proposed board and a proposed calendar for one day, saved at https://absbyai.com/dash**, not a long plan in chat (Dan, 2026-12-23; same workflow as the Codex planning skill). The board shows only the tasks Claude thinks matter most, in priority order, and only what Dan can realistically finish that day.
+
+**The old `/dashboard` is retired (Dan, 2026-12-23).** Never read, write, open or link it, including `/api/todos`, `/api/task-checks` and `/api/plan`. `/dash` is the only board.
 
 ## Scope
 
-This is a planning conversation. Read and verify enough to ground recommendations; do not execute recommended projects, start editing/rendering, send messages, create tasks, or dispatch agents unless Dan explicitly asks. Skill creation or refinement requested in this conversation is permitted. Give starter prompts directly in chat so Dan can launch the work himself. Continue adjusting the plan when he adds ideas.
+This is a planning conversation. Read enough to ground the plan. Do not execute the planned work, start edits, send messages, or create or message other chats unless Dan asks. Saving and revising the proposal on `/dash` is the work of this skill and needs no permission.
 
-## Name the task (Dan, 2026-10-05)
+Default to the day Dan names. If he names none: today when he asks in the morning or during the day, tomorrow in the evening. Use America/Chicago dates.
 
-Rename every planning task at the start, without being asked: `PRIORITIES - MON D YYYY`, all caps, three-letter month, no leading zero, using the date being planned. Example: `PRIORITIES - OCT 5 2026`.
+Rename the chat at the start with `set_session_title("self", "DAILY PLAN MM/DD/YY")`, using the date being planned (example: `DAILY PLAN 12/23/26`).
 
-## Evidence and conversation
+## 1. Gather
 
-**Dashboard PAUSED 2026-10-05 (Dan):** do not read or write the Victory Dashboard (`/api/todos`, `/api/task-checks`, `/api/plan`) until Dan says the Codex rebuild is ready. Plan from his message, `AI_COORDINATION.md`, `Docs/DAN_DECISIONS.md`, handoffs and task lists only.
+Dan's own words come first: his priorities, deadlines, energy and limits. Do not make him repeat them. Then read, in parallel:
 
-1. Start with Dan's current ideas, stated priorities, deadlines, energy, and constraints. These are the primary source. Do not make him repeat information already supplied.
-2. Ask early for missing work windows, appointments, or a decision that changes the plan; continue independent reading while awaiting his answer. Without exact times, give ordered blocks and label assumptions.
-3. Read `AI_COORDINATION.md` (open coordination), `Docs/DAN_DECISIONS.md` (Dan's open decisions) and the OPEN section of `Handoffs/README.md` (unexecuted handoffs), inspect pinned and relevant recent tasks with available task tools, and read only the handoffs needed for candidate work. Prefer compact status and final messages over complete tool histories. Use returned task titles verbatim. A pin is not proof work is unfinished; distinguish running, review-ready, blocked, completed, and unknown.
-4. Read the live dashboard at https://absbyai.com/dashboard through its APIs using `.claude/skills/dashboard-tasks/SKILL.md` for authentication and mechanics. Read `/api/todos`, `/api/task-checks`, and `/api/plan`; interpret completion from task-checks. If access fails, disclose it and proceed using current conversation and verified local context.
-5. The dashboard and coordination board are fallible memory. Check dated or contradictory rows against newer evidence before reviving them. Do not turn the entire backlog into today's agenda. Check editor-deliveries `state.json` pending items when relevant; do not send or file editor work within planning.
+1. **The live board:** `node workboard/plan-day.js read --env-file "$HOME/.absbyai-secrets.env"`. The output is large, so save it to the scratchpad and summarize: cards already on the day being planned, everything In Progress, unfinished cards from the last few days, and the last two plans (they show Dan's real pace).
+2. **Google Calendar** for that date, through the connector. Record the real UTC time of the check.
+3. **Open work:** `AI_COORDINATION.md`, `Docs/DAN_DECISIONS.md`, and the OPEN section of `Handoffs/README.md`.
+4. **Recent chats:** `list_sessions`, for what is running, waiting on Dan, or finished. Open only the ones that change the ranking.
+5. `pending` in `.claude/skills/editor-deliveries/state.json`, only if it is not empty.
 
-## Prioritize and schedule
+These records go stale. Check a dated or contradictory item against newer evidence before putting it on the board. Tell apart running, ready for review, blocked and done. Never plan work that is already finished, automated, scheduled, or waiting on someone else with nothing for Dan to do.
 
-- Name one principal outcome and two or three supporting outcomes, each with a concrete definition of done. Distinguish business importance from launch order: a brief decision may go first to unblock background work.
-- Favor deadlines, revenue/conversion bottlenecks, and prerequisites over more content volume or speculative features. Add only a few ideas beyond Dan's list; say what evidence supports them and whether the evidence is historical or freshly verified.
-- Separate Dan's decisions and physical work from agent work. Protect substantial uninterrupted time for the highest-value Dan work. Allow lunch, transitions, review time, and a firm stopping point.
-- Respect gym/travel windows and the provider-limit resets Dan reports. Never assume another provider's balance or reset is verified. Do not fill quota merely because it exists.
-- For video work, use `Handoffs/video-editing/00-MASTER.md` and current owners. Do not duplicate an owned job. Maximum two simultaneous video builds/QC pipelines across all local sessions and providers; new jobs wait for capacity. Planning or scriptwriting can proceed independently.
-- Give a small ranked plan plus a time-block table. Explain what is deferred and why. Frame ambitious output as a target, not a guaranteed completion time.
+Ask Dan only about something that would change the plan and cannot be looked up. Otherwise use the default and state the assumption.
 
-## Ready-to-paste prompts
+## 2. Choose the tasks
 
-For each recommended agent assignment, provide: exact existing task title or proposed new task title; provider; model and effort; self-contained starter prompt; expected deliverable and any dependency. Continue the owning task when its context is useful. Never create new tasks merely because you recommended them.
+- Business order: profitability, adoption, product quality, then marketing performance. Favor deadlines, revenue blockers and work that unblocks other work over more volume.
+- **Dan's stated order wins.** Claude ranks only what he did not rank, and suggests at most a few items of its own.
+- **Realistic beats complete.** Estimate Dan's own hands-on minutes for each task. Total them, and keep the total within about 75% of the work time left after lunch and appointments; the rest is buffer. That is usually four to seven cards. When planning today, count only the hours left from now.
+- If it does not fit, leave the lowest-ranked task off the board and name it in chat as deferred. Never shrink an estimate to make it fit.
+- Each card is one outcome Dan can finish that day, with a plain title that starts with a verb. Split a multi-day project down to today's piece.
+- Cards are Dan's work: decisions, reviews, calls, recordings, launching an AI session. An AI session's own work is not a card. Never add anything to the human Assistant Taskboard.
+- Video reviews: one card can cover all ready reviews, but keep the four Great Again T upsells as separate cards. At most five video edits run at once across both Macs (see AGENTS.md); plan new edit launches only for open slots.
 
-Point to verified handoff paths when available, and tell the next task to recheck ownership and current status before execution. Carry forward project rules and task-specific restrictions, including private trials, approvals already given, same-person before/after, approved audio, and delivery checks. Do not convert a review request into publication authorization.
+## 3. Build the calendar
 
-Follow the project model routing in `AGENTS.md`. Use GPT-6.2 Sol Medium for routine Codex work and GPT-6.2 Astra High for new designs. Reserve the next new, unowned reaction Short for the Astra 6.2 High trial and preserve existing edit ownership. Verify model availability in the target client. Use stronger models for difficult creative judgment or unresolved audio/graphics work, and economical models for bounded reconciliation/status tasks. Identify recommendations as judgment, not benchmark facts. Do not invent Grokbot/Claude models or settings; use the user's known setup or explicitly leave the model choice to that setup.
+- Work windows every day: 8 to 9:30 a.m. and 11:30 a.m. to 7 p.m. Tuesdays stop at 6:30 p.m. Leave 9:30 to 11:30 a.m. empty and unlabeled.
+- Give every card at least one block, and match the block order to the card order unless an appointment, a deadline or a quick unblocking decision justifies a change.
+- Start each work session with non-video work. End it with video reviews and decisions, right before the morning break, lunch and the end of the day, so edits continue while Dan is away. Never schedule around a predicted render finish.
+- Include lunch, work appointments, and travel or prep buffers. Only a real event just read from Google Calendar gets `source: "google"`.
+- **Others can see this board.** Keep workouts, dates, private outings, companions and women's names off cards, blocks and the note. Leave a gap, or use “Unavailable”.
 
-## Dashboard hygiene
+## 4. Save it and check it
 
-Do not inherit /prioritize's automatic task intake: mentioning an idea during planning is not a request to grow the backlog. Offer a focused plan without auto-adding handoff rows. Only add a handoff row when Dan explicitly asks. Respect current authorization for focus-plan updates and completed-task checkoffs; freshly read all data, preserve unrelated fields/lists, and verify saved results.
+1. An unfinished card from another day that belongs on this one: bring it over with `adjust` and `carry`. Do not retype it, that creates a duplicate.
+2. Write the plan JSON to the scratchpad and run `propose`. The format is in `workboard/PLANNING.md`. `priorities` is in rank order, and each block's `cardTitle` matches a card title exactly.
+3. Run `read` again. Confirm the date's cards, their order, the blocks, the note, `status: "proposed"`, and that nothing private is visible. If Dan is signed in to the site in the browser, look at the page too. Never enter the password.
 
-When Dan requests cleanup, distinguish verified completed tasks, obsolete candidates, duplicates, blocked items, and still-valid later work. Do reversible, evidence-backed changes within authorization. Do not delete or rewrite Dan-authored tasks without his specific authorization. Never mark blocked work complete. A cleanup proposal can be a bounded separate task; do not let it displace the day's main work.
+Existing cards on that date stay unless Dan drops them. If they would make the day unrealistic, say so and recommend which to move.
 
-For tomorrow, use tomorrow's date and actual known constraints. Do not assume /prioritize's Claude-only morning-brief integration exists in Codex or create a reminder without a request.
+## 5. Tell Dan
+
+Keep chat short:
+
+- the direct link: `https://absbyai.com/dash?date=YYYY-MM-DD`
+- the ranked tasks, one line each, with estimated minutes and why it earned its place
+- what was left off and why, plus any assumption
+- one question: accept it or change it
+
+Do not repeat the calendar in chat. When Dan changes something, revise the same saved plan: `adjust` to remove or carry cards, then `propose`, then `read`. Dan accepts the plan with the button on the page. Acceptance covers `/dash` only. Never claim it is in Google Calendar; copy blocks there only if he asks, after a fresh conflict check.
+
+## Starter prompts
+
+Offer these when a card is “start this AI session”, and write them when Dan wants them. Each has the chat title, provider, model and effort, a self-contained prompt with the verified handoff path, the expected result, and an instruction to recheck ownership and status first. Continue an existing chat when it holds the context. Follow `Docs/rules/handoffs-and-models.md` for models, and the sidebar naming rule in `.claude/skills/_shared/VIDEO-RULES.md` for video edits. Dan starts every session himself.
