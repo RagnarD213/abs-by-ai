@@ -84,7 +84,7 @@ HANDLES = {
 # Exact Shopify Page titles. Note Upsell 3 title is strictly mystery-safe!
 TITLES = {
     'sales': 'All American Greens',
-    'quiz': 'All American Greens Quiz',
+    'quiz': 'Quiz',
     'order': 'All American Greens Order',
     'upsell-1': 'Wait! Before Your Order Confirmation',
     'upsell-2': 'Before We Ship Your Order',
@@ -1157,10 +1157,21 @@ def build_sales_body(data, links):
 
 
 # ---------------------------------------------------------------- Quiz Page (/pages/greens-quiz)
-def build_quiz_body(data, links):
-    C = data['content']
-    q0 = C['questions'][0]
-    total = len(C['questions'])
+QUIZ_STEPS = [
+    ("Which of these would you most like to accomplish?",
+     ["Lose stubborn belly fat", "Have more energy throughout the day", "Look and feel younger", "All of the above"]),
+    ("If there were 5 superfoods you could combine into one delicious smoothie to help you accomplish your goals, would you drink it every morning?",
+     ["Yes, absolutely", "Maybe, if it tastes good", "I'd like to learn more"]),
+    ("What’s the biggest thing stopping you from eating more superfoods every day?",
+     ["I don't know which ones are best for me", "They're too expensive", "I don't have time to prepare them", "I hate the way they taste", "All of the above"]),
+    ("Would you like to discover how I get all 5 superfoods into one delicious drink in just 7 seconds, without even using a blender?",
+     ["Absolutely! Show me how", "I'm skeptical, but I'd like to see it", "Tell me more"]),
+]
+
+
+def build_quiz_body(links):
+    q0, first_answers = QUIZ_STEPS[0]
+    total = len(QUIZ_STEPS)
     segs = ''.join(
         f'<div class="progress-seg{" current" if i == 0 else ""}"><div class="progress-seg-fill"></div></div>'
         for i in range(total)
@@ -1171,7 +1182,7 @@ def build_quiz_body(data, links):
         '<span class="quiz-answer-arrow" aria-hidden="true">'
         '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>'
         '</span></button>'
-        for opt in C['answers'][:2]
+        for opt in first_answers
     )
     hdr = a1_header(links, context_html='<span class="header-diamond" aria-hidden="true"></span>4-Step Check')
     return (
@@ -1198,19 +1209,6 @@ def build_quiz_body(data, links):
         <div class="quiz-answers" id="quiz-answers">{init_btns}</div>
 
         <p class="quiz-note">Four quick questions before the short presentation. No email required.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="cream-lower-band" aria-label="Featured greens formula">
-    <div class="wrap-narrow">
-      <div class="quiz-pack-preview">
-        <img src="assets/web-three-quarter.png" alt="{esc(C['name'])} Detox Greens Powder tub" class="quiz-pack-img">
-        <div class="quiz-pack-copy">
-          <strong>{esc(C['name'])}</strong>
-          <span class="watermelon-ribbon"><span class="ribbon-dia" aria-hidden="true"></span>Watermelon<span class="ribbon-dia" aria-hidden="true"></span></span>
-          <p>Detox Greens Powder · {esc(C['watch'])}</p>
-        </div>
       </div>
     </div>
   </section>
@@ -2561,7 +2559,7 @@ def build():
 
     # Build HTML bodies
     sales_html = build_sales_body(data, live_links)
-    quiz_html = build_quiz_body(data, live_links)
+    quiz_html = build_quiz_body(live_links)
     order_html = build_order_body(live_links)
     thanks_html = build_thanks_body(live_links)
     account_html = build_account_body(live_links)
@@ -2619,6 +2617,9 @@ def build():
             'quizAnswers': data['content']['answers'],
             'links': links_map,
         }
+        if src == js_main:
+            payload['quiz'] = [q for q, _ in QUIZ_STEPS]
+            payload['quizAnswers'] = [opts for _, opts in QUIZ_STEPS]
         payload.update(overrides)
         return src.replace('/*CFG*/{}', json.dumps(payload, ensure_ascii=False, separators=(',', ':')))
 
@@ -2662,6 +2663,11 @@ def build():
     copied = set()
     for ref in sorted(used_refs):
         copied.add(copy_optimized_asset(ref, THEME / 'assets'))
+
+    # pictures for the detox plan under the sales video (live 2026-12-23): aag.js finds them beside the video poster
+    for img in sorted((HERE / 'live/plan').glob('aag-plan-*.jpg')):
+        shutil.copyfile(img, THEME / 'assets' / img.name)
+        copied.add(img.name)
 
     # first screens approved 2026-12-23 (early taps, sideways phones): keep them on every rebuild
     sys.path.insert(0, str(HERE.parents[1] / '.claude/skills/design-sales-page/reference/funnel-first-screens-20261223'))

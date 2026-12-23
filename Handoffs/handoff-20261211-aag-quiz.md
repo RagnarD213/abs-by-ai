@@ -1,5 +1,7 @@
 # All American Greens • four-question quiz
 
+**DONE 2026-12-23. Live, installed by Claude on Dan's instruction. Receipt: `Docs/AAG_QUIZ_PLAN_RECEIPT_20261223.md`. Do not install again.**
+
 Dan approved this on December 11, 2026. Codex on M6, GPT-6.3 Astra, High effort. Work in `/Users/danrrose/Projects/Claude/Projects/Abs By AI`. This is a Shopify quiz installation. No copywriting, ad changes or video work.
 
 ## Dan's instruction

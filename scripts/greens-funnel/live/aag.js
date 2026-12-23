@@ -502,10 +502,83 @@
   window.addEventListener('load', syncStickyHeight);
   syncStickyHeight();
 
+  /* Quiz answers -> short plan. Never names a superfood: the video does that.
+     Index order matches CFG.quizAnswers. "num" is the food's number as spoken in the video.
+     Two versions for Dan to compare: 'goal' (question 1 leads) and 'obstacle' (question 3 leads). */
+  var PLAN_MODE = 'goal';
+  var PLAN = {
+    goal: [
+      { title: 'Your Detox Plan To Lose Stubborn Belly Fat', want: 'to lose stubborn belly fat', num: 1, match: 'Your Belly Fat Match Is Superfood #1',
+        why: 'It helps tame hunger when you’re trying to drop belly fat. I reveal it in the video.',
+        tip: ['Skip The Soda And Juice', 'When a sweet craving hits, have your green drink instead.'] },
+      { title: 'Your Detox Plan For More Energy All Day', want: 'more energy throughout the day', num: 2, match: 'Your Energy Match Is Superfood #2',
+        why: 'It’s the one to start with for your energy. I reveal it in the video.',
+        tip: ['Get Ahead Of The 2 O’Clock Crash', 'Have your green drink first thing in the morning, or right before that afternoon slump hits.'] },
+      { title: 'Your Detox Plan To Look And Feel Younger', want: 'to look and feel younger', num: 4, match: 'Your Feel-Younger Match Is Superfood #4',
+        why: 'It raised people’s levels of two powerful antioxidants by almost 90%. I reveal it in the video.',
+        tip: ['Treat Your Body Like A Classic Corvette', 'With regular maintenance, it still runs like the day it was built.'] },
+      { title: 'Your Detox Plan For Fat Loss, Energy, And Feeling Younger', want: 'less belly fat, more energy, and to feel younger', num: 3, match: 'Your Best Match Is Superfood #3',
+        why: 'It’s the one that’s going to surprise you. I reveal it in the video.',
+        tip: ['Make It A Daily Habit', 'Detoxing isn’t a weekend crash cleanse. It’s simple maintenance you do every day.'] }
+    ],
+    ready: {
+      goal: [
+        ['. You’re ', 'ready to drink all five superfoods every morning', ', but '],
+        ['. You’d drink all five superfoods every morning ', 'if they taste good', ', but '],
+        ['. You’d ', 'like to learn more', ' about superfoods before you start, and right now ']
+      ],
+      obstacle: [
+        ['. You’re ', 'ready to drink them every morning', ', and you want '],
+        ['. You’d drink them every morning ', 'if they taste good', ', and you want '],
+        ['. You’d ', 'like to learn more', ' first, and you want ']
+      ]
+    },
+    pace: [
+      ['Drink All Five Every Morning', 'You’re ready, so don’t ease into it. Start tomorrow.'],
+      ['Start With One, Then Add The Rest', 'Start with your match tomorrow. Add one more each morning, and by day five you’re at all five.'],
+      ['Add One Superfood A Week', 'Start with your match this week. By week five you’re getting all five every morning.']
+    ],
+    stop: [
+      { title: 'Your No-Guesswork Detox Plan', but: ['you ', 'don’t know which ones are best for you', ''], lead: ['You told me you ', 'don’t know which superfoods are best for you', ''],
+        endGoal: 'get you there without the guesswork.', end: 'take out the guesswork.',
+        rows: [['You Only Need Five', 'Forget the rest of the aisle. I go through all five, one at a time, in the video.'], ['Look For Real Human Research', 'All five have it. I show you the studies in the video.']], pics: ['stop-1', 'tip-1'] },
+      { title: 'Your Detox Plan Without The Juice Bar Prices', but: ['they’re ', 'too expensive', ''], lead: ['You told me superfoods are ', 'too expensive', ''],
+        endGoal: 'get you there without the juice bar prices.', end: 'skip the juice bar prices.',
+        rows: [['Skip The Juice Bar', 'People pay five or six bucks there for one tiny shot. I’ll show you a simpler way to get all five.'], ['Don’t Buy All Five Separately', 'It adds up fast, and a lot of it ends up in the back of a cabinet.']], pics: ['stop-2', 'tip-2'] },
+      { title: 'Your 7-Second Detox Plan', but: ['you ', 'don’t have time to prepare them', ''], lead: ['You told me you ', 'don’t have time to prepare superfoods', ''],
+        endGoal: 'get you there without the prep.', end: 'take you just seconds a day.',
+        rows: [['Skip The Juicer And The Blender', 'I’ll show you how I get all five in just seven seconds.'], ['Wash One Glass, And You’re Done', 'Nothing to chop, and no messy kitchen to clean up.']], pics: ['stop-3', 'tip-3'] },
+      { title: 'Your Detox Plan If You Hate Greens', but: ['you ', 'hate the way they taste', ''], lead: ['You told me you ', 'hate the way superfoods taste', ''],
+        endGoal: 'get you there without the bad taste.', end: 'fix the taste.',
+        rows: [['Never Take Them Straight', 'One of them tastes like the bottom of a pond. I’ll show you how I get all five into one delicious drink.'], ['Make It Ice Cold', 'You’ll actually look forward to drinking it every morning.']], pics: ['stop-4', 'tip-4'] },
+      { title: 'The Easiest Way To Get All Five Superfoods', but: ['the ', 'guesswork, the price, the prep, and the taste', ' all get in your way'], lead: ['You told me the ', 'guesswork, the price, the prep, and the taste', ' all get in your way'],
+        endGoal: 'get you there without the hassle.', end: 'fix all four.',
+        rows: [['Skip The Juicer And The Juice Bar', 'No prep, and no paying five or six bucks for one tiny shot.'], ['Mix All Five Into One Cold Drink', 'I’ll show you how I do it in seven seconds, and make it taste delicious.']], pics: ['stop-5', 'tip-4'] }
+    ],
+    next: [
+      'Watch the video to see all five, and how I drink them in seven seconds.',
+      'Skeptical? Good. Watch the video and see the human research behind all five.',
+      'Watch the video to learn why toxins build up, and the five superfoods that help clear them out.'
+    ]
+  };
+  function buildPlan(p, mode) {
+    var m = mode || PLAN_MODE, g = PLAN.goal[p[0]], r = PLAN.ready[m][p[1]], s = PLAN.stop[p[2]], next = PLAN.next[p[3]];
+    if (p.length !== 4 || !g || !r || !s || !next) return null;
+    var food = { row: [g.match, g.why], pic: 'food-' + g.num, alt: 'Superfood #' + g.num + ', revealed in the video' };
+    var pace = { row: PLAN.pace[p[1]], pic: 'pace-' + (p[1] + 1) };
+    var tip = { row: g.tip, pic: 'goal-' + (p[0] + 1) };
+    var one = { row: s.rows[0], pic: s.pics[0] }, two = { row: s.rows[1], pic: s.pics[1] };
+    return m === 'goal'
+      ? { title: g.title, next: next, items: [food, tip, one, pace],
+          said: ['You told me you want ', g.want, r[0], r[1], r[2] + s.but[0], s.but[1], s.but[2] + '. So I built this plan to ' + s.endGoal] }
+      : { title: s.title, next: next, items: [one, two, food, pace],
+          said: [s.lead[0], s.lead[1], s.lead[2] + r[0], r[1], r[2], g.want, '. So I built this plan to ' + s.end] };
+  }
+
   /* ---------------- quiz (/pages/greens-quiz) ---------------- */
   if (page === 'quiz') {
     var qs = CFG.quiz || [];
-    var answers = CFG.quizAnswers || ['Yes', 'No', 'Not sure'];
+    var answers = CFG.quizAnswers || [];
     var cur = 0, started = false, chosen = {};
     var stepEl = $('#quiz-step-label');
     var backBtn = $('#quiz-back-btn');
@@ -517,7 +590,7 @@
     var renderStep = function () {
       var total = qs.length;
       if (stepEl) stepEl.textContent = 'Question ' + (cur + 1) + ' of ' + total;
-      if (backBtn) backBtn.hidden = cur === 0;
+      if (backBtn) { backBtn.hidden = cur === 0; backBtn.style.display = cur === 0 ? 'none' : ''; }
       if (prog) {
         prog.setAttribute('aria-valuenow', String(cur + 1));
         prog.setAttribute('aria-label', 'Question ' + (cur + 1) + ' of ' + total);
@@ -527,7 +600,7 @@
         s.classList.toggle('current', i === cur);
       });
       if (qEl) qEl.textContent = qs[cur] || '';
-      var opts = cur === 0 ? answers.slice(0, 2) : answers.slice(0, 3);
+      var opts = answers[cur] || [];
       if (ansWrap) {
         ansWrap.innerHTML = '';
         opts.forEach(function (opt) {
@@ -551,9 +624,13 @@
               cur += 1;
               renderStep();
               if (qEl) qEl.focus({ preventScroll: true });
+              if (stepEl && stepEl.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
             } else {
               track('aag_quiz_finish');
               store('aag_quiz_done', '1');
+              try {
+                window.sessionStorage.setItem('aag_quiz_plan', qs.map(function (q, i) { return answers[i].indexOf(chosen[i]); }).join(','));
+              } catch (e) {}
               window.location.href = CFG.links.sales;
             }
           });
@@ -564,7 +641,11 @@
 
     if (backBtn) {
       backBtn.addEventListener('click', function () {
-        if (cur > 0) { cur -= 1; renderStep(); }
+        if (cur > 0) {
+          cur -= 1;
+          renderStep();
+          if (qEl) qEl.focus({ preventScroll: true });
+        }
       });
     }
     renderStep();
@@ -579,10 +660,75 @@
     var reviewRow = $('#sales-review-controls');
     var toggleBtn = $('#toggle-reveal-btn');
 
+    /* Short personalized plan under the video. Only for visitors who just took the quiz. */
+    var planEl = null;
+    var placePlan = function () {
+      if (!planEl) return;
+      var a4 = $('#A4');
+      if (revealed && a5Wrap) a5Wrap.parentNode.insertBefore(planEl, a5Wrap.nextSibling);
+      else if (a4) a4.parentNode.insertBefore(planEl, a4);
+    };
+    (function () {
+      var picks = [];
+      try { picks = (window.sessionStorage.getItem('aag_quiz_plan') || '').split(',').map(Number); } catch (e) {}
+      var plan = buildPlan(picks);
+      if (!plan) return;
+      var css = document.createElement('style');
+      css.textContent = '#quiz-plan{background:#faf7f0;border-bottom:1px solid #ddd5c3;padding:22px 0 24px}#quiz-plan .qp-col{max-width:680px;margin:0 auto;padding:0 20px}#quiz-plan p{text-wrap:pretty}#quiz-plan .qp-said{margin:0 0 12px;font-size:17px;line-height:1.45;color:#2f4039}#quiz-plan .qp-said strong{font-weight:800;color:#092a1d}#quiz-plan h2{margin:0 0 10px;font-size:clamp(25px,6.6vw,34px);font-weight:800;line-height:1.14;letter-spacing:-.02em;color:#092a1d;text-align:left;text-wrap:balance}#quiz-plan ol{list-style:none;margin:0;padding:0}#quiz-plan li{display:grid;grid-template-columns:75px 1fr;gap:14px;align-items:center;margin:0;padding:8px 0;border-top:1px solid #ddd5c3}#quiz-plan li img{display:block;width:75px;height:100px;object-fit:cover;border-radius:8px;margin:0}#quiz-plan h3{margin:0;text-wrap:balance;font-size:18px;font-weight:800;line-height:1.25;letter-spacing:-.01em;color:#092a1d}#quiz-plan li p{margin:2px 0 0;font-size:16px;line-height:1.36;color:#2f4039}#quiz-plan .qp-next{margin:6px 0 0;padding-top:14px;border-top:1px solid #ddd5c3;font-size:17px;font-weight:700;line-height:1.4;color:#092a1d}#quiz-plan .qp-up{display:block;width:100%;min-height:54px;margin:14px 0 0;padding:12px 18px;border:0;border-radius:12px;background:#092a1d;color:#f5f0e4;font-family:inherit;font-size:18px;font-weight:800;line-height:1.2;cursor:pointer}#quiz-plan .qp-up:hover{background:#164732}#quiz-plan .qp-up:focus-visible{outline:3px solid #c8a458;outline-offset:3px}@media (min-width:900px){#quiz-plan{padding:44px 0 48px}#quiz-plan .qp-col{max-width:920px}#quiz-plan ol{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}#quiz-plan .qp-said{max-width:760px;font-size:19px;margin-bottom:22px}#quiz-plan li{grid-template-columns:96px 1fr;gap:18px}#quiz-plan li img{width:96px;height:128px}#quiz-plan .qp-up{width:auto;min-width:260px}}';
+      document.head.appendChild(css);
+      var add = function (parent, tag, cls, text) {
+        var el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (text) el.textContent = text;
+        parent.appendChild(el);
+        return el;
+      };
+      planEl = document.createElement('section');
+      planEl.id = 'quiz-plan';
+      planEl.className = 'ph-no-capture';
+      planEl.setAttribute('aria-labelledby', 'qp-title');
+      var col = add(planEl, 'div', 'qp-col');
+      add(col, 'h2', '', plan.title).id = 'qp-title';
+      var said = add(col, 'p', 'qp-said');
+      plan.said.forEach(function (t, i) { add(said, i % 2 ? 'strong' : 'span', '', t); });
+      var poster = $('#hero-player-btn .player-poster');
+      var base = ((poster && poster.getAttribute('src')) || '').replace(/[^\/]*$/, '');
+      var ol = add(col, 'ol');
+      plan.items.forEach(function (it) {
+        var li = add(ol, 'li');
+        var img = document.createElement('img');
+        img.loading = 'lazy';
+        img.width = 264;
+        img.height = 352;
+        img.alt = it.alt || '';
+        img.src = base + 'aag-plan-' + it.pic + '.jpg';
+        li.appendChild(img);
+        var box = add(li, 'div');
+        add(box, 'h3', '', it.row[0]);
+        add(box, 'p', '', it.row[1]);
+      });
+      add(col, 'p', 'qp-next', plan.next);
+      var up = add(col, 'button', 'qp-up', 'Back To The Video');
+      up.type = 'button';
+      up.addEventListener('click', function () {
+        track('aag_plan_video_click');
+        var v = $('#hero-player-btn');
+        var h = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sticky-h'), 10) || 60;
+        if (v) window.scrollTo({ top: v.getBoundingClientRect().top + window.pageYOffset - h - 12, behavior: 'smooth' });
+      });
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) {
+          if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); track('aag_plan_view'); }
+        }, { threshold: 0.3 });
+        io.observe(planEl);
+      }
+    })();
+
     var paintReveal = function () {
       body.classList.toggle('is-revealed', revealed);
       if (a4Read) a4Read.hidden = revealed;
       if (a5Wrap) a5Wrap.hidden = !revealed;
+      placePlan();
       if (pinnedBar) pinnedBar.hidden = !revealed;
       if (toggleBtn) toggleBtn.textContent = revealed ? 'Preview pre-reveal state' : 'Preview offer reveal';
       syncStickyHeight();

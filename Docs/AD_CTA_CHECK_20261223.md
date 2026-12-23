@@ -52,5 +52,5 @@ The 20 follower ads (campaigns `24163535721`, `24422704023`, 12 films) open sixp
 
 Notes
 - S13 (`835543139221`) is enabled but DISAPPROVED for clickbait, so it is not showing.
-- Greens S04 promises a personalized detox plan. The Greens quiz does not show one until the plan section from "Add the personalized plan to the greens quiz" is approved and installed.
+- Greens S04 promises a personalized detox plan. The plan section went live 2026-12-23 at 5:22 PM Central (`Docs/AAG_QUIZ_PLAN_RECEIPT_20261223.md`).
 - "Came for the video? Watch it now." shows on the quiz for L04, L05 and S05 only. L22 makes the same promise as L04 and L05.
