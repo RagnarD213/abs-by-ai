@@ -74,3 +74,4 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Real demos + down-arrow CTA](real-demos-and-down-arrow-cta.md): 11-19 exercise demos in any video = real B-roll (gym + home); funnel video CTA = "Click the button below" + down arrows, no in-video button
 - [Gemini agy for next long-form green screen](gemini-agy-next-longform-greenscreen.md): 11-25 default after RO-24 blind rebuild passed; Dan launches it natively, never Claude/Codex; not yet an AGENTS.md rule
 - [No usage pause for edits](no-usage-pause-for-edits.md): 12-10: the 90%-weekly-usage stop for edits is lifted; keep editing regardless of usage
+- [AAC export spike](aac-encode-peak-spike.md): 12-23: ffmpeg AAC at 256k can add a peak the mix does not have; check the export, use 320k
