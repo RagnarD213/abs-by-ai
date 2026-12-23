@@ -1,0 +1,19 @@
+{
+  "revisionId": "dan-photo-d-straight-arrows-enlarge-intro-polish-20261026",
+  "jobId": "DS-47",
+  "round": 4,
+  "owner": "01a179fe-08c3-7812-bc95-19cc1b643401",
+  "disposition": "delivered for Dan intro review; awaiting approval",
+  "checkpoint": "Revised contextual intro rendered; native/phone/audio preservation, independent visual review and managed HTTP/browser play/seek checks complete. Full Short unfinished.",
+  "decisionsSource": "decisions.json",
+  "immutableDecisionsPreserved": true,
+  "rendered": true,
+  "spent": 0,
+  "nextAction": "Wait for Dan approval or revisions to this exact R4 intro; do not reapply this revision or assemble full Short before required approval.",
+  "reviewURL": "http://127.0.0.1:9214/",
+  "deliveredAt": "2026-10-26T21:24:02.969948+00:00",
+  "videoSha256": "2557f1386fa00bd5cbc17739d21cde08cbc87af0ec3149aba44f75f6a7bfd436",
+  "approval": "pending",
+  "uploaded": false,
+  "scheduled": false
+}

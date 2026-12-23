@@ -26,6 +26,8 @@ U = 2.0
 
 
 def scene_cfg(s):
+    if (s.get("label") or "").lower().startswith(("ai-generated", "dramatization - ")):
+        s = dict(s, label=None)
     a = s["a"]
     x, y, w, h = 67 * U, 38 * U, 362 * U, 405 * U
     card = (476 * U, 126 * U, 906 * U, 359 * U)

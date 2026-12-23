@@ -1,0 +1,34 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "requestedStatusWhenPlaced": "PAUSED",
+  "job": "RA-32",
+  "key": "ra32-gat-s05",
+  "label": "RA-32 GAT S05 3 Swaps, 10 Seconds",
+  "accountId": null,
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "authorizedBudget": null,
+  "videos": [
+    {
+      "youtubeId": "8AAo_Kjr0ZA",
+      "version": "Dan-approved Round 10 vertical",
+      "utm": "9x16-r10"
+    }
+  ],
+  "masterSha256": "6eed8369363390536250539d10ba82f8a91c58aa7b30b83ac711d9fbd0e66d9c",
+  "thumbnailApprovedSha256": "c0975c5337a923001e09010f5dffcfc8a09dbd6555096be776f220615c97f6e8",
+  "businessName": "SixPackAbs.com",
+  "entryRoute": "https://shop.sixpackabs.com/pages/great-again-t-quiz",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t-quiz?utm_source=google&utm_medium=video_ad&utm_campaign=gat-s05-3-swaps&utm_content=9x16-r10",
+  "preferredCallToAction": "Take Quiz",
+  "postQuizSalesPage": "https://shop.sixpackabs.com/pages/great-again-t",
+  "postQuizVideoId": "WRg1qdaf3UA",
+  "pending": [
+    "Confirm the Great Again T Ads account, campaign, approved daily budget and launch decision",
+    "Supply or identify approved paid-ad text assets for S05",
+    "Verify purchase attribution from the paid quiz entry through the redirect and checkout"
+  ],
+  "actualServing": false,
+  "paidSpendChanged": false
+}

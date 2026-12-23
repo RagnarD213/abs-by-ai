@@ -1,5 +1,7 @@
 # When the client is unhappy with a full edit: the micro-approval round
 
+For every client revision page, follow the [client feedback and revision standard](</Users/danrrose/Projects/Claude/Projects/Abs By AI/Docs/rules/client-work.md#pair-each-client-comment-with-the-revision-on-every-review-page-dan-2026-12-15>).
+
 **Standard since 2026-12-10 (Dan).** On Joint Vigor Upsell 1, Eric rejected Draft 1. The next round went to him as a micro-approval page: every change was a short clip in context, and our recommendation was already picked. He sent back definitive picks on all 38 items, mostly "Recommended," plus 14 targeted notes. There was no wave of negative feedback. Dan: "this round was more successful than our last round in determining what Eric wanted definitively and avoiding a lot of negative feedback ... this level of micro-approval should be our standard way of dealing with the client expressing dissatisfaction with the first-round edit."
 
 **Trigger.** Run this round when a client is dissatisfied with a full edit. That covers any of these:

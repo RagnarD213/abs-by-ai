@@ -1,0 +1,26 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "job": "RA-45",
+  "label": "Can This Green Powder Fight Hunger?",
+  "accountId": null,
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "authorizedBudget": null,
+  "requestedStatusWhenPlaced": null,
+  "youtubeId": "nfK9A3y_ZWc",
+  "channel": "UC236gjadarHAhEhOMYNGJ9g",
+  "privacy": "unlisted",
+  "synthetic": true,
+  "masterSha256": "354a6cc934aa347ec0ec794352882f6ac6a3d2f25345053c62119a0966e9198b",
+  "captionSha256": "5eb0325c0eb402b611de4bc0737abe85c4095091c75a8456a7a590312157a936",
+  "thumbnailChoice": "Round 2 X2",
+  "entryRoute": "https://shop.sixpackabs.com/pages/greens",
+  "finalUrl": "https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-s03&utm_content=9x16-r6",
+  "pending": [
+    "Verify approved description and ad text",
+    "Playable recipe video and live purchase attribution",
+    "Campaign, group, budget and launch authority"
+  ],
+  "thumbnailApprovedSha256": "c41b2efe5ca4f62d3ab0e16a9135fe7bd3bbde00b06fd84c256bdf883afa3ea8"
+}

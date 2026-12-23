@@ -1,0 +1,51 @@
+{
+  "key": "ra21-gat-l05",
+  "label": "RA-21 Great Again T L05 The Healthy Breakfast",
+  "status": "DRAFT_NOT_SUBMITTED",
+  "requestedStatusWhenPlaced": "PAUSED",
+  "draftReason": "No authorized Great Again T acquisition campaign or campaign budget was found in the connected Ads accounts.",
+  "accountId": null,
+  "checkedAccountId": "3427170837",
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "conversionActionId": "7907328453",
+  "conversionPrimaryForGoalAtDraft": false,
+  "businessName": "SixPackAbs.com",
+  "entryRoute": "https://shop.sixpackabs.com/pages/great-again-t",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t?utm_source=google&utm_medium=video_ad&utm_campaign=great-again-t-l05&utm_content=landscape",
+  "preferredCallToAction": "Watch The Free Video",
+  "callToAction": "Watch Now",
+  "callToActionEnum": "WATCH_NOW",
+  "videos": [
+    {
+      "youtubeId": "fvlQTyirc0M",
+      "version": "Dan-approved full R12 landscape master, 2:46",
+      "utm": "landscape"
+    }
+  ],
+  "copy": {
+    "headlines": [
+      "Watch The Free Video",
+      "Two Breakfasts, Side By Side",
+      "Simple Breakfast Swaps",
+      "Whole Eggs And Egg Whites",
+      "Food Choices After 40"
+    ],
+    "longHeadlines": [
+      "Daniel Rose compares two breakfasts and shares the food swaps he looked at.",
+      "Watch the free presentation on eggs, potatoes and other everyday food swaps.",
+      "See how Daniel Rose compares whole eggs and potatoes with egg whites and a shake."
+    ],
+    "descriptions": [
+      "Watch the free food-swaps video with Daniel Rose, founder of SixPackAbs.",
+      "Compare two breakfast plates and see the everyday food swaps Daniel talks about.",
+      "The free video covers eggs, potatoes, cooking oils and other food choices."
+    ]
+  },
+  "thumbnail": "One-line X1 approved and installed December 5, 2026. Men: Eat This Breakfast - Don't Eat This One.",
+  "thumbnailApprovedSha256": "e783ec7e90898e1ee393ada4173f3448a5ccd1350b1df4cdd33ced4435718421",
+  "masterSha256": "8bbdb89d333baec6e3b8f2a873f398b3b9477accc1893710500d826ccab3ebe5",
+  "actualServing": false,
+  "paidSpendChanged": false
+}

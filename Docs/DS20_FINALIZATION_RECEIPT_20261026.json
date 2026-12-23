@@ -1,0 +1,62 @@
+{
+  "job": "DS-20",
+  "category": "CONTENT",
+  "type": "SFC",
+  "date": "2026-10-26",
+  "revisionId": "01a17947-278f-7f90-8f53-221cfc1c6722",
+  "user_words": "Okay everything looks good but I just want to make one change to the blue eyebrow preheader text. Rather than just saying \"exercise\" every time, I want it to say \"level one,\" \"level two,\" \"level three,\" etc., for the five levels. Make that change in the video's finalized ",
+  "basis": "Dan approved R4 subject to exact eyebrow text change and instructed finalization. That change was applied and independently checked in R5.",
+  "approved_reference_sha256": "e8f36a949a572244f49a4e9657e74e7756489f484b270f3ae03694b81490893d",
+  "final_sha256": "2ec9cfa60203d38c0dee51bece03c72a7e38dcdf7b7b7e2f679eecae337f7a0d",
+  "final_file": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/Short-form video content/Five Levels Of Pushups - DS-20/Five Levels Of Pushups SFC R5 - complete Short.mp4",
+  "extreme_copy": "/Volumes/Extreme/Short-form video content/Five Levels Of Pushups - DS-20/Five Levels Of Pushups SFC R5 - complete Short.mp4",
+  "finalized": true,
+  "uploaded": false,
+  "scheduled": false,
+  "gate_version": "2.6.1",
+  "gate_verdict": "FAIL",
+  "gate_counts": {
+    "PASS": 21,
+    "FAIL": 3,
+    "NOT MEASURED": 11,
+    "N/A": 4
+  },
+  "measurement_failures_preserved": true,
+  "level_mapping": {
+    "Countertop Pushups": "LEVEL ONE",
+    "Knee Pushups": "LEVEL TWO",
+    "Regular Pushups": "LEVEL THREE",
+    "Pushup Handles": "LEVEL THREE",
+    "Decline Pushups": "LEVEL FOUR",
+    "Handstand Pushups": "LEVEL FIVE"
+  },
+  "project_bytes": 69054308,
+  "project_and_extreme_hash_verified": true,
+  "frames": 1541,
+  "fps": "30000/1001",
+  "duration": 51.418033333333334,
+  "drive_backup": "not uploaded here; setup handoff owns it",
+  "cleanup": {
+    "removed_review_copies": [
+      "/Users/danielrose/Projects/Claude/Projects/Abs By AI/Videos to Review/Five Levels Of Pushups SFC R2 - full short.mp4",
+      "/Users/danielrose/Projects/Claude/Projects/Abs By AI/Videos to Review/Five Levels Of Pushups SFC R2 - full short.mp4.audio_gate.json",
+      "/Users/danielrose/Projects/Claude/Projects/Abs By AI/Videos to Review/Five Levels Of Pushups SFC R2 - full short.mp4.deliver_gate.json",
+      "/Users/danielrose/Projects/Claude/Projects/Abs By AI/Videos to Review/Five Levels Of Pushups SFC R3 - full short.mp4",
+      "/Users/danielrose/Projects/Claude/Projects/Abs By AI/Videos to Review/Five Levels Of Pushups SFC R3 - full short.mp4.audio_gate.json",
+      "/Users/danielrose/Projects/Claude/Projects/Abs By AI/Videos to Review/Five Levels Of Pushups SFC R3 - full short.mp4.deliver_gate.json",
+      "/Users/danielrose/Projects/Claude/Projects/Abs By AI/Videos to Review/Five Levels Of Pushups SFC R4 - full short.mp4"
+    ],
+    "removed_review_services": [
+      {
+        "port": 9180,
+        "result": "Removed review service and its local page cache on 9180. Original delivery files retained."
+      },
+      {
+        "port": 9852,
+        "result": "Removed review service and its local page cache on 9852. Original delivery files retained."
+      }
+    ],
+    "edit_slot_released": true,
+    "locked_original_input_preserved": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/Videos to Review/The Five Levels Of Pushups - Muhammad V1.mp4"
+  }
+}

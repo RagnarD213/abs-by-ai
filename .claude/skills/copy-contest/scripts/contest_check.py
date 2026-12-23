@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """Checks for copy-contest entries (run by every writer before finishing, and by the coordinator).
 
-  entry  --dir D --file entries/<writer>.json   Structure, Dan's quoted lines verbatim, fixed text inside
+  entry  --dir D --file entries/<writer>.json   Structure, Dan's first spoken lines and quotes verbatim, fixed text inside
                                                 "slots" sections verbatim, banned patterns, dashes, word
                                                 range, and voice_check --hard. Exit 1 on any failure.
   diffs  --dir D --round N                      After build_review.py: labeled word differences per contested
                                                 section, for writing blind diff notes. Flags near-identical
                                                 sections (85%+ alike or 8 or fewer differing words).
 
-contest.json fields used: sections[].mode (open | slots | locked), sections[].quoted (list of Dan's exact
-lines), sections[].locked_text (for slots: fixed text with [[OPEN: slot-id | job]] markers),
+contest.json fields used: sections[].mode (open | slots | locked), sections[].opening (Dan's first spoken lines),
+sections[].quoted (other exact lines), sections[].locked_text (for slots: fixed text with [[OPEN: slot-id | job]] markers),
 word_range [min, max] for the whole entry, banned_patterns (list of regexes, case-insensitive).
 """
 import argparse
@@ -55,9 +55,13 @@ def check_entry(root, path):
             continue
         sp = str(secs[sid]["spoken"])
         all_spoken.append(sp)
-        n = len(spoken_only(sp).split())
+        spoken = spoken_only(sp)
+        n = len(spoken.split())
         total += n
         flat = squash(sp)
+        opening = squash(s.get("opening") or "")
+        if opening and not (squash(spoken) + " ").startswith(opening + " "):
+            fails.append(f"{sid}: Dan's exact opening must be the first spoken lines: \"{opening[:80]}\"")
         for q in s.get("quoted", []):
             if squash(q) not in flat:
                 fails.append(f"{sid}: Dan's quoted line is not word for word: \"{q[:80]}\"")

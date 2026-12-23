@@ -29,6 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from danrosefit_migration import api_key, call, fetch_schedules  # noqa: E402
 import ad_guard  # noqa: E402
+from organic_engagement import apply_engagement, record_verified_release
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
 BATCH = os.path.join(HERE, "igtemplate_batch.json")
@@ -148,12 +149,20 @@ def plan():
         print("move  ", m["account"], m["studio"], local(m["from"]).strftime("%a %m-%d"), "->", m["toLocal"])
 
 
+def engagement_metadata(p, acct):
+    platform = "instagram" if acct == IG else "facebook"
+    target = {"targetType": platform} if acct == IG else {"targetType": platform, "pageId": FB_PAGE}
+    text = apply_engagement(p, platform, target, p["caption"])
+    return target, text
+
+
 def body(p, acct, when, s):
-    target = {"targetType": "instagram"} if acct == IG else {"targetType": "facebook", "pageId": FB_PAGE}
+    target, text = engagement_metadata(p, acct)
+    ad_guard.assert_organic({"content_type": "organic"}, texts=[text, target.get("firstComment", ""), p["id"]])
     media = [s["uploads"][f"{p['id']}/{f}"]["url"] for f in p["files"]]
     return {"post": {"accountId": acct, "target": target,
                      "content": {"platform": "instagram" if acct == IG else "facebook",
-                                 "text": p["caption"], "mediaUrls": media}},
+                                 "text": text, "mediaUrls": media}},
             "scheduledTime": when}
 
 
@@ -177,7 +186,7 @@ def apply():
         checks(p)
         res = call("POST", "/posts", KEY, body(p, c["account"], c["scheduledTime"], s))
         s["created"][k] = {"response": res, "scheduledTime": c["scheduledTime"], "local": c["local"],
-                           "caption_sha256": sha(p["caption"].encode())}
+                           "caption_sha256": sha(engagement_metadata(p, c["account"])[1].encode())}
         save_state(s)
         print("created", k, c["local"], res.get("postSubmissionId"), flush=True)
         time.sleep(1.0)
@@ -214,7 +223,7 @@ def verify():
         print("moved ok" if after.get(m["scheduleId"], {}).get("scheduledAt") == m["to"] else "MOVE MISSING",
               m["account"], m["studio"], m["toLocal"])
     new = [i for i in items if i["id"] not in {b["id"] for b in before}]
-    exp = {(c["account"], c["scheduledTime"], posts[c["post"]]["caption"]): c for c in pl["created"]}
+    exp = {(c["account"], c["scheduledTime"], engagement_metadata(posts[c["post"]], c["account"])[1]): c for c in pl["created"]}
     seen = set()
     for i in new:
         d = i["draft"]

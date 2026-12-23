@@ -1,4 +1,6 @@
-For sales-video work, follow the [direct-response editing rule](../../.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
+For sales-video work, apply the [conversion-first editing rule](../../.claude/skills/_shared/VIDEO-RULES.md#direct-response-video-editing). Lead with the strongest improvement to hook, payoff or action. Routine study details never pause edits or create a handoff blocker. Verify material buyer-facing issues on the actual cut or destination, and keep other work moving.
+
+Use Docs/rules/claude-review-budget.md and the production xreview route for all video checks, including client work, comparisons, revisions and retries. This supersedes all older model lists and automatic Claude agent instructions.
 
 Use Docs/rules/claude-review-budget.md and the production xreview route for all video checks, including client work, comparisons, revisions and retries. This supersedes all older model lists and automatic Claude agent instructions.
 
@@ -51,9 +53,7 @@ Name the editing chat and its handoff starter with the [shared video editing sid
 * **Framing.** Hair-anchored NEAR/FAR only, never wide (memory `framing-standard-hair-anchored`). For vertical and square crops,
   keep wider shots **steady per shot**; track only when a very tight crop needs it (`.claude/skills/_shared/framing-motion.md`, 09-16).
   Zoom cuts, never naked jump cuts.
-* **Labels.** Every AI image or clip carries **AI-GENERATED**. Every *real* picture of Dan shown as a result carries
-  **"Real picture of me — not AI-generated"**, as the same solid rounded chip. **Never place a label over his face or his
-  abs.** Place it by measuring the rendered frame (a person mask gives the head + torso box), never at a fixed y.
+* **Labels.** Follow the [shared scene disclosure standard](../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures) for moving AI scenes. Apply the separate still-image rules to real physique photos and illustrative images. Check the rendered placement for face, torso and caption clearance.
 * **Before and after are the same person, always.** The only real app screen recording uploads a man who is **not Dan**
   (memory `app-recording-before-after-pair`). If you show his upload, show his result; if the result doesn't exist,
   generate it through the live product. Never a composite.

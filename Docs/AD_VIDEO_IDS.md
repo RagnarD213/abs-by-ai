@@ -12,6 +12,8 @@ goal images of Dan). Every video was read back after upload: processed, HD, embe
 
 | Ad | Version | Aspect | Length | Link | Approved? | Thumbnail |
 |---|---|---|---|---|---|---|
+| How Many Vegetables You Need Every Day (Why 90% Of Americans Must Detox) | All American Greens L07 · RA-42 R4 | 16:9 | 2:11.67 | [Unlisted HD](https://youtu.be/eRUnaaIMD5Y) | yes (2026-12-22) | [Revised X1 installed and verified](RA42_AAG_L07_AD_SETUP_RECEIPT_20261223.md) |
+| Stop Eating Broccoli! Eat This Instead | All American Greens S07 · RA-49 R2 | 9:16 | 0:58.99 | [Unlisted HD](https://youtu.be/pIsaiX0Upx8) | yes (2026-12-22) | [Round 1 X1 installed and verified](RA49_AAG_S07_AD_SETUP_RECEIPT_20261223.md) |
 | Artichoke Hearts vs Artichoke Leaves (The Bitter Leaf You Throw Away That Beats Bloating) | All American Greens S10 · RA-52 R1 | 9:16 | 0:56.99 | [Unlisted HD](https://youtu.be/5y0_8WpasGw) | yes (2026-12-22) | [Revised X4 installed and verified](RA52_AAG_S10_AD_SETUP_RECEIPT_20261223.md) |
 | Top 3 Green Superfoods You Need To Eat Every Day | All American Greens L01 · RA-36 R5 | 16:9 | 3:56.80 | [Unlisted HD](https://youtu.be/UY2M6Wc9-Do) | yes (2026-12-21) | [Round 1 X3 installed and verified](RA36_AAG_L01_AD_SETUP_RECEIPT_20261222.md) |
 | Top 3 Green Superfoods | All American Greens S05 · RA-47 R6 | 9:16 | 0:53.99 | [Unlisted HD](https://youtu.be/Fw2q7-uXtsE) | yes (2026-12-21) | [Round 1 X3 installed and verified](RA47_AAG_S05_AD_SETUP_RECEIPT_20261222.md) |

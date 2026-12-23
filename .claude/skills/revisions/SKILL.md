@@ -16,6 +16,8 @@ For client video reviews, [check retained choices](../client-vsl/reference/CLIEN
 Review a video cut delivered by an editor (human or a cheaper-model pipeline session) and produce a revisions document in Dan's exact format — timestamped, with specific directions, specific replacement text, and direct links to the exact assets to use. Use whenever Dan shares a video (usually a Google Drive link) and asks to "review it", "give revisions", "write up revision notes", or "check the editor's cut" — even if he doesn't say "/revisions". Also use it for STATUS CHECKS on an editor's batch ("did he make the revisions?", "what's still outstanding?", "he says he sent everything — is anything left?") and whenever Dan needs a paste-ready message written to an editor in his voice. For revising videos OUR pipeline will re-render itself, /ad-edit and /longform-edit remain the execution skills; this skill produces the review document.
 
 
+For client edits, use the [client revision checks](../client-vsl/reference/REVISION-SAFETY.md) before marking anything resolved. Compare the original and current requests, earlier rejections, each occurrence and the ending against the exact export. Flag uncertain treatments for individual client micro-approval before full assembly. Record which choices are open and which exact clips the client accepted. A still cannot clear motion.
+
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
 
 ## Silent checks and owner handoff (Dan, 2026-10-28)
@@ -27,6 +29,8 @@ Follow `AGENTS.md` and `_shared/VIDEO-RULES.md`: use **Start silent checks** bef
 Use the [shared video editing sidebar naming rule](../_shared/VIDEO-RULES.md#video-editing-task-names-dan-2026-12-12) at the start of an editing or review task. Support work within an existing edit keeps that task's name and round.
 
 Read `_shared/VIDEO-RULES.md` first.
+
+For client work, check disputed notes against the client’s original feedback and review the cut against their latest direction. Follow the [shared client-direction rule](../_shared/VIDEO-RULES.md#client-direction-takes-precedence-over-the-handoff).
 
 **Audit 2026-10-20: rules that now govern.** Older text below that disagrees is superseded. Each rule lives in `_shared/VIDEO-RULES.md` unless another home is named.
 - No em dashes in revision docs or editor messages: they are outward-facing (AGENTS.md "No em dashes in outward-facing writing", narrowed 2026-10-20).
@@ -127,6 +131,8 @@ Follow [CUT-CONTINUITY-QC.md](../_shared/CUT-CONTINUITY-QC.md) during source sel
 For a review-only task, report each required repair with timecodes. Do not re-render the video or send anything to the editor; the graphics kit (step 6b) and the paste-ready message drafts are still produced.
 
 # /revisions — review a delivered cut and write Dan-style revision notes
+
+Run assigned Neon High reviews and retries automatically. Never ask Dan for permission to review. See [Automatic Neon reviews](<../../../Docs/rules/video-editing.md#automatic-neon-reviews-dan-2026-12-14>).
 
 The deliverable is a **Google Doc in Dan's Drive**, written in Dan's voice and format,
 **as a draft for Dan's review** — Dan reads it and forwards the link to the editor

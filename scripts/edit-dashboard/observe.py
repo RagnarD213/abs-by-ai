@@ -239,7 +239,10 @@ def observe(host,repo=None,tmp=Path('/tmp'),home=None,clock=time.time):
     out['pressure']=section('Memory pressure unknown',pressure)
     out['loadGuard']=bool(hc.get('load_guard') and os.getloadavg()[1]>(os.cpu_count() or 1))
     def features():
-        f=read(rq/'features.json')
+        # renderq.feature() reads a missing file as "all defaults" (a restart clears /tmp).
+        # A damaged file is still an error.
+        try:f=read(rq/'features.json')
+        except FileNotFoundError:f={}
         if not isinstance(f,dict) or not all(type(f.get(x,False)) is bool for x in ('priority','fairness','borrowing')):raise ValueError()
         out['fairness']=f.get('fairness',(home/'.absbyai-edit-watch/fairness.enabled').exists())
         out['stepLoans']=f.get('borrowing',False)

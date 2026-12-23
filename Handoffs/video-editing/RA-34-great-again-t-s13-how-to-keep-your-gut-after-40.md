@@ -2,7 +2,7 @@ AD (Great Again T short ad). Task name: `GAT S13 AD R1`.
 
 # RA-34: Great Again T S13: How To Keep Your Gut After 40
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**Round 11 finalized December 11, 2026.** Dan approved the exact vertical cut with the Mirrored B ending. The [paid-ad setup handoff](../handoff-20261211-ra34-gat-s13-ad-setup.md) carries the verified M6 master and caption file.
 
 ## Read first
 

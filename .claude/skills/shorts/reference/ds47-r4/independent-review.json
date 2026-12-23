@@ -1,0 +1,144 @@
+{
+  "category": "CONTENT",
+  "type": "SFC",
+  "job": "DS-47",
+  "round": 4,
+  "reviewer": "Codex independent reviewer /root/intro_r4_review",
+  "reviewed_at": "2026-10-26T16:20:45.944320-05:00",
+  "scope": "Exact 10.01s contextual intro only. Not the full film, Dan approval or finalization.",
+  "video": "/Volumes/Extreme/_edit_work/DS-47/round4/review/media/V-Taper Exercises SFC R4 - revised intro.mp4",
+  "sha256": "2557f1386fa00bd5cbc17739d21cde08cbc87af0ec3149aba44f75f6a7bfd436",
+  "disposition": "suitable_for_dan_intro_review_only",
+  "open_visual_defects": [],
+  "watch_image_counts": {
+    "clean": 0,
+    "expected": 3,
+    "defect": 0
+  },
+  "opened_shared_images": [
+    "watch/sheets/sheet_00_00-00.00_to_00-09.01.jpg",
+    "watch/strips/strip_000_00-06.54_covered_out___intro_title_out___join___p.jpg",
+    "watch/strips/pair_000_00-06.54.jpg"
+  ],
+  "opened_additional_images": [
+    "D-native-sequence.jpg",
+    "../review/media/Photo-D.jpg",
+    "camera-hair-proof.jpg",
+    "independent-native/first-six.jpg",
+    "independent-native/last-six.jpg",
+    "independent-native/join-six.jpg"
+  ],
+  "source_images_opened": [
+    "photos/finalized social media photos/studio-blue-187_FINAL_PRIMARY.jpg",
+    "photos/finalized social media photos/_cutouts/studio-blue-187_CUTOUT.png"
+  ],
+  "requested_changes": [
+    {
+      "item": "Selected existing D enlarged",
+      "verdict": "suitable",
+      "note": "Recognizable same face, glasses, necklace, pose and physique as original source. Uniform scale and lower shorts/leg crop make the torso much larger without moving into the title/disclosure. Both arms and hair remain whole. Immutable source and cutout hashes independently match selected-photo-D.json."
+    },
+    {
+      "item": "Straight thick shoulder/waist arrows",
+      "verdict": "suitable",
+      "note": "White shoulder arrows point vertically down at the shoulders; white waist arrows point horizontally inward. All are clearly thicker than the thin cyan V guides and visually distinct by direction, colour and weight."
+    },
+    {
+      "item": "Mirrored V guides and left torso clearance",
+      "verdict": "suitable",
+      "note": "Guide coordinates mirror about x540, with equal inward slopes from x112/968 at y860 to x278/802 at y1435. Left guide stays outside the torso rather than cutting through the chest/abs. Lines may cross the arm silhouettes, consistent with guides on the sides of the body; neither crosses the torso."
+    },
+    {
+      "item": "Title and background polish",
+      "verdict": "suitable",
+      "note": "Small How to Get a above bold cyan/white V-Taper Physique has a clear reading order; pills, hair, photo disclosure and captions are separated. Layered blue glows/rings and subtle moving field add polish without competing with the physique. Title fades in over the first five frames, before first speech at 0.361s."
+    }
+  ],
+  "scene_dispositions": [
+    {
+      "frames": [
+        0,
+        195
+      ],
+      "scene": "Approved-choice existing real Photo D, annotated",
+      "disposition": "correct for scoped requested intro; not AI motion and not a frozen video substitute"
+    },
+    {
+      "frames": [
+        196,
+        299
+      ],
+      "scene": "Original portrait presenter context",
+      "disposition": "correct declared following scene; no required B-roll/app/phone scene occurs in this limited plan"
+    }
+  ],
+  "freeze_dispositions": {
+    "watch_native_candidates": [],
+    "intentional_photo_hold": [
+      0,
+      6.539866666666667
+    ],
+    "independent_decode_frames": 300,
+    "identical_adjacent_frames": [],
+    "background_every_intro_interval_changed": true,
+    "background_roi": [
+      0,
+      400,
+      60,
+      1600
+    ],
+    "background_min_adjacent_mean_abs": 0.07449074074074075,
+    "camera_min_adjacent_mean_abs": 1.2030679333847736,
+    "note": "Independent all-frame sequential decode, two-core quick renderq slot. Distinct background ROI changes throughout all 195 intro intervals. No held presenter endpoint. This supports field motion; the real person photo appropriately remains still."
+  },
+  "endpoint_review": {
+    "first_native_frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "last_native_frames": [
+      294,
+      295,
+      296,
+      297,
+      298,
+      299
+    ],
+    "join_native_frames": [
+      193,
+      194,
+      195,
+      196,
+      197,
+      198
+    ],
+    "verdict": "clean sequential frame sets; no initial/tail black, frozen camera tail, missing photo disclosure, partial scene or unintended reset"
+  },
+  "hair_review": {
+    "proof_opened": "camera-hair-proof.jpg",
+    "verdict": "visible clearance in every provided mask proof and independent endpoint/join frame sets",
+    "editor_measurement_not_recomputed": {
+      "camera_frames": 104,
+      "hair_masks": 15,
+      "minimum_title_gap_px_1080": 38
+    }
+  },
+  "audio": {
+    "changed_sound": "Editor packet-payload comparison reports R3 narration unchanged; independent review did not alter audio or perform a new listening verdict.",
+    "retained_gate_status": "Existing reference-tone FAIL remains. No final delivery all-pass claim."
+  },
+  "limitations": [
+    "Visual frame-sequence review and independent sequential decode; no new live audio listening or browser player test performed by this reviewer.",
+    "Editor is separately checking browser play/seek and exact phone-copy behavior.",
+    "Full Short not reviewed or approved by this report."
+  ],
+  "tradeoffs": [
+    "Larger D intentionally crops the lower legs/shorts region while keeping the physique, arms and hair intact. This meets the request to fill more of the portrait canvas.",
+    "Still real person against a continuously moving graphic field is appropriate here; no synthetic body animation was requested.",
+    "Hard photo-to-presenter cut at 6.539867s is a clear intended scene change."
+  ]
+}

@@ -32,8 +32,11 @@ W, Hh = 1920, 1080
 U = 2.0
 
 
-def layout(topic, parts, bar, topic_case="upper"):
+def layout(topic, parts, bar, topic_case="upper", strip_right=None):
     x0, _, x1, _ = B.lower_third_default_box(W, Hh)
+    if strip_right is not None:
+        assert x0 + 200 < strip_right <= x1, "strip_right must stay inside the canonical lower-third frame"
+        x1 = strip_right
     point = " ".join(p for p, _ in parts)
     tx = x0 + 31 * U
     full_w = H.text_w(point, 28 * U)
@@ -65,7 +68,7 @@ def scene_cfg(s, mode):
     a = s["a"]
     assert all(p.strip() == p and p for p, _ in s["parts"]), "parts must be trimmed and non-empty"
     c = dict(id=s["id"] + ("_mask" if mode == "mask" else ""), mode=mode, dur=round(s["b"] - a, 3),
-             drift=s.get("drift", -4), times=[H.rel(t, a) for _, t in s["parts"]], **layout(s["topic"], s["parts"], s.get("bar"), s.get("topic_case", "upper")))
+             drift=s.get("drift", -4), times=[H.rel(t, a) for _, t in s["parts"]], **layout(s["topic"], s["parts"], s.get("bar"), s.get("topic_case", "upper"), s.get("strip_right")))
     if s.get("bar"):
         b = dict(s["bar"])
         for k in ("grow", "shrink", "land"): b[k] = H.rel(b[k], a)

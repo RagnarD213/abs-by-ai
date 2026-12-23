@@ -1,3 +1,11 @@
+## Current state: R5 and cover A approved; setup complete, publishing waitlisted, November 15, 2026
+
+Dan watched the exact off-the-cuff R5 and explicitly said, "Okay looks good. This is approved. Proceed to setup" (message01a1e10f-966a-7ad0-9e71-7c404d2c9339). R5 is rendered, checked, independently reviewed and approved. [Current video](http://127.0.0.1:9567/?round=5). B colour, D voice, all speech/cuts/captions, real salmon calorie calculation and three-recipe scroll are preserved; food labels were removed54.65-59.29s.
+
+Setup is complete with [approved real-photo cover A](http://127.0.0.1:9567/covers-setup.html). Publishing assets and backups are uploaded/hash verified. Exactly one complete four-platform package is on the shared waiting list, plannedJanuary12,2027 at6PM Central, subject to capacity. Blotato199/200; no live schedules/publication yet. No further Dan decision. Master/queue stays FINALIZED until actual4posts exist. Current receipt: `Docs/DS39_SETUP_RECEIPT_20261115.md`. Four raw film failures remain unchanged; do not infer a numerical PASS from approval. Do not rerun this historical first-cut brief.
+
+---
+
 **SFC.** Task name: `ChatGPT Coach SFC R1`.
 
 # DS-39: "He Hired ChatGPT As His Coach For A Year. He's Right.", first cut from raw footage

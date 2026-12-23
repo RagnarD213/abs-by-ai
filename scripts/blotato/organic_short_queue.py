@@ -19,6 +19,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ad_guard import AdGuardError, assert_organic  # noqa: E402
+from longform_queue import same_media
+from organic_engagement import apply_engagement, record_verified_release, schedule_matches
 from danrosefit_migration import api_key, call, fetch_schedules  # noqa: E402
 
 QUEUE_CAP = 200
@@ -34,7 +36,7 @@ def post_plan(v: dict) -> list[dict]:
     slug = v["slug"]
     campaign = v["campaign"]
     tags = v["tags"]
-    hook, body, close = v["hook"], v["body"], v["close"]
+    hook, body, close = v["hook"], v["body"], v.get("close", "")
     lede = f"{hook}\n\n{body}\n\n{close}\n\n"
 
     def link(source: str) -> str:
@@ -46,8 +48,9 @@ def post_plan(v: dict) -> list[dict]:
         "mediaType": "reel",
         "shareToFeed": True,
         "coverImageUrl": v["instagram_cover_url"],
-        "firstComment": v.get("instagram_first_comment", f"Try your free Abs By AI preview: {link('instagram')}"),
     }
+    if v.get("instagram_first_comment"):
+        instagram_target["firstComment"] = v["instagram_first_comment"]
     tiktok_target = {
         "targetType": "tiktok",
         "privacyLevel": "PUBLIC_TO_EVERYONE",
@@ -82,7 +85,7 @@ def post_plan(v: dict) -> list[dict]:
             "platform": "instagram",
             "when": v["main"],
             "target": instagram_target,
-            "text": lede + f"Comment {v['keyword']} and I'll send you the free preview 👇\n\n{tags}",
+            "text": lede + tags,
             "media": v["video_url"],
         },
         {
@@ -91,7 +94,7 @@ def post_plan(v: dict) -> list[dict]:
             "when": v["main"],
             "target": tiktok_target,
             "text": lede + f"Free Abs By AI preview, link in bio 👇\n\n{link('tiktok')}\n\n{tags}",
-            "media": v["tiktok_video_url"],
+            "media": v.get("tiktok_video_url", v["video_url"]),
         },
         # @abs.by.ai (65632) retired 2026-09-24: never queue it. No mirror post.
         {
@@ -103,9 +106,12 @@ def post_plan(v: dict) -> list[dict]:
             "media": v["video_url"],
         },
     ]
+    from platform_policy import platform_enabled
+    posts = [post for post in posts if platform_enabled(post["platform"])]
     for post in posts:
         if post["platform"] in v.get("caption_overrides", {}):
             post["text"] = v["caption_overrides"][post["platform"]]
+        post["text"] = apply_engagement(v, post["platform"], post["target"], post["text"])
     return posts
 
 
@@ -119,15 +125,15 @@ def main() -> int:
 
     required = [
         "content_type", "source", "slug", "campaign", "title", "video_url",
-        "tiktok_video_url", "instagram_cover_url", "youtube_cover_url", "main",
-        "keyword", "ai_generated", "hook", "body", "close", "tags",
+        "instagram_cover_url", "youtube_cover_url", "main",
+        "ai_generated", "hook", "body", "tags",
         "youtube_description",
     ]
     missing = [key for key in required if key not in v or v[key] in (None, "")]
     if missing:
         print("REFUSING - missing config fields: " + ", ".join(missing))
         return 1
-    url_fields = ["video_url", "tiktok_video_url", "instagram_cover_url", "youtube_cover_url"]
+    url_fields = ["video_url", "instagram_cover_url", "youtube_cover_url"]
     bad_urls = [key for key in url_fields if not str(v[key]).startswith("https://")]
     if bad_urls:
         print("REFUSING - non-HTTPS media fields: " + ", ".join(bad_urls))
@@ -136,7 +142,7 @@ def main() -> int:
     try:
         assert_organic(
             v,
-            texts=[v["title"], v["hook"], v["body"], v["close"], v["youtube_description"]],
+            texts=[v["title"], v["hook"], v["body"], v.get("close", ""), v["youtube_description"]],
             sources=[v["source"]],
         )
     except AdGuardError as exc:
@@ -175,7 +181,7 @@ def main() -> int:
             if account_id(item) == p["account"]
             and (item.get("scheduledAt") or "")[:16] == p["when"][:16]
         ]
-        done = [item for item in same_time if marker in json.dumps(item)]
+        done = [item for item in same_time if schedule_matches(item, marker, p["text"], p["target"])]
         if done:
             print(f"  done   {p['platform']:9} {p['account']} {p['when']}  schedule {done[0]['id']}")
             continue
@@ -213,14 +219,16 @@ def main() -> int:
             item for item in after
             if account_id(item) == p["account"]
             and (item.get("scheduledAt") or "")[:16] == p["when"][:16]
-            and marker in json.dumps(item)
+            and schedule_matches(item, marker, p["text"], p["target"])
         ]
         ok = len(matches) == 1
         if ok:
             draft = matches[0]["draft"]
             ok = (draft["content"]["text"] == p["text"]
-                  and draft["content"].get("mediaUrls") == [p["media"]]
+                  and same_media(draft["content"].get("mediaUrls") or [], p["media"])
                   and draft["target"] == p["target"])
+        if ok:
+            record_verified_release(matches[0], v, "short")
         failures += 0 if ok else 1
         print(f"  {'OK  ' if ok else 'FAIL'} {p['platform']:9} {p['when']}  {matches[0]['id'] if matches else '—'}")
 

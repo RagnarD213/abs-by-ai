@@ -1,0 +1,52 @@
+[
+  {
+    "id": "A",
+    "video": "/Volumes/Extreme/_edit_work/DS-47/round3/review/media-v2/Intro-A.mp4",
+    "sha256": "8308699c39120fb279bf130238c94e9601134e3b43f6d06fe837473669fcd154",
+    "frames": 300,
+    "duration": 10.01,
+    "introFrames": 196,
+    "followingPresenterFrames": 104,
+    "selected": false
+  },
+  {
+    "id": "B",
+    "video": "/Volumes/Extreme/_edit_work/DS-47/round3/review/media-v2/Intro-B.mp4",
+    "sha256": "f020b37a99e25373dfb8ec30526a5b8bc08da73e0eec50829e038dff7fd9914e",
+    "frames": 300,
+    "duration": 10.01,
+    "introFrames": 196,
+    "followingPresenterFrames": 104,
+    "selected": false
+  },
+  {
+    "id": "C",
+    "video": "/Volumes/Extreme/_edit_work/DS-47/round3/review/media-v2/Intro-C.mp4",
+    "sha256": "2431cc1929f606bdc1dfde2bdcdd01d698b39116bc034bb6a185f054e6d8f434",
+    "frames": 300,
+    "duration": 10.01,
+    "introFrames": 196,
+    "followingPresenterFrames": 104,
+    "selected": false
+  },
+  {
+    "id": "D",
+    "video": "/Volumes/Extreme/_edit_work/DS-47/round3/review/media-v2/Intro-D.mp4",
+    "sha256": "1eb328f826d79f8a10aaa0669794ba4e6f92989c44b731b6fa757246db78a4ae",
+    "frames": 300,
+    "duration": 10.01,
+    "introFrames": 196,
+    "followingPresenterFrames": 104,
+    "selected": false
+  },
+  {
+    "id": "E",
+    "video": "/Volumes/Extreme/_edit_work/DS-47/round3/review/media-v2/Intro-E.mp4",
+    "sha256": "6d90e35b83690dbbdc91a9d751f6829ccfd64ddd0fcd1a12922a561099bb576f",
+    "frames": 300,
+    "duration": 10.01,
+    "introFrames": 196,
+    "followingPresenterFrames": 104,
+    "selected": false
+  }
+]

@@ -92,14 +92,14 @@
       } else acc.style.display = "none";
       // headline lines rise in turn (0.22 s apart), then the block drifts a few px for as long as it is up
       CFG.lines.forEach((ln, i) => {
-        const e = document.createElement("div"); e.className = "t line"; place(e, ln.x, ln.y); e.style.fontSize = px(CFG.line_px);
+        const e = document.createElement("div"); e.className = "t line"; place(e, ln.x, ln.y); e.style.fontSize = px(ln.px ?? CFG.line_px);
         const w = words(e, ln.s); $("lines").appendChild(e);
-        tl.fromTo(w, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.05 }, 0.18 + i * 0.22);
+        tl.fromTo(w, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.05 }, ln.at ?? (0.18 + i * 0.22));
       });
       // recap rows: glass rows land one after another (0.16 s apart, or on their words when times are given)
       (CFG.rows || []).forEach((r, i) => {
         const e = document.createElement("div"); e.className = "row"; place(e, r.x, r.y, r.w, r.h);
-        const n = document.createElement("div"); n.className = "n"; n.textContent = String(i + 1); n.style.fontSize = px(CFG.row_px + 6); n.style.left = px(34); n.style.top = px(CFG.row_ty - 4);
+        const n = document.createElement("div"); n.className = "n"; n.textContent = r.marker ?? String(i + 1); if (r.markerColor) n.style.color = r.markerColor; n.style.fontSize = px(CFG.row_px + 6); n.style.left = px(34); n.style.top = px(CFG.row_ty - 4);
         const s = document.createElement("div"); s.className = "s"; s.textContent = r.s; s.style.fontSize = px(CFG.row_px); s.style.left = px(100); s.style.top = px(CFG.row_ty);
         e.appendChild(n); e.appendChild(s); $("rows").appendChild(e);
         tl.fromTo(e, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }, r.t);

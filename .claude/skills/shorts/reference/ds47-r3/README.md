@@ -1,0 +1,23 @@
+Backup: scripts derive their work directory from their location. Copy back into /Volumes/Extreme/_edit_work/DS-47/round3/recipe/ before reproduction; do not run them from this backup folder. Media stays outside Git.
+
+# CONTENT / SFC DS-47 R3 photo-choice packet
+
+Sole production owner is chat01a17833-67ad-70e2-bea4-ed8a575f1d24. R1/R2 reviewed media are immutable. `../records/approval-manifest.json` hashes the locked voice, look, graphics, timing and exact request. `../decisions.json` contains Dan's new instruction. No picture has been selected yet.
+
+Five finalized real studio photographs, from original Snappr camera frames, use their existing cutouts with uniform scaling and no new physique editing. Original/source/cutout hashes and camera provenance are recorded separately. All photos retain the standing real-photo disclosure, including existing retouches. All use one shared moving Soft Blue Light title-card project with scene-specific SVG labels/lines appended to its GSAP timeline. Shared templates/renderer were not copied or forked.
+
+Intro196frames,6.5398667s at30000/1001. Heading: How to Get a V-Taper Physique. Reveal wide shoulders at2.528s, small waist at3.691s, draw two V lines at3.992s. Existing voice A and B camera grade remain unchanged. The photograph is intentionally fixed, while the field and graphic accents move.
+
+`photo_options.py --prepare`, then `--snap`, internally inspect, then `--render`. Prepare through `prepare_quick.py`, renders through shared hfbuild queue. `finish_quick.py` invokes `finish_options.py` on a quick slot because each proposed comparison is10.01s. It joins the196frame opener to104frames of original-portrait camera follow-through; presenter base220..323 accounts for the prior24frame quiet trim, without repeating it. The current v2 composites the top130rows of the existing150px accepted compact title, burns accurate R2 captions, muxes the existing sample-cut A voice, creates1080p/540p files in review/media-v2 and exact finished-frame posters.
+
+`check_options.py` checks native300frames/format, decodes every frame, measures background motion apart from the static photograph, compares AAC to the approved PCM and verifies identical compressed audio across options. It measures every native presenter frame's head envelope, with actual hair masks every7frames and the worst envelope frame. `check_quick.py` queues these <=20s-input checks in the quick lane. `watch_options.sh` runs the shared watch pass on each exact file in one grouped light slot. A fresh reviewer judges all resulting images, flags, timing, photo anatomy, disclosure and transition. None of these preview checks substitutes for full-film final gates and review.
+
+`page.py` makes one shared scrub-capable player with five cards. Publish using the persistent shared review server only after media and verification are complete. Preserve the old registered source manifest before migrating this video's own port9214.
+
+`body_cache.py` prepared accepted original-portrait camera/grade pieces4 and6, not a complete body. `body_near.py` additionally rendered a112%fixed-near warning component from raw. The source join30.964s still needs the actual contextual/native cut and moving-gesture review; no complete join is cleared merely by rendering it. No naked join is cleared by a cache.
+
+New metered calls/spend:0. Full59.025633s Short remains unassembled until required photo choice and remaining visual contextual review are complete. No cover/upload/scheduling/publication authorized by this edit phase.
+
+Production note: shared hfbuild originally let HyperFrames auto-select6 browser workers on a2-core quick slot. This first R3 graphic batch completed with that default. The shared renderer now passes the actual slot allowance as --workers, confirmed as a supported0.8.97 CLI flag and syntax checked. No approved media was changed. Subsequent renders use the corrected bounded worker count.
+
+V1internal preview had a confirmed insufficient header-to-crown gap at new first camera frame196 (roughly14–18px vs required20). Original v1files remain in review/media. V2keeps full original portrait camera untouched and crops only the accepted title overlay band from150to130px, retaining every title glyph. No photo frame, timing, narration or selected grade is changed. V2exact checks passed allfive300frame decodes and identical AAC payload; min PCM correlation0.999855; native104camera faces and actual7frame hair masks show38px minimum header gap, with independent full-res crown confirmation. Old v1check waiters canceled before work; v2hashes only feed review/watch.

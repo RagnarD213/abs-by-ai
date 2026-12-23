@@ -43,6 +43,8 @@ TOPIC = {
 
 apply = "--apply" in sys.argv
 key = api_key()
+if apply:
+    raise SystemExit("ManyChat keyword migration is retired. See Docs/PINNED_COMMENTS.md.")
 items = fetch_schedules(key)
 cta = [s for s in items if OLD in s["draft"]["content"].get("text", "")]
 print(f"queue: {len(items)} scheduled, {len(cta)} carry the CTA line")

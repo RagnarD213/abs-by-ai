@@ -1,0 +1,7 @@
+# CONTENT / SFC · DS-47 R2 preview recipe
+
+Private local recipe; media stay outside Git. Work root `/Volumes/Extreme/_edit_work/DS-47/round2/`. Read `Docs/DS47_R2_PREVIEW_RECEIPT_20261026.md`, work RESUME.md, immutable decisions/manifest and current progress. B/A/original portrait are locked. The complete59.026-second Short is still unassembled; this phase delivers a30.964-second captioned opening and16.016-second vacuum context.
+
+Rebuild only when needed: align.py, timing.py, captions-final.py, opening-final.py, vacuum-context.py, qa.sh, scene_check.py, page.py. Opening-final reuses a compatible graded base. If the picture already exists, finish-opening.py only cuts the approved audio samples and captions/muxes that picture. Earlier opening.py is the internal unshortened-gap build, not the checked preview. All production/check steps use the shared render queue. No soundfile dependency: wave preserves the original PCM samples; scipy reads decoded PCM for correlation. Use shared audio common.stash_untreated on the actual matched window before audio_gate; --untreated WAV reads its sidecar, it does not create one. The baseline fix changes provenance measurement, not the audio. Retain the reference-tone FAIL.
+
+Native same-chat model follow-up was accepted but production did not start until the owner's next status turn80minutes later. Verify a started production checkpoint, not only accepted messaging. Do not requeue the same round or change its immutable packet. The journal now records one owner and complete transition.

@@ -1,0 +1,29 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "requestedStatusWhenPlaced": "PAUSED",
+  "key": "ra35-gat-s21",
+  "label": "RA-35 GAT S21 The Frog Study In 45 Seconds",
+  "accountId": null,
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "videos": [
+    {
+      "youtubeId": "V5attF4ZvVo",
+      "version": "Dan-approved R2 portrait master",
+      "utm": "9x16-r2"
+    }
+  ],
+  "masterSha256": "c80e3c65a85634af741b479cffb2d1a25bbb70ef8b8514d6025ff1c05ad81d2a",
+  "thumbnailApprovedSha256": "0ec55b337c205978ca16957ff88797959eb83b3dccfbc62ff1d5488b1a37a618",
+  "businessName": "SixPackAbs.com",
+  "entryRoute": "https://shop.sixpackabs.com/pages/great-again-t-quiz",
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t-quiz?utm_source=google&utm_medium=video_ad&utm_campaign=gat-s21-frog-study&utm_content=9x16-r2",
+  "preferredCallToAction": "Take Quiz",
+  "pending": [
+    "Great Again T campaign and authorized daily budget",
+    "Individualized quiz result promised in the ad and checkout attribution verification"
+  ],
+  "actualServing": false,
+  "paidSpendChanged": false
+}

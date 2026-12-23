@@ -239,6 +239,11 @@ class Review(unittest.TestCase):
         model = x.MODELS['neon']
         models = c.GOOGLE+'\tClaude Opus 5.5 (High)\n'+model+'\tGemini 4 Neon (High)'
         self.assertEqual(c.neon_quota(models,data,model)['weekly'], week)
+        renamed = model+'\tGemini Neon (High)'
+        self.assertEqual(c.neon_quota(renamed,data,model)['weekly'], week)
+        for invalid in (renamed.replace('High', 'XHigh'), renamed.replace('neon-high', 'neon-low')):
+            with self.assertRaisesRegex(ValueError, 'Neon High missing'):
+                c.neon_quota(invalid,data,model)
         with self.assertRaises(c.Exhausted):
             c.quota(models,data)
         third['remaining_fraction'] = 1

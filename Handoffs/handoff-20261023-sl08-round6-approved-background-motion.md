@@ -15,3 +15,7 @@ Generate two Fast takes for each approved opener through Google Flow subscriptio
 Every take gets clipcheck and a fresh independent frame-reviewer, sense/causality/naturalness checked before any review. Then show moving openers with original narration and tail context for Dan's approval, obey existing full-build guards. Preserve R3 sound, grade, title treatment, captions except D opening y1755, prior trims, and unchanged B/C/E candidates. Keep R2/R3/R4/R5 media and all old review panels intact. No covers, publishing, upload, scheduling or setup. No new permission questions for routine authorized work.
 
 Review delivery needs a new managed review port and tests through background controls only. Release SL-08 --review when waiting on Dan. Keep this video's board entry current; do not touch other owners. Parent stops after verified transfer.
+
+## Execution update 2026-10-23
+
+This handoff was executed in its sole recorded R6 owner. Latest receipt: /Volumes/Extreme/_edit_work/sl08/round6/REVIEW-20261023.md and records/execution-state.json. Checked fasting motion/context now awaiting Dan at http://127.0.0.1:9058/. Protein scene provider-refused twice; replacement choice pending. Slot released with --review; heartbeat PAUSED. Do not repeat generations or create another task/round on a heartbeat. Full A/D assembly remains guarded pending motion review.

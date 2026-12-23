@@ -113,8 +113,10 @@ def render(d, out_mov):
         tmp_dir.mkdir(parents=True, exist_ok=True)
         target = tmp_dir / out_mov.name
     with _queue("HyperFrames render " + out_mov.name, d, out_mov):    # headless Chrome plus an encoder
-        subprocess.run(NPX + ["render", "--format", "mov", "--fps", "30000/1001", "-o", str(target)], cwd=d,
-                       env=dict(ENV, **{k: v for k, v in os.environ.items() if k == "GATE_HELD"}), check=True)
+        workers = str(max(1, int(os.environ.get("RENDERQ_CORES", "2"))))
+        subprocess.run(NPX + ["render", "--workers", workers, "--format", "mov", "--fps", "30000/1001", "-o", str(target)], cwd=d,
+                       env=dict(ENV, **{k: v for k, v in os.environ.items()
+                                        if k in ("GATE_HELD", "RENDERQ_CORES", "GATE_GROUP")}), check=True)
     if target != out_mov:
         import shutil
         shutil.move(str(target), str(out_mov))

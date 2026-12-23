@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face{font-family:Poppins;src:url('assets/Poppins-Bold.ttf');font-weight:700}
+@font-face{font-family:Poppins;src:url('assets/Poppins-Regular.ttf');font-weight:400}
+*{box-sizing:border-box;margin:0}html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
+#root{width:1920px;height:1080px;position:relative;font-family:Poppins;font-weight:700;color:#f4faff}
+#field{position:absolute;inset:0}#table{position:absolute;left:80px;top:115px;width:1760px;height:850px}
+#title{font-size:68px;height:120px;color:#f4faff;line-height:1.4;white-space:nowrap}
+.row{height:164px;margin-bottom:12px;position:relative;border-radius:25px;border:2px solid #407099;background:rgba(10,38,72,.96);overflow:hidden}
+.label{position:absolute;left:26px;top:42px;width:220px;font-size:40px;line-height:1.4;color:#68c5ff}
+.copy{position:absolute;left:276px;top:18px;font-size:44px;line-height:1.4;white-space:nowrap}.copy.empty{opacity:.28}
+.spec{position:absolute;top:0;width:180px;height:3px;background:linear-gradient(90deg,transparent,#87d2f8,transparent)}
+.pulse{position:absolute;inset:0;border:2px solid #68c5ff;border-radius:24px;opacity:0}
+#root.corner #field{display:none}#root.corner #table{left:42px;top:110px;width:670px;height:625px}
+#root.corner #title{font-size:39px;height:80px}#root.corner .row{height:124px;margin-bottom:10px;border-radius:21px}
+#root.corner .label{left:18px;top:36px;width:118px;font-size:27px}#root.corner .copy{left:150px;top:12px;font-size:24px}
+</style></head><body>
+<div id="root" data-composition-id="__ID__" data-start="0" data-duration="__DUR__" data-width="1920" data-height="1080">
+<canvas id="field" width="1920" height="1080"></canvas><div id="table"><div id="title"></div><div id="rows"></div></div></div>
+<script>
+const C=__CFG__, D=C.dur, root=document.getElementById('root'); if(C.corner)root.classList.add('corner');
+document.getElementById('title').textContent=C.title;
+const ctx=document.getElementById('field').getContext('2d');
+function field(t){ctx.fillStyle='#050d1c';ctx.fillRect(0,0,1920,1080);const x=800+360*Math.sin(t*.18),y=650+170*Math.cos(t*.23);const g=ctx.createRadialGradient(x,y,0,x,y,1100);g.addColorStop(0,'#214f80');g.addColorStop(1,'#050d1c');ctx.fillStyle=g;ctx.fillRect(0,0,1920,1080);const h=ctx.createRadialGradient(1700-160*Math.sin(t*.31),100,0,1700,100,820);h.addColorStop(0,'rgba(56,125,180,.22)');h.addColorStop(1,'rgba(5,13,28,0)');ctx.fillStyle=h;ctx.fillRect(0,0,1920,1080)}
+const tl=gsap.timeline({paused:true});window.__timelines=window.__timelines||{};window.__timelines['__ID__']=tl;
+const clock={t:0};tl.fromTo(clock,{t:0},{t:D,duration:D,ease:'none',onUpdate:()=>field(clock.t)},0);
+tl.fromTo('#table',{opacity:0,y:22},{opacity:1,y:0,duration:.4,ease:'power2.out'},0);
+C.rows.forEach((r,i)=>{const e=document.createElement('div');e.className='row';e.innerHTML='<div class="label"></div><div class="copy"></div><div class="spec"></div><div class="pulse"></div>';e.querySelector('.label').textContent=r.label;const cp=e.querySelector('.copy');r.lines.forEach((s,j)=>{if(j)cp.appendChild(document.createElement('br'));cp.appendChild(document.createTextNode(s))});if(!r.filled)cp.classList.add('empty');document.getElementById('rows').appendChild(e);
+const a=Math.max(0,Math.min(D-.5,r.at||0));tl.fromTo(e,{opacity:0,y:14},{opacity:1,y:0,duration:.36,ease:'power2.out'},i*.08);
+tl.fromTo(cp,{opacity:0,x:12},{opacity:r.filled?1:.25,x:0,duration:.35,ease:'power2.out'},a);
+tl.fromTo(e.querySelector('.spec'),{x:-190},{x:C.corner?670:1760,duration:D,ease:'none'},0);
+tl.fromTo(e.querySelector('.pulse'),{opacity:0},{opacity:.35,duration:.6,repeat:Math.max(0,Math.floor((D-a)/1.2)-1),yoyo:true,ease:'sine.inOut'},a);
+});tl.fromTo('#table',{opacity:1},{opacity:0,duration:.28,immediateRender:false},Math.max(.5,D-.28));field(0);
+</script></body></html>

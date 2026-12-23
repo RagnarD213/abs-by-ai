@@ -1,5 +1,7 @@
 # <Product> VSL R4: shared brief for block agents (<date>, <model> orchestrator)
 
+Before full assembly list each locked clip ID, version, approval ledger ID, approved media hash, required placement and prohibited source ranges. If any difficult clip is open, prepare only [decision previews](REVISION-SAFETY.md) and independent clear fixes.
+
 Category: AD (client VSL for <client>). Job `<JOB>`, <Mac>. The orchestrator holds the edit slot and any reservation;
 do not touch editcap, priority or the render queue's other jobs. Nothing goes to the client. Spend: subscriptions only.
 
@@ -35,7 +37,7 @@ Whole-film rules (type `rule`) apply to every block and are audited over the who
 - Casting: <the client's rule and its exceptions with the passages they cover>. Featured people only; professionals and
   background extras are listed in SOURCES.md for the orchestrator.
 - One location and one cast per story scene (a wedding is one reception, the same woman throughout, beats in order).
-- Every AI picture of a person is flagged for the "Dramatization" chip.
+- Record the client’s label decision and its original source for each affected block. Use the shared AI scene disclosure standard where the client delegated the choice.
 - No em or en dashes in on-screen text. Every figure, price, date and study from the master script.
 - Recurring characters: consistent illustrative footage; never present a generated person as the real person's photo.
 - Stock first (Pexels free licence, Pixabay). AI only where stock cannot show the line: list it as `needs_ai` with a

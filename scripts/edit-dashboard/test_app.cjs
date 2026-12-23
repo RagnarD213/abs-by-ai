@@ -28,3 +28,15 @@ assert(all.some(e=>e.textContent==='WAITING OR RESERVED'));
 assert(!all.some(e=>e.textContent==='SETUP / HELPER WORK (NOT EDIT SLOTS)'));
 assert.equal(all.filter(e=>e.tag==='strong').length,1);
 assert(all.some(e=>e.textContent.includes('Slot reserved') && e.textContent.includes('render steps queued')));
+
+// Version mismatch means zero is not a verified idle reading.
+context.state={data:{used:0,cap:2,jobs:[],issues:['Pinned scheduler differs or cannot be verified']}};
+all=nodes(vm.runInContext("card('m2',state,{reserved:{m2:[]}},1)",context));
+assert(all.some(e=>e.textContent==='? / 2'));
+assert(all.some(e=>e.textContent.startsWith('Production status unconfirmed.')));
+assert(!all.some(e=>e.textContent==='No production edits recorded.'));
+context.state.data.issues=[];
+all=nodes(vm.runInContext("card('m2',state,{reserved:{m2:[]}},1)",context));
+assert(all.some(e=>e.textContent==='0 / 2'));
+assert(all.some(e=>e.textContent==='No production edits recorded.'));
+console.log('Passed unverified scheduler versus confirmed idle checks');

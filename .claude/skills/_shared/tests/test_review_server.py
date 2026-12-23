@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 import urllib.request
 import urllib.error
 import sys
@@ -86,11 +87,18 @@ class Fullscreen(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             (Path(d)/'media').mkdir(); f = Path(d)/'media'/'film one.mp4'; f.write_bytes(b'x')
             calls = []
-            r = server.open_fullscreen(d, {'src': 'http://127.0.0.1:9811/media/film%20one.mp4', 't': 12.345},
-                                       launch=lambda cmd, **k: calls.append(cmd))
+            with patch.object(server, 'enter_vlc_fullscreen') as enter_fullscreen:
+                r = server.open_fullscreen(d, {'src': 'http://127.0.0.1:9811/media/film%20one.mp4', 't': 12.345},
+                                           launch=lambda cmd, **k: calls.append(cmd))
             self.assertTrue(r['ok'], r); self.assertEqual(len(calls), 1)
             if r['player'] == 'VLC':
-                self.assertIn('--fullscreen', calls[0]); self.assertIn('--start-time=12.35', calls[0])
+                enter_fullscreen.assert_called_once()
+                control, = enter_fullscreen.call_args.args
+                self.assertIn(f'--rc-unix={control}', calls[0])
+                self.assertIn('--rc-fake-tty', calls[0])
+                self.assertIn('--no-fullscreen', calls[0])
+                self.assertIn('--start-time=12.35', calls[0])
+                self.assertFalse(control.parent.exists())
             self.assertEqual(calls[0][-1], str(f.resolve()))
     def test_refuses_outside_and_non_video(self):
         with tempfile.TemporaryDirectory() as d:

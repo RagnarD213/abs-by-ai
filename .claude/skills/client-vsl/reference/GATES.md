@@ -1,5 +1,7 @@
 # Quality gates, and what each Joint Vigor review found
 
+First run the [revision checks](REVISION-SAFETY.md). Reconcile the entire history and verify individual client choices before full assembly. Check all repeated uses and the ending, then confirm every delivered file separately. Technical checks cannot establish client approval.
+
 Joint Vigor took seven fresh Fable 5.2 reviews to reach SHIP: block 1, then A and B (two halves of the first full
 film), then C, D, E and F on the whole film. Review files: `claude-r4/asm/REVIEW-FABLE-A.md` to `-F.md`; fixes in
 `asm/out/RECEIPT-R2.md`. Most findings were classes that a check can catch. **Run every gate below before the first
@@ -8,10 +10,10 @@ reviewer sees the film**; the reviewer should be finding judgement calls, not de
 ## The gates, in run order
 | # | Gate | Tool (Joint Vigor kit, `claude-r4/...`) | Pass |
 |---|---|---|---|
-| 0 | **Client ledger** | `.claude/skills/client-vsl/tools/client_ledger.py gate <job> --stage build` (before the first render), `--stage review` (before the reviewer), `--stage deliver --file FILE --rows ROWS.json` (before Dan's page and any send) | PASSED line in the receipt. Every client instruction done with a frame from the master and a reviewer PASS, or waived in his own words; no unsupported "approved by the client"; thread swept within 24 h |
+| 0 | **Client ledger** | `.claude/skills/client-vsl/tools/client_ledger.py gate <job> --stage build` (before the first render), `--stage review` (before the reviewer), `--stage deliver --file FILE --rows ROWS.json` (before final owner review and any client send) | PASSED line in the receipt. Every client instruction done with a frame from the master and a reviewer PASS, or waived in his own words; no unsupported "approved by the client"; thread swept within 3 h during active work and refreshed immediately before rendering or delivery |
 | 1 | Plan lint | `build/lint_plans.py` all plans | no still over 5 s in VO, no source reused within 90 s (keyed by file NAME, not path), no missing asset |
 | 2 | Casting audit, whole film | `build/casting_audit.py --master <clean 1.1x> --out asm/castN` then read every sheet by eye | every featured person fits the client's casting rule; professionals and background listed for Dan |
-| 3 | Dramatization chip sweep | native-size crops of the top-left corner on the first and last frame of every AI shot of people (Joint Vigor: `asm/checkE/chip/`) | every AI clip, AI still, AI testimonial and client-supplied AI image of people carries the chip, clear of faces |
+| 3 | Client-approved AI label treatment | Compare the rendered shots and insets with the original client decision. Where the client delegated the choice, check the shared AI scene disclosure standard. | The cut follows the approved treatment on each affected scene, including any approved label removal. |
 | 4 | Story-scene read | frames at 0.5 s steps through every narrative scene | one location, one cast, the featured character in frame, beats in script order (nobody on the floor before the fall) |
 | 5 | Line match | one frame per shot against its line | the shot shows what is said (sex, age, mood, object); text visible in an insert is in English and on topic; nothing out of focus |
 | 6 | Frame and length | `build/gates_film.py --dir asm/out --name <NAME>` | frame counts at 1x and paced; video length = audio length |
@@ -75,8 +77,9 @@ Gate 17 is the one Joint Vigor never ran (reviews C, E and F each noted the miss
 - No check may measure the new film against an earlier cut of ours as "approved" (Joint Vigor's `approved_check_r4.py`
   and block 1's "58 of 58 cuts matched" proved the film matched the un-revised trial).
 - Run a full-film reviewer on the first finished block: it caught four systematic faults before blocks 2 to 4 rendered.
-- Every fix round: fix ALL items (MUST and SHOULD), then run the whole-film sweeps (casting, chips, luma, BT.709) again,
-  not only the changed spots. Joint Vigor's D and E MUSTs were classes C's fixes could have swept.
+- Each fix round, resolve material defects and explicit requirements using the available recordings. Apply the
+  [existing footage and voiceover rule](../SKILL.md#hard-rules-for-every-client-vsl) to requests for new recordings.
+  Log minor findings and keep the review schedule. Recheck the whole film for casting, chips, luma and BT.709.
 - Re-finish once per round; never ship a master that a gate has not read.
 - Give the reviewer the previous review, and ask it to verify every earlier item in the new file.
 - "For Dan" items (professionals not matching the casting rule, client art, inherited approved material) are listed,

@@ -166,6 +166,19 @@ class CategoryTest(unittest.TestCase):
             stamp.pop(next(iter(scope)))
             with self.assertRaises(ValueError):x.receipt_route(m,'astra',job)
 
+    def test_astra_pause_drops_astra_unless_asked(self):
+        with patch.object(c,'now',return_value=c.FABLE_PAUSE),patch.object(x.astra_pause,'paused',return_value=True):
+            a=self.args('WV-08')
+            out=a.job/'round1/xreview/merged.json'
+            self.assertEqual(x.run(a),0)
+            self.assertEqual(x.read(out)['reviewers'],['neon'])
+            x.clearance(out,x.sha(a.video),'astra',True)
+            a=self.args('SRM-JV-R5')
+            a.dan_asked_astra='run Astra on this one'
+            out=a.job/'round1/xreview/merged.json'
+            self.assertEqual(x.run(a),0)
+            self.assertIn('astra',x.read(out)['reviewers'])
+
     def test_pause_keeps_viewing_without_wait_or_substitution(self):
         with patch.object(c,'now',return_value=c.FABLE_PAUSE),patch.object(c,'grant',side_effect=AssertionError):
             for key in ('WV-08','SRM-JV-R5','WV-03','WV-09','SRM-JV-OTO1-R2','RA-36','RA-43'):

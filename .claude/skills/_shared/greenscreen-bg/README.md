@@ -53,11 +53,7 @@ the framing. Where the camera's own frame edge lands on screen (right, corner) h
 **Camera-locked types** (`soft`, `set`): a tight cut zooms the background with him, as a real camera would (`gsbg.camera`).
 The others are screen graphics and stay put.
 
-**Light match on the set (8):** Dan 12 % dimmer and a touch cooler, a blue rim on his edges facing the set's blue lamps (left)
-and a warm rim facing its floor lamp (right), a 1.3 px depth-of-field blur on the set. The set is an AI picture, so it carries
-the AI-GENERATED chip (top left) while it is on screen (`ai_label: false` in a segment turns it off if Dan says so). Its TV
-shows 2-4 steady stretches of 3 s or more (a TV flipping every second reads as busy). The set plate is one Codex image for the whole film (RO-24: `round3/mock/set_plate.png`, TV screen measured as the
-largest near-black rectangle, `SET` in the film's assembler).
+**Light match on the set (8):** Match Dan to the room and keep the TV content within its opening. Fit supporting media to the TV or video wall, then match its perspective, depth of field and practical glare. Large content belongs on a larger screen or in a dedicated cutaway. Follow the [studio screen and visual variety rule](../VIDEO-RULES.md#studio-graphics-stay-inside-the-screen).
 
 ## The rules (`planner.py`)
 
@@ -133,8 +129,6 @@ Trap (2026-10-25): a 1-frame-per-2-s contact sheet made with the `fps` filter ca
 label, so muted-footage windows picked from it started on the wrong shot (an Ozempic box behind Dan instead of Sharon). Pick
 windows from ffmpeg scene detection (`select='gt(scene,0.25)',showinfo`) and check the first and last frame of each window.
 
-## The AI label never on a face or abs (Dan, 2026-10-30)
-Optional segment keys: `panel_y` (panel: move the pair down, 126 leaves room for a label above it, text still ends above y 810), `slots` (cards: the six [cx, cy, w, angle] slots, shift the top-left card down), `chip_xy` with `ai_label: false` (assemble: where the label sits).
+## AI content inside a studio shot
 
-## AI picture inside a real scene: label on the picture (Dan, 2026-10-30)
-`chip_on_tv: true` on a `set` segment puts a smaller AI-GENERATED label inside the TV (top left), not in the frame corner, so the viewer does not read the whole scene as AI. `planner.py` writes it on every new plan. Plans of films already mid-round keep their corner label unless the key is added; add it when a film rebuilds all its set segments, not in a patch, so one film never mixes both.
+Use the [frame-level scene disclosure](../VIDEO-RULES.md#ai-generated-scene-disclosures) for new and revised shots. Studio composites never receive AI text, including on the TV. Legacy chip flags are ignored.

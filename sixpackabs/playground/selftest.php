@@ -6,7 +6,7 @@
  *   npx -y @wp-playground/cli@3.1.53 php \
  *     --mount-dir sixpackabs/theme/sixpackabs-child /wordpress/wp-content/themes/sixpackabs-child \
  *     --mount-dir sixpackabs/playground /spa-playground \
- *     --blueprint=sixpackabs/playground/selftest-blueprint.json /spa-playground/selftest.php
+ *     --blueprint=sixpackabs/playground/selftest-blueprint.json -- /spa-playground/selftest.php
  *
  * Prints one line per check and "SELFTEST PASS n/n" or "SELFTEST FAIL".
  */
@@ -106,6 +106,13 @@ spa_upsert_video( spa_fx( $A, 800, "Intro A v3 from YouTube.\n\nMore A.", 'New Y
 $pa = spa_post_for( $A );
 spa_t( "Dan's edited notes survive a new description", false !== strpos( $pa->post_content, 'Dan wrote these notes.' ) && false === strpos( $pa->post_content, 'v3' ) );
 spa_t( 'title still follows YouTube; slug (URL) unchanged', 'New YouTube title' === $pa->post_title && 'title-aaaaaaaaaaa' === $pa->post_name );
+
+// Website-only compliance wording must survive a later YouTube title change.
+update_post_meta( $pa->ID, '_spa_compliance_title', 'A neutral website title' );
+spa_upsert_video( spa_fx( $A, 800, "Intro A v3 from YouTube.\n\nMore A.", 'A later YouTube title' ) );
+$pa = spa_post_for( $A );
+spa_t( 'reviewed website title survives YouTube sync', 'A neutral website title' === $pa->post_title );
+delete_post_meta( $pa->ID, '_spa_compliance_title' );
 spa_t( 'untouched excerpt still follows YouTube', 'Intro A v3 from YouTube.' === $pa->post_excerpt );
 
 // --- type rules

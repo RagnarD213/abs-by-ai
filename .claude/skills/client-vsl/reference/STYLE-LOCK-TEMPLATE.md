@@ -1,5 +1,7 @@
 # <Product> VSL: style lock (R4 onward)
 
+Record [micro-approvals](REVISION-SAFETY.md) by clip ID, version, source hash, decision ledger ID and permitted placements. Separate accepted appearance from motion constraints. Keep rejected material and open calls visible.
+
 Category: AD (client VSL). Written <date time> CT by <model> from the client ledger (`client_ledger.py report <job>`,
 gate `--stage plan` PASSED <time>): <client>'s round 2 and round 3 picks (<where and when he sent them>) AND every other
 instruction he has written (brief, feedback docs, messages). A lock written from the picks alone is how Joint Vigor
@@ -30,7 +32,7 @@ exactly this. Change it only on the client's or Dan's written instruction, and r
 ## Standing content rules for this job
 - Casting: <the client's rule, with every exception and the script lines it covers>.
 - Every figure, price, date and study detail comes from the master script (prices also checked against <order page>).
-- Every AI picture of a person carries the "Dramatization" chip.
+- AI scene label treatment and its source: [client decision, or the shared standard if delegated].
 - No em or en dashes in any on-screen text.
 - Video and images: Google subscription (Flow) first, Codex subscription as the alternative; paid API only after a
   recorded subscription failure.

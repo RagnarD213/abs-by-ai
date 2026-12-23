@@ -305,3 +305,8 @@ re-pointed at the shared gate in the same commit, and the list above stays as th
 the bounds in `formats.py`. A build that copied a fork into its own directory still has its copy;
 nothing new may start from one. **Grep for forks before assuming a shared fix has landed** —
 `_shared/audio/README.md` non-negotiable 9.
+
+
+### Recovering the banned-screen reference after footage offload (2026-11-11, DS-38)
+
+An absent `Media/longform-raw/absbyai-0803-shoot/screen_capture_TAKE2.MP4` alias does not prove the fixture is gone. The existing corpus plan `qc_corpus/plans/spraytan-longform-rev0.json` names the real library recording `/Volumes/Extreme/_asset_library_stage/Abs By AI - Video Asset Library/02 App Screen Recordings and Screenshots/app-flow-generate-future-self.mp4`; it remains readable (12,719,165 bytes, SHA256 `73d6b0f3542848807e05b9ffb6dcb836ed2a90e2c8347127c792bdb1b0150206`). Native frames at 26.5 and 27.5 seconds show the banned before/after layout; 29.5 and 31.0 seconds show the email-capture form. All four were visually verified. The matching library folder also exists on Expansion and `gdrive_backup:`. Copy into the job with checksum verification, retain provenance, use those existing corpus times in its plan, and run the unchanged EVERY-FRAME scan. Do not fabricate a fixture or mark a missing reference PASS.

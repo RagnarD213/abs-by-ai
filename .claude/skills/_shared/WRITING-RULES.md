@@ -49,6 +49,13 @@ A name with no file in `Docs/memory/` is private on purpose. Do not guess what i
 - **Kill the AI tells.** Dan's words on a draft: "it seems like generic Claude writing", "very inoffensive", "bland",
   "never says anything controversial". Write it the way his own scripts read. His finished scripts are the reference,
   not a general idea of good writing. (Dan, 2026-08-24.)
+- **For paid ads, cut unnecessary claim walk-backs.** Dan means lines such as “the study didn't test whether,”
+  “I don't mean every pancake,” “none of these is a diagnosis,” and “this isn't a magic sponge for everything.”
+  State what was tested and measured in the proof itself, then move to the payoff. Keep useful audience hooks,
+  buyer reassurance such as “you don't have to quit rice,” and practical directions.
+  Before delivering, run `python3 scripts/voice/voice_check.py draft.txt --type ads --format ad-own` on the
+  spoken copy and use a separate AI read to flag those specific disclaimers. Read across each proposed cut.
+  The check stays in working notes. (Dan, 2026-12-05.)
 - **Take a side and say it bluntly.** Dan's scripts are opinionated and sometimes controversial. A script that offends
   nobody reads as AI. Swearing belongs in organic opinion scripts, done his way: rarer than Claude writes it, the
   plain name of junk or an excuse inside a full sentence, never at a person, and a floor of zero. Rules and real lines:
@@ -63,6 +70,13 @@ A name with no file in `Docs/memory/` is private on purpose. Do not guess what i
 
 - **Plan the first 5 seconds word by word.** If the interesting thing lands at second 8, it is too late. (Dan,
   2026-08-07 and 2026-09-21.) Hook patterns: `.claude/skills/_shared/HOOKS.md`.
+- **Keep Dan's written skip stopper close to the outline.** Preserve the first visual, first words, and reveal
+  order. Wordsmith for speech. Replace the opening only when the new one has a clear, persuasive advantage.
+  At the close, tell viewers the concrete thing they will learn or see on the next page. (Dan, 2026-12-05.)
+- **Script paid ads for green screen by default.** Assume the props are composited unless Dan explicitly names
+  a physical prop. Direct the performer to gesture or look at the target, and direct post to reveal, swap or
+  move the object. Give both sides and the target in each lateral cue, e.g. “my left, camera right, toward the
+  virtual sprouts.” Match the opening layout and every callback. (Dan, 2026-12-05.)
 - **Give a reason to watch.** No brag-only piece. The viewer leaves with a tactic. (Dan, 2026-08-17.)
 - **Every point must feel new and worth having.** Cut a point that is obvious ("cut ultra-processed restaurant food") or
   not tightly tied to the title. No generic listicles ("The Five Foods I Never Eat"). (Dan, 2026-07-29 and 2026-09-21.)

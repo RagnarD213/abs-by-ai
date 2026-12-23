@@ -4,6 +4,11 @@ CONTENT (SFC). Task name: `How To Do Hamstring Curls Gemini SFC R1`.
 
 **Project folder:** `/Users/danielrose/Projects/Claude/Projects/Abs By AI`. Run every command from there.
 
+> **GEMINI ARGON EXECUTION GUARDRAILS (READ FIRST):**
+> 1. **Never pass >15 MB video files or >5 images at once to `client:view_file`:** Attaching large MP4s or dozens of contact sheets into chat context triggers `429 RESOURCE_EXHAUSTED` and freezes the chat turn. Inspect `qc_telemetry.json` and 20 ms audio envelopes first, and view at most 3–5 contact sheet JPEGs per turn.
+> 2. **Never run multi-line `python3 -c "..."` in `client:run_command`:** Inline multi-line Python strings in `client:run_command` trigger `POLICY_DECISION_DENY (3p_tool_sybill_policy)`. Always write Python scripts to a `.py` file inside your work folder using `client:write_to_file` and run `python3 /path/to/script.py`.
+> 3. **Sandbox `$HOME` and HyperFrames:** Inside Gemini's sandbox, `$HOME` defaults to `/Users/danielrose/.gemini/users/user1`. Always set `HOME=/Users/danielrose` when running `hyperframes` or Node tools, and write both `review/index.html` and `review/review.html` so both `review_server.py` and direct `file://` links work seamlessly.
+
 You are Gemini, joining a video operation that today runs on Claude and Codex. Dan Rose owns the business. He is not a coder, so write to him in plain language. Your job is to learn how we edit, then edit this one dedicated Short from raw footage to Dan's review page, to our full standard. Dan is testing whether you can do this work as well as Claude and Codex.
 
 The instructions in this repo were written for Claude and Codex, and they all apply to you. Wherever they say "Claude" or "Codex" as the editor, read "the editor", which is you.

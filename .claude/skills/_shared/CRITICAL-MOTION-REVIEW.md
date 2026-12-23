@@ -1,5 +1,7 @@
 # Review template for complex motion
 
+Apply [overnight review timing](../../../Docs/rules/video-editing.md#overnight-editing-and-provisional-motion-tests-dan-2026-12-17) before a frame-only pause. For each open shot show the exact spoken words before, during and after the action alongside available playable versions. Keep provisional tests separate from Dan’s decisions.
+
 Use this for a high-priority cut with several difficult actions, a recurring set or a short moment that carries the whole opening. Apply only relevant sections. Keep the film's existing approvals, budget, source rules and review gates.
 
 ## Decide what the viewer must see

@@ -1,0 +1,11 @@
+{
+  "sha256": "87aaff4aa6f1b0d342fcdbfcb1bf7a4b74fcc8347e6a68174dab55b8da4a1db5",
+  "nativeFramesDecoded": 300,
+  "dimensions": [
+    540,
+    960
+  ],
+  "audioPayloadIdentical": true,
+  "meanPixelErrorVsFullSizeDownscale": 1.509867241083676,
+  "maxFramePixelError": 2.025262345679012
+}

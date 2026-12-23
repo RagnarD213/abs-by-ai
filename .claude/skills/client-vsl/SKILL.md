@@ -39,6 +39,8 @@ Whenever proposing spoken-line cuts, trims, or cutdowns (to fit a Short under 66
 
 # Client VSL edit (Social Response Marketing)
 
+Run assigned Neon High reviews and retries automatically. Never ask Dan for permission to review. See [Automatic Neon reviews](<../../../Docs/rules/video-editing.md#automatic-neon-reviews-dan-2026-12-14>).
+
 For any client-facing reply, delivery note or follow-up, read [client-message](../client-message/SKILL.md). It owns Dan's messaging voice, progress framing and mandatory Drive-access checks; this skill still owns production and release gates.
 
 The method that produced the Joint Vigor VSL (Goldenroots Naturals, client Eric, Upwork): 59:35 at 1.1x, uncut master

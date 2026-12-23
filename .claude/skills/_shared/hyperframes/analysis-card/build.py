@@ -10,8 +10,7 @@ drifts, so it never stops moving.
 
 Rules it enforces (the RA-01 rules, do not route around them):
   * NO PRINTED NUMBERS. Rows are labels and bars; a digit in a label or the band stops the build.
-  * One label chip: "AI-GENERATED" for an AI picture, "Real picture of me. Not AI-generated." for a real one, none only
-    for a picture with no physique in it. It sits on the field UNDER the picture, so it can never touch his face or abs.
+  * Preserve real-photo credits. No AI chips on analysis graphics.
   * Same person as the video's before/after. The subject is the video's own person.
   * Every row lands on the word that starts its clause (`reveal`, film seconds); the band after the last row with at
     least 0.5 s to the out. Minimum length 3.5 s.
@@ -65,6 +64,8 @@ def layout(s, canvas=(1920, 1080), bottom=None):
     rows, lv = _check(s)
     a = s["a"]; rel = lambda t: H.rel(t, a)
     label = s.get("label")
+    if label and label.lower().startswith(("ai-generated", "dramatization - ")):
+        label = None
     band_s = s["band"][0]
     sc = s.get("scan") or [a + 0.1, min(a + 1.4, s["reveal"][0] - 0.1)]
     ext = pathlib.Path(s["photo"]).suffix.lower()

@@ -17,6 +17,11 @@ CONTENT video scripts use /scriptfromoutline; for AD scripts use /scriptwriting;
 for cutting shorts out of an existing longform video use /shorts.
 
 
+## Organic engagement on future shoots (Dan, 2026-11-17)
+
+For future organic scripts, outlines and shoot briefs, use one short spoken question when the viewer has a specific choice or experience to share. For a straight how-to, make the reason to follow or subscribe specific to what you teach. If the lesson already has a natural ending, use that. Put the line into the filming brief and pass the exact wording and placement to setup. Existing approved films use the caption/comment options in [the engagement policy](../../../Docs/PINNED_COMMENTS.md).
+
+
 > **Shared writing rules (2026-10-06):** before writing, read `.claude/skills/_shared/WRITING-RULES.md`. It holds the rules every writing skill follows and the list of memory entries (`Docs/memory/`) to read. Where it and this skill disagree, the newer dated line wins.
 
 # Shorts scripting: write one short to Dan's landed spec

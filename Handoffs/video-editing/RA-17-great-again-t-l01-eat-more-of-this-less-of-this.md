@@ -7,6 +7,26 @@ AD (Great Again T long ad). Task name: `GAT L01 AD R1`.
 Dan approved R13 and revised X2. The [4:39 unlisted YouTube upload](https://youtu.be/Au-OZ0cgJrw) is processed in HD and serves the approved thumbnail. Paid placement awaits the Great Again T campaign account and budget. [Setup receipt](../../Docs/RA17_GAT_L01_AD_SETUP_RECEIPT_20261202.md).
 
 
+## Phone-readable disclosure
+
+[Play the finished full ad at the first disclosure](http://127.0.0.1:10186/?at=51&rev=13). R13 uses 54 px Poppins Medium in light gray, with a dark edge and bottom clearance, on all six approved moving scenes. The full original narration and cut timing are preserved. The complete export and phone checks are in `/Volumes/Extreme/_edit_work/RA-17/r13` on the M2.
+
+
+## Finished full ad
+
+[Play or download the 4:39 finished cut](http://127.0.0.1:10186/). Dan approved all six widescreen clips with narration. They are now in the full M2 master with the small gray bottom-center line “Dramatization - AI Generated Animation”. All 8,360 frames decoded. All 13,077 original audio packets and all 7,500 picture packets outside the revised story range are identical to R9. A separate exact-file review passed. M2 output and checks: `/Volumes/Extreme/_edit_work/RA-17/r12`. Delivered to Dan’s Mac, December 2, 2026.
+
+
+**December 2, R11 prospect-story motion.** Dan approved all six R10 frame pairs. The [narrated 1080p story review](http://127.0.0.1:10162/) runs from 0:47.61 to 1:22.48 of R9. Full-width Veo footage replaces the six portrait inserts. R9 supplies the voice, captions and licensed family shot. The three photos beginning at 3:37 remain approved. The M2 recipe, originals and exact render are under `/Volumes/Extreme/_edit_work/RA-17/r11`. Thirteen native Flow outputs were archived and verified on Drive. The corrected batch supplied five scenes, and a new bike take replaced the one with a detached pedal strap. The bike entry and the stairs-to-family transition cover two brief presenter flashes. The delivered excerpt and original R9 audio have zero measured timing offset. The task is waiting for Dan’s motion review.
+
+R11 clip library IDs in story order: A0400, A0401, A0402, A0403, A0404, A0405. [Clip catalog](https://docs.google.com/spreadsheets/d/1MNzrN71RgrmU2-INsx-8nBD3GuX2PNJZMOxEhwGUBpQ/edit).
+
+**December 2, R10 frame review.** Six full-width replacements for the approved prospect-story beats were generated on the M2. The reviewed start/end frames and checksum records are under `/Volumes/Extreme/_edit_work/RA-17/r10/reviewed`. [Review all six widescreen frame pairs](http://127.0.0.1:10139/). Awaiting Dan’s framing approval before motion generation. R9’s family shot, narration and three-photo graphic at 3:37 are approved.
+
+**December 2, R10.** Dan approved all R9 story clip choices, the full-width family shot and the three photos at 3:37. Regenerate the six portrait clips (01, 04, 05, 09, 13, 17) as full-screen landscape scenes on M2.
+
+**December 1, R9 on the M2.** Dan selected 01, 04, 05, 09, 11, 13 and 17 on the [narrated review](http://127.0.0.1:10137/). The verified owner is M2 Extreme at `/Volumes/Extreme/_edit_work/RA-17`. The destination render passed. R9 contains the selected shot list, licensed Storyblocks family footage (8090572), the cut recipe and the slot-gated render command. The exercise bike changes to the meal on “and to eat right.” The three-photo graphic uses the VSL P03 layout adapted to landscape and real pool photos 23, 129 and 240. R9 was delivered December 2. [Watch the prospect story](http://127.0.0.1:10138/?at=47.78) or [jump to the three photos](http://127.0.0.1:10138/?at=221). Independent review, narration comparison, frame timing and playback checks passed. Awaiting Dan’s review. Original R7 production assets are under `~/Projects/_edit_work/RA-17`.
+
 **Full 4:39 cut delivered for review, December 1.** [Watch the complete landscape ad](http://127.0.0.1:10057/full-review.html). Dan approved the H3 opening, its corrected audio, and the body graphics. R7 uses those decisions throughout the full film. Two camera crops cover three source-take changes in the study and quiz. The actual review panel showed moving pictures in the hook and original archival footage, and the closing call to action after seeking. It was returned to 0:00 paused with sound ready.
 
 The voice matches the approved full narration exactly. All 8,360 frames were decoded. The independent reviewer checked all 38 boundaries and 88 review images with zero open visual defects. The automated checks still flag the approved wide framing, the scripted cooking comparison and five caption changes that independent word timing puts within 0.02 seconds of the voice. The original scores and written review are saved with the cut. The M2 working folder is `~/Projects/_edit_work/RA-17/full7`. The Mac review copy is `Videos to Review/GAT L01 AD R7 - Full Cut.mp4`. The full assembly awaits Dan’s own review.

@@ -1,0 +1,46 @@
+AD | All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 6
+
+# Continue from stacked cookies
+
+Dan, December 19, 2026
+
+> Let's go with option three. Give me a handoff for the next round
+
+Dan starts a fresh Codex chat on M6. Use GPT-6.3 Astra, Max effort. Name it "AAG L03 R6 Stacked Cookies". This is a manual handoff only. The prior editor (01a28a8a-3623-77b2-84ea-29daf96f974e) delivered [Round 5](http://127.0.0.1:15038/), released the M2 slot and stopped its monitor. No Round 6 session, claim, waiter or production started at handoff. Revision RA-38-R6-20261219-stacked-cookies. Handoff and Round 5 paid generation cost $0.
+
+## What Dan picked
+
+**Use Round 5 button 3, Stacked cookies, internal 03.** It has the short stacks of dark sandwich cookies on viewer left, one tilted candy bag on viewer right, softer icing and the lowest mound. Keep the scale, red can, chips, nuggets, boxes, lighting and shadows. In the 1920×1080 wide the crest is y655, rear edge y868 and front lip y1052. Keep the entire chosen set through every crop, return and sweep. The separate A button has the old food layout. Keep A's filmed open-hand performance and synchronized sound as already combined in 3. Never substitute the earlier pointing take, original pile 08 or any previous round's option 3.
+
+The food and counter decision is settled. Preserve the five-plate setup, its original counter, numbering and covers. Neither a new pile comparison nor another performance vote is needed. Dan has not approved the whole ad or a plate-lift animation. Aim for one complete 16:9 landscape review cut in this round under [When to ask Dan for video review](../../Docs/rules/video-editing.md#when-to-ask-dan-for-video-review). No new marketing copy, finalization, other formats, setup, posting or campaign changes.
+
+## Start only when Dan opens the new chat
+
+1. Inspect Git, AI_COORDINATION.md, the RA-38 queue row, any claim and the live edit register. Read current AGENTS.md, matching Docs/rules packs including video-editing, ai-generation, ads, publishing, handoffs-and-models and claude-review-budget, .claude/skills/_shared/VIDEO-RULES.md in full, [00-RULES](00-RULES.md), ad-edit, production, assetsearch, smudge, PRE-RENDER-APPROVAL and [the shoot report](../../Docs/SHOOT_1208_FOOTAGE_REPORT.md). Follow the latest instructions. Only Dan starts rounds.
+2. On M6 run `python3 .claude/skills/_shared/editroute/resume.py check RA-38 --json`. At handoff exit 5 confirmed existing M2 job `/Volumes/Extreme/_edit_work/RA-38` with slot released to Dan. Run M2 work from the sole new M6 editor through `python3 .claude/skills/_shared/editroute/resume.py run RA-38 -- <command>`. Verify sole ownership, run editroute pick and normal M2 editcap admission. Exit 3 means verify and monitor one waiter to completion here. After admission confirm the new thread ID, actual source and sound access through renderq and free space. Use renderq for production. Preserve r1 through r5 and every review link. Create sibling r6 only after admission. Retire the OPEN entry on manual start and set the M6 queue in progress.
+3. Verify `shasum -a 256 -c SHA256SUMS` in `/Users/danrrose/.absbyai-editroute/ra38-r5-01a28a8a/round6-plan` on M6. Manifest SHA-256 `ed911a0ada68223ad37743105870b70e5e5523301405b3ba8a74095474b9db55`. Read decisions.json, the four inspection sheets and player-verified.json. Check the 35 M2-SHA256SUMS entries relative to the M2 job root. Pass that manifest over stdin through resume.py. The M6 folder is private to M6.
+4. The selected `r5/review/3-clean.mp4` and `3-finished.mp4` match `r5/work/comparison/03/{clean,finished}.mp4` and the verified M6 copies. SHA prefixes 7b57a2b74fba81dc and e1454381623e8c08 respectively. Primary set `r5/work/set03.npy` SHA-256 `43f530f1f68b7df2602cad9d2ddf0c7752f1f41feba88e277543535a50bcc01c`. Use set03.json, plan/ready03.json, recipe/layers5.py, recipe/render5.py, work/audio/A.m4a, checks/syncA.json and work/captions-A.ass under r5. Review the original checks/complete.json and independent/03-*/round5/xreview reports and answers. These checks cover the opening only.
+
+## Build the full review cut
+
+- Check the spoken take on M2 at `/Volumes/Extreme/12:08 dan rose fitness shoot - green screen/C1997.MP4`. First ad only, 0:01 to 9:05. Use the 4K 29.97 Rec.709 camera roll, original sound, r1/plan/C1997.roll.json, script-3.txt and selects.json. Preserve all filmed points and both invitations. The recorded wording wins. Keep the existing kitchen, key, camera, music and provisional colour C and voice E consistent. Never loop the opening audio or use its preview fade at the join.
+- Reuse the clean 1,854-frame opening at 30000/1001 with its synchronized voice. The old selects file contains the wrong gesture at output [200,364). Use Round 5's A from C1997 [2968,3132), flowing right into 3132 with the extra “and” before the cookies. No warped limbs or additional dropping bag. Keep the sweep, full-screen blender insert at frame 1510 and five covered plates from 1587. All changes of counter must be completely hidden. Preserve the existing plate shot through frame 1853. Check 0:00, 0:04.94, 0:06.67 to 0:12.15, every return and 0:47.91 to 0:53.30.
+- The preview ends after “20 years.” At frame 1854 (1:01.86), check the join into the plate-one gesture, C1997 [6187,6245). Audit the remaining spans one through close from the original roll. The provisional 5,062-frame plan predates the new ending. Keep the complete last word and natural release. Do not force the length.
+- Use r1/set/covered.png and revealed-seated.png, r4/support/plate-start.png, plate-end.png and excerpts.mp4 as references. The scripted first reveal is later than the initial five-plate shot. Follow his camera-left gesture to plate 1 and show spirulina while 2 through 5 stay covered. Keep the first reveal consistent on returns and the other four hidden through the teasers. Reuse compatible approved same-brand footage and physics. A proposed lift is an unapproved sample. Observe the current frame and motion rules before any generation. No magic disappearance. If a reveal needs a decision, give a playable comparison in context and finish independent work.
+- Check both study beats, the two teasers, the science explanation and both smoothie promises against the filmed read. Use the approved sip and smile or a matching different take for the recipe. No tub, scoop, mixing or water during either smoothie promise. Use the higher-transparency Tub Forest Green + Gold VSL graphics. Keep A's list captions clear of the food. The prior captioned reference briefly covered hands and top donuts around 0:02 and 0:48 to 0:50. For the full cut, place captions from the clean source, check the hand sweep, blender and “Okay” join against speech and keep all five numbers clear. Never double-burn captions or move the approved picture to solve text placement.
+- Apply the [December 18 end-screen standard](../../Docs/rules/video-editing.md#all-american-greens-ad-end-screens-standard-american-flag-end-screen-dan-2026-12-18). Verify the free-video destination. Use the waving flag, arrow and real finalized All American Greens VSL opening in the phone on the final spoken call to action. Use the filmed words. Allow 300 frames, retain all speech and continue the music to a clean fade.
+
+## Check and stop
+
+Search the private library for each placement, inspect real source ranges, grade all inserts and verify transparent edges and shadows. Follow current archive, generation and permission rules with included credits only. Resolve routine choices yourself. If any critical choice still requires Dan, complete independent work first and group just those decisions. Keep the approved baseline intact.
+
+Complete normal production, technical and library checks on the new export. Compare at native resolution with a verified same-shoot landscape master, including All American Greens L04: Gummy Bears vs. Greens Powder if still approved. Check hands, food and plate continuity, framing, graphics, pacing, grade, voice and music at full size and on phone. Run production xreview on the exact export, AD, critical, Round 6, full title. Verify Neon High watches and listens end to end, verify required reviewers, models, coverage and hashes. No Fable. Resolve findings and repeat affected checks after changes.
+
+Mirror one private playable review to M6. Verify hashes, seeking and playback silently. Pause and verify all players before restoring normal sound without playback. Use M2 for the library handoff check and the current M6 queue for status. Update master, notify Dan once on M6, deliver the review link first with useful watch ranges and the two boxes in the requesting chat, release the slot and stop for Dan. Do not launch another round.
+
+## Starter
+
+```text
+AD | All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 6
+Name this chat "AAG L03 R6 Stacked Cookies". Read and execute /Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/video-editing/RA-38-round-6-stacked-cookies.md. Use this M6 Codex chat as sole editor, with production on M2 through resume.py. Keep Round 5 Option 3, A’s open hands and the five-plate setup. Finish and check the full landscape ad for my private review. No Fable. Stop for my review.
+```

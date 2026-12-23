@@ -2,7 +2,11 @@
 
 Dan changed this workflow November 16, 2026. The deliverable is the proposed board and calendar at https://absbyai.com/dash, not a long plan in chat. Default to planning tomorrow the night before so he can start from an agreed plan at 8 a.m. Use America/Chicago dates.
 
-Standard hours every day, including weekends: work 8–9:30 a.m.; reserve 9:30–11:30 a.m. for gym preparation, workout, shower and supplements; work 11:30 a.m.–7 p.m., except Tuesday ends at 6:30 p.m. Include lunch, real Google Calendar commitments and preparation/travel buffers. Calendar blocks describe how Dan spends his time, not predicted delivery times for unfinished videos. Preserve Dan's ranked priorities unless he agrees to reorder them.
+The standard work windows are 8–9:30 a.m. and 11:30 a.m.–7 p.m. On Tuesdays the standard stop is 6:30 p.m. Include lunch, work-related Google Calendar commitments and prep or travel buffers as needed. Schedule video reviews by Dan's availability. Preserve Dan's ranked priorities unless he agrees to reorder them.
+
+## Keep private plans off the dashboard (Dan, 2026-11-30)
+
+The board and its calendar may be seen by others. Keep workouts, dates, private outings, personal companions and women's names out of dashboard cards, calendar blocks, plan notes and other visible details. Use private calendar information only to check availability. Leave a gap for private plans or use “Unavailable” when an explicit hold is needed. As part of verification, check that the saved cards, blocks and note contain only details suitable for the board.
 
 The board contains exactly Planned for Today, In Progress, Completed and the shared human Assistant Taskboard. Personal planning must not dispatch AI work or write tasks into the human assistant's list. Keep the edit-dashboard link. Cards default to titles only; optional details can be added later. Preserve existing cards and attachments, and keep unfinished cards from other dates available for deliberate carry-forward.
 

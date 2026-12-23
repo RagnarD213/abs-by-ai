@@ -228,6 +228,11 @@ function spa_upsert_video( array $v ) {
 	}
 
 	$post_id  = $existing->ID;
+	// Preserve website-only wording authorized by Dan for advertising-policy compliance.
+	$reviewed_title = (string) get_post_meta( $post_id, '_spa_compliance_title', true );
+	if ( '' !== $reviewed_title ) {
+		$title = $reviewed_title;
+	}
 	$changed  = false;
 	$restored = false;
 	$update   = array( 'ID' => $post_id );

@@ -1,0 +1,182 @@
+{
+  "config": {
+    "id": "V04D",
+    "dur": 6.539866666666667,
+    "canvas": [
+      1080,
+      1920
+    ],
+    "lines": [],
+    "line_px": 84,
+    "rows": [],
+    "drift": 0
+  },
+  "annotation": {
+    "photo": {
+      "x": -73.19000000000005,
+      "y": 163.82,
+      "w": 1145.1200000000001,
+      "h": 1719.0400000000002
+    },
+    "shoulders": [
+      [
+        198.80999999999995,
+        867.6200000000001
+      ],
+      [
+        885.61,
+        877.8199999999999
+      ]
+    ],
+    "waist": [
+      [
+        317.80999999999995,
+        1387.82
+      ],
+      [
+        746.21,
+        1387.82
+      ]
+    ],
+    "scale": 0.34,
+    "visiblePhotoBottom": 1580
+  },
+  "source": {
+    "id": "D",
+    "name": "Yellow Shorts Front Pose",
+    "file": "studio-blue-187",
+    "waist_y": 3600,
+    "shoulders": [
+      [
+        800,
+        2070
+      ],
+      [
+        2820,
+        2100
+      ]
+    ],
+    "waist": [
+      [
+        1150,
+        3600
+      ],
+      [
+        2410,
+        3600
+      ]
+    ],
+    "source": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-blue-187_FINAL_PRIMARY.jpg",
+    "cutout": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/_cutouts/studio-blue-187_CUTOUT.png",
+    "source_sha256": "b677da7567f5748f9888acc5f4778c8d14b8ba55bd35a8775ffe1c8b9735c227",
+    "cutout_sha256": "0d58e25a4e7ccbda5650f85ba9d07f3acc258f18cf2aeb56e69e6b5f2ad9e505",
+    "scale": 0.258021832616606,
+    "photoBox": {
+      "x": 74.65762487595111,
+      "y": 351.12140258021833,
+      "w": 869.017532252729,
+      "h": 1304.5583857095598
+    },
+    "shoulderPoints": [
+      [
+        281.1,
+        885.2
+      ],
+      [
+        802.3,
+        893.0
+      ]
+    ],
+    "waistPoints": [
+      [
+        371.4,
+        1280.0
+      ],
+      [
+        696.5,
+        1280.0
+      ]
+    ],
+    "annotation": {
+      "photo": {
+        "x": 74.65762487595111,
+        "y": 351.12140258021833,
+        "w": 869.017532252729,
+        "h": 1304.5583857095598
+      },
+      "shoulders": [
+        [
+          281.1,
+          885.2
+        ],
+        [
+          802.3,
+          893.0
+        ]
+      ],
+      "waist": [
+        [
+          371.4,
+          1280.0
+        ],
+        [
+          696.5,
+          1280.0
+        ]
+      ]
+    },
+    "config": {
+      "id": "V03D",
+      "dur": 6.539866666666667,
+      "canvas": [
+        1080,
+        1920
+      ],
+      "lines": [
+        {
+          "s": "How to Get a",
+          "x": 271.5,
+          "y": 82
+        },
+        {
+          "s": "V-Taper Physique.",
+          "x": 139.5,
+          "y": 200
+        }
+      ],
+      "line_px": 84,
+      "rows": [],
+      "drift": 0
+    },
+    "project": "/Volumes/Extreme/_edit_work/DS-47/round3/hf/V03D",
+    "alphaBounds": [
+      490,
+      577,
+      3117,
+      5056
+    ]
+  },
+  "enlargement": 1.317717948717949,
+  "driven_by": {
+    "Wide": 2.528,
+    "Shoulders": 2.829,
+    "Small": 3.691,
+    "Waist": 3.992
+  },
+  "guides": [
+    [
+      112,
+      860,
+      278,
+      1435
+    ],
+    [
+      968,
+      860,
+      802,
+      1435
+    ]
+  ],
+  "photoPolicy": "Existing real cutout scaled uniformly; no body or face reshape; lower legs cropped to enlarge approved photograph.",
+  "captionLayout": "Same word map and typography; Intro marginV120\u219290 to separate enlarged photo disclosure and running captions. Presenter captions unchanged."
+}

@@ -86,6 +86,7 @@ image's `label` field (`real`, `ai`, `screenshot`, `none`); QA fails a slide who
   (`.claude/skills/_shared/codex-image.sh`) for objects and food only, labelled AI. State the Codex count before
   generating. Put each post's images in `Short-form video content/instagram-danrosefit/assets/<id>/`.
 - Copy in Dan's voice (the `dan-voice-writer` agent for captions). No long dashes anywhere (QA checks the slides).
+- Give each new organic image post one question or reason to follow. Save the line as `engagement_prompt` in the batch. Instagram and Facebook get the chosen caption and first comment through [the engagement policy](../../../Docs/PINNED_COMMENTS.md).
 - Captions: first line repeats the hook plus one fact from the post; the ask matches the last slide; at most 5 hashtags.
 
 ## Content file schema

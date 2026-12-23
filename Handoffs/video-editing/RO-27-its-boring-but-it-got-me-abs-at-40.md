@@ -1,3 +1,7 @@
+## Final approval, October 28, 2026
+
+Dan approved the exact complete R5, master SHA256 `903b9913061a152f5c8cac326971a69b430e53eb489ed6cf6a7c6855a0d469ec`. Editing is finalized. Verified master/SRT live in `Codex Content Videos/Boring Abs At 40 - RO-27/` with matching Extreme backup. Raw automatic numerical FAIL evidence remains unchanged. Start the single [thumbnail/setup handoff](../handoff-20261028-ro27-boring-abs-at-40-thumbnails-and-setup.md); five choices and Dan’s pick precede uploads/scheduling. Three Shorts are separately registered in [SL-26](SL-26-boring-abs-at-40-shorts.md), not launched. Earlier round instructions below are history.
+
 **LFC.** Task name: `Boring Routine LFC R1`.
 
 # RO-27: "It's Boring, But It Got Me Abs At 40", first cut from raw footage

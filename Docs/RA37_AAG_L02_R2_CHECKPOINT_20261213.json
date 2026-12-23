@@ -1,0 +1,161 @@
+{
+  "job": "RA-37",
+  "round": 2,
+  "worker": "m2",
+  "requesting_chat": "01a27199-9003-7ee3-8553-8c7d34f554ec",
+  "state": "Dan reviewed Round 2 on 2026-12-14, selected counter 5 and requested opening changes. Dan started Round 3 on M2. No full render.",
+  "next_action": "See the Round 3 checkpoint. Revised opening approval required before full production.",
+  "handoff": "Handoffs/handoff-20261213-ra37-aag-l02-ad-r2.md",
+  "verified_R1": 68,
+  "title": "All American Greens: 3 Toxin-Containing Foods You Should Avoid",
+  "chat_title": "AAG L02 AD R2",
+  "kind": "AD",
+  "full_ad_rendered": false,
+  "approval": {
+    "counter": 5,
+    "name": "Sand travertine",
+    "height": "Lower slightly to show more torso",
+    "opening": "changes requested",
+    "approved": "H06, white kitchen, house key with crown refinement, warmer C, fuller voice C, filmed words and prior creative choices except the revisions below.",
+    "revisions": [
+      "Replace illustrative food and packaging close-ups, especially pancakes. Keep label content and right-only highlight.",
+      "Preserve the take and correct the key around the raised hair.",
+      "Reject K02 slide. Keep everything on the counter. Fully cover any change with a cutaway, including a five-plate ending if called for."
+    ]
+  },
+  "m2_directory": "/Users/danielrose/Projects/_edit_work/RA-37/round2/proof",
+  "source": "12/08 C1996 channel 0 lav, 3840x2160 at 30000/1001 Rec.709. Whole proportional keyed 2880 plate to 1920. Mirror presenter only. Both Round 1 wide crops removed.",
+  "r1": {
+    "url": "http://127.0.0.1:14372/",
+    "decisions": "639a08bec823b603964078afab8de3267462ad9d9254bc63f65b7b1a38c6f4df",
+    "manifest": "efb8ce2eec10fdce0c0640915e33caaa2a88d61b89b9a02592d5d0243dc11122"
+  },
+  "opening": {
+    "sha256": "a8d5a3a7691acf8d2a2d93d0a040019d06246084ca11fde03f1d56d903ce7cc4",
+    "duration": 64.097,
+    "frames": 1921,
+    "vlc_m6": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Videos to Review/AAG L02 AD R2 - All American Greens - 3 Toxin-Containing Foods You Should Avoid - Opening.mp4",
+    "timing": "Unchanged speech, music and cuts including 136, 460, 622 and 1779. Preserved breath and 39.22 repair. Number markers fade through frame 135. Captions clear at frames 621 and 963, one frame earlier. Study caption moved lower.",
+    "provisional_counter": 1,
+    "clearing": "Separate 175 frame sample. The props slide off on the swaps cue with the surface stationary."
+  },
+  "comparison": "12 counters with individual wide, tight, return and 516-frame clean and finished motion proofs. Round 1 is separate. Option 1 follows the ivory stone and speckled stoneware direction. Dan picked 5. Earlier media and QC below are historical only.",
+  "graphics": "Approved larger illustrative portions in close-ups retained. Bran diagram, no heading on white rice, carton turns with only right label highlighted. Forest/gold T1 and shared frost treatment. Compared shared VSL R4/R5 notes. No pending VSL shots or new VSL cutaways used. This ad keeps C/C.",
+  "verification": "39 passed, 4 inapplicable. Independent 45 stills, 0 defects. 176 centering measurements. Compared original, C grade, approved landscape reference RA-23 R4 (nearest available, different shoot) and All American Greens: Can This Green Powder Fight Hunger? X2. Media manifest in checks/page_sha.json. Frame and audio comparison logs in checks and logs/compare.",
+  "art": "12 subscription Gemini stills. All 12 registered and mirrored in 07 AI Generation Source Archive, ../plan/archive.json. No new generated motion.",
+  "spend_usd": 0,
+  "review_url": "http://127.0.0.1:14373/",
+  "review_status": "Private M6 and M2. Verified 63 matching media files, range seeking, switches, 12 views, direct links, no implied decision, separate clearing and paused owner sound.",
+  "reviews": {
+    "opening": {
+      "sha256": "a8d5a3a7691acf8d2a2d93d0a040019d06246084ca11fde03f1d56d903ce7cc4",
+      "review": "/Users/danielrose/Projects/_edit_work/RA-37/round2/xreview/merged.json",
+      "responses": 0,
+      "reviewers": [
+        "neon",
+        "astra"
+      ],
+      "check": "passed"
+    },
+    "clearing": {
+      "sha256": "604dfab04e568f5b1ed49583c5f1ef7887ea325dc3b8c92a98e886a915f98d5a",
+      "review": "/Users/danielrose/Projects/_edit_work/RA-37/round2/proof/reels/clearing/round2/xreview/merged.json",
+      "responses": 0,
+      "reviewers": [
+        "neon",
+        "astra"
+      ],
+      "check": "passed"
+    },
+    "look07": {
+      "sha256": "776274d45097ea14aa55947cf275a37d7e612f793ba39b3eccbd6bb8f0627ba2",
+      "review": "/Users/danielrose/Projects/_edit_work/RA-37/round2/proof/reels/look07/round2/xreview/merged.json",
+      "responses": 1,
+      "reviewers": [
+        "neon",
+        "astra"
+      ],
+      "check": "passed"
+    },
+    "look10": {
+      "sha256": "fd8db8e603a44b24c708332d44783ec877114a75da817294d9d8c01d3562f47f",
+      "review": "/Users/danielrose/Projects/_edit_work/RA-37/round2/proof/reels/look10/round2/xreview/merged.json",
+      "responses": 2,
+      "reviewers": [
+        "neon",
+        "astra"
+      ],
+      "check": "passed"
+    },
+    "look01": {
+      "sha256": "3f95cc8c6cd42fae85e7f337ad64d64521da63dad223c4ae919bbf6b0f9088d2",
+      "review": "/Users/danielrose/Projects/_edit_work/RA-37/round2/proof/reels/look01/round2/xreview/merged.json",
+      "responses": 3,
+      "reviewers": [
+        "neon",
+        "astra"
+      ],
+      "check": "passed"
+    },
+    "look04": {
+      "sha256": "c1e363c429509e1331bb44ceecf55dfb97152f1ba581cb0aed0984147f7f9f63",
+      "review": "/Users/danielrose/Projects/_edit_work/RA-37/round2/proof/reels/look04/round2/xreview/merged.json",
+      "responses": 4,
+      "reviewers": [
+        "neon",
+        "astra"
+      ],
+      "check": "passed"
+    },
+    "clean07": {
+      "sha256": "18709409a598e08d8dee0fd296463e5b168ffb1a15422c1d27f2b1edf8efb1dc",
+      "review": "/Users/danielrose/Projects/_edit_work/RA-37/round2/proof/reels/clean07/round2/xreview/merged.json",
+      "responses": 0,
+      "reviewers": [
+        "neon",
+        "astra"
+      ],
+      "check": "passed"
+    },
+    "clean10": {
+      "sha256": "e969c1405102f9bbb5967b5db2a81b0f58bbd76ffe976c30c60d1f57d1714133",
+      "review": "/Users/danielrose/Projects/_edit_work/RA-37/round2/proof/reels/clean10/round2/xreview/merged.json",
+      "responses": 0,
+      "reviewers": [
+        "neon",
+        "astra"
+      ],
+      "check": "passed"
+    },
+    "clean01": {
+      "sha256": "ae7c4f12c61013d6d8f9055de0c34394d9635b1cff692f6d07f6ae920bed6616",
+      "review": "/Users/danielrose/Projects/_edit_work/RA-37/round2/proof/reels/clean01/round2/xreview/merged.json",
+      "responses": 1,
+      "reviewers": [
+        "neon",
+        "astra"
+      ],
+      "check": "passed"
+    },
+    "clean04": {
+      "sha256": "640648c9b5f8800161dd5dc24fe55f7d7e64ee9ef04d3a9e8fafdf08136cb386",
+      "review": "/Users/danielrose/Projects/_edit_work/RA-37/round2/proof/reels/clean04/round2/xreview/merged.json",
+      "responses": 2,
+      "reviewers": [
+        "neon",
+        "astra"
+      ],
+      "check": "passed"
+    }
+  },
+  "review_notes": "Local review wrapper checks Gemini Models for Neon with a job-specific lock under Dec 11 rule and the paired stop signals. Production xreview check passed for all ten packets. See individual answers, especially normal forearm overlap, the original kitchen windows and the three marker fades. Minor pink line on option 3, paler grains on 6, smaller plate on 9. Consider finishing the selected option only. Option 1 was provisional and superseded by 5 on 2026-12-14.",
+  "motion_notes": "516 frames each. Final phrase held two extra frames in short comparisons only. Fixed texture on 9, shoulder and rim edges checked, shadows and isolated prop movement revised. Clearing has stationary stone and separated shadows. All 68 R1 files checked again.",
+  "round3": {
+    "handoff": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261214-ra37-aag-l02-ad-r3.md",
+    "m2_decisions": "/Users/danielrose/Projects/_edit_work/RA-37/round3-plan/decisions.json",
+    "decisions_sha256": "8b2c845aa3461db37108695fac1e7a7ca9a9c8c6192452aaacb3192e16008cdf",
+    "started": true,
+    "chat": "01a27667-1c22-70b0-8b31-247c1a7dd1b8",
+    "checkpoint": "Docs/RA37_AAG_L02_R3_CHECKPOINT_20261214.json"
+  }
+}

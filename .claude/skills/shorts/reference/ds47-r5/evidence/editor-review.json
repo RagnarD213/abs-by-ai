@@ -1,0 +1,83 @@
+{
+  "sha256": "3c051702af223305954884de33ae464b9ee5ca26917701fad0a1bc8910c5e3af",
+  "category": "CONTENT / SFC",
+  "review_stage": "complete-candidate for Dan, not final approval",
+  "method": "Editor inspected full timeline sheets, native consecutive boundary proofs, tightest hair proofs, source/word maps and complete-film scan; plus actual browser playback/forward/backseek and full-film Gemini subscription audio review. No claim of human uninterrupted realtime playback. Independent fresh review remains separate.",
+  "joins": [
+    {
+      "frame": 196,
+      "time": 6.539866666666667,
+      "verdict": "clear",
+      "finding": "Approved photo to original-portrait camera, complete And onset preserved"
+    },
+    {
+      "frame": 300,
+      "time": 10.01,
+      "verdict": "clear",
+      "finding": "Continuous original camera across stream-copy/encoded boundary, no composition step"
+    },
+    {
+      "frame": 420,
+      "time": 14.014,
+      "verdict": "clear",
+      "finding": "Approved study field entrance and word-timed fact; presenter fully replaced"
+    },
+    {
+      "frame": 560,
+      "time": 18.685333333333332,
+      "verdict": "clear",
+      "finding": "Source take join covered by continuous approved study graphic"
+    },
+    {
+      "frame": 660,
+      "time": 22.022,
+      "verdict": "clear",
+      "finding": "Approved real lateral demonstration enters at Number one; complete movement follows"
+    },
+    {
+      "frame": 900,
+      "time": 30.03,
+      "verdict": "clear",
+      "finding": "Return to original portrait for Go lighter, no few-frame flash"
+    },
+    {
+      "frame": 928,
+      "time": 30.964266666666667,
+      "verdict": "clear",
+      "finding": "New warning take enters at distinct fixed closer composition; complete hair/hands"
+    },
+    {
+      "frame": 1108,
+      "time": 36.97026666666667,
+      "verdict": "clear",
+      "finding": "Approved active vacuum clip starts with exhale/draw-in, complete instruction"
+    },
+    {
+      "frame": 1386,
+      "time": 46.2462,
+      "verdict": "clear",
+      "finding": "Return to original portrait for complete routine/closing"
+    }
+  ],
+  "scene_checklist": [
+    "Exact approved Photo D first196frames / same R4 first300picture",
+    "Original presenter study lead-in",
+    "Independent G01 study graphic",
+    "Independent B0450 lateral reps",
+    "Original presenter warning lead-out",
+    "Fixed near warning",
+    "Independent B0428 vacuum active draw-in and hold",
+    "Original presenter full closing"
+  ],
+  "freeze_candidates": 0,
+  "freeze_dispositions": [],
+  "source_joins": 6,
+  "source_joins_checked": 6,
+  "picture_boundaries": 9,
+  "picture_boundaries_checked": 9,
+  "pickup_callback_joins": 0,
+  "native_endpoint_sequences_checked": true,
+  "audio_seam_disposition": "All6joins are between speech;0hard-onsets/0dead-air flags. Floor-difference flags retained in source record; model audio listen reports no distracting audible discontinuity. No approved sound processing changed.",
+  "open_visual_defects": [],
+  "known_automated_audio_flag": "Reference-tone FAIL retained; selected voice preserved, never threshold-relaxed"
+}

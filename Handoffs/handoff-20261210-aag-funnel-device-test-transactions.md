@@ -64,8 +64,19 @@ Run **at least these 6 distinct transactions** across all three platforms (recor
 | **T5** | **Connected Android (Chrome)** | `/greens?utm_source=qa_and&gclid=qaAnd5` -> **Free Month (`$9.99`)** | **3DS / SCA test card** (`4000 0025 0000 3155`, complete Stripe 3DS modal) | **U1:** Accept 6 tubs (`$199`, complete 3DS if prompted) -> **Back button / reload mid-funnel** -> decline U2-U4 | 3DS challenge modal renders cleanly inside Android Chrome (not clipped); back button / page refresh after U1 redirects forward to U2 and **never double-charges**; Shopify order created once per invoice. |
 | **T6** | **Desktop or Mobile** | **Validation, Account Self-Service & Edge Cases** | Test missing fields, bad ZIP, unticked trial checkbox; use signed account link from **T3** (active trial) | Open `/pages/greens-account?o=<T3>&k=<hmac>`:<br>1. Test tampered `k` -> 403 error<br>2. Click **Skip a month** -> verify `trial_end` shifts +30 days in Stripe<br>3. Click **Update card** -> verify Stripe Billing Portal loads cleanly<br>4. Click **Cancel** -> verify Stripe subscription cancels & cancel email triggers | All client & server validations work cleanly; skip, portal redirect, and cancel all succeed on the real Stripe test subscription; reload Thank-You page -> verify `/api/aag/order/:id/tracked` returns `first: false` (no duplicate Google Ads / PostHog purchase event). |
 
+### Additional buyer paths for the same QA pass (not yet verified)
+
+Keep T1–T6 unchanged. Check for a newer receipt first and reuse it if it proves the exact cases below. These are launch QA checks, not new creative review rounds.
+
+| # | Buyer path | Evidence to capture |
+|---|---|---|
+| **T7** | **First monthly refill.** Create a separate test-only $9.99 trial, decline all offers, and leave the subscription unchanged. If the existing Stripe sandbox clock path is safely available, advance this customer's isolated clock through the first bill. Do not reuse the T3/T6 subscription that is skipped and canceled. | One positive **$67 day-30 invoice**, shipping included, with the original subscription linked to exactly one matching Shopify **test** refill order, one completed app charge and the correct test receipt. Confirm no duplicate order on normal webhook reprocessing; match by invoice ID, not by amount alone. A trialing status, invoice preview or synthetic event is not end-to-end evidence. |
+| **T8** | **One-time iPhone buyer takes the pack.** Start a fresh $97 one-time purchase, view the actual WV-09 video on Upsell 1, accept one offered prepaid pack, and decline later offers. | The buyer is not told to use the hidden monthly checkbox or replace a subscription they do not have. Check the pack price and quantity against the approved test offer, one matching test order/receipt line for the pack, and no subscription or scheduled renewal. If WV-09 is not installed yet, record the checkout and video checks separately and leave the video check pending. |
+
+For these two cases, verify Stripe test mode, test-only Shopify orders/non-fulfillment, a test email, and no paid-ad conversion or production purchase reporting before proceeding. The checkout source already has a test-only clock attachment; confirm the deployed sandbox configuration without exposing keys. If safe isolation or a test clock is unavailable, record T7 as pending rather than changing the live setup or substituting a synthetic event. Do not change the offer, publish video, or touch Great Again T for these checks.
+
 ### Step 3: Backend & Cross-System Verification (Read-Only Checks)
-For every transaction `T1`-`T6`, query and reconcile across all 4 systems:
+For each completed test case, query and reconcile across the systems below:
 1. **Postgres (`DATABASE_PUBLIC_URL` from `~/.absbyai-secrets.env`):** Check `aag_orders`, `aag_subscriptions`, `aag_charges`, and `aag_offer_choices` rows: exact cents, `status='paid'`, `attribution` JSON, `replaced_at` vs `canceled_at`, `email_sent_at IS NOT NULL`, `last_error IS NULL`.
 2. **Stripe Test Mode (`STRIPE_TEST_SECRET_KEY`):** Verify every charge has `calculated_statement_descriptor === 'SIXPACKABS.COM'`, zero unexpected open/unvoided invoices, subscriptions canceled where expected and `trialing` (then shifted +30d, then canceled) on T3/T6.
 3. **Shopify Admin (`1yar3v-ie.myshopify.com`):** Verify every paid invoice created exactly **one** Shopify test order (`test: true`, tag `aag-test`, zero duplicate orders, zero shipping charge on upsells, `$9.99` shipping on trial first order, `$0.00` shipping on `$97` single order).
@@ -73,7 +84,7 @@ For every transaction `T1`-`T6`, query and reconcile across all 4 systems:
 5. **Visual & UX audit on real devices:** Flag any iOS Safari zoom/scroll quirks, sticky bar overlaps, tap-target issues, font clipping, or slow Stripe Elements load times; fix any clear bugs in `scripts/greens-funnel/`, redeploy only `aag*` files, and re-verify.
 
 ### Step 4: Write Test Receipt
-Save a clear receipt at `Docs/AAG_DEVICE_QA_RECEIPT_20261210.md` summarizing every transaction (`T1`-`T6`), exact order IDs, pass/fail checks, any bugs fixed, and key real-device screenshots saved in the workspace/artifact folder (never commit private screenshots or secrets to the public git repo).
+Save a clear receipt at `Docs/AAG_DEVICE_QA_RECEIPT_20261210.md` summarizing T1–T8, exact test order IDs, passed, failed or pending checks, any bugs fixed, and key real-device screenshots saved in the workspace/artifact folder (never commit private screenshots or secrets to the public git repo).
 
 ---
 

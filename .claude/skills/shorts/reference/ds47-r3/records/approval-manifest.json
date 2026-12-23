@@ -1,0 +1,54 @@
+[
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round1/audio/voice-A.wav",
+    "sha256": "1d8991344d521747dcd54da00007a6db59178b8174b0235cbd98e9823a3cdf65"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/colour-B.mp4",
+    "sha256": "8132617611626421d790bc8ff96a017f8c3d6ae0dffcc94b4d9978ba08896672"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round1/hf/renders/G01.mov",
+    "sha256": "fcf9bb8146b3896dd948c80ea1dae7925c73b2099bf8a6eb7f4faccf72cc5068"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round1/hf/renders/G02W.mov",
+    "sha256": "2af38f3616edba5effb6765c80309c0065e9a713213975e07bd002eaa6a60689"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round1/hf/renders/T01.mov",
+    "sha256": "993a0d8c5209e621ac08adc87f4c759abd2810891944de2ced21bd11b166a3a6"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0428-graded.mp4",
+    "sha256": "73920732d64eed5d0e0a15fd2b1890b1a8132418edc0d2312f2bb52bbfa6f55e"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round1/records/vacuum-track.json",
+    "sha256": "79ee79dfb7b05aabd9bbcfe2861001648f6794b1796205d26a2ef1af4c3c63cc"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round2/edit-plan.json",
+    "sha256": "7018ccdefddd9b7fbd865f94821507f28e396d84472870498d3edd809629cd41"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round2/cache/voice-A-cut.wav",
+    "sha256": "3fc1302738f30211d377d131ccabb274126cc06444a1ffa2c5c3423610624e43"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round2/words-final.json",
+    "sha256": "ba3a5421b5b6cb43fe85a448ce931e6e2ca39747e29fbb964e7bd0c2f1393375"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round2/review/media/DS-47 R2 - opening checked.mp4",
+    "sha256": "a2ca7bc019b45807cf9a1205a4d132e911cbdcc3f837bb749e1a40a23016b607"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round2/review/context/B02-context - REVIEW 540p.mp4",
+    "sha256": "08e8ac84b815a103f95872dcde5f733ba0ff7b374b8d2289d84b263e5a95e59b"
+  },
+  {
+    "path": "/Volumes/Extreme/_edit_work/DS-47/round3/decisions.json",
+    "sha256": "09b8823fae6cde1bde3a1a0f23f67212937fdaf3d5997c0e274b44aec8f4f693"
+  }
+]

@@ -131,9 +131,14 @@ class Store:
                 for k in ('lastGood','meter','readMono','attemptMono'):x.pop(k,None)
                 if x.get('data'):x['data']={k:v for k,v in x['data'].items() if k!='cost'}
             hosts, requests, pending, shared, titles = desk_records.reconcile(hosts)
+            try:
+                catalog = observe.get_catalog(ETA_FILE.parents[2]/'Handoffs/video-editing/jobs.json')
+            except (OSError, ValueError, KeyError, TypeError):
+                catalog = {}
+            requests, setup, held = desk_records.classify_reviews(hosts, requests, catalog, pending)
             hosts['m6']['sharedLine']=shared
             return dict(hosts=hosts,advice=suggest(hosts,time.time()),now=time.time(),
-                        reviews=requests,unconfirmed=pending,shared=shared,titles=titles,eta=eta_file())
+                        reviews=requests,setup=setup,held=held,unconfirmed=pending,shared=shared,titles=titles,eta=eta_file())
 
 class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self,*a):pass

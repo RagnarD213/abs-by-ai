@@ -1,5 +1,22 @@
 # ManyChat comment-to-DM: per-topic keywords
 
+## Paid subscription cancelled November 17, 2026
+
+Dan authorized cancellation after reviewing performance. ManyChat Settings → Subscriptions
+now shows **Pro Cancelled**, with paid features available until **December 16, 2026**.
+Do not renew or create new comment-to-DM promises. Use the post-specific organic engagement policy for all current captions and first comments. [Organic engagement](PINNED_COMMENTS.md).
+Evidence: `output/manychat-20261117/cancellation-confirmation.jpg`.
+
+Audit on November 17: six automation runs total (ABS 3; FOOD, TRAIN, SLEEP 1 each;
+TRACK and COACH 0). ABS detail shows one link DM sent and one link click. PostHog
+since September 2 finds one visitor via the six `comment-*` links, on September 2,
+with four events and no recorded signup or purchase. This may be the setup test;
+it is not proof of a real customer. No attributable purchases found, rather than
+proof that an untracked purchase could never have occurred. Monthly invoice was
+$39 plus $2.57 tax. Current paid-period refund was not requested or confirmed.
+
+The implementation below is historical reference.
+
 Built 2026-09-08. Replaces the single `ABS` keyword that every one of the ~60 queued CTA
 posts shared, which made per-post attribution impossible and sent every commenter the same
 generic DM.
@@ -43,8 +60,6 @@ ManyChat's SPA also wedges the Claude-in-Chrome extension's script injection aft
 handful of page loads — every tool call then times out, including on unrelated sites.
 Recovery is to close the ManyChat tabs and bring Chrome to the front.
 
-## Post captions
+## Historical caption migration
 
-`scripts/manychat/keyword_split.py` rewrites the CTA line in the queued Blotato captions
-(`Comment ABS …` → `Comment <KEYWORD> …`). Dry run by default; the topic of every post is
-pinned by schedule id so nothing is guessed at run time.
+`scripts/manychat/keyword_split.py` is retained for its schedule audit history. The write path is retired.

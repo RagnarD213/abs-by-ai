@@ -1,5 +1,7 @@
 # Keeping Codex edits moving
 
+**Before ending a review monitor**, check [Dan’s overnight rule](../../Docs/rules/video-editing.md#overnight-editing-and-provisional-motion-tests-dan-2026-12-17). If a routine frame request will become eligible for private testing tonight, verify the evening check in this same chat before closing the daytime monitor. Record the first pending action and confirm the next wake time. Skip excluded rounds and explicit holds.
+
 The original requesting chat owns delivery. Keep the selected Mac, the current round, the approved decisions and the saved work. Respect holds and required checks. Never start a second editor or repeat an external generation to test recovery.
 
 1. Run the ordinary routing and slot check. On exit 3, never leave a bare waiting process behind. For an already requested round eligible for unattended work, use the existing named queue, verify its receipt and preserve any named Mac with `--assigned-host`. Use `--visible-round` when the queue attempt differs from the visible cut. Keep interactive work in the original chat. Save the exact next step, requesting chat, visible round, worker and checkpoint.

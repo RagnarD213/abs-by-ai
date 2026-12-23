@@ -166,11 +166,21 @@ def place(cap=200):
                 continue
             day = next_free(acct, datetime.fromisoformat(p["slot"]).date(), items)
             when = q.slot(day)
-            r = call("POST", "/posts", KEY, post_body(p, acct, when, s))
+            payload = post_body(p, acct, when, s)
+            r = call("POST", "/posts", KEY, payload)
+            draft = payload["post"]
+            text = draft["content"]["text"]
             s["created"][k] = {"response": r, "scheduledTime": when, "local": f"{day} 17:00 CT",
-                               "caption_sha256": sha(p["caption"].encode())}
+                               "caption_sha256": sha(text.encode())}
             q.save_state(s)
-            items.append({"draft": {"accountId": acct, "target": {}, "content": {"text": p["caption"]}}, "scheduledAt": when, "id": "new"})
+            items = items_now()
+            matches = [i for i in items if i["scheduledAt"] == when
+                       and i["draft"]["accountId"] == acct and i["draft"]["target"] == draft["target"]
+                       and i["draft"]["content"]["text"] == text]
+            if len(matches) == 1 and p.get("engagement_prompt"):
+                q.record_verified_release(matches[0], {**p, "title": p["caption"].splitlines()[0]}, "carousel")
+            elif len(matches) != 1:
+                print("readback missing:", k, when, flush=True)
             print("placed", acct, p["id"], day, flush=True)
             time.sleep(1.0)
     print("template image placements still waiting for room:", left)
@@ -213,7 +223,7 @@ def verify():
         acct, pid = k.split("|")
         p = posts[pid]
         hit = [i for i in items if i["draft"]["accountId"] == acct and i["scheduledAt"] == v["scheduledTime"]
-               and i["draft"]["content"]["text"] == p["caption"]]
+               and i["draft"]["content"]["text"] in (p["caption"], q.engagement_metadata(p, acct)[1])]
         if not hit:
             if v["scheduledTime"] > q.iso(datetime.now(timezone.utc)):
                 ok = False
@@ -243,7 +253,7 @@ def refresh(pid):
         k = f"{acct}|{pid}"
         old = s["created"][k]
         hit = [i for i in items if i["draft"]["accountId"] == acct and i["scheduledAt"] == old["scheduledTime"]
-               and i["draft"]["content"]["text"] == p["caption"]]
+               and i["draft"]["content"]["text"] in (p["caption"], q.engagement_metadata(p, acct)[1])]
         assert len(hit) == 1, f"{k}: expected one queued post, found {len(hit)}"
         if q.same_slides(hit[0]["draft"]["content"]["mediaUrls"], p, s):
             print("already current", k)

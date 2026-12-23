@@ -1,6 +1,6 @@
 # Two-video test of the cross-family reviewers
 
-Written 2026-12-11 by Claude (Opus 5.5). **Owner: Codex GPT-6.2 Sol, High effort, M6, main project folder.** Dan starts it **only after** `Handoffs/handoff-20261211-cross-family-review-build.md` is done and pushed.
+Written 2026-12-11 by Claude (Opus 5.5). **Owner: Codex GPT-6.3 Astra, High effort, M6, main project folder.** Dan starts it **only after** `Handoffs/handoff-20261211-cross-family-review-build.md` is done and pushed.
 
 ## Goal
 

@@ -1,0 +1,82 @@
+{
+  "job": "RA-37",
+  "title": "All American Greens: 3 Toxin-Containing Foods You Should Avoid",
+  "kind": "AD",
+  "round": 3,
+  "chat_title": "AAG L02 AD R3",
+  "requesting_chat": "01a27667-1c22-70b0-8b31-247c1a7dd1b8",
+  "worker": "m2",
+  "m2_directory": "/Users/danielrose/Projects/_edit_work/RA-37/round3",
+  "handoff": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261214-ra37-aag-l02-ad-r3.md",
+  "decisions": "/Users/danielrose/Projects/_edit_work/RA-37/round3-plan/decisions.json",
+  "decisions_sha256": "8b2c845aa3461db37108695fac1e7a7ca9a9c8c6192452aaacb3192e16008cdf",
+  "verified_inputs": {
+    "source_files": 20,
+    "reference_files": 4,
+    "round2_page": 64
+  },
+  "source": "12/08 C1996 channel 0 lav, 3840x2160 at 30000/1001 Rec.709. Whole proportional keyed 2880 plate to 1920. Mirror presenter only. Both Round 1 wide crops removed.",
+  "state": "Dan reviewed R3 on December 14. Replace G02 only. Continue to full ad on M2.",
+  "next_action": "Dan starts Round 4 in a new Codex task. No further opening review requested.",
+  "approval": {
+    "counter": 5,
+    "name": "Sand travertine",
+    "height": "Lower slightly to show more torso",
+    "opening": "Approved to proceed with one replacement, the first brown rice image at 0:06.31–0:10.28.",
+    "approved": "H06, white kitchen, house key with crown refinement, warmer C, fuller voice C, filmed words and prior creative choices except the revisions below.",
+    "round3_feedback_verbatim": "Okay at 6 seconds, this looks like real rice but it looks like white rice. I want you to get a realistic-looking image that's identifiably brown rice, not something that looks like white rice I want brown rice that's a little bit browner, more identifiably brown rice. In terms of the realism for all these close-ups, it's looking good. Everything else in the video besides that is looking good and you're set to continue the edit. Give me a handoff to continue this in a new task",
+    "revisions_completed_in_round3": [
+      "Replace illustrative food and packaging close-ups, especially pancakes. Keep label content and right-only highlight.",
+      "Preserve the take and correct the key around the raised hair.",
+      "Reject K02 slide. Keep everything on the counter. Fully cover any change with a cutaway, including a five-plate ending if called for."
+    ]
+  },
+  "full_ad_rendered": false,
+  "spend_usd": 0,
+  "changes": {
+    "counter": "Selected 05 sand travertine. Rear edge y856 from y826. Dishes retained, front edge y1054. Presenter proportion and framing unchanged.",
+    "continuity": "No slide. Locked set on every return. Any later change must be entirely concealed under a relevant full-screen cutaway.",
+    "hair": "C1996 native tracked crown detail only. Natural lock preserved. See checks/crown.png, opening 655 vs original 27055.",
+    "food": "G02 to G07. Six included Google stills archived with hashes in plan/archive.json. G03 bran point attached to actual brown grains. White rice has no heading. Four uneven cakes on charcoal. G06 hand-assisted carton animation from stills, not a live take. Natural grip and release added and abrupt hand reversal removed. Settled lists hold from 47.38 to 54.22. G07 tabs and letters matched, especially cue 2.67.",
+    "audio": "C fuller v6 unchanged, original AAC and ducked 10091. Same take, words, breaths and 39.22 click repair.",
+    "later": "Original G08–G10 decisions retained in planning only. No full ad or alternate versions."
+  },
+  "page_sha256": {
+    "index.html": "9c474ddd8305b1fade9dc3169649cfb49f156e635dfb533d24eabd334e6e200c",
+    "soup.mp4": "c60f3ef64313fd66ec0e6eb1a6d515ba2678d3c581337f443cbd125946f75b6c",
+    "lowered.jpg": "5652217f142302646d044050877a25e6e90366cd11bc7d20d71074117e1e6901",
+    "original.jpg": "c14eb5745b419f7365ee233c2147c51afdd00c693d6bfb57a4a338621daad388",
+    "opening.mp4": "a4b2b94e4be25f167995969029c9e14993ee7e2526770fa69ca5a0d07dd04afc",
+    "swaps.mp4": "ac802f37a8173f1b9be29290c362c41d45f270e1c92e40ddb175f4cdeb73c53e"
+  },
+  "opening": {
+    "frames": 1921,
+    "duration": 64.097,
+    "sha256": "a4b2b94e4be25f167995969029c9e14993ee7e2526770fa69ca5a0d07dd04afc",
+    "audio_sha256": "4e5ca9f7f98a63d2474186405c34856891e1d040bd88ecd15906ff43a9e5c17a",
+    "timing": "Unchanged opening AAC, no spoken changes. Same edits and 1779 study punch. Captions clear at frames 621 and 963.",
+    "vlc_m6": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Videos to Review/AAG L02 AD R3 - All American Greens - 3 Toxin-Containing Foods You Should Avoid - Opening.mp4"
+  },
+  "samples": {
+    "swaps": "175 frames from frame 927, camera 79 frames in, food remains fixed to counter.",
+    "soup": "277 frames from 112, cutaway at frames 35–188, red tab and print matched to selected wide, return at 189."
+  },
+  "verification": {
+    "technical": "Opening 39 passed and 4 inapplicable, 0 failures. fm/logs/gate.json",
+    "stills": "Independent opening 45, soup 9, swaps 3. Zero open defects.",
+    "framing": "176 presenter checks, no sustained centering runs. See checks/checked, logs/checks5. Native comparison includes RA-23 R4 approved landscape (different shoot), same-shoot X2, original 05 and C1996.",
+    "editor": "private/<clip>-<hash10>/notes.json. Asset and inspection records in fm, soup, swaps. See logs/measures5 and checks/*-props.json.",
+    "local_test": "M6 managed review, 6 files verified, index checked after normal player injection, 206 seek tests, 10 jumps and 3 playback endings, widths 390 and 1440. Paused and verified before owner sound without playback."
+  },
+  "review_url": "http://127.0.0.1:14374/",
+  "review_status": "Opening review resolved. Full ad has not been rendered or approved.",
+  "reviews": "Astra and Neon High both returned SHIP on all three exact exports. xreview check and reviewed editor receipts passed. See checks/<clip>/round3/xreview and private/<clip>-<hash10>/reviewed.json on M2.",
+  "review_notes": "The 46.71–47.35 high pinch looks slightly stiff. Kept the fixed can position with directional pointing. Soup phrase timed to the reveal, 0.35 s before is. Neon used continuous audio and sampled frames. Astra and native checks covered intermediate frames.",
+  "round4": {
+    "handoff": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261214-ra37-aag-l02-ad-r4.md",
+    "sha256": "9b53895efcf95b13b66cc6d7783a3d3e2fab6c0e0572107a9fbf687304970ce0",
+    "started": false,
+    "worker": "m2",
+    "starter": "AD | All American Greens: 3 Toxin-Containing Foods You Should Avoid. Name this chat \"AAG L02 R4 3 Toxin-Containing Foods\". Edit on M2 only. Start now. Read and execute /Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261214-ra37-aag-l02-ad-r4.md. Replace only the 0:06 rice close-up with realistic, unmistakably brown rice. I approved everything else I saw. Keep my picks and continue straight through the full ad for private review."
+  }
+}

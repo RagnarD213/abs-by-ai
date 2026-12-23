@@ -47,9 +47,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 sys.path.insert(0, HERE)
 import release_phases as rp  # noqa: E402
 WAITLIST = os.path.join(HERE, "video_waitlist.json")
-CAP, NEED = 200, 4
+CAP, NEED = 200, 3
 CT = ZoneInfo("America/Chicago")
-YOUTUBE, ACCOUNTS = "46963", ("47105", "67203", "58181", "46963")
+YOUTUBE, ACCOUNTS = "46963", ("47105", "67203", "46963")
 IG_MAX_BYTES = 300_000_000
 HELPER = {"longform": "longform_queue.py", "short": "organic_short_queue.py"}
 # Long-form weekdays, Short days and times now come from release_phases.py (dated phases, Dan 2026-10-28).
@@ -135,7 +135,16 @@ def main() -> int:
             continue
         marker = f"utm_content={v['slug']}"
         have = sum(1 for b in blob if marker in b)
-        need = NEED - (1 if v.get("tiktok_direct") else 0)  # TikTok uploaded by hand for that film
+        if v.get("engagement_prompt") and have:
+            from organic_engagement import schedule_matches
+            from organic_short_queue import post_plan
+            from longform_queue import posts
+            planned = ([(p["account"], p["text"], p["target"]) for p in post_plan(v)]
+                       if e["kind"] == "short" else
+                       [(account, text, target) for account, _, _, target, text, _ in posts(v)])
+            have = sum(any(acct(item) == account and schedule_matches(item, marker, text, target)
+                           for item in items) for account, text, target in planned)
+        need = NEED  # TikTok paused by Dan; only Facebook, Instagram and YouTube.
         if have >= need:
             e["queued"] = {"found": str(today), "main": v["main"]}
             if apply:
@@ -147,7 +156,7 @@ def main() -> int:
         if free < need:
             print(f"  no room yet     {e['job']} {e['label']} (needs {need}, free {free})"); break
 
-        for key in ("video_url", "tiktok_video_url", "youtube_cover_url", "instagram_video_url"):
+        for key in ("video_url", "youtube_cover_url", "instagram_video_url"):
             if v.get(key) and not head_bytes(v[key]):
                 problem = f"{e['job']}: media {key} no longer downloads, re-upload it"; break
         if problem: break

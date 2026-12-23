@@ -54,7 +54,7 @@ is which... Eventually, I'll ask you, 'Which ones did I choose the most?'" The N
   If a Google image carries a visible mark or other tell, report it to the main agent instead of showing it.
 - **Clip frames (Dan, 2026-11-05: START and END together from the first step):** every AI clip gets two complete START and END pairs,
   one Codex and one Google, same prompts and references, each END made on the same model as its START, shown as two unlabeled pairs.
-  Dan picks a whole pair (VIDEO-RULES, "AI clip frames: show START and END together"). Both frames still pass
+  Dan picks a whole pair (VIDEO-RULES, "AI clip frames: show START and END together"). See the [private overnight test exception](../../../Docs/rules/video-editing.md#overnight-editing-and-provisional-motion-tests-dan-2026-12-17) before pausing. Both frames still pass
   the frame gate and reviewer; a Google frame that fails twice is dropped and the Codex frame goes forward unlabeled.
 - **Thumbnails and covers:** the five Codex designs stay as the rule requires, plus **three Google options** (extra designs
   following the same mix and pick-history guidance, not copies of the five), all eight shuffled together unlabeled. Dan's pick is

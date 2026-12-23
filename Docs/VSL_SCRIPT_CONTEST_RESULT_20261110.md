@@ -1,5 +1,9 @@
 # VSL script contest result and lessons (Great Again T, 2026-11-10)
 
+## December 1, 2026 update: section contests
+
+Dan adopted `$copy-contest` after the All American Greens drafts substantially improved, especially Neon. Use `.claude/skills/copy-contest/SKILL.md` for new VSL contests: Dan writes the outline and verbatim opening after reading the research brief; Fable, Opus, Neon and Astra compete on the remaining sections; Dan picks, mixes or requests revisions; the chosen sections are assembled without a silent rewrite. This supersedes the older blanket exclusion of Codex from sales copy and the requirement that Dan write every transition/offer/close. The historical feedback below remains useful. Read the new skill's `references/contestant-learning.md` before writing an Astra entry.
+
 For every model that writes sales copy for Dan: Claude (Opus, Fable, Sonnet), Codex and any other AI. Read this before writing any VSL, sales video, ad script or sales page copy.
 
 ## Result

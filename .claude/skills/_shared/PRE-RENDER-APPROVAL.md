@@ -4,11 +4,29 @@ Run the [smudge check](smudge/README.md) before compositing any original or reus
 
 **Round 1 check.** If anything sits on a virtual counter, confirm the [counter comparison](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters) came first. Include the strongest distinct, tested arrangements together in the normal review as one decision. Preserve approved setups unless a change is requested.
 
+For sales-video reviews, apply the [conversion-first editing rule](VIDEO-RULES.md#direct-response-video-editing). Lead with the largest buyer-facing improvement and its timestamp, or recommend approval. Minor study details never create a review, render or delivery gate. Check only verified material issues at the normal checkpoint and keep unaffected work moving.
+
+## Transformation photos in every video edit (Dan, December 2, 2026)
+
+Across all formats and editors, including Claude, Codex and Antigravity, show before and after photos separately. Between the last before photo and the first after photo, return to live presenter footage for a few full seconds (aim for three seconds or more). A transition, graphic, or one-frame flash does not count. If the timeline has no suitable camera footage, hold the after photo for a later presenter beat. Verify the separation on the rendered timeline, including shortened and reformatted versions.
+
+Use Dan’s first-person label **Real Photos of Me** for a group and **Real Photo of Me** for a single real photo. This replaces third-person labels and older default wording for these cards. Preserve exact job-specific wording Dan chooses.
+
 ## Daytime and overnight review pacing
+
+At intake, before any review pause and on any evening recheck, apply [Dan’s overnight editing and provisional motion rule](../../../Docs/rules/video-editing.md#overnight-editing-and-provisional-motion-tests-dan-2026-12-17). It governs when a frame choice may wait for morning, including work started before the overnight window. Confirm the next authorized action can actually run in this same round.
+
+Follow the [review handoff](VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) for every reviewable round, including a separate worker on either Mac. Post the chosen milestone as soon as it is ready, including overnight, unless Dan requests a particular delivery time.
 
 Choose each review point using [When to ask Dan for video review](../../../Docs/rules/video-editing.md#when-to-ask-dan-for-video-review). Apply it before the historical examples and approval sequence below.
 
-For sales-video reviews, follow the [direct-response editing rule](VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
+For an already authorized edit running overnight, aim for one substantial, playable review in the morning. Use the editing Macs’ existing night window (currently 10 p.m. to 7 a.m. Central) as the default. Dan saying he is going to bed or is available to review takes precedence over the clock. Reassess at each review point, including jobs that started during the day. Apply this to work already under way within its approved scope.
+
+- Pick a morning milestone before leaving the edit running. Use a natural story break, such as the hook through the first proof section of a VSL, or several connected scenes of a short ad. Choose a length that lets Dan judge the creative direction and limits the cost of changing it. Finish the full film when only routine editing remains and the work is authorized.
+- Make routine, reversible choices in a separate draft. Use the recommended takes, existing footage and approved treatments. Carry narration, picture, graphics and captions far enough to judge the scenes together. Leave time markers for provisional choices. When a decision affects many scenes, make a short comparison and continue the unaffected dialogue, selects, graphics or scenes. For Great Again T, keep the opening kitchen comparison as the first review item and reuse a kitchen decision Dan has already made for that ad.
+- An explicit hold or required approval still governs its dependent work. Where Dan has reserved frame selection, hold just that shot. Continue scenes with his picks and all independent work. If narration is missing, follow the existing stop rule. An unattended run gives no new authority to spend, start another chat or publish.
+- Connect each authorized step through the morning milestone, including assembly and checking the playable output. When a slot is busy, make sure the waiting job actually invokes that sequence when admitted. Before leaving it, verify the job ID, the live waiting or running process, and the next step it will execute. A slot reservation by itself does not edit a video. Record progress and resumable outputs in the job’s existing checkpoint. If only part of the sequence can run, report exactly where it ends.
+- Deliver one review link with the watch ranges, the editor’s recommendations and only the decisions Dan still needs to make. Follow the existing quality checks and review notification procedure. If a necessary choice blocks every remaining section, save the work and explain the specific decision. Resume closer review when Dan returns.
 
 ## Shorts from long-form: review vertical drafts first (Dan, 2026-11-16)
 
@@ -34,6 +52,10 @@ going forward."* It replaces the 2026-09-26 "first 30 seconds" version of this p
 The model is Codex's WV-01 website video: its first one-shot attempt was rejected; eleven small rounds then produced the film Dan
 locked (study: `/Volumes/Extreme/_edit_work/ro05-fable/CODEX_METHOD_STUDY.md`). Claude's RO-05 salad recut was built in one shot,
 passed four reviews, and was still rejected on sight for its intro, graphics and grade (2026-09-28).
+
+## Silent checks, sound-ready owner handoff (Dan, 2026-10-28)
+
+Keep task-driven packet checks silent, including auditions. Templates start video/audio muted and load the shared helper early. Enter **Start silent checks** before playback/source/recovery testing; verify mute. After checking, **Finish checks for owner** cancels stale callbacks, pauses and verifies all players, then enables normal audio WITHOUT starting playback. Preserve the chosen volume and controls. Failure stays muted; never unmute playing media or autoplay audible media. Dan's next deliberate native or context Play includes sound, and owner-mode hooks must not re-mute it. Normal owner pages use the same safe paused handoff at startup; automation URLs keep check mode until handoff. Re-enter check mode for any later tests. Keep narration in the media. Use supported non-speaker audio inspection and measurements, not an invented audible pass. Full contract: `VIDEO-RULES.md`, review-panel section.
 
 ## Long-form first-round override (Dan, 2026-10-16, RO-26)
 

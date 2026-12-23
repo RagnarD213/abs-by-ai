@@ -1,0 +1,221 @@
+{
+  "reviewer": "Independent Codex subagent /root/photo_review_r3",
+  "scope": "R3 v2 ten-second photo-choice comparisons only. Full59.025633s Short is not assembled or reviewed.",
+  "verdict": "SUITABLE FOR PHOTO-CHOICE REVIEW. No open visual/caption/cut defect in five v2 candidates. Not final-film approval or publication clearance.",
+  "packet": "review/media-v2",
+  "files": [
+    {
+      "id": "A",
+      "video": "/Volumes/Extreme/_edit_work/DS-47/round3/review/media-v2/Intro-A.mp4",
+      "sha256": "8308699c39120fb279bf130238c94e9601134e3b43f6d06fe837473669fcd154",
+      "frames": 300,
+      "watchImagesInspected": 3,
+      "boundariesInspected": 1,
+      "scan": {
+        "frames": 300,
+        "fps": 29.97,
+        "median_diff": 0.125,
+        "mad": 0.056,
+        "p99": 3.296,
+        "threshold": 3.296,
+        "frozen": [],
+        "black": [],
+        "jumps": [],
+        "explained_jumps": 2
+      },
+      "nakedSplices": 0,
+      "judged": true,
+      "openDefects": 0,
+      "findings": "/Volumes/Extreme/_edit_work/DS-47/round3/evidence/findings-v2-A.json"
+    },
+    {
+      "id": "B",
+      "video": "/Volumes/Extreme/_edit_work/DS-47/round3/review/media-v2/Intro-B.mp4",
+      "sha256": "f020b37a99e25373dfb8ec30526a5b8bc08da73e0eec50829e038dff7fd9914e",
+      "frames": 300,
+      "watchImagesInspected": 3,
+      "boundariesInspected": 1,
+      "scan": {
+        "frames": 300,
+        "fps": 29.97,
+        "median_diff": 0.123,
+        "mad": 0.056,
+        "p99": 3.296,
+        "threshold": 3.296,
+        "frozen": [],
+        "black": [],
+        "jumps": [],
+        "explained_jumps": 2
+      },
+      "nakedSplices": 0,
+      "judged": true,
+      "openDefects": 0,
+      "findings": "/Volumes/Extreme/_edit_work/DS-47/round3/evidence/findings-v2-B.json"
+    },
+    {
+      "id": "C",
+      "video": "/Volumes/Extreme/_edit_work/DS-47/round3/review/media-v2/Intro-C.mp4",
+      "sha256": "2431cc1929f606bdc1dfde2bdcdd01d698b39116bc034bb6a185f054e6d8f434",
+      "frames": 300,
+      "watchImagesInspected": 3,
+      "boundariesInspected": 1,
+      "scan": {
+        "frames": 300,
+        "fps": 29.97,
+        "median_diff": 0.128,
+        "mad": 0.057,
+        "p99": 3.298,
+        "threshold": 3.298,
+        "frozen": [],
+        "black": [],
+        "jumps": [],
+        "explained_jumps": 2
+      },
+      "nakedSplices": 0,
+      "judged": true,
+      "openDefects": 0,
+      "findings": "/Volumes/Extreme/_edit_work/DS-47/round3/evidence/findings-v2-C.json"
+    },
+    {
+      "id": "D",
+      "video": "/Volumes/Extreme/_edit_work/DS-47/round3/review/media-v2/Intro-D.mp4",
+      "sha256": "1eb328f826d79f8a10aaa0669794ba4e6f92989c44b731b6fa757246db78a4ae",
+      "frames": 300,
+      "watchImagesInspected": 3,
+      "boundariesInspected": 1,
+      "scan": {
+        "frames": 300,
+        "fps": 29.97,
+        "median_diff": 0.13,
+        "mad": 0.058,
+        "p99": 3.298,
+        "threshold": 3.298,
+        "frozen": [],
+        "black": [],
+        "jumps": [],
+        "explained_jumps": 2
+      },
+      "nakedSplices": 0,
+      "judged": true,
+      "openDefects": 0,
+      "findings": "/Volumes/Extreme/_edit_work/DS-47/round3/evidence/findings-v2-D.json"
+    },
+    {
+      "id": "E",
+      "video": "/Volumes/Extreme/_edit_work/DS-47/round3/review/media-v2/Intro-E.mp4",
+      "sha256": "6d90e35b83690dbbdc91a9d751f6829ccfd64ddd0fcd1a12922a561099bb576f",
+      "frames": 300,
+      "watchImagesInspected": 3,
+      "boundariesInspected": 1,
+      "scan": {
+        "frames": 300,
+        "fps": 29.97,
+        "median_diff": 0.126,
+        "mad": 0.06,
+        "p99": 3.296,
+        "threshold": 3.296,
+        "frozen": [],
+        "black": [],
+        "jumps": [],
+        "explained_jumps": 2
+      },
+      "nakedSplices": 0,
+      "judged": true,
+      "openDefects": 0,
+      "findings": "/Volumes/Extreme/_edit_work/DS-47/round3/evidence/findings-v2-E.json"
+    }
+  ],
+  "watchImagesInspected": 15,
+  "totalNativeScanFrames": 1500,
+  "additionalEvidence": {
+    "v2FinishedPostersInspected": 5,
+    "v2NativeSequenceSheetsInspected": 5,
+    "originalSourceComparisonInspected": true,
+    "initialFullResolutionBFrames": [
+      74,
+      80,
+      110,
+      116,
+      119,
+      128,
+      194,
+      195,
+      196,
+      197
+    ],
+    "repairedFullResolutionAFrames": [
+      196,
+      197,
+      299
+    ],
+    "hairProofInspected": true
+  },
+  "requestedGraphic": {
+    "title": "How to Get a V-Taper Physique.",
+    "labels": [
+      "wide shoulders",
+      "small waist"
+    ],
+    "wideReveal": 2.528,
+    "waistReveal": 3.691,
+    "vDraw": 3.992,
+    "photoOut": 6.539866666666667,
+    "observed": "Five distinct source-matched studio photographs retain complete head/hands and actual pose; labels point to shoulders/waist, two side lines trace V, title above and disclosure/captions below. No photo selected by this review."
+  },
+  "hairRepair": {
+    "initialDefect": "Initial common presenter f196 crown came within20px of150px header; v1 not cleared.",
+    "repair": "Existing title band cropped to first130rows, preserving complete title copy and original-portrait camera scale/pixels.",
+    "nativePresenterFrames": 104,
+    "faceDetections": 104,
+    "actualHairMaskFrames": 15,
+    "minimumMaskHairTop1080": 168,
+    "minimumMaskTitleGap1080": 38,
+    "visualConnectedTipReview": "Full-resolution repaired first camera frames show >20px clear gap even at connected tip missed by softer mask. No text clipping, scaling or new obstruction introduced.",
+    "disposition": "closed_by_new_v2_renders_and_exact_file_review"
+  },
+  "fieldMotion": {
+    "intentionalStaticAsset": "Real physique photograph in0\u20136.539867s diagram.",
+    "cleanROI1080": [
+      30,
+      340,
+      150,
+      380
+    ],
+    "evidence": "/Volumes/Extreme/_edit_work/DS-47/round3/evidence/independent-field-motion.json",
+    "lateNativeFrames": [
+      140,
+      195
+    ],
+    "lateTimesSeconds": [
+      4.671333333333333,
+      6.5065
+    ],
+    "lateMeanRGBChangeRange": [
+      3.652222222222222,
+      3.7222222222222223
+    ],
+    "disposition": "Continuing field motion present beyond label/V entrances. Dark bottom patch quantizing to0 on some adjacent frames is not a freeze; no threshold changed."
+  },
+  "audio": {
+    "selectedVoice": "A Natural Warmth",
+    "selectedAudioPreserved": true,
+    "minimumAACPCMCorrelation": 0.9998550929467102,
+    "compressedAACPayloadIdenticalAcrossFive": true,
+    "channels": 2,
+    "sampleRate": 48000,
+    "knownGate": "Prior reference-tone FAIL retained; no all-audio-gates PASS claimed.",
+    "limitation": "No new independent subjective tone audition; existing approved voice and measured sample preservation used."
+  },
+  "tradeoffs": [
+    "Static physique photograph on continuously moving field is requested diagram treatment, not a motion-take freeze.",
+    "Raised-arm B/E poses route parts of long shoulder leaders over forearms, but endpoints read as shoulder pointers and do not obscure faces, abs or hand shape. Not a blocker for photo choice.",
+    "Trimming compact title band preserved selected camera framing and complete title copy; no visible pan, scale change or clipped lettering replaced clearance defect."
+  ],
+  "openDefects": [],
+  "limits": [
+    "Five picture alternatives remain pending Dan\u2019s selection.",
+    "Full Short final assembly, exact-file final gates and full-film review still required.",
+    "Known reference-tone audio failure not waived.",
+    "No upload, scheduling or publication reviewed."
+  ]
+}

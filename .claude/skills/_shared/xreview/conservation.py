@@ -22,7 +22,12 @@ BY_CATEGORY = dt.datetime(2026,12,17,23,34,42,tzinfo=UTC)
 OLD_POLICY = 'review-budget-20261213'
 PREVIOUS = 'review-direct-20261217'
 POLICY = 'review-category-20261217'
-RECEIPT_POLICIES = (OLD_POLICY,PREVIOUS,POLICY)
+PROMO_POLICY = 'review-opus-duet-20261219'
+DUET_ONLY_AT = dt.datetime(2026,12,20,21,58,56,tzinfo=UTC)
+PROMO_POLICY_AT = dt.datetime(2026,12,19,18,39,42,tzinfo=UTC)
+ALL_OPUS_AT = dt.datetime(2026,12,21,23,9,19,tzinfo=UTC)
+ALL_OPUS_POLICY = 'review-opus-high-20261221'
+RECEIPT_POLICIES = (OLD_POLICY,PREVIOUS,POLICY,PROMO_POLICY,ALL_OPUS_POLICY)
 DIRECT = dt.datetime(2026,12,17,19,45,18,tzinfo=UTC)
 # This supersedes only the restriction on which video jobs can select Fable.
 VIDEO_ACCESS = dt.datetime(2026,12,17,22,22,tzinfo=UTC)
@@ -96,12 +101,62 @@ def roster(editor,tier,choice,hold):
         watches=watches[:1]
     if model=='playback':
         return watches,None
-    return watches+[model],'claude-max'
+    return watches+[model],('duet-promo-only' if model=='duet' else 'claude-max')
+
+def verified_promo_exhaustion(record, at):
+    try:
+        checked=dt.datetime.fromisoformat(record['checked_at'])
+        return (record['source']=='signed-in-claude-duet' and
+                record['promo_exhausted'] is True and
+                record['paid_usage_credits'] is False and
+                PROMO_POLICY_AT<=checked<=at)
+    except (KeyError,TypeError,ValueError,AttributeError):
+        return False
+
+def promo_exhaustion(at):
+    path=HOME/'duet-promo-exhaustion.json'
+    try:
+        raw=(subprocess.check_output(['ssh','-oBatchMode=yes','-oConnectTimeout=4','m6',
+             'cat ~/.absbyai-editroute/claude-budget/duet-promo-exhaustion.json'],
+             timeout=7,stdin=subprocess.DEVNULL,stderr=subprocess.DEVNULL) if HOST=='m2' else path.read_text())
+        record=json.loads(raw)
+        if verified_promo_exhaustion(record,at):
+            return record
+    except (ValueError,OSError,subprocess.SubprocessError):
+        pass
+    return None
+
+def promo_assignment(key,number,digest,at,exhaustion,*,kind=''):
+    choice=categories.decision(key,number,digest)
+    if at>=DUET_ONLY_AT:
+        # The owner revoked prior subscription permissions. Preserve narrower
+        # viewing-only constraints; exhaustion is never permission to fall back.
+        if choice['category'] and choice['model']!='viewers':
+            choice.update(model='opus' if main_film(key,kind)=='SRM-JV-R5' else 'duet', override=None)
+        return choice
+    if not choice['override'] and choice['category']:
+        choice['model']=('duet' if choice['category']=='content' and
+                         not verified_promo_exhaustion(exhaustion,at) else 'opus')
+    return choice
 
 
-def assignment(job,source,number,digest,at=None):
-    return categories.decision(categories.identity(job,source),number,digest,
-                               historical=(at or now())<FABLE_PAUSE)
+def all_opus_assignment(key,number,digest):
+    choice=categories.decision(key,number,digest)
+    if choice['category'] and choice['model']!='viewers':
+        choice.update(model='opus',override=None)
+    return choice
+
+
+def assignment(job,source,number,digest,at=None,*,kind=''):
+    at=at or now()
+    key=categories.identity(job,source)
+    if at>=ALL_OPUS_AT:
+        return all_opus_assignment(key,number,digest)
+    if at>=PROMO_POLICY_AT:
+        base=categories.decision(key,number,digest)
+        exhausted=promo_exhaustion(at) if at<DUET_ONLY_AT and base['category']=='content' and not base['override'] else None
+        return promo_assignment(key,number,digest,at,exhausted,kind=kind)
+    return categories.decision(key,number,digest,historical=at<FABLE_PAUSE)
 
 
 def select(editor,tier,job,kind,at,hold=False,*,legacy=False,number=None,video_fable=False,previous=False):
@@ -246,13 +301,24 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=N
     if only and video_fable and at<FABLE_PAUSE:
         raise ValueError('Choose either a production review or a comparison')
     if at>=BY_CATEGORY:
-        choice=assignment(job,source,number,digest,at)
+        exhausted=None
+        if at>=ALL_OPUS_AT:
+            choice=assignment(job,source,number,digest,at,kind=kind)
+        elif at>=PROMO_POLICY_AT:
+            key=categories.identity(job,source)
+            base=categories.decision(key,number,digest)
+            exhausted=promo_exhaustion(at) if at<DUET_ONLY_AT and base['category']=='content' and not base['override'] else None
+            if not verified_promo_exhaustion(exhausted,at):
+                exhausted=None
+            choice=promo_assignment(key,number,digest,at,exhausted,kind=kind)
+        else:
+            choice=assignment(job,source,number,digest,at)
         if choice['id'] and choice['id']!=job.split()[0].upper():
             job=choice['id']+' '+job
         names,provider=roster(editor,tier,choice,hold)
         if only:
             requested=only.split(',')
-            if (len(requested)!=len(set(requested)) or set(requested)-AV-{'opus','fable'}
+            if (len(requested)!=len(set(requested)) or set(requested)-AV-{'opus','fable','duet'}
                     or (set(requested)-AV)-set(names)):
                 raise ValueError('Comparison conflicts with the verified Claude assignment')
             names=requested
@@ -263,7 +329,8 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=N
         if provider and (not source or not Path(source).is_file()):
             raise ValueError('Original video required')
         auth=video_permission(job,kind,number,digest) if provider else None
-        return names,dict(policy=POLICY,job=job,kind=kind,at=at.isoformat(),paused=hold,provider=provider,
+        return names,dict(policy=ALL_OPUS_POLICY if at>=ALL_OPUS_AT else PROMO_POLICY if at>=PROMO_POLICY_AT else POLICY,job=job,kind=kind,at=at.isoformat(),paused=hold,provider=provider,
+                          **({"duet_exhaustion":exhausted} if at>=PROMO_POLICY_AT else {}),
                           video_fable='fable' in names,approved=names,authorization=auth,assignment=choice,
                           editor=editor,tier=tier,title=title,number=number,digest=digest)
     requested_fable=only and 'fable' in only.split(',')
@@ -314,7 +381,7 @@ def guard(name,consume=False):
     if now()>=BY_CATEGORY:
         # Re-resolve the exact assignment before invoking the CLI. Neither an
         # old context, an explicit model flag nor a title may grant access.
-        choice=assignment(c['job'],c.get('file'),c['number'],c['digest'])
+        choice=assignment(c['job'],c.get('file'),c['number'],c['digest'],kind=c['kind'])
         if (choice!=c.get('assignment') or name!=choice['model'] or c['provider']!='claude-max'
                 or name not in roster(c['editor'],c['tier'],choice,paused())[0]
                 or c.get('authorization')!=video_permission(c['job'],c['kind'],c['number'],c['digest'])
@@ -391,8 +458,10 @@ def included(seen,usage,clock,model_name='fable'):
 
 def neon_quota(models, data, model):
     # Neon uses the Gemini allowance. The third-party pool can be empty at the same time.
+    # Antigravity lists the same model with and without the generation number.
+    names = ([model, 'Gemini 4 Neon (High)'], [model, 'Gemini Neon (High)'])
     if model != 'gemini-4-neon-high' or not any(
-            line.split('\t')[:2] == [model, 'Gemini 4 Neon (High)'] for line in models.splitlines()):
+            line.split('\t')[:2] in names for line in models.splitlines()):
         raise ValueError('Antigravity Neon High missing')
     command = data.get('command') or {}
     if data.get('status') != 'SUCCESS' or command.get('name') != 'usage':

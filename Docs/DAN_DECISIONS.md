@@ -10,17 +10,14 @@ Read by the morning brief (`Docs/BOARD_MORNING_MAINTENANCE.md`, decide-or-drop a
 - **All American Greens L07: Why 90% Of Americans Must Detox (Decision since: 2026-12-20).** [Choose one bowl and counter](http://127.0.0.1:18444/) after the first 12 seconds. Recommend 04, picture D and voice D. Full render on hold.
 
 
-
-
+- **How To Do Lat Pulldowns (Decision since: 2026-12-14).** X5 approved and installed in the project. Provide the approved description, social caption, tags and pinned comment or confirm title-only posting. No platform posts scheduled.
 
 - **Great Again T L22: The Scene, The Rewind, The Explanation (Decision since: 2026-12-13).** Confirm the acquisition campaign, group, daily budget and approved paid text, or keep the [placement draft](../scripts/ads/api/dgen-ads/ra25-gat-l22.json) on hold. [X1 installed](https://youtu.be/gOEPpw2CI5I). [Setup receipt](RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md).
-
 
 - **Startup slimdown, video rulebook (Decision since: 2026-12-11).** After seven clean days, December 18 at the earliest, check [the watch log](rules/MISSES.md) and decide whether to approve a separate plan to split VIDEO-RULES.md by format. Keep the complete rulebook in place until then.
 
 
 - **Free space on the M2's internal drive (Decision since: 2026-11-14).** It has about 58 GB free. The handoff's 240 GB of "old local copies" is mostly the M2's old edit folders (`~/Projects/_edit_work`, 196 GB, 21 jobs, several still with you for review). Its project checkout (102 GB) is live and stays. Say which finished jobs may be archived to the Seagate and then deleted. Nothing was deleted. [Receipt](TWO_MAC_EDIT_ROUTING_RECEIPT_20261114.md)
-- **Surgeon Fake Abs cover (Decision since: 2026-11-12; updated 2026-11-13).** Choose X1-X4 from the [four new reaction covers](http://127.0.0.1:9586/). All eight first-round covers were rejected. The film is approved and backed up.
 
 
 
@@ -149,4 +146,3 @@ Read by the morning brief (`Docs/BOARD_MORNING_MAINTENANCE.md`, decide-or-drop a
 - **sixpackabs.com articles after the Google review (2026-11-11; Decision since: 2026-11-11):** The 11-10 text cleanup replaced 13 video-page articles with tame text. Default taken: keep the tame text; the 13 ids are in `sixpackabs/articles/skips.json` marked HELD so the daily article check does not republish them. To restore the originals after Google clears campaign 24453238073, say so: remove the HELD lines and the daily check republishes from the saved files. Context: `Docs/SIXPACKABS_TEXT_COMPLIANCE_CLEANUP_20261110.md`.
 
 
-- **ChatGPT Coach, both Shorts (Decision since: 2026-11-11).** Compare [scripted 65.6s / off-the-cuff 63.5s](http://127.0.0.1:9567/) and choose the preferred cut. B colour, D voice and shorter cuts are approved. Both checked comparison copies retain automated FAIL flags and independent DOES NOT SHIP release verdicts; scripted 15.4–15.9s has a fine caption-timing uncertainty. No full-film approval or publication.

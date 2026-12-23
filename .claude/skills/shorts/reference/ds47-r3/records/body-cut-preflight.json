@@ -1,0 +1,44 @@
+{
+  "join": 30.9642667,
+  "source_piece": 4,
+  "source_start": 174.7206,
+  "original_first_face_box": [
+    322,
+    293,
+    633,
+    604
+  ],
+  "candidate_first_face_box": [
+    369,
+    331,
+    708,
+    671
+  ],
+  "candidate": "Analysis only:12%fixednear from original-portrait cached frame, crop964x1714+0+0 then1080x1920. Keeps first-frame face centered and hair clear.",
+  "status": "Rendered fixed-near camera component from original raw/grade B. No complete join or moving-gesture clearance claimed. Needs piccut/native-strip + full moving contextual QA in assembly.",
+  "evidence": [
+    "evidence/body-warning-original-first.jpg",
+    "evidence/body-warning-near-first.jpg"
+  ],
+  "before_last_face_box": [
+    303,
+    294,
+    595,
+    587
+  ],
+  "near_to_before_face_width_ratio": 1.1609589041095891,
+  "rendered_component": "/Volumes/Extreme/_edit_work/DS-47/round3/body-cache/near-warning-4.mp4",
+  "sha256": "c8fbf3d4b731b8873ff96a8d33d931eccd52d5f4d88c0fb24147d23fbfc23432",
+  "rendered_crop_raw": [
+    0,
+    0,
+    1926,
+    3424
+  ],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "r_frame_rate": "30000/1001",
+    "nb_frames": "180"
+  }
+}

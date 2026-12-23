@@ -1,0 +1,112 @@
+{
+  "kind": "AD",
+  "title": "All American Greens: 3 Toxin-Containing Foods You Should Avoid",
+  "job": "RA-37",
+  "round": 7,
+  "requesting_chat": "01a28b7b-5274-73a0-910b-8f80d09f8774",
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "handoff": "Handoffs/handoff-20261218-ra37-aag-l02-ad-r7.md",
+  "direction": "Append the same 10-second full-screen American flag and iPhone end graphic used in the other ads. Keep everything else the same and send me the private review.",
+  "host": "m2",
+  "storage": "/Volumes/Extreme/_edit_work/RA-37/round7",
+  "stage": "Finalized. Setup pending Dan to start.",
+  "monitor": "b7626849-fea6-4a8f-ad1d-0e5de28a0ff3",
+  "next_action": "Dan starts the Codex /ad-setup handoff on M6. Present the eight blind landscape thumbnail choices before upload.",
+  "verified_picture": {
+    "body": "/Volumes/Extreme/_edit_work/RA-37/round6/film2/page/full.mp4",
+    "body_sha256": "422bcc43ef5acfed0a0a34d948c984aeec2974d9e866d19bce8abf0f4ea3cc6d",
+    "ending": "/Volumes/Extreme/_edit_work/RA-41/r3/render/end_screen_10s_1692b8c0.mp4",
+    "ending_sha256": "1692b8c0be149d5cfcaf6d902ba77bf91bed972c3f34867c07fda176740f3960",
+    "frames": [
+      5459,
+      300
+    ],
+    "rate": "30000/1001"
+  },
+  "music": {
+    "bed": "Media/music beds/rhythmical-melodic-syncopation-triphop-130bpm-pixabay-10091.mp3",
+    "sha256": "9a1cba9421ebd9e0a29fd9cadbb8eb2a7b05dd13100a55343f69fd1b61ed0065",
+    "source_seconds": 311.327344,
+    "recipe": "Extreme round5/full/fm/voice_lock.json. Use original ducked music with the two second fade moved from 180.148625 to 190.158625. Check against internal round4/fm/audio/v6_duck.wav. Use round6/film2/recipe/split.py as reference to preserve original AAC packets until just before the old fade. Full sign-off and Take 4 required."
+  },
+  "review": "Check new export in full. See Round 6 checkpoint for inherited private draft exceptions. Use current Dec 19 xreview rules including direct included Opus and assigned audiovisual checks. No Fable. Private M6 page and exact VLC copy. Focus 2:56 through end. Stop for Dan.",
+  "verified_output": {
+    "sha256": "f4111b077d06edd247c80fee051dc1c26863c107d873f4c65a0fec37015728e7",
+    "bytes": 184818798,
+    "frame_equality": [
+      5459,
+      300
+    ],
+    "file": "page/full.mp4",
+    "seconds": 192.158633,
+    "voice_correlation": 0.99992535,
+    "original_packets": 8442,
+    "new_music_fade": 190.158633,
+    "checked": "Audio gate PASS. Listened end to end using non-speaker analysis, signoff confirmed. Native 300 unique card frames. No black frames or freezes. M2 private/verification.json, private/native.json, private/signoff.json, fm/logs/watch_pass.json and page/full.mp4.audio_gate.json."
+  },
+  "delivery_staging": "/Users/danrrose/.absbyai-editroute/reviews/RA-37-R7-01a28b7b",
+  "updated": "2026-12-20T08:50:12.353485-06:00",
+  "review_checks": {
+    "editor_notes": "M2 private/editor.json verified 19 placements and 61 boundaries",
+    "reference": "M2 proof/reference.jpg and private/comparison.json. Old and new face and source and new card match exactly.",
+    "stills": "100 verdicts and native/lifted crop review, 0 defects",
+    "player_tests": "Private staging tested in Chrome and WebKit desktop and phone sizes. Native fullscreen in desktop WebKit and full viewport fallback on phone and headless Chrome. Full ending plays with zero dropped frames, seeking and paused sound-ready handoff verified. Repeat on managed URL before delivery.",
+    "test_dir": "/Users/danrrose/.absbyai-editroute/reviews/ra37-r7-01a28b7b-checks",
+    "review_route": "20261219 long-ad, production Astra editor. Neon + direct subscription Opus. 12-second packet-exact supplemental parts keep each below 19.5 MB. No Fable."
+  },
+  "gate_result": "36 pass. Original gate FAIL preserved with four measured exceptions in private/retained_flags.json and private/notes.json. The 191 s quiet interval is the requested musical fade with uninterrupted packets and end duration. 10 camera changes identical to locked file including 1:56.35 now just above recalculated threshold. Off-presenter coverage 34.90% versus target 35%. Inherited 0.36 s early 'or' at 102.5s. All 46 joins and 100 images inspected independently. No new media defects. Private draft only.",
+  "attempt": "e2586638bafd4de78a897d9c6e5f3e1c",
+  "review_process": "completed",
+  "review_check_copy": "/Users/danielrose/.absbyai-editroute/r7-check-01a28b7b/RA-37/round7",
+  "retry_session": "completed",
+  "neon_report": "M2 Extreme round7/xreview/neon.json, consumer Neon High complete on all 16 exact native windows and 6 texture pairs.",
+  "account_refresh": "M2 usage-only check confirmed included direct subscription 2026-12-19T22:25:55Z. No Opus call in either earlier attempt.",
+  "review_result": {
+    "reviewers": [
+      "neon",
+      "opus"
+    ],
+    "verdict": "SHIP",
+    "neon": "16 verified native read windows including sound, all six texture pairs. Full film.",
+    "opus": "Direct included Opus 5.5, paid credits OFF, frame sheets, six texture pairs and audio measurements. Original signed-in retry produced both reports. Feedback register timed out after merged.json was written. Verified the completed receipts in a new register transaction without repeating any completed review.",
+    "notes": "Four nits on retained material, all answered in M2 xreview/answers.json. Mid-sentence Check at 68.34s noted twice, presenter holds during smoothie line, brief stretched band near camera cutout on earlier centered phone 146.31-149.42s. All reviewed frames retained as directed.",
+    "reviewed": "private/reviewed.json, critical 19 placements, 61 boundaries. xreview check verified. editcap clean confirmed.",
+    "merged_sha256": "677ae8ad208865cc2ade656f3f8d97c28a3616d48944f6ea95d6f44c0cbe307c",
+    "answers_sha256": "d0fdf450490e382e4ec66d6c1574d7b4edff00407723b2634539516751fbcf5b"
+  },
+  "queue_state": "finalized rev 29. Master index and Drive status synced. M2 register cleared.",
+  "slot": "released and forgotten on finalization",
+  "monitor_status": "deleted on private review delivery",
+  "board_check": "Own pending review entry removed. Board check still over limit at 1959 words and unrelated TikTok entry missing date. Other owners unchanged.",
+  "approval": {
+    "approved": "2026-12-20",
+    "approved_by": "Dan",
+    "verbatim": "Approved. Proceed to setup",
+    "thread": "01a28b7b-5274-73a0-910b-8f80d09f8774",
+    "scope": "Complete 16:9 Round 7 film only. Thumbnail selection and setup still pending."
+  },
+  "setup_handoff": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261220-ra37-aag-l02-ad-setup.md",
+  "finalization_receipt": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Codex Ad Videos/All American Greens L02 - 3 Toxin-Containing Foods You Should Avoid - RA-37/R7 Full Cut/Finalization.json",
+  "review_at_approval": {
+    "url": "http://127.0.0.1:19380/?at=176",
+    "vlc": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Videos to Review/AAG L02 R7 3 Toxin-Containing Foods - All American Greens - 3 Toxin-Containing Foods You Should Avoid - Full.mp4",
+    "verification": "Verified M2 export, M6 managed HTTP full file and Videos to Review VLC file are 184818798 bytes and same SHA256. Local M6 link starts paused at 2:56. Both Chromium and WebKit desktop and mobile tests verified range requests, seeking, ending playback, fullscreen including native desktop WebKit and viewport fallback, no dropped frames, and paused sound-ready handoff with volume preserved. Previous 19379 review remains available."
+  },
+  "review_cleanup": {
+    "verified_duplicate_copies_removed": 7,
+    "approved_review_retired": 19380,
+    "prior_registered_pages_preserved_per_round_7": [
+      14372,
+      14373,
+      14374,
+      14375,
+      19375,
+      19376,
+      19377,
+      19378,
+      19379
+    ],
+    "original_files_retained": true
+  }
+}

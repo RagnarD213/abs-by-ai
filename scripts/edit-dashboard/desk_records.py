@@ -5,6 +5,9 @@ from urllib.parse import urlsplit
 
 # (job, register's handoff timestamp). A subsequent release has a new timestamp.
 CLOSED = {
+    ('SRM-JV-OTO1-R1', 1796915990.834027): 'Dec 10 upsell edit chat: Dan cleared Flow at 16:44 CT and clip production resumed',
+    ('RO-41', 1796929454.247319): 'M2 mirror of superseded Healthy Foods review; R3 in progress on M6',
+    ('RO-41', 1796921756.853068): 'RO-41/RESUME.md: Dan gave R2 notes; R3 photo fix checked and raisin replacement pending',
     ('EXDEMO-FLOW2', 1793993514.204297): 'Docs/EXERCISE_DEMO_FLOW_PILOT_20261105.md: both retry demos installed',
     ('EXDEMO-CODEX3', 1794345621.5863192): 'Docs/EXERCISE_DEMOS_CODEX_R3_20261110.md: stopped with no acceptable curl',
     ('REALDEMOS-B03', 1794758985.862941): 'Handoffs/real-demos/next-round-20261115.md: installed',
@@ -12,6 +15,8 @@ CLOSED = {
     ('REALDEMOS-B09', 1794808928.4621289): 'Docs/REALDEMOS_B09_INSTALLED_20261116.md: approved and installed',
     ('RO-24', 1794778200.15375): 'Docs/CELEBRITY_DIETS_R6_UPLOAD_RECEIPT_20261115.md: final approved and uploaded',
     ('SRM-JV-R2', 1794615244.2982929): 'Superseded by Joint Vigor round 4 production on M6',
+    ('RA-17', 1796149364.4355478): 'Dan provided R8 picks; R9 production moved to M2',
+    ('RA-18', 1796097161.1249778): 'Dan approved R6 graphics; R7 presenter revision is in production on M6',
 }
 
 def title(job, catalog, registered=None):
@@ -67,6 +72,17 @@ def reconcile(hosts):
               if j['title'] != j['id']}
     route = macs['m6'].get('route') or {}
     titles.update({k:v for k,v in route.get('titles',{}).items() if v})
+    # The two Macs can retain different rounds of the same job.
+    for jobs in lookup.values():
+        for ident, job in jobs.items():
+            if 'with-dan' not in job['states']:
+                continue
+            stamp = job.get('waitingSince', 0)
+            if (ident, stamp) in CLOSED or any(other.get('lastWork', 0) > stamp or
+                   ('with-dan' in other['states'] and other.get('waitingSince', 0) > stamp)
+                   for peers in lookup.values() for other in [peers.get(ident, {})]
+                   if other and other is not job):
+                job['states'].remove('with-dan')
     requests = {}
     pending = []
     shared = []
@@ -89,8 +105,13 @@ def reconcile(hosts):
         if status=='needs-dan' and item.get('question') and item.get('link'):
             # A later edit registration is more recent than this handoff.
             if not any(j.get('lastWork',0)>item['ended'] for j in matching):
-                requests[ident] = dict(id=ident,title=round_title,question=item['question'],link=item['link'])
+                requests[ident] = dict(id=ident,title=round_title,question=item['question'],link=item['link'],waitingSince=item['ended'])
         if status not in ('queued','claimed'):
+            continue
+        # Dan paused DS-51 R2 on Nov 17; its unclaimed disabled registration
+        # is saved work, not an actionable waiter. Preserve other rows and claims.
+        if (ident == 'DS-51' and item['round'] == 2 and status == 'queued'
+                and not item['enabled'] and not item.get('owner')):
             continue
         info = 'Waiting in production queue' if status=='queued' else 'Claimed by production worker'
         if not item['enabled']:
@@ -129,3 +150,73 @@ def reconcile(hosts):
                 shared.append(j['title']+' · '+h.upper()+' · '+status)
     shared.extend(titles.get(ident) or 'Project name needs checking' for ident in route.get('line',[]) if ident not in assigned)
     return hosts,list(requests.values()),pending,shared,titles
+
+# Exact handoffs retired by a newer decision or moved to publishing setup.
+# Do not mask a later edit round or change an editor's registry.
+REVIEW_DISPOSITIONS = {
+    ('SL-36', 1796047805.716521): ('setup', 'Man Boobs Short 3',
+        'Edit approved. Shorts 1 and 2 are scheduled; Short 3 needs only a publishing cover.',
+        'http://127.0.0.1:9983/', 'Docs/SL36_SETUP_RECEIPT_20261130.md'),
+    ('DS-50', 1795043031.895): ('setup', 'Why I Sleep At 63 Degrees',
+        'Edit cleared. Only the publishing cover choice remains.',
+        'http://127.0.0.1:9986/#ds50', 'Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md'),
+    ('DS-106', 1795043031.824639): ('held', 'The Best Protein Snack Costs $2 And Comes In A Can',
+        'Held for audio repair. The current default is not to publish as-is.',
+        'http://127.0.0.1:9814/', 'Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md'),
+    ('DS-51', 1795230740.119435): ('held', '3 Ways To Lose Fat Without Losing Muscle',
+        'Publishing is held on the voice checks. Keep the hold unless you want to choose an audio alternative or approve as-is.',
+        'http://127.0.0.1:9817/', 'Docs/FOUR_CONTENT_SETUP_RECEIPT_20261130.md'),
+    ('RO-09', 1796000887.359924): ('held', 'Pushup Masterclass: 6 Levels From Beginner To Advanced',
+        'The silent draft was rejected. Needs spoken narration or filmed A-roll before editing resumes.',
+        None, 'Handoffs/video-editing/jobs.json: RO-09 blocked'),
+}
+
+def classify_reviews(hosts, requests, catalog, pending=None):
+    """Apply display-only dispositions to exact old handoffs from either Mac."""
+    edit, setup, held = [], [], []
+    sections = {'setup': setup, 'held': held}
+    for row in requests:
+        ident = row['id']
+        key = (ident, row.get('waitingSince'))
+        disposition = REVIEW_DISPOSITIONS.get(key)
+        if key in CLOSED:
+            for host in hosts.values():
+                for job in (host.get('data') or {}).get('jobs', []):
+                    if ((job['id'], job.get('waitingSince')) == key
+                            and 'with-dan' in job['states']):
+                        job['states'].remove('with-dan')
+            continue
+        record = catalog.get(ident, {})
+        if disposition:
+            kind, title, message, link, _source = disposition
+            card = dict(id=ident, title=title, question=message, link=link)
+            sections[kind].append(card)
+            for host in hosts.values():
+                for job in (host.get('data') or {}).get('jobs', []):
+                    if (job['id'] == ident and job.get('waitingSince') == row.get('waitingSince')
+                            and 'with-dan' in job['states']):
+                        job['states'].remove('with-dan')
+            continue
+        # The release and the catalog can write the same handoff a few seconds
+        # apart. Use the catalog's specific page only on the same review server
+        # and with matching handoff times; never substitute an earlier round.
+        fields = review_fields(record.get('review_question'), record.get('review_url'))
+        if fields and record.get('state') in ('draft_review', 'delivered'):
+            reg_link = row.get('link') or ''
+            stamp, ready = row.get('waitingSince'), record.get('review_ready_at')
+            old, new = urlsplit(reg_link), urlsplit(fields['link'])
+            same_handoff = (
+                isinstance(stamp, (int, float)) and isinstance(ready, (int, float))
+                and abs(stamp - ready) <= 10
+                and (old.scheme, old.netloc) == (new.scheme, new.netloc)
+            )
+            same_url_generic = (reg_link == fields['link']
+                and row.get('question', '').startswith('Ready for your review:'))
+            if same_handoff or same_url_generic:
+                row = {**row, **fields}
+        if row.get('question', '').startswith('Ready for your review:'):
+            if pending is not None:
+                pending.append(row['title'])
+            continue
+        edit.append(row)
+    return edit, setup, held

@@ -144,10 +144,10 @@ class DeliveryGateTests(unittest.TestCase):
         path = self.job / "blind-review.json"
         report = {"sha256": "a" * 64, "reviewer": "Other Reviewer", "reviewer_session": "A1",
                   "reviewed_at": "2026-11-20T16:00:00Z", "method": "Played full export with sound.",
-                  "blind": True, "audio": True, "moving_video": True, "whole_film": True,
+                  "viewing": "continuous-synchronized", "blind": True, "audio": True, "moving_video": True, "whole_film": True,
                   "reviewed_duration_s": 4, "verdict": "PASS", "findings": [],
                   "row_verifications": {"L1": self.verification}}
-        for change in ({}, {"audio": False}, {"reviewer": "Editor"}, {"reviewed_duration_s": 2},
+        for change in ({}, {"viewing": "sampled"}, {"audio": False}, {"reviewer": "Editor"}, {"reviewed_duration_s": 2},
                        {"findings": [{"t": 1.1, "result": "FAIL"}]}, {"sha256": "b" * 64}):
             with self.subTest(change=change):
                 write_json(path, {**report, **change})
@@ -162,7 +162,8 @@ class DeliveryGateTests(unittest.TestCase):
         write_json(self.rows, data)
         evidence = self.job / "sample.json"
         write_json(evidence, {})
-        inputs = {name: fingerprint(evidence) for name in ("manifest", "source_map", "blind_review", "transcript", "gemini", "xreview")}
+        inputs = {name: fingerprint(evidence) for name in ("revision_plan", "revision_review", "rejections", "manifest", "source_map", "blind_review", "transcript", "gemini", "xreview")}
+        inputs["ledger"] = delivery_gate.ledger_fingerprint(evidence)
         inputs.update(rows=fingerprint(self.rows), captions=fingerprint(self.captions))
         checks = {check: {"result": "PASS"} for check in CHECKS}
         checks["rows"] = verify_rows(data, self.review, self.words, 4)
@@ -201,6 +202,8 @@ class DeliveryGateTests(unittest.TestCase):
         digest = fingerprint(self.video)["sha256"]
         evidence = delivery_gate.evidence_dir(self.job, digest)
         evidence.mkdir(parents=True)
+        from test_revision_guard import fixture
+        fixture(self.job, digest)
         source = evidence / "source.json"
         write_json(source, {"kind": "source_ranges", "duration_s": 4,
                             "segments": [{"kind": "cover", "start_s": 0, "end_s": 4, "reason": "Narrated image."}]})
@@ -211,7 +214,7 @@ class DeliveryGateTests(unittest.TestCase):
         write_json(evidence / "blind-review.json",
                    {"sha256": digest, "reviewer": "Reviewer", "reviewer_session": "A1",
                     "reviewed_at": "2026-11-20T16:00:00Z", "method": "Played the export with sound.",
-                    "blind": True, "audio": True, "moving_video": True, "whole_film": True,
+                    "viewing": "continuous-synchronized", "blind": True, "audio": True, "moving_video": True, "whole_film": True,
                     "reviewed_duration_s": 4, "verdict": "PASS", "findings": [],
                     "row_verifications": {"L1": self.verification}})
         write_json(self.rows, {"asked": [self.row]})

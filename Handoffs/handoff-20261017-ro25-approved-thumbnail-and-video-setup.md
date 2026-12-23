@@ -63,3 +63,9 @@ Shorts already have a separate job: **SL-18**, `Handoffs/video-editing/SL-18-was
 
 Read Handoffs/handoff-20261017-ro25-approved-thumbnail-and-video-setup.md in the Abs By AI project. Name this task "I'm 41 Wasted Life LFC Setup". Start only after my completed RO-25 film has been approved and finalized. Use my approved final thumbnail C exactly; do not generate more choices or ask me to pick again. Verify the actual final master and sidecars, then complete /video-setup with backups, packaging, article, platform covers and current Blotato scheduling. Check the October 18 release target against the live calendar and queue. Keep RO-26 after this film and give its setup the real public RO-25 link when available. Preserve the separate SL-18 Shorts job.
 
+
+## Film finalized, October 17, 2026
+
+Dan approved and finalized the exact R7 film: “All right this looks good. Mark, this is finalized and I've already made the handoff for setup”. This supersedes the earlier unfinished-film status. Use the verified project master `/Users/danielrose/Documents/Claude/Projects/Abs By AI/Codex Content Videos/Im 41 Wasted Life - RO-25/Im 41 Wasted Life | codex | 16x9 | RO-25.mp4`, SHA256 `6045ac0e61b6323934477c5c60a3cdca095e658ef689b8493717cf50e82848a7`, runtime711.144s,1920x1080,21313 frames at30000/1001. Matching SRT and chapters are adjacent. `approval.json` and `finalization-manifest.json` bind approval and files. Verified backup: `/Volumes/Extreme/Codex Content Videos/Im 41 Wasted Life - RO-25/`.
+
+Technical QA remains FAIL (seven failing classes, six unmeasured rows), independently recorded separately from human approval. Preserve those reports. The editing task performed no setup, upload, publication or scheduling, and did not create or start a second setup handoff. Review page8925 and temporary VLC copies were retired after filing. Dispatcher remains paused.

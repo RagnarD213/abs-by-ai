@@ -1,4 +1,8 @@
+For an authorized overnight edit, follow [daytime and overnight review pacing](../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing) within this work packet’s target and budget.
+
 Read `_shared/VIDEO-RULES.md` first.
+
+Apply its direct-response editing rule and “Study details do not hold up approved edits” section. An approved spoken line stays locked. Routine study details and transcript uncertainty must not become a queue blocker, pickup requirement or repeat approval; resolve optional graphic details and continue the edit.
 
 # UNATTENDED RUN: read this before the job
 

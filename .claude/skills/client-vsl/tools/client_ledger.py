@@ -11,11 +11,12 @@ The ledger is `<job>/CLIENT-LEDGER.json` in the PRIVATE client job folder. No cl
   init     JOB --client NAME
   source   JOB --kind brief|doc|message|picks|ours --date YYYY-MM-DD --ref URL_OR_ID --copy FILE [--title T]
   recheck  JOB SID NEWCOPY          a client doc was fetched again: has it changed since we itemized it?
+  resolve  JOB SID CHANGE --item ID|--non-instruction --reason WHY
   add      JOB --source SID --type note|rule|promise|approval|question --where W --quote "verbatim words"
   itemized JOB SID                  every instruction in this source now has an item
   done     JOB ID --at T --evidence FILE [--fix TEXT]
   waive    JOB ID --source SID --client-words "verbatim"     only the client's own words can drop an item
-  supersede JOB ID --by ID2
+  supersede JOB ID --by ID2 --reason WHY
   review   JOB ID --result pass|fail --at T --by NAME        the independent reviewer's verdict
   sweep    JOB --through REF --client-messages N              the whole thread was read to its newest message
   lint     JOB FILE...              "approved by <client>" claims must cite an approval item, e.g. [L12]
@@ -24,7 +25,7 @@ The ledger is `<job>/CLIENT-LEDGER.json` in the PRIVATE client job folder. No cl
                 --milestone-ledger FILE checks a partial delivery against JOB's original client sources.
   report   JOB --for dan|reviewer|client
 """
-import argparse, datetime, hashlib, json, os, re, sys
+import argparse, datetime, difflib, hashlib, json, os, re, sys
 from pathlib import Path
 
 from delivery_gate import require_receipt
@@ -96,6 +97,11 @@ def cmd_init(a):
     print("ledger created:", lpath(a.job))
 
 
+def document_key(ref):
+    match = re.search(r"/document/d/([\w-]+)", ref)
+    return match[1] if match else ref
+
+
 def cmd_source(a):
     L = load(a.job)
     cp = os.path.abspath(a.copy)
@@ -105,6 +111,16 @@ def cmd_source(a):
     L["sources"].append({"id": sid, "kind": a.kind, "date": a.date, "ref": a.ref, "title": a.title or "",
                          "copy": os.path.relpath(cp, a.job), "sha256": sha(cp), "itemized": False,
                          "added": now().isoformat()})
+    if a.kind == "doc":
+        previous = next((x for x in reversed(L["sources"][:-1])
+                         if x["kind"] == "doc" and document_key(x["ref"]) == document_key(a.ref)), None)
+        if previous:
+            old = Path(copy_abs(a.job, previous))
+            if sha(old) != previous["sha256"]:
+                sys.exit("Earlier source changed on disk. Restore its original copy before intake.")
+            current = L["sources"][-1]
+            current["compared_to"] = previous["id"]
+            current["pending_changes"] = source_changes(old, Path(cp))
     save(a.job, L)
     print(sid, "registered. Now add one item per instruction in it, then: itemized JOB", sid)
 
@@ -113,22 +129,77 @@ def cmd_recheck(a):
     L = load(a.job)
     s = src(L, a.sid)
     new = sha(a.newcopy)
+    if sha(copy_abs(a.job, s)) != s["sha256"]:
+        sys.exit("Registered source changed on disk. Restore its original before comparing.")
     if new == s["sha256"]:
         s["rechecked"] = now().isoformat()
         save(a.job, L)
         print(a.sid, "unchanged")
         return
-    old = set(norm(x) for x in open(copy_abs(a.job, s), encoding="utf-8", errors="replace").read().splitlines())
-    added = [x for x in open(a.newcopy, encoding="utf-8", errors="replace").read().splitlines()
-             if x.strip() and norm(x) not in old]
-    os.replace(a.newcopy, copy_abs(a.job, s))
+    previous = Path(copy_abs(a.job, s))
+    # Preserve the old words and do not consume the caller's new download.
+    archive = Path(a.job) / "client" / "history" / s["id"]
+    archive.mkdir(parents=True, exist_ok=True)
+    saved = archive / (s["sha256"] + ".txt")
+    if not saved.exists():
+        saved.write_bytes(previous.read_bytes())
+    if sha(saved) != s["sha256"]:
+        sys.exit("Source history does not match the previous digest")
+    changes = source_changes(saved, Path(a.newcopy))
+    s.setdefault("history", []).append({"copy": str(saved.relative_to(a.job)), "sha256": s["sha256"],
+                                         "next": new, "changes": changes})
+    s.setdefault("pending_changes", []).extend(changes)
+    staged = previous.with_name(previous.name + ".incoming")
+    staged.write_bytes(Path(a.newcopy).read_bytes())
+    if sha(staged) != new:
+        sys.exit("Download changed during intake")
+    os.replace(staged, previous)
     s.update(sha256=new, itemized=False, rechecked=now().isoformat())
     save(a.job, L)
-    print(f"CLIENT CHANGED {a.sid} since we itemized it. {len(added)} new or changed lines:")
-    for x in added:
-        print("  +", x.strip()[:200])
-    print("Add an item for each new instruction, then: itemized JOB", a.sid)
+    for change in changes:
+        print(json.dumps(change, ensure_ascii=False))
     sys.exit(2)
+
+
+def source_changes(before, after):
+    """Compare all paragraphs in order, including repeated lines, removals and inline additions."""
+    def lines(path):
+        return [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    a, b = lines(before), lines(after)
+    changes = []
+    def keys(lines):
+        # Ignore list bullets and whitespace introduced by different export formats.
+        return [re.sub(r"\s+", " ", re.sub(r"^[*•]\s+", "", line)) for line in lines]
+    for tag, i, j, k, l in difflib.SequenceMatcher(None, keys(a), keys(b), autojunk=False).get_opcodes():
+        if tag == "equal":
+            continue
+        for offset in range(max(j-i, l-k)):
+            old = a[i+offset] if i+offset < j else ""
+            new = b[k+offset] if k+offset < l else ""
+            changes.append({"old": old, "new": new, "line": k+offset+1 if new else None})
+    return changes
+
+
+def cmd_resolve(a):
+    ledger = load(a.job)
+    source = src(ledger, a.sid)
+    if a.item and a.non_instruction:
+        sys.exit("Choose a ledger item or a non-instruction, not both")
+    if not a.reason.strip():
+        sys.exit("Give the specific reason for this decision")
+    changes = source.get("pending_changes", [])
+    if not 1 <= a.change <= len(changes):
+        sys.exit("Choose an outstanding change number from the current report")
+    change = changes[a.change-1]
+    if a.item:
+        note = item(ledger, a.item)
+        if note["source"] != a.sid or not change["new"] or norm(change["new"]) not in norm(note["quote"]):
+            sys.exit("Cite the complete revised paragraph in this source, including appended instructions")
+    elif not a.non_instruction:
+        sys.exit("Link the new instruction or document a non-instruction or removal")
+    source.setdefault("decisions", []).append(dict(change, item=a.item, reason=a.reason))
+    changes.pop(a.change-1)
+    save(a.job, ledger)
 
 
 def cmd_add(a):
@@ -138,7 +209,7 @@ def cmd_add(a):
         sys.exit("a note, rule, approval or question must come from the CLIENT's own source, not ours")
     if a.type == "promise" and s["kind"] != "ours":
         sys.exit("a promise is something WE wrote: register our sent message with --kind ours")
-    if not quote_in(a.job, s, a.quote):
+    if not a.quote.strip() or not quote_in(a.job, s, a.quote):
         sys.exit(f"QUOTE NOT FOUND in {a.source}. Items carry the source's exact words, never a paraphrase.")
     iid = f"L{len(L['items']) + 1}"
     L["items"].append({"id": iid, "source": a.source, "type": a.type, "where": a.where, "quote": a.quote.strip(),
@@ -150,6 +221,12 @@ def cmd_add(a):
 def cmd_itemized(a):
     L = load(a.job)
     s = src(L, a.sid)
+    if s.get("pending_changes"):
+        for n, change in enumerate(s["pending_changes"], 1):
+            print(n, json.dumps(change, ensure_ascii=False))
+        sys.exit("Resolve each source change before marking it itemized. Deletion is not a waiver.")
+    if any(i["source"] == a.sid and not i["quote"].strip() for i in L["items"]):
+        sys.exit("Every instruction needs a nonempty verbatim quote")
     if not any(i["source"] == a.sid for i in L["items"]) and not a.empty:
         sys.exit("no items cite this source. If it truly holds no instruction, pass --empty")
     s["itemized"] = True
@@ -174,7 +251,7 @@ def cmd_waive(a):
     s = src(L, a.source)
     if s["kind"] == "ours":
         sys.exit("only the client's own written words can waive an item")
-    if not quote_in(a.job, s, a.client_words):
+    if not a.client_words.strip() or not quote_in(a.job, s, a.client_words):
         sys.exit("CLIENT WORDS NOT FOUND in that source. Dan's approval or our judgement cannot waive a client item.")
     i.update(status="waived", waived_by=a.source, client_words=a.client_words.strip())
     save(a.job, L)
@@ -184,9 +261,13 @@ def cmd_waive(a):
 def cmd_supersede(a):
     L = load(a.job)
     i, j = item(L, a.id), item(L, a.by)
+    if a.id == a.by or src(L, j["source"])["kind"] == "ours" or j["status"] == "superseded":
+        sys.exit("A live, distinct client instruction is required")
+    if not a.reason or not a.reason.strip():
+        sys.exit("Specify the exact conflict and the prior requirements that remain in force with --reason")
     if src(L, j["source"])["date"] < src(L, i["source"])["date"]:
         sys.exit("the superseding item must come from a later source")
-    i.update(status="superseded", superseded_by=a.by)
+    i.update(status="superseded", superseded_by=a.by, rationale=a.reason)
     save(a.job, L)
     print(a.id, "superseded by", a.by)
 
@@ -230,6 +311,17 @@ def cmd_lint(a):
 
 def cmd_gate(a):
     L = load(a.job)
+    if a.stage in ("build", "review", "deliver"):
+        from revision_guard import plan_check
+        try:
+            plan_check(Path(a.job), load(a.job, Path(a.job)/"revision-plan.json"),
+                       load(a.job, Path(a.job)/"rejected-sources.json"), L)
+        except (KeyError, TypeError, AttributeError, OSError, ValueError, SystemExit) as exc:
+            revision_error = f"Check cumulative revisions with revision_guard.py JOB: {exc}"
+        else:
+            revision_error = None
+    else:
+        revision_error = None
     if a.milestone_ledger:
         if a.stage not in ("review", "deliver"):
             sys.exit("--milestone-ledger applies only to review or delivery")
@@ -244,7 +336,7 @@ def cmd_gate(a):
         ):
             sys.exit("Milestone ledger items must match the original client instructions")
         L["items"] = scoped_items
-    fail = []
+    fail = [revision_error] if revision_error else []
     if not L["sources"]:
         fail.append("no client source registered (brief, feedback docs, every client message with an instruction)")
     for s in L["sources"]:
@@ -253,7 +345,7 @@ def cmd_gate(a):
             fail.append(f"{s['id']}: word-for-word copy missing ({s['copy']})")
         elif sha(p) != s["sha256"]:
             fail.append(f"{s['id']}: copy edited after registration; use recheck")
-        if not s["itemized"]:
+        if not s["itemized"] or s.get("pending_changes"):
             fail.append(f"{s['id']} ({s['title'] or s['ref']}): not fully itemized")
     last = L["sweeps"][-1] if L["sweeps"] else None
     if not last:
@@ -353,10 +445,13 @@ def cmd_report(a):
             print(f"{n}. {i['where']}: {what}" + (f" (now at {i['film_time']})" if i.get("film_time") else ""))
     else:
         print(f"# Client ledger: {L['client']}\n")
+        for source in L["sources"]:
+            for n, change in enumerate(source.get("pending_changes", []), 1):
+                print(f"{source['id']} change {n} (unresolved): {json.dumps(change, ensure_ascii=False)}")
         print("| # | Type | Source | Where | Words | Status | Film time | Reviewer |\n|---|---|---|---|---|---|---|---|")
         for i in rows:
             print(f"| {i['id']} | {i['type']} | {i['source']} {S[i['source']]['date']} | {i['where']} | "
-                  f"{i['quote'][:120]} | {i['status'].upper()} | {i.get('film_time', '')} | "
+                  f"{i['quote']} | {i['status'].upper()} | {i.get('film_time', '')} | "
                   f"{i.get('review', {}).get('result', '')} |")
         n_open = sum(1 for i in rows if i["status"] == "open")
         print(f"\n{n_open} open of {len(rows)}.")
@@ -377,6 +472,8 @@ def main():
     c("source", cmd_source, (["--kind"], dict(required=True, choices=KINDS)), (["--date"], dict(required=True)),
       (["--ref"], dict(required=True)), (["--copy"], dict(required=True)), (["--title"], {}))
     c("recheck", cmd_recheck, (["sid"], {}), (["newcopy"], {}))
+    c("resolve", cmd_resolve, (["sid"], {}), (["change"], dict(type=int)),
+      (["--item"], {}), (["--non-instruction"], dict(action="store_true")), (["--reason"], dict(required=True)))
     c("add", cmd_add, (["--source"], dict(required=True)), (["--type"], dict(required=True, choices=TYPES)),
       (["--where"], dict(required=True)), (["--quote"], dict(required=True)))
     c("itemized", cmd_itemized, (["sid"], {}), (["--empty"], dict(action="store_true")))
@@ -384,7 +481,7 @@ def main():
       (["--fix"], {}))
     c("waive", cmd_waive, (["id"], {}), (["--source"], dict(required=True)),
       (["--client-words"], dict(required=True)))
-    c("supersede", cmd_supersede, (["id"], {}), (["--by"], dict(required=True)))
+    c("supersede", cmd_supersede, (["id"], {}), (["--by"], dict(required=True)), (["--reason"], {}))
     c("review", cmd_review, (["id"], {}), (["--result"], dict(required=True, choices=("pass", "fail"))),
       (["--at"], dict(required=True)), (["--by"], dict(required=True)))
     c("sweep", cmd_sweep, (["--through"], dict(required=True)),

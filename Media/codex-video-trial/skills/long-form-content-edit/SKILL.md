@@ -22,7 +22,7 @@ When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, 
 
 On studio shots, put teaching graphics, photos and clips inside the TV or video wall. Review the whole cut for repeated visuals and give each distinct after-photo beat a new verified original. Follow the [shared studio rule](../../../../.claude/skills/_shared/VIDEO-RULES.md#studio-graphics-stay-inside-the-screen).
 
-Use a single phone-readable gray disclosure at the absolute bottom center of the frame for generated people or misleading evidence. Follow the [shared scene disclosure](../../../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures) for the exact moving, still and live-presenter variants.
+Use the [shared full-screen disclosure rule](../../../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures). Keep all presenter, TV and comparison shots free of AI text.
 
 Choose the next review milestone using [daytime and overnight review pacing](../../../../.claude/skills/_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting, resuming and before pausing an edit. Check the [overnight rule](../../../../Docs/rules/video-editing.md#overnight-editing-and-provisional-motion-tests-dan-2026-12-17) before stopping on frames, including an unanswered evening request. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
 

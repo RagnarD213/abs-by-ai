@@ -1,5 +1,7 @@
 # RO-13 "Can You Drink Alcohol And Still Have Abs?" setup receipt (2026-10-05)
 
+**October 17 queue update:** Dan authorized removing the last scheduled video to secure RO-25 for Sunday October 18 at 9 AM Chicago time. RO-13's four December 30/31 Blotato schedules were saved in `Docs/RO25_CAPACITY_REMOVED_RO13_20261017.json`, removed, and verified absent. RO-13 is now on the existing video waitlist for its original Wednesday December 30 YouTube slot; the normal top-up must restore it when capacity opens. Earlier schedule statements below are historical and no longer describe the live queue.
+
 **Current release slot (updated 2026-10-07): Sunday Nov 15, 2026 at 9 AM CST (15:00Z).** All four original Blotato schedule IDs below were moved from Wednesday Oct 21 and read back at the new time. The original setup date below is historical. Do the post-release thumbnail, captions and article steps on Nov 15. Do not release SL-10 Shorts before their parent video.
 
 **YouTube first:** Facebook, Instagram and TikTok moved again to Mon Nov 16 at 9 AM CST. Confirm the YouTube video is public before those social posts release. The Sunday time above now applies to YouTube only.

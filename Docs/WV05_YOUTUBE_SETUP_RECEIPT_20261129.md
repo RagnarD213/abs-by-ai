@@ -70,7 +70,7 @@ Carried directly from `/Volumes/Extreme/_edit_work/WV-05/round5/DELIVERY.md`, `I
   6. `junk:repeated_take` (FAIL): Rapid recognizer flagged two fragments at `6:26.18` (*"cravings quiet"*) and `6:27.90` (*"Weeks 3"*); both are intact parts of the intended lines matching the approved Round 3 pickup at `r = 0.99939` waveform correlation and zero measured lag.
 - **Full independent picture review (`INDEPENDENT-REVIEW.md`):** Cleared the exact hash for Dan's review — 322/322 cut boundaries, 12 chronological sheets (300 frames), 656 image verdicts (334 clean, 322 expected, 0 open defects), 0 black frames, 0 presenter freezes, hair clearance ≥ 74 px on revised camera segments. Audio inspection was offline/silent (no audible speaker listening pass claimed).
 - **Unlisted staging clearance:** Permitted under current setup rules following Dan's explicit approval of the exact Round 5 file (*"Approved. Gemini handoff for setup"*) and the WV-04 (`REWjK3AA7Xc`) checkout-upsell precedent (which carried similar automated House-bass tone, slow-pacing, and pause-flag failures into an Unlisted staging upload). No public release, paid ad campaign, or live funnel activation occurred.
-- **OPEN HOLD BEFORE LIVE FUNNEL PLACEMENT — N10 Quantitative Comparison (`7:30.817–7:39.359`):** The retained N10 bar graphic compares **"60 To 70%"** for *"Great Again T Alone"* against **"Complete"** for *"Stacked With Eternal Burn"*. Per Dan's approval scope, this separate release clearance remains **OPEN**. Do not enable this video in the live checkout funnel until Dan either explicitly clears N10 as-is or authorizes a revision removing the quantified bar comparison.
+- **Cleared for the live funnel, November 30.** Dan approved the existing 60–70% graphic at 7:31–7:39 as filmed.
 
 ## Watch-Page Silent Spot-Check & Paused Sound-Ready Handoff
 
@@ -97,7 +97,7 @@ Carried directly from `/Volumes/Extreme/_edit_work/WV-05/round5/DELIVERY.md`, `I
   - Post-purchase Upsell 1 (`WV-04`, Prepaid Packs, `https://youtu.be/REWjK3AA7Xc`)
   - **Post-purchase Upsell 2 (`WV-05`, Eternal Burn AM/PM, `https://youtu.be/VNnMIqJeVaU`)** — 1-set ($97), 3-set ($147), or 6-set ($247) AM + PM bundles (`eternal-burn-am` + `eternal-burn-pm` in SixPackAbs Shop Theme)
   - Post-purchase Upsell 3 (`WV-06`, Electro-Creatine) → Post-purchase Upsell 4 (`WV-07`, Abs By AI) → `/pages/great-again-t-thank-you` (`templates/page.gat-thanks.liquid`, currently holding `<div id="gat-upsell" hidden></div>` placeholder)
-- **Live activation status:** **Not live.** Post-purchase upsell pages are not built yet and remain separate checkout rollout work. Preserve the **N10 quantitative comparison hold (7:31–7:39)** before enabling `VNnMIqJeVaU` in live checkout.
+- **Funnel installation:** The unchanged R5 is configured for step 2 in staging. Dan cleared the comparison graphic for live use on November 30. Production checkout activation is tracked separately.
 
 ## Registry & Queue State
 

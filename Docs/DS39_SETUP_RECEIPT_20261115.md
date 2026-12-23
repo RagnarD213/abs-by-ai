@@ -1,0 +1,77 @@
+# DS39 setup checkpoint, November 15, 2026
+
+**Stage:** setup complete. Dan approved real-photo Round2 A, installed in both platform layouts. All four publishing assets uploaded and full-download hash verified. Exactly one complete package is on the shared publishing waiting list, not live scheduled or published. Planned Tuesday January12,2027 at6PM Central, subject to capacity. Blotato199/200, four posts need four spaces. Edit queue/master remains FINALIZED until actual four post schedules exist.
+
+## Completed setup after Cover A approval
+
+Dan: "Let's go with A. Finish the setup and get it in the queue." All four unchanged approved A originals are installed under `Short-form video content/covers/approved-ds39/` with picks.json. Real source studio-gray-4. Instagram PNG SHA256 `4c893b9ef8a067130122d10ecd89994e0a144b6cf34074170b38a93d4f2c18c9`; YouTube JPEG SHA256 `a2eb703f6692e76bbcd78cfa98a19b9900be1adc181e1508f36ec3c9294b2db0`,326,797bytes. Both1080x1920. Active review now shows approved A and waitlist status; previous choices preserved. No new cover change or further approval needed.
+
+Master R5 SHA256 remains `96a911f4ef25c9b0f08e140835727ec1dbcddb127591d63b98e8a7701186e64f`. TikTok derivative has1903frames versus1902source,2976unchanged audio packets, no full-decode errors, cover PSNR51.756dB and visually confirmed first frame A. All1902 decoded original picture frames match exactly after the extra cover; raw video packet payloads differ after remuxing, so raw video-packet identity is not claimed. AAC demux bytes are identical. Verification waited normally for the M2 memory budget, then completed; no other build was interrupted or limits bypassed. No audible listen claimed.
+
+| Hosted asset | Bytes | SHA256 | Verified public URL |
+|---|---:|---|---|
+| instagram | 615956 | `4c893b9ef8a067130122d10ecd89994e0a144b6cf34074170b38a93d4f2c18c9` | https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/f7dd3b2f-9ee8-423b-89f9-81b4027c36ae.png |
+| youtube | 326797 | `a2eb703f6692e76bbcd78cfa98a19b9900be1adc181e1508f36ec3c9294b2db0` | https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/6b8e8a75-e558-43b4-bb61-ad210b4d0281.jpg |
+| master | 81270027 | `96a911f4ef25c9b0f08e140835727ec1dbcddb127591d63b98e8a7701186e64f` | https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/5ad191d4-fc80-40d6-97f9-be2d1adf8d5e.mp4 |
+| tiktok | 81330187 | `682c8082f1b272cdfbf1b5bd1d8281841c9ed74b0684d89d454c58c722aae464` | https://database.blotato.io/storage/v1/object/public/public_media/a836fa29-cde6-464e-8712-36d8a0de9f32/fa4f73d9-a74a-4b1a-8896-48c0125daf82.mp4 |
+
+Each asset's full public download was hashed, not only HEAD checked. No organic native YouTube upload or holding copy was created. Before and after live cover audits report199posts, zeroissues; organic ad scans CLEAN. All four generated payloads pass existing cover/organic guards, correct accounts, TikTok timestamp0, false synthetic flags for real moving footage with illustrative food stills. Actual FB cover SHA256 is in both Mac source registries and live installers, with the exact unique caption first line. The Instagram-only COACH automation remains on Instagram; Facebook's prepared direct site CTA avoids promising an unsupported Facebook comment DM. No creative rewrite.
+
+Config: `scripts/blotato/configs/ds39-chatgpt-coach.json`. Exactly one read-back shared waiting-list entry at index95, jobDS-39, kindshort, kitchenfalse/gymfalse, no release hold. Saved main `2027-01-13T00:00:00.000Z`, Tuesday January12 at6PM America/Chicago. Date checked against fresh live queue, both Macs' configs and dated calendar; Dec10's approved5PM exception already consumes its evening slot. Calendar Jan12 evening now reserves DS39. Normal helper dry run refuses203/200 as expected; no --apply or post-create call was made. The existing shared top-up owns actual queueing in list order and may move the planned date. No per-video automation.
+
+Master/SRT backups were already verified. Approved A covers and TikTok derivative now also have hash-matched Drive backups in the same [approved files folder](https://drive.google.com/drive/folders/1WHUwrmdWmiCxB2uqHsIjzJ5n1p0SvrK2). Drive returned matching actual sizes/SHA256 for all final assets. Finished derivative, covers, config and verification records are also filed under this job's project and Extreme setup/final-A, copied with fsync and full SHA256 re-read. Credentials and pending upload tokens excluded. Paid generation this phase $0.
+
+Pinned question remains "Which would you try first: AI calorie tracking, a workout program, or a meal plan?" for the existing post-release routine. Dedicated Short article uses the existing post-release300-500word routine or recorded skip. Actual four-platform public tiles/FB application, pinned question and article are release checks, not verified now. YouTube tags and English SRT are prepared; native application/readback needs the released YouTube id and is not claimed complete. Raw35PASS/4FAIL film records remain unchanged and owner approval remains explicit.
+
+Historical preparation checkpoints follow; pending-pick language below is superseded by this completed phase.
+
+## Current cover revision: four real photos, Round2
+
+Dan rejected every initial cover and requested exactly four new designs, all using real photos with the strongest ab definition. His exact title is "How to Get Abs with AI." and small bottom line "Real abs built with AI coaching.", with an arrow pointing to the abs. This job-specific instruction overrides the default five-choice/AI mix and usual title capitalization. It changes covers only, not the approved video or publishing title.
+
+Current review: http://127.0.0.1:9567/covers-setup.html?round=2. Active choices A, B, C, D; both Instagram and YouTube layouts per choice. Initial X1-X5 rejected, no selection or installation. Older blind files/keys are preserved as history, not active picks. Current all-real photographs are excluded from model comparison; do not log them as AI-model wins.
+
+Compared153 canonical finished real-photo candidates in six full sheets, then twelve enlarged physique comparisons. Selected studio-gray-4, studio-blue-145, studio-blue-11 and studio-white-13 for deep clear abs, extended torsos, intact heads and appropriate expressions. Four distinct poses/layouts: yellow/charcoal bold, cream/orange editorial, navy/cyan and royal-blue/white. Sources are previously approved, already retouched real studio-shoot photographs. Their existing appearance is preserved with ordinary crop/resampling/compositing; no new face/body retouching, reshaping or generative imagery. Camera originals, finalized sources and cutouts are individually SHA256-recorded in `round2/photo-provenance.json`. No new generation, paid API or image comparison is needed for this explicitly all-real revision.
+
+M2 workspace: `/Volumes/Extreme/_edit_work/DS-39-setup/round2`. Recipes `build-real-r2.py` and `install-real-r2.py`; current originals/hashes in `layout-manifest.json`, served assets in `review-assets.json`, exact request in `revision-request.json`. Private QA copy under `Media/codex-video-trial/DS39-R5/records/setup/round2`. All eight files1080x1920 RGB; YT JPEGs under2MB. Measured text boxes clear mapped hair/face and abs bounds; all copy remains in IG's profile crop; arrow tips are on opaque person pixels and inside visually inspected abs bounds. One initial C arrow pointed outside the torso and was corrected before delivery. Root inspected every native layout, phone/grid previews and actual390px/1280px page screenshots. Full HTTP SHA256/decode checks match all eight originals; all pairs/images load, no horizontal overflow or JS errors. Static gallery has no players/playback. Managed M2 service and guarded M6 mirror refreshed and verified. Initial gallery archived separately, video master preserved.
+
+Await Dan's actual A/B/C/D pick. Continue setup using the chosen original platform files from round2/designed; do not use a rejected X label or normalized blind asset. Draft copy, approved R5 and verified backups stay valid. No social upload, active queue config, waiting-list entry, saved release date or schedule yet. Queue/master FINALIZED. Remaining upload/queue and post-release steps below still apply after his pick. Historical first-cover checkpoint follows.
+
+Cover review: http://127.0.0.1:9567/covers-setup.html. Five neutral labels, X1-X5, each paired Instagram and YouTube. Initial mix: two AI Dan topic actions, one original studio photograph composited onto a separately generated background, two history-guided discretionary concepts. Same two-line title-case headline: "Let AI Be / Your Coach". No cover pick is inferred from approval of the video.
+
+Approved master: `Short-form video content/ChatGPT Coach - DS-39/ChatGPT Coach SFC R5 - off the cuff.mp4`. SHA256 `96a911f4ef25c9b0f08e140835727ec1dbcddb127591d63b98e8a7701186e64f`, 81,270,027 bytes, 1080x1920, 1902 frames at 30000/1001, 63.4634 seconds. B/R5 Baseline colour and D/Fuller Bass voice remain locked. Approval message `01a1e10f-966a-7ad0-9e71-7c404d2c9339`: "Okay looks good. This is approved. Proceed to setup". Preserve raw 35PASS/4FAIL and independent technical DOES NOT SHIP records; owner approval does not change any measurement. No video repair is requested now.
+
+## Backups verified
+
+- Project final and SRT preserved. Extreme master/SRT re-read SHA256 matches; receipt in setup workspace `extreme-backup.json`.
+- [Google Drive backup folder](https://drive.google.com/drive/folders/1WHUwrmdWmiCxB2uqHsIjzJ5n1p0SvrK2), actual anyone-with-link reader permission verified by connector metadata.
+- Drive master ID `1tR9o9CGzIKRSzLamkV_wF7rRMNY4j7Tu`, 81,270,027 bytes, MD5 `d7847782bd8b3a4ea05781086b84e85b`, SHA256 as above.
+- SRT ID `1X1OWZj83lDZl5hzmURWO6ZPJZjnIV9-W`, 3944 bytes, MD5 `ea434a23d01d6173da373276f65f97e6`, SHA256 `cf30960975959faa7b09e7bb05e8d39f08657b0fe6ee04d1f65e1346de9a3b14`.
+- Connector confirmed IDs, parents and byte counts; existing rclone `lsjson --hash` returned the uploaded files' matching MD5/SHA256. Full record: `backup-verification.json`. No duplicate backup upload is needed.
+
+## Cover generation and checks
+
+Authoritative setup workspace on M2: `/Volumes/Extreme/_edit_work/DS-39-setup`. Storage selected by workdir admission after M6 could not retain the required 80 GB internal reserve. This setup is exempt from video edit slots; no other editor was interrupted.
+
+Actual Google subscription attempt opened Flow in an owned Chrome tab and observed its live page title. Chrome MCP/control tools were unavailable; Chrome AppleScript JavaScript was disabled (error12) and System Events assistive access was denied(-1719). No settings, permissions or account changes, no generation submitted, no claim about credits or output quality. Attempt saved in `google-access-attempt.json`; owned tab closed. Existing Codex subscription helper generated the five alternatives. No paid asset API used. Subscription helper reported 124,302 tokens across five calls; monetary subscription allocation is not exposed. Three unavailable Google comparison designs are not invented. Supported blind-tool comparison-unavailable evidence is attached.
+
+Five designs and ten original platform layouts are 1080x1920 RGB; all YouTube JPEGs under 2 MB. Original real-photo face/body pixels are composited with ordinary resampling, never AI-repainted. Root personally inspected all native platform layouts and phone/grid previews for face, hands, props, hair, clear abs, readable typography and relevant action. Three AI-person concepts carry AI-Generated chips, clear of face and abs; the harmless food/object concept and the real-person/background composite carry no misleading food disclosure. Internal provenance retained. All source images and private keys stay outside the review web root.
+
+`blind-set/.blind-key.json` and `private-layout-map.json` are private installation records. The stable X1-X5 set must not be reshuffled after delivery. Selected finals come from the designed originals, never the smaller normalized blind copies. Review assets use neutral names only. `served-cover-hashes.json` records full original asset hashes. `cover-review-check.json` verifies every one of ten served assets by full HTTP download/SHA256/decode, paired platform order, phone390px and desktop1280px layout, image loading and no JavaScript errors. Static gallery has no media players and performs no playback. Existing video page/media/check records preserved; its status now reflects Dan's subsequent approval and links to covers.
+
+## Publishing package prepared
+
+Draft `ds39-config-draft.json` remains outside live queue configs, with cover URLs, uploaded media URLs and release date deliberately unset. Title: **He Hired ChatGPT As His Coach For A Year. He's Right.** Dedicated organic Short, classified from the approved ending directing viewers to Abs By AI for seven days free, with no button-below CTA; draft passes organic ad guard. Source path retained. AI flag false under the still-image/real-moving-footage rule. No chapters for this 63.5-second Short.
+
+Caption drafted by the separate clean Dan-voice writer from actual Dan passages and approved transcript. One factual clarity correction changed "AI photos" to "AI to track your calories from a photo". No invented personal story, result or fabricated calorie demonstration. Platform routing uses the organic absbyai.com root, campaignchatgpt-coach, mediumshort, contentds-39. Comment keyword COACH, never AI. Facebook/Instagram retain comment CTA; TikTok uses link in bio; YouTube has the tracked root link. No em/en dashes in copy.
+
+Pinned comment: "Which would you try first: AI calorie tracking, a workout program, or a meal plan?" Posts and pins after release through the existing routine. Article: dedicated Short, nothing to write at setup; existing post-release routine writes 300-500 words when searchable or records a reason to skip.
+
+## Continue after the actual cover pick
+
+1. Log Dan's neutral choice with blind.py pick and preserve chosen original IG/YT files/hashes. Install only his selected cover, no new R5 approval request.
+2. Build the TikTok cover-first derivative, inspect actual first frame, retain exact approved master separately. Upload master, derivative and platform covers through Blotato; re-download and hash-verify each. Register FB cover in repository and live installer; verify source URLs decode and YouTube JPEG stays under 2 MB.
+3. Run live cover audit and organic ad scan before/after actual queue work. Recheck shared dated release calendar, actual four-account schedule conflicts and capacity. Use organic_short_queue.py and Blotato-only public release, with IG67203, FB47105/page1294282227094660, TikTok58181, YouTube46963. No native holding upload and no retired Instagram mirror.
+4. If capacity is full, finish the complete package/config/uploads and add it to the existing shared video waitlist, with receipt. No per-video automation. Mark UPLOADED only after the required setup/upload/queue state is verified; otherwise retain FINALIZED. Existing post-release cover checks must verify actual public tiles, not just saved URLs.
+
+No social release slot has been reserved, no active config or waitlist entry has been installed, and no release is promised at this checkpoint.

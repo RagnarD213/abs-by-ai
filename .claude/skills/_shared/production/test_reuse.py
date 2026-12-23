@@ -24,6 +24,16 @@ class Reuse(unittest.TestCase):
         v=dict(src,source_sha='b',verified_against='c')
         groups=r.ingest([src,v,dict(v,lighting='changed'),dict(v,edge_pass=False)])
         self.assertEqual([[x['action'] for x in g] for g in groups.values()],[['calibrate','reuse','calibrate'],['calibrate']])
+    def test_disclosure_context(self):
+        person=dict(self.row,real_photo=False,mistakable_generated_person=True,
+                    full_screen=True,entirely_ai_generated=True,disclosure='gray-person')
+        r.preflight([person])
+        self.assertRaises(ValueError,r.preflight,[dict(person,disclosure=None)])
+        for change in (dict(full_screen=False),dict(live_presenter=True),dict(entirely_ai_generated=False)):
+            mixed=dict(person,**change)
+            self.assertRaises(ValueError,r.preflight,[mixed])
+            r.preflight([dict(mixed,disclosure=None)])
+
     def test_negative(self):
         for change in [dict(selection='B'),dict(stage='full'),dict(trim=[4,6]),dict(words_sha='b'),dict(headroom=1),
                        dict(mistakable_generated_person=True),dict(disclosure='gray-person'),dict(credit=''),

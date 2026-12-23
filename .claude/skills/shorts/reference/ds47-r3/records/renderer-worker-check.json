@@ -1,0 +1,7 @@
+{
+  "shared_file": ".claude/skills/_shared/hyperframes/hfbuild.py",
+  "cli": "hyperframes0.8.97render --help confirms --workers",
+  "verification": "Isolated shared render command constructed with queue allowance RENDERQ_CORES=2; asserted --workers2. subprocess was stubbed, no real render launched.",
+  "syntax": "python3 -m py_compile passed",
+  "initial_batch": "R3firstfivegraphics used prior shared auto-worker behavior; completed, not rerendered merely for a worker-count change."
+}

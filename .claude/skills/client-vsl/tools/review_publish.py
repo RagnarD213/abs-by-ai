@@ -28,7 +28,7 @@ def checked_review(video, captions, rows_path, job):
     rows["checks"] = [
         "Caption timing and picture-to-dialogue source times passed.",
         "An independent reviewer checked the full video and soundtrack with tools.",
-        "Gemini is an advisory check. Confirmed defects block delivery.",
+        "The picture-to-dialogue advisory check reports findings for review. Confirmed defects block delivery.",
         f"{len(confirmed)} rows verified against the final film's transcript.",
         f"Video SHA-256 {receipt['sha256']}",
     ]

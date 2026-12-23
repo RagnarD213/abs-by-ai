@@ -110,6 +110,9 @@ def mux(a):
     run([FF, "-nostdin", "-v", "error", "-y", "-i", "picture.mp4", "-i", "captions.mov", "-i", aud,
          "-filter_complex", "[0:v][1:v]overlay=0:0:eof_action=pass:format=auto[v]", "-map", "[v]", "-map", "2:a",
          "-r", "30000/1001", "-frames:v", str(plan), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
+         # tagged BT.709: the caption overlay drops the picture's colour matrix tag, and an untagged file decodes as
+         # BT.601 in ffmpeg and VLC (Ad 6 round 2 review: the full read "unknown", its cutdown bt709)
+         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
          "-video_track_timescale", "30000"] + acodec + ["-movflags", "+faststart", a.out])
     n = subprocess.run([FP, "-v", "error", "-select_streams", "v", "-count_frames", "-show_entries", "stream=nb_read_frames",
                         "-of", "csv=p=0", a.out], capture_output=True, text=True).stdout.strip().split(",")[0]

@@ -1,20 +1,7 @@
 #!/usr/bin/env node
 /**
- * Which public videos on the channel still need their pinned question comment?
- *
- * Dan, 2026-10-11: every published video carries one pinned comment from the channel that asks
- * the viewer an easy question, to start the discussion. The YouTube API cannot pin a comment
- * (and our token has no comment scope), so the post + pin is done in Chrome. This script only
- * finds the gaps; the procedure is Docs/PINNED_COMMENTS.md.
- *
- *   node scripts/youtube/pinned_comment_gap.js            human list
- *   node scripts/youtube/pinned_comment_gap.js --json     {gaps:[{id,title,published,comment,config}], done}
- *   node scripts/youtube/pinned_comment_gap.js --mark <id> "<comment text>"   record one as pinned
- *
- * A gap's `comment` comes from the "pinned_comment" field of the Blotato config whose "title"
- * equals the video title (scripts/blotato/configs/*.json). null means no config carries one:
- * write the question then (rules in Docs/PINNED_COMMENTS.md).
- * Ledger: scripts/youtube/pinned_comments.json. Exit 2 when the channel cannot be read.
+ * Find verified public videos with a planned engagement comment and no recorded pin.
+ * See Docs/PINNED_COMMENTS.md. --mark is for a visible, exact pin only.
  */
 const fs = require('fs');
 const os = require('os');
@@ -37,6 +24,15 @@ function secrets() {
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+function validPrompt(comment, config) {
+  if (config?.approved_verbatim_comment === true && config.approved_by === 'Dan'
+      && config.verified_short_schedules?.youtube && config.engagement_spoken === true
+      && comment === config.pinned_comment && comment === config.engagement_prompt
+      && /^Subscribe to my channel,? .{1,140}\.$/.test(comment)) return true;
+  return Boolean(comment && comment.length < 180 && !/[–—#]|https?:\/\//.test(comment)
+    && (/^Subscribe for .+\.$/.test(comment) || /[^?]+\?$/.test(comment)));
+}
+
 function configComments() {
   const byTitle = new Map();
   let files = [];
@@ -44,7 +40,10 @@ function configComments() {
   for (const f of files) {
     try {
       const c = JSON.parse(fs.readFileSync(path.join(CONFIGS, f), 'utf8'));
-      if (c.title && c.pinned_comment) byTitle.set(norm(c.title), { comment: c.pinned_comment, config: `scripts/blotato/configs/${f}` });
+      if (c.content_type !== 'organic' || !c.title || !c.engagement_prompt) continue;
+      const comment = c.engagement_prompt.startsWith('Follow for ')
+        ? c.engagement_prompt.replace(/^Follow /, 'Subscribe ') : c.engagement_prompt;
+      if (validPrompt(comment, c)) byTitle.set(norm(c.title), { comment, config: `scripts/blotato/configs/${f}` });
     } catch (_) {}
   }
   return byTitle;
@@ -93,26 +92,36 @@ async function publicVideos() {
 async function main() {
   const args = process.argv.slice(2);
   const ledger = JSON.parse(fs.readFileSync(LEDGER, 'utf8'));
+  const cfg = configComments();
   if (args[0] === '--mark') {
     const [, id, comment] = args;
     if (!id || !comment) throw new Error('usage: --mark <videoId> "<comment text>"');
-    if (/[–—]/.test(comment)) throw new Error('comment contains an em or en dash');
+    if (![...cfg.values()].some((item) => item.comment === comment)) throw new Error('Expected a planned comment');
     const v = (await publicVideos()).find((x) => x.id === id);
     if (!v) throw new Error(`${id} is not a public video on the channel`);
-    ledger[id] = { title: v.title, comment, pinned: new Date().toISOString().slice(0, 10) };
-    fs.writeFileSync(LEDGER, `${JSON.stringify(ledger, null, 1)}\n`);
+    if (cfg.get(norm(v.title))?.comment !== comment) throw new Error('Verified pin must match the planned comment');
+    if (ledger[id]) {
+      if (ledger[id].comment !== comment) throw new Error('Existing ledger entry conflicts with planned comment');
+      return;
+    }
+    const latest = JSON.parse(fs.readFileSync(LEDGER, 'utf8'));
+    if (latest[id]) return;
+    latest[id] = { title: v.title, comment, pinned: new Date().toISOString().slice(0, 10) };
+    const tmp = LEDGER + '.' + process.pid + '.tmp';
+    fs.writeFileSync(tmp, `${JSON.stringify(latest, null, 1)}\n`);
+    fs.renameSync(tmp, LEDGER);
     console.log(`recorded ${id}`);
     return;
   }
-  const cfg = configComments();
   const vids = await publicVideos();
-  const gaps = vids.filter((v) => !ledger[v.id]).map((v) => ({ ...v, ...(cfg.get(norm(v.title)) || { comment: null, config: null }) }));
+  const gaps = vids.filter((v) => !ledger[v.id] && cfg.has(norm(v.title)))
+    .map((v) => ({ ...v, ...cfg.get(norm(v.title)) }));
   if (args.includes('--json')) {
-    console.log(JSON.stringify({ gaps, done: vids.length - gaps.length }, null, 1));
+    console.log(JSON.stringify({ gaps, done: vids.filter((v) => ledger[v.id]).length }, null, 1));
     return;
   }
-  console.log(`pinned comments: ${gaps.length} gaps (${vids.length - gaps.length} done)`);
-  for (const g of gaps) console.log(`${g.id} | ${g.published} | ${g.title} | ${g.comment || 'NO QUESTION ON FILE'}`);
+  console.log(`pinned comments: ${gaps.length} gaps (${vids.filter((v) => ledger[v.id]).length} done)`);
+  for (const g of gaps) console.log(`${g.id} | ${g.published} | ${g.title} | ${g.comment}`);
 }
 
 main().catch((e) => { console.error(e.message); process.exit(2); });

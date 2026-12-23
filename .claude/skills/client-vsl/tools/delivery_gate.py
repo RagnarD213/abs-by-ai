@@ -23,7 +23,7 @@ from delivery_sync import (
 VERSION = 3
 TOOLS = Path(__file__).resolve().parent
 SKILLS = TOOLS.parents[1]
-CHECKS = ("captions", "source_sync", "gemini", "blind_review", "xreview", "rows")
+CHECKS = ("revisions", "captions", "source_sync", "gemini", "blind_review", "xreview", "rows")
 CANT_DO = "Can't do"
 INPUT_ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, ZeroDivisionError,
                 subprocess.SubprocessError, SystemExit)
@@ -73,6 +73,20 @@ def fingerprint(path):
     return {"path": str(path), "sha256": sha256(path)}
 
 
+def ledger_fingerprint(path):
+    # A fresh read of unchanged feedback must not itself force new media reviews.
+    data = load_json(path)
+    data.pop("sweeps", None)
+    for source in data.get("sources", []):
+        source.pop("rechecked", None)
+    digest = hashlib.sha256(json.dumps(data, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return {"path": str(Path(path).resolve(strict=True)), "sha256": digest}
+
+
+def input_digest(key, path):
+    return ledger_fingerprint(path)["sha256"] if key == "ledger" else sha256(path)
+
+
 def require_receipt(video, rows, job=None, captions=None):
     """Fail before a consumer publishes anything. Return the checked rows and hashes."""
     video, rows = Path(video), Path(rows)
@@ -80,7 +94,7 @@ def require_receipt(video, rows, job=None, captions=None):
         receipt = load_json(receipt_path(video))
         if (receipt["version"] != VERSION or receipt["result"] != "PASS"
                 or any(receipt["checks"][key]["result"] != "PASS" for key in CHECKS)
-                or not {"manifest", "source_map", "captions", "rows", "blind_review", "transcript", "gemini", "xreview"}
+                or not {"revision_plan", "revision_review", "rejections", "ledger", "manifest", "source_map", "captions", "rows", "blind_review", "transcript", "gemini", "xreview"}
                 <= receipt["inputs"].keys()):
             raise ValueError("receipt does not pass every required check")
         if not isinstance(receipt["checks"]["rows"]["verified"], dict):
@@ -97,7 +111,7 @@ def require_receipt(video, rows, job=None, captions=None):
         if receipt["inputs"]["rows"]["sha256"] != hashlib.sha256(rows_bytes).hexdigest():
             raise ValueError("review page rows changed after the gate")
         for key, artifact in receipt["inputs"].items():
-            if key != "rows" and sha256(Path(artifact["path"])) != artifact["sha256"]:
+            if key != "rows" and input_digest(key, Path(artifact["path"])) != artifact["sha256"]:
                 raise ValueError(f"gate input {key} changed after the check")
         if captions is not None and sha256(Path(captions)) != receipt["inputs"]["captions"]["sha256"]:
             raise ValueError("captions being published differ from the checked SRT")
@@ -135,6 +149,8 @@ def blind_review(path, media_sha, editor, duration):
         raise ValueError("blind review needs a timezone in reviewed_at")
     if report["reviewer"].strip().casefold() == editor.strip().casefold():
         raise ValueError("editor cannot sign the blind review")
+    if report.get("viewing") != "continuous-synchronized":
+        raise ValueError("sampled frames and transcripts cannot clear continuous audiovisual review")
     if any(report.get(key) is not True for key in ("blind", "moving_video", "audio", "whole_film")):
         raise ValueError("independent reviewer must attest to reviewing the whole moving film with sound, blind")
     if not abs(duration - float(report["reviewed_duration_s"])) <= SYNC_TOLERANCE:
@@ -262,6 +278,11 @@ def codex_command():
 
 def codex_review_part(video, start, end, ffmpeg, words, folder):
     """Compare one stretch of the film, one still per second, with the words spoken over it."""
+    if str(SKILLS / "_shared" / "xreview") not in sys.path:
+        sys.path.insert(0, str(SKILLS / "_shared" / "xreview"))
+    import astra_pause
+    if astra_pause.paused():
+        raise ValueError(astra_pause.MESSAGE)
     folder.mkdir()
     subprocess.run(
         [ffmpeg, "-nostdin", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{end - start:.3f}", "-i", str(video),
@@ -309,6 +330,8 @@ def codex_review_part(video, start, end, ffmpeg, words, folder):
         if not 0 <= first <= last <= end - start + 1 or not finding["detail"].strip():
             raise ValueError("Codex returned a finding without a usable timestamp or detail")
         findings.append({**finding, "start_s": round(start + first, 3), "end_s": round(start + last, 3)})
+    if report["verdict"] == "FAIL" and not findings:
+        raise ValueError("Codex returned FAIL without a timecoded picture finding")
     return {"result": "PASS" if report["verdict"] == "PASS" and not findings else "FAIL",
             "findings": findings, "sheets": len(sheets), "reply": output.read_text()}
 
@@ -485,6 +508,8 @@ def run_checks(video, job, rows, digest, evidence, gemini_adjudication=None, cap
     write_json(receipt_path(video), {**receipt, "time": datetime.datetime.now(datetime.timezone.utc).isoformat()})
     try:
         manifest_path = evidence / "inputs.json"
+        import runpy
+        runpy.run_path(str(SKILLS/'_shared/deliver/assetbridge.py'))['run']('delivery', job, digest, video)
         inputs["manifest"] = fingerprint(manifest_path)
         config = load_json(manifest_path)
         if config["sha256"] != digest:
@@ -500,6 +525,9 @@ def run_checks(video, job, rows, digest, evidence, gemini_adjudication=None, cap
         from _shared.cut import speech
         duration, fps = probe(video, speech.FP)
         receipt["duration_s"] = duration
+
+        from revision_guard import review_check
+        checks["revisions"] = review_check(job, evidence, digest, duration, fps, config["editor"], inputs)
 
         def source_sync():
             data = load_json(Path(inputs["source_map"]["path"]))
@@ -582,7 +610,7 @@ def run_checks(video, job, rows, digest, evidence, gemini_adjudication=None, cap
                 checks["gemini"] = resolve_gemini_flags({"sha256": digest, "decisions": []}, audit_data, digest)
                 inputs["gemini"] = fingerprint(audit)
         for key, artifact in inputs.items():
-            if sha256(Path(artifact["path"])) != artifact["sha256"]:
+            if input_digest(key, Path(artifact["path"])) != artifact["sha256"]:
                 raise ValueError(f"{key} changed while running the gate")
         if sha256(video) != digest:
             raise ValueError("video changed while running the gate")

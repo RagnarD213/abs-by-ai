@@ -19,12 +19,18 @@ import tempfile
 import time
 import uuid
 import conservation as policy_rules
+import astra_pause
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get('EDIT_QUEUE_PROJECT_ROOT', HERE.parents[3]))
 SKILLS = ROOT/'.claude/skills'
-MODELS = dict(duet='Duet (promo-only)', opus='claude-opus-5-5', fable='claude-fable-5-2',
+# Newest version of each reviewer (Dan, 2026-12-21). On a new release change it here and add the old id to EARLIER.
+MODELS = dict(duet='Duet (promo-only)', opus='claude-opus-5-6', fable='claude-fable-5-2',
               astra='gpt-6.3-astra', neon='gemini-4-neon-high')
+# Versions whose finished receipts stay valid. Never used for a new review.
+EARLIER = dict(opus={'claude-opus-5-5'})
+def accepted(name):
+    return {MODELS[name]} | EARLIER.get(name, set())
 WATCH = {'astra', 'neon'}
 PAIRS = dict(opus=['astra', 'neon'], fable=['astra', 'neon'],
              neon=['opus', 'astra'], astra=['opus', 'neon'], sol=['opus', 'neon'])
@@ -92,7 +98,30 @@ def receipt_route(m, editor, job_name):
             raise ValueError('Standing Fable permission expired before this review')
         if 'fable' in stamp.get('approved',[]) and not re.fullmatch(r'standing:[a-f0-9]{64}',stamp.get('authorization') or ''):
             raise ValueError('Missing Fable policy evidence')
-        if stamp['policy']==policy_rules.POLICY:
+        if stamp['policy']==policy_rules.ALL_OPUS_POLICY:
+            choice=stamp.get('assignment') or {}
+            key=stamp['job'].split()[0].upper()
+            if (at<policy_rules.ALL_OPUS_AT or stamp.get('video_fable') or stamp.get('duet_exhaustion') is not None
+                    or stamp.get('promo_for_opus') or choice!=policy_rules.all_opus_assignment(key,m['round'],m['sha256'])):
+                raise ValueError('Invalid Opus High assignment evidence')
+            names,provider=policy_rules.roster(editor,m['tier'],choice,stamp['paused'])
+            if stamp.get('authorization')!=(policy_rules.video_permission(
+                    stamp['job'],stamp['kind'],m['round'],m['sha256']) if provider else None):
+                raise ValueError('Incomplete Opus High assignment')
+        elif stamp['policy']==policy_rules.PROMO_POLICY:
+            choice=stamp.get('assignment') or {}
+            key=stamp['job'].split()[0].upper()
+            exhausted=stamp.get('duet_exhaustion')
+            if (at<policy_rules.PROMO_POLICY_AT or not key or stamp.get('video_fable') or
+                (exhausted is not None and (at>=policy_rules.DUET_ONLY_AT or choice.get('category')!='content' or
+                    not policy_rules.verified_promo_exhaustion(exhausted,at))) or
+                choice!=policy_rules.promo_assignment(key,m['round'],m['sha256'],at,exhausted,kind=stamp['kind'])):
+                raise ValueError('Invalid Opus/Duet category evidence')
+            names,provider=policy_rules.roster(editor,m['tier'],choice,stamp['paused'])
+            if stamp.get('authorization')!=(policy_rules.video_permission(
+                    stamp['job'],stamp['kind'],m['round'],m['sha256']) if provider else None):
+                raise ValueError('Incomplete Opus/Duet assignment')
+        elif stamp['policy']==policy_rules.POLICY:
             if at<policy_rules.BY_CATEGORY:
                 raise ValueError('Invalid category policy date')
             choice=stamp.get('assignment') or {}
@@ -128,6 +157,10 @@ def receipt_route(m, editor, job_name):
                 stamp['job'],stamp['kind'],m['round'],m['sha256']):
             raise ValueError('Wrong Fable video or round')
         names,provider=policy_rules.with_promo(names,provider,at,stamp.get('promo_for_opus',False))
+        if stamp.get('astra_dropped_at'):
+            if not astra_pause.paused(dt.datetime.fromisoformat(stamp['astra_dropped_at'])):
+                raise ValueError('Astra was left out outside the pause')
+            names=[n for n in names if n!='astra']
         if (names!=stamp['approved'] or stamp['provider']!=provider or stamp['editor']!=editor or
             stamp['tier']!=m['tier'] or stamp['number']!=m['round'] or stamp['digest']!=m['sha256'] or
             at>dt.datetime.fromisoformat(m['reviewed_at']) or type(stamp['paused'])!=bool):
@@ -312,9 +345,8 @@ def prepare(video, packet, brief, checks, digest, frames, segments=None):
     if not {'video', 'audio'} <= {s['codec_type'] for s in info['streams']}:
         raise ValueError('Both video and audio tracks required')
     duration = float(info['format']['duration'])
-    if os.environ.get('XREVIEW_NATIVE_WINDOWS')=='1':
-        import read_windows
-        read_windows.emit(clip, FF, FP)
+    import read_windows
+    read_windows.add(clip, FF, FP)
 
     for source, dest in [(brief, 'plan.md'), (checks, 'checks.md'),
                          (SKILLS/'_shared/VIDEO-RULES.md', 'VIDEO-RULES.md'), (HERE/'schema.json', 'schema.json')]:
@@ -527,6 +559,8 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
     c=policy_rules.CONTEXT.get()
     logged=False
     try:
+        if name=='astra' and astra_pause.paused(policy_rules.now()) and not (c or {}).get('astra_requested'):
+            raise ValueError(astra_pause.MESSAGE)
         if name not in WATCH:
             rec['provider']=policy_rules.guard(name)
         google=rec.get('provider')=='antigravity'
@@ -596,7 +630,8 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                         rec['subscription']=c['subscription']
                         env['ABS_REVIEW_PACKET']=str(folder)
                         (folder/'.launch.json').write_text(json.dumps(dict(pid=os.getpid(),model=name,
-                            expires=time.time()+60,sha256=digest,prompt=hashlib.sha256(prompt.encode()).hexdigest())))
+                            expires=time.time()+60,sha256=digest,prompt=hashlib.sha256(prompt.encode()).hexdigest(),
+                            job=c['job'],kind=c['kind'],source=c['file'])))
                 if c:
                     rec.update(launch=uuid.uuid4().hex,retry=c['retry'],started_at=policy_rules.now().isoformat())
                     policy_rules.log(c,rec,'start')
@@ -834,6 +869,16 @@ def run(a):
             history.mkdir(parents=True)
             for p in prior:
                 p.rename(history/p.name)
+        asked=(getattr(a,'dan_asked_astra',None) or '').strip()
+        if 'astra' in names and astra_pause.paused(policy_rules.now()):
+            if asked:
+                policy=dict(policy,astra_requested=asked)
+            else:
+                names=[n for n in names if n!='astra']
+                if not names:
+                    raise ValueError(astra_pause.MESSAGE)
+                policy=dict(policy,approved=names,astra_dropped_at=policy_rules.now().isoformat())
+                print(astra_pause.MESSAGE,flush=True)
         pending=[n for n in names if not (n=='fable' and retained_fable)]
         extra=[a.segments] if getattr(a,'segments',None) else []
         with loan(ident,a.round,digest,a.timeout) as event:
@@ -979,7 +1024,7 @@ def verify_allowance(r,n='fable'):
 
 def verify_direct(r,n):
     sub=r.get('subscription') or {}
-    if (r.get('provider')!='claude-max' or r.get('returned_model')!=MODELS[n]
+    if (r.get('provider')!='claude-max' or r.get('returned_model') not in accepted(n) or r.get('returned_model')!=r.get('model',r.get('returned_model'))
             or sub.get('authMethod')!='claude.ai' or sub.get('apiProvider')!='firstParty'
             or sub.get('subscriptionType') not in ('max','ultra')):
         raise ValueError('Unverified direct Claude review')
@@ -1016,7 +1061,7 @@ def clearance(path, digest, editor, critical=False):
             if stamp['provider']=='antigravity' and (r.get('returned_model')!=policy_rules.GOOGLE or
                     not r.get('conversation_id') or r['quota'].get('access')!='consumer' or r['quota']['weekly']['remaining_fraction']<=0):
                 raise ValueError('No verified Google Opus pass')
-        if r['sha256'] != digest or r['model'] != MODELS[n]:
+        if r['sha256'] != digest or r['model'] not in accepted(n):
             raise ValueError('Reviewer or video mismatch')
         verify({k:r[k] for k in read(HERE/'schema.json')['required']}, n, m['duration'])
         reports[n] = r
@@ -1046,6 +1091,7 @@ def main():
     ap.add_argument('--tier', choices=('routine','critical'))
     ap.add_argument('--kind', default='')
     ap.add_argument('--only')
+    ap.add_argument('--dan-asked-astra',help="Dan's own words asking for Astra on this review, during the pause")
     ap.add_argument('--fable',action='store_true',help='Legacy flag, ignored while Fable reviews are paused')
     ap.add_argument('--skip-opus-if-short', action='store_true')
     ap.add_argument('--brief')

@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-10-26T21:24:02.969948+00:00",
+  "browser": "Google Chrome, separate native window via cua_repl",
+  "url": "http://127.0.0.1:9214/",
+  "title": "V-Taper Exercises \u00b7 R4 Revised Intro",
+  "playbackObserved": true,
+  "audioPlayingAXObserved": true,
+  "volumeAX": 100,
+  "muteButtonAX": "mute (sound enabled)",
+  "backwardSeekSeconds": [
+    8.04079,
+    5.04079
+  ],
+  "forwardSeekSeconds": [
+    5.04079,
+    7.04079
+  ],
+  "correctPhotoThenCameraObserved": true,
+  "finalPausedAt": 5.04079,
+  "browserBridgeLimit": "iab/chrome tab provider transport closed; native Chrome app succeeded",
+  "subjectiveNewAudioListen": false,
+  "screenshots": "Observed in cua_repl tool history; no screenshot file export used."
+}

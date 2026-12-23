@@ -16,9 +16,7 @@ label-and-bar rows building in (BODY FAT / FAT TO LOSE / MUSCLE TO GAIN) and a g
 Rules it enforces (they are why it passed three review rounds -- do not route around them):
   * NO PRINTED NUMBERS. Rows are labels and bars, never a weight, a percentage or a date: a printed figure
     is a claim (memory `ad-copy-no-unbelievable-claims`). Digits in --rows/--footer are refused.
-  * The picture carries exactly one label chip: `--label ai` (AI-GENERATED) or `--label real` ("Real picture
-    of me -- not AI-generated"); placed by person mask, never on face, hair or abs. `--label none` is only
-    for a picture with no physique in it.
+  * Keep real-photo credits. The legacy ai choice draws no chip on this graphic.
   * Same person throughout a video: the subject here must be the person whose before/after the video shows.
   * The card stops above the caption band, so captions keep running under it. It enters and leaves on hard
     cuts and never stops moving (slow drift).
@@ -155,6 +153,8 @@ def build(image, aspect, dur, out, rows=None, footer=FOOTER, label="ai"):
     A = Aspect(aspect)
     workdir = os.path.dirname(os.path.abspath(out)) or "."
     os.makedirs(workdir, exist_ok=True)
+    if label == "ai":
+        label = "none"
     frames, meta = _frames(image, A, float(dur), rows, footer, label, workdir, os.path.basename(out))
     mp4 = out + ".mp4"
     L.encode_h264(frames, mp4, A.size)

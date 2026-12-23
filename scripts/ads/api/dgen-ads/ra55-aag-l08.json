@@ -8,20 +8,19 @@
   "adId": null,
   "authorizedBudget": null,
   "requestedStatusWhenPlaced": null,
-  "youtubeId": null,
+  "youtubeId": "HIBHxVe1z9M",
   "channel": "UC236gjadarHAhEhOMYNGJ9g",
   "privacy": "unlisted",
   "synthetic": true,
   "masterSha256": "9f3ea0cc28ad0d60aff91057b564ea8383a01d134fd48c0d9fec6c305bc46c65",
   "captionSha256": "9f90ff614094ac06b8742783151ecad9bd4cd06ed12813fa0a2751babdbd492a",
-  "thumbnailChoice": null,
-  "thumbnailApprovedSha256": null,
+  "thumbnailChoice": "Round 3 approved combination of Round 2 X7 image and X1 text",
+  "thumbnailApprovedSha256": "548070278ece57d467c245ec4dafaa8fed30fa5b04214abc37b7ae9711604398",
   "entryRoute": "https://shop.sixpackabs.com/pages/greens",
   "proposedFinalUrl": "https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-l08&utm_content=16x9-r6",
   "finalUrl": null,
   "pending": [
-    "Dan thumbnail pick then Unlisted upload with captions and verification",
-    "Presentation playback, five foods and smoothie recipe, live checkout and purchase attribution",
-    "Confirm customer, campaign, ad group and URL domain, approved creative fields, budget and explicit activation authority"
+    "Working Greens presentation and smoothie recipe, live checkout and verified attribution",
+    "Matching customer, campaign, ad group and domain, approved ad fields, budget and authority"
   ]
 }

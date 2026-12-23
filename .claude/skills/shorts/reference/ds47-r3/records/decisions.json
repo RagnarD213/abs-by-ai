@@ -1,0 +1,25 @@
+{
+  "category": "CONTENT",
+  "type": "SFC",
+  "jobId": "DS-47",
+  "round": 3,
+  "revisionId": "dan-vtaper-fullscreen-photo-five-alternatives-20261026",
+  "owner": "01a17833-67ad-70e2-bea4-ed8a575f1d24",
+  "userSubmission": "For the intro I want a full-screen graphic with these elements: On the top: a title, \"How to Get a V-Taper Physique.\" In the middle: a picture of me with a V-taper. I want to see five alternatives for this picture in the next round: pictures where my V-taper is looking the most dramatic, where my shoulders look the most dramatic relative to my waist. What I want to animate in that graphic is, as I say wide shoulders. There are labels pointing to my shoulders: \"wide shoulders\" and, pointing to my waist, \"small waist.\" Lines come from the shoulders to the waist to show the V effect. Basically two lines come from each side, showing the V. Graphics and everything else in the intro look good. Go ahead and proceed with the edit.",
+  "submissionNote": "Saved owner submission ID; copied wording, normalizing layout/HTML whitespace only.",
+  "locked": {
+    "colour": "B Richer Contrast",
+    "voice": "A Natural Warmth",
+    "crop": "1 Original Portrait",
+    "existingGraphics": "Other R2 intro graphics accepted; preserve title/study/exercise graphic pixels outside replacement opener.",
+    "audioTiming": "R2 selected59.025633s plan and exact sample-cut voice preserved."
+  },
+  "requested": {
+    "newIntro": "Full-screen Soft Blue Light graphic over opening hook, top title How to Get a V-Taper Physique., centered Dan physique photo.",
+    "alternatives": 5,
+    "selectionCriterion": "Most dramatic actual shoulder-to-waist V shape",
+    "animation": "wide shoulders label pointing to shoulders on those words; small waist label pointing to waist on those words; two side lines from outer shoulders toward waist showing V.",
+    "newPicturePick": "pending"
+  },
+  "authorization": "Proceed with edit and unchanged approved graphics/body preparation. Five new photo alternatives must be shown next round; new photo selection is pending. This is not full-film approval."
+}

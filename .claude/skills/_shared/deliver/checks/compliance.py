@@ -501,17 +501,12 @@ def _tracked_labels(key, cfg, plan, video):
 
 
 def labels(key, pr, cfg, plan, video, work):
-    """compliance:labels -- every picture of Dan's physique carries EXACTLY ONE label.
+    """Verify disclosure tracks and real-photo credits against the rendered film.
 
-    ⚠ DAN'S RULE, 2026-09-11, now standing in AGENTS.md: his REAL photographs carry
-    "Real Photo Of Me, Not AI-Generated" (wording since 2026-10-17; plural "Real Photos Of Me, Not
-    AI-Generated"; it was "Real picture of me -- not AI-generated"); AI images of him carry "AI-GENERATED". The two are
-    mutually exclusive and every picture of his physique carries exactly one of them. Viewers were
-    taking his real photos for AI, which is the reason the first label exists at all.
-
-    So this row does not check presence. It checks the PAIRING: the AI chip reads on every declared
-    AI insert and on no declared real photo, and the real-picture chip reads on every declared real
-    photo and on no declared AI insert.
+    For legacy plans ai_inserts contains only full-screen, entirely generated
+    realistic human portrayals with deception risk. Do not put presenter shots,
+    comparisons, TV scenes or other insets in that list. Keep asset provenance
+    separately. New plans should declare label_tracks for actual visible times.
     """
     if "label_tracks" in plan:
         return _tracked_labels(key, cfg, plan, video)

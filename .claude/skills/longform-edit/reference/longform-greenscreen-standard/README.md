@@ -25,12 +25,20 @@ not the way it is built.
 
 ## The rhythm to match
 
+- On a studio shot, integrate every teaching graphic, photo and clip into the TV. Follow the [studio screen and visual variety rule](../../../_shared/VIDEO-RULES.md#studio-graphics-stay-inside-the-screen). Use a new original for each separate after-photo beat and review the whole film for repeated layouts and imagery.
+
+- Dan’s December 4 preference for new and revised presenter shots is to use a studio,
+  a softly blurred scene, or topic-relevant visuals behind him throughout. Reserve the
+  Soft Blue field for graphics and photo cards with visible content. A generated studio
+  or background behind live presenter footage needs no background badge. Apply the
+  [shared scene disclosure](../../../_shared/VIDEO-RULES.md#ai-generated-scene-disclosures)
+  to still or moving AI depictions of people where viewers could mistake them for real footage.
 - 8:36 film: 30 background segments, 8 types, none twice in a row; they run 5 to 17 s (mean about 11 s), and the rest of the
   time is full-screen clips, cards, photos and inserts. The picture never sits still for long and the background always
   relates to the words.
 - 6 interview clips with sound, 22 graphics, 5 AI or B-roll inserts, 8 real-photo scenes.
 - Dan's cuts are W and T framings of the same take (fixed, no pans), so a cut is a punch, never a jump. Clear hair in both.
-- AI inserts run under 6 s, full screen, chip on, at real speed, and each one shows its line. Keep a card readable if an insert
+- AI inserts in this approved reference run under 6 s, full screen, with their original disclosure, at real speed, and each one shows its line. Keep a card readable if an insert
   lands inside it (A8 sits beside the G12 list).
 
 ## Locks underneath it (each has its own home)

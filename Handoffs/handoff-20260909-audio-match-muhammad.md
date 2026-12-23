@@ -111,3 +111,9 @@ out of this task — do not let it fork its own chain (AGENTS.md: one module, ex
 > send it to Dan. Do not re-render the batches until he approves the sound.
 
 **Recommended runner:** Fable 5.1, high effort. Audio DSP plus a three-batch re-render.
+
+## August 3 source location update, 2026-10-25
+
+This repair remains unresolved and open. The separate August 3 offload is complete. All 16 pre-fix MP4s, clean picture masters and retained repair files remain in their existing project locations, freshly hashed unchanged. Full untreated C1513/C1514 now live at `/Volumes/Expansion/Abs By AI Raw Footage/abs by ai 8:3 jeff chagrin shoot/main camera/`, with independent checksum-matching Drive backups. Audio seeks decoded identical non-silent PCM before the Extreme originals were removed.
+
+The existing word transcripts were already at `/Volumes/Expansion/_edit_work/zepbound/C1513.whisper.json` and `/Volumes/Expansion/_edit_work/supplements/C1514.whisper.json`; preserve them. Use a copied/adapted recipe, never edit an approved historical recipe in place. Archive-aware config copies and restoration mappings are in `Media/footage-index/shoot-20260803/offload-20261025/`. Its current manifest preserves every original ancillary/index byte, including versioned sidecars. See `Docs/SHOOT_20260803_OFFLOAD_RECEIPT_20261025.md`. This update does not repair, approve, render or publish these Shorts.

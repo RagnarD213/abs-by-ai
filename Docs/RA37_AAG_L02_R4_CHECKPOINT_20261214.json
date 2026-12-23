@@ -1,0 +1,245 @@
+{
+  "job": "RA-37",
+  "title": "All American Greens: 3 Toxin-Containing Foods You Should Avoid",
+  "kind": "AD",
+  "worker": "m2",
+  "approval": {
+    "counter": 5,
+    "name": "Sand travertine",
+    "height": "Lower slightly to show more torso",
+    "opening": "Approved to proceed with one replacement, the first brown rice image at 0:06.31–0:10.28.",
+    "approved": "H06, white kitchen, house key with crown refinement, warmer C, fuller voice C, filmed words and prior creative choices except the revisions below.",
+    "round3_feedback_verbatim": "Okay at 6 seconds, this looks like real rice but it looks like white rice. I want you to get a realistic-looking image that's identifiably brown rice, not something that looks like white rice I want brown rice that's a little bit browner, more identifiably brown rice. In terms of the realism for all these close-ups, it's looking good. Everything else in the video besides that is looking good and you're set to continue the edit. Give me a handoff to continue this in a new task",
+    "revisions_completed_in_round3": [
+      "Replace illustrative food and packaging close-ups, especially pancakes. Keep label content and right-only highlight.",
+      "Preserve the take and correct the key around the raised hair.",
+      "Reject K02 slide. Keep everything on the counter. Fully cover any change with a cutaway, including a five-plate ending if called for."
+    ]
+  },
+  "round": 4,
+  "chat_title": "AAG L02 R4 3 Toxin-Containing Foods",
+  "requesting_chat": "01a276d6-ae39-7ed1-a073-7007d07e1dab",
+  "m2_directory": "/Users/danielrose/Projects/_edit_work/RA-37/round4",
+  "handoff": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261214-ra37-aag-l02-ad-r4.md",
+  "verified_page_sha256": {
+    "index.html": "9c474ddd8305b1fade9dc3169649cfb49f156e635dfb533d24eabd334e6e200c",
+    "soup.mp4": "c60f3ef64313fd66ec0e6eb1a6d515ba2678d3c581337f443cbd125946f75b6c",
+    "lowered.jpg": "5652217f142302646d044050877a25e6e90366cd11bc7d20d71074117e1e6901",
+    "original.jpg": "c14eb5745b419f7365ee233c2147c51afdd00c693d6bfb57a4a338621daad388",
+    "opening.mp4": "a4b2b94e4be25f167995969029c9e14993ee7e2526770fa69ca5a0d07dd04afc",
+    "swaps.mp4": "ac802f37a8173f1b9be29290c362c41d45f270e1c92e40ddb175f4cdeb73c53e"
+  },
+  "stage": "Round 4 reviewed. Dan requested a counter-height comparison before any new full render.",
+  "next_action": "Dan starts Round 5. Compare the current height, 35 pixels lower and 45 pixels lower, then wait for his explicit choice.",
+  "full_ad_rendered": true,
+  "approved_full": false,
+  "decisions": "/Users/danielrose/Projects/_edit_work/RA-37/round3-plan/decisions.json",
+  "decisions_sha256": "8b2c845aa3461db37108695fac1e7a7ca9a9c8c6192452aaacb3192e16008cdf",
+  "source": "12/08 C1996 channel 0 lav, 3840x2160 at 30000/1001 Rec.709. Whole proportional keyed 2880 plate to 1920. Mirror presenter only. Both Round 1 wide crops removed.",
+  "spend_usd": 0,
+  "full_export": "page/full.mp4",
+  "sha256": "2c3ead1040fd12f9bac86d9e224da0c73662fad463ba25fda7e0c871ddb9e506",
+  "seconds": 182.14863333333332,
+  "frames": 5459,
+  "fps": "30000/1001",
+  "resolution": "1920x1080",
+  "updated": "2026-12-15T16:15:37.478153-06:00",
+  "approval_scope": "Retain the complete Round 4 ad including the new brown rice. Only counter height is open for comparison. No adaptations, setup or release.",
+  "changes": [
+    "Only opening frames 189-307 changed. R3 opening 1802 other frames, soup 277 and kitchen swaps 175 frames verified identical in checks/full.json.",
+    "G02b, Google subscription, three stills archived including two unused. Selected G-a1c7fe6151b241c5. See plan/archive.json. No paid spend or new AI motion.",
+    "Full Script 2 lav C1996 through final word and decay. Same warmer C, H06, white kitchen, lowered sand travertine 05, foreground mirrored, three foods fixed. Timed captions, music, study, superfoods and original CTA."
+  ],
+  "verification": {
+    "audio": "Audio gate PASS. 21 source spans correlate without lag, 548 spoken words, last word video at 181.52 to 181.86.",
+    "stills": "92 images including 42 boundary strips and 42 pairs, 0 defects. Native presenter, R3, same-shoot and approved landscape comparisons in checks/bench.",
+    "gates": "36 pass, 3 unresolved, 4 inapplicable. Original stamp preserved. fm/logs/gate.json. Approved caption at 102.50 leads by 0.36s. 27.47% palette coverage against 35%. 11 intentional punch changes over frame-difference threshold. Jump cuts, headroom and audio pass.",
+    "exact_media": "M2 files validated against private M6 review copy with identical SHA-256. Watched sampled moving frames, full audio 0-65, 63-127, 124-182.149, and tighter windows at rice, captions, and reframing. Verified all dry voice spans."
+  },
+  "review_status": "Dan liked the brown rice and everything else. Only the counter height remains open. No final approval or publication.",
+  "review_url": "http://127.0.0.1:14375/",
+  "vlc": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Videos to Review/AAG L02 AD R4 - All American Greens - 3 Toxin-Containing Foods You Should Avoid - Full.mp4",
+  "page_sha256": {
+    "index.html": "9baa6605c1c69ad60f3a2e53a4d0fa134d145ed60d651edc8353843c3569d81d",
+    "full.mp4": "2c3ead1040fd12f9bac86d9e224da0c73662fad463ba25fda7e0c871ddb9e506",
+    "stills/G08.jpg": "a18c3fdece5a5be9c0c5dca5f9d9945d3656f7c019b195ca9cb9b9aa589a5602",
+    "stills/G09.jpg": "a2eff071b622b30d02a0f780361f8f0eea8e2ef2799717c36f6ff4468b2ab0e2",
+    "stills/K01.jpg": "9d395b2130e0eb6d5ea3fcd93e97755bae1b47c0e9b7927f244eb1eeaa9b5916",
+    "stills/poster.jpg": "47527aef1a09d8510a072dd5a3546fc52b5b40c5bfbc393ff11fa0c0ef5db4ac",
+    "stills/last.jpg": "203a858e74527c5a5162042905dbbf37726b5ac270d2ba0a8c650d8d9b4b34b9",
+    "stills/G02.jpg": "a10d5a23e402beb0aa2a316cf30c9787ae137f4777b827bf017be8f143c57e76",
+    "stills/G03.jpg": "ac2b84fc6229eeb4c1d5bd45f5d3024c0b619848e3394374db88290c0faba204",
+    "stills/G01.jpg": "77a32137d07e31f1bf21314f679dc89fa576f0efb3087784a1b1177d93ef9d62",
+    "stills/G04.jpg": "d131b0fef66d65febe0ff475a39feeb2b4414ebd85ff8cec1f2a8bbce7159993",
+    "stills/G10.jpg": "e46c63e062543027f073d99ecc0fede8ac8c271a40e4f06146059b13358418c9",
+    "stills/G05.jpg": "7e638611d3a2ff8694dbe896c3aa5bd590f29f76320303af3a92dd0f6f37bca9",
+    "stills/first.jpg": "5cdddec770a2d0adb5e1880b8f6be1390b436d8b059d50f6f93ce2bec0ff1d72",
+    "stills/G07.jpg": "b6018effac2a7fd14768f917bf2ac3bc8199cd4b4d25f5162407193e3b6a2ac2",
+    "stills/G06.jpg": "5958759c0f5bf6f10a66a773b463a031902778af304b935e07fecb5f00a12841"
+  },
+  "playback_tests": {
+    "url": "http://127.0.0.1:14375/",
+    "sha256": "2c3ead1040fd12f9bac86d9e224da0c73662fad463ba25fda7e0c871ddb9e506",
+    "status": 206,
+    "results": {
+      "1440": {
+        "jumps": [
+          0.0,
+          5.0,
+          64.0,
+          72.0,
+          87.0,
+          102.0,
+          116.0,
+          147.0,
+          173.0,
+          101.0,
+          0.0,
+          0.0,
+          3.31,
+          23.39,
+          32.0,
+          36.11,
+          41.51,
+          70.11,
+          85.46,
+          145.45,
+          171.14
+        ],
+        "paused": {
+          "mode": "automation",
+          "players": [
+            {
+              "id": "ad",
+              "paused": true,
+              "muted": true,
+              "volume": 1,
+              "ownerReady": false,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "ready": {
+          "mode": "owner",
+          "players": [
+            {
+              "id": "ad",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "reopened": {
+          "mode": "owner",
+          "players": [
+            {
+              "id": "ad",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        }
+      },
+      "390": {
+        "jumps": [
+          0.0,
+          5.0,
+          64.0,
+          72.0,
+          87.0,
+          102.0,
+          116.0,
+          147.0,
+          173.0,
+          101.0,
+          0.0,
+          0.0,
+          3.31,
+          23.39,
+          32.0,
+          36.11,
+          41.51,
+          70.11,
+          85.46,
+          145.45,
+          171.14
+        ],
+        "paused": {
+          "mode": "automation",
+          "players": [
+            {
+              "id": "ad",
+              "paused": true,
+              "muted": true,
+              "volume": 1,
+              "ownerReady": false,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "ready": {
+          "mode": "owner",
+          "players": [
+            {
+              "id": "ad",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "reopened": {
+          "mode": "owner",
+          "players": [
+            {
+              "id": "ad",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "review_notes": "At 1:42.50 or throw together leads speech by 0.36s in the approved sample. Visible camera changes and scene-share exceptions noted on the private review page. Initial capital in Check the back after the pause retained.",
+  "reviews": "Astra SHIP on full export. Neon ran as 12 native overlapping windows via production xreview on included Gemini after the inline size limit. All 5,459 picture and 8,540 audio packets matched. Every finding retained. Two Neon should-fix findings disproved on native frames at 1:45 and 2:17. One capitalization nit kept. Raw merged verdict DOES NOT SHIP retained. Production xreview check with exact original checklist and reviewed receipt passed after answers. See checks/full/round4/xreview, private/native, and private/full-2c3ead1040. Checklist changed during review with intake and reuse pointer only. Original checklist verified by digest.",
+  "published": false,
+  "notified_m6": "2026-12-15T10:12:16.199582-06:00",
+  "queue": "Interactive edit released for review. Batch automation off.",
+  "counter_feedback_20261215": {
+    "verbatim": [
+      "Okay the brown rice looks good and everything in it looks good. However one more revision I'm thinking about making: let me get your opinion on this before we proceed.\n\nAfter watching it I think the counter looks a little bit too high. I am thinking about doing another round to lower that counter height a little bit while keeping everything else the same. Give me your opinion on this. Do you think slightly lowering that counter height would improve the ad? How long do you think it would take if we did this and do you recommend doing it?",
+      "Feel like it's blocking too much of my body and also that it's higher than a regular counter would be",
+      "Okay give me a handoff to do another round in a new task. Show me the current counter height alongside the 35 and 45 pixel lower options and let me pick before rendering the full ad. Keep everything else the same."
+    ],
+    "reference_seconds": 54,
+    "base_raster": [
+      1920,
+      1080
+    ],
+    "rear_y": {
+      "current": 856,
+      "35px_lower": 891,
+      "45px_lower": 901
+    },
+    "choice": null,
+    "full_render_on_hold": true
+  }
+}

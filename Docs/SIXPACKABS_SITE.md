@@ -1,7 +1,8 @@
 # sixpackabs.com — how the site works now
 
-Live since **2026-09-11**: the homepage is Dan's **Abs by AI** YouTube channel, every public video has its
-own page, and the 165 legacy articles and 46 pages are untouched at their original URLs.
+Live since **2026-09-11**: the homepage features Dan's **Abs by AI** YouTube channel and every public video has its
+own page. Original URLs are preserved. On November 10, 2026, an authorized advertising-policy cleanup revised text
+on 136 distinct published pages and in shared templates. Receipt: `Docs/SIXPACKABS_TEXT_COMPLIANCE_CLEANUP_20261110.md`.
 
 Design spec: `Docs/sixpackabs-redesign/DESIGN_HANDOFF.md` (#2a mobile, #2b desktop).
 Theme + tooling: `sixpackabs/` (README there covers deploy, rollback and the traps).
@@ -56,7 +57,8 @@ ignored while the child theme is active and come back untouched. Do not delete t
   cover art downloaded into the media library.
 - Short = 3:00 or less; override per video in the "YouTube sync" box on the edit screen.
 - Dan edits the notes → the sync never touches that text again (it compares a hash of what it imported).
-  Title, date, thumbnail and length keep following YouTube.
+  Date, thumbnail and length keep following YouTube. Titles also follow YouTube unless `_spa_compliance_title`
+  stores a reviewed website-only title. That override preserves the public wording without changing YouTube.
 - Video goes private/unlisted/deleted → its page goes to draft, never deleted, and returns if it comes back.
   A video Dan drafted or trashed himself stays that way.
 - Instagram images are downloaded once (the Graph CDN links expire) — nothing is hotlinked.

@@ -136,14 +136,17 @@ def offline(root,cfg,row):
                 if 'fable' in names or not set(names)&c.AV or ('opus' in names and kind=='VSL' and provider!='antigravity'):
                     raise ValueError('Unsafe reviewer selection')
         # Test the deployed policy, including obsolete queue flags and scoped holds.
-        for job,n,expected in [('WV-08',13,None),('SRM-JV-R5',36,None),('WV-03',1,None),
-                               ('SRM-JV-OTO1-R2',7,None),('WV-11',8,None),('RA-38',4,None),
-                               ('RA-43',1,None),('RO-40',1,'opus'),('DS-95',1,'opus'),('UNKNOWN',1,None),
-                               ('WV-08',12,'opus'),('WV-12',5,None),('WV-12',6,None)]:
-            names,provider=c.select(editor,'critical',job,'',c.now(),number=n,video_fable=True)
+        at=c.now()
+        promo='opus' if c.promo_exhaustion(at) else 'duet'
+        for job,n,expected in [('WV-08',13,'opus'),('SRM-JV-R5',36,'opus'),('WV-03',1,'opus'),
+                               ('SRM-JV-OTO1-R2',7,'opus'),('WV-11',8,'opus'),('RA-38',4,'opus'),
+                               ('RA-43',1,'opus'),('RO-40',1,promo),('DS-95',1,promo),('UNKNOWN',1,None),
+                               ('WV-08',12,'opus'),('WV-12',5,None),('WV-12',6,'opus')]:
+            names,provider=c.select(editor,'critical',job,'',at,number=n,video_fable=True)
+            expected_provider={'opus':'claude-max','duet':'duet-promo-only',None:None}[expected]
             if (not set(names)&c.AV or set(names)-c.AV!=({expected} if expected else set())
-                    or provider!=('claude-max' if expected else None)):
-                raise ValueError('Incorrect paused review route for '+job)
+                    or provider!=expected_provider):
+                raise ValueError('Incorrect Opus/Duet review route for '+job)
         for name in ('queue_review.py','xreview.py','conservation.py','review_categories.py'):
             compile((xr/name).read_text(),name,'exec')
         row['model']='xreview'

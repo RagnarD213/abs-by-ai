@@ -1,0 +1,17 @@
+# Blended Oats SFC R3, Off-the-cuff finalized November 14, 2026
+
+Dan: **“Off the cuff”**, in direct response to the paired review request to choose and approve a version or send timestamped revisions. Selected and finalized: exact Off-the-cuff R3 with approved Warm colour and actual R1 Warm voice. Scripted is unselected. Nothing uploaded or scheduled; no cover pick yet.
+
+Approved MP4: `Short-form video content/Blended Oats - DS-38/R3/Blended Oats SFC R3 - off the cuff.mp4`; SHA256 `eba0879d4f9cb9b9c557b70f6c6ca2c233dbf45afb56afe3141d0d7e4b2eb787`,97,793,680bytes,1943frames,64.8314333seconds,1080x1920. SRT same basename, SHA256 `1d655a09a3b95aaec73dad95c33d8766a9cb78413779e66b8f52d872ef94ff2e`,4024bytes. Original M2 canonical `/Volumes/Extreme/_edit_work/DS-38/r3/review/media/off-the-cuff.mp4` reverified identical. No media changes or re-render.
+
+Approval in delivery `film-approval-20261114.json` and owner M2 `/Volumes/Extreme/_edit_work/DS-38/setup/film-approval.json`. Original R3 choices, media, raw diagnostics and November13 delivery receipts retained unchanged. Complete gate2.6.3 actual process0,32measuredPASS+7NA; independent review complete. Raw normal tone/dryness FAIL and precise Warm/source applicability remain explicit; no synthetic/ref/verbatim relabel or audible-listening claim. See `Docs/DS38_R3_DELIVERY_20261113.md` and archived independent report/equivalence addendum. No gate or setting changed today; no new quality rerun or spend.
+
+Organic dedicated Short, verified from the approved ending: “Thanks for watching and subscribe to the channel for more videos.” No tap/click-button CTA. Use `/video-setup`, never ad setup, no private/native YouTube upload/schedule.
+
+Current original edit belongs on M2 and was checked through the supported resume helper. Both Macs access the SAME delivery/review folders under `/Volumes/Expansion/_internal-offload-20261031/` (M6 via SMB). They are not two independent internal backups. Separate canonical Extreme master is intact; setup must complete/verify Drive and required backups.
+
+Finalization: DS-38 queue/master finalizedrev9, actual Drive read-back verified. Only its row mirrored into M2 metadata, preserving other jobs. New approved corpus entry `ds38-r3-off-approved-20261114` on both Macs, exact quote/hash, no gate/threshold edit. All16 DS-38 R2/R3 temporary review files removed only after per-file archive SHA equality; second Mac found0 because the folder is shared. All archived variants and QA preserved. Cleanup receipts state the first-pass host-label/overwritten-manifest bookkeeping correction honestly. Own obsolete review pages9568,9598,9600 retired on both Macs, six actual exit0 operations; source review folders retained. Only own completed board entry removed.
+
+**Setup OPEN, not executed:** `Handoffs/handoff-20261114-ds38-blended-oats-off-the-cuff-setup.md`, registered in Handoffs/README.md on both Macs. One Codex setup owner handles subscription-first blind cover choices, required pick, backups, organic metadata, then actual verified queue/shared waiting-list placement and receipt. No existing DS-38 cover/config/waitlist owner found in checked records; recheck current/live state before duplicating. No release date invented.
+
+Start now using newest stable Sol/high, currently GPT-6.1 Sol verified from current M6 model catalog (2026-11-14). User-visible ready-to-paste starter is in the handoff and final chat reply. No new chat, owner, automation or platform publication was launched here. Private narrow metadata commit only; no public media push.

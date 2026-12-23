@@ -1,3 +1,5 @@
+> **November 6, later direction:** Dan rejected the Codex script and requires an outline-first process for all original sales videos. The current product choice is locked for the demand test. Start with `vsl-outline.md`, work through it with Dan, then script collaboratively from the agreed outline. The rejected `vsl-script.md` is not a source for production. This instruction supersedes any direct-to-script or undecided-product wording below.
+
 # 3. Write the VSL with Dan
 Owner: Dan for voice and final words; Claude Opus 5.5 high for editorial work. Inputs: research and signed-off offer brief. Output: vsl-script.md and a one-page shooting outline. First read project video rules. No filming or editing in this step.
 

@@ -32,7 +32,10 @@ function job(a,stage){let r=el('div','job');r.append(el('strong','',a.title),el(
  for(const t of a.timed||[])r.append(el('div','etadetail',(t.running?'Running':'Queued')+' · similar steps took up to '+Math.ceil(t.estimate)+'s · '+Math.max(0,Math.floor(Date.now()/1000-t.since))+'s elapsed'));
  const e=a.id&&!a.phase&&!(a.occupies&&ETA.jobs?.[a.id]?.kind==='slot')&&etaLine(a.id);if(e)r.append(e);return r}
 function card(h,v,route,now,titles={}){
- const d=v.data||{}, box=el('article'),top=el('div','cardtop'),name=el('div'),c=el('div','slots',(d.lowerBound?'≥ ':'')+String(d.used??'?')+' / '+String(d.cap??'?'));c.append(el('span','','edit slots used'));name.append(el('h3','macname',h.toUpperCase()),el('div','role',h==='m6'?'Dan’s daily Mac':'Editing Mac'));top.append(name,c);box.append(top);
+ const d=v.data||{};
+ const unconfirmed=Boolean(v.error||(v.age||0)>120||
+   (d.issues||[]).some(issue=>/scheduler version needs checking|pinned scheduler differs/i.test(issue)));
+ const box=el('article'),top=el('div','cardtop'),name=el('div'),c=el('div','slots',(d.lowerBound&&!unconfirmed?'≥ ':'')+String(unconfirmed?(d.used>0?'≥ '+d.used:'?'):(d.used??'?'))+' / '+String(d.cap??'?'));c.append(el('span','','edit slots used'));name.append(el('h3','macname',h.toUpperCase()),el('div','role',h==='m6'?'Dan’s daily Mac':'Editing Mac'));top.append(name,c);box.append(top);
  if(d.cap){const bar=el('div','bar');for(let i=0;i<Math.min(d.cap,12);i++)bar.append(el('i',d.used!=null&&i<d.used?'on':''));box.append(bar)}
  box.append(el('p','muted',(v.lastSuccess?'Last full reading: '+tm(v.lastSuccess):'No full reading yet')+' · Observed '+tm(v.readAt)+(v.busy?' · Updating…':'')));
  if(v.error||(v.age||0)>120)box.append(el('p','warn',(v.error||'Reading is stale')+'. Last attempt: '+tm(v.attempt)));
@@ -44,7 +47,7 @@ function card(h,v,route,now,titles={}){
  const jobs=d.jobs,active=jobs.filter(j=>j.occupies),res=(route?.reserved[h]||[]).filter(id=>!jobs.some(j=>j.id===id&&(j.occupies||j.phase)));
  box.append(el('small','label','IN PRODUCTION'));
  for(const a of active){let stage=a.held?'Render slot held'+(a.held>1?' × '+a.held:''):a.tickets?'Waiting for a render step':a.states.includes('promoted')?'Slot reserved':'In production, current step unknown';box.append(job(a,a.phase?describe(a,now)+(a.held&&!a.helper?' · Render step running':''):stage))}
- if(!active.length)box.append(el('p','muted',d.used==null?'Current edits unknown.':'No production edits recorded.'));
+ if(!active.length)box.append(el('p','muted',unconfirmed?'Production status unconfirmed. Do not assume these slots are free.':d.used==null?'Current edits unknown.':'No production edits recorded.'));
  const review=jobs.filter(a=>!a.occupies&&a.phase);
  if(review.length)box.append(el('small','label','REVIEW AND RESUMPTION'));
  for(const a of review)box.append(job(a,describe(a,now)));
@@ -91,7 +94,13 @@ function paint(s){ETA=s.eta||{jobs:{}};const open=new Set([...document.querySele
  }
  if(!s.reviews.length)rows.append(el('p','',partial?'No confirmed decisions in the available readings.':'No edit decisions waiting for you.'));
  if(partial)rows.append(el('p','warn','Review information is incomplete or out of date.'));
- for(const name of s.unconfirmed)rows.append(el('p','warn','Review handoff needs checking: '+name));
+ const checks=$('checks');checks.replaceChildren();
+ $('checks_section').hidden=!s.unconfirmed.length;
+ for(const name of s.unconfirmed)checks.append(el('p','',name));
+ for(const [key,label] of [['setup','Choose cover'],['held','Open audio context']]){
+   const entries=s[key]||[], list=$(key);$(key+'_section').hidden=!entries.length;list.replaceChildren();
+   for(const r of entries){const item=job(r,r.question);if(r.link){const link=el('a','',label);link.href=r.link;item.append(link)}list.append(item)}
+ }
  const route=s.hosts.m6.data?.route;const boxes=['m6','m2'].map(h=>card(h,s.hosts[h],route,s.now,s.titles));$('hosts').replaceChildren(...boxes);for(const det of document.querySelectorAll('details'))det.open=open.has(det.dataset.key);$('when').textContent=(Object.values(s.hosts).some(v=>v.busy)?'Checking now…':'Updated '+tm(Math.max(...Object.values(s.hosts).map(x=>x.readAt||0))))+(ETA.checked?' · ETAs checked '+ETA.checked+' (every 10 min)':'');$('line').textContent=route?(s.shared.length?s.shared.join(' • '):'No additional edits waiting for assignment.'):'Shared list unavailable.';if(s.hosts.m6.error||(s.hosts.m6.age??0)>120)$('line').textContent+=' Last known reading.';}
 let timer,seq=0,controller;
 function stop(){seq++;clearTimeout(timer);controller?.abort()}

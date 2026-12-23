@@ -31,8 +31,9 @@
       .lab { position: absolute; border-radius: 26px; background: var(--tint); border: 1px solid var(--line); }
       .lab .a { position: absolute; color: var(--white); line-height: 1.4; white-space: nowrap; }
       .lab .b { position: absolute; color: var(--cyan); font-weight: 400; line-height: 1.4; white-space: nowrap; }
-      .chip { position: absolute; border-radius: 16px; background: var(--chip); }
-      .chip div { position: absolute; font-weight: 400; line-height: 1.4; color: var(--white); white-space: nowrap; }
+      @font-face { font-family: "Poppins"; src: url("assets/Poppins-Medium.ttf") format("truetype"); font-weight: 500; }
+      .chip { position: absolute; text-align: center; }
+      .chip div { width: 100%; font-weight: 500; line-height: 1; color: #c8cdd1; paint-order: stroke fill; -webkit-text-stroke: .08em rgba(0,0,0,.82); text-shadow: 0 .04em rgba(0,0,0,.74); white-space: nowrap; }
       #accent { position: absolute; height: 8px; border-radius: 3px; background: var(--cyan); transform-origin: 50% 50%; }
       #l1 { color: var(--white); }
       #l2 { color: var(--cyan); }
@@ -148,9 +149,9 @@
         tl.fromTo(lab, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out", immediateRender: true }, at + 0.15);
         // AI disclosure chip inside the tile, placed by the build on measured clear space
         if (tile.chip) {
-          const C = tile.chip, ch = mk("chip"); place(ch, C.x, C.y, C.w, C.h);
-          const tx = mk(null, ch); place(tx, C.tx, C.ty); tx.style.fontSize = px(C.px); tx.textContent = C.s;
-          tl.fromTo(ch, { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: true }, at + 0.02);   // up as soon as the picture shows (RO-20C R6 review: 0.13 s unlabelled at +0.25)
+          const C = tile.chip, ch = mk("chip"); ch.style.visibility = "hidden"; place(ch, C.x, C.y, C.w, C.h);
+          const tx = mk(null, ch); tx.style.fontSize = px(C.px); tx.textContent = C.s;
+          tl.set(ch, { visibility: "visible" }, at);   // up as soon as the picture shows (RO-20C R6 review: 0.13 s unlabelled at +0.25)
         }
       });
 

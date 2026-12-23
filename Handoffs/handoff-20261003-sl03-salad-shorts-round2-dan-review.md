@@ -1,5 +1,7 @@
 # SL-03 Daily Salad shorts: round 2 delivered, waiting on Dan's review
 
+**ANSWERED 2026-10-04: Dan approved shorts 1, 3, 5 and 6 and asked for changes on 2 and 4. Next: `handoff-20261004-sl03-salad-shorts-round3-revise-shorts-2-and-4.md`. This file is the round 2 record only.**
+
 **Written 2026-10-03 by Claude (Opus 5.5). Task name for the next round: `Daily Salad SFC R3`. Recommended: Claude Opus 5.5, high.**
 
 ## State

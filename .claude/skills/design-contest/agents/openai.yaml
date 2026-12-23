@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Contest"
+  short_description: "Run a blind design contest with your chosen models"
+  default_prompt: "Use $design-contest to run a blind design contest. Ask me which models will compete and what effort level to use for each."

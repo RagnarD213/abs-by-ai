@@ -1,0 +1,7 @@
+{
+  "confirmed_issue": "Initial candidate f196 connected crown tip at~164-168px,150px header below20px clearance.",
+  "repair": "Composite only the first130rows of existing150px compact title. Full original-portrait camera pixels and scaling unchanged. Title text fits inside130px; full diagram first196frames unchanged.",
+  "new_packet": "review/media-v2",
+  "initial_packet_retained": "review/media",
+  "required": "New exact-file checks, watch pass and independent review; no v1 PASS carried forward."
+}

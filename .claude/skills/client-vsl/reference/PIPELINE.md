@@ -15,7 +15,7 @@ film is at g * 1001 / 30000 s (29.97 fps); renders are frame exact so chunks con
 ## 0. Lock and set up (first hour)
 - Sweep the client thread, `client_ledger.py gate <job> --stage plan` ([CLIENT-LEDGER.md](CLIENT-LEDGER.md)).
 - `STYLE-LOCK.md` from the picks and every open ledger item ([STYLE-LOCK-TEMPLATE.md](STYLE-LOCK-TEMPLATE.md)), copy it
-  into the job folder. Before the first render: `gate --stage build --brief STYLE-LOCK.md BLOCKS-BRIEF.md`.
+  into the job folder. Before full assembly, [lock each difficult clip](REVISION-SAFETY.md) and run `gate --stage build --brief STYLE-LOCK.md BLOCKS-BRIEF.md`.
 - Edit slot, workdir, `TIME-LOG.md` (one line per milestone, with the clock time; the quoting numbers come from it).
 - Opening: re-render from the ORIGINAL layers with the picked clips (`claude-r2/work/d_opening.py`), not from a published
   review file. Check heads clear the on-screen words (Joint Vigor: C1 shrink 0.95 then 0.90).

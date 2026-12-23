@@ -67,7 +67,13 @@ def preflight(plan):
         need(row['headroom']>=row['minimum_headroom'],'headroom')
         for cue in row['captions']:
             need(0<=cue['in']<cue['out']<=b-a and cue['words_sha']==row['words_sha'],'caption alignment')
-        need(row['disclosure']==('gray-person' if row['mistakable_generated_person'] else None),'AI disclosure')
+        person = row['mistakable_generated_person']
+        if person and not row.get('live_presenter'):
+            need(isinstance(row.get('full_screen'), bool) and
+                 isinstance(row.get('entirely_ai_generated'), bool), 'AI scene framing and source')
+        qualifies = (person and row.get('full_screen') and row.get('entirely_ai_generated')
+                     and not row.get('live_presenter') and not row.get('real_photo'))
+        need(row['disclosure']==('gray-person' if qualifies else None),'AI disclosure')
         if row.get('real_photo'):need(row.get('credit') in ('Real Photo of Me','Real Photos of Me'),'photo credit')
         if row.get('client'):
             need(row.get('picked') and row.get('picked')==row.get('selection') and row.get('approved_stage')==row.get('stage'),'client pick or milestone')

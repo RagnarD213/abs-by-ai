@@ -1,0 +1,72 @@
+[
+  {
+    "id": "A",
+    "original": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/studio shoot | 8-28-26 | dan | mindi/Portrait Shoot Thu Aug 27/ Snappr Daniel Studio Gray-79.JPG",
+    "sha256": "72c859b094e46147fb34692b9eaa3261e746e19437ba104f9b42cb6ed719cafa",
+    "exif": {
+      "Make": "SONY",
+      "Model": "ILCE-7M4",
+      "Software": "Adobe Photoshop Lightroom Classic 15.5 (Windows)",
+      "DateTime": "2026:08:27 15:28:33"
+    },
+    "finalized": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-gray-79_FINAL_PRIMARY.jpg",
+    "classification": "real photograph, existing finalized retouch",
+    "basis": "Original Snappr shoot source with matching unique pose, face, garments; retouched photos retain real-photo label per Dan 2026-10-17."
+  },
+  {
+    "id": "B",
+    "original": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/studio shoot | 8-28-26 | dan | mindi/Portrait Shoot Thu Aug 27/ Snappr Daniel Studio Blue-123.JPG",
+    "sha256": "d8ad86cb03b6a947f37e1c8526b24994dd9885f157fd99d78c945bc30d02de7c",
+    "exif": {
+      "Make": "SONY",
+      "Model": "ILCE-7M4",
+      "Software": "Adobe Photoshop Lightroom Classic 15.5 (Windows)",
+      "DateTime": "2026:08:27 15:40:34"
+    },
+    "finalized": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-blue-123_FINAL_PRIMARY.jpg",
+    "classification": "real photograph, existing finalized retouch",
+    "basis": "Original Snappr shoot source with matching unique pose, face, garments; retouched photos retain real-photo label per Dan 2026-10-17."
+  },
+  {
+    "id": "C",
+    "original": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/studio shoot | 8-28-26 | dan | mindi/Portrait Shoot Thu Aug 27/ Snappr Daniel Studio Blue-33.JPG",
+    "sha256": "1bf9cc08e44d27f4e1847980aad4029ae509e94bdb85e33a3ab4453e6bb6c4f3",
+    "exif": {
+      "Make": "SONY",
+      "Model": "ILCE-7M4",
+      "Software": "Adobe Photoshop Lightroom Classic 15.5 (Windows)",
+      "DateTime": "2026:08:27 15:39:44"
+    },
+    "finalized": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-blue-33_FINAL_PRIMARY.jpg",
+    "classification": "real photograph, existing finalized retouch",
+    "basis": "Original Snappr shoot source with matching unique pose, face, garments; retouched photos retain real-photo label per Dan 2026-10-17."
+  },
+  {
+    "id": "D",
+    "original": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/studio shoot | 8-28-26 | dan | mindi/Portrait Shoot Thu Aug 27/ Snappr Daniel Studio Blue-187.JPG",
+    "sha256": "953767b784b1fd81b648ee77b5042865a3e6666eaf2e0e6f20dcf5abb4795184",
+    "exif": {
+      "Make": "SONY",
+      "Model": "ILCE-7M4",
+      "Software": "Adobe Photoshop Lightroom Classic 15.5 (Windows)",
+      "DateTime": "2026:08:27 15:56:52"
+    },
+    "finalized": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-blue-187_FINAL_PRIMARY.jpg",
+    "classification": "real photograph, existing finalized retouch",
+    "basis": "Original Snappr shoot source with matching unique pose, face, garments; retouched photos retain real-photo label per Dan 2026-10-17."
+  },
+  {
+    "id": "E",
+    "original": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/studio shoot | 8-28-26 | dan | mindi/Portrait Shoot Thu Aug 27/ Snappr Daniel Studio Blue-66.JPG",
+    "sha256": "fa5b55c5933a37e968b709dcce58f67efb8a435b16bc7edfc13213efb45e6b9e",
+    "exif": {
+      "Make": "SONY",
+      "Model": "ILCE-7M4",
+      "Software": "Adobe Photoshop 25.12 (Windows)",
+      "DateTime": "2026:08:27 15:47:57"
+    },
+    "finalized": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-blue-66_FINAL_PRIMARY.jpg",
+    "classification": "real photograph, existing finalized retouch",
+    "basis": "Original Snappr shoot source with matching unique pose, face, garments; retouched photos retain real-photo label per Dan 2026-10-17."
+  }
+]

@@ -2,6 +2,8 @@ AD (Great Again T upsell video). Task name: `GAT Upsell 4 AD R1`.
 
 # WV-07: Great Again T Upsell 4: Abs By AI
 
+**Current status (2026-11-29).** Dan approved Round 4. The exact 4:38.879 edit is finalized. Website setup is open in the [Round 4 setup handoff](../handoff-20261129-wv07-upsell-4-setup.md).
+
 **Round 1 in production on the M6 (2026-11-19, Claude chat "GAT Upsell 4 AD R1", took over the held batch row chat-WV-07-R1).** Job folder `~/Projects/_edit_work/WV-07` (M6 internal; verified local copy of the C1904 range in `src/`, `src/MAPPING.json`). Take map `plan/take_map.md`; whole cut 4:41 (`film/work/edl/edl_tight.json`). Round 1 = first 78 s + every later graphic in context. Not approved, uploaded or scheduled.
 
 ## Style for the upsells (Dan, 2026-11-16, from his Upsell 1 round 1 review)

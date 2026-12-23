@@ -24,6 +24,8 @@ Contest titles are for Dan’s local sidebar only. Rename immediately. Every con
 
 Use Docs/rules/claude-review-budget.md and the production xreview route for all video checks, including client work, comparisons, revisions and retries. This supersedes all older model lists and automatic Claude agent instructions. For editorial work outside video, preserve authorized owners and use high effort. Fable requires an explicit request.
 
+**Opus 5.6 default (2026-12-21; Claude's recommendation after Dan asked for guidelines, he can change it).** When Claude is the chosen owner, use Opus 5.6 in place of Opus 5.5. Medium: routine work with clear steps. High: video plans, sales copy, design, tricky bugs, customer-facing work. Extra High: long, difficult jobs, or after High fell short. Skip Max. Suggest Fable 5.2 only as a second opinion after Opus 5.6 fails at High or Extra High, and wait for Dan's explicit request. Video review rules, the reviewer model pinned in xreview, and Codex/GPT routing are unchanged. Memory: `model-routing-plan`.
+
 ## Contest task names in the sidebar (Dan, 2026-12-03)
 
 Standing rule for Antigravity, Claude and Codex. Whenever a task or handoff explicitly says it is a **contest of any kind** (funnel design contest, copywriting contest, label design contest, packaging/branding/page design contest, VSL copy contest, etc.), name the sidebar conversation `<BRIEF DESCRIPTION> - <MODEL>` in ALL CAPS: a brief 2 to 4 word recognizable description of the contest followed by ` - ` and the short model name being used (for example: `FUNNEL DESIGN - OPUS`, `FUNNEL DESIGN - NEON`, `FUNNEL DESIGN - CARBON`, `LABEL DESIGN - CARBON`, `VSL COPY - NEON`). Keep the description short so both the contest and model stay visible in the sidebar.

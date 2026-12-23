@@ -73,6 +73,13 @@ def catalog_lock():
             yield
         finally:
             fcntl.flock(handle, fcntl.LOCK_UN)
+    # Refresh only after releasing the authoritative catalog and archive lock.
+    if not os.environ.get('CLIPLIB_CATALOG_DIR'):
+        try:
+            import runpy
+            runpy.run_path(str(HERE.parent/'deliver/assetbridge.py'))['event']('sync')
+        except Exception as e:
+            print('Library refresh pending:',e,file=sys.stderr)
 
 
 def transaction(fn):
@@ -594,7 +601,7 @@ HOWTO = [
     "Intended use distinguishes correct demonstrations, mistakes, beginner variations, setup/details and unknown. Unknown is not a correct-form approval.",
     "The ID (A0042 = AI clip, B0031 = B-roll) is the clip's permanent name. Quote the ID in revision notes.",
     "Status 'used in a finished video' means it is already in the videos listed under Used in: avoid repeating it in the same audience's feed.",
-    "AI label needed = YES: burn the on-screen 'AI-GENERATED' tag while the clip is on screen.",
+    "AI label needed = YES: show Dramatization - AI Generated Animation in phone-readable gray type at the bottom of the generated scene for its full duration.",
     "Before/after rule: a before and its after must be the same person. Never pair two different people.",
     "Folders: 04 AI-Generated Clips/<category>, 03 B-Roll - Real Footage/<dan-filmed | screen-recordings | stock>.",
     "This sheet is rebuilt from the library records; edits typed here are overwritten. Save corrections through the identification gallery or tell Codex or Claude.",

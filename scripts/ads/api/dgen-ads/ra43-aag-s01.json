@@ -1,0 +1,25 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "job": "RA-43",
+  "label": "Yes or Nope: 3 Viral Detox Hacks",
+  "accountId": null,
+  "campaignId": null,
+  "adGroupId": null,
+  "adId": null,
+  "authorizedBudget": null,
+  "requestedStatusWhenPlaced": null,
+  "youtubeId": "RCEutGN_cEk",
+  "channel": "UC236gjadarHAhEhOMYNGJ9g",
+  "privacy": "unlisted",
+  "synthetic": true,
+  "masterSha256": "20fed534be53d653cf5a8671dc9bd041af9ae9c7412f7e1eae6f65ae863e9e65",
+  "captionSha256": "144a574d9ba64aceac145474e80edab0422f985268eccfd73430ea7fcd142a38",
+  "thumbnailChoice": "Round 3 X2",
+  "entryRoute": "https://shop.sixpackabs.com/pages/greens",
+  "finalUrl": "https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-s01&utm_content=9x16-r7",
+  "thumbnailApprovedSha256": "cdee9c8213843fb4585a9242385060334a93f2c07542d649316fb4aed065085b",
+  "pending": [
+    "Verify playable sales video, four additional foods and smoothie recipe, checkout and purchase attribution",
+    "Identify matching campaign, ad group, approved wording, budget and launch authorization"
+  ]
+}

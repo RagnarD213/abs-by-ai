@@ -29,9 +29,15 @@ def block(data,argv):
                     # A later explicit request must be recorded for the exact export
                     # by its dispatcher; generic launch permits never grant Fable.
                     return True
+                from conservation import ALL_OPUS_AT, DUET_ONLY_AT, categories, main_film, now
+                if DUET_ONLY_AT<=now()<ALL_OPUS_AT and (
+                    categories.identity(proof.get('job',''),proof.get('source'))!='SRM-JV-R5'
+                    or main_film(proof.get('job',''),proof.get('kind',''))!='SRM-JV-R5'
+                    or not proof.get('source') or not Path(proof['source']).is_file()):
+                    return True
                 permit.unlink()
                 return False
-        except (OSError,KeyError,ValueError):
+        except (OSError,KeyError,ValueError,TypeError,ImportError):
             pass
         return True
     if re.search(r'\b(?:ra|frame)-reviewer\b',argv):

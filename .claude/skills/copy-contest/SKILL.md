@@ -6,7 +6,7 @@ For Abs By AI, first read `Docs/rules/copy-and-scripts.md`, `Docs/rules/handoffs
 
 ## When to use
 
-Run a blind section-by-section sales-copy contest (VSLs, upsell videos, sales letters): two writers on two
+Run a blind sales-copy contest for VSLs, upsell videos, sales letters, or ads: two writers on two
 different models, each assigned a different proven winner's style (TestoGreens, V Shred), writing only the open
 parts of Dan's contest-ready outline while locked text stays fixed. Builds the dark side-by-side review page where
 Dan picks per block or per section, stitches the winners into one Google Doc, checks every join between writers,
@@ -24,6 +24,13 @@ entries." The cause: the outline was already finished copy and the brief locked 
 transcribed it. Dan approved the fix the same day: job-style outlines, locked text taken out of the contest, two
 models in two different styles swapped every contest, block picking and a join check.
 
+## Dan's opening and offer are fixed
+
+- Use Dan's latest prompt and approved outline as the source. Keep his opening words verbatim and in order, preserve the authored first frame and action, and write only the open beats. If more than his first sentence needs time, carry the rest into the next beat without rewriting it. Style references guide the open copy.
+- Carry every promise Dan explicitly asks for into the spoken script and CTA. Keep dictated wording verbatim and keep the promised deliverable exact when he gives a direction in outline form. A delicious green smoothie recipe, the full set of superfoods, specific food swaps, and a personalized detailed detox plan are distinct deliverables. A handoff, style reference, draft VSL, or prototype cannot override them.
+- If the funnel lacks something the script promises, record a separate **Build task** with the promised deliverable, where the buyer should receive it, and what is missing. Keep Dan's offer in the draft. For the personalized detox quiz, a shared detailed plan can include a first step selected from the viewer's answers. Verify that the destination delivers the promise before launch. Surface any material issue with exact authored wording to Dan separately and change it only with his direction.
+- Put these rules and the project-specific opening and promises in every coordinator, writer, and revision handoff. Before sending any writer prompt or giving Dan a paste-ready packet, run the [writer handoff check](references/writer-handoff-check.md) on the exact final text, including any launch additions or revision messages. Compare the resulting drafts with the same source before review. Check placement as well as wording. Keep build notes outside the blind copy.
+
 ## The process at a glance
 
 0. **Port or new?** A *port* moves a proven script to a new product (Upsell 2 was Great Again T's Eternal Burn upsell
@@ -33,7 +40,7 @@ models in two different styles swapped every contest, block picking and a join c
    the format in "Outline format" below. Dan approves it.
 2. **Set up** with `init_contest.py`: writers, styles (swapped automatically from the last contest), locked text,
    blocks, word range, banned patterns. It writes the shared brief, one STYLE file and one starter prompt per writer.
-3. **Writers work blind:** Claude writers as subagents (Agent tool, `model` set, never a fork); Neon via official `agy -p`; Astra through the Codex CLI. Each runs `contest_check.py entry`.
+3. **Check and send the actual writer prompts:** follow the [writer handoff check](references/writer-handoff-check.md) before dispatching any writer or providing paste-ready text. Writers work blind: Claude writers as subagents (Agent tool, `model` set, never a fork); Neon via official `agy -p`; Astra through the Codex CLI. Each runs `contest_check.py entry`.
 4. **Coordinator checks** every entry with the same `contest_check.py entry` command, then
    `contest_check.py diffs`. Near-identical gate below.
 5. **Build and serve** the review page (`build_review.py`, then `review_server.py`), write blind diff notes,
@@ -69,7 +76,9 @@ The outline describes **jobs, not sentences**. Each section in `sections.json`:
 | `mode` | `open` (writers write it), `slots` (fixed text with `[[OPEN: slot-id \| job]]` gaps), `locked` (coordinator text, not contested) |
 | `job` | What the viewer must feel or believe by the end of the section |
 | `facts` | The facts, studies, prices and product details allowed |
-| `quoted` | Dan's exact lines, kept word for word (machine-checked) |
+| `opening` | Dan's exact first spoken lines when this section is a full ad or starts an authored opening (machine-checked at the start of spoken copy) |
+| `quoted` | Dan's other exact lines, including verbatim offer wording where supplied (machine-checked) |
+| `promises` | The deliverables Dan directed the script to promise, copied into the brief and checked against the spoken offer by the coordinator |
 | `handoff_in` / `handoff_out` | What it picks up from and sets up |
 | `length` | Spoken word range (about 0.8x to 1.4x the model passage for open sections) |
 | `model_ref` | The winner's matching passage and time, for pacing |

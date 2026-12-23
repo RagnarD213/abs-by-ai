@@ -1,0 +1,11 @@
+{
+  "video_sha256": "3c051702af223305954884de33ae464b9ee5ca26917701fad0a1bc8910c5e3af",
+  "phone_sha256": "42e4c35f1c0c721068758aefd8ba73f5ac23f735b1d822129850ed2e9a8c57b9",
+  "dimensions": [
+    540,
+    960
+  ],
+  "native_frames": 1769,
+  "complete_decode": true,
+  "AAC_payload_identical_to_master": true
+}

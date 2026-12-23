@@ -1,0 +1,22 @@
+# RA-27 Round 4 · Horizontal GAT S05 end screen
+
+Verified M6 brief: `/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/video-editing/RA-27-R4-horizontal-end-screen.md`. Requesting chat: `GAT L30 AD R1` (`01a241a5-7a96-7dc1-bfd6-1d0b223296ae`). Job: RA-27. Editor: Codex. Production owner: M2. The requesting chat owns delivery and is monitoring the queue and the work checkpoint.
+
+Dan rejected all five Round 3 backgrounds and said:
+
+> Okay I don't like any of these. However I've gotten a vertical version I really love in GATS 05, add R10. I really like this one. I want you to basically make the horizontal version of what that task did for the end screen here I want to make this a rule going forward that this is always our standard end screen for Great Again Tea. The verticals look like GAT S05 and then the horizontals are going to be the horizontal version of that
+
+His L30 end-screen wording remains exactly **Tap the button below to learn all the food swaps that boost T.** The end screen is five seconds and the iPhone shows the opening of the real Great Again T sales video where Dan points to the food swaps at the top. Use the S05 screenshot only as the visual reference. Its quiz copy and setup conversation refer to the other ad. The L30 edit is the only production scope in this packet.
+
+## Locked sources and timeline
+
+- Approved L30 base: `/Volumes/Extreme/_edit_work/RA-27/r7-continuity/delivery-release/Great Again T L30 - 3 Roots Men Have Used for Centuries | codex | 16x9 | RA-27.mp4`. SHA-256 `4cbb88ff9c00e09b38bcfb3ad4bcecb97f66b89d68a8113cf696a89305b4d2b5`. All 4,341 frames and the approved voice before the new graphic are protected. The original filed review and edit notes are in the same working tree.
+- Vertical visual reference: S05 RA-32 Round 10, Mirrored B, `http://127.0.0.1:10451/`, `0:53.720–0:58.725`. The exact picture-only insert is `/Volumes/Extreme/_edit_work/RA-32/r9/review/mirrored-b.mp4`, SHA-256 `a5ab6d2471497e11b79d658cf21dfc52a48ff70b2c975541525d09c0c4e6d6c7`. Compose from the original 16:9 moving flag at `/Volumes/Extreme/_edit_work/RA-32/r8/flag-motion.mp4`, starting at 21.0 s, SHA-256 `ca129b6f7afceaf4059cd42b17eeb9dae790b55c013f7f1895e7a02616bf8549`. RA-32 `r9/build_r9.py` shows the approved mirrored orientation and subdued grade. Use the stars on the left, white Poppins copy with dark edge, realistic upright iPhone and white down arrow. Reframe the real flag for 16:9. Put the text on the left and the iPhone on the right. Keep the whole portrait screen legible.
+- Use source frames 90–239 of `/Volumes/Expansion/_edit_work/WV-03/round16/delivery/Great Again T VSL AD R16 - FINAL.mp4`, the same five-second food-swap passage confirmed in Round 3. Keep the inset silent and the L30 voice and filmed close intact. Append the full 150-frame graphic after frame 4340 at 30000/1001. The end screen occupies 2:24.845–2:29.850. Keep the headline and arrow on screen through the last frame.
+- The approved standard is already recorded in the shared graphics guide, ad-edit skill and project instructions on the M2 and M6. Earlier in-film invitations still use their existing design. No additional rewrite, creative options, setup, upload or publishing are requested.
+
+## Review and delivery
+
+Follow the project ad-edit workflow for this existing revision and preserve the approved audio and frame timing. Check the full landscape crop and actual phone content against the S05 and WV-03 references. After testing the ending in context, compare picture and audio through the protected body against the exact R2 export. Check the final boundary and end frames, verify the headline, verify the untrimmed food graphics and record exact-file evidence. Treat any inherited format-check departures and the intentional silent end-screen tail as documented findings. Never claim a passed gate that did not pass or change detector thresholds.
+
+Produce one full-cut private review with a jump point around 2:21 so Dan can see the filmed close into the revised end screen. Mirror the managed review to his M6, verify the served media and record the URL, range, checks and exact media path in the worker's checkpoint. Leave playback paused and sound-ready after task checks using silent mode. Keep the full review copy in `Videos to Review/`. Follow the queue's receipt convention for a review ready for Dan's approval. The requesting chat posts the link and records the owner notification and RA-27 master-list update. No further review of the unused Round 3 options is needed.

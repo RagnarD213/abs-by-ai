@@ -56,7 +56,7 @@ For each recommended agent assignment, provide: exact existing task title or pro
 
 Point to verified handoff paths when available, and tell the next task to recheck ownership and current status before execution. Carry forward project rules and task-specific restrictions, including private trials, approvals already given, same-person before/after, approved audio, and delivery checks. Do not convert a review request into publication authorization.
 
-Choose models from currently available settings and official guidance when needed. Use stronger models for difficult creative judgment or unresolved audio/graphics work, and economical models for bounded reconciliation/status tasks. Identify recommendations as judgment, not benchmark facts. Do not invent Grokbot/Claude models or settings; use the user's known setup or explicitly leave the model choice to that setup.
+Follow the project model routing in `AGENTS.md`. Use GPT-6.2 Sol Medium for routine Codex work and GPT-6.2 Astra High for new designs. Reserve the next new, unowned reaction Short for the Astra 6.2 High trial and preserve existing edit ownership. Verify model availability in the target client. Use stronger models for difficult creative judgment or unresolved audio/graphics work, and economical models for bounded reconciliation/status tasks. Identify recommendations as judgment, not benchmark facts. Do not invent Grokbot/Claude models or settings; use the user's known setup or explicitly leave the model choice to that setup.
 
 ## Dashboard hygiene
 

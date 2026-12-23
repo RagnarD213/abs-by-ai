@@ -153,6 +153,15 @@ class Scratch(unittest.TestCase):
         jobs=hosts['m2']['data']['jobs']
         self.assertEqual([(j['title'],j['batchStage']) for j in jobs],
                          [('3 Ways To Lose Fat Without Losing Muscle · Round 2','Waiting in production queue')])
+        # A saved, disabled DS-51 R2 must not masquerade as an actionable wait.
+        path=directory/'test-round-2'/'state.json'
+        paused=json.loads(path.read_text());paused['enabled']=False;put(path,paused)
+        before=path.read_bytes()
+        hosts,reviews,*_=view()
+        self.assertFalse(any(j.get('batchStage') for j in hosts['m2']['data']['jobs']))
+        self.assertEqual(path.read_bytes(),before)
+        paused['enabled']=True;put(path,paused)
+        self.assertTrue(view()[0]['m2']['data']['jobs'][0]['batchStage'])
         batch(2,'needs-dan','Approve the revised curls at 0:30.')
         self.assertEqual(view()[1][0]['question'],'Approve the revised curls at 0:30.')
         self.assertEqual(view()[1][0]['link'],'http://127.0.0.1:9901/')
@@ -169,6 +178,16 @@ class Scratch(unittest.TestCase):
         (self.ec/'registry.json').unlink();s=self.snap();self.assertIsNone(s['used']);self.assertIsNotNone(s['pressure'])
         put(self.ec/'registry.json',dict(version=9,edits={}));self.assertIsNone(self.snap()['used'])
         (self.shared/'editroute/hosts.json').unlink();self.assertNotIn('cap',self.snap())
+    def test_missing_features_means_defaults_but_damage_is_reported(self):
+        (self.rq/'features.json').unlink()
+        s=self.snap();self.assertNotIn('Feature settings unknown',s['issues'])
+        self.assertIs(s['priorityEnabled'],False);self.assertIsNotNone(s['used'])
+        (self.rq/'features.json').write_text('{broken')
+        self.assertIn('Feature settings unknown',self.snap()['issues'])
+
+    def test_policy_covers_slot_files_only(self):
+        self.assertEqual({p.split('/')[0] for p in o.POLICY},{'editcap','editroute','renderq'})
+
     def test_policy_change_and_presence(self):
         with patch.object(o,'kernel',return_value=type('Idle',(),{'idle_seconds':lambda _:1900})()):self.assertEqual(self.snap()['budget'],10)
         with patch.object(o,'kernel',return_value=type('Idle',(),{'idle_seconds':lambda _:-1})()):self.assertEqual(self.snap()['budget'],6)

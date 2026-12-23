@@ -10,7 +10,7 @@ def ids(prefix, first, last):
     return {f'{prefix}-{i:02d}' for i in range(first, last+1)}
 
 CATEGORIES = {
-    'vsl': {'WV-01','WV-01B','WV-02','WV-03','WV-08','SRM-JV-R5'},
+    'vsl': {'WV-01','WV-01B','WV-02','WV-03','WV-08','SRM-JV-R5','SRM-JV-VERT'},
     'upsell': ids('WV',4,7) | ids('WV',9,12) | {'SRM-JV-OTO1','SRM-JV-OTO1-R2'},
     'long-ad': ids('RA',17,27) | ids('RA',36,42) | ids('RA',55,57),
     'short-ad': ids('RA',1,16) | ids('RA',28,35) | ids('RA',43,54) | {'AS-13'},

@@ -4,10 +4,20 @@ Read `Docs/memory/hub-workflow.md`, `Docs/memory/hub-editing.md`. Read `.claude/
 
 For Google Drive sharing, check both viewer settings at creation and the exception. Anyone with the link can view. Client work additionally shared with the client as a viewer. Personal or sensitive documents are the only exception.
 
+- Pair each client comment with the revision on every review page (Dan, 2026-12-15)
 - Client revisions: clips first, then the full render (Dan, 2026-12-11)
 - Preserve explicit choices across rounds (Dan, 2026-12-13)
 - Client-facing pages: socialresponsemarketing.com only (Dan, 2026-11-26)
 - Google Drive sharing: always public (Dan, 2026-09-24)
+- Client deadlines alert Dan's phone (Dan, 2026-12-23)
+
+## Pair each client comment with the revision on every review page (Dan, 2026-12-15)
+
+For all client revisions, show the client's exact feedback and the revision made in response together on every item of the review page. Apply this to the private review and the version prepared for the client, including items carried forward and any work with no choice to make. Put both directly above the relevant clip or example. Label the two parts “Your feedback” and “What changed” for the client. Use the client’s name on the internal page.
+
+Verify every quote against the original message, comment or document. Preserve the client's spelling and punctuation, give the source date and relevant time, and distinguish separate notes. When one general comment applies to multiple items, identify it as general feedback and repeat the relevant exact words next to each response. If the team initiated a change without a direct client request, say so. Never invent a client quote. Describe what actually changed in the supplied version, including any material difference between options. Identify a pending change as pending and keep incomplete footage out of the recommendations.
+
+Before sharing, verify every item against its source and the actual media, preserve existing notes and choices for unchanged media, and separate earlier versions from new options. This rule applies across projects and tools and leaves client approvals and delivery permissions unchanged.
 
 ## Preserve explicit choices across rounds (Dan, 2026-12-13)
 
@@ -26,3 +36,12 @@ Never send a client a claude.ai artifact link. Client review pages are built on 
 ## Google Drive sharing: always public (Dan, 2026-09-24)
 
 - Everything a session creates or uploads on Google Drive is set to "anyone with the link can view" at creation. Never leave work files private; it blocks editors. Personal or sensitive documents (keys, legal, IDs) are the only exception. **Client work too (Dan, 2026-11-26):** review copies and finals for client jobs (SRM, Joint Vigor and the like) are also set to anyone-with-the-link and additionally shared with the client's address as a viewer by default, never left private. Mechanics: memory `drive-always-public`.
+
+## Client deadlines alert Dan's phone (Dan, 2026-12-23)
+
+Dan: "Can you send me an alert to my phone if we miss something critical like this in the future. We need to avoid missing key dates to deliver things to clients."
+
+- The moment a client send, delivery or promise has a date, create private Google Calendar events with popup and email reminders: ahead of time, at the time, and a "not sent yet" check right after. Plan around flights and events already on his calendar.
+- When a send waits on his approval, show the finished item hours ahead and say that nothing goes out without his yes. Offer "send at that time unless I object". With no yes, push to his phone 60 and 15 minutes before, and again the minute it is missed. Never let the time pass in silence.
+- Alerts go to the Claude app on his phone (PushNotification, which also works from cloud tasks), with a calendar popup as backup. Never rely on email: he rarely checks it on his phone.
+- Long client jobs also get a read-only cloud scheduled task that checks the client thread and alerts him. It never messages the client or starts a round. Detail: memory `client-deadline-phone-alerts`.

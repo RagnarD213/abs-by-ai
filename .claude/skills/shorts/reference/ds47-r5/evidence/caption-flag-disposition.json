@@ -1,0 +1,868 @@
+{
+  "video_sha256": "3c051702af223305954884de33ae464b9ee5ca26917701fad0a1bc8910c5e3af",
+  "all_74_cue_starts_checked": 74,
+  "maximum_ASS_quantization_error_ms": 4.8,
+  "timing_method": "Actual ASS events match the accurate R2 known-transcript source CTC; delivered AAC preservation and zero delay are proved separately. This does not replace or pass the legacy silence-based gate.",
+  "actual_graphic_clearance_checks": [
+    {
+      "start": 0.36,
+      "text": "A V-taper is",
+      "caption_ink_bbox": [
+        319,
+        1751,
+        759,
+        1838
+      ],
+      "obstacle_bottom": 1722,
+      "obstacle": "Approved Photo D disclosure lower edge",
+      "visible_vertical_gap_px": 28
+    },
+    {
+      "start": 1.34,
+      "text": "just two things:",
+      "caption_ink_bbox": [
+        245,
+        1751,
+        826,
+        1839
+      ],
+      "obstacle_bottom": 1722,
+      "obstacle": "Approved Photo D disclosure lower edge",
+      "visible_vertical_gap_px": 28
+    },
+    {
+      "start": 2.53,
+      "text": "wide shoulders and",
+      "caption_ink_bbox": [
+        174,
+        1751,
+        903,
+        1823
+      ],
+      "obstacle_bottom": 1722,
+      "obstacle": "Approved Photo D disclosure lower edge",
+      "visible_vertical_gap_px": 28
+    },
+    {
+      "start": 3.61,
+      "text": "a small waist.",
+      "caption_ink_bbox": [
+        288,
+        1751,
+        792,
+        1823
+      ],
+      "obstacle_bottom": 1722,
+      "obstacle": "Approved Photo D disclosure lower edge",
+      "visible_vertical_gap_px": 28
+    },
+    {
+      "start": 4.59,
+      "text": "You only need",
+      "caption_ink_bbox": [
+        270,
+        1751,
+        807,
+        1839
+      ],
+      "obstacle_bottom": 1722,
+      "obstacle": "Approved Photo D disclosure lower edge",
+      "visible_vertical_gap_px": 28
+    },
+    {
+      "start": 5.28,
+      "text": "one exercise",
+      "caption_ink_bbox": [
+        303,
+        1751,
+        779,
+        1823
+      ],
+      "obstacle_bottom": 1722,
+      "obstacle": "Approved Photo D disclosure lower edge",
+      "visible_vertical_gap_px": 28
+    },
+    {
+      "start": 5.92,
+      "text": "for each.",
+      "caption_ink_bbox": [
+        374,
+        1750,
+        704,
+        1823
+      ],
+      "obstacle_bottom": 1722,
+      "obstacle": "Approved Photo D disclosure lower edge",
+      "visible_vertical_gap_px": 27
+    },
+    {
+      "start": 14.08,
+      "text": "upper body looks",
+      "caption_ink_bbox": [
+        218,
+        1421,
+        866,
+        1509
+      ],
+      "obstacle_bottom": 1110,
+      "obstacle": "Study fact text conservative lower edge from original config",
+      "visible_vertical_gap_px": 310
+    },
+    {
+      "start": 15.1,
+      "text": "decided over 70%",
+      "caption_ink_bbox": [
+        211,
+        1420,
+        870,
+        1495
+      ],
+      "obstacle_bottom": 1110,
+      "obstacle": "Study fact text conservative lower edge from original config",
+      "visible_vertical_gap_px": 309
+    },
+    {
+      "start": 17.08,
+      "text": "of how attractive",
+      "caption_ink_bbox": [
+        230,
+        1420,
+        851,
+        1493
+      ],
+      "obstacle_bottom": 1110,
+      "obstacle": "Study fact text conservative lower edge from original config",
+      "visible_vertical_gap_px": 309
+    },
+    {
+      "start": 17.83,
+      "text": "they rated him.",
+      "caption_ink_bbox": [
+        260,
+        1421,
+        817,
+        1509
+      ],
+      "obstacle_bottom": 1110,
+      "obstacle": "Study fact text conservative lower edge from original config",
+      "visible_vertical_gap_px": 310
+    },
+    {
+      "start": 18.95,
+      "text": "Not one of",
+      "caption_ink_bbox": [
+        348,
+        1420,
+        741,
+        1493
+      ],
+      "obstacle_bottom": 1110,
+      "obstacle": "Study fact text conservative lower edge from original config",
+      "visible_vertical_gap_px": 309
+    },
+    {
+      "start": 19.43,
+      "text": "those 160 women",
+      "caption_ink_bbox": [
+        214,
+        1421,
+        864,
+        1493
+      ],
+      "obstacle_bottom": 1110,
+      "obstacle": "Study fact text conservative lower edge from original config",
+      "visible_vertical_gap_px": 310
+    },
+    {
+      "start": 20.82,
+      "text": "preferred the",
+      "caption_ink_bbox": [
+        301,
+        1420,
+        783,
+        1508
+      ],
+      "obstacle_bottom": 1110,
+      "obstacle": "Study fact text conservative lower edge from original config",
+      "visible_vertical_gap_px": 309
+    },
+    {
+      "start": 21.34,
+      "text": "weaker guys.",
+      "caption_ink_bbox": [
+        292,
+        1421,
+        785,
+        1509
+      ],
+      "obstacle_bottom": 1110,
+      "obstacle": "Study fact text conservative lower edge from original config",
+      "visible_vertical_gap_px": 310
+    },
+    {
+      "start": 22.28,
+      "text": "Number one",
+      "caption_ink_bbox": [
+        314,
+        1421,
+        771,
+        1493
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 82
+    },
+    {
+      "start": 23.08,
+      "text": "side laterals to",
+      "caption_ink_bbox": [
+        265,
+        1421,
+        815,
+        1493
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 82
+    },
+    {
+      "start": 24.13,
+      "text": "make your",
+      "caption_ink_bbox": [
+        345,
+        1421,
+        742,
+        1509
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 82
+    },
+    {
+      "start": 24.47,
+      "text": "shoulders wider.",
+      "caption_ink_bbox": [
+        229,
+        1421,
+        849,
+        1493
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 82
+    },
+    {
+      "start": 25.59,
+      "text": "Raise the dumbbells",
+      "caption_ink_bbox": [
+        164,
+        1421,
+        919,
+        1493
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 82
+    },
+    {
+      "start": 26.41,
+      "text": "out to your",
+      "caption_ink_bbox": [
+        335,
+        1422,
+        751,
+        1509
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 83
+    },
+    {
+      "start": 26.83,
+      "text": "sides up to",
+      "caption_ink_bbox": [
+        332,
+        1421,
+        749,
+        1508
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 82
+    },
+    {
+      "start": 27.56,
+      "text": "shoulder height",
+      "caption_ink_bbox": [
+        246,
+        1421,
+        837,
+        1509
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 82
+    },
+    {
+      "start": 28.4,
+      "text": "then lower",
+      "caption_ink_bbox": [
+        342,
+        1421,
+        742,
+        1493
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 82
+    },
+    {
+      "start": 28.88,
+      "text": "them slowly.",
+      "caption_ink_bbox": [
+        303,
+        1421,
+        775,
+        1509
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 82
+    },
+    {
+      "start": 29.78,
+      "text": "Go lighter",
+      "caption_ink_bbox": [
+        354,
+        1420,
+        732,
+        1509
+      ],
+      "obstacle_bottom": 1338,
+      "obstacle": "Lateral demonstration plate lower edge from original metadata",
+      "visible_vertical_gap_px": 81
+    }
+  ],
+  "minimum_visible_gap_px": 27,
+  "timing": [
+    {
+      "start": 0.36,
+      "end": 1.34,
+      "text": "A V-taper is",
+      "source_first_word": "A",
+      "start_delta_ms": -1.0
+    },
+    {
+      "start": 1.34,
+      "end": 2.17,
+      "text": "just two things:",
+      "source_first_word": "just",
+      "start_delta_ms": -4.0
+    },
+    {
+      "start": 2.53,
+      "end": 3.61,
+      "text": "wide shoulders and",
+      "source_first_word": "wide",
+      "start_delta_ms": 2.0
+    },
+    {
+      "start": 3.61,
+      "end": 4.35,
+      "text": "a small waist.",
+      "source_first_word": "a",
+      "start_delta_ms": -1.0
+    },
+    {
+      "start": 4.59,
+      "end": 5.26,
+      "text": "You only need",
+      "source_first_word": "You",
+      "start_delta_ms": -4.0
+    },
+    {
+      "start": 5.28,
+      "end": 5.92,
+      "text": "one exercise",
+      "source_first_word": "one",
+      "start_delta_ms": 4.0
+    },
+    {
+      "start": 5.92,
+      "end": 6.34,
+      "text": "for each.",
+      "source_first_word": "for",
+      "start_delta_ms": 2.0
+    },
+    {
+      "start": 6.68,
+      "end": 7.54,
+      "text": "And a V-taper",
+      "source_first_word": "And",
+      "start_delta_ms": 0.8
+    },
+    {
+      "start": 7.64,
+      "end": 8.12,
+      "text": "is the body",
+      "source_first_word": "is",
+      "start_delta_ms": -0.2
+    },
+    {
+      "start": 8.12,
+      "end": 8.86,
+      "text": "that women want.",
+      "source_first_word": "that",
+      "start_delta_ms": -0.2
+    },
+    {
+      "start": 9.2,
+      "end": 10.0,
+      "text": "In one study",
+      "source_first_word": "In",
+      "start_delta_ms": -1.2
+    },
+    {
+      "start": 10.12,
+      "end": 11.62,
+      "text": "160 women rated",
+      "source_first_word": "160",
+      "start_delta_ms": -1.2
+    },
+    {
+      "start": 11.62,
+      "end": 12.1,
+      "text": "photos of",
+      "source_first_word": "photos",
+      "start_delta_ms": -2.2
+    },
+    {
+      "start": 12.1,
+      "end": 12.76,
+      "text": "men's bodies.",
+      "source_first_word": "men's",
+      "start_delta_ms": -2.2
+    },
+    {
+      "start": 13.14,
+      "end": 13.68,
+      "text": "How strong",
+      "source_first_word": "How",
+      "start_delta_ms": -2.2
+    },
+    {
+      "start": 13.68,
+      "end": 14.01,
+      "text": "a guy's",
+      "source_first_word": "a",
+      "start_delta_ms": -3.2
+    },
+    {
+      "start": 14.08,
+      "end": 14.92,
+      "text": "upper body looks",
+      "source_first_word": "upper",
+      "start_delta_ms": -3.2
+    },
+    {
+      "start": 15.1,
+      "end": 16.84,
+      "text": "decided over 70%",
+      "source_first_word": "decided",
+      "start_delta_ms": -3.2
+    },
+    {
+      "start": 17.08,
+      "end": 17.83,
+      "text": "of how attractive",
+      "source_first_word": "of",
+      "start_delta_ms": -4.2
+    },
+    {
+      "start": 17.83,
+      "end": 18.45,
+      "text": "they rated him.",
+      "source_first_word": "they",
+      "start_delta_ms": 4.8
+    },
+    {
+      "start": 18.95,
+      "end": 19.43,
+      "text": "Not one of",
+      "source_first_word": "Not",
+      "start_delta_ms": 3.8
+    },
+    {
+      "start": 19.43,
+      "end": 20.82,
+      "text": "those 160 women",
+      "source_first_word": "those",
+      "start_delta_ms": 0.8
+    },
+    {
+      "start": 20.82,
+      "end": 21.34,
+      "text": "preferred the",
+      "source_first_word": "preferred",
+      "start_delta_ms": 3.8
+    },
+    {
+      "start": 21.34,
+      "end": 21.98,
+      "text": "weaker guys.",
+      "source_first_word": "weaker",
+      "start_delta_ms": 1.8
+    },
+    {
+      "start": 22.28,
+      "end": 22.84,
+      "text": "Number one",
+      "source_first_word": "Number",
+      "start_delta_ms": -2.2
+    },
+    {
+      "start": 23.08,
+      "end": 24.13,
+      "text": "side laterals to",
+      "source_first_word": "side",
+      "start_delta_ms": -4.2
+    },
+    {
+      "start": 24.13,
+      "end": 24.47,
+      "text": "make your",
+      "source_first_word": "make",
+      "start_delta_ms": 2.8
+    },
+    {
+      "start": 24.47,
+      "end": 25.21,
+      "text": "shoulders wider.",
+      "source_first_word": "shoulders",
+      "start_delta_ms": 1.8
+    },
+    {
+      "start": 25.59,
+      "end": 26.41,
+      "text": "Raise the dumbbells",
+      "source_first_word": "Raise",
+      "start_delta_ms": -1.2
+    },
+    {
+      "start": 26.41,
+      "end": 26.83,
+      "text": "out to your",
+      "source_first_word": "out",
+      "start_delta_ms": -3.2
+    },
+    {
+      "start": 26.83,
+      "end": 27.56,
+      "text": "sides up to",
+      "source_first_word": "sides",
+      "start_delta_ms": -4.2
+    },
+    {
+      "start": 27.56,
+      "end": 28.18,
+      "text": "shoulder height",
+      "source_first_word": "shoulder",
+      "start_delta_ms": 3.8
+    },
+    {
+      "start": 28.4,
+      "end": 28.88,
+      "text": "then lower",
+      "source_first_word": "then",
+      "start_delta_ms": 1.8
+    },
+    {
+      "start": 28.88,
+      "end": 29.5,
+      "text": "them slowly.",
+      "source_first_word": "them",
+      "start_delta_ms": 0.8
+    },
+    {
+      "start": 29.78,
+      "end": 30.26,
+      "text": "Go lighter",
+      "source_first_word": "Go",
+      "start_delta_ms": -1.2
+    },
+    {
+      "start": 30.26,
+      "end": 30.82,
+      "text": "than you think.",
+      "source_first_word": "than",
+      "start_delta_ms": -2.2
+    },
+    {
+      "start": 31.26,
+      "end": 31.81,
+      "text": "If you swing",
+      "source_first_word": "If",
+      "start_delta_ms": -4.6
+    },
+    {
+      "start": 31.81,
+      "end": 32.19,
+      "text": "the weight",
+      "source_first_word": "the",
+      "start_delta_ms": 4.4
+    },
+    {
+      "start": 32.19,
+      "end": 32.89,
+      "text": "your shoulders",
+      "source_first_word": "your",
+      "start_delta_ms": 4.4
+    },
+    {
+      "start": 32.97,
+      "end": 33.45,
+      "text": "aren't doing",
+      "source_first_word": "aren't",
+      "start_delta_ms": 3.4
+    },
+    {
+      "start": 33.45,
+      "end": 33.81,
+      "text": "the work.",
+      "source_first_word": "the",
+      "start_delta_ms": 3.4
+    },
+    {
+      "start": 34.35,
+      "end": 34.85,
+      "text": "Number two",
+      "source_first_word": "Number",
+      "start_delta_ms": 2.4
+    },
+    {
+      "start": 35.21,
+      "end": 36.29,
+      "text": "vacuums to pull",
+      "source_first_word": "vacuums",
+      "start_delta_ms": 1.4
+    },
+    {
+      "start": 36.29,
+      "end": 36.89,
+      "text": "your waist in.",
+      "source_first_word": "your",
+      "start_delta_ms": 0.4
+    },
+    {
+      "start": 37.33,
+      "end": 37.85,
+      "text": "Breathe all the",
+      "source_first_word": "Breathe",
+      "start_delta_ms": -0.6
+    },
+    {
+      "start": 37.85,
+      "end": 38.23,
+      "text": "way out",
+      "source_first_word": "way",
+      "start_delta_ms": -1.6
+    },
+    {
+      "start": 38.51,
+      "end": 39.17,
+      "text": "pull your belly",
+      "source_first_word": "pull",
+      "start_delta_ms": -2.6
+    },
+    {
+      "start": 39.17,
+      "end": 39.94,
+      "text": "button in towards",
+      "source_first_word": "button",
+      "start_delta_ms": -3.6
+    },
+    {
+      "start": 39.94,
+      "end": 40.5,
+      "text": "your spine",
+      "source_first_word": "your",
+      "start_delta_ms": 4.4
+    },
+    {
+      "start": 40.62,
+      "end": 41.22,
+      "text": "and then hold",
+      "source_first_word": "and",
+      "start_delta_ms": 3.4
+    },
+    {
+      "start": 41.22,
+      "end": 41.46,
+      "text": "it for",
+      "source_first_word": "it",
+      "start_delta_ms": 2.4
+    },
+    {
+      "start": 41.46,
+      "end": 42.18,
+      "text": "20 seconds.",
+      "source_first_word": "20",
+      "start_delta_ms": 2.4
+    },
+    {
+      "start": 42.54,
+      "end": 43.32,
+      "text": "The vacuum is",
+      "source_first_word": "The",
+      "start_delta_ms": 0.4
+    },
+    {
+      "start": 43.32,
+      "end": 44.06,
+      "text": "the only ab",
+      "source_first_word": "the",
+      "start_delta_ms": -1.6
+    },
+    {
+      "start": 44.06,
+      "end": 44.84,
+      "text": "exercise that can",
+      "source_first_word": "exercise",
+      "start_delta_ms": -2.6
+    },
+    {
+      "start": 44.94,
+      "end": 45.56,
+      "text": "actually shrink",
+      "source_first_word": "actually",
+      "start_delta_ms": -3.6
+    },
+    {
+      "start": 45.56,
+      "end": 46.07,
+      "text": "your waist.",
+      "source_first_word": "your",
+      "start_delta_ms": -4.6
+    },
+    {
+      "start": 46.69,
+      "end": 47.65,
+      "text": "Do side laterals",
+      "source_first_word": "Do",
+      "start_delta_ms": 3.4
+    },
+    {
+      "start": 47.65,
+      "end": 48.19,
+      "text": "on every upper",
+      "source_first_word": "on",
+      "start_delta_ms": 1.4
+    },
+    {
+      "start": 48.19,
+      "end": 48.71,
+      "text": "body day.",
+      "source_first_word": "body",
+      "start_delta_ms": 0.4
+    },
+    {
+      "start": 48.93,
+      "end": 49.57,
+      "text": "Do vacuums",
+      "source_first_word": "Do",
+      "start_delta_ms": -0.6
+    },
+    {
+      "start": 49.57,
+      "end": 50.13,
+      "text": "every morning.",
+      "source_first_word": "every",
+      "start_delta_ms": -1.6
+    },
+    {
+      "start": 50.35,
+      "end": 51.21,
+      "text": "Your shoulders get",
+      "source_first_word": "Your",
+      "start_delta_ms": -2.6
+    },
+    {
+      "start": 51.21,
+      "end": 52.09,
+      "text": "wide while your",
+      "source_first_word": "wide",
+      "start_delta_ms": -3.6
+    },
+    {
+      "start": 52.09,
+      "end": 52.94,
+      "text": "waist gets smaller.",
+      "source_first_word": "waist",
+      "start_delta_ms": -4.6
+    },
+    {
+      "start": 53.26,
+      "end": 53.9,
+      "text": "That's what makes",
+      "source_first_word": "That's",
+      "start_delta_ms": 3.4
+    },
+    {
+      "start": 53.9,
+      "end": 54.52,
+      "text": "your upper body",
+      "source_first_word": "your",
+      "start_delta_ms": 2.4
+    },
+    {
+      "start": 54.52,
+      "end": 54.9,
+      "text": "look like",
+      "source_first_word": "look",
+      "start_delta_ms": 1.4
+    },
+    {
+      "start": 54.9,
+      "end": 55.2,
+      "text": "a V.",
+      "source_first_word": "a",
+      "start_delta_ms": 0.4
+    },
+    {
+      "start": 55.48,
+      "end": 56.12,
+      "text": "Subscribe to the",
+      "source_first_word": "Subscribe",
+      "start_delta_ms": -0.6
+    },
+    {
+      "start": 56.12,
+      "end": 56.72,
+      "text": "channel and go",
+      "source_first_word": "channel",
+      "start_delta_ms": -1.6
+    },
+    {
+      "start": 56.72,
+      "end": 57.9,
+      "text": "to sixpackabs.com",
+      "source_first_word": "to",
+      "start_delta_ms": -2.6
+    },
+    {
+      "start": 57.9,
+      "end": 58.26,
+      "text": "for all the",
+      "source_first_word": "for",
+      "start_delta_ms": -3.6
+    },
+    {
+      "start": 58.26,
+      "end": 58.97,
+      "text": "newest videos.",
+      "source_first_word": "newest",
+      "start_delta_ms": -4.6
+    }
+  ],
+  "disposition": "No actual graphic text/photo/disclosure overlaps in26 cue checks. The legacy alpha gate counts entire opaque blue fields as obstacles. Its reported clearance FAIL remains unchanged. Its6 silence-onset samples search backward into prior words, while actual cue starts match accurate speech map; no caption timing edit made."
+}

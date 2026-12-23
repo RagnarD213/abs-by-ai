@@ -15,7 +15,7 @@
       "ssh": "m6",
       "address": "10.66.0.1",
       "repo": "/Users/danrrose/Projects/Claude/Projects/Abs By AI",
-      "slots": 1,
+      "slots": 2,
       "cores_present": 6,
       "cores_away": 10,
       "away_after_min": 30,

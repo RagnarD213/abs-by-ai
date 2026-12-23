@@ -1,0 +1,35 @@
+AD | All American Greens: 3 Toxin-Containing Foods You Should Avoid
+
+# Round 4 | December 14, 2026 | M2 only
+
+Dan starts this new Codex task himself. GPT-6.3 Astra, High. The previous opening approval stop is resolved. Replace the first brown rice image, preserve the rest of the reviewed material and finish the complete 16:9 long ad for private review. No second opening approval. Dan has not seen or approved the full ad. Stop after delivering the checked full draft. Leave adaptations, finalization, setup and publishing for their appropriate later stages.
+
+## Dan’s exact feedback on [Round 3](http://127.0.0.1:14374/)
+
+> Okay at 6 seconds, this looks like real rice but it looks like white rice. I want you to get a realistic-looking image that's identifiably brown rice, not something that looks like white rice I want brown rice that's a little bit browner, more identifiably brown rice. In terms of the realism for all these close-ups, it's looking good. Everything else in the video besides that is looking good and you're set to continue the edit. Give me a handoff to continue this in a new task
+
+## Starter
+
+AD | All American Greens: 3 Toxin-Containing Foods You Should Avoid. Name this chat "AAG L02 R4 3 Toxin-Containing Foods". Edit on M2 only. Start now. Read and execute /Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261214-ra37-aag-l02-ad-r4.md. Replace only the 0:06 rice close-up with realistic, unmistakably brown rice. I approved everything else I saw. Keep my picks and continue straight through the full ad for private review.
+
+## Start on M2
+
+- Read AGENTS.md, Docs/rules/video-editing.md, ai-generation.md, ads.md, claude-review-budget.md, the full shared VIDEO-RULES.md, PRE-RENDER-APPROVAL.md, ad-edit skill, Handoffs/video-editing/00-RULES.md and Docs/SHOOT_1208_FOOTAGE_REPORT.md. Use the current dated rules. Earlier starters, opening-only scope, approval holds, clearing instructions and automatic launch notes are superseded. Do not run prior launchers.
+- Check Git, board and ownership. Remove this OPEN entry when taken up. Locate RA-37 and run editroute.py pick and editcap.py acquire under the M2-only assignment. Wait on M2 if full. Follow through after a verified restart. One editor. Leave batch automation off. Use M6 for coordination and private review delivery. All editing and rendering on M2 in a fresh `/Users/danielrose/Projects/_edit_work/RA-37/round4`. Paths below are relative to its parent. Preserve earlier rounds read-only. Resolve links and output paths before running anything, especially `round3/fm/audio` which links into R1.
+- Check [M6 checkpoint](../Docs/RA37_AAG_L02_R3_CHECKPOINT_20261214.json) and verify the reviewed files against page_sha256. The approved baseline except for the first rice shot is `round3/page/opening.mp4`, 1,921 frames, SHA-256 `a4b2b94e4be25f167995969029c9e14993ee7e2526770fa69ca5a0d07dd04afc`. Also use `round3/page/soup.mp4` and `swaps.mp4` for the later scenes. They are separate samples, not consecutive footage.
+
+## The one opening change
+
+- Replace G02 at 0:06.3063 to 0:10.2769, frames 189 through 307 inclusive at 30000/1001. The rejected pale image is `round3/source/G02/aag37r3g02_1797283234694.jpg`. See `round3/fm/ASSET_EDL.json`, `round3/set/detail_motion/shots.json` and `round3/recipe/food.py`. Rebuild only the rice insert from the new photograph in the new work area. Keep the 119-frame gentle push, framing, matching shallow charcoal dish, sand travertine, natural side light and separate existing forest/gold heading at 0:06.81–0:10.14.
+- Find or create a realistic image of cooked whole-grain brown rice. Aim for naturally varied warm medium tan and light chestnut bran coats, visible grain texture, irregular moist clumps and natural shadows. Keep it a little browner than R3, avoiding pale white centers dominating the image, orange seasoning, fried rice or an overall brown tint. Check without text at phone size and full size during the first half-second before the heading appears. It must read immediately as brown rice. Compare with the later white rice and the brown side of the overhead shot. Inspect start, middle, last frame and both joins in motion. Keep the later comparison, white rice, wide shots and all other approved close-ups unchanged.
+- Check real photo sources first. R3 library results are in `round3/plan/search.json`. If needed use included Google subscription stills only, archive all new takes per current rules and log provenance. No paid generation or new AI motion. Keep food, sets and incidental hands clean under the current disclosure rule.
+
+## Finish the full edit
+
+- Confirm C1996 Script 2 spoken lav channel 0 from `/Volumes/Extreme/12:08 dan rose fitness shoot - green screen/C1996.MP4` and `r1/source/C1996.roll.json`. Use `r1/source/take_map_plan.json` (5,459 frames, about 3:02, provisional), `selects.json` and `aligned.json` in that folder to verify the rest through the last full word and natural decay. Reconcile against `round3/fm/fm_edl.json` at the opening join. Check for skipped or repeated words. Retain filmed wording, H06, timing, breath edits, click repair at 39.22, fuller C voice and ducked Pixabay 10091. Extend the mix from source without carrying an excerpt ending into the middle. Use `r1/fm/voice_lock.json`, `r1/recipe/mix6.py` and `r1/look/LOOK.json`. No marketing writing.
+- Preserve R3 warmer C, white kitchen, crown refinement, mirrored presenter only, proportional wide, whole-scene punch-ins, lowered 05 stone (rear y856 at 1080), shadows and pointing. Use `round3/recipe/stage.py`, `hair.py`, `late.py` and `round3/work/p05.png`. Keep rice left, pancakes center and three cans right on every return including the kitchen swaps. No slide or clearing. Conceal any necessary counter change completely behind a relevant full-screen cutaway and return settled. Never add an extra setup for its own sake.
+- Keep the bran diagram, pancake stack, carton turn, exact ingredients and right-only Sodium Aluminum Phosphate highlight, canned soup, graphics timing, study framing and caption clearance. Use `r1/review/cards.json` for approved G08 study, G09 green superfoods and G10 closing invitation. Ignore its obsolete K02 clearing. Carry all other picks through the full edit. Check the shared AAG VSL notes for continuity.
+
+## Delivery
+
+Compare the opening against R3 outside the replaced insert and the full film against the native source and closest approved master. Verify spoken continuity, framing, key, props, captions, music, ending, technical gates, independent stills and production xreview on the exact full export. Run assigned Neon checks and retries automatically with included subscription access. Keep checks silent. Verify the private seekable M6 review link, jumps and 1080p VLC copy, then pause and confirm before restoring owner sound without playing. Report the rice change with a 0:05–0:11 watch range and where the newly completed material begins. Update checkpoint, queue and board, release the slot and notify Dan on M6 and in chat. Wait for his full-ad review. Never start another round yourself.

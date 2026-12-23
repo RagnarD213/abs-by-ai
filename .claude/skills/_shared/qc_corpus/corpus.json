@@ -4426,6 +4426,32 @@
       "notes": "Owner approved all three finished R2 Shorts. Keep gate receipts and honest silent QA limits. No threshold or gate changes."
     },
     {
+      "id": "ds38-r3-off-approved-20261114",
+      "verdict": "approved",
+      "date": "2026-11-14",
+      "root": "repo",
+      "path": "Short-form video content/Blended Oats - DS-38/R3/Blended Oats SFC R3 - off the cuff.mp4",
+      "excerpt": [
+        0,
+        64.8314333
+      ],
+      "dan": "Off the cuff",
+      "sha256": "eba0879d4f9cb9b9c557b70f6c6ca2c233dbf45afb56afe3141d0d7e4b2eb787",
+      "bytes": 97793680,
+      "must_trigger": [],
+      "must_pass": [
+        "cut:black_frames",
+        "junk:dead_air",
+        "framing:centering"
+      ],
+      "deliver": {
+        "format": "short",
+        "plan": "/Volumes/Extreme/_edit_work/DS-38/r3/analysis/independent-off/final-review-plan.json"
+      },
+      "measured": "Complete current gate2.6.3 process0,32measuredPASS+7NA,0unresolved; all1943nativeframes exactly R2; full223words,82/84rasterstates97.6%,worst120ms. Actual selected Warm fidelity. Raw normal owned tone/dryness FAIL retained with precise approved-Warm/source applicability, not synthetic/verbatim/refmix.",
+      "notes": "Dan selected this exact Off-the-cuff alternative in direct response to choose-and-approve request. Scripted not selected. No new gate, bound or setting change; no rerun requested. Corpus row execution belongs on M2 where the bound plan/evidence live. Existing raw diagnostics and silent-inspection limits retained."
+    },
+    {
       "id": "ds109-r1-intro-context-mouth-20261115",
       "verdict": "rejected",
       "date": "2026-11-15",
@@ -4478,6 +4504,97 @@
       "must_pass": [],
       "must_trigger": [],
       "notes": "Scoped graphics/food-card approval only; this context export used the earlier provisional color, not the newly selected warm grade."
+    },
+    {
+      "id": "realdemos-b09-r1-bw-squat-20261115",
+      "verdict": "rejected",
+      "date": "2026-11-15",
+      "root": "ssd",
+      "path": "REALDEMOS-B09/out/bw-squat/bw-squat-REAL-1080.mp4",
+      "dan": "Body weight squat looks good but there is about a second of dead time at the end. Trim out that dead time at the end.",
+      "sha256": "7ce5b37ad5c1dd161556373b94113eb934289d9245bdad27192b40affbfa870c",
+      "bytes": 59129941,
+      "must_trigger": [
+        "exercise-demo:narration_end_padding"
+      ],
+      "must_pass": [],
+      "notes": "R1 production gates/independent checks passed but missed owner pacing correction. Squat picture/content and press ending accepted; overall file needs revision. Pending named checks do not claim implementation or a pass. R2 deferred behind all M2 work."
+    },
+    {
+      "id": "realdemos-b09-r1-battle-ropes-20261115",
+      "verdict": "rejected",
+      "date": "2026-11-15",
+      "root": "ssd",
+      "path": "REALDEMOS-B09/out/battle-ropes/battle-ropes-REAL-1080.mp4",
+      "dan": "Same thing with battle ropes. Trim that extra pause at the end.",
+      "sha256": "294d3a79a9ed84a0251744998141b754a16db295f2fe535350a3409d46859dc9",
+      "bytes": 68885057,
+      "must_trigger": [
+        "exercise-demo:narration_end_padding"
+      ],
+      "must_pass": [],
+      "notes": "R1 production gates/independent checks passed but missed owner pacing correction. Squat picture/content and press ending accepted; overall file needs revision. Pending named checks do not claim implementation or a pass. R2 deferred behind all M2 work."
+    },
+    {
+      "id": "realdemos-b09-r1-pushup-20261115",
+      "verdict": "rejected",
+      "date": "2026-11-15",
+      "root": "ssd",
+      "path": "REALDEMOS-B09/out/pushup/pushup-REAL-1080.mp4",
+      "dan": "Same thing with pushups. Add more content or trim it at the end.",
+      "sha256": "c4e5d320bf67764c7ab028cec5040535be858f7a4fa264e76040d67e5325e608",
+      "bytes": 72955189,
+      "must_trigger": [
+        "exercise-demo:narration_end_padding"
+      ],
+      "must_pass": [],
+      "notes": "R1 production gates/independent checks passed but missed owner pacing correction. Squat picture/content and press ending accepted; overall file needs revision. Pending named checks do not claim implementation or a pass. R2 deferred behind all M2 work."
+    },
+    {
+      "id": "realdemos-b09-r1-knee-pushup-20261115",
+      "verdict": "rejected",
+      "date": "2026-11-15",
+      "root": "ssd",
+      "path": "REALDEMOS-B09/out/knee-pushup/knee-pushup-REAL-1080.mp4",
+      "dan": "Same thing with knee push-ups.",
+      "sha256": "3c4570d26fe4a7951c6fb7b0ab326e98e08ee70c339f41b29cd5e5fddf9e1e15",
+      "bytes": 70771090,
+      "must_trigger": [
+        "exercise-demo:narration_end_padding"
+      ],
+      "must_pass": [],
+      "notes": "R1 production gates/independent checks passed but missed owner pacing correction. Squat picture/content and press ending accepted; overall file needs revision. Pending named checks do not claim implementation or a pass. R2 deferred behind all M2 work."
+    },
+    {
+      "id": "realdemos-b09-r1-db-shoulder-press-20261115",
+      "verdict": "rejected",
+      "date": "2026-11-15",
+      "root": "ssd",
+      "path": "REALDEMOS-B09/out/db-shoulder-press/db-shoulder-press-REAL-1080.mp4",
+      "dan": "In dumbbell shoulder press the end is good but there's an unnecessary pause in the middle. Remove that.",
+      "sha256": "4356ceb4f3a356c0eb7b3832555ca45b31a8995a01a9a4aa860ada551e0bcd03",
+      "bytes": 48599289,
+      "must_trigger": [
+        "exercise-demo:unnecessary_internal_pause"
+      ],
+      "must_pass": [],
+      "notes": "R1 production gates/independent checks passed but missed owner pacing correction. Squat picture/content and press ending accepted; overall file needs revision. Pending named checks do not claim implementation or a pass. R2 deferred behind all M2 work."
+    },
+    {
+      "id": "realdemos-b09-r1-db-curl-20261115",
+      "verdict": "rejected",
+      "date": "2026-11-15",
+      "root": "ssd",
+      "path": "REALDEMOS-B09/out/db-curl/db-curl-REAL-1080.mp4",
+      "dan": "Some unnecessary pauses in dumbbell curls. Remove those within the video. Also rename that hammer curl. That is a hammer curl.",
+      "sha256": "64bcfae931b8ceaebaafd776cc751d2c10f1945bf2dd1465b0baa66c33ebbfce",
+      "bytes": 63888840,
+      "must_trigger": [
+        "exercise-demo:unnecessary_internal_pause",
+        "exercise-demo:movement_identity"
+      ],
+      "must_pass": [],
+      "notes": "R1 production gates/independent checks passed but missed owner pacing correction. Squat picture/content and press ending accepted; overall file needs revision. Pending named checks do not claim implementation or a pass. R2 deferred behind all M2 work."
     },
     {
       "id": "ds109-r2-reaction-shuffle-20261115",
@@ -4693,6 +4810,406 @@
           "reason": "Silent hands-on-hips tail; exact final speech end to be measured before trim"
         }
       ]
+    },
+    {
+      "id": "wv08-r6-opening-20261214",
+      "verdict": "approved",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/opening.mp4",
+      "sha256": "39517f1ef751f0bf3ef46f698ef4b39f7093d6be8d8a42169fa206ad3fff178a",
+      "bytes": 75002736,
+      "excerpt": [
+        0,
+        74.4744
+      ],
+      "dan": "Okay the opening looks good",
+      "must_trigger": [],
+      "must_pass": [
+        "framing:five_dishes_intro"
+      ],
+      "measured": "2232 frames at 30000/1001 fps. 0:00 to 1:14 review location.",
+      "notes": "Keep exact original opening move with all dishes on screen. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-counterreel-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/counterReel.mp4",
+      "sha256": "06203432117170a374a40690f74899a4822241e09d48c4bef073c2e66432a792",
+      "bytes": 194924921,
+      "excerpt": [
+        0,
+        113.146367
+      ],
+      "dan": "okay the lift, number 1 at 30 seconds, doesn't work. It looks fake. It looks like AI. We got to make that look better. Give me some alternative ideas too just in case we can't make this plate idea work. I feel like this just still looks like AI here number two actually looks better. That looks realistic. Number one wasn't there though number 3 is not bad either. I feel like if we speed these up for 2 and 3, though, slightly, it'll look more realistic. It looks weird because it's slow motion. Four is not so good. That looks like AI. That one needs work. As the cloth is lifted it doesn't look realistic. As the cloth is lifted the hand doesn't look realistic, and the cloth on number 4 number 5 has some issues with the cloth as well. It doesn't look realistic. A few of these are almost there, just with slight acceleration. I feel like they're there. Some of them have issues with the cloth and hand.",
+      "must_trigger": [
+        "motion:hand_cloth_physics"
+      ],
+      "must_pass": [],
+      "measured": "3391 frames at 30000/1001 fps. 0:00 to 11:01 review location.",
+      "notes": "The revised hand lifts and exits are still required. Reel #1 around 30 s, #2 around 40 s, #3 around 51 s, #4 around 63 s and #5 around 79 s. Static registration did not prove realism. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-lift1a-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/lift1A.mp4",
+      "sha256": "412b851c3b945e956bafbbdee2ca7c0f02787284b828a44317c15d8562fcad52",
+      "bytes": 17794073,
+      "excerpt": [
+        0,
+        12.078733
+      ],
+      "dan": "There are also some issues with my arm at the first clip, where it doesn't look quite natural. It's not quite there for that first clip. Now that I notice it, the arm is looking a little bit unnatural. Number 2 as well. Maybe if we do a closer crop, it'll be easier to get. Maybe if it doesn't pause at the top and it just takes it away right away. Number 3 also has a weird-looking arm at the end too. These lifts need work and we need some alternate ideas just in case we can't make this work here.",
+      "must_trigger": [
+        "motion:arm_exit"
+      ],
+      "must_pass": [],
+      "measured": "362 frames at 30000/1001 fps. 6:43 review location.",
+      "notes": "Check arm in close-up through all of the withdrawal at local frames 215 to 253. Examine 2 and 3 too. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-lift2a-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/lift2A.mp4",
+      "sha256": "bd104c153fa28d747af6a2ce91e6b9eddd8175bd3b1ab73ed2b1a148d777f52e",
+      "bytes": 15675828,
+      "excerpt": [
+        0,
+        9.8098
+      ],
+      "dan": "Number 2 as well. Maybe if we do a closer crop, it'll be easier to get. Maybe if it doesn't pause at the top and it just takes it away right away.",
+      "must_trigger": [
+        "motion:arm_exit"
+      ],
+      "must_pass": [],
+      "measured": "294 frames at 30000/1001 fps. 7:39 review location.",
+      "notes": "Retain preferred contact. Exit at local frames 187 to 216 and the slow timing need repair. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-lift3b-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/lift3B.mp4",
+      "sha256": "b00137960cab144c0edfa82517f34638e7c9c40058cf79ee492bf61c3a9ec84e",
+      "bytes": 18556070,
+      "excerpt": [
+        0,
+        12.379033
+      ],
+      "dan": "Number 3 also has a weird-looking arm at the end too.",
+      "must_trigger": [
+        "motion:arm_exit"
+      ],
+      "must_pass": [],
+      "measured": "371 frames at 30000/1001 fps. 8:24 review location.",
+      "notes": "Retain preferred contact. Exit at local frames 255 to 288 and the slow timing need repair. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-lift4b-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/lift4B.mp4",
+      "sha256": "97797e1b58e3e7081428f62624c12c708093812b16e5635daac17f158e9b25f8",
+      "bytes": 19973734,
+      "excerpt": [
+        0,
+        13.380033
+      ],
+      "dan": "Four is not so good. That looks like AI. That one needs work. As the cloth is lifted it doesn't look realistic. As the cloth is lifted the hand doesn't look realistic, and the cloth on number 4 number 5 has some issues with the cloth as well. It doesn't look realistic.",
+      "must_trigger": [
+        "motion:hand_cloth_physics"
+      ],
+      "must_pass": [],
+      "measured": "401 frames at 30000/1001 fps. 9:01 review location.",
+      "notes": "Check fingers and fabric under tension through the pull. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-lift5a-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/lift5A.mp4",
+      "sha256": "5c0693421d39dc867d96cee2656ccb212a253d4192ad5b4a0081ce52d51d1e1c",
+      "bytes": 18234813,
+      "excerpt": [
+        0,
+        12.078733
+      ],
+      "dan": "number 5 has some issues with the cloth as well. It doesn't look realistic.",
+      "must_trigger": [
+        "motion:hand_cloth_physics"
+      ],
+      "must_pass": [],
+      "measured": "362 frames at 30000/1001 fps. 9:29 review location.",
+      "notes": "Check cloth corners, folds, contact shadow and ingredient stability. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-table-20261214",
+      "verdict": "approved",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/table.mp4",
+      "sha256": "0e98f8451801e95f9077dfa1c44a02e4dfbfcf3a789500e745ffb8e9afe784f6",
+      "bytes": 23226336,
+      "excerpt": [
+        0,
+        12.145467
+      ],
+      "dan": "The first tub reveal looks good.",
+      "must_trigger": [],
+      "must_pass": [
+        "cut:tub_reveal"
+      ],
+      "measured": "364 frames at 30000/1001 fps. 11:01 review location.",
+      "notes": "Preserve first reveal at the existing pour. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-b-v088-a-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/B_V088_A.mp4",
+      "sha256": "a5af3efbe08342fa8d5fcb2b59d18a5d3bbf7d186f532aae5d25a525a84ec049",
+      "bytes": 20290294,
+      "excerpt": [
+        0,
+        18.752067
+      ],
+      "dan": "For the tub and ingredients, the mixed greens are looking better than last round but the motion: same feedback as the upsell one. The motion is too fast at first. I want slower more subtle motion at first and then it gradually decelerates. Basically it should start like it looks at 12 seconds in the clip.",
+      "must_trigger": [
+        "motion:drink_settling"
+      ],
+      "must_pass": [],
+      "measured": "562 frames at 30000/1001 fps. 11:17 review location.",
+      "notes": "Initial speed only. Use the local 12 second look as the starting reference. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-melona-20261214",
+      "verdict": "approved",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/melonA.mp4",
+      "sha256": "9cdc54a9d2a2ba5b56d40be8f60e230dcc88be3da2762dda383560db27d43bcc",
+      "bytes": 16437844,
+      "excerpt": [
+        0,
+        11.044367
+      ],
+      "dan": "First watermelon shot looks good.",
+      "must_trigger": [],
+      "must_pass": [
+        "style:watermelon_contact"
+      ],
+      "measured": "331 frames at 30000/1001 fps. 12:06 review location.",
+      "notes": "First fruit setup. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-late6-20261214",
+      "verdict": "approved",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/late6.mp4",
+      "sha256": "c9aa391eb49b04a767be620793522a54ec3b645adbcba2ca9cee109d30340716",
+      "bytes": 22845914,
+      "excerpt": [
+        0,
+        13.546867
+      ],
+      "dan": "Second watermelon angle and shot look good.",
+      "must_trigger": [],
+      "must_pass": [
+        "style:watermelon_contact"
+      ],
+      "measured": "406 frames at 30000/1001 fps. 16:18 to 16:21 review location.",
+      "notes": "Approval limited to second fruit setup. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-v118-a-20261214",
+      "verdict": "approved",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/V118_A.mp4",
+      "sha256": "ed318f7f0ebb9a0ae6bc04c33a29d8bff86d1ef78255ebeb87a47004a63919a3",
+      "bytes": 9815155,
+      "excerpt": [
+        0,
+        10.443767
+      ],
+      "dan": "$97 seen at 17:48 looks good.",
+      "must_trigger": [],
+      "must_pass": [
+        "cut:price_timing"
+      ],
+      "measured": "313 frames at 30000/1001 fps. 17:48 review location.",
+      "notes": "Keep $97 and timing. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-v134b-a-20261214",
+      "verdict": "approved",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/V134b_A.mp4",
+      "sha256": "37b7b4f9c061046c30c079276cc088569023fe71e783e48055a13716a04a0fb5",
+      "bytes": 19226054,
+      "excerpt": [
+        0,
+        13.847167
+      ],
+      "dan": "Stevia transition looks good.",
+      "must_trigger": [],
+      "must_pass": [
+        "cut:stevia_transition"
+      ],
+      "measured": "415 frames at 30000/1001 fps. 22:26 review location.",
+      "notes": "Keep transition. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-gut6-20261214",
+      "verdict": "approved",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/gut6.mp4",
+      "sha256": "73bd001a22291b439d5c37c44915eabb704f50af245dc1b1e8e53d52615ebc1c",
+      "bytes": 8198325,
+      "excerpt": [
+        0,
+        5.739067
+      ],
+      "dan": "Where the food collects, let's do along the walls. Choose A for 413, where the food collects.",
+      "must_trigger": [],
+      "must_pass": [
+        "motion:wall_accumulation"
+      ],
+      "measured": "172 frames at 30000/1001 fps. 4:13 review location.",
+      "notes": "Keep A along the walls. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-entry6b-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/entry6B.mp4",
+      "sha256": "bf13849942fe9e74cf0d91ff6b6302d5dbdaa521a8a9ed388740aedf29b333e1",
+      "bytes": 10909844,
+      "excerpt": [
+        0,
+        7.4074
+      ],
+      "dan": "For 549 I want it to be a little bit like the Corvette is looking good. This is the scene that we want but I want the guy to be better looking, less beta and weak-looking, with more hair and not like a ripped guy but in decent shape. I want him to look like a winner not like a loser like he looks here. Keep him a white male in his 50s.",
+      "must_trigger": [
+        "style:driver_match"
+      ],
+      "must_pass": [],
+      "measured": "222 frames at 30000/1001 fps. 5:49 review location.",
+      "notes": "Driver only. Keep wider polished red car and ignition. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-engine6-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/engine6.mp4",
+      "sha256": "724f309cf2bdf0fc59c8c08db98b35b1051bbcf1350cbbc1915fadd17b9ffbd9",
+      "bytes": 14169767,
+      "excerpt": [
+        0,
+        12.545867
+      ],
+      "dan": "603 and 607, caked oil in the sputter. I feel like we need a more dramatic sputter. The beginning is good but starting at 7 seconds, the sputter, I feel, is too noticeable. We need a big cloud of darker smoke here to make it more clear that something bad is happening, that it's not just running normally. This just looks like the car is running normally and there's no issue.",
+      "must_trigger": [
+        "motion:exhaust_sputter"
+      ],
+      "must_pass": [],
+      "measured": "376 frames at 30000/1001 fps. 6:03 and 6:07 review location.",
+      "notes": "Keep engine lead. Darker exhaust burst at seven seconds within the excerpt. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-results6-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/results6.mp4",
+      "sha256": "1d4df217bdc109e816f31242224f3bb81a013be1ed3662b60df53cd03b60c2ea",
+      "bytes": 37849285,
+      "excerpt": [
+        0,
+        26.192833
+      ],
+      "dan": "I like the start and end frames for the bloating clip but before that I want you to use a male. Let's make this a rule throughout the VSL: no two clips of females back to back. Two clips of males back to back is okay but not females.",
+      "must_trigger": [
+        "cut:adjacent_casting"
+      ],
+      "must_pass": [],
+      "measured": "785 frames at 30000/1001 fps. 21:57 review location.",
+      "notes": "Retain stomach endpoints. A male clip must lead directly into bloating. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-v129-a-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/V129_A.mp4",
+      "sha256": "96ede9620a6d40af327a34df5776e95b1bcecd577c14190c1e9a7b8eb0bf38fa",
+      "bytes": 23150005,
+      "excerpt": [
+        0,
+        18.4184
+      ],
+      "dan": "The 365-day guarantee at 2058. I've given this feedback a few times in the VSL and upsell tasks. Look in the other tasks for context but I want to remove the dash from the 365-day and move all that text up slightly in the seal. Look at what I told the other tasks and let's apply this consistently across all the VSL and upsells.",
+      "must_trigger": [
+        "graphics:guarantee_seal"
+      ],
+      "must_pass": [],
+      "measured": "552 frames at 30000/1001 fps. 20:58 review location.",
+      "notes": "Use raised group with 365 DAY, no interior dash. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-v140-a-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/V140_A.mp4",
+      "sha256": "7e80609821f8aabbdf15f4d60986e46a8a2d02ddca77ae80a00d4cdf04d6e258",
+      "bytes": 12793837,
+      "excerpt": [
+        0,
+        9.9099
+      ],
+      "dan": "For 2427, choice number 2, \"Claim Your Free Tub of Greens,\" I want you to use title capitalization for that. Let's make this a rule generally for all of these graphics, these full-screen graphics: we always use title capitalization for everything.\\\n\\",
+      "must_trigger": [
+        "graphics:title_capitalization"
+      ],
+      "must_pass": [],
+      "measured": "297 frames at 30000/1001 fps. 24:27 review location.",
+      "notes": "Correct title capitalization on both occurrences and all full-screen text. Owner review of this excerpt only. Visual check remains manual."
+    },
+    {
+      "id": "wv08-r6-v130-a-20261214",
+      "verdict": "rejected",
+      "date": "2026-12-14",
+      "root": "ssd",
+      "path": "WV-08/r6/review/clips/V130_A.mp4",
+      "sha256": "c7b87e00d9c23579733a2d93362d5a5d31bde883dfc871a6f1e0f919864d98e0",
+      "bytes": 15256554,
+      "excerpt": [
+        0,
+        12.746067
+      ],
+      "dan": "Keep in mind that I'm prompting you using Wispr Flow. Always use the title capitalization even if I tell you to put in a certain thing and it's not title capitalization in my prompt. Just realize this because I'm speaking it but I want title capitalization. Let's make that a rule regardless of the capitalization of the prompt. All our full-screen graphic text is title capitalization.",
+      "must_trigger": [
+        "graphics:title_capitalization"
+      ],
+      "must_pass": [],
+      "measured": "382 frames at 30000/1001 fps. 21:29 review location.",
+      "notes": "Repeated line in opening of the offer needs identical title capitalization. Owner review of this excerpt only. Visual check remains manual."
     },
     {
       "id": "ra45-r4-smoothie-20261214",

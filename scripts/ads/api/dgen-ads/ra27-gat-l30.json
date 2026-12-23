@@ -1,0 +1,52 @@
+{
+  "status": "DRAFT_NOT_SUBMITTED",
+  "job": "RA-27",
+  "key": "ra27-gat-l30",
+  "label": "Great Again T L30: 3 Roots Men Have Used For Centuries",
+  "accountId": null,
+  "campaignId": null,
+  "authorizedBudget": null,
+  "adGroupId": null,
+  "adId": null,
+  "videos": [
+    {
+      "youtubeId": "oeesmYgOzqA",
+      "version": "Round 4",
+      "utm": "16x9-r4"
+    }
+  ],
+  "masterSha256": "7df735f420ed46623b295e9bd2ddcc6efcb99eee2df5c95f753a83a0c2b4209b",
+  "thumbnailTest": {
+    "headline": "3 Roots That Boost Masculinity",
+    "images": {
+      "X1.jpg": "97a8d70e21c7fd79427d098fa4b29635ea65d14ae45aa267d4628879fc08926a",
+      "X4.jpg": "9835b9f63c586aea3b4fc429f304278e4d747beb72d74c5cff26028fb9d7764b"
+    },
+    "studio": "INELIGIBLE",
+    "reason": "Your video is not public",
+    "served": "X1",
+    "paidExperiment": "NOT_CREATED",
+    "arms": [
+      {
+        "label": "A",
+        "thumbnail": "X1",
+        "youtubeId": "oeesmYgOzqA"
+      },
+      {
+        "label": "B",
+        "thumbnail": "X4",
+        "youtubeId": null
+      }
+    ],
+    "pending": "Confirm second unlisted upload before creating arm B. Verify both in-feed ad previews before any spend."
+  },
+  "finalUrl": "https://shop.sixpackabs.com/pages/great-again-t?utm_source=google&utm_medium=video_ad&utm_campaign=gat-l30&utm_content=16x9-r4",
+  "salesVideoId": "WRg1qdaf3UA",
+  "actualServing": false,
+  "paidSpendChanged": false,
+  "pending": [
+    "Great Again T campaign, account, budget and launch state",
+    "Approved Google Ads text",
+    "Purchase attribution beyond the tracked checkout page"
+  ]
+}

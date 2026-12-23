@@ -1,5 +1,7 @@
 # OPS: August 3 raw footage, Extreme to Expansion
 
+**COMPLETED October 25, 2026.** All 1,001 raw files archived and verified on Expansion/Drive, then removed from Extreme. Net free-space increase 178.40 GB. Edited content and older Shorts repair sources preserved; repair remains unresolved. Receipt: `Docs/SHOOT_20260803_OFFLOAD_RECEIPT_20261025.md`. The historical execution conditions below are fulfilled; do not run this offload again.
+
 Date: October 25, 2026. Task name: **August 3 Footage Offload**.
 Recommended: **Codex GPT-6.1 Sol, high effort**, the newest supported stable GPT verified in the runtime catalog.
 

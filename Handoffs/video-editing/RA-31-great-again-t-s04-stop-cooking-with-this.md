@@ -2,7 +2,11 @@ AD (Great Again T short ad). Task name: `GAT S04 AD R1`.
 
 # RA-31: Great Again T S04: Stop Cooking With This
 
-**Filmed source ready for editing.** Registered 2026-11-14 from the 11/13 shoot. Not edited, rendered, approved, uploaded or scheduled.
+**Opening decisions, December 2.** Dan chose the wood kitchen, Matched colour and Full voice. Keep “sixty” in the recorded study sentence. The edit uses the third complete opening take, the filmed butter and oil gestures, the published olive-oil result and Dan’s direct invitation to watch the free video. The M2 working round is `/Volumes/Extreme/_edit_work/RA-31/r1`.
+
+[Body graphics and 36.3-second dialogue review](http://127.0.0.1:10433/). Dan approved the study card, closing cue and dialogue and requested the full render.
+
+**[Full ad delivered for review](http://127.0.0.1:10434/).** 1080×1920, 36.27 seconds. Master, captions and audit receipts are in `Codex Ad Videos/Stop Cooking With This - RA-31/`. Three generic picture-style targets flagged the approved composition and pace. The exact opening and voice checks passed. Awaiting final review.
 
 ## Read first
 
@@ -38,3 +42,11 @@ One native 9:16 short ad, 0:59 or less. The 16:9 and square versions come later 
 
 **Codex: GPT-6.1 Sol, high effort.**
 > AD (Great Again T short ad). Name this chat "GAT S04 AD R1". Read `Handoffs/video-editing/00-RULES.md` and `Docs/SHOOT_1113_FOOTAGE_REPORT.md`, then execute `Handoffs/video-editing/RA-31-great-again-t-s04-stop-cooking-with-this.md`: cut "Great Again T S04: Stop Cooking With This" from the 11/13 green-screen shoot, rolls C1906. Use `.claude/skills/ad-edit/SKILL.md`. Key with the approved house chroma key (`.claude/skills/_shared/chroma-key/README.md`). Follow the first-review approvals before the full render. Deliver, send Dan the review copy, update `00-MASTER.md`.
+
+## Final approval
+
+Dan approved the complete vertical edit on December 2, 2026. [Sol setup handoff](../handoff-20261202-ra31-gat-s04-ad-setup.md)
+
+## December 3 setup
+
+[Unlisted HD on YouTube](https://youtu.be/yaDjDlwcYlI) with the approved pointing thumbnail and English captions. Private backup hashes and YouTube readback are verified. Google Ads placement remains a draft pending the Great Again T campaign account and budget. [Setup receipt](../../Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md)

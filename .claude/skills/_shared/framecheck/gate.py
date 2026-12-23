@@ -68,26 +68,38 @@ def joint(a, b, c):
     return math.degrees(math.acos(np.clip(np.dot(v1, v2) / (np.linalg.norm(v1) * np.linalg.norm(v2) + 1e-9), -1, 1)))
 
 
-def pose(img, side=None):
+def pose(img, side=None, region=None, world_bones=False):
     """Landmarks of the one person (both sides), the camera-near side, the person mask. None if nobody is found."""
     import cv2, numpy as np, mediapipe as mp
     H, W = img.shape[:2]
+    x0, y0, x1, y1 = region or (0, 0, W, H)
+    assert 0 <= x0 < x1 <= W and 0 <= y0 < y1 <= H, "pose region falls outside the frame"
+    section = img[y0:y1, x0:x1]
+    h, w = section.shape[:2]
     with mp.solutions.pose.Pose(static_image_mode=True, model_complexity=2, enable_segmentation=True) as P:
-        r = P.process(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
-    if not r.pose_landmarks:
+        r = P.process(cv2.cvtColor(section, cv2.COLOR_BGR2RGB))
+    if not r.pose_landmarks or (world_bones and not r.pose_world_landmarks):
         return None
     lm = r.pose_landmarks.landmark; L = mp.solutions.pose.PoseLandmark
-    pts = {n.name.lower(): (lm[n].x * W, lm[n].y * H, lm[n].visibility) for n in L}
+    pts = {n.name.lower(): (x0 + lm[n].x * w, y0 + lm[n].y * h, lm[n].visibility) for n in L}
     if side in (None, "auto"):
         v = lambda s: sum(pts[f"{s}_{j}"][2] for j in ("hip", "knee", "ankle"))
         side = "left" if v("left") >= v("right") else "right"
     g = lambda j: pts[f"{side}_{j}"][:2]
     S, Hp, K, A = g("shoulder"), g("hip"), g("knee"), g("ankle")
-    mask = (r.segmentation_mask > 0.3).astype(np.uint8) if r.segmentation_mask is not None else np.zeros((H, W), np.uint8)
+    mask = np.zeros((H, W), np.uint8)
+    if r.segmentation_mask is not None:
+        mask[y0:y1, x0:x1] = r.segmentation_mask > 0.3
+    world = {}
+    if world_bones:
+        landmarks = r.pose_world_landmarks.landmark
+        for name, a, b in (("torso", "shoulder", "hip"), ("thigh", "hip", "knee"), ("shin", "knee", "ankle")):
+            left, right = (landmarks[L[f"{side}_{part}".upper()]] for part in (a, b))
+            world[name] = 100 * math.dist((left.x, left.y, left.z), (right.x, right.y, right.z))
     return dict(pts=pts, side=side, mask=mask, S=S, H=Hp, K=K, A=A,
                 vis=min(pts[f"{side}_{j}"][2] for j in ("shoulder", "hip", "knee", "ankle")),
                 torso=math.dist(S, Hp), thigh=math.dist(Hp, K), shin=math.dist(K, A), reach=math.dist(Hp, A),
-                knee=joint(Hp, K, A), hip_angle=joint(S, Hp, K), leg_deg=ang(Hp, A))
+                knee=joint(Hp, K, A), hip_angle=joint(S, Hp, K), leg_deg=ang(Hp, A), world_bones=world)
 
 
 def line_deg(l, toward=None, frm=None):
@@ -168,8 +180,10 @@ def run(start, end, spec, outdir):
 
     # ---- person
     if per:
-        pS, pE = pose(S, per.get("side")), None
-        pE = pose(E, pS["side"] if pS else per.get("side"))
+        regions = per.get("pose_regions") or {}
+        use_world = per.get("world_bones", False)
+        pS = pose(S, per.get("side"), regions.get("START"), use_world)
+        pE = pose(E, pS["side"] if pS else per.get("side"), regions.get("END"), use_world)
         rows.add("person:found", bool(pS and pE), f"pose found START={bool(pS)} END={bool(pE)}"
                  + (f", side {pS['side']}, min visibility {pS['vis']:.2f}/{pE['vis']:.2f}" if pS and pE else ""))
         if pS and pE:
@@ -215,11 +229,15 @@ def run(start, end, spec, outdir):
                     p["head"] = (math.dist(p["pts"]["left_ear"][:2], p["pts"]["right_ear"][:2])
                                  + math.dist(p["pts"]["left_eye_outer"][:2], p["pts"]["right_eye_outer"][:2])) / 2
                 rows.add("person:compare", True, f"measures chosen by the spec: {', '.join(pick)} ({per['compare_why']})")
-            ch = {b: pE[b] / pS[b] - 1 for b in (tuple(pick) if pick else ("shoulders",) if hidden else
-                                                 ("shoulders", "shins", "upper_arms", "forearms") if front else ("torso", "thigh", "shin"))}
+            start_bones, end_bones = (pS["world_bones"], pE["world_bones"]) if use_world else (pS, pE)
+            names = tuple(pick) if pick else ("shoulders",) if hidden else (
+                ("shoulders", "shins", "upper_arms", "forearms") if front else ("torso", "thigh", "shin"))
+            assert all(name in start_bones and name in end_bones for name in names), "Unsupported world-bone comparison"
+            ch = {b: end_bones[b] / start_bones[b] - 1 for b in names}
             worst = max(ch, key=lambda b: abs(ch[b]))
             rows.add("person:bones", all(abs(v) <= D["bone_tol"] for v in ch.values()),
-                     "bone length change START->END " + ", ".join(f"{b} {pS[b]:.0f}->{pE[b]:.0f} ({ch[b]:+.1%})" for b in ch)
+                     ("estimated 3D length (cm)" if use_world else "bone length") + " change START->END "
+                     + ", ".join(f"{b} {start_bones[b]:.0f}->{end_bones[b]:.0f} ({ch[b]:+.1%})" for b in ch)
                      + f"; worst {worst} (max {D['bone_tol']:.0%})", **{b: round(v, 3) for b, v in ch.items()})
             if per.get("reach", True) and not hidden and not front:
                 pred = math.sqrt(pS["thigh"] ** 2 + pS["shin"] ** 2 - 2 * pS["thigh"] * pS["shin"] * math.cos(math.radians(pE["knee"])))

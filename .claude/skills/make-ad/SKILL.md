@@ -26,6 +26,13 @@ For transformation photos, use the framing, live-camera break and first-person l
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
 
+For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
+
+For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](../_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
+Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
+
+
 ## Edit slot first (Dan, 2026-10-21)
 
 At most 5 edits do production at once. Before this edit's first production step (render-queue job, AI generation,
@@ -259,8 +266,8 @@ youtu.be/HZLYJPGi8gI, youtu.be/3-dC0_qRXd0 (male tai chi). Full data in memory
 - MiniMax voices: the three "storyteller" voices didn't match a solid 40s everyman; deeper set fit. **ManWithDeepVoice** chosen for the pilot's character. PatientMan reads ~30% slower (80s vs 58s for the same script) — voice choice changes ad length; re-transcribe + re-time after ANY voice change.
 - Full pilot spend ≈ $40: nano images ×~22 ≈ $2.90, Kling 49s+16s regen ≈ $11, Veo ×5 takes $16, MiniMax TTS ~$0.40, clone $3, product generations ~$0.35, lip-sync experiments $0.25 (dead end), Whisper ~2¢.
 
-**Caption spec (defined from MadMuscles' $224.8k ad, now canonical):** Arial Bold 86px at 1080x1920, white, black outline 7, shadow 3, bottom-center with MarginV 690 (~62% height), 2-4 word chunks broken at punctuation and >0.6s audio gaps, uppercase for punch words (ABS, YOU, FREE, WEIGHTS/WALKS/PROTEIN). Persistent micro-disclaimer, 26px translucent at ~82%: "AI-generated actor. Story for illustration purposes only. / Results are not guaranteed." (they burn one into every ad; so do we). ASS gotcha: the Events Format line MUST include the `Effect` field or every caption gains a leading comma. Fonts: copy Arial Bold/Black from /System/Library/Fonts/Supplemental into assembly/fonts and pass `fontsdir` (no Homebrew on this Mac — ffmpeg comes from `npm i ffmpeg-static`, has libass).
-- No captions over the end card (the card text collides) and keep the AI-GENERATED label clear of the caption band (y≈1345 works).
+**Caption spec (defined from MadMuscles' $224.8k ad, now canonical):** Arial Bold 86px at 1080x1920, white, black outline 7, shadow 3, bottom-center with MarginV 690 (~62% height), 2-4 word chunks broken at punctuation and >0.6s audio gaps, uppercase for punch words (ABS, YOU, FREE, WEIGHTS/WALKS/PROTEIN). Apply the shared bottom-center disclosure to generated actors. Retain “Results are not guaranteed.” as a separate results disclaimer where required. ASS gotcha: the Events Format line MUST include the `Effect` field or every caption gains a leading comma. Fonts: copy Arial Bold/Black from /System/Library/Fonts/Supplemental into assembly/fonts and pass `fontsdir` (no Homebrew on this Mac — ffmpeg comes from `npm i ffmpeg-static`, has libass).
+- No captions over the end card (the card text collides) and keep captions clear of the bottom-center scene disclosure.
 
 **Audio gate on the final mux (2026-09-02):** run `python3 .claude/skills/_shared/audio/audio_gate.py FINAL.mp4 --synthetic` on the delivered file (and on the 1.2x export) — an AI voice has no camera room to match, so `--synthetic` keeps the loudness (−14 ±1 LUFS), true peak (≤ −1.0 dBTP), centred-image, no-silent-second and audio-length rows. It writes the stamp beside the file; a FAIL is not deliverable.
 

@@ -1,0 +1,5 @@
+from pathlib import Path
+import sys,subprocess,json,hashlib
+R=Path('/Users/danielrose/Projects/Claude/Projects/Abs By AI');W=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'.claude/skills/_shared/audio'));import common as C
+v=W/'review/media/DS-47 R2 - opening checked.mp4';raw=W/'cache/raw-opening.wav';ss,dur=C.analysis_window(str(v));x=C.pcm(str(raw),ss=ss,dur=dur);base=C.stash_untreated(str(raw),x,note='Actual untreated lav, same quiet-gap cuts and same measured opening window. No treatment applied.');d=json.loads((Path(str(raw)+'.audio_untreated.json')).read_text());d.update(source=str(raw),source_sha256=hashlib.sha256(raw.read_bytes()).hexdigest(),window=[ss,dur]);Path(str(raw)+'.audio_untreated.json').write_text(json.dumps(d,indent=2)+'\n')
+p=subprocess.run([sys.executable,str(R/'.claude/skills/_shared/audio/audio_gate.py'),str(v),'--untreated',str(raw)+'.audio_untreated.json'],capture_output=True,text=True);(W/'evidence/opening-audio-gate-with-baseline.log').write_text(p.stdout+p.stderr);print(p.stdout)

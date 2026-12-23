@@ -1,0 +1,959 @@
+{
+  "job": "RA-37",
+  "title": "All American Greens: 3 Toxin-Containing Foods You Should Avoid",
+  "kind": "AD",
+  "worker": "m2",
+  "source": "12/08 C1996 channel 0 lav, 3840x2160 at 30000/1001 Rec.709. Whole proportional keyed 2880 plate to 1920. Mirror presenter only. Both Round 1 wide crops removed.",
+  "approval_scope": "Dan selected 60 pixels lower relative to the reviewed Round 4. Full landscape review draft only. All other choices locked.",
+  "spend_usd": 0,
+  "approved_full": false,
+  "round": 5,
+  "requesting_chat": "01a27c16-a6f7-75b3-8985-5866b69fdbb6",
+  "chat_title": "AAG L02 R5 3 Toxin-Containing Foods",
+  "m2_directory": "/Users/danielrose/Projects/_edit_work/RA-37/round5",
+  "handoff": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261215-ra37-aag-l02-ad-r5.md",
+  "stage": "Awaiting Dan’s full Round 5 review on M6",
+  "next_action": "Wait for Dan. No further round, adaptation, finalization, publishing or setup.",
+  "reviewed_master_sha256": "2c3ead1040fd12f9bac86d9e224da0c73662fad463ba25fda7e0c871ddb9e506",
+  "original_url": "http://127.0.0.1:14375/",
+  "stone_sha256": "d9855b984fcc0f4c6557e615382981c8fc73066a3ebdbd7062d877db057cf0fd",
+  "heights": [
+    901,
+    906,
+    911,
+    916
+  ],
+  "selection": {
+    "verbatim": "60 pixels lower looks perfect. Finish that. Finish editing the ad with that 60-pixel-lower counter ",
+    "offset_from_round4": 60,
+    "wide_y": 916,
+    "close_y": 998,
+    "option": "60 px lower",
+    "reference_url": "http://127.0.0.1:19376/",
+    "reference_sha256": {
+      "f1629-0.png": "7b014438c9584ffa30c47d4b85861f2609c89fe03b9e79f5fba7afe9f7152457",
+      "f1629-1.png": "8b55d5b6d9d87414d47b3894c3e7ed0e90a4a9a096736c9f3b065981369b234e",
+      "f1629-2.png": "fb6e51dde3e60d955009120bcd920d2ffa8fb9cb4306cd564c2815925b7a3b26",
+      "f1629-3.png": "5190df0b1e3dbc7544d6395380b8af804b104a3e79381883b9a6907ae2fe0737",
+      "f22-0.png": "d3f0aa0cdfb3b77a878e2e83f30ce990d4dcbb9aa84223986e0d0e88e5c50a9f",
+      "f22-1.png": "df422146f962af173fe44db8e5d1078e71790b98a721531e22baf321dab25398",
+      "f22-2.png": "9aac52e1e631cd4fa95d707620189f735be316fd87f20bdc554de8d0935fe51e",
+      "f22-3.png": "7ac0158d8dd457578142eb1301c78ab77761d661ae55810b204c6fb5eae807b5",
+      "f3151-0.png": "f704b1db3b70adcd17f9751bc07242af32404617382a86de351b877d7f5ae9ee",
+      "f3151-1.png": "48575444d25f13ebb9f517055babb0f78db00f0d51460b91a3dd9ef796a72137",
+      "f3151-2.png": "7926f9d4f261f323fd232e82cd4517b8240de88f7a3e1d36d5791999027f2d4d",
+      "f3151-3.png": "6363e767cf6500136e05213d6ff555730859e28738be86cb4dffc8baffbf629a",
+      "heights.mp4": "befd5898a653d839aa61bd5b73724d0113b1825a3c1136143f6a815c0a926c30",
+      "index.html": "5b8765bab4a31cc86197cf03681d6c0963727845c045ddebfc618f5cf5c0518f"
+    },
+    "tile": 3
+  },
+  "full_ad_rendered": true,
+  "updated": "2026-12-16T20:29:38.284093-06:00",
+  "shots": [
+    [
+      1625,
+      1672,
+      1629
+    ],
+    [
+      0,
+      136,
+      22
+    ],
+    [
+      3151,
+      3247,
+      3151
+    ]
+  ],
+  "mix_sha256": "ab98a4c9219ed425e11a146d0c53ae58225b2d64a35e4074fa451b3a9ea949b3",
+  "heartbeat": "Stopped at full-ad review. Production complete.",
+  "review_url": "http://127.0.0.1:19377/",
+  "review_sha256": "566add619e94ded2741bfdfc06ff8bb94375d1f44cf17cfe9b7adfe23cc48f75",
+  "playback_tests": {
+    "1520": {
+      "shots": [
+        [
+          0.0,
+          0.086716
+        ],
+        [
+          53.4,
+          53.488961
+        ],
+        [
+          104.0,
+          104.078046
+        ],
+        [
+          0.0,
+          0.085191
+        ],
+        [
+          63.5,
+          63.572705
+        ],
+        [
+          71.1,
+          71.188116
+        ],
+        [
+          94.4,
+          94.482592
+        ],
+        [
+          143.5,
+          143.580279
+        ],
+        [
+          173.0,
+          173.083864
+        ],
+        [
+          101.6,
+          101.681426
+        ],
+        [
+          0.0,
+          0.084549
+        ],
+        [
+          0.0,
+          0.081653
+        ],
+        [
+          3.31,
+          3.382884
+        ],
+        [
+          23.39,
+          23.473968
+        ],
+        [
+          32.0,
+          32.081942
+        ],
+        [
+          36.11,
+          36.186145
+        ],
+        [
+          41.51,
+          41.59131
+        ],
+        [
+          70.11,
+          70.194042
+        ],
+        [
+          85.46,
+          85.544808
+        ],
+        [
+          145.45,
+          145.534891
+        ],
+        [
+          171.14,
+          171.224545
+        ]
+      ],
+      "paused": {
+        "mode": "automation",
+        "players": [
+          {
+            "id": "ad",
+            "paused": true,
+            "muted": true,
+            "volume": 1,
+            "ownerReady": false,
+            "recovering": false,
+            "failed": false
+          }
+        ]
+      },
+      "ready": {
+        "ok": true,
+        "mode": "owner",
+        "players": [
+          {
+            "id": "ad",
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "ownerReady": true,
+            "recovering": false,
+            "failed": false
+          }
+        ]
+      },
+      "reopened": {
+        "mode": "owner",
+        "players": [
+          {
+            "id": "ad",
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "ownerReady": true,
+            "recovering": false,
+            "failed": false
+          }
+        ]
+      }
+    },
+    "390": {
+      "shots": [
+        [
+          0.0,
+          0.083678
+        ],
+        [
+          53.4,
+          53.488697
+        ],
+        [
+          104.0,
+          104.078624
+        ],
+        [
+          0.0,
+          0.083888
+        ],
+        [
+          63.5,
+          63.588692
+        ],
+        [
+          71.1,
+          71.173568
+        ],
+        [
+          94.4,
+          94.485219
+        ],
+        [
+          143.5,
+          143.58031
+        ],
+        [
+          173.0,
+          173.07855
+        ],
+        [
+          101.6,
+          101.681992
+        ],
+        [
+          0.0,
+          0.08005
+        ],
+        [
+          0.0,
+          0.085112
+        ],
+        [
+          3.31,
+          3.383599
+        ],
+        [
+          23.39,
+          23.47117
+        ],
+        [
+          32.0,
+          32.082681
+        ],
+        [
+          36.11,
+          36.184737
+        ],
+        [
+          41.51,
+          41.594034
+        ],
+        [
+          70.11,
+          70.195237
+        ],
+        [
+          85.46,
+          85.541363
+        ],
+        [
+          145.45,
+          145.53464
+        ],
+        [
+          171.14,
+          171.22489
+        ]
+      ],
+      "paused": {
+        "mode": "automation",
+        "players": [
+          {
+            "id": "ad",
+            "paused": true,
+            "muted": true,
+            "volume": 1,
+            "ownerReady": false,
+            "recovering": false,
+            "failed": false
+          }
+        ]
+      },
+      "ready": {
+        "ok": true,
+        "mode": "owner",
+        "players": [
+          {
+            "id": "ad",
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "ownerReady": true,
+            "recovering": false,
+            "failed": false
+          }
+        ]
+      },
+      "reopened": {
+        "mode": "owner",
+        "players": [
+          {
+            "id": "ad",
+            "paused": true,
+            "muted": false,
+            "volume": 1,
+            "ownerReady": true,
+            "recovering": false,
+            "failed": false
+          }
+        ]
+      }
+    }
+  },
+  "measured": {
+    "wide": [
+      901,
+      906,
+      911,
+      916
+    ],
+    "point": [
+      901,
+      906,
+      911,
+      916
+    ],
+    "close": [
+      981,
+      987,
+      992,
+      998
+    ]
+  },
+  "verification": "45px stills byte identical to prior three. Same mix, 279 frames synchronized. Astra and Neon both SHIP with zero findings. xreview check and review_notes reviewed passed.",
+  "first_comparison": {
+    "review_url": "http://127.0.0.1:19375/",
+    "review_sha256": {
+      "f1629-0.png": "fda428002f1394cf427f856e69a8004ecdd126f3b279b964006a988e5090e6ce",
+      "f1629-1.png": "067723c971f6cf7014ae9d11fca0e3282635f5be5a8fee1dbad175df09800278",
+      "f1629-2.png": "7b014438c9584ffa30c47d4b85861f2609c89fe03b9e79f5fba7afe9f7152457",
+      "f22-0.png": "9b3b2a0446f0d1e8c088c406d3ecb0c243bf63b6f911d761eea37a5706edae53",
+      "f22-1.png": "ca9d89edf35300a7d2709a3ba25f5a3aa31e3bcad220543b1da0bd365eaa9ab4",
+      "f22-2.png": "d3f0aa0cdfb3b77a878e2e83f30ce990d4dcbb9aa84223986e0d0e88e5c50a9f",
+      "f3151-0.png": "23939546914adb285f4dca1d897af66d4df94af4d7871b12e22fe60e2bac61ef",
+      "f3151-1.png": "f0320b49c9ca3d8dbac5934e35636ad1b24c9f3d79918c7f89b4463d74aa9d34",
+      "f3151-2.png": "f704b1db3b70adcd17f9751bc07242af32404617382a86de351b877d7f5ae9ee",
+      "heights.mp4": "bfb99db5f522f0c62dc91061f191510b0fea90e816f23ace3e52aba042e44357",
+      "index.html": "84ca30a71067bf0c72dddcdf6443afa9645e0d418868adc43466a142ffdb9931"
+    },
+    "verification": "Astra and Neon reviewed the synchronized comparison. xreview check and reviewed passed. F1 retained the locked markers over the rear edge. No other findings. Mix matches original, 279 frames, 9.3093s across three excerpts.",
+    "measured": {
+      "wide": [
+        856,
+        891,
+        901
+      ],
+      "opening": [
+        856,
+        891,
+        901
+      ],
+      "close_after_crop": [
+        931,
+        970,
+        981
+      ]
+    },
+    "playback_tests": {
+      "1520": {
+        "shots": [
+          [
+            "0:54.35",
+            [
+              464.140625,
+              464.140625,
+              464.15625
+            ],
+            [
+              1302.890625,
+              1302.890625,
+              1302.890625
+            ],
+            0.407073
+          ],
+          [
+            "0:00.73",
+            [
+              464.140625,
+              464.140625,
+              464.15625
+            ],
+            [
+              1302.890625,
+              1302.890625,
+              1302.890625
+            ],
+            1.975306
+          ],
+          [
+            "1:45.14",
+            [
+              464.140625,
+              464.140625,
+              464.15625
+            ],
+            [
+              1302.890625,
+              1302.890625,
+              1302.890625
+            ],
+            6.513173
+          ]
+        ],
+        "paused": {
+          "mode": "automation",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": true,
+              "volume": 1,
+              "ownerReady": false,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "ready": {
+          "ok": true,
+          "mode": "owner",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "reopened": {
+          "mode": "owner",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        }
+      },
+      "390": {
+        "shots": [
+          [
+            "0:54.35",
+            [
+              356,
+              356,
+              356
+            ],
+            [
+              360,
+              360,
+              360
+            ],
+            0.407073
+          ],
+          [
+            "0:00.73",
+            [
+              356,
+              356,
+              356
+            ],
+            [
+              360,
+              360,
+              360
+            ],
+            1.975306
+          ],
+          [
+            "1:45.14",
+            [
+              356,
+              356,
+              356
+            ],
+            [
+              360,
+              360,
+              360
+            ],
+            6.513173
+          ]
+        ],
+        "paused": {
+          "mode": "automation",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": true,
+              "volume": 1,
+              "ownerReady": false,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "ready": {
+          "ok": true,
+          "mode": "owner",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "reopened": {
+          "mode": "owner",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "feedback_verbatim": "45 pixels lower looks the best to me but I feel like we can go a little bit lower than that. Show me a few other options with other slightly lower counters that's almost there but we just need something slightly lower ",
+  "reference": 45,
+  "offsets": [
+    45,
+    50,
+    55,
+    60
+  ],
+  "comparison_directory": "/Users/danielrose/Projects/_edit_work/RA-37/round5/lower",
+  "full_directory": "/Users/danielrose/Projects/_edit_work/RA-37/round5/full",
+  "full_sha256": "566add619e94ded2741bfdfc06ff8bb94375d1f44cf17cfe9b7adfe23cc48f75",
+  "full_checks": {
+    "verification": {
+      "sha": "566add619e94ded2741bfdfc06ff8bb94375d1f44cf17cfe9b7adfe23cc48f75",
+      "source": "2c3ead1040fd12f9bac86d9e224da0c73662fad463ba25fda7e0c871ddb9e506",
+      "audio": "SHA256=60006e004f3a2687b3fdcf1af12f303e131d73619d7013d82d7b1fffa2a36411",
+      "matched_AAC_packets": 8540,
+      "timed_video": 5459,
+      "unchanged_packets": 2759,
+      "remux_frames": 2759,
+      "asr_words": 549
+    },
+    "edge_review": {
+      "offset": 60,
+      "measured_counts": {
+        "916": 2177,
+        "971": 235,
+        "998": 201
+      },
+      "differences_whole_and_edge": {
+        "22": [
+          0.5455018647119342,
+          0.8749071598336304
+        ],
+        "1629": [
+          0.3797829861111111,
+          0.7761948529411765
+        ],
+        "3151": [
+          0.5766197273662551,
+          1.0046002302436126
+        ]
+      },
+      "compared": [
+        [
+          22,
+          0
+        ],
+        [
+          67,
+          1260
+        ],
+        [
+          460,
+          580
+        ],
+        [
+          1629,
+          660
+        ],
+        [
+          1921,
+          590
+        ],
+        [
+          2156,
+          1190
+        ],
+        [
+          2190,
+          1260
+        ],
+        [
+          2345,
+          1240
+        ],
+        [
+          2856,
+          640
+        ],
+        [
+          3072,
+          640
+        ],
+        [
+          3151,
+          640
+        ],
+        [
+          3247,
+          650
+        ],
+        [
+          3352,
+          590
+        ],
+        [
+          3997,
+          1200
+        ],
+        [
+          4319,
+          580
+        ],
+        [
+          4988,
+          600
+        ],
+        [
+          5210,
+          570
+        ],
+        [
+          5249,
+          600
+        ]
+      ],
+      "identical": 2759,
+      "boundary": 87,
+      "maximum_outside_mean": 0.6237253017526455
+    },
+    "stills": "92/92 images, 42/42 boundaries, zero open defects",
+    "audio": "13 PCM excerpts totaling the complete film, identical AAC and decoded audio to R4, 21/21 voice spans have zero sample delay.",
+    "review_attempt": "79307e4760d3466889a7d7a7da2de076",
+    "review": "Astra and Neon completed. Both originally returned DOES NOT SHIP. All 9 findings answered individually. Production check and reviewed receipt verified for this file. No release approval.",
+    "technical": "36 pass and 3 retained flags matching R4, 27% scene coverage, 11 high contrast camera transitions, caption at 102.50 leads by 0.36s. All 142 caption states unchanged. Audio passed.",
+    "evidence": "private/full-566add619e/reviewed.json, checks/full/round5/xreview/answers.json, fm/logs/gate.json, checks/prop-tracking.json, checks/delta.json",
+    "scope": "Keep closing banner, presenter smoothie shot, raw swap consonant peaks and caption layout/wording unchanged. 29/29 matched prop views have zero displacement.",
+    "private_delivery": "M6 local review, 206 seek, 21 control checks at both widths, paused owner sound confirmed, browser hash and VLC SHA match the exact reviewed MP4."
+  },
+  "lower_comparison": {
+    "review_url": "http://127.0.0.1:19376/",
+    "review_sha256": {
+      "f1629-0.png": "7b014438c9584ffa30c47d4b85861f2609c89fe03b9e79f5fba7afe9f7152457",
+      "f1629-1.png": "8b55d5b6d9d87414d47b3894c3e7ed0e90a4a9a096736c9f3b065981369b234e",
+      "f1629-2.png": "fb6e51dde3e60d955009120bcd920d2ffa8fb9cb4306cd564c2815925b7a3b26",
+      "f1629-3.png": "5190df0b1e3dbc7544d6395380b8af804b104a3e79381883b9a6907ae2fe0737",
+      "f22-0.png": "d3f0aa0cdfb3b77a878e2e83f30ce990d4dcbb9aa84223986e0d0e88e5c50a9f",
+      "f22-1.png": "df422146f962af173fe44db8e5d1078e71790b98a721531e22baf321dab25398",
+      "f22-2.png": "9aac52e1e631cd4fa95d707620189f735be316fd87f20bdc554de8d0935fe51e",
+      "f22-3.png": "7ac0158d8dd457578142eb1301c78ab77761d661ae55810b204c6fb5eae807b5",
+      "f3151-0.png": "f704b1db3b70adcd17f9751bc07242af32404617382a86de351b877d7f5ae9ee",
+      "f3151-1.png": "48575444d25f13ebb9f517055babb0f78db00f0d51460b91a3dd9ef796a72137",
+      "f3151-2.png": "7926f9d4f261f323fd232e82cd4517b8240de88f7a3e1d36d5791999027f2d4d",
+      "f3151-3.png": "6363e767cf6500136e05213d6ff555730859e28738be86cb4dffc8baffbf629a",
+      "heights.mp4": "befd5898a653d839aa61bd5b73724d0113b1825a3c1136143f6a815c0a926c30",
+      "index.html": "5b8765bab4a31cc86197cf03681d6c0963727845c045ddebfc618f5cf5c0518f"
+    },
+    "playback_tests": {
+      "1520": {
+        "shots": [
+          [
+            "0:54.35",
+            [
+              351.40625,
+              351.421875,
+              351.40625,
+              351.421875
+            ],
+            [
+              1302.890625,
+              1302.890625,
+              1302.890625,
+              1302.890625
+            ],
+            0.407073
+          ],
+          [
+            "0:00.73",
+            [
+              351.40625,
+              351.421875,
+              351.40625,
+              351.421875
+            ],
+            [
+              1302.890625,
+              1302.890625,
+              1302.890625,
+              1302.890625
+            ],
+            1.975306
+          ],
+          [
+            "1:45.14",
+            [
+              351.40625,
+              351.421875,
+              351.40625,
+              351.421875
+            ],
+            [
+              1302.890625,
+              1302.890625,
+              1302.890625,
+              1302.890625
+            ],
+            6.513173
+          ]
+        ],
+        "paused": {
+          "mode": "automation",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": true,
+              "volume": 1,
+              "ownerReady": false,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "ready": {
+          "ok": true,
+          "mode": "owner",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "reopened": {
+          "mode": "owner",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        }
+      },
+      "390": {
+        "shots": [
+          [
+            "0:54.35",
+            [
+              176,
+              176,
+              176,
+              176
+            ],
+            [
+              360,
+              360,
+              360,
+              360
+            ],
+            0.407073
+          ],
+          [
+            "0:00.73",
+            [
+              176,
+              176,
+              176,
+              176
+            ],
+            [
+              360,
+              360,
+              360,
+              360
+            ],
+            1.975306
+          ],
+          [
+            "1:45.14",
+            [
+              176,
+              176,
+              176,
+              176
+            ],
+            [
+              360,
+              360,
+              360,
+              360
+            ],
+            6.513173
+          ]
+        ],
+        "paused": {
+          "mode": "automation",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": true,
+              "volume": 1,
+              "ownerReady": false,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "ready": {
+          "ok": true,
+          "mode": "owner",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        },
+        "reopened": {
+          "mode": "owner",
+          "players": [
+            {
+              "id": "",
+              "paused": true,
+              "muted": false,
+              "volume": 1,
+              "ownerReady": true,
+              "recovering": false,
+              "failed": false
+            }
+          ]
+        }
+      }
+    },
+    "verification": "45px stills byte identical to prior three. Same mix, 279 frames synchronized. Astra and Neon both SHIP with zero findings. xreview check and review_notes reviewed passed.",
+    "measured": {
+      "wide": [
+        901,
+        906,
+        911,
+        916
+      ],
+      "point": [
+        901,
+        906,
+        911,
+        916
+      ],
+      "close": [
+        981,
+        987,
+        992,
+        998
+      ]
+    },
+    "shots": [
+      [
+        1625,
+        1672,
+        1629
+      ],
+      [
+        0,
+        136,
+        22
+      ],
+      [
+        3151,
+        3247,
+        3151
+      ]
+    ],
+    "heights": [
+      901,
+      906,
+      911,
+      916
+    ]
+  },
+  "vlc": "/Users/danrrose/Projects/Claude/Projects/Abs By AI/Videos to Review/AAG L02 AD R5 - All American Greens - 3 Toxin-Containing Foods You Should Avoid - Full.mp4"
+}

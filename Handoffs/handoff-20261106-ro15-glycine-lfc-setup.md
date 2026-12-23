@@ -1,5 +1,7 @@
 # Glycine LFC Setup: Sleep Better With Glycine (RO-15)
 
+**COMPLETED 2026-11-06; reverified 2026-11-14. Do not repeat setup.** Dan approved round 2 thumbnail A. The release package is on the shared waiting list for December 23 at 9 a.m. Central, with socials December 24 at noon. See [original receipt](../Docs/RO15_SETUP_RECEIPT_20261106.md) and [current recheck](../Docs/RO15_SETUP_RECHECK_20261114.md). The instructions below are preserved as the original brief.
+
 **CONTENT (LFC), organic long-form, Claude edit, 9/23 studio roll C1709 (tube-light studio, not kitchen). No ads, no Google Ads, no unlisted upload.**
 **READY 2026-11-06, start now.** Recommended: Claude Opus 5.5, high. **Use the Codex subscription to generate the images.**
 

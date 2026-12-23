@@ -1,0 +1,9 @@
+{
+  "video_sha256": "3c051702af223305954884de33ae464b9ee5ca26917701fad0a1bc8910c5e3af",
+  "url": "https://gemini.google.com/app/2d54607565201922",
+  "route": "Existing Gemini subscription, Flash",
+  "charge": 0,
+  "scope": "Complete-candidate audio quality listen",
+  "verdict": "No disqualifying audible faults reported",
+  "limits": "Some quoted phrases/timestamps are imprecise and crossfade/studio provenance is model inference, not a verified build fact. No gate override."
+}

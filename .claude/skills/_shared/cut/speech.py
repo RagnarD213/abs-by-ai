@@ -72,7 +72,7 @@ def norm(s):
     return re.sub(r"[^a-z0-9']", "", str(s).lower())
 
 
-def load_words(src):
+def load_words(src, *, keep_spoken_units=False):
     """Any of the four word formats -> the one shape, sorted by onset. `src` is a path or a dict."""
     d = json.load(open(src)) if isinstance(src, str) else src
     out = []
@@ -102,7 +102,7 @@ def load_words(src):
                             e=float(x.get("e", x.get("end"))), p=x.get("p", x.get("probability"))))
     else:
         raise SystemExit("unrecognised word file: expected segments / words / chunks")
-    out = [w for w in out if norm(w["w"])]
+    out = [w for w in out if norm(w["w"]) or (keep_spoken_units and w["w"].strip() in ("%", "+"))]
     out.sort(key=lambda w: (w["t"], w["e"]))
     return out
 
@@ -238,7 +238,7 @@ def cached_words_path(media, model, amap=None, af=None):
     return os.path.join(CACHE, f"{key}.{model}.words.json")
 
 
-def transcribe(media, model="small", amap=None, af=None, force=False, quiet=False):
+def transcribe(media, model="small", amap=None, af=None, force=False, quiet=False, *, keep_spoken_units=False):
     """Chunked Whisper over the media's audio, cached by the media's sha256.
 
     Returns (words, source) where source is 'cache:<path>' or 'whisper:<model>'. The chunked runner
@@ -246,9 +246,10 @@ def transcribe(media, model="small", amap=None, af=None, force=False, quiet=Fals
     """
     if not os.path.exists(CHUNKED):
         raise SystemExit(f"whisper runner not on disk: {CHUNKED}")
-    cp = cached_words_path(media, model, amap, af)
+    cache_model = f"{model}.spoken-units" if keep_spoken_units else model
+    cp = cached_words_path(media, cache_model, amap, af)
     if os.path.exists(cp) and not force:
-        return load_words(cp), f"cache:{cp}"
+        return load_words(cp, keep_spoken_units=keep_spoken_units), f"cache:{cp}"
     os.makedirs(CACHE, exist_ok=True)
     # one light slot in the render queue for the extract and the Whisper run (the runner inside it runs through)
     with _queue_slot(f"Whisper {model} on {os.path.basename(media)}", quiet), \
@@ -262,7 +263,7 @@ def transcribe(media, model="small", amap=None, af=None, force=False, quiet=Fals
                            capture_output=True, text=True, env=env)
         if r.returncode != 0 or not os.path.exists(out):
             raise SystemExit(f"whisper_chunked failed on {media}:\n{(r.stdout + r.stderr)[-2000:]}")
-        words = load_words(out)
+        words = load_words(out, keep_spoken_units=keep_spoken_units)
     json.dump({"words": [dict(word=w["w"], start=w["t"], end=w["e"], probability=w["p"])
                          for w in words],
                "source": os.path.abspath(media), "model": model, "amap": amap, "af": af,
@@ -281,7 +282,7 @@ def _model(name):
     return _MODELS[name]
 
 
-def retranscribe_span(wav, t0, t1, model="medium.en"):
+def retranscribe_span(wav, t0, t1, model="medium.en", *, keep_spoken_units=False):
     """The isolated re-transcription every stretched-word / repeat flag is verified with
     (ad-edit lesson 56, longform-edit junk rule 2): 4 s of audio alone, no prior context, so a
     restart Whisper stitched shut in the full pass has nowhere to hide.
@@ -304,7 +305,7 @@ def retranscribe_span(wav, t0, t1, model="medium.en"):
         for x in s.get("words", []):
             out.append(dict(w=x["word"], t=round(x["start"] + t0, 3), e=round(x["end"] + t0, 3),
                             p=x.get("probability")))
-    return [w for w in out if norm(w["w"])]
+    return [w for w in out if norm(w["w"]) or (keep_spoken_units and w["w"].strip() in ("%", "+"))]
 
 
 def media_duration(media):

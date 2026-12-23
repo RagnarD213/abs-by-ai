@@ -1,0 +1,162 @@
+{
+  "video": "/Volumes/Extreme/_edit_work/DS-47/round5/review/media/V-Taper Exercises SFC R5 - full film v2.mp4",
+  "sha256": "3c051702af223305954884de33ae464b9ee5ca26917701fad0a1bc8910c5e3af",
+  "reviewer": "/root/complete_candidate_review",
+  "date": "2026-10-28T14:23:19.151839+00:00",
+  "verdict": "Suitable for Dan to review the complete film, subject to the separately reported shared gate results. This is not approval or publication.",
+  "openVisualDefects": [],
+  "watch": {
+    "imagesOpened": 21,
+    "sheets": 3,
+    "strips": 9,
+    "pairs": 9,
+    "boundariesInspected": 9,
+    "nativeFramesScanned": 1769,
+    "freezeCandidates": 0,
+    "freezeDispositionsRequired": 0,
+    "blackFrames": 0,
+    "unexplainedJumps": 0,
+    "nakedSpliceFlags": 0,
+    "allImagesJudged": true
+  },
+  "sourceComparisons": {
+    "originalComponents": 18,
+    "rawCameraChecks": 2,
+    "minimumComponentCorrelation": 0.9990852660440922,
+    "rawCameraCorrelations": [
+      0.9994067042433028,
+      0.9993745787771109
+    ],
+    "introPreservationEvidence": "/Volumes/Extreme/_edit_work/DS-47/round5/evidence-v2/approved-intro-preservation.json"
+  },
+  "sceneDispositions": [
+    {
+      "frames": [
+        0,
+        196
+      ],
+      "name": "Approved Photo D opening",
+      "reference": "/Volumes/Extreme/_edit_work/DS-47/round4/review/media/V-Taper Exercises SFC R4 - revised intro.mp4",
+      "sha256": "2557f1386fa00bd5cbc17739d21cde08cbc87af0ec3149aba44f75f6a7bfd436",
+      "observed": "Correct real photograph, arrows, V guides, timed labels and disclosure on moving blue field; first300 picture frames preserved identically. Intentional still subject, not a frozen presenter.",
+      "disposition": "clear"
+    },
+    {
+      "frames": [
+        196,
+        420
+      ],
+      "name": "Original portrait introduction",
+      "observed": "Continuous camera source with original portrait, full hair and clear captions. Prefix/rest join300 continuous.",
+      "disposition": "clear"
+    },
+    {
+      "frames": [
+        420,
+        660
+      ],
+      "name": "Attraction study",
+      "reference": "/Volumes/Extreme/_edit_work/DS-47/round1/hf/renders/G01.mov",
+      "sha256": "fcf9bb8146b3896dd948c80ea1dae7925c73b2099bf8a6eb7f4faccf72cc5068",
+      "observed": "Expected complete study wording and moving field. Source take join560 is fully covered.",
+      "disposition": "clear"
+    },
+    {
+      "frames": [
+        660,
+        900
+      ],
+      "name": "Side lateral demonstration",
+      "reference": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0450-graded.mp4",
+      "sha256": "c935d4ea097cd1238d7617f1600e0f104497eec9a2bf78283ad728b8d63624b4",
+      "observed": "Real lateral raises show complete repetitions, shoulder-height raise and lowering, with equipment and body retained. Caption band stays clear of action.",
+      "disposition": "clear"
+    },
+    {
+      "frames": [
+        900,
+        928
+      ],
+      "name": "Original portrait lead into warning",
+      "observed": "Clean return from lateral demonstration; intended phrase Go lighter than you think remains complete.",
+      "disposition": "clear"
+    },
+    {
+      "frames": [
+        928,
+        1108
+      ],
+      "name": "Fixed near warning",
+      "reference": "/Volumes/Extreme/10:15 dan rose fitness shoot - green screen, outdoor shorts, outdoor b roll, studio backdrop/C1756.MP4",
+      "sourceStart": 174.7206,
+      "observed": "New take enters on a deliberate visibly larger fixed crop at928. Pose reset is accompanied by crop change. Hair, hands and captions remain clear; no drifting camera.",
+      "disposition": "clear"
+    },
+    {
+      "frames": [
+        1108,
+        1386
+      ],
+      "name": "Vacuum demonstration",
+      "reference": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0428-graded.mp4",
+      "sha256": "73920732d64eed5d0e0a15fd2b1890b1a8132418edc0d2312f2bb52bbfa6f55e",
+      "observed": "Real full-body side view shows exhale and active draw-in during the instruction, followed by a purposeful live hold. Not standing-around filler or a frozen picture. No extra label on real moving footage.",
+      "disposition": "clear"
+    },
+    {
+      "frames": [
+        1386,
+        1769
+      ],
+      "name": "Original portrait closing",
+      "reference": "/Volumes/Extreme/10:15 dan rose fitness shoot - green screen, outdoor shorts, outdoor b roll, studio backdrop/C1756.MP4",
+      "sourceStart": 200.62,
+      "observed": "Clean return from demonstration, original portrait baseline and complete closing phrase. Last6 native frames contain no new crop flash, freeze or cut syllable evidence; no ending website graphic.",
+      "disposition": "clear"
+    }
+  ],
+  "framing": {
+    "nativeFaceMeasurements": 1093,
+    "actualHairMasks": 207,
+    "minimumTitleGap": {
+      "frame": 1551,
+      "hair_top_1080": 152,
+      "gap_to_title": 22
+    },
+    "missingFaces": [],
+    "independentEdgeCandidates": [],
+    "visualVerdict": "Tightest hair proof inspected; all visible hair remains clear. Preserve the selected original portrait baseline."
+  },
+  "captionsAndSpeech": "Full corrected189-word map, delivered ASR and74-caption text reviewed. V-taper/domain tokenization and percent-symbol omission in ASR are transcription formatting differences. Intended opening and closing clauses are complete. Captions clear study text, exercise action and faces.",
+  "pickupJoins": {
+    "count": 0,
+    "reason": "No pickup or callback insertion in this film. Six source audio seams and all nine picture boundaries reviewed through plan, native adjacent frames and word context."
+  },
+  "audio": {
+    "exactFileGateVerdict": "FAIL",
+    "knownFinding": "Chosen Natural Warmth A still fails the reference-tone row. Do not change approved sound or relax bounds.",
+    "subscriptionListen": "Saved Gemini subscription Flash review reports no disqualifying audible fault. Its timestamped quotes and studio/crossfade/lip-sync inferences are not used as evidence.",
+    "ownHumanAudioListen": false,
+    "evidence": [
+      "/Volumes/Extreme/_edit_work/DS-47/round5/evidence-v2/voice-preservation.json",
+      "/Volumes/Extreme/_edit_work/DS-47/round5/evidence-v2/gemini-subscription-audio-review.json",
+      "/Volumes/Extreme/_edit_work/DS-47/round5/review/media/V-Taper Exercises SFC R5 - full film v2.mp4.audio_gate.json"
+    ]
+  },
+  "priorCandidateFinding": {
+    "oldSha256": "10424b63498125bbeb17576c22a2cd9b877e4d51b1164082d802236f57820b4b",
+    "finding": "Leading repeated rest frame made later boundaries one frame late.",
+    "currentDisposition": "Repaired and independently verified at exact native928,1108,1386, with matched independent source frames and complete endpoints. Old evidence retained."
+  },
+  "tradeoffs": [
+    "Preserved Dan-selected original portrait throughout normal camera holds; the warning uses a fixed closer crop to make its take change intentional. No added pan or tracking.",
+    "The accepted lateral demonstration sits in its existing media card because full movement and dumbbells need the horizontal width. Source height is preserved.",
+    "Approved photo subject is intentionally static while its Soft Blue Light field continues moving."
+  ],
+  "limits": [
+    "This reviewer performed full-timeline sheet, native-boundary, source-component, endpoint, caption/transcript and measurement review. This is not a claim of complete real-time human playback or an unaided human audio audition.",
+    "The shared audio and delivery gate outcomes remain separate and must be reported honestly. This visual review changes no thresholds or approved files."
+  ],
+  "providerCost": 0,
+  "reviewerTokenUsage": "Unavailable"
+}

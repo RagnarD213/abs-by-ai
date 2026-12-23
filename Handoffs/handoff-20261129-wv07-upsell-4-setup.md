@@ -1,0 +1,29 @@
+# Great Again T Upsell 4 setup
+
+**WV-07 · Abs By AI · Approved Round 4 · Start in the official Antigravity app on the M6. Use the newest Gemini model offered there with High reasoning, when available.**
+
+On November 29, 2026, Dan wrote “Everything looks good and is approved. Go ahead and proceed with the edit.” The edit is finalized. This is the setup handoff for the fourth Great Again T post-purchase upsell. Dan starts this setup himself inside Antigravity. Read the current project AGENTS.md before starting.
+
+## Approved file and records
+
+- M6 master is `/Users/danrrose/Projects/Claude/Projects/Abs By AI/Claude Ad Videos/Great Again T Upsell 4 Abs By AI - WV-07/GAT Upsell 4 AD R4 - FINAL.mp4`.
+- The M2 production copy is `/Volumes/Expansion/_edit_work/WV-07/round4/GAT Upsell 4 AD R4 - Checked Private Review.mp4`. Use SSH to read production files directly on the M2.
+- Both masters verify SHA-256 `43777f2ade34e200beb37ec8d05ce91c6a34944f236f5bcbe3da3af2fdb92905`, 257,629,852 bytes, 1080 × 1920 at 30000/1001 fps and 4:38.879. The MP4 has burned-in English captions and stereo AAC. The M6 delivery folder holds the separate `WV-07 Round 4 transcript.en.srt`, SHA-256 `adbfb0b34b53f272be0dfbfe89fbf72173574beeb0b69b2a7b1e62072242552b`.
+- Read `ROUND-4-APPROVAL.md`, `ROUND-4-DELIVERY.md`, `ROUND-4-INDEPENDENT-REVIEW.md` and `CUSTOMER-CAPTIONS.md` in the M6 delivery folder. Preserve the press shot at 2:30.250, repaired speech from 4:17.600, salmon and steak meal-plan images, Soft Blue Light ending and exact approved mix.
+- No thumbnail pick or upload is recorded for WV-07. Shopify Admin had no page or draft at `great-again-t-upsell-4` on November 29, and the storefront URL returned 404. Recheck actual state, existing assets and any assigned setup owner before creating duplicates.
+
+## Setup sequence
+
+1. Verify the exact master and archive hashes. Locate the established private backup route and verify any existing Drive copy against the approved bytes. Check the intended hosting route with the existing Great Again T upsell setup and [Upsell 1 receipt](../Docs/WV04_YOUTUBE_SETUP_RECEIPT_20261129.md). Use an Unlisted, embeddable asset if that is the authorized checkout route. Working title is “Great Again T | Abs By AI”. Working description is “Dan walks through the Abs By AI workout and meal-plan options for Great Again T customers.” Keep metadata neutral. Verify actual source provenance and the platform’s disclosure settings.
+2. Build the required eight-option blind thumbnail review.
+   - Generate three distinct designs using Antigravity’s native built-in image generator. Use the same thumbnail brief and pick-history guidance for both sets.
+   - Use five distinct Codex designs from Dan’s ChatGPT subscription via `.claude/skills/_shared/codex-image.sh`: two different AI Dan concepts acting out the topic, one real pool or studio photo cutout with original pixels on a generated background, and two picks informed by thumbnail history. Reuse any verified set already made for this brief. If the five are missing, give Dan a ready-to-paste, image-only Codex prompt with the brief, references and output folder so he can start that chat himself. Continue setup prep in Antigravity while the designs are pending.
+   - Use code-set headlines and the shared blind X1–X8 review. Keep model names out of labels, filenames and the review page. Serve it phone-first through the managed review server, send the M6 notification, and pause for Dan’s pick before uploading. Record the pick with `blind.py pick`.
+   - Use the official app for Gemini. Keep paid API spend at $0. Do not use a Gemini or Antigravity CLI, consumer OAuth bridge, proxy, wrapper or API, or start a separate handoff yourself.
+3. After Dan picks the thumbnail, apply the current release checks before uploading the exact master. Use the established private backup route and verify the stored copy against the approved bytes. The shared vertical gate failed on room decay and tone, cutaway coverage, presenter centering, visible joins and caption timing. The independent reviewer cleared the file for private review and Dan approved the edit. Document whatever scope the release rules allow. If a gate blocks staging upload or customer installation, finish the rest of setup and report the specific blocker. Preserve the approved master.
+4. Verify that the actual customer player displays one caption layer around 0:58. Prefer the approved burned-caption master with zero attached or generated playback captions if the selected host supports that reliably. If selectable captions are required, prepare a clean-picture derivative and pair it with one retimed English track, following `CUSTOMER-CAPTIONS.md`. Verify on the actual preview/player at phone and desktop widths, including fullscreen. Record selected cover, approved asset and backup hashes, visibility, embedding, video ID if uploaded, and staging or rollout status. Automated audio/video checks stay silent and the owner receives a paused, sound-ready player.
+5. Save the setup receipt and record the checkout launch queue or waiting state through the established Great Again T workflow. If the customer route still does not exist, record that concrete dependency so the finalized asset can be handed to the funnel owner. Keep live checkout placement under the funnel rollout authorization. This is the checkout video, with no organic scheduling or ad campaign work.
+
+## Starter prompt
+
+> Start GAT Upsell 4 Setup in Antigravity. Read `/Users/danrrose/Projects/Claude/Projects/Abs By AI/Handoffs/handoff-20261129-wv07-upsell-4-setup.md`. I approved WV-07 Round 4. Verify the final master and prepare the eight-option blind review with three native Antigravity designs and five Codex designs. If the five are missing, give me the image-only Codex prompt. Stop for my thumbnail pick before uploading. Carry forward the release and caption checks. Keep paid API spend at $0.

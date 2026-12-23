@@ -51,3 +51,21 @@ Run it in the existing Codex chat "Recover morning brief collection", or a new c
 5. Report to Dan in plain words, with the two wrap-up boxes.
 
 Lesson recorded in memory `protect-codex-and-other-ais`: test machine-level changes on Codex too.
+
+## Codex execution checkpoint (2026-10-24)
+
+- Stopped using the Downloads launcher. `git pull --ff-only` from the main project reported up to date; `ef5d7a3` is an ancestor of HEAD.
+- Ran main-project collector with Victory Dashboard reads explicitly skipped under Dan's pause. Planning matches 1,583 sessions. The live 36-hour result is `no_current_plan`, correctly: newest planning session is 50.3 hours old. A separate seven-day check reads four sessions and is `partial` because one transcript is unavailable. All 30 input tests pass.
+- Published the October 24 daily edition at https://absbyai.com/morningbrief. Signed publication returned `published`; read-only storage verification matched the entire validated document, 37 release rows and retained October 21 image digest. Imported 563 social master records. Owner browser rendering was not tested. Ads/site counts are fresh; business totals remain unknown, source failures are labelled. No social schedules or campaigns changed.
+- Two private display captions needed Unicode-aware bounding to the existing 1,000-unit publication limit. Their actual scheduled captions were not changed.
+- Private receipts: `2026-09-30/task/.private-brief-proof/oct24-{planning-recovery-proof,publication-receipt,private-storage-proof}.json` under Codex. Previous live edition saved as `oct24-before-recovery-edition.json`.
+- Codex move has NOT reported DONE; 3,162 dataless files remain and the original mover is running. The older Claude DONE line is not Codex completion. Hourly thread follow-up `verify-codex-icloud-move` is active to perform the remaining symlink, dataless, Git and trusted-folder checks, then disable itself. No Codex config edit made before the move.
+
+## Move verification complete (2026-10-25, 00:07 Central)
+
+- Codex-specific `DONE rc=0` was logged at 00:02:05 Central on October 25. The original mover exited.
+- `~/Documents/Codex` points directly to `~/Projects/Codex`; the destination is a real local directory. A complete `find -flags +dataless` scan returned zero.
+- Bounded Git status in `~/Projects/Codex/2026-10-08/task-2/clean` completed with exit 0; clean working tree. No pull, reset or rebuild was needed there.
+- Added only the new Codex folder trust entry to `~/.codex/config.toml`. Parsed TOML before and after; all previous settings and project entries compare equal. Backup: `/Users/danielrose/.codex/config.toml.bak-20261025-000738-codex-move`. Official setting reference: https://developers.openai.com/codex/config-reference/ .
+- Final private proof: `~/Projects/Codex/2026-09-30/task/.private-brief-proof/icloud-move-verification.json`. October 24 brief was not republished during move monitoring.
+- Hourly follow-up `verify-codex-icloud-move` paused after all checks passed; saved configuration confirms PAUSED.

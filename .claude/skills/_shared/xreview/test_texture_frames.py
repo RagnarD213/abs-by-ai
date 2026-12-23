@@ -153,7 +153,8 @@ class Sheets(unittest.TestCase):
                     seen.append((prompt, sorted(p.name for p in folder.glob('texture*'))))
                     raise ValueError('stop before launch')
                 with (patch.object(x, 'command', stop), patch.object(x.policy_rules, 'guard', return_value='claude-max'),
-                      patch.object(x, 'available_google_slot', contextlib.nullcontext)):
+                      patch.object(x, 'available_google_slot', contextlib.nullcontext),
+                      patch.object(x.astra_pause, 'paused', return_value=False)):
                     r = x.review(name, packet, 'clip.mp4', 3.0, x.sha(self.video), 5)
                 self.assertEqual(r['error'], 'stop before launch')
                 prompt, files = seen[0]

@@ -12,7 +12,9 @@ sections.json: an ordered list. Each section:
    "mode": "open" | "slots" | "locked",
    "job": "what the viewer must feel or believe by the end",          (open / slots)
    "facts": ["allowed fact or study", ...],
+   "opening": "Dan's exact first spoken lines",                     (optional for a full ad or authored opening)
    "quoted": ["Dan's exact line, kept word for word", ...],
+   "promises": ["the exact deliverable Dan wants promised", ...],
    "handoff_in": "line or idea it picks up from", "handoff_out": "what it sets up",
    "length": [min, max],  "model_ref": "TestoGreens Upsell 2, 3:10 to 4:05",
    "locked_text": "...",   (locked: the final text; slots: fixed text with [[OPEN: slot-id | job]] markers)
@@ -58,6 +60,9 @@ def pick_styles(writers, given, pool):
 def section_md(s):
     mode = s.get("mode", "open")
     out = [f"### {s['order']}. {s['title']} (`{s['id']}`){' : ' + s['block'] if s.get('block') else ''}"]
+    if s.get("promises"):
+        out.append("- **Dan's required promises in the spoken offer**")
+        out.extend(f"  - {promise}" for promise in s["promises"])
     if mode == "locked":
         out += ["**LOCKED. Do not write this section.** It is shown so your neighbouring sections join it cleanly:", "",
                 "> " + s.get("locked_text", "").replace("\n", "\n> "), ""]
@@ -70,6 +75,9 @@ def section_md(s):
         out.append(f"- **Job:** {s['job']}")
     if s.get("facts"):
         out.append("- **Facts you may use:** " + "; ".join(s["facts"]))
+    if s.get("opening"):
+        out += ["- **Dan's opening. These must be the first spoken lines, verbatim.**", "",
+                "> " + s["opening"].replace("\n", "\n> "), ""]
     if s.get("quoted"):
         out.append("- **Dan's lines, word for word (checked by machine):**")
         out += [f"  - \"{q}\"" for q in s["quoted"]]
@@ -156,8 +164,10 @@ def main():
         "## Rules (non-negotiable)",
         "- Work alone. Never open another writer's file in `entries/`. The only file there you may open is `_template.json`.",
         "- Write your style's selling moves (your STYLE file) in Dan's voice. The style changes HOW you sell; Dan's voice rules still apply.",
-        "- Dan's quoted lines and all fixed text stay word for word. A machine check fails the entry otherwise.",
-        "- The Job, Facts and hand-offs are instructions, not copy. Write the sentences yourself; do not paraphrase the outline line by line.",
+        "- Keep Dan's exact opening in its original place and preserve all his quoted lines and fixed text word for word. Write only the open beats.",
+        "- Carry every promise in Dan's prompt or outline into the spoken offer, including the exact wording where he gave it. His direction controls the offer.",
+        "- If the destination lacks a promised deliverable, keep it in the script and flag the missing work separately as a Build task in `notes`.",
+        "- Use the Job, Facts and hand-offs to write the open sentences in your own words.",
         "- Do not write LOCKED sections. Make your neighbouring sections join them cleanly.",
         "- No em or en dashes, no staccato fragment runs, no hedging, no invented testimonials, sales numbers or offer terms.",
         "- Study links, fact flags and questions go in `notes`, never in `spoken`.",
@@ -182,10 +192,13 @@ def main():
             f"lists before writing. Use this style's selling moves in every contested section. Do not tell anyone your style.\n",
             encoding="utf-8")
         (root / "packets" / f"START-{w}.md").write_text("\n".join([
-            f"# Starter prompt: {w} ({WRITER_APP.get(w, w)})", "", "```text",
+            f"# Starter prompt: {w} ({WRITER_APP.get(w, w)})", "",
+            "Coordinator: assemble and check the actual outbound packet before dispatch. Use the skill's writer handoff check.",
+            "", "```text",
             f"Name this chat \"<SHORT CONTEST NAME> - {w.upper()}\".",
             f"This is a copy contest. You are the {w} writer in a blind contest for {args.title}.",
             f"Read {d}/packets/CONTESTANT-BRIEF.md, your style file {d}/packets/STYLE-{w}.md, and everything they list.",
+            "Keep Dan's exact opening and promised offer. Flag anything the destination still needs as a Build task in your notes.",
             f"Never open any file in {d}/entries/ except _template.json. Never open another writer's STYLE file.",
             f"Write your complete entry to {d}/entries/{w}.json with \"contestant\": \"{w}\" and \"round\": 1.",
             "Run the contest_check.py command in the brief and fix every failure. Then report only: done, total spoken words, check result.",
@@ -196,10 +209,11 @@ def main():
         hist["history"].append({"contest": root.name, "date": contest["created"], "assignments": styles})
         ROTATION.write_text(json.dumps(hist, indent=2) + "\n", encoding="utf-8")
 
-    print(f"Contest ready: {root}")
+    print(f"Contest files prepared: {root}")
     print(f"  kind: {args.kind}; {len(contested)} contested, {len(sections) - len(contested)} locked sections")
     print("  styles (keep private until the reveal): " + ", ".join(f"{w}={s}" for w, s in styles.items()))
     print(f"  starter prompts: {root / 'packets'}/START-<writer>.md")
+    print("  Before dispatch: check the exact outbound writer packets against Dan's approved source.")
 
 
 if __name__ == "__main__":

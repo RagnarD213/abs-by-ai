@@ -10,6 +10,7 @@ drifts by tens of pixels (RA-04, 2026-10-14: the leg press top grew 55-75 px bet
 import argparse
 import cv2, numpy as np
 import mediapipe as mp
+from gate import pose
 
 def person(img):
     with mp.solutions.pose.Pose(static_image_mode=True, model_complexity=2, enable_segmentation=True) as P:
@@ -18,9 +19,20 @@ def person(img):
 
 ap = argparse.ArgumentParser(); ap.add_argument("start"); ap.add_argument("end"); ap.add_argument("out")
 ap.add_argument("--box", action="append", default=[]); ap.add_argument("--grow", type=int, default=18); ap.add_argument("--maskout")
+ap.add_argument("--start-region", nargs=4, type=int, metavar=("X0", "Y0", "X1", "Y1"))
+ap.add_argument("--end-region", nargs=4, type=int, metavar=("X0", "Y0", "X1", "Y1"))
 a = ap.parse_args()
 S = cv2.imread(a.start); E = cv2.imread(a.end); assert S.shape == E.shape, (S.shape, E.shape)
-m = np.maximum(person(S), person(E))
+
+def mask(image, region):
+    if region is None:
+        return person(image)
+    result = pose(image, region=region)
+    if result is None:
+        ap.error("no person detected inside the supplied region")
+    return result["mask"]
+
+m = np.maximum(mask(S, a.start_region), mask(E, a.end_region))
 k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * a.grow + 1, 2 * a.grow + 1)); m = cv2.dilate(m, k)
 for b in a.box:
     x0, y0, x1, y1 = map(int, b.split(",")); m[y0:y1, x0:x1] = 1

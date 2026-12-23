@@ -1,0 +1,577 @@
+[
+  {
+    "id": "A",
+    "name": "Classic Front V",
+    "file": "studio-gray-79",
+    "waist_y": 3750,
+    "shoulders": [
+      [
+        771,
+        2300
+      ],
+      [
+        2793,
+        2415
+      ]
+    ],
+    "waist": [
+      [
+        1000,
+        3750
+      ],
+      [
+        2350,
+        3750
+      ]
+    ],
+    "source": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-gray-79_FINAL_PRIMARY.jpg",
+    "cutout": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/_cutouts/studio-gray-79_CUTOUT.png",
+    "source_sha256": "05056cb5b0d72140348aa6b14f9d7a2e744eee1929ded79335c0fff1e5111658",
+    "cutout_sha256": "12d938f7f8a785f807642acbffee6a2bed8e2d94657d3bba94792c7cf3697658",
+    "scale": 0.2620967741935484,
+    "photoBox": {
+      "x": 77.9233870967742,
+      "y": 297.13709677419354,
+      "w": 882.741935483871,
+      "h": 1325.1612903225805
+    },
+    "shoulderPoints": [
+      [
+        280.0,
+        900.0
+      ],
+      [
+        810.0,
+        930.1
+      ]
+    ],
+    "waistPoints": [
+      [
+        340.0,
+        1280.0
+      ],
+      [
+        693.9,
+        1280.0
+      ]
+    ],
+    "annotation": {
+      "photo": {
+        "x": 77.9233870967742,
+        "y": 297.13709677419354,
+        "w": 882.741935483871,
+        "h": 1325.1612903225805
+      },
+      "shoulders": [
+        [
+          280.0,
+          900.0
+        ],
+        [
+          810.0,
+          930.1
+        ]
+      ],
+      "waist": [
+        [
+          340.0,
+          1280.0
+        ],
+        [
+          693.9,
+          1280.0
+        ]
+      ]
+    },
+    "config": {
+      "id": "V03A",
+      "dur": 6.539866666666667,
+      "canvas": [
+        1080,
+        1920
+      ],
+      "lines": [
+        {
+          "s": "How to Get a",
+          "x": 271.5,
+          "y": 82
+        },
+        {
+          "s": "V-Taper Physique.",
+          "x": 139.5,
+          "y": 200
+        }
+      ],
+      "line_px": 84,
+      "rows": [],
+      "drift": 0
+    },
+    "project": "/Volumes/Extreme/_edit_work/DS-47/round3/hf/V03A",
+    "alphaBounds": [
+      278,
+      774,
+      3248,
+      5056
+    ]
+  },
+  {
+    "id": "B",
+    "name": "Double Biceps",
+    "file": "studio-blue-123",
+    "waist_y": 3078,
+    "shoulders": [
+      [
+        1125,
+        1552
+      ],
+      [
+        2632,
+        1616
+      ]
+    ],
+    "waist": [
+      [
+        1236,
+        3078
+      ],
+      [
+        2250,
+        3078
+      ]
+    ],
+    "source": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-blue-123_FINAL_PRIMARY.jpg",
+    "cutout": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/_cutouts/studio-blue-123_CUTOUT.png",
+    "source_sha256": "74306d6efce1964195616240047a413b75353267c1c32ed91f6af1b0d3934913",
+    "cutout_sha256": "6d21883e1d740309dfaf6c93ce042ee77797a78e4b05f94b3efd42be51201dd9",
+    "scale": 0.3152789005658852,
+    "photoBox": {
+      "x": -24.822150363783294,
+      "y": 309.57154405820535,
+      "w": 1061.8593371059014,
+      "h": 1594.0501212611155
+    },
+    "shoulderPoints": [
+      [
+        329.9,
+        798.9
+      ],
+      [
+        805.0,
+        819.1
+      ]
+    ],
+    "waistPoints": [
+      [
+        364.9,
+        1280.0
+      ],
+      [
+        684.6,
+        1280.0
+      ]
+    ],
+    "annotation": {
+      "photo": {
+        "x": -24.822150363783294,
+        "y": 309.57154405820535,
+        "w": 1061.8593371059014,
+        "h": 1594.0501212611155
+      },
+      "shoulders": [
+        [
+          329.9,
+          798.9
+        ],
+        [
+          805.0,
+          819.1
+        ]
+      ],
+      "waist": [
+        [
+          364.9,
+          1280.0
+        ],
+        [
+          684.6,
+          1280.0
+        ]
+      ]
+    },
+    "config": {
+      "id": "V03B",
+      "dur": 6.539866666666667,
+      "canvas": [
+        1080,
+        1920
+      ],
+      "lines": [
+        {
+          "s": "How to Get a",
+          "x": 271.5,
+          "y": 82
+        },
+        {
+          "s": "V-Taper Physique.",
+          "x": 139.5,
+          "y": 200
+        }
+      ],
+      "line_px": 84,
+      "rows": [],
+      "drift": 0
+    },
+    "project": "/Volumes/Extreme/_edit_work/DS-47/round3/hf/V03B",
+    "alphaBounds": [
+      278,
+      604,
+      3305,
+      5056
+    ]
+  },
+  {
+    "id": "C",
+    "name": "Glasses And Flared Lats",
+    "file": "studio-blue-33",
+    "waist_y": 3500,
+    "shoulders": [
+      [
+        727,
+        1891
+      ],
+      [
+        2656,
+        2230
+      ]
+    ],
+    "waist": [
+      [
+        895,
+        3500
+      ],
+      [
+        2130,
+        3500
+      ]
+    ],
+    "source": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-blue-33_FINAL_PRIMARY.jpg",
+    "cutout": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/_cutouts/studio-blue-33_CUTOUT.png",
+    "source_sha256": "fb554179054edeb02e2f57e853e8f5b7e244521d7b79c4fd3716afafe0d254f2",
+    "cutout_sha256": "6b9edab138da89794192a539f03ecaf00bdd246d7d8e453bda1b61384aa4b69f",
+    "scale": 0.26227303295225285,
+    "photoBox": {
+      "x": 116.42905178211163,
+      "y": 362.04438466711497,
+      "w": 883.3355749831876,
+      "h": 1326.0524546065903
+    },
+    "shoulderPoints": [
+      [
+        307.1,
+        858.0
+      ],
+      [
+        813.0,
+        946.9
+      ]
+    ],
+    "waistPoints": [
+      [
+        351.2,
+        1280.0
+      ],
+      [
+        675.1,
+        1280.0
+      ]
+    ],
+    "annotation": {
+      "photo": {
+        "x": 116.42905178211163,
+        "y": 362.04438466711497,
+        "w": 883.3355749831876,
+        "h": 1326.0524546065903
+      },
+      "shoulders": [
+        [
+          307.1,
+          858.0
+        ],
+        [
+          813.0,
+          946.9
+        ]
+      ],
+      "waist": [
+        [
+          351.2,
+          1280.0
+        ],
+        [
+          675.1,
+          1280.0
+        ]
+      ]
+    },
+    "config": {
+      "id": "V03C",
+      "dur": 6.539866666666667,
+      "canvas": [
+        1080,
+        1920
+      ],
+      "lines": [
+        {
+          "s": "How to Get a",
+          "x": 271.5,
+          "y": 82
+        },
+        {
+          "s": "V-Taper Physique.",
+          "x": 139.5,
+          "y": 200
+        }
+      ],
+      "line_px": 84,
+      "rows": [],
+      "drift": 0
+    },
+    "project": "/Volumes/Extreme/_edit_work/DS-47/round3/hf/V03C",
+    "alphaBounds": [
+      232,
+      526,
+      2998,
+      5056
+    ]
+  },
+  {
+    "id": "D",
+    "name": "Yellow Shorts Front Pose",
+    "file": "studio-blue-187",
+    "waist_y": 3600,
+    "shoulders": [
+      [
+        800,
+        2070
+      ],
+      [
+        2820,
+        2100
+      ]
+    ],
+    "waist": [
+      [
+        1150,
+        3600
+      ],
+      [
+        2410,
+        3600
+      ]
+    ],
+    "source": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-blue-187_FINAL_PRIMARY.jpg",
+    "cutout": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/_cutouts/studio-blue-187_CUTOUT.png",
+    "source_sha256": "b677da7567f5748f9888acc5f4778c8d14b8ba55bd35a8775ffe1c8b9735c227",
+    "cutout_sha256": "0d58e25a4e7ccbda5650f85ba9d07f3acc258f18cf2aeb56e69e6b5f2ad9e505",
+    "scale": 0.258021832616606,
+    "photoBox": {
+      "x": 74.65762487595111,
+      "y": 351.12140258021833,
+      "w": 869.017532252729,
+      "h": 1304.5583857095598
+    },
+    "shoulderPoints": [
+      [
+        281.1,
+        885.2
+      ],
+      [
+        802.3,
+        893.0
+      ]
+    ],
+    "waistPoints": [
+      [
+        371.4,
+        1280.0
+      ],
+      [
+        696.5,
+        1280.0
+      ]
+    ],
+    "annotation": {
+      "photo": {
+        "x": 74.65762487595111,
+        "y": 351.12140258021833,
+        "w": 869.017532252729,
+        "h": 1304.5583857095598
+      },
+      "shoulders": [
+        [
+          281.1,
+          885.2
+        ],
+        [
+          802.3,
+          893.0
+        ]
+      ],
+      "waist": [
+        [
+          371.4,
+          1280.0
+        ],
+        [
+          696.5,
+          1280.0
+        ]
+      ]
+    },
+    "config": {
+      "id": "V03D",
+      "dur": 6.539866666666667,
+      "canvas": [
+        1080,
+        1920
+      ],
+      "lines": [
+        {
+          "s": "How to Get a",
+          "x": 271.5,
+          "y": 82
+        },
+        {
+          "s": "V-Taper Physique.",
+          "x": 139.5,
+          "y": 200
+        }
+      ],
+      "line_px": 84,
+      "rows": [],
+      "drift": 0
+    },
+    "project": "/Volumes/Extreme/_edit_work/DS-47/round3/hf/V03D",
+    "alphaBounds": [
+      490,
+      577,
+      3117,
+      5056
+    ]
+  },
+  {
+    "id": "E",
+    "name": "Wide Double Biceps",
+    "file": "studio-blue-66",
+    "waist_y": 2737,
+    "shoulders": [
+      [
+        1936,
+        1288
+      ],
+      [
+        3394,
+        1315
+      ]
+    ],
+    "waist": [
+      [
+        2158,
+        2737
+      ],
+      [
+        3132,
+        2737
+      ]
+    ],
+    "source": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/studio-blue-66_FINAL_PRIMARY.jpg",
+    "cutout": "/Users/danielrose/Projects/Claude/Projects/Abs By AI/photos/finalized social media photos/_cutouts/studio-blue-66_CUTOUT.png",
+    "source_sha256": "267e86cd68dff344ff6997a4884ecee747eb412c606ab2bacfdf84692cd17cf3",
+    "cutout_sha256": "28394a42e79555dee5f839aaa8b306b851fbcd0d815a0cc2e20c2a812d7abd2b",
+    "scale": 0.3291139240506329,
+    "photoBox": {
+      "x": -327.0506329113923,
+      "y": 379.2151898734177,
+      "w": 1664.0,
+      "h": 1108.4556962025315
+    },
+    "shoulderPoints": [
+      [
+        310.1,
+        803.1
+      ],
+      [
+        790.0,
+        812.0
+      ]
+    ],
+    "waistPoints": [
+      [
+        383.2,
+        1280.0
+      ],
+      [
+        703.7,
+        1280.0
+      ]
+    ],
+    "annotation": {
+      "photo": {
+        "x": -327.0506329113923,
+        "y": 379.2151898734177,
+        "w": 1664.0,
+        "h": 1108.4556962025315
+      },
+      "shoulders": [
+        [
+          310.1,
+          803.1
+        ],
+        [
+          790.0,
+          812.0
+        ]
+      ],
+      "waist": [
+        [
+          383.2,
+          1280.0
+        ],
+        [
+          703.7,
+          1280.0
+        ]
+      ]
+    },
+    "config": {
+      "id": "V03E",
+      "dur": 6.539866666666667,
+      "canvas": [
+        1080,
+        1920
+      ],
+      "lines": [
+        {
+          "s": "How to Get a",
+          "x": 271.5,
+          "y": 82
+        },
+        {
+          "s": "V-Taper Physique.",
+          "x": 139.5,
+          "y": 200
+        }
+      ],
+      "line_px": 84,
+      "rows": [],
+      "drift": 0
+    },
+    "project": "/Volumes/Extreme/_edit_work/DS-47/round3/hf/V03E",
+    "alphaBounds": [
+      1119,
+      367,
+      4150,
+      3368
+    ]
+  }
+]

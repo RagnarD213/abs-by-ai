@@ -1,5 +1,41 @@
 # Claude review and production policy
+
+## Astra reviews paused until Dec 26 (Dan, 2026-12-22)
+
+Dan: "Pause Astra reviews. Turn back Astra reviews in 4 days. We're very low on usage, and we can't do Astra reviews unless I specifically request it going forward." Then: "Resume them when my Codex limit resets."
+
+- From Dec 22 until **Sat Dec 26, 3:59 PM Central** (the Codex weekly reset), no AI runs an Astra review on any video, on either Mac, including client work, reruns, comparisons, custom review scripts and direct `codex exec` calls. This overrides every "Astra/Neon" instruction and the standing Astra authorization.
+- Only exception: Dan asks for that review himself. Then `xreview.py run ... --dan-asked-astra "<his words>"`.
+- `xreview` leaves Astra out on its own and its receipts stay valid. Neon and Opus run as usual, with no substitute reviewer. A Neon-edited video has no other viewer, so its picture and sound check stays pending.
+- It ends by itself (`.claude/skills/_shared/xreview/astra_pause.py`). Nothing to switch back on.
+
+## Newest version of every reviewer (Dan, December 21, 2026)
+
+Dan: "Use Opus 5.6. Let's automatically update these rules going forward for reviewers, so you use the newest version of each AI unless I specifically tell you not to."
+
+- Always review with the newest released version of each assigned reviewer (Claude Opus, Astra, Neon). Any AI that learns of a newer version updates it without asking, unless Dan names a version to keep. Current: Opus 5.6 High, GPT-6.3 Astra High, Gemini 4 Neon High.
+- To update: confirm the new version runs on the included subscription, change `MODELS` in `.claude/skills/_shared/xreview/xreview.py`, add the old id to `EARLIER`, run the xreview tests, then copy to the other Mac and update the versions above.
+- This changes versions only. It does not change which reviewers are assigned, re-enable Fable or Duet, or allow paid usage. Finished reviews stay valid. Do not rerun them for a version change.
+
+## Current: Opus High for every video category (December 21, 2026, 5:09 p.m. Central)
+
+Use direct included Claude subscription Opus High for all substantive video reviews, across all editors and both Macs: VSLs, upsells, long and short ads, and organic content. This supersedes the December 20 Duet-only rule. Use the registered job ID, current round, and exact export. Keep independent audiovisual checks, narrower viewing-only restrictions, and completed reviews. Fable is not the default.
+
+Check included Claude usage and require paid Usage Credits off at launch. If Opus is unavailable, leave that pass pending and continue independent review and productive editing; no Duet, Fable, Gemini Opus, paid credits, or API fallback. Do not restart existing reviews or start a new edit round solely to switch models. No foreground takeover.
+
+## Previous: Duet only except the main Joint Vigor VSL (December 20, 2026, 3:58 p.m. Central)
+
+Applies to Codex, Claude, Gemini and all video review workflows on both Macs. Pause every Claude subscription Opus and Fable review. Only the canonical main Joint Vigor VSL (SRM-JV-R5, not its upsell or ads) retains included Claude Opus authorization. All other video review slots use verified free, private Duet promotional credit only. A new explicit instruction from Dan is required for any other Opus or Fable review. Existing narrow privacy or viewing-only restrictions still apply.
+
+Stop an unapproved subscription review without stopping its edit. No paid credits, Gemini Opus or subscription fallback if Duet is unavailable or exhausted. Leave that pass pending and keep independent audiovisual checks and productive editing moving. Preserve completed reviews and do not restart anything solely to switch reviewers. No foreground UI, mouse takeover, or new edit rounds.
+
 Dan, December 13, 2026. Applies to both Macs and every editor, worker, agent, handoff and reviewer.
+
+## Opus for sales videos; promo-only Duet for other videos, December 19, 2026
+
+Dan's rule for all editors and both Macs: at the next substantive review of a VSL, upsell, or ad (long or short), use direct Claude subscription Opus. Other videos use private Duet with free promotional credits only. Once the Duet promo balance is verified exhausted, use direct subscription Opus for those videos too. This supersedes the Dec. 18 playback-only category defaults and older fallback preferences. Keep explicit job restrictions, all assigned Astra/Neon playback and full-cut/client checks, and retain completed exact-file reviews. Fable remains off unless Dan expressly requests it. Do not open tasks, repeat completed reviews, or use paid Usage Credits to apply the rule.
+
+For Duet, check the signed-in account's promo balance and paid Usage Credits before upload and at completion. Run only the authorized private review, save the exact-export promo-only receipt described below, and resume the existing review to incorporate it. A login, upload error, unverified balance, or temporarily insufficient balance is not evidence that the promotion is exhausted. Leave Duet pending and keep other checks moving in those cases. Once the signed-in Duet account explicitly shows the promotion spent or expired, record the observation on M6 at `~/.absbyai-editroute/claude-budget/duet-promo-exhaustion.json` with `source: "signed-in-claude-duet"`, `promo_exhausted: true`, `paid_usage_credits: false`, and `checked_at` set to the actual timezone-aware ISO timestamp. M2 reads the shared M6 decision. Do not create the marker on an assumption or bypass the normal included Opus usage check. Duet is supplemental, not audiovisual clearance.
 
 ## No Fable review on any video unless Dan requests it, December 18, 2026 (WV-11 R8 prompt)
 

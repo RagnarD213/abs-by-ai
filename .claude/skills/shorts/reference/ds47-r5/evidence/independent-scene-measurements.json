@@ -1,0 +1,151 @@
+{
+  "videoSha256": "3c051702af223305954884de33ae464b9ee5ca26917701fad0a1bc8910c5e3af",
+  "nativeDecodedFrames": 1769,
+  "matchedScenes": [
+    {
+      "scene": "study",
+      "frame": 420,
+      "sourceFrame": 0,
+      "corr": 0.9994780190168742,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/hf/renders/G01.mov",
+      "sourceSha256": "fcf9bb8146b3896dd948c80ea1dae7925c73b2099bf8a6eb7f4faccf72cc5068"
+    },
+    {
+      "scene": "study",
+      "frame": 432,
+      "sourceFrame": 12,
+      "corr": 0.9993711807846475,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/hf/renders/G01.mov",
+      "sourceSha256": "fcf9bb8146b3896dd948c80ea1dae7925c73b2099bf8a6eb7f4faccf72cc5068"
+    },
+    {
+      "scene": "study",
+      "frame": 516,
+      "sourceFrame": 96,
+      "corr": 0.9994633619202697,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/hf/renders/G01.mov",
+      "sourceSha256": "fcf9bb8146b3896dd948c80ea1dae7925c73b2099bf8a6eb7f4faccf72cc5068"
+    },
+    {
+      "scene": "study",
+      "frame": 648,
+      "sourceFrame": 228,
+      "corr": 0.9995567740526985,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/hf/renders/G01.mov",
+      "sourceSha256": "fcf9bb8146b3896dd948c80ea1dae7925c73b2099bf8a6eb7f4faccf72cc5068"
+    },
+    {
+      "scene": "study",
+      "frame": 659,
+      "sourceFrame": 239,
+      "corr": 0.9995458361838775,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/hf/renders/G01.mov",
+      "sourceSha256": "fcf9bb8146b3896dd948c80ea1dae7925c73b2099bf8a6eb7f4faccf72cc5068"
+    },
+    {
+      "scene": "lateral",
+      "frame": 662,
+      "sourceFrame": 2,
+      "corr": 0.9992262147325272,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0450-graded.mp4",
+      "sourceSha256": "c935d4ea097cd1238d7617f1600e0f104497eec9a2bf78283ad728b8d63624b4"
+    },
+    {
+      "scene": "lateral",
+      "frame": 710,
+      "sourceFrame": 50,
+      "corr": 0.9991533768178802,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0450-graded.mp4",
+      "sourceSha256": "c935d4ea097cd1238d7617f1600e0f104497eec9a2bf78283ad728b8d63624b4"
+    },
+    {
+      "scene": "lateral",
+      "frame": 780,
+      "sourceFrame": 120,
+      "corr": 0.9991598315078039,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0450-graded.mp4",
+      "sourceSha256": "c935d4ea097cd1238d7617f1600e0f104497eec9a2bf78283ad728b8d63624b4"
+    },
+    {
+      "scene": "lateral",
+      "frame": 850,
+      "sourceFrame": 190,
+      "corr": 0.9991132123055192,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0450-graded.mp4",
+      "sourceSha256": "c935d4ea097cd1238d7617f1600e0f104497eec9a2bf78283ad728b8d63624b4"
+    },
+    {
+      "scene": "lateral",
+      "frame": 897,
+      "sourceFrame": 237,
+      "corr": 0.9990852660440922,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0450-graded.mp4",
+      "sourceSha256": "c935d4ea097cd1238d7617f1600e0f104497eec9a2bf78283ad728b8d63624b4"
+    },
+    {
+      "scene": "vacuum",
+      "frame": 1108,
+      "sourceFrame": 0,
+      "corr": 0.9993731096748453,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0428-graded.mp4",
+      "sourceSha256": "73920732d64eed5d0e0a15fd2b1890b1a8132418edc0d2312f2bb52bbfa6f55e"
+    },
+    {
+      "scene": "vacuum",
+      "frame": 1109,
+      "sourceFrame": 1,
+      "corr": 0.9994658023982359,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0428-graded.mp4",
+      "sourceSha256": "73920732d64eed5d0e0a15fd2b1890b1a8132418edc0d2312f2bb52bbfa6f55e"
+    },
+    {
+      "scene": "vacuum",
+      "frame": 1138,
+      "sourceFrame": 30,
+      "corr": 0.9994642067668827,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0428-graded.mp4",
+      "sourceSha256": "73920732d64eed5d0e0a15fd2b1890b1a8132418edc0d2312f2bb52bbfa6f55e"
+    },
+    {
+      "scene": "vacuum",
+      "frame": 1168,
+      "sourceFrame": 60,
+      "corr": 0.9994017042252469,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0428-graded.mp4",
+      "sourceSha256": "73920732d64eed5d0e0a15fd2b1890b1a8132418edc0d2312f2bb52bbfa6f55e"
+    },
+    {
+      "scene": "vacuum",
+      "frame": 1198,
+      "sourceFrame": 90,
+      "corr": 0.9995591836027035,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0428-graded.mp4",
+      "sourceSha256": "73920732d64eed5d0e0a15fd2b1890b1a8132418edc0d2312f2bb52bbfa6f55e"
+    },
+    {
+      "scene": "vacuum",
+      "frame": 1247,
+      "sourceFrame": 139,
+      "corr": 0.9995466538188142,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0428-graded.mp4",
+      "sourceSha256": "73920732d64eed5d0e0a15fd2b1890b1a8132418edc0d2312f2bb52bbfa6f55e"
+    },
+    {
+      "scene": "vacuum",
+      "frame": 1310,
+      "sourceFrame": 202,
+      "corr": 0.9995611588068859,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0428-graded.mp4",
+      "sourceSha256": "73920732d64eed5d0e0a15fd2b1890b1a8132418edc0d2312f2bb52bbfa6f55e"
+    },
+    {
+      "scene": "vacuum",
+      "frame": 1385,
+      "sourceFrame": 277,
+      "corr": 0.9993874748960192,
+      "independentSource": "/Volumes/Extreme/_edit_work/DS-47/round1/review/media/B0428-graded.mp4",
+      "sourceSha256": "73920732d64eed5d0e0a15fd2b1890b1a8132418edc0d2312f2bb52bbfa6f55e"
+    }
+  ],
+  "method": "Sequential native decode; source comparisons are independent original graded library/HyperFrames assets, not candidate-derived proxies."
+}

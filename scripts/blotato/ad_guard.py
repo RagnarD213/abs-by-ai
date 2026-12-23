@@ -126,9 +126,11 @@ def assert_organic(config: dict, *, texts: list[str] = (), sources: list[str] = 
                 "Ads are never published organically. Run /ad-setup instead."
             )
 
-    haystack = norm(" ".join([str(config.get("slug", "")), *(str(t) for t in texts)]))
+    text = " ".join([str(config.get("slug", "")), *(str(t) for t in texts)])
+    haystack = norm(text)
+    raw_text = text.lower()
     for vid in ad_video_ids():
-        if vid.lower() in haystack:
+        if vid.lower() in raw_text:
             raise AdGuardError(f"the caption links ad video {vid}. Ads are never published organically.")
     for title in ad_titles():
         if title in haystack:
@@ -155,7 +157,8 @@ def scan_queue() -> int:
     for item in items:
         text = json.dumps(item)
         hay = norm(text)
-        bad = [t for t in titles if t in hay] + [v for v in vids if v.lower() in hay]
+        raw_text = text.lower()
+        bad = [t for t in titles if t in hay] + [v for v in vids if v.lower() in raw_text]
         if bad:
             hits.append((item, bad))
     print(f"scanned {len(items)} scheduled posts against {len(titles)} ads and {len(vids)} ad video ids")

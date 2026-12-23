@@ -27,6 +27,10 @@ For transformation photos, use the framing, live-camera break and first-person l
 For sales-video work, follow the [direct-response editing rule](../_shared/VIDEO-RULES.md#direct-response-video-editing). Preserve the approved delivery, make routine proof decisions in the edit and use Dan’s review time for choices that affect conversion.
 When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, use the [two-shot desktop YouTube credibility standard](../_shared/VIDEO-RULES.md#sixpackabscom-channel-credibility): Dan speaking, then Dan exercising shirtless, with genuine view and subscriber counts visible in both.
 
+For transformation photos, use the framing, live-camera break and first-person labels in the shared VIDEO-RULES.md section “Transformation photos in every video edit.” Check each subject’s centering, arm room and visible clothing in the rendered card.
+
+For moving AI scenes that require disclosure, use **Dramatization - AI Generated Animation** in phone-readable gray type centered at the bottom of the generated picture for its full duration. Follow the [shared scene disclosure standard](../_shared/VIDEO-RULES.md#ai-generated-scene-disclosures), including for clips inside other footage. It supersedes older moving-scene label examples.
+
 Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
 
 
@@ -76,6 +80,8 @@ Read [the approved graphics standards](../_shared/GRAPHICS-STANDARDS.md) before 
 **Left-third text/list graphics (Dan, 2026-09-28):** use the approved 3A card exactly in every horizontal video (`softblue.left_third`, fixed presenter via `softblue.shift_presenter`); squares put the full-width card at the bottom; verticals keep the full-frame camera crop with the card over it at the bottom (locked 2026-09-28); never the card mid-frame over Dan. Spec and references: the 3A section of [GRAPHICS-STANDARDS.md](../_shared/GRAPHICS-STANDARDS.md). Adapt only the heading and points, and show one short contextual sample before a full edit.
 
 # Website video: the last thing a visitor watches before they pay
+
+Run assigned Neon High reviews and retries automatically. Never ask Dan for permission to review. See [Automatic Neon reviews](<../../../Docs/rules/video-editing.md#automatic-neon-reviews-dan-2026-12-14>).
 
 ## Square and vertical camera movement — updated 2026-09-16
 
@@ -201,7 +207,7 @@ Read `reference/AI_CLIPS.md`. The short version: stills first (nano-banana from 
 frame, then Veo 3.1 Fast 8 s 1080p. **Every clip passes the acceptance checklist on frame strips of its first
 second, last second and whole length before it goes in — and a clip that fails is regenerated, not trimmed around,
 up to three attempts.** Trimming is for a clean clip that is too long, not for hiding a flaw (rev 4 shipped two
-tails that way). Same man, same ambience density, tagged AI-GENERATED upper-left at 1.5×; captions follow the video's approved caption decision (WV-01 ships an SRT sidecar, no burned captions).
+tails that way). Same man, same ambience density, using the shared bottom-center dramatization disclosure; captions follow the video's approved caption decision (WV-01 ships an SRT sidecar, no burned captions).
 
 ### 5. QC and delivery — more thorough than any other video
 
