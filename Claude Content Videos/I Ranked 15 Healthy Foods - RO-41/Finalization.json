@@ -1,0 +1,75 @@
+{
+ "job": "RO-41",
+ "title": "I Ranked 15 \"Healthy\" Foods From Actually Healthy To Basically Candy",
+ "kind": "CONTENT (LFC), organic 16:9",
+ "editor": "Claude",
+ "finalized": "2026-12-22",
+ "files": [
+  {
+   "file": "I Ranked 15 Healthy Foods | claude | 16x9 | RO-41.mp4",
+   "bytes": 243217747,
+   "sha256": "526fc62e2e5a576533bb25a4a4b6522d18735d8cad6ed32f426e0ba414b1cd89",
+   "drive": "https://drive.google.com/file/d/1OXnG0BZYtTaRxoBxOhbfROaDq39doMi6/view"
+  },
+  {
+   "file": "I Ranked 15 Healthy Foods | claude | 16x9 | RO-41.srt",
+   "bytes": 16084,
+   "sha256": "0e30d77a083072c8874b389ef743831742dca7228e732cc30b7639af32958720",
+   "drive": "https://drive.google.com/file/d/1xEJqlE9Q03sAtsepOcdvtq6pTEsNNs2B/view"
+  },
+  {
+   "file": "I Ranked 15 Healthy Foods | claude | 16x9 | RO-41.vtt",
+   "bytes": 16092,
+   "sha256": "e9ba5bf8e8e8d2d84caeeae285c9ab956417c27d447a1fe64db27fac1642e9d4",
+   "drive": "https://drive.google.com/file/d/17Wvf3EWpc5OepyC2E0fRjnrNwRBBUO96/view"
+  }
+ ],
+ "drive_folder": "https://drive.google.com/drive/folders/1KRIAEyZ37lzGxlvUFHxi1kpdnmuLZma8",
+ "backups": [
+  "/Volumes/Extreme/Claude Content Videos/I Ranked 15 Healthy Foods - RO-41",
+  "gdrive:Claude Content Videos/I Ranked 15 Healthy Foods - RO-41"
+ ],
+ "video": {
+  "size": "1920x1080",
+  "fps": "30000/1001",
+  "frames": 13499,
+  "seconds": 450.417,
+  "lufs": -14.3,
+  "true_peak_dbtp": -1.2
+ },
+ "caption_cues": 243,
+ "checks": {
+  "delivery_gate": "38 of 40 pass, check-only, no delivery stamp",
+  "not_passing": [
+   "Voice tone: the approved voice C bass lift measures 2.88 dB from the reference",
+   "Watch pass: the hairnet touches the top of the frame about 3:05 to 3:09.5 in the clip Dan picked"
+  ],
+  "reviews": {
+   "opus": "SHIP",
+   "neon": "SHIP",
+   "astra": "not run, paused by Dan until 2026-12-26 3:59 PM Central"
+  },
+  "open_nit": "The small gray AI line at about 3:05 is hard to read on the steel counter"
+ },
+ "clip_library": {
+  "registered": "A0453 (raisin pour)",
+  "retired": [
+   "A0451",
+   "A0452"
+  ],
+  "used": [
+   "A0143",
+   "A0181",
+   "A0183",
+   "A0188",
+   "A0275",
+   "A0276",
+   "A0277",
+   "A0278",
+   "A0279"
+  ]
+ },
+ "setup_status": "not started",
+ "setup_owner": "Gemini",
+ "setup_handoff": "Handoffs/handoff-20261222-ro41-15-healthy-foods-gemini-lfc-setup.md"
+}
