@@ -311,7 +311,7 @@ Dan approved the RO-39 R2 visual pass and Round 2 thumbnail X1 on December 2, 20
 | [RA-35](RA-35-great-again-t-s21-the-frog-study-in-45-seconds.md) | Great Again T S21: The Frog Study In 45 Seconds | C1906 | FINALIZED | S |
 | [RO-39](RO-39-i-crashed-my-tesla-because-i-didnt-trust-fsd.md) | I Crashed My Tesla Because I Didn't Trust FSD | C1914 | UPLOADED | L |
 | [RO-40](RO-40-im-41-if-i-were-25-again-this-is-exactly-how-id-get-in-shape.md) | I'm 41. If I Were 25 Again, This Is Exactly How I'd Get In Shape. | C1914 + C1915 | UPLOADED | L |
-| [RO-41](RO-41-i-ranked-15-healthy-foods-from-actually-healthy-to-basically.md) | I Ranked 15 "Healthy" Foods From Actually Healthy To Basically Candy | C1915 | DRAFT: asset choices waiting for Dan | L |
+| [RO-41](RO-41-i-ranked-15-healthy-foods-from-actually-healthy-to-basically.md) | I Ranked 15 "Healthy" Foods From Actually Healthy To Basically Candy | C1915 | FINALIZED | L |
 | [RO-42](RO-42-why-bulking-is-a-scam.md) | Why Bulking Is a Scam | C1915 | [R7 disclosure corrections, Dan starts](../handoff-20261219-ro42-bulking-r7-disclosures.md) · [R6 unapproved](http://127.0.0.1:10918/?at=137) | L |
 | [RO-43](RO-43-7-fitness-rules-that-are-completely-made-up.md) | 7 Fitness Rules That Are Completely Made Up | C1915 | READY | L |
 | [DS-106](DS-106-the-best-protein-snack-costs-2-and-comes-in-a-can.md) | The Best Protein Snack Costs $2 And Comes In A Can | C1908 + C1907 | FINALIZED | S |
@@ -352,7 +352,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [RA-54](RA-54-all-american-greens-s12-top-3-signs-you-need-to-detox.md) | All American Greens S12: Top 3 Signs You Need To Detox | C1995 | READY | S |
 | [RA-55](RA-55-all-american-greens-l08-does-your-soup-contain-toxins.md) | All American Greens L08: Does Your Soup Contain Toxins? | C2000 | FINALIZED | M |
 | [RA-56](RA-56-all-american-greens-l09-is-your-pan-poisoning-you.md) | All American Greens L09: Is Your Pan Poisoning You? | C2000 | IN PROGRESS | M |
-| [RA-57](RA-57-all-american-greens-l10-how-to-age-like-a-classic-corvette.md) | All American Greens L10: How To Age Like A Classic Corvette | C2000 | DRAFT: asset choices waiting for Dan | M |
+| [RA-57](RA-57-all-american-greens-l10-how-to-age-like-a-classic-corvette.md) | All American Greens L10: How To Age Like A Classic Corvette | C2000 | IN PROGRESS | M |
 | [RO-44](RO-44-you-dont-need-200-grams-of-protein-heres-the-real-number.md) | You Don't Need 200 Grams Of Protein. Here's The Real Number. | C2001 | READY | L |
 
 ---
@@ -386,7 +386,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [SL-22](SL-22-what-to-buy-shorts.md) | What To Buy For Your Health At Every Income Level (RO-20C, YouTube Wed Dec 16; kitchen, so these 3 Shorts wait for February, no editing now) | FINALIZED | S |
 | [SL-23](SL-23-not-losing-weight-shorts.md) | Why You're Not Losing Weight (RO-14, YouTube Sun Jan 3 2027; 3 Shorts, Short 1 airs Mon Jan 4) | DRAFT: asset choices waiting for Dan | S |
 | [SL-24](SL-24-arms-shoulders-follow-along-shorts.md) | Arms & Shoulders Workout Only (3 music-led follow-along Shorts; parent YouTube Jan 6, 2027) | IN PROGRESS | S |
-| [SL-25](SL-25-make-time-for-exercise-shorts.md) | How To Make Time For Exercise & Nutrition (RO-18, YouTube Wed Jan 13, 2027; 3 Shorts, Short 1 next free slot after Jan 13) | DELIVERED: awaiting Dan | S |
+| [SL-25](SL-25-make-time-for-exercise-shorts.md) | How To Make Time For Exercise & Nutrition (RO-18, YouTube Wed Jan 13, 2027; 3 Shorts, Short 1 next free slot after Jan 13) | IN PROGRESS | S |
 | [SL-26](SL-26-boring-abs-at-40-shorts.md) | Boring Abs At 40 (RO-27; 3 Shorts; parent Wed Nov 4 target under the 2026-10-28 plan, not booked) | READY | S |
 
 | [SL-27](SL-27-zepbound-even-if-ripped-shorts.md) | Why Zepbound Improves Your Health Even If You're Ripped (RO-28; 3 Shorts; parent Nov18 9AM Central, scheduled) | READY | S |
@@ -395,7 +395,7 @@ Roll map and formats: `Docs/SHOOT_1208_FOOTAGE_REPORT.md`.
 | [SL-29](SL-29-celebrity-ozempic-shorts.md) | Reacting To Celebrity Ozempic Transformations (RO-24; 3 Shorts; parent Nov15 9AM Central, scheduled) | FINALIZED | S |
 | [SL-30](SL-30-body-fat-percentage-shorts.md) | What Every Body Fat Percentage Looks Like (On Me) (RO-21; 3 Shorts; parent Dec 30 9AM Central planned, waitlist) | READY: propose segments before rendering | S |
 | [SL-31](SL-31-ab-exercise-ranking-shorts.md) | Ab Exercise Ranking (RO-23; 3 Shorts; parent Nov22 9AM Central planned, waitlist) | READY: propose segments before rendering | S |
-| [SL-32](SL-32-first-time-at-the-gym-shorts.md) | I'm 41. Here's What I'd Do If I Walked Into A Gym For The First Time (RO-37; 3 Shorts; parent Jan 1 9AM Central planned) | SEGMENTS PROPOSED 2026-12-22: waiting for Dan's picks | S |
+| [SL-32](SL-32-first-time-at-the-gym-shorts.md) | I'm 41. Here's What I'd Do If I Walked Into A Gym For The First Time (RO-37; 3 Shorts; parent Jan 1 9AM Central planned) | PICKED A, B, C 2026-12-22: waiting for an M6 edit slot | S |
 
 | [SL-33](SL-33-losing-fat-face-shorts.md) | How Losing Fat Changed My Face (RO-22; 3 Shorts; parent Nov25 planned, not booked) | REGISTERED: parent technical QA open, no production launched | S |
 | [SL-34](SL-34-five-muscles-women-notice-shorts.md) | The 5 Muscles Women Notice First, And The Machine That Builds Each One (RO-38; 3 Shorts; parent Jan 8 9AM Central planned) | READY: propose segments before rendering | S |

@@ -14,7 +14,7 @@ Gym footage from the October 23 shoot (no kitchen). Parent is planned for Friday
 
 CONTENT (SFL). Name the task First Time At The Gym SFL R1. Read current VIDEO-RULES, `.claude/skills/shorts/SKILL.md` and `Handoffs/video-editing/SL-32-first-time-at-the-gym-shorts.md`. Propose three standalone segments with full transcripts and stop for Dan's picks before rendering. Reuse the approved parent look and voice. Opus 5.5, high effort.
 
-## Round 1 segment proposal (2026-12-22, Claude, chat "First Time At The Gym SFL R1"): WAITING FOR DAN'S PICKS
+## Round 1 segment proposal (2026-12-22, Claude, chat "First Time At The Gym SFL R1"): DAN PICKED A, B AND C
 
 Nothing rendered, generated or registered in the edit cap. Dan asked to stop for picks before rendering; that overrides the November 16 straight-to-vertical-drafts default for this job. Parent SHA256 re-verified on the Extreme copy. Times are seconds in the R4 master, checked against the parent's clean voice track (`round4/voice_A_r4.wav`, on the M2); lock exact frames at build. No pickup line is needed for any of the three.
 
@@ -36,3 +36,14 @@ Nothing rendered, generated or registered in the edit cap. Dan asked to stop for
 - **C:** show machine and cable reps; no deadlift demo.
 - **Overlap to keep apart on the calendar:** B with "Belly Fat 3: Work Out Every Morning, Not 3 Times A Week" (Dec 31); C with "The Only 5 Machines You Need" (DS-98, Jan 25).
 - **Left out:** walking between sets (12 s here, and DS-103 is a dedicated Short on it); nobody is watching you (about 20 s, thin on its own).
+
+## Dan's picks (2026-12-22)
+
+"Cut all three". A, B and C approved as proposed, including the two struck words. Reuse the approved parent look and voice (his starting instruction), so no colour or voice alternatives in Round 1.
+
+## Build prep and state (2026-12-22, same chat)
+
+- **Slot:** both Macs full. SL-32 is registered on the M6 from the original chat and holds its place with `editcap.py wait SL-32` in the background. No separate queue worker (Dan's 2026-12-22 same-chat rule). `editroute.py wait` refuses chats; `editcap.py wait` exits 3 on a busy lock (`Errno 35`), so rerun it on that error only.
+- **Clip check on A's four exercises (still frames every 0.6 s, not yet watched in motion):** B0566 from 8 s, pedalling throughout; B0621 from 3 s, on the sled, but a second man is on the next machine and Dan looks at the camera in places, so pick the trim on dense frames and crop the man out if the rep allows; B0678 from 4 s, seated chest press; B0648 from 2 s, whole rows with a man at far left, crop him out. All four are dark as stored: apply the parent's gym B-roll grade.
+- **Recipe start point:** `shorts/reference/softblue-sl36/` for the vertical build. Presenter from the portrait rolls with the parent's grade F ("Deep And Vivid") and voice A (`round4/voice_A_r4.wav`). The parent's refined mattes are in M2 `RO-37/round3/matte2/`.
+- **Exact next action:** when the wait exits 0, run `editcap.py acquire SL-32`, get the work folder from `renderq.py workdir SL-32`, fetch the ranges and check hashes, then plan shots.
