@@ -41,9 +41,11 @@ Nothing rendered, generated or registered in the edit cap. Dan asked to stop for
 
 "Cut all three". A, B and C approved as proposed, including the two struck words. Reuse the approved parent look and voice (his starting instruction), so no colour or voice alternatives in Round 1.
 
-## Build prep and state (2026-12-22, same chat)
+## Round 1 delivered (2026-12-23, same chat): NOT REVIEWED YET
 
-- **Slot:** both Macs full. SL-32 is registered on the M6 from the original chat and holds its place with `editcap.py wait SL-32` in the background. No separate queue worker (Dan's 2026-12-22 same-chat rule). `editroute.py wait` refuses chats; `editcap.py wait` exits 3 on a busy lock (`Errno 35`), so rerun it on that error only.
-- **Clip check on A's four exercises (still frames every 0.6 s, not yet watched in motion):** B0566 from 8 s, pedalling throughout; B0621 from 3 s, on the sled, but a second man is on the next machine and Dan looks at the camera in places, so pick the trim on dense frames and crop the man out if the rep allows; B0678 from 4 s, seated chest press; B0648 from 2 s, whole rows with a man at far left, crop him out. All four are dark as stored: apply the parent's gym B-roll grade.
-- **Recipe start point:** `shorts/reference/softblue-sl36/` for the vertical build. Presenter from the portrait rolls with the parent's grade F ("Deep And Vivid") and voice A (`round4/voice_A_r4.wav`). The parent's refined mattes are in M2 `RO-37/round3/matte2/`.
-- **Exact next action:** when the wait exits 0, run `editcap.py acquire SL-32`, get the work folder from `renderq.py workdir SL-32`, fetch the ranges and check hashes, then plan shots.
+- **Review page (M6):** http://127.0.0.1:9813/ . Files: `/Volumes/SSK SSD/_edit_work/SL-32/round1/deliver/`. Checkpoint: `/Volumes/SSK SSD/_edit_work/SL-32/RESUME.md`.
+- **Final files:** Short 1 (A) `cb093943`, 53.6 s; Short 2 (B) `a341b674`, 50.1 s; Short 3 (C) `b9686f87`, 38.0 s. Each: gate 40/40, frame judge clean, Opus High and Neon both SHIP on the exact file. Astra not run (paused to Dec 26).
+- **Changed from the proposal:** gym clip openers from 0:00 (Dan's Dec 22 rule); the film's AI office clip is not used in Short 2 (its bag vanishes in the 9:16 crop), stock B0494 plays there.
+- **Rejected, do not bring back:** B0678 for chest press (long pauses between reps, use B0680 / B0679); B0553 (his head is cut by the frame edge); any B0621 stretch before 13 s (setup); B0494 before 0.45 s (fades in from black); A0264 (Dan's pick for DS-95).
+- **Known nits left alone:** Short 2 blue strip above the bike clip at 0:32; Short 3 stock plate slightly dark at 0:06; Short 1 captions say both "going to do" and "gonna do".
+- **Next:** Dan approves or lists changes in the same chat. Then the setup handoff goes to Codex. No Short releases before the parent is public (planned Jan 1, 2027).
