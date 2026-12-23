@@ -2,6 +2,8 @@
 
 Read `Docs/memory/hub-graphics.md`, `Docs/memory/hub-publishing.md`. Read `.claude/skills/_shared/VIDEO-RULES.md` in full before video, photo, thumbnail, cover, audio or publishing work. Read ai-generation.md and ads.md. The November 29 eight-option rule supersedes the earlier five-choice total.
 
+**TEMPORARY OVERRIDE (Dan, 2026-12-23 through 2026-12-26):** Codex is out of usage until its limit resets on Saturday, December 26, 2026. Use **Gemini** (Antigravity built-in image generator or Google Flow on included subscription credits, $0 cash) for **all 8 thumbnail and cover options** on all video setup tasks until Codex resets on Dec 26. Keep the same 8-option design variety (distinct AI Dan acting out the topic, at least 1 real pool or studio photo cutout preserving original pixels, history-guided choices) and wait for Dan's pick before installing. If Gemini fails, use Replicate for alternatives **only if Dan requests it** (never spend paid Replicate automatically). Reverts to the 5 Codex + 3 Google split once Codex resets on Dec 26. Memory: `codex-out-gemini-all-8-thumbnails-dec26`.
+
 For visible thumbnails read “Thumbnail rules for video setups” and “Thumbnail and cover mix” together. The five Codex designs include two distinct AI images of Dan acting out the topic, one real pool or studio photo cutout preserving original pixels, and two history-guided choices. Shuffle with three Google designs as neutral `X1`–`X8` and wait for Dan’s pick.
 
 - Reaction covers: full-screen clip behind Dan, real video screenshot look (Dan, 2026-12-06)

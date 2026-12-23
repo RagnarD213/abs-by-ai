@@ -1,6 +1,6 @@
 # AV-09 — Ad 8 “AI Showed Me My Two Futures”: 9:16 full + ≤0:59
 
-**List 3 · ad variant · READY.** Read `00-RULES.md` first. Dan finalized Muhammad’s V4 HD on 2026-09-16.
+**List 3 · ad variant · UPLOADED.** Read `00-RULES.md` first. Dan finalized Muhammad’s V4 HD on 2026-09-16.
 
 ## Source and method
 

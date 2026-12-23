@@ -1,6 +1,6 @@
 # AV-03 — Ad 4 "Stop Wasting Money On Supplements": re-grade the vertical, deliver full + 59s masters
 
-**List 3 · ad variant · READY · replaces J1.** Read `00-RULES.md` first. Unblocks AS-02 (Ad 4 square).
+**List 3 · ad variant · UPLOADED · replaces J1.** Read `00-RULES.md` first. Unblocks AS-02 (Ad 4 square).
 
 ## What exists
 * 16:9 (Muhammad): filed, live.

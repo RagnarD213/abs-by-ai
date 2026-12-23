@@ -1,6 +1,6 @@
 # RO-08 — "Intermittent Fasting: The Best Way To Get Abs": organic first cut from raw footage
 
-**List 1 · organic long-form · READY.** Read `00-RULES.md` first.
+**List 1 · organic long-form · UPLOADED.** Read `00-RULES.md` first.
 
 ## Source
 7/8 shoot (`/Volumes/Extreme/abs by ai 7:8 Jeff Chagrin shoot/main camera/`): **C1486 (23:06)**, which holds several intro takes (*"Today I want to show you why intermittent fasting is the number one most powerful way…"*) and the full body through the outro at ~21:11.

@@ -2,7 +2,7 @@ CONTENT (SFC). Task name: `The Only 5 Machines You Need SFC R1`.
 
 # DS-98: The Only 5 Machines You Need At The Gym
 
-**Ready for the authorized three-way Codex blind test (Dan, 2026-11-11).** Build independent all-Astra, all-Sol and Astra-supervising-Sol versions of this same Short. This handoff update prepares the test; it does not start production. The job remains READY with unattended execution disabled. No version has been edited, rendered, reviewed, approved, uploaded or scheduled by this trial.
+**Status: UPLOADED.** The rest of this line is the Nov 11 history. **Ready for the authorized three-way Codex blind test (Dan, 2026-11-11).** Build independent all-Astra, all-Sol and Astra-supervising-Sol versions of this same Short. This handoff update prepares the test; it does not start production. The job remains READY with unattended execution disabled. No version has been edited, rendered, reviewed, approved, uploaded or scheduled by this trial.
 
 ## Read first
 

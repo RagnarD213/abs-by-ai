@@ -272,6 +272,29 @@ def sync_review_handoff(job):
         print('Completed state saved; editcap cleanup will reconcile when the owner reconnects.')
 
 
+def check_assets(run_here, action, job_id):
+    """Run the library check on the Mac that made the edit: its footage and signed receipts exist only there.
+
+    A failed or unreachable check still raises, so the state is never saved without it."""
+    if (Path.home() / ".absbyai-library/jobs" / job_id / "latest.json").is_file():
+        return run_here(action, job_id)
+    sys.path.insert(0, str(Path(CODE_ROOT) / ".claude/skills/_shared/editroute"))
+    try:
+        import resume
+        info = resume.locate(job_id)
+        if info["state"] != "existing" or info["host"] == info["here"]:
+            return run_here(action, job_id)
+        code = ("import runpy,sys; runpy.run_path('.claude/skills/_shared/deliver/assetbridge.py')"
+                "['run'](sys.argv[1], sys.argv[2])")
+        cmd = resume.command_for(info, ["python3", "-B", "-c", code, action, job_id], resume.er.cfg())
+    finally:
+        sys.path.pop(0)
+    result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    if result.returncode:
+        raise RuntimeError(f"Asset check failed on {info['host']}: " + (result.stderr or result.stdout)[-700:])
+    print(f"Asset check passed on {info['host']}, where the edit was made.")
+
+
 def set_state(data, jid, state, by="", note=None, editor=None, needs=None):
     j = find(data, jid)
     if state in REVIEW_STATES:
@@ -321,7 +344,7 @@ def run(args):
             if args.state == 'in_progress':
                 _assets['event']('resume', args.id, find(data,args.id).get('title',''))
             if args.state in ('delivered', 'finalized') and re.search(r'claude|codex|gemini|antigravity|grokbot', str(args.by or args.editor or find(data,args.id).get('editor') or ''), re.I):
-                _assets['run']('finalize' if args.state=='finalized' else 'handoff', args.id)
+                check_assets(_assets['run'], 'finalize' if args.state=='finalized' else 'handoff', args.id)
         j = set_state(data, args.id, args.state, args.by, args.note, args.editor, args.needs)
         if question:
             j.update(review_question=question,review_url=link)

@@ -1,6 +1,6 @@
 # RO-01 — "How To Keep Your Muscle On Zepbound": organic first cut from raw footage
 
-**List 1 · organic long-form · READY.** Read `00-RULES.md` first.
+**List 1 · organic long-form · UPLOADED.** Read `00-RULES.md` first.
 
 ## Source
 8/14 shoot (`/Volumes/Extreme/abs by ai 8:14 shoot | teleprompter ads, indoor talking content, outdoor workout content | jeff chagrin | dan rose/`): **C1605 (0:59), C1606 (1:56), C1607 (14:59), C1608 (9:09)**, about 27 min raw. C1605 opens: *"this video is the first talking video in the outlines, how to keep your muscle on Zepbound."*

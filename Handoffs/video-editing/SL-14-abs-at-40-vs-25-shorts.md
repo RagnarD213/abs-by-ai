@@ -27,3 +27,32 @@ The `.srt` is beside it. An editor's finished mix: his audio goes into every sho
 
 **Codex (GPT-6 Sol, high):**
 > Read `Handoffs/video-editing/00-RULES.md` (Codex column + environment table), then execute `Handoffs/video-editing/SL-14-abs-at-40-vs-25-shorts.md` using `.claude/skills/shorts/SKILL.md` as the method: propose segments from the Video 5 master, wait for Dan's picks, cut, gate, deliver, update `00-MASTER.md`. Name this task "Abs At 40 vs 25 SFC R1".
+
+## Round 1 segment proposal (2026-12-22, Claude, session "Abs At 40 vs 25 SFC R1"): DAN PICKED A, B AND C (2026-12-22, "Cut A, B and C"), titles as written
+Work folder (M6): `/Volumes/SSK SSD/_edit_work/SL-14/` (master from Drive in `src/`, MD5 verified; `audio/words.json`, `audio/sil.txt`). Times are seconds in the master; every in/out sits in a measured pause. No edit slot held, nothing rendered. No pickup lines needed.
+
+| Pick | Title | Source ranges (s) | Length |
+|---|---|---|---|
+| A (recommended) | 4 Lifts I'd Never Do After 40 | 400.43-449.95 + 499.60-507.75 | 57.7 |
+| B (recommended) | You Should Never Be Sore After 40 | 565.10-601.55 + 669.50-678.70 | 45.6 |
+| C (recommended) | Why 2-Hour Workouts Backfire After 40 | 613.58-669.20 | 55.6 |
+| D (backup) | Fast Until 2 PM To Get Abs After 40 | 833.82-854.80 + 860.42-881.10 + 921.18-929.20 | 49.7 |
+| E (backup) | The #1 Reason Guys Over 40 Quit Lifting | 70.65-95.30 + 475.84-507.75 | 56.6 |
+
+If Dan picks A and E together, end A at 449.95 (both use 499.60-507.75).
+
+Facts that changed since this job was written: the parent went public Dec 6 2026 and is now UNLISTED (`qvNGMIko6qQ`; throttled over TRT/testosterone/hormone wording, see memory `engagement-ads-all-campaigns`) and off sixpackabs.com. Release rules: no Short before its parent is public, and kitchen Shorts wait for February 2027. None of A to E mentions TRT, hormones or medication. Dan decides at setup whether these go out without a public parent.
+
+## Round 1 delivered (2026-12-22, Claude): waiting on Dan's review, not reviewed yet
+Review page (M6): http://127.0.0.1:24171/ . Files: `/Volumes/SSK SSD/_edit_work/SL-14/round1/deliver/` (three mp4s, stamps, `abs40-SHORTS.md`). They stay on the SSK drive because the usual folder is on the failing Seagate.
+
+| Short | File hash starts | Delivery gate | Picture judge | Opus High | Neon High |
+|---|---|---|---|---|---|
+| 1. 4 Lifts I'd Never Do After 40 (55.4 s) | 28aa005ecbec | 40 passed, 0 failed | 0 open | SHIP | SHIP |
+| 2. You Should Never Be Sore After 40 (45.7 s) | 37f7d78da2a1 | 40 passed, 0 failed | 0 open | SHIP | SHIP |
+| 3. Why 2-Hour Workouts Backfire After 40 (55.6 s) | 1ff956e3200a | 40 passed, 0 failed | 0 open | SHIP | SHIP |
+
+Astra was paused, so it did not review these. Dan's open picks: colour C1 to C3, voice V1 to V3, and approve or change each Short.
+Small notes to fix if Round 2 opens anyway: Short 3's wider shot at 32.55 to 33.03 s lasts half a second (start the pool squats at 32.55); Short 1 has 8 s of Dan with no insert from 23.4 to 31.5 s.
+Rebuild: in `round1/`, `./all.sh A 8`, `./all.sh B 6` or `./all.sh C 8` (render, judge, gate), then `./xr.sh S` with nothing else of this job running. If the gate says "catalog changed", rerun `./final.sh S`.
+Setup: covers for all three, no Short before the parent is public, and kitchen footage waits until February 2027 (Dan decides at setup).

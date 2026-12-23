@@ -2,6 +2,16 @@
 
 Before review read “Every B-roll insert is corrected and checked in the finished film” and “Benchmark every video against approved Claude/Codex masters”. Inspect the actual final rendered appearance. If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan.
 
+## Attention-getting opening clip by default (Dan, 2026-12-22)
+
+Across all AI video editors (Claude, Codex, Gemini) and video formats, especially Shorts, Reels, TikToks, and paid ads, **open with an attention-getting visual clip from `0.00s` by default rather than starting on a plain talking-head camera scene**. Most of the time, the opening seconds should immediately hook the viewer visually with an eye-catching, relevant clip (such as a striking split-screen contrast, an intriguing prop or demo in motion, a bold visual payoff, or active action matching the hook) instead of opening on Dan talking to camera. Only start on a plain camera shot when there is a specific creative reason or Dan asks for it. Memory: `shorts-attention-getting-opener-clip`.
+
+**Hard rule for the first cut of every Short: maximum effort on the intro clip (Dan, 2026-12-23, SL-14; every AI and human editor).** Dan: *"on the first cut of Shorts, I want to put significant effort into finding an attention-getting intro clip. I feel like that's what a lot of our Shorts are missing. It just starts off boring, then people skip. We need to catch attention within those first 3 seconds and put maximum effort into finding a great intro clip that catches attention."* Having a clip at `0.00s` is not enough: a clip that only illustrates the words can still be boring.
+- **Before building Round 1, search for the opener as its own job.** Look at real frames from at least 10 candidates in the clip library (not titles or descriptions), in the vertical crop. Rank them on one question: would a stranger stop scrolling in the first second? Put the strongest moment of the winner on the very first frame.
+- **What has worked:** Dan looking his most ripped in the middle of a rep (flexed arm close-ups, shirtless with abs showing, cables and machines), sped up in fast motion where it adds energy, or two or three quick clips in a row with the most ripped first. Approved example: the incline dumbbell press (`B0697`) opening SL-14 Short 3.
+- **What Dan rejected as boring (SL-14 R1):** an AI man with his arm in a sling standing in a gym, and an AI man easing down stairs. Slow, low-energy AI scenes of strangers do not open a Short.
+- **Record it:** name the chosen opener, the runners-up and why it won in the build notes. The independent review judges the first 3 seconds separately. If the best candidate is only fine, keep looking or make one.
+
 
 ## Attention-getting opening clip by default (Dan, 2026-12-22)
 
@@ -24,6 +34,14 @@ Dan, December 18, 2026. For every future video edit and revision on both Macs, i
 ## Sell the click in ads leading to a VSL (Dan, 2026-12-14)
 
 Choose the shot for the reason someone would tap. Before approving a cutaway, name what the viewer hopes to learn or experience. Show why that outcome is worth the click. Keep the answer for the next video. Avoid shots that announce a sales presentation or turn the invitation into a product demonstration.
+
+### Relatable-prospect casting for B-roll and AI talent (Dan, 2026-12-22)
+
+When telling the prospect's story or showing a relatable "before / struggling" version of our viewer, cast everyday, masculine men who look like our target prospect (typically 40s to 50s, relatable everyday build or slightly overweight when depicting the struggling state). Avoid using clips or images of effeminate-looking men or trendy/stylized builds that our prospect cannot relate to when depicting the prospect's own struggles or story. Reserve non-relatable casting only for intentional contrast (for example, showing a negative example, who the program is not for, or what we are contrasting against). Memory: `prospect-relatable-casting`.
+
+### All American Greens examples (Dan, 2026-12-20)
+
+Choose examples across All American Greens primarily to appeal to men. Lead with a man when showing a sequence of people and generally avoid two female examples in a row. Check the order across the whole video, even when the presenter appears between examples. For repeated smoothie promises, use the approved man in the navy shirt taking a sip and smiling first. Follow with a different reaction, which can feature a woman.
 
 ### Smoothie promises (Dan, 2026-12-15)
 
@@ -172,7 +190,7 @@ Before spending on cutdowns or pipeline tests read “Categorize every video bef
 - Every B-roll insert is corrected and checked in the finished film (Dan, 2026-11-16)
 - Narrated exercise demo timing (Dan, 2026-11-16)
 - Source footage length (Dan, 2026-11-15)
-- AI imagery disclosures depend on deception risk (Dan, 2026-12-14)
+- AI disclosures only for full-screen AI scenes (Dan, 2026-12-19)
 - Active edit cap: 5 edits at once (Dan, 2026-10-21)
 - Meal showcases: appetizing food and visible photos (Dan, 2026-11-14)
 - Exercise demos: real B-roll first, AI only without it (Dan, 2026-11-13)
@@ -195,6 +213,8 @@ Before spending on cutdowns or pipeline tests read “Categorize every video bef
 ## Video reviews: cross-family reviewers (Dan, 2026-12-13)
 
 ## Private Astra and Neon reviews (Dan, 2026-12-16)
+
+Astra reviews paused until Sat Dec 26, 3:59 PM Central unless Dan asks for that review (claude-review-budget.md).
 
 Dan said, “You're always authorized for Astra Neon reviews anytime you want them in the future. Unless I specifically tell you not to use them.”
 
@@ -256,7 +276,7 @@ For every Six Pack Shortcuts or SixPackAbs.com authority clip, crop out the uplo
 
 ## AI-generated scene disclosures (reaffirmed Dan, 2026-12-06)
 
-For moving AI scenes that require disclosure, use **Dramatization - AI-generated animation**. Follow the [December 14 people-only rule and Joint Vigor VSL treatment](#ai-imagery-disclosures-depend-on-deception-risk-dan-2026-12-14) for all formats, including inserts.
+Use the [full-screen rule and Joint Vigor style](#ai-disclosures-only-for-full-screen-ai-scenes-dan-2026-12-19) before choosing any wording.
 
 ## Transformation photos in every video edit (Dan, December 2, 2026)
 
@@ -318,17 +338,16 @@ Full shared policy: `.claude/skills/_shared/VIDEO-RULES.md`, "Narrated exercise 
 
 Preserve the full take when clean. Remove only obvious junk or visible AI/physics/text faults, with exact excluded frame ranges and reasons. Keep every usable clean section, separately when a fault interrupts the shot; do not concatenate a fake continuous take or impose an arbitrary 2–5 second crop. The final editor chooses length in context. This applies to new/revised source-clip reviews and clip-library filing, including Flow batches; preserve existing approvals. Full policy: `.claude/skills/_shared/VIDEO-RULES.md`, "Preserve clean source footage".
 
-## AI imagery disclosures depend on deception risk (Dan, 2026-12-14)
+<a id="ai-imagery-disclosures-depend-on-deception-risk-dan-2026-12-14"></a>
+## AI disclosures only for full-screen AI scenes (Dan, 2026-12-19)
 
-Use an on-screen AI disclosure only when **both** conditions hold. A generated person appears as a person, and viewers could reasonably mistake that portrayal for a real person and feel misled. Assess the finished shot in context. An image source, generation method, camera move or motion flag alone never qualifies. Review realistic fictional customers, transformations, physiques, study participants and people in picture inserts individually. Keep a real presenter free of an AI label for a set, zoom or props.
+Hard rule for every AI video editor and reviewer across projects, formats, new edits and revisions. Supersedes earlier on-screen disclosure rules, including the December 14 treatment of inserts. Dan said “Should only be for full-screen clips of people, like in the first screenshot.”
 
-Never label sets, backgrounds, objects, packaging, product graphics, food, ingredients, landscapes or drinks. Incidental hands or partial arms packing a box, setting down bottles or stirring a drink are product shots. Leave those shots clean. This supersedes older instructions to label non-person imagery or all generated clips, including in source notes. Keep real-photo credits separate. Respect client-specific instructions.
-
-For **all videos going forward**, use the Joint Vigor VSL fine print on every qualifying person, for exactly the frames in which the portrayal appears. One small gray line centered below captions, a fine dark edge and a soft shadow. No badge or separate inset labels. Match the final Joint Vigor VSL bottom line at 13:56 and 14:10 for scale and placement. Use Montserrat SemiBold in the house light gray #C8CDD1 with a 21 px font and 14 px bottom clearance at 1920 × 1080. Scale to height and limit to 32 px at 1080 portrait width. Clear faces, captions, controls and watermarks. Apply the same risk test to a generated person inside another shot. Use `for_scene` in [.claude/skills/_shared/scene_disclosure.py](../../.claude/skills/_shared/scene_disclosure.py) to decide and the [wording table](../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures) for stills, moving scenes and live-presenter combinations.
-
-Before rendering, record the visible subject and the deception risk for each proposed label. Use the wording helper only after both checks pass. For qualifying portrayals use one small gray line in the style Dan referenced from the Joint Vigor VSL. Check actual size at phone scale. Examine the finished frames across the whole interval, including cuts, previews, nested footage and cached overlays. Reject labels in excluded scenes as well as missing labels on qualifying people. Give independent reviewers the same criteria.
-
-Keep internal source/provenance records even when no on-screen label is needed. Preserve the real-physique-photo wording “Real photo(s) of me, not AI-generated”, existing thumbnail/moving-footage exceptions, and safe placement for labels that are needed. Apply this risk-based rule before older blanket instructions to label every AI image or clip. Previously approved exports stay unchanged unless Dan requests revision. DS-39's ending food labels are explicitly removed at his request.
+- Assess the finished shot. Use exactly one small gray line only if **all** are true. The scene fills the frame, its picture is entirely AI-generated, it depicts a generated person as the subject and there is a real risk viewers could take that person or portrayal for real. This includes a realistic generated version of Dan. Ordinary captions, titles, narration and sound do not change a full-screen scene into an inset.
+- Leave every live presenter shot, TV, phone, video wall, picture-in-picture, inset, panel, split screen, comparison, photo card and graphic clean, even with a realistic AI person inside. No AI line on the insert or on the composition. No label for a set, food, object, product, incidental hands, real footage, ordinary retouching or an obviously fictional depiction. Preserve genuine **Real Photo of Me** and **Real Photos of Me** credits. Keep source records privately. Client-specific omissions remain in force. This governs on-screen text only. Platform upload settings have a separate rule.
+- Match the Joint Vigor VSL at 13:56 and 14:10. Use Montserrat SemiBold, light gray `#C8CDD1`, 21 px at 1920 × 1080, 14 px bottom clearance, fine dark edge, soft shadow. Scale by height with a 32 px cap at 1080 portrait width. Center horizontally below captions, clear of faces and controls. No badge. Use the [wording table](../../.claude/skills/_shared/VIDEO-RULES.md#ai-generated-scene-disclosures). Show it only for the qualifying frames.
+- Before rendering record the subject, risk and whether the finished picture is full-screen and entirely generated. Use [for_scene](../../.claude/skills/_shared/scene_disclosure.py). In the production check supply `mistakable_generated_person`, `full_screen`, `entirely_ai_generated` and `live_presenter` for relevant scenes. Check the exact export and phone preview through each change, including cached overlays. Reject unnecessary, missing, oversized and lingering labels. Give independent reviewers the same criteria.
+- Reference from **Why Bulking Is a Scam**. Keep the small line on the full-screen generated buffet customer at 0:56. Remove it from the comparison at 2:17 and the TV image at 3:24. Leave earlier finalized masters alone unless Dan requests changes.
 
 ## Active edit cap: 5 edits at once (Dan, 2026-10-21)
 
@@ -408,7 +427,7 @@ Every green-screen video is keyed with Claude's Bill Maher Fat 90-Year-Old R2 ke
 
 ## Real-photo disclosure wording (Dan, 2026-10-17)
 
-Real photographs remain labelled “Real photo(s) of me, not AI-generated” even if retouched or touched up. Do not label them “retouched photos.” Use the December 14, 2026 person and deception-risk test for any AI label. Preserve internal provenance and existing thumbnail/real-moving-footage exceptions. Full rule: `.claude/skills/_shared/VIDEO-RULES.md`.
+Use **Real Photo of Me** or **Real Photos of Me** for genuine physique photographs, including ordinary retouching. Keep the existing thumbnail and moving-footage exceptions. See the [full-screen rule](#ai-disclosures-only-for-full-screen-ai-scenes-dan-2026-12-19) for AI disclosures.
 
 ## Video graphics use Soft Blue Light HyperFrames motion (Dan, 2026-10-17)
 

@@ -1,6 +1,6 @@
 # SL-10: Shorts from "Can You Drink Alcohol And Still Have Abs?" (RO-13, Claude round 2)
 
-**List 2 · shorts from a finished long-form · READY.** Read `00-RULES.md` first. Added 2026-10-05 when RO-13 was set up for release.
+**List 2 · shorts from a finished long-form · FINALIZED.** Read `00-RULES.md` first. Added 2026-10-05 when RO-13 was set up for release.
 
 ## Source
 `claude edited long form content/11 - Can You Drink Alcohol And Still Have Abs/Can You Drink Alcohol And Still Have Abs | claude round 2 | 16x9 | RO-13.mp4`

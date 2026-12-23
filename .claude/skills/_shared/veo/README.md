@@ -45,6 +45,13 @@ and there aren't per-clip generation costs."*
 - **New models from any company** are tracked by the monthly watch: `Docs/VIDEO_MODEL_WATCH.md` (baseline, test rules,
   standard frame pairs, `bakeoff.py` blind-page builder, verdicts).
 
+**Current UI observation, December 22, 2026 (RA-57 Round 2 clips, 32 takes, Ultra; newer than the November 17 note):**
+- **Veo 3.1 Fast is no longer in the model menu.** It offered Omni 1.2 Flash, Veo 3.1 Lite and Lite [Lower Priority]. Read the menu before planning; where a rule says "Fast", use an Omni take plus Lite takes and compare. Displayed costs: Lite 5 per take (4 or 8 s), Omni 720p 9 for 3 s, 12 for 4 s, 24 for 8 s.
+- **Start and End slots:** type `/animate` in the prompt box. Fill End first, then Start, search the exact file name, then "Add to prompt". The slots clear after each submit; the settings stay. The Omni length slider moves one second per arrow key.
+- **Time-lapses: Omni, not Lite.** All four Lite takes of a car aging over decades overshot into ruin and then "healed" back to the END picture. Omni ages in one direction, but look for a hidden cross-fade: one Omni take jumped from new to ruined in 0.67 s with doubled wheels and see-through weeds, and `clipcheck.py` passed it because nothing moved. Run `framecheck/fadecheck.py TAKE` on every time-lapse. The fix was a second-by-second prompt ("Seconds 0 to 2: ... Seconds 2 to 4: ...", "plants grow upward from their roots, they never fade in", "no dissolve, no cross-fade, no double exposure"), four takes.
+- **A START/END pair with little difference gives almost no motion.** Two cars rolling out grew 3 % in 4 s. START only, no END, with "already moving on the very first frame and keep coming until the last frame", gave 10 to 19 % in the last 1.7 s. Measure the motion inside the seconds the edit uses, not over the whole take. One of four such takes first rolled backwards: check the direction too.
+- **Downloads:** the arrow on a tile saves the native 720p file directly. Several selected tiles save as one `download.zip`; unpack it with Python (`unzip` stops on a non-UTF8 file name).
+
 **Current UI observation, November 17, 2026:** Fast Frames with both approved START/END offered 4, 6 and 8 seconds; tested Fast 4-second exports contained 94 frames at 24 fps, and Fast displayed 10 credits at 4 and 8 seconds. Omni 1.2 Flash displayed 12 credits at 4 seconds and 24 credits at 8 seconds, and exported 96/192 frames at 24 fps. Record the actual model version and frame count, never pad to the requested label, and re-read current options/prices. The historical tables below are not current availability guarantees. See `FLOW-RUNBOOK.md`.
 
 ## Subscription upgraded (Dan, 2026-10-20)
@@ -109,3 +116,24 @@ The background agent itself is not free: the 5-clip test used about 205,000 Sonn
 - **Downloads:** after about five downloads from one Flow page load Chrome silently stops saving. Navigate freshly to each tile's URL
   and download once per page load; never click Chrome's multiple-downloads prompt.
 - Measure tremor and mouth before review: `shorts/reference/softblue-sl06/round6/qc_take.py` and `tremor.py`.
+
+## Traps (RA-56 R2, 2026-12-22): smoke, steam and still kitchens
+
+- **The first puffs of smoke on a gas stove come out violet-blue**, like flame showing through the pan. It happened in both models. Look at the
+  first half second frame by frame. Fix: turn whatever was added to the clean pan into gray of the same brightness, inside the pan only
+  (RA-56 `gen/ai-r2/smokegray.py`). Subtracting blue alone turns the smoke green.
+- **Steam or smoke can start in the wrong place.** Two egg-walk takes steamed at the sink tap, and `clipcheck.py` did not flag it. Ask where every
+  wisp starts.
+- **`clipcheck.py` reports false movement** on smooth black plastic, window glass and plain lampshades. Measure the flagged area directly
+  before rejecting a take.
+- **Hair and skin shimmer on a fast head drop, even in the native 720p take.** Run `framecheck/sparkle.py` on every take that shows a person
+  before choosing one, with the presenter's own footage as the reference. A take where the person drops and then lies still scored 3.7 to 4.1;
+  one with a long fast drop scored 9.8 (camera 5.3). Prefer the still one.
+- **An object the hand picks up can leave a copy behind.** An egg carton was lifted while the same carton stayed on the shelf. Compare the shelf
+  before and after every pick-up, and end the clip before it if the beat still reads.
+- **Start the hand before the contact.** If START already shows the finger on the button, the clip reads as "nothing happens".
+  Show the reach in START and the press in END, and build both on one empty-room picture so the room cannot change (RA-56).
+- **Steam near a fan can run backwards.** Omni dropped it out of the hood for eight frames before it rose. Read the frames after the
+  press one by one. Retiming only the steam region over a clean background fixed it. Veo Lite pressed the wrong button on the same frames.
+- **A closed carton can open by itself** a few frames after it is lifted. End the shot on the reach.
+- **Create the Drive folder before parallel uploads.** Several `rclone` uploads at once into a new folder each make their own folder with the same name.

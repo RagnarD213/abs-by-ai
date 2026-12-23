@@ -27,6 +27,7 @@ For active client video edits, classify each new message before drafting a reply
 
 ## Dan's voice and delivery framing
 
+- Any email or message to a person, client or not: first read "Emails and messages to people: sound like a person, greeting first" in `Docs/rules/personal-ops.md` (Dan, 2026-12-22). Never send a purely informational message with no human line in it.
 - Use “Hi <first name>,” and sign “Dan”. Answer a personal greeting naturally without inventing facts about Dan's day or holiday.
 - Be plain, direct and accountable. A short apology plus the verified fix is enough for an access mistake. Avoid lengthy self-blame, defensive explanations and em or en dashes.
 - Lead with what has been done and the useful link. For a substantially completed revision, explain the scope covered before the small remaining list. Do not make a nearly finished draft sound like a failed delivery. Remain explicit about outstanding work; never imply all feedback is finished when it is not.

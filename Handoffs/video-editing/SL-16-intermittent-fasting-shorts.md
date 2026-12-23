@@ -1,7 +1,7 @@
 # SL-16: Shorts from "Intermittent Fasting: The Best Way To Get Abs" (RO-08)
 
 **CONTENT, long-form (LFC): it gets Shorts cut from it and nothing else.**
-**List 2 · shorts from a finished long-form · READY.** Read `00-RULES.md` first. Added 2026-10-14 when Dan finalized RO-08.
+**List 2 · shorts from a finished long-form · FINALIZED.** Read `00-RULES.md` first. Added 2026-10-14 when Dan finalized RO-08.
 
 ## Source
 `claude edited long form content/15 - Intermittent Fasting The Best Way To Get Abs/Intermittent Fasting The Best Way To Get Abs | claude round 3 | 16x9 | RO-08.mp4`

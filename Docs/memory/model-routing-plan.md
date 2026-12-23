@@ -8,6 +8,8 @@ metadata:
   modified: 2026-11-17
 ---
 
+**Opus 5.6, 2026-12-21 (Claude's recommendation after Dan asked for guidelines; not yet tested on his work):** Opus 5.6 replaces Opus 5.5 wherever Claude is the chosen owner below. Medium for routine clear-step work, High for video plans, sales copy, design and customer-facing work, Extra High for long hard jobs or after High fell short, no Max. Fable 5.2 only as a second opinion after Opus 5.6 fails, on Dan's explicit request. Basis: Anthropic's launch table has Opus 5.6 ahead of Fable 5.2 on nearly every test at half the API price; it has no sales-writing or video-editing test. Dan's idea: plan videos with Claude, execute in Codex or Neon. Suggested test: blind Opus 5.6 vs Fable plan for one video; and rerun the VSL script test, since Fable's November win was over Opus 5.5. Source: https://www.anthropic.com/news/claude-opus-5-6
+
 **GPT-6.2, 2026-11-17 (Dan):** Use Sol 6.2 Medium at Standard speed for routine Codex work and Astra 6.2 High for new designs. The first cut of the next new, unowned reaction Short is a one-job Astra 6.2 High trial against the locked R5 format. Review the result with Dan before moving more editing off Claude. Follow the current `AGENTS.md` routing when older entries below differ.
 
 **Design, 2026-11-17 (Dan):** website, landing, sales page, quiz, cart and checkout design defaults to Codex GPT-6.2 Astra High, run with the Codex CLI; Claude designs only when Dan asks. He wants Claude usage kept for video editing. See [[design-astra-first]]. The "Design" line under Opus below is superseded for page and website design.

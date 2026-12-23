@@ -580,7 +580,7 @@
     var readLink = $('#a4-read-link');
     if (readLink) readLink.addEventListener('click', function () { track('aag_read_click'); });
 
-    $$('a.letter-cta-btn, a.pinned-cta').forEach(function (a) {
+    $$('a.letter-cta-btn, a.aag-o5-claim, a.pinned-cta').forEach(function (a) {
       a.addEventListener('click', function () {
         var sec = a.closest('section[id]');
         var pos = a.closest('.pinned-offer-bar') ? 'top-bar' : (sec ? sec.id : 'other');

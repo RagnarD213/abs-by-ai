@@ -38,12 +38,45 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 **[DS-80 — COVER R2 2026-12-11, Codex M6.](http://127.0.0.1:23981/)** Five real-footage revisions ready. Awaiting the cover pick and delivery clearance.
 **RA-37:ACTIVE:2026-12-13:Codex:M2.** R1 opening awaiting Astra and Neon.
 **[DS-80 — COVER REVIEW 2026-12-11, Codex M6.](http://127.0.0.1:23980/)** Eight covers ready. The byte-matched approved Round 1 and backup are verified. Awaiting the cover pick and delivery clearance.
+**[RA-51:Setup:M6:Gemini:2026-12-18:Dan-thumb-pick](http://127.0.0.1:24151/)**
 
-**RA-36:IN-PROGRESS:2026-12-11:Claude:M2.** AAG L01 R1 first review in prep.
+**[RA-40:R2:M2:2026-12-18:Dan-review](http://127.0.0.1:18442/)**
 
-**[RA-44:REVIEW:2026-12-11:Claude:M6.](http://127.0.0.1:11444/)**
+**WV-11:R10-HANDOFF:M2:2026-12-19:Claude.** Dan rejected R9 plate/fridge sparkle and gummies; R10 goes to Codex (Handoffs/README.md).
 
-**[DS-86:REVIEW:2026-12-10:Codex:M6.](http://127.0.0.1:9812/)**
+**[RA-50:R2:M2:Gemini:2026-12-18:Dan-review](http://127.0.0.1:9874/)**
+
+**[RA-41:R5:M2:Gemini:2026-12-18:Dan-review](http://127.0.0.1:18545/)**
+
+**RA-55:Setup:M6:Codex01a28672:2026-12-17** [Unlisted](https://youtu.be/HIBHxVe1z9M). [Ads held](Docs/RA55_AAG_L08_AD_SETUP_RECEIPT_20261217.md) pending player, checkout, campaign and authority. Sync blocked.
+
+**RA-39:Setup:M6:Codex01a28621:2026-12-17** All American Greens L04: Gummy Bears vs. Greens Powder. [Unlisted HD](https://youtu.be/ErMLDcSsRNA) with X3. [Ads held](Docs/RA39_AAG_L04_AD_SETUP_RECEIPT_20261217.md) for player, recipe, attribution, campaign and authorization.
+
+
+
+
+**[RA-46:R4:M2:Gemini:2026-12-18:Dan-review](http://127.0.0.1:9893/).**
+
+
+
+
+
+
+
+
+**[DS-86:X5-WORDING:2026-12-14:M6.](http://127.0.0.1:23986/)**
+
+
+**[Blueprint-placements:REVIEW:2026-12-11:Codex:M6.](http://127.0.0.1:12392/)**
+
+
+**[DS-80 — R3-3 APPROVED 2026-12-11, Codex M6.](http://127.0.0.1:23982/)** Covers installed locally. TikTok copy checked. Original Portrait fails the 27% minimum. Hold upload and scheduling pending Dan’s direction and approved post wording.
+**[DS-80 — COVER R2 2026-12-11, Codex M6.](http://127.0.0.1:23981/)** Five real-footage revisions ready. Awaiting the cover pick and delivery clearance.
+
+**RA-36:R3-HANDOFF:M2:2026-12-18:Claude.** Dan's R2 notes in. R3 counter-title pan goes to Codex (Handoffs/README.md). Arsenic card rendered and checked; slot released.
+
+**RA-44:M6:Codex01a293ea:2026-12-20**[Sync-pending](</Volumes/SSK SSD/_edit_work/RA-44/r1/r4/checks/queue-sync-final.log>)
+
 
 **WV-09:WAIT-SLOT:2026-12-11:Claude:M2.** White kitchen, forest graphics; auto-start armed.
 **WV-09:HOLD:2026-12-10:Claude:M2.** R2 prepped; awaits WV-08 kitchen/graphics pick.
@@ -53,27 +86,21 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **RA-34:R2-REVIEW:2026-12-04:Codex:M2.** [S13 food graphics, reversal and close](http://127.0.0.1:12534/). R2 ready for Dan. Full 9:16 render waits on visual approval.
 
-**WV-10:REVIEW:2026-12-10:Claude:M2.** [AAG Upsell 2 R1](http://127.0.0.1:11010/).
 
 **WV-11:IN-PROGRESS:2026-12-11:Claude:M6.** R3 full render.
 
 **WV-08:REVIEW:2026-12-11:Claude:M6.** [R3b choices](http://127.0.0.1:9827/).
 
+
 **Joint Vigor F6:SENT:2026-12-11:Claude:M6.** Awaiting Eric.
 
-**SixPackAbs Articles:BLOCKED:2026-12-11:Antigravity.** Eleven ready articles (`JmV98Mg7nrE`, `r4D1k4Z3X3w`, `VXwJVVQqmPU`, `GNCckwEXLms`, `8DLqQq-ESqk`, `qvNGMIko6qQ`, `AsGigxB9Edo`, `JcHZYuqyn0M`, `nn4UgqJchhg`, `7sOSvW5zCo0`, `4a55jDzpPL0`) passed `build.py --check`, 0 unworked gaps left; cannot publish without WordPress plugin. Next: install WordPress plugin and publish all 11.
-
-**RO-42:REVIEW:2026-12-04:Codex:M6.** [Opening and asset review](http://127.0.0.1:10900/). Waiting for Dan’s approval.
+**[RO-42:R5:2026-12-16:Dan-review](http://127.0.0.1:10917/?at=214.5)**
 
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
-
-**RA-25:REVIEW:2026-12-11:Codex:M2.** The [R18 full ad](http://127.0.0.1:10557/) was rendered on M2 and verified on Dan’s Mac. The cut includes the approved opening and rewind, the 4.34-second walk-in, both iPhone quiz inserts, the approved 1:03 lip-sync and the approved steak-and-eggs scene. Dan’s full-cut review is pending. The M2 slot was released.
 
 **[RA-31:ADS-DRAFT:2026-12-03:Codex](https://youtu.be/yaDjDlwcYlI).** Unlisted. Push blocked. [Receipt](Docs/RA31_GAT_S04_AD_SETUP_RECEIPT_20261203.md).
 
 **RA-23:FINALIZED:2026-12-10:Codex.** Dan approved the full R4 landscape ad. Exact master filed on the M6. [Open setup handoff](Handoffs/handoff-20261210-ra23-gat-l17-ad-setup.md). Dan starts the setup chat in Codex.
-
-**RO-40:REVIEW:2026-12-11:Codex:M2.** [Full R8 Daylight Gym](http://127.0.0.1:10660/). Awaiting Dan’s review of framing, captions and pacing.
 
 **WV-06:SETUP-STAGED:2026-11-30:Antigravity.** Electro Creatine R5 verified; staging live http://127.0.0.1:9927/ ($0). Next: authorize YouTube/Drive upload; fix `gat-pay.js` + deploy `gat-offers.js`. `Docs/WV06_UPSELL_3_SETUP_RECEIPT_20261130.md`.
 

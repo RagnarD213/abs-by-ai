@@ -5,6 +5,8 @@ description: "Cut vertical Shorts, Reels or TikToks from an existing organic lon
 
 For every video edit, run the [smudge check](../_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
 
+**Attention-getting opener by default (Dan, 2026-12-22).** Start Shorts with an attention-getting visual clip right from `0.00s` (e.g., split-screen contrast, compelling prop/demo in motion, active action matching the hook) instead of opening on a plain talking-head camera shot unless there is a clear reason not to. Rule: [video-editing.md](../../../Docs/rules/video-editing.md#attention-getting-opening-clip-by-default-dan-2026-12-22).
+
 For any smoothie promise, use the [approved sip and smile or a similar shot](../../../Docs/rules/video-editing.md#smoothie-promises-dan-2026-12-15).
 
 **Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
@@ -34,6 +36,10 @@ When establishing Dan’s Six Pack Shortcuts or SixPackAbs.com channel history, 
 Choose the next review milestone using [daytime and overnight review pacing](../_shared/PRE-RENDER-APPROVAL.md#daytime-and-overnight-review-pacing). Apply it when starting or resuming an edit. Finish the full review cut once critical decisions such as new backgrounds and counters are settled. This timing takes precedence over older routine approval stops below. Respect explicit holds and required permissions.
 
 
+
+
+Follow the [review handoff](../_shared/VIDEO-RULES.md#send-every-review-round-to-the-requesting-chat) for every reviewable round, including a separate worker on either Mac.
+
 ## Proposed spoken-line cuts: full transcript with strikethrough (Dan, 2026-12-02)
 
 Whenever proposing spoken-line cuts, trims, or cutdowns (to fit a Short under 66 s / 60 s, tighten a Short from long-form, or trim an ad, long-form video, or VSL), **always paste the full continuous word-for-word transcript and mark every proposed deletion inline with strikethrough** (`~~cut text~~` in Markdown, `<del>...</del>` on HTML review pages), never just timestamp bullets or isolated snippets. Put the concise runtime math (current length, seconds cut, `1.0x` length, and accelerated speed/length if speeding up) directly below the transcript. Applies across Claude, Codex and Antigravity (`AGENTS.md`, `_shared/VIDEO-RULES.md`, memory `proposed-cuts-full-transcript-strikethrough`).
@@ -51,7 +57,7 @@ Every inserted B-roll clip must be colour corrected and optimized before review.
 
 ## AI disclosures (Dan, 2026-11-15)
 
-Use the shared VIDEO-RULES deception-risk rule for Claude and Codex: people almost always need disclosure; harmless food, landscapes and other non-person illustrations usually do not. Preserve internal provenance and required physique-photo labels. This supersedes blanket label-every-insert instructions below.
+Apply the [full-screen rule](../_shared/VIDEO-RULES.md#ai-generated-scene-disclosures) to the finished Short. Never put an AI line over a presenter, inset or split screen. Preserve genuine photo credits.
 
 ## Green-screen reactions: Bill Maher Codex R5 format (Dan, 2026-10-25); no fixed editor (2026-10-27)
 
@@ -70,8 +76,7 @@ continuation; this format lock itself starts no production. The DS-33/DS-44 layo
 At most 5 edits do production at once. Before this edit's first production step (render-queue job, AI generation,
 build) and on every resume, run `python3 .claude/skills/_shared/editcap/editcap.py acquire <JOB> --title "<title>"
 --type <LFC|SFC|SFL|AD>`. Exit 3 = waiting: no rendering, generating, building or spending (read-only prep is fine);
-run `python3 .claude/skills/_shared/editcap/editcap.py wait <JOB>` with `run_in_background`, tell Dan the place in line
-in one line, end the turn, and continue when it exits. Review page up or stopping for Dan: `editcap.py release <JOB>
+Report the queue position and wait in the requesting chat for the existing job to advance. Review page up or stopping for Dan: `editcap.py release <JOB>
 --review`. Edit finished: `editcap.py release <JOB>` (if it prints `WAKE claude <id>`, send that session the message).
 Rule: `_shared/VIDEO-RULES.md`, "Active edit cap"; tool: `_shared/editcap/README.md`.
 
@@ -236,6 +241,8 @@ Before rendering an instructional Short, map each spoken positive cue and warnin
 
 # Cutting Shorts from a long-form video
 
+Run assigned Neon High reviews and retries automatically. Never ask Dan for permission to review. See [Automatic Neon reviews](<../../../Docs/rules/video-editing.md#automatic-neon-reviews-dan-2026-12-14>).
+
 ## Edit queue status — REQUIRED when this video is a job on Dan's edit queue
 
 If the video is on `Handoffs/video-editing/00-MASTER.md` (IDs like `RA-01`, `DS-04`, `RO-02`, `SL-01`, `AV-05`, `AS-04`),
@@ -269,7 +276,7 @@ Apply the project-wide rule in `_shared/VIDEO-RULES.md`: if the source can suppo
 ## Standing rule — label Dan's REAL pictures (Dan, 2026-09-11)
 
 - **A before and after picture are the SAME PERSON** (Dan, 2026-09-12: *"don't mix before-and-after pictures… That doesn't really make sense if you change the person."*). Never pair one person's before with another's after — in an app recording, a result screen, a card or a thumbnail. If that person's after does not exist, generate it for THEM through the live product (a real generation, never a composite) or change the before so the pair matches. ⚠ The only real app recording in the asset library uploads a man who is NOT Dan, so every phone demo cut from it inherits this.
-- **Dan's REAL after pictures carry a burned label: "Real photo of me, not AI-generated"** ("Real photos of me, not AI-generated" for a group; VIDEO-RULES.md, "Real-photo labels include touched-up photographs", 2026-10-17) (Dan, 2026-09-11: viewers were taking his real photos for AI). Every real photo-shoot or studio picture of Dan shown as a result gets it for its full duration, in the same chip style as the AI label. AI images of Dan keep "AI-GENERATED". The two labels are mutually exclusive: every picture of Dan's physique carries exactly one of them.
+- **Dan's REAL after pictures carry a burned label: "Real photo of me, not AI-generated"** ("Real photos of me, not AI-generated" for a group; VIDEO-RULES.md, "Real-photo labels include touched-up photographs", 2026-10-17) (Dan, 2026-09-11: viewers were taking his real photos for AI). Every real photo-shoot or studio picture of Dan shown as a result gets it for its full duration, in the same chip style as the AI label. AI images or clips of Dan use the standing bottom-center gray `Dramatization - AI-generated ...` disclosure from `../_shared/scene_disclosure.py` (never old corner `AI-GENERATED` pills). The two labels are mutually exclusive: every picture of Dan's physique carries exactly one of them.
 - ⚠ **LABEL PLACEMENT — NEVER OVER HIS FACE AND NEVER OVER HIS ABS** (Dan, 2026-09-12, on the Ad 2 square: *"the label will not block my face or my abs… put it above my head, to the side, or somewhere that it doesn't block my face and my abs in all of these after pictures"*). This REPLACES the old "low on the frame, at the shorts/waistline" rule, which is what put the chip across his lower abs. Put it **above his head, off to one side, or anywhere in the frame his body does not occupy** — still inside the safe area, still large enough to read, still clear of the caption band. **The picture exists to show the physique; a label over the abs defeats the picture.** Choose the position by MEASURING him on the RENDERED frame (person mask → the bounding box of head + torso, then place the chip in the largest clear band), never at a fixed y — every photo frames him differently. If nothing is clear enough, shrink the chip or move it to a corner before you put it on him. Applies to BOTH labels on any picture of Dan.
   This applies in every aspect ratio and in every skill that puts a picture of Dan on screen (ads, longforms, shorts, website video, verticals). First applied on the Ad 5 vertical revisions (`Handoffs/handoff-20260911-ad5-vertical-revisions.md`).
 

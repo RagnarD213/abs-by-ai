@@ -1,61 +1,7 @@
 {
-"generated": "2026-12-18T12:22:14+00:00",
+"generated": "2026-12-23T12:21:31+00:00",
 "cap": 200,
 "scheduled": [
-{
-"id": "7919637",
-"platform": "youtube",
-"when": "2026-12-18T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "I crashed my Tesla on the highway because I panicked, hit the brake, and didn't trust Full Self-Driving. Here ",
-"batch": ""
-},
-{
-"id": "7919631",
-"platform": "facebook",
-"when": "2026-12-19T18:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "I crashed my Tesla on the highway because I didn't trust Full Self-Driving.",
-"batch": ""
-},
-{
-"id": "7919634",
-"platform": "instagram",
-"when": "2026-12-19T18:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "I crashed my Tesla on the highway because I didn't trust Full Self-Driving.",
-"batch": ""
-},
-{
-"id": "6530261",
-"platform": "facebook",
-"when": "2026-12-22T15:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Bill Maher is right. Fat shaming can be good. But fat shaming other people is cruel and there's no point to do",
-"batch": ""
-},
-{
-"id": "6530262",
-"platform": "instagram",
-"when": "2026-12-22T15:00:00.000Z",
-"kind": "Reel",
-"slides": 1,
-"text": "Bill Maher is right. Fat shaming can be good. But fat shaming other people is cruel and there's no point to do",
-"batch": ""
-},
-{
-"id": "6530265",
-"platform": "youtube",
-"when": "2026-12-22T15:00:00.000Z",
-"kind": "Video",
-"slides": 1,
-"text": "Bill Maher is right. Fat shaming can be good. But fat shaming other people is cruel and there's no point to do",
-"batch": ""
-},
 {
 "id": "6205655",
 "platform": "facebook",
@@ -660,6 +606,33 @@
 "batch": ""
 },
 {
+"id": "8855994",
+"platform": "youtube",
+"when": "2027-02-07T15:00:00.000Z",
+"kind": "Video",
+"slides": 1,
+"text": "I'm 41, and I'm more ripped right now than I was at 25. Here are the five things I'd do differently if I could",
+"batch": ""
+},
+{
+"id": "8855992",
+"platform": "facebook",
+"when": "2027-02-08T18:00:00.000Z",
+"kind": "Reel",
+"slides": 1,
+"text": "I'm 41, and I'm more ripped right now than I was at 25. Here are the five things I'd do differently if I could",
+"batch": ""
+},
+{
+"id": "8855993",
+"platform": "instagram",
+"when": "2027-02-08T18:00:00.000Z",
+"kind": "Reel",
+"slides": 1,
+"text": "I'm 41, and I'm more ripped right now than I was at 25. Here are the five things I'd do differently if I could",
+"batch": ""
+},
+{
 "id": "7875265",
 "platform": "facebook",
 "when": "2027-02-09T15:00:00.000Z",
@@ -793,6 +766,60 @@
 "slides": 1,
 "text": "First, start with 5 minutes of light cardio on the exercise bike to warm up. Then do these 3 exercises, the le",
 "batch": ""
+},
+{
+"id": "8855970",
+"platform": "facebook",
+"when": "2027-03-04T15:00:00.000Z",
+"kind": "Reel",
+"slides": 1,
+"text": "First, put your upper back against the pad and then put that belt across your hips. Then put your feet flat on",
+"batch": ""
+},
+{
+"id": "8855969",
+"platform": "instagram",
+"when": "2027-03-04T15:00:00.000Z",
+"kind": "Reel",
+"slides": 1,
+"text": "First, put your upper back against the pad and then put that belt across your hips. Then put your feet flat on",
+"batch": ""
+},
+{
+"id": "8855966",
+"platform": "youtube",
+"when": "2027-03-04T15:00:00.000Z",
+"kind": "Video",
+"slides": 1,
+"text": "First, put your upper back against the pad and then put that belt across your hips. Then put your feet flat on",
+"batch": ""
+},
+{
+"id": "9032466",
+"platform": "facebook",
+"when": "2027-03-05T15:00:00.000Z",
+"kind": "Reel",
+"slides": 1,
+"text": "Chris Bumstead's vacuum is insane. But this exercise is even better for guys with a little bit of belly fat. S",
+"batch": ""
+},
+{
+"id": "9032468",
+"platform": "instagram",
+"when": "2027-03-05T15:00:00.000Z",
+"kind": "Reel",
+"slides": 1,
+"text": "Chris Bumstead's vacuum is insane. But this exercise is even better for guys with a little bit of belly fat. S",
+"batch": ""
+},
+{
+"id": "9032469",
+"platform": "youtube",
+"when": "2027-03-05T15:00:00.000Z",
+"kind": "Video",
+"slides": 1,
+"text": "That's Chris Bumstead, 6-time Classic Physique Mr. Olympia, doing one of the most impressive vacuums I've ever",
+"batch": ""
 }
 ],
 "waiting": [],
@@ -800,7 +827,7 @@
 {
 "name": "Release-only setups",
 "state": "See release ledger",
-"note": "53 setup records. Verify against live schedules."
+"note": "56 setup records. Verify against live schedules."
 },
 {
 "name": "RO-13 long-form",

@@ -1375,34 +1375,25 @@ First apply the [presenter and photo checks](../../../Docs/rules/video-editing.m
 
 Apply the disclosure criteria below to Dan’s videos and to client projects with no stated preference or an explicit request for labels. For client work, check the project style lock first. Eric’s Joint Vigor project omits all on-screen AI, dramatization and illustration labels on stills and moving pictures, including insets, private previews and final exports. Keep provenance in the production records. Dan confirmed this project-specific preference on December 5, 2026.
 
-December 5, 2026. Show one disclosure at the absolute horizontal center of the finished frame, near the bottom, from the first through the last frame with the AI material that needs it. Use a single line for all the generated content in the composition, including items inside a TV, a phone or a picture card.
+Apply the [December 19 full-screen rule and Joint Vigor treatment](../../../Docs/rules/video-editing.md#ai-disclosures-only-for-full-screen-ai-scenes-dan-2026-12-19) first. Use [for_scene](scene_disclosure.py) on the final composition. A presenter, TV image, inset, comparison or graphic gets no AI line. Keep genuine real-photo credits.
 
-| Visible material requiring disclosure | Exact wording |
+| Qualifying full-screen scene | Exact wording |
 |---|---|
 | Generated motion | Dramatization - AI-generated animation |
-| One generated still with no live presenter | Dramatization - AI-generated image |
-| Two or more generated stills with no live presenter | Dramatization - AI-generated images |
-| Live presenter with generated stills | Dramatization - real presenter, AI-generated images |
-| Live presenter with generated motion | Dramatization - real presenter, AI-generated animation |
-
-Apply the risk criteria below. An ordinary generated studio plate behind the live presenter needs no disclosure. Preserve individual **Real Photo of Me** credits on genuine result photographs. Keep provenance in the shot records.
-
-Use the [December 14 people-only rule and Joint Vigor VSL treatment](../../../Docs/rules/video-editing.md#ai-imagery-disclosures-depend-on-deception-risk-dan-2026-12-14) for every new or revised video. Apply the [scene helper](scene_disclosure.py) only to qualifying portrayals.
+| Generated still | Dramatization - AI-generated image |
 
 ## AI imagery disclosures depend on deception risk (Dan, 2026-11-15)
 
-See the [December 14 people-only rule and Joint Vigor VSL treatment](../../../Docs/rules/video-editing.md#ai-imagery-disclosures-depend-on-deception-risk-dan-2026-12-14). Both a generated person and a realistic risk of mistaking that person for real are required. Leave product shots with incidental hands, objects, sets and every other nonqualifying scene clean.
-
-Keep internal source/provenance records even when no on-screen label is needed. Preserve the current real-physique-photo wording **Real Photo of Me** or **Real Photos of Me**, existing thumbnail/moving-footage exceptions, and safe placement for labels that are needed. Apply this risk-based rule before older blanket instructions to label every AI image or clip. Previously approved exports stay unchanged unless Dan requests revision. DS-39's ending food labels are explicitly removed at his request.
+See [AI-generated scene disclosures](#ai-generated-scene-disclosures) for the current rule. Verify the actual export and keep internal provenance.
 
 ## The AI label never covers a face or abs (Dan, 2026-10-30, RO-21 round 3 at 4:40)
 
-- Dan: *"the AI-generated label blocks one of my faces ... put that above the pair. Move the pair slightly down, if you need to, but avoid blocking faces with that AI-generated label. Avoid blocking faces or abs."* Applies to every on-screen disclosure chip in every video, Claude and Codex, across the whole film, not only the shot he noticed.
-- Before a page goes out, pull one frame of every labelled moment and look: moving pictures (floating cards drift) need the check at their highest drift. Fixes that keep the picture: on a `panel`, `panel_y` moves the pair down and `chip_xy` puts the label above it; on `cards`, `slots` shifts a card and `chip_xy` moves the label (`_shared/greenscreen-bg/`).
+Verify each qualifying line at normal size and on a phone. Keep it clear of faces, abs, captions and controls.
 
-## AI material inside a scene uses the frame disclosure
+<a id="ai-material-inside-a-scene-uses-the-frame-disclosure"></a>
+## No AI disclosures on inserts
 
-Apply [AI-generated scene disclosures](#ai-generated-scene-disclosures) to new and revised films. Use the mixed-presenter wording when Dan is live on screen. Keep inset-specific labels only when reproducing a historical approved master or when an explicit client instruction calls for them.
+Use the [full-screen test](#ai-generated-scene-disclosures) even when older recipes specify a mixed-presenter label or a chip on the display.
 
 ## AI label on uploads: deception risk only (Dan, 2026-12-18; supersedes 2026-09-27)
 

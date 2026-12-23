@@ -1,6 +1,6 @@
 # AV-01 — Ad 1 (Muhammad) "This Picture Got Me Abs": 9:16 ≤0:59 cutdown
 
-**List 3 · ad variant · READY · replaces master-queue job J2 (2026-09-13).** Read `00-RULES.md` first.
+**List 3 · ad variant · UPLOADED · replaces master-queue job J2 (2026-09-13).** Read `00-RULES.md` first.
 
 ## What exists
 | variant | state |

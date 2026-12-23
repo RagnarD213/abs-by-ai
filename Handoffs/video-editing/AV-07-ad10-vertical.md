@@ -1,6 +1,6 @@
 # AV-07 — Ad 10 "My Dad Bod At 38, My Dad Bod At 40": 9:16 vertical full + ≤0:59 cutdown
 
-**List 3 · ad variant · READY · replaces J12.** Read `00-RULES.md` first. Dan's approval of this job unblocks AS-06 (Ad 10 square).
+**List 3 · ad variant · UPLOADED · replaces J12.** Read `00-RULES.md` first. Dan's approval of this job unblocks AS-06 (Ad 10 square).
 
 ## What exists
 * 16:9 (Muhammad): `… | muhammad | 16x9 | ad 10.mp4` in the Ad 10 folder, 1920×1080, 29.97, **5,443 frames, 3:01.6**, Drive `1582XKVpH-6LYq8fEJlFQksMZE0HL1Ct5`.

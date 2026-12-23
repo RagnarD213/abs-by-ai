@@ -5,6 +5,7 @@ Read `Docs/memory/hub-workflow.md`, local-only `hub-private.md`. For email read 
 Travel purchases: before spending, check availability and prepare the full dependency list, exact dates, participant assignments, required lessons/lift coverage/rentals, full taxes and fees, payment route, total cap, and refund terms. Maintain a single status ledger with one line per component. Include not booked, payment attempted/unknown, confirmed with supplier ID, amount charged and balance due. Verify every line.
 
 - Keep private plans off the personal dashboard (Dan, 2026-11-30)
+- Emails and messages to people: sound like a person, greeting first (Dan, 2026-12-22)
 - Gmail and outward-facing emails: single line breaks, visually checked before Send (Dan, 2026-11-29)
 - Travel purchases: verify every component (Dan, 2026-11-15)
 - Meeting hours (Dan, 2026-11-06)
@@ -14,6 +15,19 @@ Travel purchases: before spending, check availability and prepare the full depen
 ## Keep private plans off the personal dashboard (Dan, 2026-11-30)
 
 The Abs By AI board at `/dash` can be seen by others. Keep workouts, dates, private outings, personal companions and women's names off its cards, calendar and notes. Use private calendar information only to check availability. Leave the time open on the board or use “Unavailable” when an explicit hold is needed. See `workboard/PLANNING.md`.
+
+## Emails and messages to people: sound like a person, greeting first (Dan, 2026-12-22)
+
+Applies to every email or message written for Dan to a real person: accountant, lawyer, vendor, support, client, editor, friend. Dan added "Hope you're doing well!" to a drafted email before sending it, and said the draft "seemed pretty AI-generated": a long list of complex questions with no greeting and no human-sounding sentences. His instruction: "avoid purely informational, robotic-seeming emails."
+
+- **Open like a person.** After "Hi <first name>,", write one short friendly line before any business. "Hope you're doing well!" is right for a new thread or after a gap. If something real fits better (thanks for their last help, a trip they mentioned), use that. Never invent it.
+- **In a thread that is already moving, don't repeat the greeting.** Answer what they said first. The no-stock-openers rule in `client-message` still holds there.
+- **Say why you're writing in everyday words** before the first question, so the ask has a reason.
+- **Lighten a big ask.** Send only the questions needed now, most important first. If there are more than three, say so in a human way ("Sorry for the long list, the first two are the important ones"). Hold the rest for the reply or suggest a quick call if Dan is open to one.
+- **Ask the way Dan would say it aloud.** "Do you know if a final return got filed for the old company?" beats "Has a final 2026 S corp return been filed, or is one due?" Use contractions. Don't make every item the same shape.
+- **Close warmly.** One line of thanks that fits ("Thanks for your help with this, I really appreciate it"), then "Thanks," / "Dan" or just "Dan".
+- **Keep it in proportion.** One or two human lines, not a paragraph of small talk. No gushing.
+- **Test before showing Dan:** cover the questions and read what is left. If nothing sounds like one person writing to another, rewrite it.
 
 ## Gmail and outward-facing emails: single line breaks, visually checked before Send (Dan, 2026-11-29)
 

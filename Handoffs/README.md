@@ -33,8 +33,37 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 - [AD | All American Greens: Can This Green Powder Fight Hunger?, paid setup](handoff-20261216-ra45-aag-s03-ad-setup.md) · 2026-12-16. Dan approved the full portrait cut. He starts Codex on M6 for eight blind cover options.
 - [All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 5](video-editing/RA-38-round-5-open-hands.md), 2026-12-18. **OPEN. Dan starts Codex GPT-6.3 Astra Max on M6 for M2.** A, open hands, selected. Compare three lower pile 08 variations.
+- [Mr. Olympia Shows The Vacuum. Here's How To Do It At Home. (DS-45): Dedicated Short setup](handoff-20261222-ds45-mr-olympia-vacuum-codex-setup.md), Dec 22. **Ready for Dan to start now in Codex on M6.** GPT-6.3 Astra, High effort, Standard speed (`SFC DS-45 Setup`). Approved R2 off-the-cuff master (`59.1 s`, SHA `076abfae`) backed up to Extreme + Drive; starts with blind 8-option reaction cover review (`X1` to `X8`), then YouTube/FB/IG Blotato setup (TikTok paused).
+- Joint Vigor VSL AD Vertical R1, December 22, 2026. **DONE December 22, at Dan's review.** Opus 5.6, High effort. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261222-JOINT-VIGOR-VERTICAL-R1-CLAUDE.md`. Stops at Dan's review of phone layouts and new scenes; no full render.
+- Joint Vigor VSL AD Vertical R2, December 22, 2026. **OPEN, start only after Dan's and Eric's Round 1 picks.** Claude Code on M6, Opus 5.6, High effort, before January 4, 2027. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261222-JOINT-VIGOR-VERTICAL-R2.md`.
+- [All American Greens L09: Is Your Pan Poisoning You?: Gemini ad setup](handoff-20261223-ra56-aag-l09-gemini-ad-setup.md), Dec 23. **Ready for Dan to start now** in Antigravity (Gemini 4 Neon, High) on M6. Approved Round 3 landscape ad, 2:44, SHA `fd1f2c5e`. Starts with the blind eight-option thumbnail page, then unlisted YouTube upload and the In-Stream ad.
+- [All American Greens L10: How To Age Like A Classic Corvette, Round 2](video-editing/RA-57-round-2-full-cut.md), Dec 21. **Ready for Dan to start now.** Claude Opus 5.6, High, on the M2. Garage 7, color C and voice E are picked. Full 16:9 ad with both finished versions of all four AI clips side by side.
 
-- Joint Vigor Upsell 1 AD R7, December 18, 2026. **OPEN for Dan to start in Codex on M6.** GPT-6.3 Astra, High. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261218-OTO1-AD-R7-CODEX.md`. M2 private review of thinner, worn cartilage and the corrected overlay.
+
+
+
+
+- [Joint Vigor Upsell 1 AD R9](</Users/danrrose/Projects/Claude/Projects/Social Response Marketing/clients/goldenroots-naturals/joint-vigor-vsl/HANDOFF-20261220-OTO1-AD-R9-CODEX.md>), December 20, 2026. **Dan starts in Codex on M6.** GPT-6.3 Astra, Extra High, Standard speed. Verify every bottle placement in all six videos. Deliver the clickable review page and all nine final files together.
+
+
+
+
+
+- [Great Again T quiz: personalized plan screen](handoff-20261221-gat-quiz-plan-screen-gemini.md), Dec 21. **Dan starts in Antigravity (Gemini 4 Neon, High) on M6 now.** Six ads promise a plan the quiz does not give. Dan approves the screen before it goes live, then the six paused ads turn on.
+- [Skydive • remaining Great Again T and All American Greens checkout tests](handoff-20261219-skydive-funnel-tests.md), Dec 19. **Dan starts when both funnels are ready.** Includes the two Greens live cases. The December 18 technical checklist is reference only. Do not run it separately.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -54,7 +83,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 
 
-- Joint Vigor VSL AD R36, December 17, 2026. **OPEN for Dan to start now on M6.** Codex GPT-6.3 Astra, Max effort, Standard speed. Private SRM job folder, `joint-vigor-vsl/HANDOFF-20261217-JOINT-VIGOR-VSL-AD-R36.md`. Check motion and complete Fable and Neon reviews before Dan sees the hosted page.
 
 
 
@@ -472,6 +500,15 @@ Anything not in the Open table is executed, superseded or dead — history only.
 | ~~[handoff-20260909-vqc-D-phase5-6-framing-and-junk.md](handoff-20260909-vqc-D-phase5-6-framing-and-junk.md)~~ | ⛔ **FULLY SUPERSEDED 2026-09-11** — Phase 5 → the engine doc, Phase 6 → the junk-footage doc. Source material only |
 
 ## Recently retired (do not run)
+
+- [All American Greens S02: Are Vegans Healthier? (RA-44), Round 5](video-editing/RA-44-round-5-original-counter-and-three-pans.md), 2026-12-20. Dan approved the counter, clip 1 and full ad. Finalized on M6. Setup is in OPEN.
+
+- [All American Greens S02: Are Vegans Healthier? (RA-44), Round 4](video-editing/RA-44-round-4-greens-counter-and-clip.md), 2026-12-20. Started by Dan on M6. Round 4 delivered for review.
+
+- [All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 7](video-editing/RA-38-round-7-smoothie-order.md), 2026-12-20. Started by Dan on M6. Codex 01a294e5, production on M2.
+- [All American Greens L03: Are Vegans And Vegetarians Healthy?, Round 6](video-editing/RA-38-round-6-stacked-cookies.md), 2026-12-19. Started by Dan on M6. Codex 01a28fa4, production on M2.
+
+- [All American Greens L03: Are Vegans And Vegetarians Healthy? | Round 5](video-editing/RA-38-round-5-open-hands.md), 2026-12-18. Started by Dan on M6. Sole editor Codex 01a28a8a, production on M2.
 
 - [AD | All American Greens: Does Your Soup Contain Toxins?](handoff-20261217-ra55-aag-l08-ad-setup.md), 2026-12-17. Started by Dan on M6. See AI_COORDINATION.md.
 

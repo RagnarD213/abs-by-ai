@@ -1,6 +1,6 @@
 # RO-16: "If I Had Belly Fat, Here's How I'd Lose It In 90 Days", first cut from raw footage
 
-**Organic long-form · 9/23 shoot · READY.** Added 2026-09-24 at Dan's request. Read `00-RULES.md` first.
+**Organic long-form · 9/23 shoot · UPLOADED.** Added 2026-09-24 at Dan's request. Read `00-RULES.md` first.
 
 ## Source (9/23 shoot)
 Folder: `/Volumes/Extreme/dan rose fitness 9:23 shoot - vsls, long form content, short form content/`

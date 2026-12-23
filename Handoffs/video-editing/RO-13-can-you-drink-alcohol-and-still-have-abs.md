@@ -1,6 +1,6 @@
 # RO-13: "Can You Drink Alcohol And Still Have Abs?", first cut from raw footage
 
-**Organic long-form · 9/23 shoot · READY.** Added 2026-09-24 at Dan's request. Read `00-RULES.md` first.
+**Organic long-form · 9/23 shoot · FINALIZED.** Added 2026-09-24 at Dan's request. Read `00-RULES.md` first.
 
 ## Source (9/23 shoot)
 Folder: `/Volumes/Extreme/dan rose fitness 9:23 shoot - vsls, long form content, short form content/`

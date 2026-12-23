@@ -254,3 +254,7 @@ wins one and loses another cannot ship quietly.
    `work/dereverb.py` AND passed the rejected parameters on the command line, so correcting the
    shared module changed nothing there. It is a shim now; `render.js` calls this module with no
    overrides. Grep for forks before assuming a shared fix has landed.
+
+## The chain runs in floating point (2026-12-22, RA-52)
+
+The lav WAV is 16-bit and ffmpeg ran the EQ in that same format, so a boost flattened loud syllables inside the EQ, before the measured gain and the limiter. `voice_chain.py` now puts `aformat=sample_fmts=dblp` first in every chain and in the EQ fit, so the only conversion back to whole numbers is the final write. On a hot synthetic voice, flattened samples went from 366 to 0. Tone, loudness targets and defaults are unchanged. Do not add the prefix to `--eq` by hand any more (it is harmless if you do). Offline test: `python3 -B -m unittest discover -s .claude/skills/_shared/audio`.

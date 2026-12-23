@@ -10,3 +10,5 @@ Dan on What Every Body Fat Percentage Looks Like (RO-21), approving round 4 at 5
 **Why:** a corner label on a real shot of him tells viewers the whole shot is fake.
 
 **How to apply:** future videos only; he did not want RO-21 revised for it. Label inside the AI picture, sized to it. `greenscreen-bg` `chip_on_tv` (planner writes it). Rule: VIDEO-RULES, "An AI picture inside a real scene". Related: [[recap-ladder-end-graphic-loved]].
+
+**Full-screen clip whose torso fills the bottom center (RA-57, 2026-12-22):** the beach runner A0042 has bare abs exactly where the centered gray line sits. Put the line at the lower left on the sand (x about 110 at 1920 wide, same height, same style). The delivery gate row `compliance:labels` flags it; legs or shorts under the line are fine.

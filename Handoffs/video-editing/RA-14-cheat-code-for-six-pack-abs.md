@@ -1,6 +1,6 @@
 # RA-14 — "The Cheat Code For Six Pack Abs": short-form ad, first cut from raw footage
 
-**List 1 · ad (raw only) · READY.** Read `00-RULES.md` first. One of 16 short-form ad scripts Dan filmed on 8/28, all in the
+**List 1 · ad (raw only) · UPLOADED.** Read `00-RULES.md` first. One of 16 short-form ad scripts Dan filmed on 8/28, all in the
 same room on the same teleprompter set. Build them to one shared look.
 
 ## Source

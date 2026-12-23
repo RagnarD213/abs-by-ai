@@ -21,6 +21,7 @@
 #     (2026-09-09: it used to pass as "not measured"), and --untreated can restore it
 #   8 a --synthetic stamp does NOT satisfy a caller that needs the full camera gate (require_stamp
 #     is strict by default since 2026-09-09; --allow-synthetic is the explicit, visible opt-in)
+#   9 a hot voice is not clipped inside the EQ (2026-12-22, RA-52): test_voice_chain.py, synthetic, no drive needed
 # Steps 4, 6, 6b and 7 need the Seagate mounted; they are skipped (loudly) if it is not.
 set -u
 # ⚠ ZSH ONLY, AND IT MUST SAY SO. Run under bash, `${0:A:h}` below expands to nothing and the script
@@ -204,5 +205,7 @@ if [[ -f "$S/c1670_chain.mp4" ]]; then
     && ok "--allow-synthetic accepts it explicitly (make-ad / exercisegeneration / findassets)" \
     || bad "--allow-synthetic did not accept a valid synthetic stamp"
 else echo "  ⚠ SKIPPED: step 6 did not produce a chained file (Seagate not mounted)"; fi
+echo "== 9 a hot voice is not clipped inside the EQ"
+python3 -B -m unittest discover -s "$HERE" -p test_voice_chain.py >"$S/9.log" 2>&1 && ok "floating point to the final write; a hot take ends up like the same take recorded lower" || { bad "voice chain headroom"; tail -4 "$S/9.log"; }
 echo; if [[ $fail -eq 0 ]]; then [[ -z "${SELFTEST_DIR:-}" ]] && rm -rf "$S"; echo "SELFTEST PASS"
 else echo "logs kept in $S"; echo "SELFTEST: $fail FAILURE(S)"; exit 1; fi
