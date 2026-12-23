@@ -252,6 +252,7 @@ def signal(ec, job, action, attempt, number=None, digest=None, model=None, timeo
         if action=='begin' and e.get('share',{}).get('phase')=='review':
             ec.settle(reg,now,rq,cal)
         s=e.get('share',{})
+        again=action=='return' and s.get('phase')=='returning'     # asked every second while it waits: log once
         if action=='begin':
             if not switch(ec).is_file() and not touched(e):
                 return None
@@ -301,7 +302,8 @@ def signal(ec, job, action, attempt, number=None, digest=None, model=None, timeo
         else:
             raise ValueError('Unknown action')
         e.update(last_seen=now)
-        ec._note(reg,now,job,action,attempt=attempt)
+        if not again:
+            ec._note(reg,now,job,action,attempt=attempt)
         ec.settle(reg,now,rq,cal)
         ec._save(reg)
         return e['state']
