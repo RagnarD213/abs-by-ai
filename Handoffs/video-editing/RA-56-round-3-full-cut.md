@@ -2,6 +2,20 @@ AD | All American Greens L09: Is Your Pan Poisoning You? | Round 3
 
 # Full landscape ad from Dan's Round 2 picks
 
+**State (2026-12-22): built, waiting for Dan's review.** Review page: http://127.0.0.1:10156/. Film: M2 `/Volumes/Extreme/_edit_work/RA-56/r3/film.mp4`, 2:43.8, sha256 `fd1f2c5ed0c5e439c5e1433630b4a15213f478a54c19227d6fda1a3182ad9335`. Changes continue in the same chat ("AAG L09 AD R3").
+
+## Round 3 result
+
+- The approved opening keeps its picture, sound, words and picks. Only its caption timing changed (every caption now starts with its first word, `recipe/capsync3.py`).
+- The caption at 0:38.9 is "to high." because Dan's script says "We crank the burner to high". It sounds the same as "too high" and every transcript gets it wrong. Never change it from a transcript.
+- A chopped scrap of "day" at 1:49.44 (head of the invite take) is replaced with room sound in `recipe/sound3.py`. Whisper, the audio gate and the join check all missed it. Neon heard it. `joins.py` style check: look for voice between a join and the first word.
+- New stock clips after "bad news": aisle recropped (Christmas tree), shampoo 8830106, spraying 7913071, microscope 3196600, jogger library B0098. Values in `plan/body-clips.json`, the first set in `plan/body-clips-early.json`.
+- G03 and G04 start a third of a second before their headline (`recipe/cards3.py`, `gfx/r3/`).
+- Rebuild order: `_scratch/fixall.sh` (everything) or `_scratch/fixcap.sh` (captions in the opening only), then `chka`, `chkb`, `chkf`. The body picture is stream copied, so it stays identical when only the opening changes.
+- After approval only: file under `Claude Ad Videos/`, mark `finalized`, write the Codex setup handoff, register keepers with `clip_library.py add`.
+
+## How this round started
+
 Dan starts this round himself after he picks on the [Round 2 review page](http://127.0.0.1:9956/). This file starts nothing by itself. Continue in the original chat ("AAG L09 AD R1") if it is still open. Otherwise use Claude Opus 5.6, High. Claude is the editor by Dan's choice, and the edit imitates Codex's All American Greens style (`plan/CODEX-STYLE.md` in the job folder).
 
 ## What Dan has decided
@@ -9,6 +23,20 @@ Dan starts this round himself after he picks on the [Round 2 review page](http:/
 - Round 1, his words: "for the counter, I like 3 the best, but I want you to show me a few variations of 3 where it's blocking slightly less of my body." "Let's go with C: warmer, more contrast for the color." "Generate both options for all four AI clips."
 - **Settled:** colour C.
 - **Open until he answers Round 2:** the counter version (3B, 3C, 3D, 3E, or setup 3 as it was), Option 1 or 2 or no clip for each of the four AI clips, and the opening. Paste his reply here word for word before any production.
+
+## Dan's Round 2 reply (2026-12-22, word for word)
+
+> Is Your Pan Poisoning You, round 2
+> Pans on the counter: 3C. Open Middle
+> AI clip: the empty pan starts to smoke: Option 2
+> AI clip: he leaves the pan to get the eggs: Option 1
+> AI clip: the stove fan pulls the steam up: Option 2
+> AI clip: the push-up and the dog: Don't use either, use existing AI clips of prospect dad bod guy making face after eating egg whites then struggling when jogging
+> Opening with these picks: approved
+> Notes:
+
+Built from it: the approved opening stays frame for frame. The push-up slot is now library clips A0402 (egg whites) on "Listen, if you've been trying hard" and A0400 (sidewalk) on "to get in shape, but it's been a struggle".
+
 - He has not commented on the voice (E is in use) or on the Round 1 previews of the rest of the ad. The Round 2 page says both stay unless he objects.
 - If he leaves a choice blank after his review: counter 3C, smoking pan Option 2, egg walk Option 1, stove fan Option 2, push-up Option 2.
 
