@@ -64,7 +64,20 @@ CFG = {
                               # ?classic=1 brings back the two-step Shopify checkout (the fallback).
     'api': 'https://absbyai.com',   # where gat-checkout.js runs
     'monthly': 6700,          # the one-page form's monthly charge: $67.00, shipping included
-    'ads': {'id': 'AW-18361229851', 'label': 'RurWCMWDwbodEJvEqLNE'},   # Google Ads conversion "Great Again T Purchase"
+    'ads': {
+        'id': 'AW-18361229851',
+        'label': 'RurWCMWDwbodEJvEqLNE',   # Great Again T Purchase (primary via campaign custom goal)
+        'labels': {
+            'single': 'mFGQCIWljNMdEJvEqLNE',    # GAT | $97 One-Time Sale (secondary)
+            'trial': 'yglRCIiljNMdEJvEqLNE',     # GAT | Free Trial Signup (secondary)
+            'u1': 'RvuVCIuljNMdEJvEqLNE',        # GAT | Upsell 1 - Prepaid Pack (secondary)
+            'downsell': 'UHTdCI6ljNMdEJvEqLNE',  # GAT | Downsell 1 - Extra Bottle ($47) (secondary)
+            'u2': 'gWiUCImmjNMdEJvEqLNE',        # GAT | Upsell 2 - Eternal Burn (secondary)
+            'u3': 'pLkCCIymjNMdEJvEqLNE',        # GAT | Upsell 3 - Electro Creatine (secondary)
+            'u4': '0I-FCI-mjNMdEJvEqLNE',        # GAT | Upsell 4 - Abs By AI / Greens (secondary)
+            'receipt': 'tfCLCJKmjNMdEJvEqLNE',   # GAT | Receipt Add-On - All American Greens (secondary)
+        },
+    },
     'support': gen.SUPPORT,
     'quiz': gen.QUIZ_Q,
     'links': {},

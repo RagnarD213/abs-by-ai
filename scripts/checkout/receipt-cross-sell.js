@@ -53,6 +53,13 @@ function receiptCrossSell(source, track) {
       order.receiptUnit=result;
       save(bought);
       if (token) capture('paid');
+      if (token && order.mode === 'live') {
+        if (source === 'aag' && window.__aag && window.__aag.fireAdsBatch && CFG.ads && CFG.ads.labels && CFG.ads.labels.receipt) {
+          window.__aag.fireAdsBatch([{ key: 'aag-ads-receipt-' + id, label: CFG.ads.labels.receipt, value: result.amountCents / 100, transactionId: id + '-receipt' }]);
+        } else if (source === 'gat' && window.gatFireAdsBatch && CFG.ads && CFG.ads.labels && CFG.ads.labels.receipt) {
+          window.gatFireAdsBatch([{ key: 'gat-ads-receipt-' + id, label: CFG.ads.labels.receipt, value: result.amountCents / 100, transactionId: id + '-receipt' }]);
+        }
+      }
       const total='$'+((result.previousCents+4700)/100).toFixed(2);
       if (source==='aag') {
         const charged=document.getElementById('ty-charged-today');

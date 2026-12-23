@@ -106,7 +106,20 @@ CFG = {
     'shipping': 999,
     'monthly': 6700,
     'support': SUPPORT,
-    'ads': {'id': 'AW-18361229851', 'label': 'gn-sCO6ukM4dEJvEqLNE'},  # All American Greens Purchase, secondary
+    'ads': {
+        'id': 'AW-18361229851',
+        'label': 'gn-sCO6ukM4dEJvEqLNE',  # All American Greens Purchase (primary via campaign custom goal)
+        'labels': {
+            'single': 'UXMSCMj8gdMdEJvEqLNE',    # AAG | $97 One-Time Sale (secondary)
+            'trial': 't4HpCMv8gdMdEJvEqLNE',     # AAG | Free Trial Signup (secondary)
+            'u1': '-D8yCM78gdMdEJvEqLNE',        # AAG | Upsell 1 - Prepaid Pack (secondary)
+            'downsell': 'QCSCCNH8gdMdEJvEqLNE',  # AAG | Downsell 1 - Extra Tub ($47) (secondary)
+            'u2': '8OwhCNT8gdMdEJvEqLNE',        # AAG | Upsell 2 - Eternal Burn (secondary)
+            'u3': 'yXFVCPykjNMdEJvEqLNE',        # AAG | Upsell 3 - ACV Gummies (secondary)
+            'u4': '-8LxCP-kjNMdEJvEqLNE',        # AAG | Upsell 4 - Abs By AI Lifetime (secondary)
+            'receipt': '-jxdCIKljNMdEJvEqLNE',   # AAG | Receipt Add-On - Great Again T (secondary)
+        },
+    },
     # Drop final YouTube IDs or Shopify CDN mp4 URLs + revealAt seconds here when videos finish editing:
     'videos': {
         'sales': {'youtubeId': 'M-fQKJHsmgc', 'mp4': '', 'phone': '', 'desk': '', 'poster': 'aag-sales-poster.jpg', 'revealAt': 1024.5},

@@ -13,6 +13,39 @@
   let fourth, mode;
   const receipt = document.getElementById('ty-done');
   let token, step = 1, monthly = true, busy = false, stripe, history = [];
+  const GAT_UPS_LABELS = window.gatAdsLabels || { u1: 'RvuVCIuljNMdEJvEqLNE', downsell: 'UHTdCI6ljNMdEJvEqLNE', u2: 'gWiUCImmjNMdEJvEqLNE', u3: 'pLkCCIymjNMdEJvEqLNE', u4: '0I-FCI-mjNMdEJvEqLNE' };
+  function trackPaidUpgrades(data) {
+    if (preview || !id) return;
+    const m = data.mode || mode;
+    if (m !== 'live') return;
+    const events = [];
+    for (const item of (data.history || [])) {
+      if (!item || item.state !== 'done') continue;
+      const offer = cfg[item.step];
+      const cents = item.charged_cents ?? item.base_cents ?? (offer && offer.packages && offer.packages[item.quantity]) ?? 0;
+      const label = GAT_UPS_LABELS['u' + item.step];
+      if (label && cents > 0) {
+        events.push({ key: 'gat-ads-u-' + item.step + '-' + id, label, value: cents / 100, transactionId: id + '-u' + item.step });
+      }
+      try {
+        const phKey = 'gat-ph-u-' + item.step + '-' + id;
+        if (cents > 0 && sessionStorage.getItem(phKey) !== '1' && window.posthog?.capture) {
+          sessionStorage.setItem(phKey, '1');
+          window.posthog.capture('gat_upsell_paid', {
+            $insert_id: phKey, order_id: id, step: Number(item.step), quantity: Number(item.quantity || 1),
+            product_id: item.product_id || undefined, value: Number((cents / 100).toFixed(2)), currency: 'USD'
+          });
+        }
+      } catch {}
+    }
+    if (data.addon && data.addon.state === 'done' && GAT_UPS_LABELS.downsell) {
+      const dCents = Number(data.addon.chargedCents || 4700);
+      if (dCents > 0) {
+        events.push({ key: 'gat-ads-u-extra-unit-' + id, label: GAT_UPS_LABELS.downsell, value: dCents / 100, transactionId: id + '-uextra-unit' });
+      }
+    }
+    if (events.length && window.gatFireAdsBatch) window.gatFireAdsBatch(events);
+  }
   try { token = sessionStorage.getItem('gat-upgrades-' + id); } catch {}
   function el(tag, text, cls) {
     const node = document.createElement(tag);
@@ -53,6 +86,7 @@
       return extra.render(host,data);
     }
     extra.track(data);
+    trackPaidUpgrades(data);
     paint();
     if (!preview && step === 5 && (!data.status || data.receiptUnit) && Array.isArray(data.history)) {
       document.dispatchEvent(new CustomEvent('gat:offers-complete', {detail:{order:id, history:data.history}}));

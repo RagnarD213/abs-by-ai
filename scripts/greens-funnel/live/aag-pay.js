@@ -338,6 +338,8 @@
       } : null;
       var b = billing || ship;
 
+      var initialGpCents = o === 'trial' ? 5000 : 6800;
+      var initialTotalCents = o === 'single' ? CFG.singlePrice : CFG.shipping;
       ready.then(function () {
         return api('/order', {
           option: o,
@@ -356,6 +358,8 @@
       }).then(function (r) {
         if (r.mode !== (CFG.launched ? 'live' : 'test') || !r.orderId || (!r.resume && !r.clientSecret)) throw new Error('Missing payment response');
         orderId = r.orderId;
+        if (Number.isSafeInteger(r.initialGrossProfitCents) && r.initialGrossProfitCents > 0) initialGpCents = r.initialGrossProfitCents;
+        if (r.quote && Number.isSafeInteger(r.quote.total) && r.quote.total > 0) initialTotalCents = r.quote.total;
         try {
           if (r.offerToken) sessionStorage.setItem('aag-upgrades-' + orderId, r.offerToken);
           sessionStorage.setItem('aag-option-' + orderId, r.option || o);
@@ -394,9 +398,38 @@
           ce.card = res.error.code || res.error.type;
           throw ce;
         }
-        if (!res.resumed) track('aag_payment_done', { option: o, flow: 'one-page' });
+        if (!res.resumed) track('aag_payment_done', { option: o, flow: 'one-page', gross_profit: Number((initialGpCents / 100).toFixed(2)) });
         var nextUrl = upsellsOn ? CFG.links['upsell-1'] : CFG.links.thanks;
-        window.location.href = nextUrl + (nextUrl.indexOf('?') < 0 ? '?' : '&') + 'o=' + encodeURIComponent(orderId);
+        var dest = nextUrl + (nextUrl.indexOf('?') < 0 ? '?' : '&') + 'o=' + encodeURIComponent(orderId);
+        var moved = false;
+        var goNext = function () { if (moved) return; moved = true; window.location.href = dest; };
+        if (CFG.launched && !isPreview && shared.fireAdsBatch) {
+          var digits = val('op-phone').replace(/\D/g, '');
+          var e164 = digits.length === 10 ? '+1' + digits : (digits.length === 11 && digits.charAt(0) === '1' ? '+' + digits : '');
+          var ud = {
+            email: val('op-email').toLowerCase(),
+            address: {
+              first_name: val('op-first'),
+              last_name: val('op-last'),
+              street: ship.address1,
+              city: ship.city,
+              region: ship.state,
+              postal_code: ship.zip,
+              country: 'US'
+            }
+          };
+          if (e164) ud.phone_number = e164;
+          var initKey = o === 'single' ? 'single' : 'trial';
+          var events = [];
+          if (initialGpCents > 0) {
+            events.push({ key: 'aag-ads-fired-' + orderId, label: CFG.ads.label, value: initialGpCents / 100, transactionId: orderId });
+          }
+          if (CFG.ads.labels && CFG.ads.labels[initKey] && initialTotalCents > 0) {
+            events.push({ key: 'aag-ads-init-' + orderId, label: CFG.ads.labels[initKey], value: initialTotalCents / 100, transactionId: orderId + '-' + initKey });
+          }
+          if (shared.fireAdsBatch(events, ud, goNext)) return;
+        }
+        goNext();
       }).catch(function (x) {
         setBusy(false);
         if (x && x.field && serverField[x.field]) {
@@ -437,25 +470,40 @@
         if (!t.first) return;
         if (t.chargedTodayCents != null) d.chargedTodayCents = t.chargedTodayCents;
         var valUsd = d.chargedTodayCents != null ? (d.chargedTodayCents / 100) : Number(d.total || 0);
+        var gpCents = Number.isSafeInteger(t.grossProfitCents) ? t.grossProfitCents
+          : (Number.isSafeInteger(d.grossProfitCents) ? d.grossProfitCents : (d.option === 'single' ? 6800 : 5000));
+        var gpUsd = Number((gpCents / 100).toFixed(2));
         var props = {
           order_id: d.orderName || id,
           value: valUsd,
+          gross_profit: gpUsd,
           currency: d.currency || 'USD',
           option: d.option,
           flow: 'one-page'
         };
         if (d.mode !== 'live') { track('aag_purchase_test', props); return; }
         track('aag_purchase', props);
-        if (!CFG.launched || !shared.adsTag || d.currency !== 'USD' ||
-            !Number.isSafeInteger(t.chargedTodayCents) || t.chargedTodayCents <= 0) return;
-        var gtag = shared.adsTag();
-        if (!gtag) return;
-        gtag('event', 'conversion', {
-          send_to: CFG.ads.id + '/' + CFG.ads.label,
-          value: valUsd,
-          currency: d.currency || 'USD',
-          transaction_id: id
-        });
+        if (!CFG.launched || !shared.fireAdsBatch || d.currency !== 'USD') return;
+        var labels = (CFG.ads && CFG.ads.labels) || {};
+        var initKey = d.option === 'single' ? 'single' : 'trial';
+        var initUsd = Number(d.total || 0) > 0 ? Number(d.total) : (d.option === 'single' ? CFG.singlePrice / 100 : CFG.shipping / 100);
+        var fallbackEvents = [];
+        if (gpCents > 0) {
+          fallbackEvents.push({ key: 'aag-ads-fired-' + id, label: CFG.ads.label, value: gpUsd, transactionId: id });
+        }
+        if (labels[initKey] && initUsd > 0) {
+          fallbackEvents.push({ key: 'aag-ads-init-' + id, label: labels[initKey], value: initUsd, transactionId: id + '-' + initKey });
+        }
+        var doneOffers = Array.isArray(d.offers) ? d.offers : [];
+        for (var oi = 0; oi < doneOffers.length; oi++) {
+          var off = doneOffers[oi];
+          var oCents = Number(off && off.chargedCents || 0);
+          var oLabel = off.step === 'extra-unit' ? labels.downsell : labels['u' + off.step];
+          if (oLabel && oCents > 0) {
+            fallbackEvents.push({ key: 'aag-ads-u-' + off.step + '-' + id, label: oLabel, value: oCents / 100, transactionId: id + '-u' + off.step });
+          }
+        }
+        shared.fireAdsBatch(fallbackEvents);
       }).catch(function () {});
     };
 

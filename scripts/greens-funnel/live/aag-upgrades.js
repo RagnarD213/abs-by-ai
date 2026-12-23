@@ -45,10 +45,44 @@
     }
     if (previewMode && data.addon) previewPaid = data.addon.state === 'done';
     extra.track(data);
+    var paidEvents = [];
+    if (!previewMode && orderId && data.mode === 'live') {
+      var labels = (CFG.ads && CFG.ads.labels) || {};
+      var hist = Array.isArray(data.history) ? data.history : [];
+      for (var hi = 0; hi < hist.length; hi++) {
+        var h = hist[hi];
+        if (!h || h.state !== 'done') continue;
+        var hCents = Number(h.charged_cents || 0);
+        if (!(hCents > 0) && Number(h.step) === step) {
+          var curPkg = META.packages[selectedIdx] || META.packages[0];
+          if (curPkg && curPkg.price) hCents = Math.round(Number(curPkg.price) * 100);
+        }
+        var hLabel = labels['u' + h.step];
+        if (hLabel && hCents > 0) {
+          paidEvents.push({ key: 'aag-ads-u-' + h.step + '-' + orderId, label: hLabel, value: hCents / 100, transactionId: orderId + '-u' + h.step });
+        }
+        try {
+          var phKey = 'aag-ph-u-' + h.step + '-' + orderId;
+          if (hCents > 0 && sessionStorage.getItem(phKey) !== '1') {
+            sessionStorage.setItem(phKey, '1');
+            track('aag_upsell_paid', { order_id: orderId, step: Number(h.step), quantity: Number(h.quantity || 1), value: Number((hCents / 100).toFixed(2)), currency: 'USD', $insert_id: phKey });
+          }
+        } catch (ePh) {}
+      }
+      if (data.addon && data.addon.state === 'done' && labels.downsell) {
+        var dCents = Number(data.addon.chargedCents || 4700);
+        if (dCents > 0) {
+          paidEvents.push({ key: 'aag-ads-u-extra-unit-' + orderId, label: labels.downsell, value: dCents / 100, transactionId: orderId + '-uextra-unit' });
+        }
+      }
+    }
     if (data.step !== step || $('[data-extra-unit]')) {
-      window.location.replace(routeForStep(data.step));
+      var goNextStep = function () { window.location.replace(routeForStep(data.step)); };
+      if (paidEvents.length && shared.fireAdsBatch && shared.fireAdsBatch(paidEvents, null, goNextStep)) return;
+      goNextStep();
       return;
     }
+    if (paidEvents.length && shared.fireAdsBatch) shared.fireAdsBatch(paidEvents);
     setBusy(false);
     setError('');
     syncSelections();

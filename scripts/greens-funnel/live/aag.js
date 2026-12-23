@@ -68,18 +68,65 @@
         document.head.appendChild(g);
         tag('js', new Date());
       }
-      tag('config', CFG.ads.id, {send_page_view:false});
+      tag('config', CFG.ads.id, {send_page_view:false, allow_enhanced_conversions:true});
     }
     return tag;
   }
-  if (CFG.launched && page !== 'thanks' && param('preview') !== '1' &&
-      (param('gclid') || param('gbraid') || param('wbraid'))) {
+  if (CFG.launched && param('preview') !== '1' &&
+      (page === 'order' || page === 'thanks' || /^upsell-[1-4]$/.test(page) || param('gclid') || param('gbraid') || param('wbraid'))) {
     fetch(CFG.api + '/config',{cache:'no-store',referrerPolicy:'no-referrer'})
       .then(function(r){return r.json();}).then(function(c){
         if (c.mode !== 'live' || !c.open) return;
         adsTag();
         document.addEventListener('visitorConsentCollected', adsTag);
       }).catch(function(){});
+  }
+
+  function fireAdsBatch(events, userData, onDone) {
+    var done = false;
+    var finish = function () {
+      if (done) return;
+      done = true;
+      if (typeof onDone === 'function') onDone();
+    };
+    if (!CFG.launched || param('preview') === '1' || !Array.isArray(events) || !events.length) {
+      finish();
+      return false;
+    }
+    var pending = [];
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i];
+      if (!ev || !ev.label || !(Number(ev.value) > 0)) continue;
+      var seen = false;
+      try { if (ev.key) seen = sessionStorage.getItem(ev.key) === '1'; } catch (e1) {}
+      if (!seen) pending.push(ev);
+    }
+    if (!pending.length) {
+      finish();
+      return false;
+    }
+    var gtag = adsTag();
+    if (!gtag) {
+      finish();
+      return false;
+    }
+    if (userData) gtag('set', 'user_data', userData);
+    var left = pending.length;
+    var tick = function () { if (--left <= 0) finish(); };
+    for (var j = 0; j < pending.length; j++) {
+      var item = pending[j];
+      try { if (item.key) sessionStorage.setItem(item.key, '1'); } catch (e2) {}
+      var payload = {
+        send_to: CFG.ads.id + '/' + item.label,
+        value: Number(Number(item.value).toFixed(2)),
+        currency: 'USD',
+        transaction_id: String(item.transactionId || '')
+      };
+      if (typeof onDone === 'function') payload.event_callback = tick;
+      gtag('event', 'conversion', payload);
+    }
+    if (typeof onDone === 'function') setTimeout(finish, 750);
+    return true;
   }
 
   function syncStickyHeight() {
@@ -346,6 +393,7 @@
     param: param,
     getAttribution: getAttribution,
     adsTag: adsTag,
+    fireAdsBatch: fireAdsBatch,
     syncStickyHeight: syncStickyHeight,
     testBar: testBar,
     mountPlayer: mountPlayer

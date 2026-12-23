@@ -593,6 +593,8 @@ async function main() {
   }
 
   // Attach campaign-specific custom conversion goal (All American Greens Purchase 7948474222 only)
+  // AND explicitly disable all inherited standard campaign conversion goals so YouTube follow-on views
+  // and other account goals never become biddable alongside the custom goal.
   const goalCfgOps = [{
     conversionGoalCampaignConfigOperation: {
       update: {
@@ -603,8 +605,22 @@ async function main() {
       updateMask: 'goal_config_level,custom_conversion_goal',
     },
   }];
-  await ads.mutate(goalCfgOps, { note: 'dgen-aag-campaign custom conversion goal (AAG Purchase only)' });
-  console.log('Attached custom conversion goal:', customGoalRn);
+  const existingCampGoals = await ads.search(`SELECT campaign_conversion_goal.resource_name, campaign_conversion_goal.biddable FROM campaign_conversion_goal WHERE campaign.id = ${campaignId}`);
+  for (const r of existingCampGoals) {
+    if (r.campaignConversionGoal.biddable) {
+      goalCfgOps.push({
+        campaignConversionGoalOperation: {
+          update: {
+            resourceName: r.campaignConversionGoal.resourceName,
+            biddable: false,
+          },
+          updateMask: 'biddable',
+        },
+      });
+    }
+  }
+  await ads.mutate(goalCfgOps, { note: 'dgen-aag-campaign custom conversion goal (AAG Purchase only, all standard goals non-biddable)' });
+  console.log('Attached custom conversion goal and disabled standard goals:', customGoalRn);
 
   // Full readback
   const back = {

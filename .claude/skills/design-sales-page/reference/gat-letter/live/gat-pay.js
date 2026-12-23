@@ -65,7 +65,7 @@
       $('#' + id).addEventListener('input', function () { if (!nameTouched) { nameEl.value = (val('op-first') + ' ' + val('op-last')).trim(); if (nameEl.value) mark('op-name', ''); } });
     });
 
-    var stripe = null, card = {}, state = { 'op-card-number': {}, 'op-card-exp': {}, 'op-card-cvc': {} }, orderId = null, busy = false, started = false;
+    var stripe = null, card = {}, state = { 'op-card-number': {}, 'op-card-exp': {}, 'op-card-cvc': {} }, orderId = null, busy = false, started = false, checkoutMode = '';
     var closed = function (why) {
       say('Ordering is not open yet. Please email ' + CFG.support + ' and we will let you know when it is.');
       btn.disabled = true; track('gat_checkout_error', { reason: why, flow: 'one-page' });
@@ -77,6 +77,7 @@
       if (!c.open || !c.publishableKey) throw new Error('closed');
       /* the page never takes a price it does not show */
       if (c.prices.single !== CFG.singlePrice || c.prices.shipping !== CFG.shipping || c.prices.monthly !== CFG.monthly) throw new Error('price');
+      checkoutMode = c.mode || '';
       testBar(c.mode);
       return loadScript('https://js.stripe.com/v3/').then(function () {
         stripe = window.Stripe(c.publishableKey);
@@ -158,11 +159,13 @@
       var ship = { address1: val('op-addr1'), address2: val('op-addr2'), city: val('op-city'), state: val('op-state'), zip: val('op-zip') };
       var billing = billdiff.checked ? { address1: val('op-b-addr1'), address2: val('op-b-addr2'), city: val('op-b-city'), state: val('op-b-state'), zip: val('op-b-zip') } : null;
       var b = billing || ship;
+      var initialTotalUsd = o === 'trial' ? CFG.shipping / 100 : CFG.singlePrice / 100;
       ready.then(function () {
         return api('/api/gat/order', { option: o, orderId: orderId || undefined, firstName: val('op-first'), lastName: val('op-last'), email: val('op-email'),
           phone: val('op-phone'), shipping: ship, billing: billing, agree: o === 'trial' ? agree.checked : false, sms: $('#op-sms').checked, attribution: attr });
       }).then(function (r) {
         orderId = r.orderId;
+        if (r.quote && Number.isSafeInteger(r.quote.total) && r.quote.total > 0) initialTotalUsd = r.quote.total / 100;
         try { if (r.offerToken) sessionStorage.setItem('gat-upgrades-' + orderId, r.offerToken); } catch (e) {}
         if (r.quote && !window.confirm('Subtotal $' + (r.quote.base/100).toFixed(2) + ' · Sales tax $' + (r.quote.tax/100).toFixed(2) + ' · Pay $' + (r.quote.total/100).toFixed(2) + ' today?')) {
           setBusy(false); return {cancelled:true};
@@ -172,8 +175,36 @@
       }).then(function (res) {
         if (res.cancelled) return;
         if (res.error) { var ce = new Error(res.error.message || 'Your card was declined.'); ce.card = res.error.code || res.error.type; throw ce; }
-        track('gat_payment_done', { option: o, flow: 'one-page' });
-        window.location.href = CFG.links.thanks + (CFG.links.thanks.indexOf('?') < 0 ? '?' : '&') + 'o=' + encodeURIComponent(orderId);
+        track('gat_payment_done', { option: o, value: initialTotalUsd, currency: 'USD', flow: 'one-page' });
+        var dest = CFG.links.thanks + (CFG.links.thanks.indexOf('?') < 0 ? '?' : '&') + 'o=' + encodeURIComponent(orderId);
+        var moved = false;
+        var goNext = function () { if (moved) return; moved = true; window.location.href = dest; };
+        if (checkoutMode === 'live' && window.gatFireAdsBatch && initialTotalUsd > 0) {
+          var digits = val('op-phone').replace(/\D/g, '');
+          var e164 = digits.length === 10 ? '+1' + digits : (digits.length === 11 && digits.charAt(0) === '1' ? '+' + digits : '');
+          var ud = {
+            email: val('op-email').toLowerCase(),
+            address: {
+              first_name: val('op-first'),
+              last_name: val('op-last'),
+              street: ship.address1,
+              city: ship.city,
+              region: ship.state,
+              postal_code: ship.zip,
+              country: 'US'
+            }
+          };
+          if (e164) ud.phone_number = e164;
+          var initKey = o === 'single' ? 'single' : 'trial';
+          var events = [
+            { key: 'gat-ads-fired-' + orderId, label: CFG.ads.label, value: initialTotalUsd, transactionId: orderId }
+          ];
+          if (CFG.ads.labels && CFG.ads.labels[initKey]) {
+            events.push({ key: 'gat-ads-init-' + orderId, label: CFG.ads.labels[initKey], value: initialTotalUsd, transactionId: orderId + '-' + initKey });
+          }
+          if (window.gatFireAdsBatch(events, ud, goNext)) return;
+        }
+        goNext();
       }).catch(function (x) {
         setBusy(false);
         if (x && x.field && serverField[x.field]) { mark(serverField[x.field], x.message); var el2 = $('#' + serverField[x.field]); if (el2) el2.focus(); }
@@ -195,9 +226,16 @@
         var props = { order_id: d.orderName || id, value: d.total, currency: d.currency, option: d.option, flow: 'one-page' };
         if (d.mode !== 'live') { track('gat_purchase_test', props); return; }
         track('gat_purchase', props);
-        if (window.gatWithAds) window.gatWithAds(function (gtag) {
-          gtag('event', 'conversion', { send_to: CFG.ads.id + '/' + CFG.ads.label, value: d.total, currency: d.currency, transaction_id: d.orderName || id });
-        });
+        if (window.gatFireAdsBatch && d.total > 0) {
+          var initKey = d.option === 'single' ? 'single' : 'trial';
+          var fallbackEvents = [
+            { key: 'gat-ads-fired-' + id, label: CFG.ads.label, value: d.total, transactionId: id }
+          ];
+          if (CFG.ads.labels && CFG.ads.labels[initKey]) {
+            fallbackEvents.push({ key: 'gat-ads-init-' + id, label: CFG.ads.labels[initKey], value: d.total, transactionId: id + '-' + initKey });
+          }
+          window.gatFireAdsBatch(fallbackEvents);
+        }
       }).catch(function () {});
     };
     var draw = function (d) {

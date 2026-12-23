@@ -13,6 +13,116 @@
   }
   function store(k, v) { try { if (v === undefined) return window.localStorage.getItem(k); window.localStorage.setItem(k, v); } catch (e) { return null; } }
 
+  /* Preserve campaign data between funnel pages without carrying unrelated query parameters. */
+  var params = new URLSearchParams(window.location.search);
+  var campaign = {};
+  ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
+    var value = params.get(key);
+    if (value) campaign[key] = value.slice(0, 200);
+  });
+  var campaignKeys = Object.keys(campaign);
+  function campaignLink(href) {
+    if (!campaignKeys.length) return href;
+    var url = new URL(href, window.location.href);
+    campaignKeys.forEach(function (key) { url.searchParams.set(key, campaign[key]); });
+    return url.href;
+  }
+  if (page === 'order') {
+    try {
+      if (campaignKeys.length) sessionStorage.setItem('gat_attr', JSON.stringify(campaign));
+      else campaign = JSON.parse(sessionStorage.getItem('gat_attr') || '{}');
+    } catch (e) {}
+    window.gatCampaign = campaign;
+  }
+
+  /* Load the Google tag on campaign entry and checkout/receipt pages so click IDs and conversions fire cleanly. */
+  var googleTag;
+  function getGatTag() {
+    if (!CFG.api || !CFG.ads || !CFG.ads.id || window.location.protocol !== 'https:') return null;
+    var cp = window.Shopify && window.Shopify.customerPrivacy;
+    if (cp && ((cp.saleOfDataAllowed && !cp.saleOfDataAllowed()) ||
+        (cp.marketingAllowed && !cp.marketingAllowed()))) return null;
+    if (!googleTag) {
+      window.dataLayer = window.dataLayer || [];
+      googleTag = window.gtag || function () { window.dataLayer.push(arguments); };
+      if (!window.gtag) {
+        window.gtag = googleTag;
+        if (!document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+          var script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=' + CFG.ads.id;
+          document.head.appendChild(script);
+          googleTag('js', new Date());
+        }
+      }
+      googleTag('config', CFG.ads.id, { send_page_view: false, allow_enhanced_conversions: true });
+    }
+    return googleTag;
+  }
+  window.gatWithAds = function (callback) {
+    var tag = getGatTag();
+    if (tag) {
+      if (callback) callback(tag);
+      return;
+    }
+    function retry() {
+      var t = getGatTag();
+      if (t) {
+        document.removeEventListener('visitorConsentCollected', retry);
+        if (callback) callback(t);
+      }
+    }
+    document.addEventListener('visitorConsentCollected', retry);
+  };
+  window.gatAdsLabels = (CFG.ads && CFG.ads.labels) || {};
+  window.gatFireAdsBatch = function (events, userData, onDone) {
+    var done = false;
+    var finish = function () {
+      if (done) return;
+      done = true;
+      if (typeof onDone === 'function') onDone();
+    };
+    if (!Array.isArray(events) || !events.length) {
+      finish();
+      return false;
+    }
+    var pending = [];
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i];
+      if (!ev || !ev.label || !(Number(ev.value) > 0)) continue;
+      var seen = false;
+      try { if (ev.key) seen = sessionStorage.getItem(ev.key) === '1'; } catch (e1) {}
+      if (!seen) pending.push(ev);
+    }
+    if (!pending.length) {
+      finish();
+      return false;
+    }
+    var gtag = getGatTag();
+    if (!gtag) {
+      finish();
+      return false;
+    }
+    if (userData) gtag('set', 'user_data', userData);
+    var left = pending.length;
+    var tick = function () { if (--left <= 0) finish(); };
+    for (var j = 0; j < pending.length; j++) {
+      var item = pending[j];
+      try { if (item.key) sessionStorage.setItem(item.key, '1'); } catch (e2) {}
+      var payload = {
+        send_to: CFG.ads.id + '/' + item.label,
+        value: Number(Number(item.value).toFixed(2)),
+        currency: 'USD',
+        transaction_id: String(item.transactionId || '')
+      };
+      if (typeof onDone === 'function') payload.event_callback = tick;
+      gtag('event', 'conversion', payload);
+    }
+    if (typeof onDone === 'function') setTimeout(finish, 750);
+    return true;
+  };
+  if ((campaignKeys.length && ['quiz', 'sales', 'order'].indexOf(page) !== -1) || page === 'order' || page === 'thanks') window.gatWithAds();
+
   track('gat_' + (page || 'page') + '_view', { info: body.getAttribute('data-info') || undefined });
 
   /* menu: close on a tap outside */
