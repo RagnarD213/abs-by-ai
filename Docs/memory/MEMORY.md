@@ -6,6 +6,7 @@ Read AGENTS.md and the matching Docs/rules/ packs first. Entries not listed here
 - [Blocked step → Codex + Grokbot](blocked-step-handoff-codex-grokbot.md): 11-05/11-16: tool-blocked step = Claude runs the Codex CLI itself, never asks Dan to fire it; prohibited steps keep the two-AI handoff
 - [Explain simply](explain-simply.md): plain language, stepwise
 - [Emails sound human](emails-sound-human.md): 12-22: friendly line first, everyday wording, never a bare list of questions
+- [Client deadlines alert his phone](client-deadline-phone-alerts.md): 12-23: set calendar alerts the moment a client date exists; push when a send waits on his yes; alert at once on a miss
 - [Pasted text](pasted-text-is-dans.md): Dan's, act on it
 - [Wrong-chat paste alert](wrong-chat-paste-alert.md): 11-16: paste clearly meant for another task → alert in one line before any work
 - [Credentials](autonomy-credentials-framing.md): Claude's limit, one line
