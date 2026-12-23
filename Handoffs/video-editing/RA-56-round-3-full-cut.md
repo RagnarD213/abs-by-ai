@@ -2,6 +2,8 @@ AD | All American Greens L09: Is Your Pan Poisoning You? | Round 3
 
 # Full landscape ad from Dan's Round 2 picks
 
+**State (2026-12-23): approved and finalized.** Dan: "Approved. Gemini handoff for setup". Setup belongs to Gemini: [handoff](../handoff-20261223-ra56-aag-l09-gemini-ad-setup.md). Filed under `Claude Ad Videos/All American Greens L09 - Is Your Pan Poisoning You - RA-56/R3 Full Cut/`. The note below is the state before approval.
+
 **State (2026-12-22): built, waiting for Dan's review.** Review page: http://127.0.0.1:10156/. Film: M2 `/Volumes/Extreme/_edit_work/RA-56/r3/film.mp4`, 2:43.8, sha256 `fd1f2c5ed0c5e439c5e1433630b4a15213f478a54c19227d6fda1a3182ad9335`. Changes continue in the same chat ("AAG L09 AD R3").
 
 ## Round 3 result
