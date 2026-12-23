@@ -35,3 +35,12 @@ Rules that hold from the start:
   around a safety filter; one retry with the plain prompt is enough.
 - Credits low or any new agreement/payment screen: stop and report, as in FLOW-RUNBOOK. Never pay.
 - Run it as a background `flow-veo`-style sub-agent (Sonnet, run_in_background) so editing continues.
+
+## December 2026 Flow screen (RA-57 R3, 2026-12-22)
+- The project is a chat. Type `/image` or `/animate` in the box and press Return. Images: Nano Banana 3, 1K native, 0 credits on Ultra.
+- `/animate` has Start and End slots. Click a slot, type the exact file name, press Return. A click on a filled slot empties it. Slots and
+  prompt clear after each submit. The chip at the right shows model, length and count; click it to read the credit cost.
+- Edit a picture: `/image`, plus sign, pick the frame, Add to prompt, then describe only the change and name what must keep its size and
+  place ("waistband and shorts stay in exactly the same place"). That stopped the body growing between START and END.
+- Download: right-click the tile, hover Download, then **720p Original size** (video) or **1K Original size** (image).
+- Uploads: override `HTMLInputElement.prototype.click` for file inputs, click Upload media, then use file_upload on the caught input.

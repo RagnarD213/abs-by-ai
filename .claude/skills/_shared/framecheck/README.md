@@ -75,6 +75,7 @@ search, failed the approved F5p in four of eight.
 | `posecheck.py IMG [--rail x1,y1,x2,y2] [--out overlay.jpg] [--json]` | MediaPipe pose: torso, thigh and shin angles and lengths, hip and knee angles, the leg line against a machine's guide line | a push at the wrong angle to the body or machine; impossible joints; limbs that grow or shrink between START and END (compare the lengths) |
 | `rigid.py START END --part name:box ... --still name:box ... [--guide line]` | local template tracking: each part's displacement, the spread between parts, travel angle against the guide, drift of things that should stand still | a sled or prop that does not move as one piece, moves off its rails, or a frame or background that stretches |
 | `lockstill.py START END OUT --box ...` | copies every pixel outside the person and the listed moving boxes from START into END | image-model drift of static machinery and background |
+| `lockmatch.py START END OUT [GROW]` | lockstill for a person in front of a smooth sky, sea or wall: matches END's background colour to START's first (added 2026-12-22, RA-57 R3) | the pale ring lockstill leaves around raised arms and hair |
 | `clipcheck.py TAKE --spec spec.json [--frames A:B]` | point tracks through a motion take (grid forward and backward, the spec's parts on every frame), with a stamp | things that vanish in place or come from nowhere, parts off their guide, slipping contacts, drifting still parts, a camera that moves when it should be locked ("Motion takes" below) |
 | `cotracker_mps.py`, `mps_ops.py` | the tracker behind clipcheck, and the Apple-GPU replacements for ops CoTracker needs | |
 
@@ -191,3 +192,9 @@ found by a reviewer, not by this); anything a tracker follows smoothly while it 
    keeps lengthening the legs, generate START from END instead (the bent pose from the straight one) and make several
    variants at once; keep one that passes every row. Lifts are measured in true side profile: a front or 45-degree hinge
    foreshortens torso and thigh so the bone rows compare nothing.
+
+**Still boxes for a clip (RA-57 R3, 2026-12-22):** give a take its own spec. Boxes that suit two frames can lie in the path of a
+moving arm, and swaying grass, sea shimmer and plain sky all read as movement. Box only rigid things no limb ever crosses (a cliff,
+a wall edge), and check doubtful ones with phase correlation. **Muscle tone can fade and snap back in a raise of the arms:** compare
+native torso crops across the used range, and write "his abs stay clearly visible and unchanged from the first frame to the last" in
+the prompt.
