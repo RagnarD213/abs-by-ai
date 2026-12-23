@@ -59,3 +59,7 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Claude schedules stopped](claude-scheduled-tasks-stopped.md): 11-29: all moved to Gemini/Antigravity; queue top-up and other routines don't run in Claude; don't recreate
 
 - [Startup rules](startup-core-packs.md) Local checks, rule placement, skill descriptions and the one-week watch.
+- [Allegations are not facts](allegations-not-fact.md): 10-06/10-08: never mention accusations or cases against public figures
+- [Same standard for every side](assessment-symmetry.md): 10-08: one template, swap test, judge results
+- [Major decisions](claude-codex-major-decisions.md): independent Claude and Codex plans, then one merged plan
+- [Execute his picks](execute-dans-explicit-picks.md): 10-06: build exactly what he names

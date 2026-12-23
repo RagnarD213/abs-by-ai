@@ -49,3 +49,5 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [All American Greens Upsell 4 contest lessons](aag-upsell-4-copy-contest-lessons.md): 12-03: Neon/V Shred 6, Fable/TestoGreens 4; two styled contests Neon 12-10, V Shred 12-10; no callbacks across blocks; 'revise all' note that is a mix = coordinator edit
 - [Copy contest: two styles process](copy-contest-two-styles-process.md): 12-03 approved: job-style outlines, locked text out, two models in two winner styles swapped each contest, block picks, join check
 - [All American Greens Upsell 3 contest lessons](aag-upsell-3-copy-contest-lessons.md): 12-03: Fable/V Shred 6, Neon/TestoGreens 6; styles made 11 of 12 sections clearly different; never brief a story where Dan uses the rival form instead of the product
+- [Paid ad writing](paid-ad-writing-dan-dec-05-2026.md): 12-05: no walk-backs or disclaimers, stay close to his skip stopper
+- [Product naming](product-naming.md): what his real picks teach: Electro Creatine, Carb Curber, All American Greens

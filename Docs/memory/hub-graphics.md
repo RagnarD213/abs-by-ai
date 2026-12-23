@@ -43,3 +43,7 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Thumbnail claims](thumbnail-no-claims.md): none; waist crop
 - [Approve revised cover](approve-revised-cover-before-install.md): revised thumbnail or cover waits for his OK on the final file
 - [Analysis card](analysis-card-reusable-graphic.md): reuse it; Soft Blue HyperFrames since 10-14
+- [Breaking News studio](gat-breaking-news-fear-hooks.md): 12-05: reuse for fear-based hooks
+- [Meal showcases](meal-showcases-appetizing-photo-first.md): 11-14: appetizing photo always visible
+- [Thumbnail options per setup](thumbnail-options-for-every-video-setup.md): 11-29: blind options, or one backup for autoplay videos
+- [Vacuum covers](vacuum-covers-real-screenshots.md): 10-29: touched-up real screenshots, not AI

@@ -46,3 +46,5 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Clip library](clip-library.md): find first, add after
 - [B-roll first](broll-library-first.md): scan the library
 - [Mixkit has two licenses](mixkit-two-licenses.md): 12-22: check data-license on the clip page; videoRestricted = never in ads or client work
+- [Exercise demo length](exercise-demo-length-15s.md): 11-15: target 15 s, never under 10
+- [Exercise demo endings](exercise-demo-timing-20261115.md): 11-15: end on the last spoken word
