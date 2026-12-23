@@ -47,6 +47,7 @@ Read AGENTS.md and the matching Docs/rules/ packs first. Entries not listed here
 - [Antigravity Chrome DevTools Flow upload](antigravity-chrome-devtools-flow-upload.md) — Upload full-res frames and download 720p/1080p clips from Flow via chrome-devtools MCP on Dan's Chrome.
 - [Seagate is corrupting files](seagate-expansion-corrupting.md): 12-21: never count Expansion as a backup; no writes, repair or erase until rescued
 - [Relatable-prospect casting](prospect-relatable-casting.md): 12-22: cast everyday masculine 40s-50s men matching Dan's prospect for prospect-story B-roll/AI; avoid effeminate/trendy builds except for intentional contrast
+- [Attention-getting opening clip by default](shorts-attention-getting-opener-clip.md): 12-22: start Shorts/videos at 0.00s on an attention-getting visual clip (split screen, prop/action hook) instead of a plain camera shot by default
 - [Breaking News studio for fear-based hooks](gat-breaking-news-fear-hooks.md): 12-05: Dan approved the Great Again T L23 newsroom and wants the perspective-matched video-wall graphics used again for future fear-based hooks.
 - [Product naming](product-naming.md): use buyer language, compare the finalists without their explanations, and track whether the first shortlist contained Dan’s winner.
 - [Vertical Shorts first; B-roll colour checks](shorts-vertical-first-broll-final-check.md): 11-16 actual vertical drafts plus look/voice choices, no horizontal selection exports; inspect every final B-roll insert

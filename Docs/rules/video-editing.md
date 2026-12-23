@@ -2,6 +2,10 @@
 
 Before review read “Every B-roll insert is corrected and checked in the finished film” and “Benchmark every video against approved Claude/Codex masters”. Inspect the actual final rendered appearance. If the benchmark reveals any gap below Claude/Codex quality, fix and re-render before showing Dan.
 
+## Attention-getting opening clip by default (Dan, 2026-12-22)
+
+Across all AI video editors (Claude, Codex, Gemini) and video formats, especially Shorts, Reels, TikToks, and paid ads, **open with an attention-getting visual clip from `0.00s` by default rather than starting on a plain talking-head camera scene**. Most of the time, the opening seconds should immediately hook the viewer visually with an eye-catching, relevant clip (such as a striking split-screen contrast, an intriguing prop or demo in motion, a bold visual payoff, or active action matching the hook) instead of opening on Dan talking to camera. Only start on a plain camera shot when there is a specific creative reason or Dan asks for it. Memory: `shorts-attention-getting-opener-clip`.
+
 
 ## Avoid AI-slop pill badges in video graphics (Dan, 2026-12-18)
 

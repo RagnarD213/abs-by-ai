@@ -1,3 +1,5 @@
+**Attention-getting opening clip by default (Dan, 2026-12-22, all AIs).** By default, open Shorts, Reels, ads, and similar videos with an attention-getting visual clip right from `0.00s` (split-screen contrast, intriguing prop/demo in motion, active action matching the hook) rather than starting on a plain talking-head camera scene. Full rule: [video-editing.md](../../../Docs/rules/video-editing.md#attention-getting-opening-clip-by-default-dan-2026-12-22) and `shorts-attention-getting-opener-clip`.
+
 **All American Greens graphics & end screen (Hard Rule: Dan, 2026-12-18, all AIs).** Every All American Greens ad, VSL, upsell, and revision across Claude, Codex, and Gemini MUST match the VSL's **Tub Forest Green + Gold** graphics set (`#0B3022`, `#173D2B`, `#C9A766`, `#E5C886`, `#F0D696`, `#FAF7EE`, higher-transparency frosted glass `sigma=14`, zero pill badges, zero em dashes) instead of Soft Blue Light, and every AAG paid ad ends with the standard waving American flag VSL/quiz end screen. Full spec: [video-editing.md](../../../Docs/rules/video-editing.md#all-american-greens-graphics-tub-forest-green-and-gold-dan-2026-12-18) and `aag-green-and-gold-graphics-standard`.
 
 **Smudges on every edit.** Editors follow the [shared check](smudge/README.md) before compositing and on the actual export, including reused plates. Reviewers inspect for faint screen-fixed remnants over moving hands and dark clothing at native size in every framing and transition. Compare normal and lifted shadows. Report timed evidence or missing coverage in the existing scene review. A small contact sheet cannot clear this check.
@@ -384,23 +386,19 @@ Applies to both Claude and Codex, including exercise demos, editing, marketing a
 
 Use `_shared/veo/FLOW-RUNBOOK.md` for motion and `_shared/blind-image/FLOW-IMAGE-RUNBOOK.md` for images. Claude may use the `flow-veo` runner; Codex uses the supported browser tools. While Flow is on Dan's primary Google account: one runner and tab at a time, varied 8 to 20 s pauses between submits and downloads, 5 to 10 per run, stop on any CAPTCHA or verification prompt (AGENTS.md, "Google Flow in Chrome"). Read live credit balances and export options rather than assuming historical plan limits.
 
-## Video rounds start automatically; editor chooses same task or fresh handoff (Dan, 2026-10-20)
+## Video rounds stay in the same chat (Dan, 2026-12-22)
 
-Dan: "The system that I want is one where I give my revisions and then the new task automatically starts, is pinned, and the old task is unpinned." The editor chooses whether a fresh task is useful. Dan does not manage handoffs, fire suggested cards or transfer pins. This replaces the 2026-10-18 manual-card/pin rule for authorized video continuations. It does not authorize starting an unrelated film or interrupting a different active editor.
+Dan approved this for all video edits: same video and same AI means the next round continues in the same chat. It replaces the 2026-10-20 automatic fresh tasks and the 2026-12-12 handoff after every round. Dan starts a round by replying with his notes. If his review is unfinished or a decision is open, record what he sent and wait.
 
 **Model default for every video edit and new round (Dan, 2026-10-20, evening; replaces the Sol-for-everything default of that morning):** a video stays with the AI it started on. A video started on Claude: Opus 5.5, high effort, every round. A video started on Codex: the newest available stable Sol, high effort, currently `gpt-6.2-sol`, resolved through the supported model catalog on the destination/client when available (never guess a future ID, never inherit Astra because the previous round used it; if no catalog is accessible, disclose the known baseline; if the catalog has no compatible Sol, report that blocker). The first cut of the next new reaction Short has Dan’s explicit Astra 6.2 High trial exception. Only Dan's explicit request for this round or all future rounds moves a video to the other AI; older recipe/handoff defaults and general routing do not. Dan: *"default to Opus High for things that we started on Claude and Sol High for things that we started on Codex, unless I explicitly request different... My limit was almost burned up."* An active turn cannot change model mid-inference: use an actually supported next-turn override and end the current turn before production resumes, or choose a fresh task if that control is unavailable.
 
-**Choose and explain in one line.** Quality outranks token savings. Continue here for small contained notes, a recent reply (about an hour) and task context below about 40%. Prefer a fresh task for a substantial new round, a heavy remaining stage (new motion/retakes, full rebuild, gate/reviewer chain), context pressure, stale conversation or repeated wrong turns. Never hand off simply by habit. Use actual context telemetry if exposed; otherwise record a conservative estimate and its basis. Account-wide usage limits are not context usage. No exact percentage should be invented.
+**Hand off only when:** (1) the video moves to another AI, or to a Mac this chat can't work on; (2) the approved edit moves to setup; (3) the chat has already compacted once and a big round is still ahead, such as a full rebuild; (4) the chat repeats mistakes, forgets picks or brings back rejected shots. Context size alone, a stale conversation or a new round number is not a reason.
+
+**Notes file, every round:** before each review stop, update `RESUME.md` in the job folder with Dan's picks in his words, rejections and why, locked files with hashes, applied edits, failed fixes, costs, gate status and the exact next action. Reread it when resuming or after compaction, before touching anything.
 
 **Same task:** save Dan's exact words and scope, advance to `<Title> <Type> R<n+1>` for a new round, create a new round folder, preserve reviewed outputs and locked media/approval hashes, retain the pin. Resume on the video's own default (Opus high if it started on Claude, Sol high if it started on Codex) unless Dan explicitly overrides. A simple status answer is not a new editing round. A model/effort continuation queued in the same task is one next turn, never a duplicate child.
 
-**Fresh task, in the same turn:** use the controller and runbook at [video-rounds/README.md](video-rounds/README.md).
-1. Save the decisions and self-contained handoff, expected hashes, applied edits, costs, gate status and exact next action. Reserve the stable per-video next-round journal once, with revision/submission ID and old task identity. Suspend old production and release its queue claim if any; the edit slot moves with the video (the child runs `editcap.py acquire <JOB>` before production; see "Active edit cap"). A child begins read-only until the journal names it production owner; the existing queue claim and build cap still apply.
-2. Call the actually available supported task creation tool with the existing project's verified ID/path, local environment, next-round title, complete starter prompt and explicit resolved Sol/high (or Dan's override). Record the exact returned task ID/host before further action. Never retry an uncertain create. A pending client ID is not a ready task ID.
-3. Pin the new task using supported sidebar controls. Read its exact task and verify a started turn, then verify it appears in the supported pinned-task listing. Recheck approval hashes. Only then unpin the recorded predecessor, and read back that new is pinned and old is unpinned. Never toggle by guess, reorder other pins, archive or delete.
-4. Record the new sole production owner and superseded pointers, then wake that same child once to perform the handoff. Stop the old editor. Report the next round, model/effort and verified result. Keep a starter prompt as recovery information; it is not a chore Dan must perform after successful automatic transfer.
-
-**Unavailable or uncertain:** retain the old pin until the child start and pin are proven. Save exact IDs/outcomes and report the exact missing capability or pending operation. Reconcile through supported read APIs before a retry; never create a second child or blindly resend a continuation. The native Codex create/send, rename, pin/unpin and read tools were exposed on this Mac on 2026-10-20; read-only inventory succeeded. This does not establish Claude start-session availability or prove live pin mutations. The controller has dry-run/unit coverage; installation must not create production edits or test tasks without separate test authorization. No private database writes, new credentials, access-control changes or publishing are part of round transfer.
+**When a handoff is needed:** write it from `RESUME.md`, give Dan the ready-to-paste starter prompt with the verified M6 path, model and effort, release the edit slot and stop. Dan starts it. Never create the new task yourself. The new chat verifies locked hashes and acquires its own slot before production. The `video-rounds/` controller is retired for this.
 
 <a id="video-editing-task-names-dan-2026-10-16"></a>
 
@@ -1377,34 +1375,25 @@ First apply the [presenter and photo checks](../../../Docs/rules/video-editing.m
 
 Apply the disclosure criteria below to Dan’s videos and to client projects with no stated preference or an explicit request for labels. For client work, check the project style lock first. Eric’s Joint Vigor project omits all on-screen AI, dramatization and illustration labels on stills and moving pictures, including insets, private previews and final exports. Keep provenance in the production records. Dan confirmed this project-specific preference on December 5, 2026.
 
-December 5, 2026. Show one disclosure at the absolute horizontal center of the finished frame, near the bottom, from the first through the last frame with the AI material that needs it. Use a single line for all the generated content in the composition, including items inside a TV, a phone or a picture card.
+Apply the [December 19 full-screen rule and Joint Vigor treatment](../../../Docs/rules/video-editing.md#ai-disclosures-only-for-full-screen-ai-scenes-dan-2026-12-19) first. Use [for_scene](scene_disclosure.py) on the final composition. A presenter, TV image, inset, comparison or graphic gets no AI line. Keep genuine real-photo credits.
 
-| Visible material requiring disclosure | Exact wording |
+| Qualifying full-screen scene | Exact wording |
 |---|---|
 | Generated motion | Dramatization - AI-generated animation |
-| One generated still with no live presenter | Dramatization - AI-generated image |
-| Two or more generated stills with no live presenter | Dramatization - AI-generated images |
-| Live presenter with generated stills | Dramatization - real presenter, AI-generated images |
-| Live presenter with generated motion | Dramatization - real presenter, AI-generated animation |
-
-Apply the risk criteria below. An ordinary generated studio plate behind the live presenter needs no disclosure. Preserve individual **Real Photo of Me** credits on genuine result photographs. Keep provenance in the shot records.
-
-Use the [December 14 people-only rule and Joint Vigor VSL treatment](../../../Docs/rules/video-editing.md#ai-imagery-disclosures-depend-on-deception-risk-dan-2026-12-14) for every new or revised video. Apply the [scene helper](scene_disclosure.py) only to qualifying portrayals.
+| Generated still | Dramatization - AI-generated image |
 
 ## AI imagery disclosures depend on deception risk (Dan, 2026-11-15)
 
-See the [December 14 people-only rule and Joint Vigor VSL treatment](../../../Docs/rules/video-editing.md#ai-imagery-disclosures-depend-on-deception-risk-dan-2026-12-14). Both a generated person and a realistic risk of mistaking that person for real are required. Leave product shots with incidental hands, objects, sets and every other nonqualifying scene clean.
-
-Keep internal source/provenance records even when no on-screen label is needed. Preserve the current real-physique-photo wording **Real Photo of Me** or **Real Photos of Me**, existing thumbnail/moving-footage exceptions, and safe placement for labels that are needed. Apply this risk-based rule before older blanket instructions to label every AI image or clip. Previously approved exports stay unchanged unless Dan requests revision. DS-39's ending food labels are explicitly removed at his request.
+See [AI-generated scene disclosures](#ai-generated-scene-disclosures) for the current rule. Verify the actual export and keep internal provenance.
 
 ## The AI label never covers a face or abs (Dan, 2026-10-30, RO-21 round 3 at 4:40)
 
-- Dan: *"the AI-generated label blocks one of my faces ... put that above the pair. Move the pair slightly down, if you need to, but avoid blocking faces with that AI-generated label. Avoid blocking faces or abs."* Applies to every on-screen disclosure chip in every video, Claude and Codex, across the whole film, not only the shot he noticed.
-- Before a page goes out, pull one frame of every labelled moment and look: moving pictures (floating cards drift) need the check at their highest drift. Fixes that keep the picture: on a `panel`, `panel_y` moves the pair down and `chip_xy` puts the label above it; on `cards`, `slots` shifts a card and `chip_xy` moves the label (`_shared/greenscreen-bg/`).
+Verify each qualifying line at normal size and on a phone. Keep it clear of faces, abs, captions and controls.
 
-## AI material inside a scene uses the frame disclosure
+<a id="ai-material-inside-a-scene-uses-the-frame-disclosure"></a>
+## No AI disclosures on inserts
 
-Apply [AI-generated scene disclosures](#ai-generated-scene-disclosures) to new and revised films. Use the mixed-presenter wording when Dan is live on screen. Keep inset-specific labels only when reproducing a historical approved master or when an explicit client instruction calls for them.
+Use the [full-screen test](#ai-generated-scene-disclosures) even when older recipes specify a mixed-presenter label or a chip on the display.
 
 ## AI label on uploads: deception risk only (Dan, 2026-12-18; supersedes 2026-09-27)
 
