@@ -11,6 +11,7 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [January launch: remarketing campaigns and campaign plan (Great Again T + All American Greens)](handoff-20261223-january-launch-remarketing-claude.md), Dec 23. **Dan starts now** in Claude Code (Opus 5.6, High) on M6. Audiences first, both remarketing campaigns built PAUSED, then a one-page January plan for Dan. Nothing is enabled.
 - [All American Greens S05: Top 3 Superfoods, paid vertical setup](handoff-20261221-ra47-aag-s05-gemini-ad-setup.md), 2026-12-21. **Dan starts Gemini 4 Neon High in Antigravity on M6.** R6 approved. Eight blind thumbnail choices first. Wait for the pick before Unlisted HD and the All American Greens Shorts placement.
 
 - [All American Greens L05: Stop Eating Broccoli! Eat This Instead, paid ad setup](handoff-20261220-ra40-aag-l05-gemini-ad-setup.md), 2026-12-20. **Dan starts Gemini 4 Neon High on M6.** Round 3 landscape approved. Master and English captions verified. Show eight blind thumbnails and wait for his pick before upload.

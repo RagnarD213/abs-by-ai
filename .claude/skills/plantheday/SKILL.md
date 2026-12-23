@@ -40,7 +40,7 @@ Ask Dan only about something that would change the plan and cannot be looked up.
 - If it does not fit, leave the lowest-ranked task off the board and name it in chat as deferred. Never shrink an estimate to make it fit.
 - Each card is one outcome Dan can finish that day, with a plain title that starts with a verb. Split a multi-day project down to today's piece.
 - Cards are Dan's work: decisions, reviews, calls, recordings, launching an AI session. An AI session's own work is not a card. Never add anything to the human Assistant Taskboard.
-- Video reviews: one card can cover all ready reviews, but keep the four Great Again T upsells as separate cards. At most five video edits run at once across both Macs (see AGENTS.md); plan new edit launches only for open slots.
+- Video reviews: one card can cover all ready reviews, but keep the four Great Again T upsells as separate cards. The edit slot limit is in AGENTS.md; plan new edit launches only for open slots.
 
 ## 3. Build the calendar
 
