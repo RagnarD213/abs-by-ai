@@ -47,6 +47,15 @@ Exempt (never call it): setup/upload tasks, thumbnail and cover picks, script an
 Footage preparation batches use `SHOOT-YYYYMMDD` in both queues. They count as one active production job;
 their render activity renews the lease even when no SFC/LFC/AD type applies.
 
+## The render queue enforces the cap (2026-12-23)
+
+- A heavy or light production step starts only for a video that holds a slot. A video that renders without one joins the
+  waiting line by itself (`renderq.py status` shows "no edit slot"). Work already rendering is no longer a way in.
+- Setup work (Edit Queue state finalized or uploaded), quick steps and review checks pass. A video that is with Dan keeps
+  its review link and may use only a genuinely spare slot.
+- If ownership or capacity cannot be verified, `acquire` and `wait` exit 3. Tests: `scripts/edit-watch/test_cap_bypass.py`.
+- This replaces the older notes below about counting queued steps and admitting an edit that is already running.
+
 ## See it
 
 `python3 $E status` (read-only, no permission needed): the current slots and who holds them, the waiting list in start order

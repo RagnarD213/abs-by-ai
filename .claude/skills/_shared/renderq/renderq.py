@@ -140,6 +140,7 @@ sys.path.insert(0, str(SHARED / "editroute"))
 import priority as job_priority
 import storage as work_storage
 SCHEDULER_VERSION = 6
+SEAT_S = 5.0          # how often a step whose video has no edit slot asks again
 sys.path.insert(0,str(SHARED/'editcap'))
 import editcap as ec
 import sharing
@@ -164,9 +165,11 @@ def valid(t, entries):
     e=entries.get(project(t.get('display_job') or t['group']))
     if expired(t,e):
         return False
-    if e and e.get('protocol')==6 and e['state'] in ('waiting','parked','promoted'):
+    if e and e.get('protocol')==6 and e['state']=='parked':
         return False
     if e and e.get('owner') and t.get('owner')!=e['owner'] and e['state'] not in ('with-dan','stalled'):
+        return False
+    if not t.get('check') and e and e['state']=='waiting':
         return False
     return sharing.permitted(e,t)
 
@@ -1290,6 +1293,19 @@ def _admit(ticket, pool, group, idle=None, pipe=False):          # idle: unused 
                     or any(x['state'] in ('waiting','paused','parked','returning','promoted') for x in entries.values())
                     or time.time()-ticket.info['created']>3):
                 raise RuntimeError('no verified helper opening')
+        job=project(ticket.info.get('display_job') or group)
+        if (reg and pool!='quick' and not ticket.info.get('check') and not expired(ticket.info,e)
+                and not job_priority.current() and (e is None or e['state'] in ('waiting','with-dan','stalled'))
+                and not (e and e['state']=='waiting' and e.get('owner') and ticket.info.get('owner')!=e['owner'])
+                and os.getenv('EDIT_PIECE_HELPER')!='1'):
+            now=time.time()
+            look=now-ticket.info.get('seat_at',0)>=SEAT_S       # settling reads calendars: not on every poll
+            if look:
+                ticket.info['seat_at']=now
+            if not look or not ec.seat(reg,job,now):
+                ticket.info['blocked']='no edit slot: this video is in the waiting line (editcap.py status)'
+                return None,0
+            e=entries.get(job)
         if not valid(ticket.info,entries):
             if expired(ticket.info,e) or (e and e.get('owner') and ticket.info.get('owner')!=e['owner']):
                 raise RuntimeError("Production ticket belongs to an expired edit")
@@ -1441,6 +1457,8 @@ def acquire(label, pool="heavy", group=None, priority=None, quiet=False, pipe=Fa
             if time.time() - told >= REMIND_S:
                 with _mutex():
                     eta = estimate().get(str(ticket.path))
+                if str(ticket.info.get('blocked','')).startswith('no edit slot'):
+                    _say(quiet, "{}: {}. Stop production and run editcap.py acquire/wait.".format(label, ticket.info['blocked']))
                 _say(quiet, "{} waiting for a {} slot ({} in line{}). See: python3 {} status".format(
                     label, pool, "next" if got == 0 else "#{}".format(got + 1),
                     ", about {} to go".format(_fmt(eta)) if eta is not None else "", Path(__file__)))

@@ -40,7 +40,14 @@ def held(e, activity):
     return activity.get('production', activity.get('running', activity.get('live', 0)))
 
 
+def seated(e):
+    return bool(e) and e.get('state') in ('active', 'promoted')
+
+
 def busy(e, activity):
+    # A step that is only queued never earns a slot for an edit without one (2026-12-23).
+    if not seated(e):
+        return held(e, activity)
     if e.get('protocol') == VERSION or touched(e):
         return held(e, activity)
     return activity.get('live', 0)
@@ -91,6 +98,9 @@ def reconcile(ec, reg, now, rq, reservation):
             else:
                 e.update(state='stalled',since=now,reason='unclaimed temporary slot')
             e.pop('claim_by',None)
+            ec._note(reg,now,j,'slot unclaimed')
+        elif e['state']=='active' and e.get('claim_by') and held(e,a):
+            e.pop('claim_by',None)                  # it started: ordinary lease from here
         if e['state'] in INTERNAL and now-e.get('last_seen',e['since'])>ec.LEASE_S and not held(e,a) and not a.get('pending'):
             e.update(state='stalled',since=now,reason='owner lease expired')
             clean(e)
@@ -178,6 +188,8 @@ def promote(ec,reg,now,rq,cal,reservation):
         loan = j not in used and 0<free<=len(available)
         if j not in used and free<=0:
             continue
+        if j in used and len(used)>ec.CAP:
+            continue                                # its running step finishes; that is not a slot
         if loan and (rq.get(j,{}).get('indivisible') or unsafe or e.get('protocol')!=VERSION or not e.get('owner') or
                      (now-e.get('poll_at',0)>CLAIM and not rq.get(j,{}).get('pending')) or reservation):
             continue
@@ -187,7 +199,8 @@ def promote(ec,reg,now,rq,cal,reservation):
         if j not in used:
             free-=1
         if loan or e['state']=='paused':
-            e.update(state='active',since=now,active_since=now,last_seen=now,skips=0,reason='',claim_by=now+CLAIM)
+            e.update(state='active',since=now,active_since=now,last_seen=now,skips=0,reason='',
+                     claim_by=now+(CLAIM if loan else IDLE))
             e.pop('paused_at',None)
             if loan:
                 e.update(loan=available.pop(0)['job'],borrowed_at=now)
@@ -285,6 +298,12 @@ def permitted(e,t):
 
 
 def started(ec,reg,e,t,now):
+    if e and not t.get('check') and (e.pop('claim_by',None) or e.get('state')=='promoted'):
+        if e['state']=='promoted':
+            e.update(state='active',since=now,active_since=now,reason='')
+            ec._note(reg,now,e['job'],'started')
+        e['last_seen']=now
+        ec._save(reg)
     if not e or not touched(e) or t.get('check'):
         return
     e.pop('claim_by',None)

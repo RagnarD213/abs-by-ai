@@ -62,7 +62,7 @@ sys.path.insert(0, str(SHARED / "editroute"))
 import priority as job_priority
 sys.path.insert(0, str(HERE))
 import review_handoff
-import sharing, hostcfg, uuid
+import sharing, hostcfg, uuid, signal, threading
 
 CAP = int(os.environ.get("EDITCAP_MAX") or _host_slots() or (1 if (Path.home()/".absbyai-edit-watch/review-sharing.enabled").exists() else 5))
 LEASE_S = 3 * 3600          # an active edit with no acquire and no render-queue activity this long loses its slot
@@ -352,6 +352,29 @@ class LockTimeout(Exception):
     pass
 
 
+def _lock_once(fd, t0):
+    """One try, then a real place in the kernel's queue. Peeking every 0.1 s never found the lock free while a
+    dozen render waiters passed it along, so acquire and release timed out (2026-12-23)."""
+    try:
+        return fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError as e:
+        left = LOCK_TIMEOUT_S - (time.time() - t0)
+        if (e.errno not in (errno.EAGAIN, errno.EACCES) or left <= 0
+                or threading.current_thread() is not threading.main_thread()
+                or signal.getitimer(signal.ITIMER_REAL)[0] or signal.getsignal(signal.SIGALRM) != signal.SIG_DFL):
+            raise
+
+    def late(*_):
+        raise BlockingIOError(errno.EAGAIN, "edit slot list still busy")
+    try:
+        signal.signal(signal.SIGALRM, late)
+        signal.setitimer(signal.ITIMER_REAL, left)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, signal.SIG_DFL)
+
+
 @contextlib.contextmanager
 def _locked():
     DIR.mkdir(parents=True, exist_ok=True)
@@ -360,7 +383,7 @@ def _locked():
         t0 = time.time()
         while True:
             try:
-                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                _lock_once(fd, t0)
                 break
             except OSError as e:
                 if e.errno not in (errno.EAGAIN, errno.EACCES) or time.time() - t0 > LOCK_TIMEOUT_S:
@@ -464,6 +487,39 @@ def settle(reg, now, rq, cal):
     return reg
 
 
+SETUP_STATES = ("finalized", "uploaded")      # setup and thumbnail work is exempt from the cap
+
+
+def seat(reg, job, now):
+    """Called by the render queue under the registry lock. True when JOB may start a production step.
+    An edit without a slot joins the waiting line here, so rendering first can never get around the cap."""
+    e = reg["edits"].get(job)
+    if sharing.seated(e):
+        return True
+    if e is None and not job_code(job):
+        return True                                    # not a video
+    if e is None or e["state"] in ("with-dan", "stalled"):
+        if (load_jobs().get(job) or {}).get("state") in SETUP_STATES:
+            return True
+        if e and e["state"] == "with-dan":             # keep the review link; use only a genuinely spare slot
+            now, rq, cal = _context()
+            settle(reg, now, rq, cal)
+            _save(reg)
+            return (len(occupancy(reg, rq) - {job}) < CAP
+                    and not any(x["state"] in ("waiting", "paused", "returning") for x in reg["edits"].values()))
+        e = _entry(reg, job, now, {})
+        sharing.clean(e)
+        for k in ("owner", "protocol", "attempts", "round", "epoch", "host"):
+            e.pop(k, None)
+        e.update(state="waiting", since=now, waiting_since=now, poll_at=now, auto_line=True,
+                 reason="tried to render without a slot; waiting for edit capacity")
+        _note(reg, now, job, "waiting (render without a slot)")
+    now, rq, cal = _context()
+    settle(reg, now, rq, cal)
+    _save(reg)
+    return sharing.seated(reg["edits"].get(job))
+
+
 def _context(today=None):
     return time.time(), renderq_activity(), Calendar(today=today)
 
@@ -551,7 +607,7 @@ def acquire(job, title=None, type_=None, release=None, today=None, ctx=None, pri
                 e.setdefault("active_since", now)
                 if st == "promoted":
                     e["active_since"] = now
-            elif sharing.busy(e,rq.get(job,{})):
+            elif sharing.busy(e,rq.get(job,{})) and len(occupancy(reg,rq))<=CAP:
                 e.update(state="active", since=now, active_since=now, last_seen=now,
                          reason="already running in the render queue")
                 _note(reg, now, job, "active (already running)")
@@ -981,5 +1037,8 @@ if __name__ == "__main__":
         if sys.argv[1:2] == ["handoff"]:
             warn("review handoff failed: {}".format(ex))
             sys.exit(1)
+        if sys.argv[1:2] in (["acquire"], ["wait"]) and not os.environ.get("EDITCAP_DIR"):
+            warn("cannot verify a free edit slot ({}: {}); wait and retry".format(type(ex).__name__, ex))
+            sys.exit(EXIT_WAIT)
         warn("unexpected error ({}: {}); allowing (fail-open)".format(type(ex).__name__, ex))
         sys.exit(0)

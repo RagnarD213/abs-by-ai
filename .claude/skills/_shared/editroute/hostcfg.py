@@ -42,7 +42,14 @@ def load():
         return {}
 
 
+_names = []                                           # a process never changes Mac
+
+
 def _local_names():
+    # Asked several times per poll while the queue and slot locks are held. Starting scutil each time kept both
+    # locks busy almost continuously with a dozen waiters (2026-12-23), so slot commands timed out.
+    if _names:
+        return list(_names)
     out = []
     try:
         out.append(socket.gethostname().split(".")[0])
@@ -52,6 +59,7 @@ def _local_names():
         r = subprocess.run(["scutil", "--get", "LocalHostName"], capture_output=True, text=True, timeout=2)
         if r.returncode == 0:
             out.append(r.stdout.strip())
+            _names[:] = [n for n in out if n]
     except (OSError, subprocess.SubprocessError):
         pass
     return [n for n in out if n]
