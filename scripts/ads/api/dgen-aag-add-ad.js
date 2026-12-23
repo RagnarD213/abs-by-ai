@@ -19,6 +19,7 @@
  *     "round": 4,
  *     "name": "RA-40 AAG L05 | Broccoli vs Greens | 16x9",
  *     "youtubeId": "XXXXXXXXXXX",
+ *     "cta": "WATCH_NOW" | "START_NOW",   // optional; default START_NOW on /greens-quiz, else WATCH_NOW
  *     "headlines": ["...5 tame lines <= 40 chars..."],
  *     "longHeadlines": ["...3 tame lines <= 90 chars..."],
  *     "descriptions": ["...3 tame lines <= 90 chars..."]
@@ -43,7 +44,11 @@ const GROUPS = {
 const ENTRY_URL = 'https://shop.sixpackabs.com/pages/greens';
 const BUSINESS_NAME = 'SixPackAbs.com';
 const LOGO_ASSET = `customers/${CID}/assets/449578767152`;
-const CTA_ASSET = `customers/${CID}/assets/449678381521`;
+// Button label matches what the ad promises (Dan, 2026-12-23): a video ad says Watch now, a quiz ad says Start now.
+const CTA_ASSETS = {
+  WATCH_NOW: `customers/${CID}/assets/450017206626`,
+  START_NOW: `customers/${CID}/assets/401407635767`,
+};
 
 const DEFAULT_HEADLINES = [
   'All American Greens Powder',
@@ -94,6 +99,8 @@ async function main() {
   const codeClean = String(cfg.code).toLowerCase().replace(/[^a-z0-9-]/g, '');
   const finalUrl = cfg.finalUrl || `${ENTRY_URL}?utm_source=google&utm_medium=video_ad&utm_campaign=aag-${codeClean}&utm_content=${cfg.format}-r${cfg.round}`;
   if (!finalUrl.startsWith(ENTRY_URL)) throw new Error(`Final URL must stay on ${ENTRY_URL}`);
+  const cta = cfg.cta || (new URL(finalUrl).pathname.endsWith('/greens-quiz') ? 'START_NOW' : 'WATCH_NOW');
+  if (!CTA_ASSETS[cta]) throw new Error('cta must be "WATCH_NOW" or "START_NOW"');
 
   // Check if video already has an active ad in this ad group
   const existingAds = await ads.search(`SELECT ad_group_ad.ad.id, ad_group_ad.ad.name, ad_group_ad.ad.demand_gen_video_responsive_ad.videos FROM ad_group_ad WHERE ad_group.id = ${group.id} AND ad_group_ad.status != 'REMOVED'`);
@@ -139,14 +146,14 @@ async function main() {
             descriptions: copy.descriptions.map(text => ({ text })),
             logoImages: [{ asset: LOGO_ASSET }],
             businessName: { text: BUSINESS_NAME },
-            callToActions: [{ asset: CTA_ASSET }],
+            callToActions: [{ asset: CTA_ASSETS[cta] }],
           },
         },
       },
     },
   });
 
-  console.log(`PLAN: add "${cfg.name}" (${cfg.youtubeId}) -> group ${group.id} (${group.label}) | ${finalUrl}`);
+  console.log(`PLAN: add "${cfg.name}" (${cfg.youtubeId}) -> group ${group.id} (${group.label}) | button ${cta} | ${finalUrl}`);
   await ads.mutate(ops, { dryRun: true, note: `aag-add-ad dry-run: ${cfg.name}` });
   console.log(`Google dry-run OK (${ops.length} ops validated)`);
   if (!apply) {

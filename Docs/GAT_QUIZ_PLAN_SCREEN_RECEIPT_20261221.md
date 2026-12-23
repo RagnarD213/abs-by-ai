@@ -68,5 +68,5 @@ Closing line for everyone: So I built this plan around your answers.
 
 ## Open
 
-- Button labels on 23 ads: see `Docs/AD_CTA_CHECK_20261223.md`. Waits for Dan.
+- Button labels: 23 ads changed 2026-12-23 on Dan's yes. The same change on 39 paused January copies waits for Dan: `Docs/AD_CTA_CHECK_20261223.md`.
 - The Greens plan section waits for Dan in its own chat. Run its `apply_to_live.py` on the current live `aag.js`.

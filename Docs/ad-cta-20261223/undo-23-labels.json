@@ -1,0 +1,347 @@
+[
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835512744467",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/450017206626"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835430762380",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/450017206626"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835430806258",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/450017206626"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835430762593",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/450017206626"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835430801038",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/450017206626"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835512717353",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/450017206626"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835396435888",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835093537599",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835396680916",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835093537602",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835425886230",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835276953792",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835667103596",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835558826819",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835323358693",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835535021007",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835558934840",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835404799607",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835093564227",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835326309268",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835320965727",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835586301349",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ },
+ {
+  "adOperation": {
+   "update": {
+    "resourceName": "customers/3427170837/ads/835093564230",
+    "demandGenVideoResponsiveAd": {
+     "callToActions": [
+      {
+       "asset": "customers/3427170837/assets/449678381521"
+      }
+     ]
+    }
+   },
+   "updateMask": "demandGenVideoResponsiveAd.callToActions"
+  }
+ }
+]

@@ -4,11 +4,15 @@ Dan's rule: ads that promise the quiz open the quiz, ads that promise a video op
 
 **Result: 35 of 35 match. No link changed.** This replaces the earlier advice to move L04, L05 and S05 to the video page: L04, L05 and L22 say "you'll answer four quick questions, and then it starts playing", and S05's approved end screen says "Tap the button below to start the free testosterone quiz."
 
-**Open, waits for Dan: button labels.** All 18 Great Again T ads use `WATCH_NOW`, all 17 Greens ads use `LEARN_MORE`. Proposed: 7 quiz ads to `START_NOW`, 16 Greens video ads to `WATCH_NOW` (asset `450017206626`). Google accepted both changes in a validate-only run. Google reviews ads again after an edit.
+**Button labels: changed 2026-12-23 on Dan's yes, 23 ads.** 7 quiz ads now say Start now (asset `401407635767`), 16 Greens video ads now say Watch now (asset `450017206626`). Read back: 23 of 23 correct; the other 12 ads and every other field (links, videos, text) unchanged. All 23 ads stayed APPROVED; only the new label itself showed REVIEW_IN_PROGRESS the same afternoon. Check: `node scripts/ads/api/client.js policy 24648468645` and `... policy 24652323751`, `CALL_TO_ACTION` lines. Undo: `mutate Docs/ad-cta-20261223/undo-23-labels.json`.
+
+**New Greens ads:** `dgen-aag-add-ad.js` now picks Start now for a `/greens-quiz` link and Watch now otherwise (`cta` in the config overrides). `dgen-gat-add-ad.js` (local only, not on GitHub) still always uses Watch now: set Start now by hand for a new Great Again T ad that promises the quiz.
+
+**Open, waits for Dan: the paused January campaigns.** GAT `24671803411` and AAG `24660555969` hold 50 copies of these ads; 39 still have the old labels (7 to Start now, 32 to Watch now). Google accepted the change in a validate-only run; nothing saved. On a yes: `mutate Docs/ad-cta-20261223/january-39-labels-not-applied.json`. It does not enable anything.
 
 The 20 follower ads (campaigns `24163535721`, `24422704023`, 12 films) open sixpackabs.com and promise no quiz or sales video.
 
-| Ad | Ad ID | Promise | Opens | Button now | Proposed |
+| Ad | Ad ID | Promise | Opens | Button before | Button now |
 |---|---|---|---|---|---|
 | AAG L01 | `835558934840` | Watch the free video | Video page | Learn more | Watch now |
 | AAG L02 | `835404799607` | Watch the free video | Video page | Learn more | Watch now |
@@ -27,23 +31,23 @@ The 20 follower ads (campaigns `24163535721`, `24422704023`, 12 films) open sixp
 | AAG S08 | `835558826819` | Watch the free video | Video page | Learn more | Watch now |
 | AAG S09 | `835323358693` | Watch the free video | Video page | Learn more | Watch now |
 | AAG S10 | `835535021007` | Watch the free video | Video page | Learn more | Watch now |
-| GAT L01 | `835248885310` | Watch the free video. Mentions “four quick questions” once | Video page | Watch now | same |
-| GAT L02 | `835248885313` | Watch the free video | Video page | Watch now | same |
-| GAT L04 | `835248885316` | Free video, after “four quick questions” | Quiz | Watch now | same |
-| GAT L05 | `835248885319` | Free video, after “four quick questions” | Quiz | Watch now | same |
+| GAT L01 | `835248885310` | Watch the free video. Mentions “four quick questions” once | Video page | Watch now | Watch now |
+| GAT L02 | `835248885313` | Watch the free video | Video page | Watch now | Watch now |
+| GAT L04 | `835248885316` | Free video, after “four quick questions” | Quiz | Watch now | Watch now |
+| GAT L05 | `835248885319` | Free video, after “four quick questions” | Quiz | Watch now | Watch now |
 | GAT L07 | `835512744467` | Take the free quiz, get a personalized plan | Quiz | Watch now | Start now |
 | GAT L17 | `835430762380` | Take the free quiz, get a personalized plan | Quiz | Watch now | Start now |
 | GAT L20 | `835430806258` | Take the free quiz, get a personalized plan | Quiz | Watch now | Start now |
-| GAT L22 | `835379800956` | Free video, after “four quick questions” | Quiz | Watch now | same |
+| GAT L22 | `835379800956` | Free video, after “four quick questions” | Quiz | Watch now | Watch now |
 | GAT L23 | `835430762593` | Take the free quiz, get a personalized plan | Quiz | Watch now | Start now |
-| GAT L30 | `835430783932` | Watch the free video | Video page | Watch now | same |
-| GAT S01 | `835334174117` | Watch the free video | Video page | Watch now | same |
-| GAT S02 | `835334174120` | Watch the free video | Video page | Watch now | same |
-| GAT S03 | `835334174123` | Watch the free video | Video page | Watch now | same |
-| GAT S04 | `835334174126` | Watch the free video | Video page | Watch now | same |
-| GAT S05 | `835512714674` | Voice: new video. End screen: free testosterone quiz | Quiz | Watch now | same |
+| GAT L30 | `835430783932` | Watch the free video | Video page | Watch now | Watch now |
+| GAT S01 | `835334174117` | Watch the free video | Video page | Watch now | Watch now |
+| GAT S02 | `835334174120` | Watch the free video | Video page | Watch now | Watch now |
+| GAT S03 | `835334174123` | Watch the free video | Video page | Watch now | Watch now |
+| GAT S04 | `835334174126` | Watch the free video | Video page | Watch now | Watch now |
+| GAT S05 | `835512714674` | Voice: new video. End screen: free testosterone quiz | Quiz | Watch now | Watch now |
 | GAT S11 | `835430801038` | Take the free quiz, get a personalized plan | Quiz | Watch now | Start now |
-| GAT S13 | `835543139221` | Watch the free video | Video page | Watch now | same |
+| GAT S13 | `835543139221` | Watch the free video | Video page | Watch now | Watch now |
 | GAT S21 | `835512717353` | Take the free quiz, get a personalized plan | Quiz | Watch now | Start now |
 
 Notes

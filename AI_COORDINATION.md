@@ -28,7 +28,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**[FUNNEL-FIX:2026-12-23:LIVE, one answer open:Claude:M6](https://claude.ai/artifact/YZEoKVQ76iKZR7MRFTj3C7).** Great Again T quiz, plan and video page and the Greens fixes are live. All 35 sales ads open the page they promise. Next: Dan's yes or no on new button labels for 23 ads. ⚠ Pull live `gat.js` and `aag.js` before editing them. Detail: `Docs/AD_CTA_CHECK_20261223.md`, `Docs/GAT_QUIZ_PLAN_SCREEN_RECEIPT_20261221.md`.
+**[FUNNEL-FIX:2026-12-23:LIVE, one answer open:Claude:M6](https://claude.ai/artifact/YZEoKVQ76iKZR7MRFTj3C7).** Great Again T and Greens first screens live. Button labels changed on 23 ads; ads still approved, labels in Google review. Next: Dan's yes or no on the same labels for 39 paused January copies. ⚠ Pull live `gat.js` and `aag.js` before editing them. Detail: `Docs/AD_CTA_CHECK_20261223.md`.
 
 **[RA-42:R1:M2:Codex01a28f8c:2026-12-20:Dan-review](http://127.0.0.1:18444/)**
 
