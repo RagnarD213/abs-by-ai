@@ -78,6 +78,30 @@ class Bypass(unittest.TestCase):
         self.assertNotIn('claim_by', self.rows()[A])
 
 
+    def test_extra_slot_is_taken_back(self):
+        os.environ['EDITCAP_MAX'] = '2'
+        for j in (A, B):
+            self.assertEqual(ec.acquire(j)[0], 0)
+        self.assertEqual(ec.acquire(C)[0], 3)
+        self.state(C, state='active', active_since=9e9)            # what an old process did at 12:16:56
+        self.assertFalse(self.ask(C))
+        self.assertEqual([self.rows()[j]['state'] for j in (A, B, C)], ['active', 'active', 'paused'])
+        self.assertTrue(self.ask(A))
+        ec.release(A)
+        self.assertEqual(self.rows()[C]['state'], 'active')
+        self.assertTrue(self.ask(C))
+
+    def test_extra_running_step_finishes_first(self):
+        self.assertEqual(ec.acquire(A)[0], 0)
+        self.assertEqual(ec.acquire(B)[0], 3)
+        self.state(B, state='active', active_since=9e9)
+        reg, now = ec._load(), 9e9
+        run = {B: dict(live=1, running=1, production=1, last=0), A: dict(live=1, running=1, production=1, last=0)}
+        sh.trim(ec, reg, now, run)
+        self.assertEqual(reg['edits'][B]['state'], 'active')
+        sh.trim(ec, reg, now, {A: run[A]})
+        self.assertEqual(reg['edits'][B]['state'], 'paused')
+
     def test_busy_lock_is_queued_and_times_out(self):
         import fcntl, subprocess, sys, time
         path = str(ec.DIR/'registry.lock')

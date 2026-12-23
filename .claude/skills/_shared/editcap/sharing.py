@@ -169,7 +169,31 @@ def reconcile(ec, reg, now, rq, reservation):
     return available if enabled else [], unsafe
 
 
+def surplus(ec, reg):
+    """How many edits hold a slot beyond this Mac's known limit."""
+    cap = int(os.environ.get('EDITCAP_MAX') or ec._host_slots() or 0)
+    return max(0, sum(map(seated, reg['edits'].values())) - cap) if cap else 0
+
+
+def trim(ec, reg, now, rq):
+    """Whoever handed out a slot too many (an older process, a hand edit), take it back between steps:
+    newest first, urgent videos last. A running step always finishes; the edit resumes by itself."""
+    for _ in range(surplus(ec, reg)):
+        spare = [e for e in reg['edits'].values() if seated(e) and not held(e, rq.get(e['job'], {}))]
+        if not spare:
+            return
+        e = max(spare, key=lambda e: (not (e.get('priority') or ec.job_priority.urgent(e['job'])),
+                                      e.get('active_since') or e.get('since', 0), e['job']))
+        if e.get('loan'):
+            unlink(ec, reg, e, now)
+        e.pop('claim_by', None)
+        e.update(state='paused', since=now, paused_at=now, last_seen=now,
+                 reason='over the edit limit; resumes when a slot opens')
+        ec._note(reg, now, e['job'], 'paused', cause='over the edit limit', by=os.getpid(), cap=ec.CAP)
+
+
 def promote(ec,reg,now,rq,cal,reservation):
+    trim(ec,reg,now,rq)
     available, unsafe = reconcile(ec,reg,now,rq,reservation)
     edits=reg['edits']
     used=ec.occupancy(reg,rq)
@@ -206,10 +230,10 @@ def promote(ec,reg,now,rq,cal,reservation):
                 e.update(loan=available.pop(0)['job'],borrowed_at=now)
                 ec._note(reg,now,j,'borrowed',lender=e['loan'])
             else:
-                ec._note(reg,now,j,'restored')
+                ec._note(reg,now,j,'restored',by=os.getpid(),cap=ec.CAP,used=sorted(used))
         else:
             e.update(state='promoted',since=now,wake_sent=0,skips=0,reason='a slot freed; starting')
-            ec._note(reg,now,j,'promoted')
+            ec._note(reg,now,j,'promoted',by=os.getpid(),cap=ec.CAP,used=sorted(used))
 
 
 def signal(ec, job, action, attempt, number=None, digest=None, model=None, timeout=7200):

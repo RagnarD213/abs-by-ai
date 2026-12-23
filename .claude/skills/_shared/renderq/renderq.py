@@ -185,7 +185,7 @@ def admission(ticket):
         with ec._locked():
             reg=ec._load()
             entries=reg['edits']
-            if any(sharing.touched(e) or e.get('reservation_parked') for e in entries.values()):
+            if any(sharing.touched(e) or e.get('reservation_parked') for e in entries.values()) or sharing.surplus(ec,reg):
                 before=json.dumps(reg)
                 ec.settle(reg,*ec._context())
                 if before!=json.dumps(reg):
