@@ -625,6 +625,7 @@ picks by letter. On V2 he chose 7 from a shortlist of 11.
 other, so Dan sees the mix.
 
 Plan each Short's first 5 seconds as its own piece (VIDEO-RULES.md, "The first 5 seconds get the most effort", 2026-10-08).
+**Hard rule (Dan, 2026-12-23): before the first cut, put maximum effort into the intro clip.** View at least 10 real candidates in the vertical crop, rank them, open on the strongest moment, and record the choice and runners-up. A clip that only illustrates the words can still be boring. Full rule: [Attention-getting opening clip](../../../Docs/rules/video-editing.md#attention-getting-opening-clip-by-default-dan-2026-12-22).
 
 A short must **stand alone with its own reason to watch** — a complete idea, tip or story.
 **Every exercise it names is shown whole, briefly** (Dan, 2026-09-30, rule at the top of this file): list where each

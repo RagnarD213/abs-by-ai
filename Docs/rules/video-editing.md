@@ -6,6 +6,12 @@ Before review read “Every B-roll insert is corrected and checked in the finish
 
 Across all AI video editors (Claude, Codex, Gemini) and video formats, especially Shorts, Reels, TikToks, and paid ads, **open with an attention-getting visual clip from `0.00s` by default rather than starting on a plain talking-head camera scene**. Most of the time, the opening seconds should immediately hook the viewer visually with an eye-catching, relevant clip (such as a striking split-screen contrast, an intriguing prop or demo in motion, a bold visual payoff, or active action matching the hook) instead of opening on Dan talking to camera. Only start on a plain camera shot when there is a specific creative reason or Dan asks for it. Memory: `shorts-attention-getting-opener-clip`.
 
+**Hard rule for the first cut of every Short: maximum effort on the intro clip (Dan, 2026-12-23, SL-14; every AI and human editor).** Dan: *"on the first cut of Shorts, I want to put significant effort into finding an attention-getting intro clip. I feel like that's what a lot of our Shorts are missing. It just starts off boring, then people skip. We need to catch attention within those first 3 seconds and put maximum effort into finding a great intro clip that catches attention."* Having a clip at `0.00s` is not enough: a clip that only illustrates the words can still be boring.
+- **Before building Round 1, search for the opener as its own job.** Look at real frames from at least 10 candidates in the clip library (not titles or descriptions), in the vertical crop. Rank them on one question: would a stranger stop scrolling in the first second? Put the strongest moment of the winner on the very first frame.
+- **What has worked:** Dan looking his most ripped in the middle of a rep (flexed arm close-ups, shirtless with abs showing, cables and machines), sped up in fast motion where it adds energy, or two or three quick clips in a row with the most ripped first. Approved example: the incline dumbbell press (`B0697`) opening SL-14 Short 3.
+- **What Dan rejected as boring (SL-14 R1):** an AI man with his arm in a sling standing in a gym, and an AI man easing down stairs. Slow, low-energy AI scenes of strangers do not open a Short.
+- **Record it:** name the chosen opener, the runners-up and why it won in the build notes. The independent review judges the first 3 seconds separately. If the best candidate is only fine, keep looking or make one.
+
 
 ## Avoid AI-slop pill badges in video graphics (Dan, 2026-12-18)
 
