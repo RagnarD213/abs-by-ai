@@ -25,6 +25,7 @@ New rules: one dated home (core if universal, else pack + headings). One core tr
 - Google AI subscription (Gemini, Flow): any method from Claude or Codex since 2026-12-11; paid Gemini API and Vertex stay off. Victory stays paused. Report in chat.
 
 **video-editing.md**
+- First cut of every Short: maximum effort on the intro clip. View 10 or more real candidates, open on the one that stops a scroll in the first second (Dan, 2026-12-23).
 - Before editing, put CONTENT or AD on line 1 of tasks and handoffs. Long-form content gets only Shorts. Ads get vertical, square and 1-minute versions. Wrong kind? Stop before spending and tell Dan in one line. Only his words naming that video and format override this.
 - Before production check drives, shoot reports or Google Drive for spoken narration. If missing, mark the Edit Queue job `blocked` and ask Dan. Silent only on explicit current request.
 - Objects on a virtual counter? Round 1 starts with many fully realistic options. See video-editing.md.

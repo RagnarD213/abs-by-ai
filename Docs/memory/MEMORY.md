@@ -50,3 +50,4 @@ Read AGENTS.md and the matching Docs/rules/ packs first. Entries not listed here
 - [Execute Dan's picks](execute-dans-explicit-picks.md): build exactly what he names
 - [Allegations not facts](allegations-not-fact.md): never mentioned unless Dan asks
 - [Assessment symmetry](assessment-symmetry.md): one standard, swap test, results
+- [Maximum effort on the intro clip](shorts-attention-getting-opener-clip.md): 12-22/12-23 HARD RULE: first cut of every Short, view 10+ real candidates, open on the one that stops a scroll in the first second (Dan ripped mid-rep, fast motion); slow AI scenes are boring
