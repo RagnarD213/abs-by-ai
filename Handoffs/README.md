@@ -50,7 +50,6 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 
 
-- [Great Again T quiz: personalized plan screen](handoff-20261221-gat-quiz-plan-screen-gemini.md), Dec 21. **Moved from Gemini to Claude Dec 23. Do not start it.** Private preview built and tested; waits for Dan's approval. [Receipt](../Docs/GAT_QUIZ_PLAN_SCREEN_RECEIPT_20261221.md).
 - [Skydive • remaining Great Again T and All American Greens checkout tests](handoff-20261219-skydive-funnel-tests.md), Dec 19. **Dan starts when both funnels are ready.** Includes the two Greens live cases. The December 18 technical checklist is reference only. Do not run it separately.
 
 

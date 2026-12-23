@@ -11,6 +11,10 @@
   function track(name, props) {
     try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props || {}); } catch (e) {}
   }
+  /* a tap made before this script arrived */
+  function earlyTap(sel) { var t = window.__early; window.__early = 'done'; return t && t.matches && t.matches(sel) ? t : null; }
+  /* visits to an unpublished copy of the theme are marked, so tests never mix with real visitors */
+  try { if (window.Shopify && window.Shopify.theme && window.Shopify.theme.role !== 'main') window.posthog.register({ theme_preview: true }); else window.posthog.unregister('theme_preview'); } catch (e) {}
   function store(k, v) {
     try {
       if (v === undefined) return window.localStorage.getItem(k);
@@ -248,19 +252,36 @@
       stage.appendChild(shield);
 
       var ySound = false, yt = null, ytReady = false, pendingStart = false;
+      /* 2026-12-23: the prompt stays up until the film is really playing with sound. Before, a tap made while YouTube
+         was still loading hid the prompt and the film never started. */
+      var live = false, needTap = false, waitFrom = 0, tapAt = 0, retries = 0, stuckFrom = 0, loadSeen = false;
+      var sayBox = function (sub, main) {
+        var s1 = overlay && overlay.querySelector('.sound-sub'), m1 = overlay && overlay.querySelector('.sound-main');
+        if (s1) s1.textContent = sub;
+        if (m1) m1.textContent = main;
+      };
 
       var activateSound = function () {
         if (!yt || !ytReady) return;
+        waitFrom = Date.now();
         try {
-          if (!mutedPreviewSrc) yt.seekTo(0, true);
+          if (!mutedPreviewSrc || retries) yt.seekTo(0, true);
           yt.unMute();
           yt.setVolume(100);
           yt.playVideo();
         } catch (e) {}
       };
       var yStart = function () {
-        if (ySound) return;
-        ySound = true;
+        if (live) return;
+        if (!ySound) { ySound = true; tapAt = Date.now(); track(prefix + '_video_play'); }
+        else if (needTap) { needTap = false; retries++; }
+        else return;
+        sayBox('One second', 'Loading your video');
+        if (ytReady) activateSound();
+        else pendingStart = true;
+      };
+      var goLive = function () {
+        live = true;
         if (overlay) overlay.hidden = true;
         shield.hidden = true;
         if (pv) {
@@ -268,17 +289,31 @@
         }
         stage.classList.add('is-playing', 'sound-active');
         stage.setAttribute('data-sound', 'on');
-        track(prefix + '_video_play');
-        if (ytReady) activateSound();
-        else pendingStart = true;
+        track(prefix + '_video_started', { wait_ms: Date.now() - tapAt, retries: retries });
       };
-      stage.addEventListener('click', function () { if (!ySound) yStart(); });
+      stage.addEventListener('click', function () { if (!live) yStart(); });
       shield.addEventListener('click', function (e) { e.stopPropagation(); yStart(); });
 
       var checkTime = function () {
         if (!ySound || !yt || !ytReady || typeof yt.getCurrentTime !== 'function') return;
-        var t = 0;
-        try { t = yt.getCurrentTime() || 0; } catch (e) { return; }
+        var t = 0, st = -1, mu = true;
+        try { t = yt.getCurrentTime() || 0; st = yt.getPlayerState(); mu = yt.isMuted(); } catch (e) { return; }
+        if (!live) {
+          if (st === 1 && !mu && t > 0.05) { goLive(); }
+          else {
+            if (needTap || !waitFrom) return;
+            var now = Date.now();
+            if (st === 3) loadSeen = true;
+            if (st === 3 || (st === 1 && !mu)) stuckFrom = 0;
+            else if (!stuckFrom) stuckFrom = now;
+            if ((stuckFrom && now - stuckFrom > (loadSeen ? 1000 : 4000)) || now - waitFrom > 20000) {
+              needTap = true; stuckFrom = 0; loadSeen = false;
+              sayBox('Your video is ready', 'Tap for sound');
+              track(prefix + '_video_needs_tap', { state: st, muted: mu });
+            }
+            return;
+          }
+        }
         for (var i = 0; i < marks.length; i++) {
           if (t >= marks[i] && !hit[marks[i]]) {
             hit[marks[i]] = 1;
@@ -365,6 +400,7 @@
           document.head.appendChild(s);
         }
       }
+      if (earlyTap('.player-stage')) yStart();
       return { kind: 'youtube', start: yStart, checkTime: checkTime };
     }
 

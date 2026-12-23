@@ -2663,6 +2663,11 @@ def build():
     for ref in sorted(used_refs):
         copied.add(copy_optimized_asset(ref, THEME / 'assets'))
 
+    # first screens approved 2026-12-23 (early taps, sideways phones): keep them on every rebuild
+    sys.path.insert(0, str(HERE.parents[1] / '.claude/skills/design-sales-page/reference/funnel-first-screens-20261223'))
+    import fold
+    fold.apply(THEME, 'aag')
+
     # ---------------- write local preview HTML files
     if PREVIEW.exists():
         shutil.rmtree(PREVIEW)

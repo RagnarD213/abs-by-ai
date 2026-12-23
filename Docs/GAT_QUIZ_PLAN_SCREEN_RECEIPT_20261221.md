@@ -3,7 +3,7 @@
 Opened 2026-12-23, Claude (Opus 5.6), M6. Chat "GAT + AAG Funnel Fix". Dan moved the quiz job here from Gemini, which had not started it.
 Handoff: `Handoffs/handoff-20261221-gat-quiz-plan-screen-gemini.md`.
 
-**Status 2026-12-23: PRIVATE PREVIEW ONLY. Nothing is live. Waiting for Dan's approval.**
+**Status: LIVE since 2026-12-23 20:53:38 UTC (2:53 PM Central) on theme `196663869762`. Dan approved in chat: "Yes, put them live". Plan placement: Option 1, right under the video.**
 Review page (private to Dan): https://claude.ai/artifact/YZEoKVQ76iKZR7MRFTj3C7
 
 ## Where things are
@@ -50,10 +50,23 @@ Closing line for everyone: So I built this plan around your answers.
 - Combined with the Greens plan session's patch: same `aag.js` in either order. Quiz to video page, plan section right under the video, sound after a tap, ad tags kept in the browser, upright and sideways, no page errors.
 - **Not done: a real iPhone.** Phone access from the Mac needed Dan's click and he was away.
 
-## After Dan approves
+## Install, 2026-12-23
 
-1. Pull the live theme again and run `build.py`. If the Greens plan session (`Media/research/aag-plan-below-vsl-20261223/`, its `fold-in/apply_to_live.py`) installed first, run its script, then `build.py`, or the other way round: the result is identical (tested Dec 23). It does not touch `layout/aag.liquid`. Its pictures go up before the script. Keep `#hero-player-btn .player-poster`, `#A4`, `#A5`, `paintReveal` and `--sticky-h`.
-2. Push only the changed files to the live theme through the M2. Do not publish the whole preview theme. Do not use the old `deploy_live.sh` theme id.
-3. Repeat the 8 runs and the tap tests on the live pages, and confirm the new events arrive.
-4. If he says yes to the link change: point the L04, L05 and S05 quiz ads in campaign `24648468645` at the video page, keeping their tags. Nothing else in the campaign changes. The six plan ads (L07, L17, L20, L23, S11, S21) are already enabled.
-5. Fold the new code into the gat-letter source, take the line out of `Handoffs/README.md` OPEN, delete the board entry, and delete the preview theme.
+- Live files matched the build's starting copy before the push. 14 files pushed: 8 new assets first, then 2 layouts, 2 templates, `gat.js`, `aag.js`. All 14 byte-identical to the tested preview copy.
+- **Rollback:** the previous versions are on the M2 in `~/funnelfix_20261223/live-backup-before-install/`. Push back `layout/gat.liquid`, `layout/aag.liquid`, `templates/page.gat-sales.liquid`, `templates/page.gat-quiz.liquid`, `assets/gat.js`, `assets/aag.js`.
+- **Source:** the new code is in `gat-letter/live/gat.js` and `scripts/greens-funnel/live/aag.js`. Both `build_live.py` files call `funnel-first-screens-20261223/fold.py` for the layouts, templates, styles and pictures. `fold.py` output is byte-identical to the live files. A full Greens rebuild gave identical `aag.js`, sales and quiz templates and CSS. The Great Again T builder was not run end to end: its script text file is not on the M6.
+- Already true before this job: the live `layout/aag.liquid` has share-preview tags the Greens builder does not write. Pull the live layout before any Greens rebuild.
+- The preview theme `197756453186` was kept.
+
+## Tested on the live pages, 2026-12-23
+
+- 8 of 8 quiz-to-order runs, stopped before payment, no charge. Ad tags kept, no answers in analytics, no page errors.
+- 12 of 12 tap tests end with sound. One (Great Again T, 4G, tap at 4 s) took 25 s with a dozen browsers running at once; three repeats alone started in 0.4 s.
+- iPhone engine: a normal tap plays in 0.6 s, a first-instant tap needs one more tap. Greens upgrade videos 1 to 4 play.
+- PostHog: one marked visit (`utm_campaign=claude-live-check`, Georgetown) arrived in full: quiz view, 4 steps, finish, sales view, stays, `gat_video_started`, `aag_sales_video_started`. Events take a few minutes to show.
+- Not done: a real iPhone.
+
+## Open
+
+- Button labels on 23 ads: see `Docs/AD_CTA_CHECK_20261223.md`. Waits for Dan.
+- The Greens plan section waits for Dan in its own chat. Run its `apply_to_live.py` on the current live `aag.js`.

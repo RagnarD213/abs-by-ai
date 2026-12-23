@@ -11,6 +11,16 @@
   function track(name, props) {
     try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props || {}); } catch (e) {}
   }
+  /* a tap made before this script arrived */
+  function earlyTap(sel) { var t = window.__early; window.__early = 'done'; return t && t.matches && t.matches(sel) ? t : null; }
+  /* visits to an unpublished copy of the theme are marked, so tests never mix with real visitors */
+  try { if (window.Shopify && window.Shopify.theme && window.Shopify.theme.role !== 'main') window.posthog.register({ theme_preview: true }); else window.posthog.unregister('theme_preview'); } catch (e) {}
+  /* sent at once: these must arrive even if the visitor leaves in the first seconds */
+  function trackNow(name, props) {
+    try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props || {}, { send_instantly: true }); } catch (e) {}
+  }
+  var LAYOUT = { layout: window.innerWidth > window.innerHeight && window.innerHeight <= 520 ? 'sideways' : window.innerWidth < 768 ? 'upright' : 'wide',
+                 in_app: /iPhone|iPad/.test(navigator.userAgent) && !/Version\/|CriOS|FxiOS/.test(navigator.userAgent) || /; wv\)/.test(navigator.userAgent), screen: 'first-screen-2' };
   function store(k, v) { try { if (v === undefined) return window.localStorage.getItem(k); window.localStorage.setItem(k, v); } catch (e) { return null; } }
 
   /* Preserve campaign data between funnel pages without carrying unrelated query parameters. */
@@ -123,7 +133,17 @@
   };
   if ((campaignKeys.length && ['quiz', 'sales', 'order'].indexOf(page) !== -1) || page === 'order' || page === 'thanks') window.gatWithAds();
 
-  track('gat_' + (page || 'page') + '_view', { info: body.getAttribute('data-info') || undefined });
+  trackNow('gat_' + (page || 'page') + '_view', { info: body.getAttribute('data-info') || undefined, layout: LAYOUT.layout, in_app: LAYOUT.in_app, screen: LAYOUT.screen });
+
+  /* how long the page is really looked at (counts only while it is on screen) */
+  if (page === 'quiz' || page === 'sales') {
+    var stayed = 0, stays = [3, 10, 30], stayTimer = window.setInterval(function () {
+      if (document.visibilityState !== 'visible') return;
+      stayed++;
+      if (stays.length && stayed >= stays[0]) trackNow('gat_stay', { page: page, seconds: stays.shift(), layout: LAYOUT.layout });
+      if (!stays.length) window.clearInterval(stayTimer);
+    }, 1000);
+  }
 
   /* menu: close on a tap outside */
   var menu = $('details.menu');
@@ -145,22 +165,139 @@
     });
   });
 
+  /* ---------------- quiz answers -> short plan (2026-12-23) ----------------
+     Answers live only in this browser tab (sessionStorage). They are never sent to analytics.
+     Wording comes from the sales video, the sales letter and the approved ads. */
+  var PLAN = {
+    title: { y: 'Your Plan To Lose Belly Fat And Build Muscle After 40', n: 'Your Plan To Naturally Boost Your T' },
+    said1: {
+      y: ['You told me you’re ', 'over 40 and want to lose belly fat and build muscle', '. '],
+      n: ['You told me ', 'losing belly fat and building muscle after 40', ' isn’t your goal right now. ']
+    },
+    said2: {
+      y: ['You’d ', 'try a few simple food swaps', ', '],
+      n: ['You’re ', 'not sold on food swaps', ' yet, '],
+      s: ['You’re ', 'not sure about food swaps', ' yet, ']
+    },
+    said3: {
+      y: ['and you want ', 'your energy and drive back without more time in the gym', '.'],
+      n: ['and ', 'your energy and drive', ' aren’t what you’re worried about.'],
+      s: ['and you’re ', 'not sure you need more energy and drive', '.']
+    },
+    eggs: {
+      y: ['Make Your First Swap Tomorrow Morning', 'Stop throwing out the yolks. Eat whole eggs instead of egg whites. Then add one more swap every day.'],
+      n: ['Start With Just One Swap', 'Same breakfast, one change. Stop throwing out the yolks and eat the whole egg.'],
+      s: ['Try One Swap For A Week', 'Eat whole eggs instead of egg whites this week. Then decide on the rest.']
+    },
+    focus: {
+      y: ['Cut Back On The Shakes And Bars', 'If you’re trying to lose your gut, you’ve probably loaded up on protein. I’ll show you what to put back on your plate instead.'],
+      n: ['Stop Cooking With Butter', 'Cook the same dinner in a different oil. And that’s the smallest swap I’ve got.']
+    },
+    gym: {
+      y: ['Change Your Plate Before Your Workouts', 'Most of my problems came down to the foods I was eating. Eat less chicken breast and more steak before you add any gym time.'],
+      n: ['Keep Your Workouts The Same', 'This plan only changes what’s on your plate. Eat less chicken breast and more steak.'],
+      s: ['Try It At Dinner Tonight', 'Eat less chicken breast and more steak. I’ll show you why in the video.']
+    },
+    watch: {
+      y: ['Watch For The One Mineral', 'Your body literally cannot make T without it. I’ll show you which foods are loaded with it.'],
+      n: ['Don’t Take My Word For It', 'I put links to every one of the studies right below this video. Go and read them for yourself.'],
+      s: ['Start With The Egg Study', '30 men lifted weights for 12 weeks. One group ate whole eggs. The other ate egg whites. I’ll show you what happened.']
+    }
+  };
+  function planCode() {
+    try { var c = window.sessionStorage.getItem('gat_plan') || ''; return /^[yn][yns]{3}$/.test(c) ? c : ''; } catch (e) { return ''; }
+  }
+  function assetBase() {
+    var i = $('img[src*="gat-"]');
+    return i ? i.src.replace(/[^\/]*$/, '') : '';
+  }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+  function buildPlan(code, buttonText, onClick) {
+    var a = code.split(''), base = assetBase();
+    var sec = el('section', 'plan ph-no-capture');
+    sec.id = 'your-plan';
+    var wrap = el('div', 'plan-in');
+    wrap.appendChild(el('h2', '', PLAN.title[a[0]]));
+    var said = el('p', 'plan-said');
+    [PLAN.said1[a[0]], PLAN.said2[a[1]], PLAN.said3[a[2]]].forEach(function (s) {
+      said.appendChild(document.createTextNode(s[0])); said.appendChild(el('strong', '', s[1])); said.appendChild(document.createTextNode(s[2]));
+    });
+    said.appendChild(document.createTextNode(' So I built this plan around your answers.'));
+    wrap.appendChild(said);
+    var rows = [
+      [PLAN.eggs[a[1]], ['gat-food-food-egg-whites.jpg', 'Egg whites, crossed out'], ['gat-food-food-whole-eggs.jpg', 'Whole eggs']],
+      a[0] === 'y' ? [PLAN.focus.y, ['gat-plan-shake-bar.jpg', 'Protein shake and protein bar, crossed out'], ['?', 'Revealed in the video']]
+                   : [PLAN.focus.n, ['gat-food-food-butter.jpg', 'Butter, crossed out'], ['?', 'Revealed in the video']],
+      [PLAN.gym[a[2]], ['gat-food-food-chicken.jpg', 'Chicken breast, crossed out'], ['gat-food-food-steak.jpg', 'Steak']],
+      a[3] === 'y' ? [PLAN.watch.y, null, ['gat-plan-mineral.jpg', 'A blurred plate of food, revealed in the video', '?']]
+                   : a[3] === 'n' ? [PLAN.watch.n, null, ['gat-plan-studies.jpg', 'A published study shown in the video']]
+                   : [PLAN.watch.s, null, ['gat-plan-egg-study.jpg', 'An egg yolk from the video']]
+    ];
+    var ol = el('ol', 'plan-rows');
+    rows.forEach(function (r) {
+      var li = el('li'), pics = el('div', 'plan-pics' + (r[1] ? '' : ' one'));
+      [r[1], r[2]].forEach(function (p, i) {
+        if (!p) return;
+        var t = el('span', 'tile ' + (i === 0 ? 'less' : 'more'));
+        if (p[0] === '?') { t.className = 'tile q'; t.textContent = '?'; t.setAttribute('role', 'img'); t.setAttribute('aria-label', p[1]); }
+        else {
+          var im = el('img'); im.src = base + p[0]; im.alt = p[1]; im.width = 520; im.height = 520; t.appendChild(im);
+          if (p[2]) { t.className += ' veil'; t.appendChild(el('b', '', p[2])); }
+        }
+        pics.appendChild(t);
+      });
+      var tx = el('div', 'plan-tx');
+      tx.appendChild(el('h3', '', r[0][0])); tx.appendChild(el('p', '', r[0][1]));
+      li.appendChild(pics); li.appendChild(tx); ol.appendChild(li);
+    });
+    wrap.appendChild(ol);
+    var go = el('button', 'plan-go', buttonText); go.type = 'button';
+    go.addEventListener('click', onClick);
+    wrap.appendChild(go);
+    sec.appendChild(wrap);
+    return sec;
+  }
+
   /* ---------------- quiz ---------------- */
   if (page === 'quiz') {
-    var qs = CFG.quiz, cur = 0, started = false;
+    var qs = CFG.quiz, cur = 0, started = false, answers = '', lastTap = 0;
     var qEl = $('#question'), label = $('#progress-label'), bar = $('.progress'), fill = $('.progress span');
+    /* These ads promise the video, not a quiz. Their visitors also get a plain link straight to it. */
+    var skip = $('#quiz-skip');
+    if (skip && /(^|-)(l04|l05|s05)(-|$)/.test(campaign.utm_campaign || '')) {
+      skip.href = campaignLink(CFG.links.sales);
+      skip.hidden = false;
+      skip.addEventListener('click', function () { trackNow('gat_quiz_skip', { step: cur + 1 }); });
+    }
+    var planScreen = CFG.planMode === 'screen' || params.get('plan') === 'screen';
     $$('.answer').forEach(function (b) {
       b.addEventListener('click', function () {
-        if (!started) { started = true; track('gat_quiz_start'); }
+        var now = Date.now();
+        if (now - lastTap < 350) return;   /* a double tap must not answer two questions */
+        lastTap = now;
+        if (!started) { started = true; trackNow('gat_quiz_start'); }
+        if (cur >= qs.length) { cur = qs.length - 1; answers = answers.slice(0, cur); }   /* came back with the Back button: this tap changes the last answer */
+        answers += /^y/i.test(b.textContent.trim()) ? 'y' : /sure/i.test(b.textContent) ? 's' : 'n';
         cur++;
-        track('gat_quiz_step', { step: cur });
+        trackNow('gat_quiz_step', { step: cur });
         if (cur >= qs.length) {
-          track('gat_quiz_finish');
+          trackNow('gat_quiz_finish');
           store('gat_quiz_done', '1');
-          window.location.href = campaignLink(CFG.links.sales);
+          try { window.sessionStorage.setItem('gat_plan', answers); } catch (e) {}
+          var next = campaignLink(CFG.links.sales);
+          if (planScreen && planCode()) {
+            var box = $('.quiz-content');
+            box.parentNode.replaceChild(buildPlan(planCode(), 'Watch The Free Video', function () { trackNow('gat_quiz_result_click', { place: 'screen' }); window.location.href = next; }), box);
+            body.classList.add('has-plan');
+            window.scrollTo(0, 0);
+            trackNow('gat_quiz_result_view', { place: 'screen' });
+            return;
+          }
+          window.location.href = next;
           return;
         }
         var hid = $('.answer[hidden]'); if (hid) hid.removeAttribute('hidden');
+        body.classList.add('past-first');
         qEl.textContent = qs[cur];
         label.textContent = 'Question ' + (cur + 1) + ' of ' + qs.length;
         bar.setAttribute('aria-valuenow', cur + 1);
@@ -168,6 +305,8 @@
         qEl.focus({ preventScroll: true });
       });
     });
+    var early = earlyTap('.answer');
+    if (early) { early.style.opacity = ''; early.click(); }
   }
 
   /* ---------------- sales page ---------------- */
@@ -215,6 +354,13 @@
       });
       v.addEventListener('ended', function () { track('gat_video_end'); reveal('video-end'); });
     } else if (player && film && film.youtubeId) {
+      /* 2026-12-23: a silent loop of the film's own first 16 seconds plays until the tap, so YouTube's controls,
+         title and length never cover the opening. The prompt stays up until the film is really playing with sound. */
+      var pv = null, previewSrc = player.getAttribute('data-preview') || '';
+      var blockAuto = /[?&]noautoplay=1(&|$)/.test(window.location.search);
+      var boxSub = $('#soundBox .sb-sub'), boxMain = $('#soundBox strong');
+      var boxSay = function (sub, main) { if (boxSub) boxSub.textContent = sub; if (boxMain) boxMain.textContent = main; };
+
       var ytBox = document.createElement('div');
       ytBox.className = 'yt-box';
       var ytTarget = document.createElement('div');
@@ -224,15 +370,41 @@
       shield.className = 'yt-shield';
       shield.setAttribute('aria-hidden', 'true');
       player.insertBefore(ytBox, box);
+      if (previewSrc) {
+        player.classList.add('has-preview');
+        pv = document.createElement('video');
+        pv.className = 'gat-preview';
+        pv.muted = true; pv.defaultMuted = true; pv.playsInline = true; pv.loop = true; pv.preload = 'auto';
+        ['muted', 'playsinline', 'webkit-playsinline'].forEach(function (k) { pv.setAttribute(k, ''); });
+        pv.setAttribute('aria-hidden', 'true');
+        pv.src = previewSrc;
+        player.insertBefore(pv, box);
+        pv.addEventListener('playing', function () { if (phase === 'idle') boxSay('Your video is playing', 'Tap for sound'); });
+      }
       player.insertBefore(shield, box);
 
-      var yMarks = [30, 60, 120, 300, 600, 900], yHit = {}, ySound = false, yt = null, ytReady = false, pendingStart = false;
-      var blockAuto = /[?&]noautoplay=1(&|$)/.test(window.location.search);
+      var yMarks = [30, 60, 120, 300, 600, 900], yHit = {}, yt = null, ytReady = false;
+      var phase = 'idle', pending = false, needTap = false, tapAt = 0, waitFrom = 0, retries = 0, covering = false, stuckFrom = 0, loadSeen = false;
 
-      var activateSound = function () {
-        if (!yt || !ytReady) return;
+      /* phones in Low Power Mode refuse silent autoplay: say what is true */
+      var notPlaying = function () { if (phase === 'idle' && (!pv || pv.paused)) boxSay('Your video is ready', 'Tap to play'); };
+      if (pv && !blockAuto) {
+        var pp = pv.play();
+        if (pp && pp.catch) pp.catch(notPlaying);
+      } else notPlaying();
+
+      var dropPreview = function () {
+        covering = false;
+        if (!pv) return;
+        var old = pv; pv = null;
+        player.classList.add('film-on');
+        window.setTimeout(function () { try { old.pause(); old.removeAttribute('src'); old.load(); old.parentNode.removeChild(old); } catch (e) {} }, 350);
+      };
+
+      var go = function () {
+        waitFrom = Date.now();
         try {
-          yt.seekTo(0, true);
+          if (retries) yt.seekTo(0, true);
           yt.unMute();
           yt.setVolume(100);
           yt.playVideo();
@@ -240,44 +412,57 @@
       };
 
       var yStart = function () {
-        if (ySound) return;
-        ySound = true;
-        box.hidden = true;
-        shield.hidden = true;
-        player.classList.add('is-playing');
-        track('gat_video_play');
-        if (ytReady) activateSound();
-        else pendingStart = true;
+        if (phase === 'live') return;
+        if (phase === 'idle') { phase = 'starting'; tapAt = Date.now(); trackNow('gat_video_play'); }
+        else if (needTap) { needTap = false; retries++; }
+        else return;
+        boxSay('One second', 'Loading your video');
+        if (ytReady) go(); else pending = true;
       };
-
       box.addEventListener('click', yStart);
       shield.addEventListener('click', yStart);
 
+      var goLive = function (t) {
+        phase = 'live';
+        box.hidden = true;
+        shield.hidden = true;
+        player.classList.add('is-playing');
+        trackNow('gat_video_started', { wait_ms: Date.now() - tapAt, retries: retries });
+        if (pv && !pv.error && pv.readyState > 1 && t < 2.5) {
+          covering = true;   /* same footage, same moment, on top until YouTube's opening controls fade */
+          try { pv.loop = false; pv.currentTime = t + 0.08; var c = pv.play(); if (c && c.catch) c.catch(dropPreview); } catch (e) { dropPreview(); }
+        } else dropPreview();
+      };
+
       var checkTime = function () {
-        if (!ySound || !yt || !ytReady || typeof yt.getCurrentTime !== 'function') return;
-        var t = 0;
-        try { t = yt.getCurrentTime() || 0; } catch (e) { return; }
+        if (phase === 'idle' || !yt || !ytReady || typeof yt.getCurrentTime !== 'function') return;
+        var t = 0, st = -1, m = true;
+        try { t = yt.getCurrentTime() || 0; st = yt.getPlayerState(); m = yt.isMuted(); } catch (e) { return; }
+        if (phase === 'starting') {
+          if (st === 1 && !m && t > 0.05) { goLive(t); return; }
+          if (needTap || !waitFrom) return;
+          var now = Date.now();
+          if (st === 3) loadSeen = true;
+          if (st === 3 || (st === 1 && !m)) stuckFrom = 0;   /* loading or just starting: keep waiting */
+          else if (!stuckFrom) stuckFrom = now;
+          if ((stuckFrom && now - stuckFrom > (loadSeen ? 1000 : 4000)) || now - waitFrom > 20000) {   /* the browser held the sound back: ask for one more tap */
+            needTap = true; stuckFrom = 0; loadSeen = false;
+            boxSay('Your video is ready', 'Tap for sound');
+            track('gat_video_needs_tap', { state: st, muted: m });
+          }
+          return;
+        }
+        if (covering && t >= 3.6) dropPreview();
         for (var i = 0; i < yMarks.length; i++) {
           if (t >= yMarks[i] && !yHit[yMarks[i]]) { yHit[yMarks[i]] = 1; track('gat_video_watch', { seconds: yMarks[i] }); }
         }
         if (CFG.revealAt > 0 && t >= CFG.revealAt) reveal('video');
       };
-      window.setInterval(checkTime, 250);
+      window.setInterval(checkTime, 200);
 
       var mountYt = function () {
         if (yt || !window.YT || !window.YT.Player) return;
-        var vars = {
-          autoplay: blockAuto ? 0 : 1,
-          mute: 1,
-          playsinline: 1,
-          controls: 1,
-          rel: 0,
-          modestbranding: 1,
-          iv_load_policy: 3,
-          cc_load_policy: 0,
-          fs: 1,
-          enablejsapi: 1
-        };
+        var vars = { autoplay: 0, mute: 1, playsinline: 1, controls: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, fs: 1, enablejsapi: 1 };
         if (window.location.origin && window.location.origin !== 'null') vars.origin = window.location.origin;
         yt = new window.YT.Player('gatYtTarget', {
           host: 'https://www.youtube-nocookie.com',
@@ -296,31 +481,15 @@
                 var iframe = yt.getIframe && yt.getIframe();
                 if (iframe) iframe.setAttribute('title', 'Video: Daniel Rose, founder of SixPackAbs.com');
               } catch (e) {}
-              if (pendingStart) {
-                pendingStart = false;
-                activateSound();
-              } else if (!blockAuto) {
-                try { yt.mute(); yt.playVideo(); } catch (e) {}
-              }
+              if (pending) { pending = false; go(); }
             },
             onStateChange: function (ev) {
               var S = window.YT && window.YT.PlayerState;
               if (!S) return;
-              if (ev.data === S.PLAYING) {
-                if (!ySound) { try { yt.setOption('captions', 'track', {}); } catch (e) {} }
-                player.classList.add('is-playing');
-              } else if (ev.data === S.ENDED) {
-                if (!ySound) {
-                  try { yt.seekTo(0, true); yt.playVideo(); } catch (e) {}
-                } else {
-                  track('gat_video_end');
-                  reveal('video-end');
-                }
-              }
+              if (ev.data === S.PAUSED && covering) dropPreview();
+              else if (ev.data === S.ENDED && phase === 'live') { track('gat_video_end'); reveal('video-end'); }
             },
-            onError: function () {
-              player.classList.remove('is-playing');
-            }
+            onError: function () { dropPreview(); shield.hidden = true; box.hidden = true; player.classList.add('is-playing'); }
           }
         });
       };
@@ -328,12 +497,14 @@
       window.__gatPlayer = {
         getPlayer: function () { return yt; },
         isReady: function () { return ytReady; },
-        isSound: function () { return ySound; },
-        isPlaying: function () { return player.classList.contains('is-playing'); },
+        isSound: function () { return phase === 'live'; },
+        isPlaying: function () { return phase === 'live'; },
+        phase: function () { return phase + (needTap ? ':needs-tap' : ''); },
         start: yStart,
         checkTime: checkTime,
         revealAt: CFG.revealAt
       };
+      if (earlyTap('#player')) yStart();
 
       if (window.YT && window.YT.Player) {
         mountYt();
@@ -352,6 +523,28 @@
       }
     } else if (box) {
       box.setAttribute('aria-hidden', 'true'); box.tabIndex = -1;   /* no film yet: the poster stands in */
+    }
+
+    /* a visitor who took the quiz gets the plan the ad promised, right under the video */
+    var planTaken = planCode(), heroSec = $('section.hero');
+    if (planTaken && heroSec) {
+      var planSec = buildPlan(planTaken, 'Play The Video With Sound', function () {
+        trackNow('gat_quiz_result_click', { place: 'below' });
+        heroSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.__gatPlayer) window.__gatPlayer.start();
+      });
+      heroSec.parentNode.insertBefore(planSec, heroSec.nextSibling);
+      var ready = el('p', 'plan-ready', 'Your plan is ready. It’s right under this video.');
+      $('.stage').insertBefore(ready, $('.stage h1'));
+      var placePlan = function () { var o = $('#offer'); if (body.classList.contains('revealed') && o) o.parentNode.insertBefore(planSec, o.nextSibling); };
+      placePlan();
+      if (window.MutationObserver) new MutationObserver(placePlan).observe(body, { attributes: true, attributeFilter: ['class'] });
+      if (window.IntersectionObserver) {
+        var seenPlan = new IntersectionObserver(function (es) {
+          if (es.some(function (e) { return e.isIntersecting; })) { seenPlan.disconnect(); trackNow('gat_quiz_result_view', { place: 'below' }); }
+        }, { threshold: 0.25 });
+        seenPlan.observe(planSec);
+      }
     }
   }
 

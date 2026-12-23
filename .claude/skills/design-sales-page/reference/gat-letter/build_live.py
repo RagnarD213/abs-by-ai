@@ -306,6 +306,10 @@ def build():
     (THEME / 'assets/gat-pay.js').write_text(cfg(CFG['links'], pay_js))
     for a in assets:
         write_asset(a, THEME / 'assets')
+    # first screens approved 2026-12-23 (quiz plan, silent preview, sideways phones): keep them on every rebuild
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'funnel-first-screens-20261223'))
+    import fold
+    fold.apply(THEME, 'gat')
 
     # ---- the local preview: the same pages as plain files
     if PREVIEW.exists():
