@@ -12,6 +12,12 @@ goal images of Dan). Every video was read back after upload: processed, HD, embe
 
 | Ad | Version | Aspect | Length | Link | Approved? | Thumbnail |
 |---|---|---|---|---|---|---|
+| Artichoke Hearts vs Artichoke Leaves (The Bitter Leaf You Throw Away That Beats Bloating) | All American Greens S10 · RA-52 R1 | 9:16 | 0:56.99 | [Unlisted HD](https://youtu.be/5y0_8WpasGw) | yes (2026-12-22) | [Revised X4 installed and verified](RA52_AAG_S10_AD_SETUP_RECEIPT_20261223.md) |
+| Top 3 Green Superfoods You Need To Eat Every Day | All American Greens L01 · RA-36 R5 | 16:9 | 3:56.80 | [Unlisted HD](https://youtu.be/UY2M6Wc9-Do) | yes (2026-12-21) | [Round 1 X3 installed and verified](RA36_AAG_L01_AD_SETUP_RECEIPT_20261222.md) |
+| Top 3 Green Superfoods | All American Greens S05 · RA-47 R6 | 9:16 | 0:53.99 | [Unlisted HD](https://youtu.be/Fw2q7-uXtsE) | yes (2026-12-21) | [Round 1 X3 installed and verified](RA47_AAG_S05_AD_SETUP_RECEIPT_20261222.md) |
+| Are Vegans Healthier? | All American Greens S02 · RA-44 R5 | 9:16 | 0:53.12 | [Unlisted HD](https://youtu.be/SltZ9tQO9ME) | yes (2026-12-20) | [Round 1 X1 installed and verified](RA44_AAG_S02_AD_SETUP_RECEIPT_20261221.md) |
+| Stop Eating Artichoke Hearts! Eat This Instead | All American Greens L06 · RA-41 R5 | 16:9 | 1:57.08 | [Unlisted HD](https://youtu.be/wD590yuwyNM) | yes (2026-12-20) | [Round 1 X5 installed and verified](RA41_AAG_L06_AD_SETUP_RECEIPT_20261221.md) |
+| Stop Eating Broccoli! Eat This Instead | All American Greens L05 · RA-40 R3 | 16:9 | 2:13.33 | [Unlisted HD](https://youtu.be/XEVyu6Qj_-M) | yes (2026-12-20) | [Round 1 X4 installed and verified](RA40_AAG_L05_AD_SETUP_RECEIPT_20261220.md) |
 | Check Your Food Labels | All American Greens L02 · RA-37 R7 | 16:9 | 3:12.159 | [Unlisted HD](https://youtu.be/wVLNbvTSy3Y) | yes (2026-12-20) | [X4 revision D installed and verified](RA37_AAG_L02_AD_SETUP_RECEIPT_20261220.md) |
 | All American Greens VSL | WV-08 R12 | 9:16 | 25:27.19 | [Unlisted HD](https://youtu.be/M-fQKJHsmgc) | yes (2026-12-18) | [Fallback frame 1336.63s installed and verified](WV08_AAG_VSL_WEBSITE_SETUP_20261218.md) |
 | Gummy Bears vs. Greens Powder | All American Greens L04 · RA-39 R4 | 16:9 | 1:58.95 | [Unlisted HD](https://youtu.be/ErMLDcSsRNA) | yes (2026-12-17) | [Round 3 X3 installed and verified](RA39_AAG_L04_AD_SETUP_RECEIPT_20261217.md) |
@@ -19,7 +25,7 @@ goal images of Dan). Every video was read back after upload: processed, HD, embe
 | Yes or Nope: 3 Viral Detox Hacks | All American Greens S01 · RA-43 R7 | 9:16 | 0:54.62 | [Unlisted HD](https://youtu.be/RCEutGN_cEk) | yes (2026-12-17) | [Round 3 X2 installed and verified](RA43_AAG_S01_AD_SETUP_RECEIPT_20261217.md) |
 | Can This Green Powder Fight Hunger? | All American Greens S03 · RA-45 R6 | 9:16 | 0:45.45 | [Unlisted HD](https://youtu.be/nfK9A3y_ZWc) | yes (2026-12-16) | [Round 2 X2 installed and verified](RA45_AAG_S03_AD_SETUP_RECEIPT_20261216.md) |
 | The Scene, The Rewind, The Explanation | Great Again T L22 · RA-25 Round 19 | 16:9 | 3:03 | [Unlisted HD](https://youtu.be/gOEPpw2CI5I) | [Approved 2026-12-13](RA25_GAT_L22_AD_SETUP_RECEIPT_20261213.md) | [Round 2 X1](https://i.ytimg.com/vi/gOEPpw2CI5I/maxresdefault.jpg) |
-| Great Again T S13: How To Keep Your Gut After 40 | RA-34 Round 11 | 9:16 | 0:50.35 | [Unlisted HD](https://youtu.be/N36HQt874qM) | yes (2026-12-11) | [Round 3 X2 installed and verified](RA34_GAT_S13_AD_SETUP_RECEIPT_20261211.md) |
+| Great Again T S13: How To Keep Your Gut After 40 (`Why People Stay Overweight After 40`) | RA-34 Round 11 | 9:16 | 0:50.35 | [Unlisted HD](https://youtu.be/N36HQt874qM) | yes (2026-12-11) | Clothed kitchen frame #1 installed 2026-12-22 (replaced Round 3 X2 for Google Ads Clickbait retry) |
 | Ad 2 Stop Wasting Money On Nutritionists | Claude vertical of Muhammad's V2 | 9:16 | 4:37 | https://youtu.be/7XgHxn59Tsg | yes (09-08) | `ad2-vertical-7XgHxn59Tsg_C-jeans-black-9x16-FINAL.jpg` (set + read back 09-10) |
 | Ad 2 Stop Wasting Money On Nutritionists | Muhammad V2 HD | 16:9 | 4:37 | https://youtu.be/Dtk5knWM7c8 | editor final | `ad2-muhammad-16x9-Dtk5knWM7c8_C-jeans-black-FINAL.jpg` (set + read back 09-10) |
 | Ad 2 Stop Wasting Money On Nutritionists | Claude 1:1 square re-layout of Muhammad's V2 | 1:1 | 4:36 | https://youtu.be/hHiPzQKTzrg | yes (approved + finalized 09-12) | `ad2-square-hHiPzQKTzrg_C-jeans-black-1x1-FINAL.jpg` (built + set + read back 09-12) |
@@ -374,3 +380,35 @@ Paid placement is a local draft. Exclude from organic scheduling. [Setup receipt
 | All American Greens Upsell 1: Pre-Paid Packs | Round 5 | 9:16 | 9:16.589 | https://youtu.be/5zL-DM-cGCg | Dan, Dec 16 | One fallback frame at 106.51 seconds |
 
 Unlisted website hosting only. No organic distribution or campaign. [Setup receipt](WV09_AAG_PRE_PAID_PACKS_SETUP_20261216.md)
+
+## 2026-12-20 · RA-48 All American Greens S06
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| All American Greens S06: 3 Toxin-Containing Foods You Should Avoid (`3 Everyday Foods To Check`) | Codex R2 | 9:16 | 0:58.659 | https://youtu.be/-MR-C4O7vbs | Dan, 2026-12-20 | [Selected X5, 3 Toxin-Containing Foods To Avoid](https://i.ytimg.com/vi/-MR-C4O7vbs/sardefault.jpg) |
+
+Unlisted HD on `UC236gjadarHAhEhOMYNGJ9g`, English captions (`AUieDaalI6ver1UAZXUTUhR39xSAVsdBAP6FAo8KOMsplxVFR9sI6kzU`) serving, `containsSyntheticMedia: false`, private Drive backups verified. Added to Google Ads Demand Gen campaign `24652323751`, Shorts ad group `202992926797`, ad `835276953792` (asset `450194941699`, `ENABLED` / `REVIEW_IN_PROGRESS`). Exclude from organic scheduling. [Setup receipt](RA48_AAG_S06_AD_SETUP_RECEIPT_20261220.md)
+
+## 2026-12-21 · RA-46 All American Greens S04
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| All American Greens S04: Take The Detox Quiz (`Take The 30-Second Superfoods Quiz`) | Gemini R4 | 9:16 | 0:58.725 | https://youtu.be/E_UyDAFkxMQ | Dan, 2026-12-20 | [Selected X2-A, Take The Free Detox Quiz + SixPackAbs 4-step phone quiz](https://i.ytimg.com/vi/E_UyDAFkxMQ/sardefault.jpg) |
+
+Unlisted HD on `UC236gjadarHAhEhOMYNGJ9g`, English captions (`AUieDaa9LVndIbTlazH9iJkv9LwZemcF1QsCT1eXSB-BGlRFJrsVBh0s`) serving, `--synthetic true` set, private owner-only Drive backups verified. Added to Google Ads Demand Gen campaign `24652323751`, Shorts ad group `202992926797`, ad `835396435888` (asset `450287479415`, `ENABLED` / `REVIEW_IN_PROGRESS`, tracked quiz destination `https://shop.sixpackabs.com/pages/greens-quiz?utm_source=google&utm_medium=video_ad&utm_campaign=aag-s04&utm_content=9x16-r4`). Exclude from organic scheduling. [Setup receipt](RA46_AAG_S04_AD_SETUP_RECEIPT_20261220.md)
+
+## 2026-12-22 · RA-50 All American Greens S08
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| All American Greens S08: Why 90% Of Americans Must Detox (`Daily Organic Greens Mix`) | Gemini R4 | 9:16 | 0:57.624 | https://youtu.be/qwRAGbO7KS8 | Dan, 2026-12-21 | [Selected X7 Revised, Why 90% Of People Need To Detox](https://i.ytimg.com/vi/qwRAGbO7KS8/sardefault.jpg) |
+
+Unlisted HD on `UC236gjadarHAhEhOMYNGJ9g`, English captions (`AUieDabd9hAQ9CBKhzWNKuZPnD6Vz9mxxyI_qgyHb0GDumddZsXyX-Ox`) serving, `--synthetic false` set, private owner-only Drive backups verified. Added to Google Ads Demand Gen campaign `24652323751`, Shorts ad group `202992926797`, ad `835558826819` (asset `450636160497`, `ENABLED` / `REVIEW_IN_PROGRESS`, tracked greens destination `https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-s08&utm_content=9x16-r4`). Exclude from organic scheduling. [Setup receipt](RA50_AAG_S08_AD_SETUP_RECEIPT_20261221.md)
+
+## 2026-12-22 · RA-36 All American Greens L01
+
+| Ad | Version | Aspect | Length | YouTube | Approved | Thumbnail |
+|---|---|---|---|---|---|---|
+| All American Greens L01: Top 3 Superfoods That Detox Your Body (`Top 3 Green Superfoods You Need To Eat Every Day`) | Codex R5 | 16:9 | 3:56.803 | https://youtu.be/UY2M6Wc9-Do | Dan, 2026-12-21 | [Selected X3, Top 3 Green Superfoods You Need To Eat Every Day](https://i.ytimg.com/vi/UY2M6Wc9-Do/maxresdefault.jpg) |
+
+Unlisted HD on `UC236gjadarHAhEhOMYNGJ9g`, English captions (`AUieDaa5LsXg7qDDMoJklTey6tgv4Jr_1JvqcNORzf3ADmJju-AlKufg`) serving, `--synthetic false` set, private owner-only Drive backups verified. Added to Google Ads Demand Gen campaign `24652323751`, In-Stream ad group `204592528764`, ad `835558934840` (asset `450466445609`, `ENABLED` / `REVIEW_IN_PROGRESS`, tracked greens destination `https://shop.sixpackabs.com/pages/greens?utm_source=google&utm_medium=video_ad&utm_campaign=aag-l01&utm_content=16x9-r5`). Exclude from organic scheduling. [Setup receipt](RA36_AAG_L01_AD_SETUP_RECEIPT_20261222.md)
