@@ -5,6 +5,7 @@ Read AGENTS.md and the matching Docs/rules/ packs first. Entries not listed here
 - [Do the next step, contact support](do-the-next-step-and-contact-support.md): 11-05: do it yourself, open vendor support chat/tickets proactively (like ChatGPT); only hard limits stay Dan's
 - [Blocked step → Codex + Grokbot](blocked-step-handoff-codex-grokbot.md): 11-05/11-16: tool-blocked step = Claude runs the Codex CLI itself, never asks Dan to fire it; prohibited steps keep the two-AI handoff
 - [Explain simply](explain-simply.md): plain language, stepwise
+- [Emails sound human](emails-sound-human.md): 12-22: friendly line first, everyday wording, never a bare list of questions
 - [Pasted text](pasted-text-is-dans.md): Dan's, act on it
 - [Wrong-chat paste alert](wrong-chat-paste-alert.md): 11-16: paste clearly meant for another task → alert in one line before any work
 - [Credentials](autonomy-credentials-framing.md): Claude's limit, one line
