@@ -2,7 +2,7 @@
 
 **Current revision, 2026-09-25:** Use `Handoffs/handoff-20260925-ds18-remove-corner-title.md` with GPT-6 Sol at medium effort. The first-cut instructions below are historical and must not replace the approved R7 edit.
 
-**List 1 · organic dedicated short (raw only) · READY.** Read `00-RULES.md` first. Filmed on 8/28 **as a short**, not
+**List 1 · organic dedicated short (raw only) · UPLOADED.** Read `00-RULES.md` first. Filmed on 8/28 **as a short**, not
 cut from a long-form. It's a vertical original, so there's no parent video to wait for.
 
 ## Source

@@ -1,6 +1,6 @@
 # RO-06 — "How To Work Out At Home On A Budget": organic first cut from raw footage
 
-**List 1 · organic long-form · READY.** Read `00-RULES.md` first.
+**List 1 · organic long-form · UPLOADED.** Read `00-RULES.md` first.
 
 ## Source
 8/3 shoot (`/Volumes/Extreme/abs by ai 8:3 jeff chagrin shoot/main camera/`): **C1557–C1581** (25 clips, 0:09–2:02 each, about 31 min raw). C1581 is the outro (*"go to absbyai.com"*).

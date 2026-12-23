@@ -1,6 +1,6 @@
 # SL-09: Shorts from "My Honest Oura Ring Review After 1.5 Years" (Zeeshan Video 4)
 
-**List 2 · shorts from a finished long-form · READY.** Read `00-RULES.md` first. Added 2026-10-02 when Video 4 was set up for release.
+**List 2 · shorts from a finished long-form · UPLOADED.** Read `00-RULES.md` first. Added 2026-10-02 when Video 4 was set up for release.
 
 ## Source
 `Zeeshan Content Videos/my honest oura ring review - video 4/my honest oura ring review | zeeshan | 16x9 | video 4.mp4` (Zeeshan's Rev 3, Dan finalized as is, 19:47.5, 1920x1080, MD5 `5264285762af41f2a6644366e0bae7eb`). Also on the Extreme drive

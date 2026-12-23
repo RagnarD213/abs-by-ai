@@ -1,6 +1,6 @@
 # AV-05 — Ad 6 "You're Not Too Old To Get Abs. I'm Proof.": 9:16 vertical full + ≤0:59 cutdown
 
-**List 3 · ad variant · READY · replaces J15.** Read `00-RULES.md` first. Dan's approval of this job unblocks AS-04 (Ad 6 square).
+**List 3 · ad variant · UPLOADED · replaces J15.** Read `00-RULES.md` first. Dan's approval of this job unblocks AS-04 (Ad 6 square).
 
 ## What exists
 * 16:9 (Muhammad): `Muhammad Ad Videos/you're not too old to get abs i'm proof - ad 6/you're not too old to get abs i'm proof | muhammad | 16x9 | ad 6.mp4`,

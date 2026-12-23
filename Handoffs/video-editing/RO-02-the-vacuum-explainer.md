@@ -1,6 +1,6 @@
 # RO-02 — "The Vacuum: The Best Ab Exercise For Belly Fat": organic first cut from raw footage
 
-**List 1 · organic long-form · READY.** Read `00-RULES.md` first.
+**List 1 · organic long-form · UPLOADED.** Read `00-RULES.md` first.
 
 ## Source
 8/14 shoot (`/Volumes/Extreme/abs by ai 8:14 shoot | teleprompter ads, indoor talking content, outdoor workout content | jeff chagrin | dan rose/`): **C1614–C1629** (16 clips, 0:19–3:02 each, about 26:30 raw). C1614 opens *"The vacuum, the best ab exercise for people with belly fat, video number one."* C1629 is the outro. **C1625 is the live set**, which is also RO-03's source. C1615 (0:19) and C1627 (0:40) are unchecked, possibly false starts.

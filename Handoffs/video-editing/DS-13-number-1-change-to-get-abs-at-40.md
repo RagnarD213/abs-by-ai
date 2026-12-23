@@ -1,6 +1,6 @@
 # DS-13 — "The #1 Change I Made To Get Six Pack Abs At 40": dedicated talking short, first cut from raw footage
 
-**List 1 · organic dedicated short (raw only) · READY.** Read `00-RULES.md` first. Filmed on 8/28 **as a short**, not
+**List 1 · organic dedicated short (raw only) · FINALIZED.** Read `00-RULES.md` first. Filmed on 8/28 **as a short**, not
 cut from a long-form. It's a vertical original, so there's no parent video to wait for.
 
 ## Source

@@ -1,6 +1,6 @@
 # RO-07 — "Why You MUST Work Out Every Day": organic first cut from raw footage
 
-**List 1 · organic long-form · READY.** Read `00-RULES.md` first.
+**List 1 · organic long-form · UPLOADED.** Read `00-RULES.md` first.
 
 ## Source
 7/8 shoot (`/Volumes/Extreme/abs by ai 7:8 Jeff Chagrin shoot/main camera/`): **C1484 (3:06)** opens *"this video is why you must work out every day"* (intro takes), and **C1485 (27:22)** is the body. Around 20:40–25:15 it includes a **beginner 5-minute workout demonstration** (*"this one's for beginners… that makes five minutes"*).

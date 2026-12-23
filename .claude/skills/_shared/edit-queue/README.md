@@ -107,3 +107,9 @@ with quota or auth errors, that's why, and Dan needs his own client id set up.
 The existing artifact enumerates Dedicated Shorts subgroups. Spoken October23 Shorts use supported `Talking`; preserve actual shoot identity in `roll`, the master section and private intake map. An unsupported `sub` can hide a valid job. Search `10/23` for all30 Shorts and two long-forms. Access note: `Docs/OCTOBER23_SHARED_EDITOR_ACCESS.md`.
 
 `queue.py` defaults to the existing dedicated-client `gdrive_backup:` connection for the same status file. Override with `EDIT_QUEUE_DRIVE_REMOTE` if needed. A successful live Drive display is not a native fallback database write; mirror revisions remain pending until the documented version-guarded native writer succeeds.
+
+## Finished videos on the page (Dan, 2026-12-23)
+
+* The default view is **Still To Do**: `finalized` and `uploaded` jobs show only under their own buttons and carry no starter prompts.
+* When Drive is not connected, the page falls back to the artifact db plus `SNAPSHOT` in its own code; the highest `rev` wins per job. The db had stopped at Nov 18 and still called 39 finished videos Ready, so the snapshot was rebuilt from `jobs.json`. Whenever the page is republished, rebuild `SNAPSHOT` and `SNAPSHOT_DATE` again.
+* A `merge` that sets `state`, `rev` and `updated` and deletes `note`, `by` and `editor` is enough to correct an old db row: the snapshot or Drive fills in the rest.

@@ -1,6 +1,6 @@
 # RO-05 — "How I Make My Daily Salad": organic first cut from raw footage
 
-**List 1 · organic long-form · READY (recut).** Read `00-RULES.md` first.
+**List 1 · organic long-form · UPLOADED.** Read `00-RULES.md` first.
 
 > ⚠ **2026-09-23: Claude's cut was rejected as unpublishable.** Do not execute this doc's starter prompts. Use the from-scratch recut
 > handoffs instead: `Handoffs/handoff-20260923-ro05-recut-fable.md` (Claude, Fable 5.1 high) and

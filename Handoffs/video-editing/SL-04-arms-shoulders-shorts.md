@@ -1,6 +1,6 @@
 # SL-04: Shorts from "Arms & Shoulders Home Workout" (Zeeshan)
 
-**List 2 · shorts from a finished long-form · READY.** Read `00-RULES.md` first. Added 2026-09-22 at Dan's request.
+**List 2 · shorts from a finished long-form · UPLOADED.** Read `00-RULES.md` first. Added 2026-09-22 at Dan's request.
 
 ## Source
 `Zeeshan Content Videos/arms and shoulders home workout - video 2/arms and shoulders home workout | zeeshan | 16x9 | video 2.mp4` (Zeeshan's final, "Video2 Rev 3", 11:00). Zeeshan's audio: cut only, never re-processed.

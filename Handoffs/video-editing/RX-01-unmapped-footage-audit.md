@@ -1,6 +1,6 @@
 # RX-01 — Audit the raw footage nobody has mapped yet
 
-**List 1 · housekeeping · READY · low effort, no editing.** Read `00-RULES.md` §1 (the machine cap applies to Whisper).
+**List 1 · housekeeping · FINALIZED · low effort, no editing.** Read `00-RULES.md` §1 (the machine cap applies to Whisper).
 
 ## Why
 On 2026-09-16 the master list was built by transcribing every 8/28 talking/workout roll in full, plus the 7/8 rolls

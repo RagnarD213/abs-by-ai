@@ -1,7 +1,7 @@
 # SL-15: Shorts from "Spray Tanning Guide: How To Looksmax With A Spray Tan" (RO-19)
 
 **CONTENT, long-form (LFC): it gets Shorts cut from it and nothing else.**
-**List 2 · shorts from a finished long-form · READY.** Read `00-RULES.md` first. Added 2026-10-13 when RO-19 was set up for release.
+**List 2 · shorts from a finished long-form · UPLOADED.** Read `00-RULES.md` first. Added 2026-10-13 when RO-19 was set up for release.
 Task name: **`My First Spray Tan SFL R1`**.
 
 ## Updated 2026-10-17: release dates and count (Dan's calendars)

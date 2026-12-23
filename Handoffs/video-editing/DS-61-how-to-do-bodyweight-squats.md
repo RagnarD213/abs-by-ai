@@ -2,7 +2,7 @@
 
 # DS-61: "How To Do Bodyweight Squats", first cut from raw footage
 
-**Dedicated short · 10/15 shoot · READY.** Added 2026-10-16 at Dan's request. Read `00-RULES.md` first.
+**Dedicated short · 10/15 shoot · FINALIZED.** Added 2026-10-16 at Dan's request. Read `00-RULES.md` first.
 
 ## Source (10/15 shoot, called the 10/17 shoot in the planning docs)
 Folder: `/Volumes/Extreme/10:15 dan rose fitness shoot - green screen, outdoor shorts, outdoor b roll, studio backdrop/`

@@ -4,7 +4,7 @@
 > The build task follows `Handoffs/handoff-20261011-sl06-zepbound-shorts-pickups-and-build.md`, which replaces the
 > "propose segments" step and the starter prompts below. Category: CONTENT. Task name: "Top 5 Zepbound Tips SFC R1".
 
-**List 2 · shorts from a finished long-form · READY.** Read `00-RULES.md` first. Added 2026-10-01 when RO-12 was set up for release.
+**List 2 · shorts from a finished long-form · UPLOADED.** Read `00-RULES.md` first. Added 2026-10-01 when RO-12 was set up for release.
 
 ## Source
 `claude edited long form content/09 - Top 5 Zepbound Tips/Top 5 Zepbound Tips | claude | 16x9 | RO-12.mp4` (our own master, 9:11.42, SHA-256

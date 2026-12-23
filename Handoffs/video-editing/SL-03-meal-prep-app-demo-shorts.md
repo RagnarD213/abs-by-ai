@@ -1,6 +1,6 @@
 # SL-03: Shorts from RO-05 "How I Make My Daily Salad" (absorbs the Meal Prep app demo)
 
-**List 2 · shorts from a finished long-form · READY (2026-09-30): RO-05 is approved and queued public Sun Oct 18; no short posts before that.** Read `00-RULES.md` first.
+**List 2 · shorts from a finished long-form · FINALIZED: RO-05 is approved and queued public Sun Oct 18; no short posts before that.** Read `00-RULES.md` first.
 
 ## Source
 **Cut from the RO-05 master:** `claude edited long form content/08 - How I Make My Daily Salad (Fable recut)/How I Make My Daily Salad | claude round 4 | 16x9 | RO-05.mp4` (14:54, approved 2026-09-30) with its `.srt` and `.chapters.txt`. The old 3:48 `05 - Meal Prep Macro Tracking (app demo)` is superseded; do not cut from it.
