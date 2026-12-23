@@ -10,4 +10,16 @@
   [data-aag=sales] .player-stage .player-poster,[data-aag=sales] .player-stage .aag-preview-el,[data-aag=sales] .player-stage .yt-box,[data-aag=sales] .player-scrim{border-radius:7px;overflow:hidden}
   [data-aag=sales] .player-stage .sound-box-btn{left:calc(100% + 48px - 100vw);right:auto;top:40%;bottom:auto;transform:none;max-width:none;pointer-events:auto;cursor:pointer;width:min(300px,calc(100vw - 100svh*.5625 - 60px));min-width:min(300px,calc(100vw - 100svh*.5625 - 60px))}
   [data-aag=sales] main img,[data-aag=sales] main svg{filter:none}
+  /* quiz: question on the left, up to five answers on the right */
+  [data-aag=quiz] .header-inner{height:44px}
+  [data-aag=quiz] .quiz-stage{padding:10px 0 12px}
+  [data-aag=quiz] .quiz-stage .wrap-narrow{max-width:none;padding:0 24px}
+  [data-aag=quiz] .quiz-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,46%);grid-template-rows:auto auto auto 1fr;column-gap:26px;max-width:none;padding:12px 16px}
+  [data-aag=quiz] .quiz-frame>*{grid-column:1}
+  [data-aag=quiz] .quiz-meta{margin-bottom:6px}
+  [data-aag=quiz] .progress-segments{margin-bottom:10px}
+  [data-aag=quiz] .quiz-question{font-size:clamp(17px,5.6vh,24px);line-height:1.2;margin:0;text-align:left}
+  [data-aag=quiz] .quiz-answers{grid-column:2;grid-row:1/5;align-self:start;display:grid;gap:clamp(5px,1.8vh,8px);margin:0}
+  [data-aag=quiz] .quiz-answer-btn{min-height:clamp(40px,13vh,52px);padding:5px 14px;font-size:clamp(14px,4.2vh,17px);line-height:1.2;margin:0}
+  [data-aag=quiz] .quiz-note{align-self:end;margin:8px 0 0;font-size:13px;text-align:left}
 }

@@ -46,11 +46,13 @@ Closing line for everyone: So I built this plan around your answers.
 - 12 of 12 tap tests (4G and slow 4G, slow processor, tap at 0.4 to 4 s, upright and sideways, both products): film playing with sound. Slowest 10.9 s, most under 3 s.
 - iPhone browser engine (WebKit, YouTube in-app user agent): normal taps play in under 1.2 s. A tap in the first instant needs one more tap, prompt back in about 2 s.
 - Greens upgrade videos 1 to 4 play with sound.
+- Greens quiz sideways, with the Dec 11 questions from the Greens plan session (up to five answers): every answer visible at 750x390, 667x331 and 832x428. Before the fix, 0 or 1 showed.
+- Combined with the Greens plan session's patch: same `aag.js` in either order. Quiz to video page, plan section right under the video, sound after a tap, ad tags kept in the browser, upright and sideways, no page errors.
 - **Not done: a real iPhone.** Phone access from the Mac needed Dan's click and he was away.
 
 ## After Dan approves
 
-1. Pull the live theme again and run `build.py`. If the Greens plan session (`Media/research/aag-plan-below-vsl-20261223/`, its `fold-in/apply_to_live.py`) installed first, combine both `aag.js` and `layout/aag.liquid` patches.
+1. Pull the live theme again and run `build.py`. If the Greens plan session (`Media/research/aag-plan-below-vsl-20261223/`, its `fold-in/apply_to_live.py`) installed first, run its script, then `build.py`, or the other way round: the result is identical (tested Dec 23). It does not touch `layout/aag.liquid`. Its pictures go up before the script. Keep `#hero-player-btn .player-poster`, `#A4`, `#A5`, `paintReveal` and `--sticky-h`.
 2. Push only the changed files to the live theme through the M2. Do not publish the whole preview theme. Do not use the old `deploy_live.sh` theme id.
 3. Repeat the 8 runs and the tap tests on the live pages, and confirm the new events arrive.
 4. If he says yes to the link change: point the L04, L05 and S05 quiz ads in campaign `24648468645` at the video page, keeping their tags. Nothing else in the campaign changes. The six plan ads (L07, L17, L20, L23, S11, S21) are already enabled.
