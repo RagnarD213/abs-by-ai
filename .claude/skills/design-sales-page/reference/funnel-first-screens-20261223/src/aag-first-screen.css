@@ -1,0 +1,13 @@
+/* All American Greens first screens, 2026-12-23: a phone held sideways. Nothing here applies to an upright phone or a computer. */
+@media(orientation:landscape) and (max-height:520px){
+  [data-aag=sales] .header-sticky-wrap{position:static}
+  [data-aag=sales] .header-inner{height:44px}
+  [data-aag=sales] .hero-band{display:grid;grid-template-columns:1fr auto;column-gap:26px;padding:8px 24px 10px;overflow:hidden}
+  [data-aag=sales] .hero-headline-wrap{padding:2px 0 0;margin:0;max-width:none}
+  [data-aag=sales] .hero-headline{text-align:left;font-size:clamp(18px,7vh,29px);max-width:none;margin:0}
+  [data-aag=sales] .hero-player-wrap{padding:0;align-items:flex-end}
+  [data-aag=sales] .player-stage{height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:180px;max-height:none;width:auto;aspect-ratio:9/16;overflow:visible;border-radius:8px}
+  [data-aag=sales] .player-stage .player-poster,[data-aag=sales] .player-stage .aag-preview-el,[data-aag=sales] .player-stage .yt-box,[data-aag=sales] .player-scrim{border-radius:7px;overflow:hidden}
+  [data-aag=sales] .player-stage .sound-box-btn{left:calc(100% + 48px - 100vw);right:auto;top:40%;bottom:auto;transform:none;max-width:none;pointer-events:auto;cursor:pointer;width:min(300px,calc(100vw - 100svh*.5625 - 60px));min-width:min(300px,calc(100vw - 100svh*.5625 - 60px))}
+  [data-aag=sales] main img,[data-aag=sales] main svg{filter:none}
+}

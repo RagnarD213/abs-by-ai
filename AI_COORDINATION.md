@@ -28,6 +28,8 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
+**[FUNNEL-FIX:2026-12-23:Dan-review:Claude:M6](https://claude.ai/artifact/YZEoKVQ76iKZR7MRFTj3C7).** Great Again T quiz, plan and video page, plus two Greens fixes, as a private preview theme. Tests pass. Next: Dan's three answers in this chat, then install. ⚠ Greens plan session also patches `aag.js`: combine at install. Detail: `Docs/GAT_QUIZ_PLAN_SCREEN_RECEIPT_20261221.md`.
+
 **[RA-42:R1:M2:Codex01a28f8c:2026-12-20:Dan-review](http://127.0.0.1:18444/)**
 
 **RA-47:R2:M2:Codex01a28f8d:2026-12-19:Queued.**

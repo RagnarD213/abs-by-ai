@@ -1,0 +1,57 @@
+# Great Again T + All American Greens first screens: receipt
+
+Opened 2026-12-23, Claude (Opus 5.6), M6. Chat "GAT + AAG Funnel Fix". Dan moved the quiz job here from Gemini, which had not started it.
+Handoff: `Handoffs/handoff-20261221-gat-quiz-plan-screen-gemini.md`.
+
+**Status 2026-12-23: PRIVATE PREVIEW ONLY. Nothing is live. Waiting for Dan's approval.**
+Review page (private to Dan): https://claude.ai/artifact/YZEoKVQ76iKZR7MRFTj3C7
+
+## Where things are
+
+- Preview theme: `197756453186` "PREVIEW ONLY - Funnel first screens Dec 23", unpublished copy of live theme `196663869762` pulled 2026-12-23. View any store page with `?preview_theme_id=197756453186&pb=0`; leave with `?preview_theme_id=`.
+- Source: `.claude/skills/design-sales-page/reference/funnel-first-screens-20261223/` (`src/`, `build.py`, `push.sh`, `tests/`). Work folder with the live copy, pictures and preview clip: `Media/research/funnel-fix-20261223/` on the M6 (Media is not in git).
+- `build.py` patches a fresh copy of the live theme files. Every edit must match exactly once or it stops.
+- `live/gat.js` in the gat-letter source was brought level with the live store on 2026-12-23 (campaign links, captions off and the conversion code all present). It does not contain the new work yet.
+
+## What the preview changes
+
+1. **Phone held sideways** (`max-height:520px`, landscape): quiz, Great Again T video page and Greens video page use two columns so the buttons and the whole video fit.
+2. **Quiz:** promise line on top, both answers higher, egg picture, "Came for the video? Watch it now." only for `utm_campaign` with l04, l05 or s05.
+3. **Video page:** a silent clip of the film's first 16 seconds plays until the tap and for 3.6 seconds after, so YouTube's controls never cover Dan. The sound prompt moved up. The still picture no longer repeats the headline.
+4. **Early taps:** a tap before the script or player is ready is remembered. The prompt stays until the film is playing with sound, and asks for one more tap if the phone holds the sound back. Same fix in the shared Greens player (sales page and four upgrade pages).
+5. **Plan:** Option 1 (recommended), a section right under the video for quiz takers; it moves under the offer once the offer opens. Option 2, the plan on the quiz page after question 4 (`?plan=screen`, or `planMode:'screen'` in CFG).
+6. **Tracking:** `layout`, `in_app` and `screen` on the view events; `gat_stay` 3/10/30 s; `gat_video_started`, `gat_video_needs_tap`, `gat_quiz_skip`, `gat_quiz_result_view`, `gat_quiz_result_click`; quiz events sent at once (fast quiz takers were lost before). Preview visits carry `theme_preview: true`. Answers stay in the browser tab and are never sent.
+
+## Answer to plan table
+
+Question 1 has only Yes and No. Every plan has four rows in this order: question 2, question 1, question 3, question 4. 54 combinations.
+
+| Question | Yes | No | Not Sure |
+|---|---|---|---|
+| 1 heading | Your Plan To Lose Belly Fat And Build Muscle After 40 | Your Plan To Naturally Boost Your T | |
+| 1 opening | You told me you’re over 40 and want to lose belly fat and build muscle. | You told me losing belly fat and building muscle after 40 isn’t your goal right now. | |
+| 1 row | **Cut Back On The Shakes And Bars.** If you’re trying to lose your gut, you’ve probably loaded up on protein. I’ll show you what to put back on your plate instead. | **Stop Cooking With Butter.** Cook the same dinner in a different oil. And that’s the smallest swap I’ve got. | |
+| 2 opening | You’d try a few simple food swaps, | You’re not sold on food swaps yet, | You’re not sure about food swaps yet, |
+| 2 row | **Make Your First Swap Tomorrow Morning.** Stop throwing out the yolks. Eat whole eggs instead of egg whites. Then add one more swap every day. | **Start With Just One Swap.** Same breakfast, one change. Stop throwing out the yolks and eat the whole egg. | **Try One Swap For A Week.** Eat whole eggs instead of egg whites this week. Then decide on the rest. |
+| 3 opening | and you want your energy and drive back without more time in the gym. | and your energy and drive aren’t what you’re worried about. | and you’re not sure you need more energy and drive. |
+| 3 row | **Change Your Plate Before Your Workouts.** Most of my problems came down to the foods I was eating. Eat less chicken breast and more steak before you add any gym time. | **Keep Your Workouts The Same.** This plan only changes what’s on your plate. Eat less chicken breast and more steak. | **Try It At Dinner Tonight.** Eat less chicken breast and more steak. I’ll show you why in the video. |
+| 4 row | **Watch For The One Mineral.** Your body literally cannot make T without it. I’ll show you which foods are loaded with it. | **Don’t Take My Word For It.** I put links to every one of the studies right below this video. Go and read them for yourself. | **Start With The Egg Study.** 30 men lifted weights for 12 weeks. One group ate whole eggs. The other ate egg whites. I’ll show you what happened. |
+
+Closing line for everyone: So I built this plan around your answers.
+
+## Tested on the preview, 2026-12-23
+
+- 8 quiz-to-order runs (all Yes, all No, Yes then all Not Sure, two mixed; phone upright, sideways and computer; Option 1 and 2; Back and refresh): all pass. Ad tags reach the order page. No page errors. Stopped before payment, no charge.
+- 54 of 54 plans: four rows, pictures loaded, no overflow, no long dashes.
+- 12 of 12 tap tests (4G and slow 4G, slow processor, tap at 0.4 to 4 s, upright and sideways, both products): film playing with sound. Slowest 10.9 s, most under 3 s.
+- iPhone browser engine (WebKit, YouTube in-app user agent): normal taps play in under 1.2 s. A tap in the first instant needs one more tap, prompt back in about 2 s.
+- Greens upgrade videos 1 to 4 play with sound.
+- **Not done: a real iPhone.** Phone access from the Mac needed Dan's click and he was away.
+
+## After Dan approves
+
+1. Pull the live theme again and run `build.py`. If the Greens plan session (`Media/research/aag-plan-below-vsl-20261223/`, its `fold-in/apply_to_live.py`) installed first, combine both `aag.js` and `layout/aag.liquid` patches.
+2. Push only the changed files to the live theme through the M2. Do not publish the whole preview theme. Do not use the old `deploy_live.sh` theme id.
+3. Repeat the 8 runs and the tap tests on the live pages, and confirm the new events arrive.
+4. If he says yes to the link change: point the L04, L05 and S05 quiz ads in campaign `24648468645` at the video page, keeping their tags. Nothing else in the campaign changes. The six plan ads (L07, L17, L20, L23, S11, S21) are already enabled.
+5. Fold the new code into the gat-letter source, take the line out of `Handoffs/README.md` OPEN, delete the board entry, and delete the preview theme.

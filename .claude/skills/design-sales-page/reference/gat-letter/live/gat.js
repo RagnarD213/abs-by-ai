@@ -74,7 +74,7 @@
     }
     document.addEventListener('visitorConsentCollected', retry);
   };
-  window.gatAdsLabels = (CFG.ads && CFG.ads.labels) || {};
+  window.gatAdsLabels = CFG.ads.labels || {};
   window.gatFireAdsBatch = function (events, userData, onDone) {
     var done = false;
     var finish = function () {
@@ -133,6 +133,11 @@
 
   /* every buy button reports where it sits */
   $$('a.cta, a.cta2').forEach(function (a) {
+    if (page === 'sales' && campaignKeys.length) {
+      var target = new URL(a.href);
+      var orderUrl = new URL(CFG.links.order, window.location.href);
+      if (target.origin === orderUrl.origin && target.pathname === orderUrl.pathname) a.href = campaignLink(a.href);
+    }
     a.addEventListener('click', function () {
       var sec = a.closest('[data-sec]');
       var pos = a.closest('.offerbar') ? 'top-bar' : a.closest('#offer') ? 'offer-under-video' : sec ? 'letter-' + sec.getAttribute('data-sec') : 'other';
@@ -152,7 +157,7 @@
         if (cur >= qs.length) {
           track('gat_quiz_finish');
           store('gat_quiz_done', '1');
-          window.location.href = CFG.links.sales;
+          window.location.href = campaignLink(CFG.links.sales);
           return;
         }
         var hid = $('.answer[hidden]'); if (hid) hid.removeAttribute('hidden');
@@ -281,6 +286,9 @@
           height: '100%',
           playerVars: vars,
           events: {
+            onApiChange: function (ev) {
+              try { ev.target.setOption('captions', 'track', {}); } catch (e) {}
+            },
             onReady: function (ev) {
               yt = ev.target;
               ytReady = true;
@@ -299,6 +307,7 @@
               var S = window.YT && window.YT.PlayerState;
               if (!S) return;
               if (ev.data === S.PLAYING) {
+                if (!ySound) { try { yt.setOption('captions', 'track', {}); } catch (e) {} }
                 player.classList.add('is-playing');
               } else if (ev.data === S.ENDED) {
                 if (!ySound) {

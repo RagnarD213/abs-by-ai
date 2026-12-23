@@ -1,0 +1,106 @@
+/* Great Again T first screens, 2026-12-23. Loaded after gat.css / gat-quiz.css on the quiz and sales pages only. */
+
+/* ---- sales page: video first ---- */
+.player .gat-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0e1615;z-index:2;pointer-events:none;transition:opacity .3s ease}
+.player.has-preview .yt-box{z-index:1;opacity:1}
+.player.film-on .gat-preview{opacity:0}
+.player.has-preview .poster{object-fit:cover}
+.player .sound{top:44%}
+@media(max-width:767px){
+  [data-gat=sales] .strip-in{height:48px}
+  [data-gat=sales] .hero{padding-top:8px}
+}
+@media(min-width:768px){.player .gat-preview,.player.has-preview .poster{object-fit:contain;background:#000}}
+.plan-ready{text-align:center;color:#e3c481;font-size:15px;line-height:1.35;font-weight:600;margin:0 0 4px}
+
+/* this picture sits far down the letter; its shadow drew a black patch at the top of the page on iPhone-type browsers */
+.letter .reveal img{filter:none}
+
+/* ---- the plan ---- */
+.plan{background:#fbfbf8;color:#222b2b;border-bottom:1px solid #e0e4de}
+.plan-in{max-width:640px;margin:0 auto;padding:26px 20px 28px}
+.plan h2{font-size:25px;line-height:1.16;font-weight:750;letter-spacing:-.5px;margin:0 0 12px;text-wrap:balance}
+.plan-said{font-size:17px;line-height:1.5;margin:0 0 6px}
+.plan-rows{list-style:none;margin:0;padding:0}
+.plan-rows li{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:start;padding:16px 0;border-top:1px solid #e0e4de}
+.plan-rows li:first-child{border-top:0}
+.plan-pics{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.plan-pics.one{grid-template-columns:1fr}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;overflow:hidden;background:#fff;border:1px solid #dcdfd8;border-radius:5px}
+.one .tile{aspect-ratio:116/74}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile.less img{filter:saturate(.75);opacity:.8}
+.tile.less:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 2.5px),#c62f2f calc(50% - 2.5px),#c62f2f calc(50% + 2.5px),transparent calc(50% + 2.5px)),linear-gradient(to bottom right,transparent calc(50% - 2.5px),#c62f2f calc(50% - 2.5px),#c62f2f calc(50% + 2.5px),transparent calc(50% + 2.5px))}
+.tile.q{background:#192d31;color:#e3c481;font-size:34px;font-weight:800}
+.tile.veil b{position:absolute;inset:0;background:#0e161599;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;text-shadow:0 2px 10px #000a}
+.plan h3{font-size:18px;line-height:1.22;font-weight:750;letter-spacing:-.2px;margin:0 0 4px}
+.plan-tx p{font-size:16px;line-height:1.42;margin:0;color:#3a4544}
+.plan-go{display:block;width:100%;min-height:58px;margin-top:10px;font:750 18px Archivo,Arial,sans-serif;background:#ed811d;color:#1b231f;border:1px solid #cf6613;border-radius:5px;box-shadow:0 3px 0 #b85a14;cursor:pointer}
+@media(min-width:768px){
+  .plan-in{max-width:760px;padding:40px 24px 44px}
+  .plan h2{font-size:33px}
+  .plan-said{font-size:19px}
+  .plan-rows li{grid-template-columns:168px 1fr;gap:24px;align-items:center;padding:20px 0}
+  .plan h3{font-size:21px}
+  .plan-tx p{font-size:18px}
+  .plan-go{max-width:420px;margin:18px auto 0}
+}
+
+/* ---- quiz ---- */
+.quiz-promise{margin:0 0 18px}
+.quiz-promise strong{display:block;font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.3px;color:#172322}
+.quiz-promise span{display:block;margin-top:4px;font-size:16px;line-height:1.4;color:#4a5550}
+.quiz .quiz-content{padding-top:18px;min-height:0}
+.quiz .progress{height:16px}
+.quiz .quiz-label{margin:0 0 6px}
+.quiz h1{margin:20px 0 18px;min-height:0;font-size:27px}
+.past-first .quiz h1{min-height:159px}
+.quiz .answers{gap:12px}
+.quiz .quiz-skip{display:block;margin-top:18px;text-align:center;font-size:17px;line-height:1.4;color:#24484c;text-underline-offset:4px}
+.quiz .quiz-skip[hidden]{display:none}
+.quiz .quiz-pic{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 0}
+.quiz .quiz-pic img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border:1px solid #dcdfd8;border-radius:5px;background:#fff}
+.quiz-pic figcaption{grid-column:1/-1;text-align:center;font-size:16px;line-height:1.4;color:#4a5550}
+.past-first .quiz-pic,.past-first .quiz-promise span{display:none}
+.has-plan .quiz .plan{border:0}
+@media(max-width:374px){.quiz h1{font-size:24px}.past-first .quiz h1{min-height:142px}}
+@media(min-width:768px) and (min-height:521px){.quiz h1{font-size:32px}.past-first .quiz h1{min-height:114px}}
+
+/* ---- a phone held sideways: people tap from a full-screen YouTube ad ---- */
+@media(orientation:landscape) and (max-height:520px){
+  /* sales: headline and the sound button on the left, the whole video on the right */
+  [data-gat=sales] .site-top{position:static}
+  [data-gat=sales] .strip-in{height:44px}
+  [data-gat=sales] .hero{padding:8px 24px 10px;overflow:hidden}
+  [data-gat=sales] .hero-bg{display:none}
+  [data-gat=sales] .stage{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;column-gap:26px;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+  [data-gat=sales] .stage h1{grid-column:1;text-align:left;font-size:clamp(17px,6.2vh,26px);line-height:1.16;margin:2px 0 0;max-width:none}
+  [data-gat=sales] .plan-ready{grid-column:1;text-align:left;margin:0 0 2px}
+  [data-gat=sales] .stage:has(.plan-ready){grid-template-rows:auto auto 1fr}
+  [data-gat=sales] .player{grid-column:2;grid-row:1/-1;align-self:start;height:calc(100vh - 66px);height:calc(100svh - 66px);min-height:180px;width:auto;aspect-ratio:9/16;max-width:none;margin:0;overflow:visible;border-radius:4px}
+  [data-gat=sales] .player-fill{display:none}
+  [data-gat=sales] .player .sound{left:calc(100% + 48px - 100vw);right:auto;top:40%;bottom:auto;transform:none;width:min(320px,calc(100vw - 100svh*.5625 - 60px));padding:12px 14px}
+  .letter img,.letter svg{filter:none}
+  .plan-in{max-width:none;padding:18px 24px 22px}
+  .plan-rows{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+  .plan-rows li:nth-child(2){border-top:0}
+  .plan-go{max-width:360px;margin:8px 0 0}
+  /* quiz: question on the left, answers on the right */
+  body[data-gat=quiz]{background:#fbfbf8}
+  [data-gat=quiz] main.quiz{max-width:none;margin:0;border-radius:0;box-shadow:none;min-height:0}
+  [data-gat=quiz] .brand{height:44px;padding:0 24px}
+  [data-gat=quiz] .brand img{width:163px;height:26px}
+  [data-gat=quiz] .quiz-content{display:grid;grid-template-columns:1fr minmax(210px,40%);grid-template-rows:auto auto auto auto 1fr;column-gap:28px;padding:12px 24px 16px}
+  [data-gat=quiz] .quiz-content>*{grid-column:1}
+  [data-gat=quiz] .quiz-promise{margin-bottom:8px}
+  [data-gat=quiz] .quiz-promise strong{font-size:17px}
+  [data-gat=quiz] .quiz-promise span{font-size:14px;margin-top:2px}
+  [data-gat=quiz] .quiz-label{font-size:13px;margin-bottom:4px}
+  [data-gat=quiz] .progress{height:12px;padding:2px}
+  .past-first[data-gat=quiz] .quiz h1,[data-gat=quiz] .quiz h1{font-size:clamp(18px,6.4vh,26px);margin:10px 0 0;min-height:0}
+  [data-gat=quiz] .answers{grid-column:2;grid-row:1/5;align-self:start;gap:10px}
+  [data-gat=quiz] .answer{min-height:56px;height:clamp(46px,17vh,64px);min-height:0}
+  [data-gat=quiz] .quiz-skip{grid-column:2;grid-row:5;margin-top:12px;font-size:16px}
+  [data-gat=quiz] .quiz-pic{display:none}
+}
+@media(prefers-reduced-motion:reduce){.player .gat-preview{transition:none}}
