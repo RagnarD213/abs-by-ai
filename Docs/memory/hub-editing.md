@@ -17,6 +17,7 @@ Second-level memory index, split out of MEMORY.md on 2026-11-01 so that file loa
 - [Long-form green-screen standard](longform-greenscreen-standard.md): LOCKED 10-30: Celebrity Ozempic R5 is how every long-form green-screen film is built
 - [Green-screen backgrounds](green-screen-background-cycle.md): LOCKED 10-27 for long-form: greenscreen-bg template; reaction Shorts keep Codex R5
 - [Reaction format](greenscreen-reaction-format.md): LOCKED 10-25: Bill Maher Codex R5 sequence, title, colour; no fixed green-screen AI since 10-27 (lean: Claude long-form, Codex Shorts)
+- [Dan's skin color targets](dan-skin-color-targets.md): 12-23: he rejected a warm grade as too orange; fit color to approved ads and VSL numbers, tank included
 - [Chroma key standard](chroma-key-standard.md): 10-21: Claude DS-40 R2 key is the house key (replaces Codex R3)
 - [Key efficiency](chroma-key-efficiency.md): keys cheap like Codex; excerpts + key once (10-24)
 - [10/15 shoot](shoot-1015-format.md): lav left only, clips; roll map
