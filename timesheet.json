@@ -1,5 +1,13 @@
 {
-  "active": null,
+  "active": {
+    "startedAt": "2026-12-26T22:07:40.277Z",
+    "segments": [
+      {
+        "from": 0,
+        "task": null
+      }
+    ]
+  },
   "entries": [
     {
       "start": "2026-12-22T20:13:06.239Z",
