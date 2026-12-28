@@ -1,0 +1,53 @@
+/* ---- quiz, 2026-12-28: one screen. The still gives way first, so the question and every answer always fit. ---- */
+body[data-gat=quiz]{background:#fbfbf8}
+[data-gat=quiz] main.quiz{max-width:none;width:100%;min-height:0;background:#fbfbf8}
+.quiz-screen{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.quiz .brand{flex:none;height:46px}
+.quiz .quiz-content{flex:1;display:flex;flex-direction:column;padding:0;min-height:0}
+.quiz-hero{flex:1 1 auto;display:flex;flex-direction:column;background:#172322;color:#fff;min-height:0}
+.hero-pic{flex:1 1 0;min-height:64px;max-height:48vw;width:100%;height:auto;object-fit:cover;object-position:50% 12%;background:#0e1615}
+.hero-words{flex:none;padding:12px 20px 15px;text-align:center}
+.hero-head{font-size:25px;line-height:1.13;font-weight:800;letter-spacing:-.5px;margin:0;text-wrap:balance}
+.hero-line{font-size:16px;line-height:1.35;color:#d9e1dc;margin:6px 0 0!important;text-wrap:balance}
+.quiz-ask{flex:none;padding:13px 20px 20px;background:#fbfbf8}
+.quiz-step{display:flex;align-items:center;gap:12px}
+.quiz .quiz-label{flex:none;margin:0;font-size:15px;line-height:1.3;color:#4a5550}
+.quiz .progress{flex:1;height:12px;padding:2px;margin:0}
+.quiz h1,.past-first .quiz h1{min-height:0;margin:12px 0 14px;font-size:25px;line-height:1.16;letter-spacing:-.5px}
+.quiz h1:focus{outline:none}
+.quiz .answers{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:0}
+.quiz .answer{min-height:58px;height:auto;margin:0;padding:8px;font-size:19px}
+.quiz .answer:first-child{grid-column:1/-1}
+body:not(.past-first) .quiz .answer:nth-child(2){grid-column:1/-1}
+.quiz .quiz-skip{display:block;margin-top:14px;text-align:center;font-size:17px;line-height:1.35;color:#24484c;text-underline-offset:4px}
+.quiz .quiz-skip[hidden],.past-first .quiz .quiz-skip{display:none}
+.has-plan .quiz .plan{border:0}
+.has-plan .quiz-screen{min-height:0}
+/* longer questions: the line steps aside, the headline and the still stay */
+.past-first .hero-line{display:none}
+.past-first .hero-words{padding:9px 20px 11px}
+.past-first .hero-head{font-size:21px}
+@media(max-height:620px) and (orientation:portrait){.hero-head{font-size:22px}.hero-line{font-size:15px;margin-top:4px!important}.hero-words{padding:9px 16px 11px}.quiz h1,.past-first .quiz h1{font-size:22px;margin:9px 0 11px}.quiz .answer{min-height:52px}.quiz-ask{padding:10px 18px 13px}.quiz .answers{gap:9px}.quiz .quiz-skip{margin-top:9px}}
+@media(max-width:350px){.hero-head{font-size:20px}.quiz h1,.past-first .quiz h1{font-size:20px}.hero-line{font-size:15px}}
+/* sideways phones and computers: the ad still on the left, the question on the right */
+@media(orientation:landscape),(min-width:768px){
+  .quiz .quiz-content{display:grid;grid-template-columns:1fr 1fr}
+  .quiz-hero{justify-content:center}
+  .hero-pic{max-height:none}
+  .quiz-ask{display:flex;flex-direction:column;justify-content:center;padding:14px 26px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .quiz .brand{height:42px;padding:0 22px}.quiz .brand img{width:163px;height:26px}
+  .hero-words{padding:9px 18px 12px}.hero-head,.past-first .hero-head{font-size:21px}.hero-line{font-size:15px;margin-top:4px!important}
+  .quiz h1,.past-first .quiz h1{font-size:clamp(18px,5.9vh,23px);margin:10px 0 12px}
+  .quiz .answer{min-height:0;height:clamp(48px,14.5vh,58px)}.quiz .answers{gap:10px}
+  .quiz-ask{padding:8px 24px 10px}.quiz .quiz-skip{margin-top:9px;font-size:16px}
+}
+@media(min-width:768px) and (min-height:521px){
+  .quiz-screen{min-height:0}
+  .quiz .quiz-content{max-width:1080px;width:100%;margin:36px auto 44px;flex:none;border:1px solid #dcdfd8;border-radius:6px;overflow:hidden;min-height:470px}
+  .hero-pic{min-height:250px;flex:1 1 250px;object-position:50% 20%}
+  .hero-words{padding:20px 28px 26px}.hero-head,.past-first .hero-head{font-size:31px}.hero-line,.past-first .hero-line{display:block;font-size:18px}
+  .quiz-ask{padding:28px 36px}.quiz h1,.past-first .quiz h1{font-size:30px;margin:20px 0 24px;min-height:140px}
+  .quiz .answer{min-height:64px;font-size:21px}
+}

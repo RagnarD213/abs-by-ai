@@ -80,6 +80,22 @@ People with an ad click ID, Georgetown tests excluded. Before = Dec 18 to launch
 - 12 people were still watching at 5 minutes or later, 6 reached the offer. No Great Again T order page visit, no purchase.
 - Quiz: 4 of the 5 who started finished it. Getting the first answer is still the weak point.
 
+## Round 2, quiz first screen: DRAFT, waiting for Dan's yes (2026-12-28)
+
+Dan, 2026-12-28: "Yes, draft it". Nothing is on the store yet, live or preview. Review page: same link as above, top section, with a tap-through preview.
+
+- **Why:** of 51 ad visitors since Dec 23, 43 stayed 3 s or more and 27 of those left before 10 s; 5 answered. 22 came from L23 (Frog Study), 19 from the remarketing campaign. Three visitors tapped the logo to get around the quiz to the video.
+- **What:** a still from the ad he tapped, that ad's promise as the headline, then question 1 in a white card. The four questions, their order and the plan are unchanged: L07, L17, L20, L22, L23 and S05 show question 1 on a phone inside the ad.
+- **Versions**, picked from the ad code in `utm_campaign` or `utm_content` (remarketing copies carry it in `utm_content`): L23 S21 frog studio; L07 low-fat table; L04 white kitchen; everything else brown kitchen. Free-video wording and the "Came for the video?" link: L04, L05, L22, S05.
+- **Fixes on the way:** that link never showed for L22 or for remarketing copies.
+- **Design:** Astra (gpt-6.3-astra, High), from a brief with the wording locked. Claude wrote the words and built it into the theme files.
+- **Tracking:** `gat_quiz_view` gets `ad`, `promise` and `screen: quiz-ad-match`; `gat_quiz_start` gets `ad` and `promise`. Answers are still never sent.
+- **Source:** `.claude/skills/design-sales-page/reference/funnel-first-screens-20261223/quiz-r2/`. Work folder on the M6: `Media/research/funnel-fix-20261223/quiz-r2/` (`python3 build.py` writes `out/`).
+- **Tested on the M6 with the live store pages and only the quiz files swapped locally:** 13 screen sizes x 4 questions x 2 versions, 40 WebKit checks, 30 live ad links, 5 runs to the offer, early tap, double tap, Back, menu, slow 4G speed equal to live.
+
+**To put it live after his yes:** confirm the live files still match `theme-new/`, back them up, push `assets/gat-quiz-*.webp` (4) first, then `assets/gat-first-screen.css`, `assets/gat.js`, `layout/gat.liquid`, `templates/page.gat-quiz.liquid`. Rerun `tests/` on the live page and fold the change into `gat-letter/live/gat.js` and `fold.py`. Store access: the M2's Shopify command-line tool (M2 was unreachable on 2026-12-28; the M6 is not signed in).
+**Then measure:** first answer rate against 5 of 51, after about 100 ad visitors.
+
 ## Open
 
 - Button labels: finished, `Docs/AD_CTA_CHECK_20261223.md`.
