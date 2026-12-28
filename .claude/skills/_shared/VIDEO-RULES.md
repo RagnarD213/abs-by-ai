@@ -411,6 +411,11 @@ Dan approved this for all video edits: same video and same AI means the next rou
 
 ## Review pages: Full screen opens the video in VLC (Dan, 2026-11-16)
 
+**December 28, 2026, Dan:** "Always include a link to open full screen in VLC going forward on review pages".
+Give Dan a visible **Open full screen in VLC** control on every Mac review page, including private hosted
+reviews opened on the Mac. Link the selected video at the current time through the local review player.
+Keep native full screen on phones. Verify the selected source and time without launching audio in silent checks.
+
 Dan: "the full screen control on the video player on the review pages is NOT working ... make a robust fix that works and
 makes all review pages functional going forward." The Claude app's side pane refuses true full screen, so a page's own
 button could only stretch the video inside the pane. Since 2026-11-16 the shared `review_player.js` (injected into every

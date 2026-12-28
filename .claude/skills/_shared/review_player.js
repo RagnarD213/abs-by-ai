@@ -313,7 +313,7 @@
     return j;
   }
   async function open(v, fallback) {
-    if (busy || Date.now() - openedAt < 2500) return;     // one click opens VLC once
+    if (!owner() || busy || Date.now() - openedAt < 2500) return;     // one click opens VLC once
     busy = true; openedAt = Date.now();
     try { await openExternal(v); }
     catch (e) { failedAt = Date.now(); if (fallback) fallback(); else toast('Full screen could not open: ' + e.message); }
@@ -346,6 +346,22 @@
   // click capture above: VLC in owner mode). Double-click and the F key do the same. Plus the small hover chip.
   function enableNative() {
     let vids = []; try { vids = [...document.querySelectorAll('video')]; } catch (_) { return; }
+    const label = 'Open full screen in VLC';
+    // Custom layouts can supply their own control, including one shared by several sources.
+    if (vids.length) {
+      const bar = document.querySelector('.review-audio-workflow');
+      if (bar && !bar.querySelector('[data-abs-vlc]')) {
+        const link = document.createElement('button');
+        link.type = 'button'; link.textContent = label;
+        link.setAttribute('data-abs-vlc', '');
+        link.setAttribute('data-review-fullscreen', '');
+        link.style.cssText = 'background:#15362e;color:white;border:0;border-radius:6px;padding:10px 14px;font:600 14px system-ui;cursor:pointer';
+        bar.prepend(link);
+      }
+      for (const btn of document.querySelectorAll('[data-review-fullscreen]')) {
+        if (!btn.children.length && /^\s*full\s*-?\s*screen\s*$/i.test(btn.textContent)) btn.textContent = label;
+      }
+    }
     vids.forEach(v => {
       const list = (v.getAttribute('controlslist') || '').split(/\s+/).filter(x => x && x.toLowerCase() !== 'nofullscreen');
       list.push('nofullscreen');
@@ -353,7 +369,7 @@
       if (v.hasAttribute('data-abs-fs-nobutton') || v.__absFsButton || !v.parentNode) return;
       const next = v.nextElementSibling;
       if (next && next.hasAttribute && next.hasAttribute('data-review-fullscreen')) { v.__absFsButton = next; return; }
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = '⤢ Full screen';
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
       b.setAttribute('data-review-fullscreen', v.id || ''); b.setAttribute('data-abs-fs-button', '');
       b.style.cssText = 'display:inline-block;margin:6px 0 2px;padding:5px 12px;border-radius:8px;border:1px solid #4aa3ff;' +
         'background:#0b1e33;color:#fff;font:600 13px system-ui;cursor:pointer';
@@ -369,7 +385,7 @@
   function showChip(v) {
     if (!owner() || !visible(v)) return;
     if (!chip) {
-      chip = document.createElement('button'); chip.type = 'button'; chip.textContent = '\u2922 Full screen';
+      chip = document.createElement('button'); chip.type = 'button'; chip.textContent = 'Full screen in VLC';
       chip.setAttribute('data-abs-fs-chip', '');
       chip.style.cssText = 'position:fixed;z-index:2147483646;padding:5px 9px;border-radius:8px;border:1px solid #4aa3ff;' +
         'background:#0b1e33e6;color:#fff;font:600 12px system-ui;cursor:pointer';
@@ -380,7 +396,7 @@
     }
     chipVideo = v; clearTimeout(chipHide);
     const r = v.getBoundingClientRect();
-    chip.style.top = Math.max(4, r.top + 8) + 'px'; chip.style.left = Math.max(4, r.right - 112) + 'px'; chip.style.display = 'block';
+    chip.style.top = Math.max(4, r.top + 8) + 'px'; chip.style.left = Math.max(4, r.right - 170) + 'px'; chip.style.display = 'block';
   }
   document.addEventListener('mouseover', e => {
     const v = e.target && e.target.closest ? e.target.closest('video') : null;
@@ -409,7 +425,7 @@
   if (typeof navigator === 'undefined' || !/\bClaude\//.test(navigator.userAgent || '')) return;
   function add() {
     const bar = document.querySelector('.review-audio-workflow');
-    if (!bar || bar.querySelector('[data-abs-panel-sound]') || !document.querySelector('video')) return !!bar;
+    if (!bar || bar.querySelector('[data-abs-panel-sound], [data-abs-vlc]') || !document.querySelector('video')) return !!bar;
     const btn = document.createElement('button');
     btn.type = 'button'; btn.setAttribute('data-review-fullscreen', ''); btn.setAttribute('data-abs-panel-sound', '1');
     btn.textContent = 'No sound? Play in VLC with sound';
