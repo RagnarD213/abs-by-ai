@@ -8,7 +8,9 @@ Dan's rule: ads that promise the quiz open the quiz, ads that promise a video op
 
 **New Greens ads:** `dgen-aag-add-ad.js` now picks Start now for a `/greens-quiz` link and Watch now otherwise (`cta` in the config overrides). `dgen-gat-add-ad.js` (local only, not on GitHub) still always uses Watch now: set Start now by hand for a new Great Again T ad that promises the quiz.
 
-**Open, waits for Dan: the paused January campaigns.** GAT `24671803411` and AAG `24660555969` hold 50 copies of these ads; 39 still have the old labels (7 to Start now, 32 to Watch now). Google accepted the change in a validate-only run; nothing saved. On a yes: `mutate Docs/ad-cta-20261223/january-39-labels-not-applied.json`. It does not enable anything.
+**January campaigns: done, nothing left (read back 2026-12-28).** Dan said yes on 2026-12-23 to the same labels on 39 copies. 16 Greens copies were matched by the January launch chat on 2026-12-25; the other 23 sat in the two "Ad viewers" groups, which were removed on 2026-12-23. All 54 ads in the four remaining groups of GAT `24671803411` and AAG `24660555969` carry the right label. Do not run `Docs/ad-cta-20261223/january-39-labels-not-applied.json`.
+
+**Google's review of the 23 labels: finished.** All 38 ads now in the two sales campaigns carry the right label (RA-53, RA-56 and RA-57 were added since, through the new default). 37 are approved or approved with limits; only S13 `835543139221` stays disapproved, as before.
 
 The 20 follower ads (campaigns `24163535721`, `24422704023`, 12 films) open sixpackabs.com and promise no quiz or sales video.
 

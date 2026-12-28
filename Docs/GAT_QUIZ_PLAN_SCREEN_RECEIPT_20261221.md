@@ -64,9 +64,23 @@ Closing line for everyone: So I built this plan around your answers.
 - 12 of 12 tap tests end with sound. One (Great Again T, 4G, tap at 4 s) took 25 s with a dozen browsers running at once; three repeats alone started in 0.4 s.
 - iPhone engine: a normal tap plays in 0.6 s, a first-instant tap needs one more tap. Greens upgrade videos 1 to 4 play.
 - PostHog: one marked visit (`utm_campaign=claude-live-check`, Georgetown) arrived in full: quiz view, 4 steps, finish, sales view, stays, `gat_video_started`, `aag_sales_video_started`. Events take a few minutes to show.
-- Not done: a real iPhone.
+- Real iPhones: covered by live ad traffic, see the next section.
+
+## Real ad visitors since launch, read 2026-12-28
+
+People with an ad click ID, Georgetown tests excluded. Before = Dec 18 to launch, after = launch (Dec 23, 2:53 PM Central) to Dec 28, 10 AM Central. Small numbers: a direction, not proof.
+
+| Page | Before | After | Sideways phones, before / after |
+|---|---|---|---|
+| Great Again T video page, tapped for sound | 7 of 27 | 43 of 133 | 0 of 9 / 13 of 63 |
+| Great Again T quiz, started | 3 of 30 | 5 of 51 | 0 of 10 / 1 of 17 |
+| Greens video page, tapped for sound | 5 of 36 | 1 of 11 | 1 of 14 / 0 of 2 |
+
+- Sound start was recorded for 40 of the 43 taps. 40 of the 43 were on Apple phones or tablets, 13 of them sideways.
+- 12 people were still watching at 5 minutes or later, 6 reached the offer. No Great Again T order page visit, no purchase.
+- Quiz: 4 of the 5 who started finished it. Getting the first answer is still the weak point.
 
 ## Open
 
-- Button labels: 23 ads changed 2026-12-23 on Dan's yes. The same change on 39 paused January copies waits for Dan: `Docs/AD_CTA_CHECK_20261223.md`.
+- Button labels: finished, `Docs/AD_CTA_CHECK_20261223.md`.
 - Greens plan section and its new quiz questions: live 2026-12-23, `Docs/AAG_QUIZ_PLAN_RECEIPT_20261223.md`.
