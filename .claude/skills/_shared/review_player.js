@@ -354,7 +354,7 @@
         const link = document.createElement('button');
         link.type = 'button'; link.textContent = label;
         link.setAttribute('data-abs-vlc', '');
-        link.setAttribute('data-review-fullscreen', '');
+        link.addEventListener('click', () => { if (owner()) open(pick(null)); });
         link.style.cssText = 'background:#15362e;color:white;border:0;border-radius:6px;padding:10px 14px;font:600 14px system-ui;cursor:pointer';
         bar.prepend(link);
       }
