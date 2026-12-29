@@ -2520,6 +2520,8 @@ LAYOUT_LIQUID = (
     "{% elsif aag contains 'upsell-' %}{{ 'aag-upsell.css' | asset_url | stylesheet_tag }}"
     "{% else %}{{ 'aag-app.css' | asset_url | stylesheet_tag }}{% endif %}\n"
     '<script>{% raw %}' + PH_SNIPPET + '{% endraw %}</script>\n'
+    '<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18361229851"></script>\n'
+    '<script>{% raw %}window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){if(arguments[0]===\x27set\x27&&arguments[1]===\x27user_data\x27&&arguments[2]&&typeof arguments[2]===\x27object\x27){try{sessionStorage.setItem(\x27__spa_ec_ud\x27,JSON.stringify(arguments[2]))}catch(x){}}window.dataLayer.push(arguments)};if(!/[?&]preview=1(&|$)/.test(location.search)){gtag(\x27js\x27,new Date());gtag(\x27config\x27,\x27AW-18361229851\x27,{allow_enhanced_conversions:true});try{var u=sessionStorage.getItem(\x27__spa_ec_ud\x27);if(u)gtag(\x27set\x27,\x27user_data\x27,JSON.parse(u))}catch(e){}}window.addEventListener(\x27pagehide\x27,function(){try{for(var i=window.dataLayer.length-1;i>=0;i--){var e=window.dataLayer[i];if(e&&e[0]===\x27set\x27&&e[1]===\x27user_data\x27&&e[2]&&typeof e[2]===\x27object\x27){sessionStorage.setItem(\x27__spa_ec_ud\x27,JSON.stringify(e[2]));break}}}catch(x){}});{% endraw %}</script>\n'
     '{{ content_for_header }}\n</head>\n'
     "<body data-aag=\"{{ aag }}\"{% if aag contains 'upsell-' %} data-step=\"{{ aag | remove: 'upsell-' }}\"{% endif %}>\n"
     '<script>{% raw %}' + EARLY_SNIPPET + '{% endraw %}</script>\n'
