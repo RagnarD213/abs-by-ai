@@ -232,6 +232,16 @@
     });
     ready.catch(function () {});
 
+    var lastLeadEmail = '';
+    var sendLead = function () {
+      var em = val('op-email').toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || em === lastLeadEmail) return;
+      lastLeadEmail = em;
+      api('/checkout-lead', { email: em, firstName: val('op-first'), option: option() }).catch(function () {});
+    };
+    var emailEl = $('#op-email');
+    if (emailEl) emailEl.addEventListener('blur', sendLead);
+
     var checks = [
       ['op-first', function (v) { return v ? '' : 'Please enter your first name.'; }],
       ['op-last', function (v) { return v ? '' : 'Please enter your last name.'; }],

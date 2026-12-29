@@ -1,0 +1,27 @@
+Subject: Did something get in the way? (plus a quick T tip)
+Preview: Your free 30-day bottle is still waiting, plus one breakfast swap that boosts T.
+
+Hey {{first_name_or_there}},
+
+Hope you're having a good day!
+
+I saw you started claiming your free first bottle of Great Again T over on SixPackAbs.com a little while ago, and got pulled away before finishing up. Happens all the time.
+
+I just wanted to let you know your offer is still saved right where you left it. You still get a full 60-tablet, 30-day supply of Great Again T for free, and you just cover $9.99 shipping today. And if you'd rather skip monthly delivery and just grab one bottle, the $97 one-time option with free shipping is right there on the page too.
+
+Even if you don't order right this second, I want to give you one quick tip you can use tomorrow morning. Stop throwing out your egg yolks at breakfast. In a 12-week study of men who lift weights, the guys who ate three whole eggs beat the guys eating six egg whites on testosterone, strength, and fat loss, even with the same protein. The yolk is where the fat and vitamin D are, and your body needs those nutrients to make T.
+
+Whenever you have a minute, click the button below to pick up right where you left off. And if you stopped because you have a question about the ingredients or taking Great Again T with TRT, just hit reply and ask.
+
+Finish Claiming My Free Bottle: {{checkout_url}}
+
+Talk soon,
+Dan Rose
+Founder, SixPackAbs.com
+
+P.S. Great Again T is only available direct on SixPackAbs.com (never Amazon or retail stores), and charges show up on your statement as SIXPACKABS.COM.
+
+---
+Questions? Reply to this email or write to support@sixpackabs.com.
+Unsubscribe from checkout reminders: {{unsubscribe_url}}
+SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd, Georgetown, TX 78628.

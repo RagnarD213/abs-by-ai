@@ -87,7 +87,7 @@ class AagError extends Error {
   constructor(status, message, field) { super(message); this.status = status; this.field = field; }
 }
 
-function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env, fetchImpl = fetch, log = console, stripeFactory, grantLifetime, eligibleLifetime }) {
+function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env, fetchImpl = fetch, log = console, stripeFactory, grantLifetime, eligibleLifetime, funnelEmails }) {
   const SK = env.AAG_STRIPE_SECRET_KEY || '';
   const PK = env.AAG_STRIPE_PUBLISHABLE_KEY || '';
   const WH = env.AAG_STRIPE_WEBHOOK_SECRET || '';
@@ -465,12 +465,12 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
   }
 
   // ------------------------------------------------------------------ email
-  async function send(to, subject, html, from, dedup) {
+  async function send(to, subject, html, from, dedup, text) {
     if (MODE === 'test' && !fixture && !/^delivered(?:[+][a-z0-9._-]+)?@resend[.]dev$/i.test(to)) return true; // Deliberately suppressed. Do not enqueue another delivery.
     if (!RESEND) { log.warn('AAG email skipped (no key):', subject); return false; }
     const r = await fetchImpl('https://api.resend.com/emails', {
       method: 'POST', headers: { Authorization: 'Bearer ' + RESEND, 'Content-Type': 'application/json', ...(dedup ? {'Idempotency-Key':dedup} : {}) },
-      body: JSON.stringify({ from: from || FROM, to: [to], reply_to: SUPPORT, subject: (MODE === 'test' ? '[TEST] ' : '') + subject, html }),
+      body: JSON.stringify({ from: from || FROM, to: [to], reply_to: SUPPORT, subject: (MODE === 'test' ? '[TEST] ' : '') + subject, html, ...(text ? { text } : {}) }),
     });
     if (!r.ok) { log.error('AAG email failed:', r.status, (await r.text()).slice(0, 200)); return false; }
     return true;
@@ -630,17 +630,22 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
     if (!charge || charge.state !== 'done' || charge.email_sent_at) return false;
     const order = await one('SELECT * FROM aag_orders WHERE id=$1', [charge.order_id]);
     const sub = order.stripe_subscription_id ? await one('SELECT * FROM aag_subscriptions WHERE stripe_subscription_id=$1', [order.stripe_subscription_id]) : null;
+    const customDay0 = charge.kind !== 'renewal' && funnelEmails?.day0Email
+      ? funnelEmails.day0Email('aag', order, charge.kind, charge.shopify_order_name, { accountUrl: accountLink(order.id), shippingToHtml: shipTo(order), backorderDelay: BACKORDER_DELAY || null })
+      : null;
     const mail = charge.kind === 'renewal' ? renewalEmail(order, charge.shopify_order_name, sub && !sub.canceled_at ? sub.next_charge_at : null)
+      : customDay0 ? [customDay0.subject, customDay0.html, customDay0.text]
       : confirmationEmail(order, charge.kind, charge.shopify_order_name, sub && sub.first_charge_at);
     const claim = await db.query('UPDATE aag_charges SET email_sent_at=now() WHERE stripe_invoice_id=$1 AND email_sent_at IS NULL RETURNING order_id', [invoiceId]);
     if (!claim.rowCount) return false;
-    if (await send(order.email, mail[0], mail[1])) return true;
+    if (await send(order.email, mail[0], mail[1], customDay0 ? (env.AAG_FUNNEL_FROM || env.GAT_FUNNEL_FROM || 'Dan Rose | SixPackAbs.com <orders@sixpackabs.com>') : undefined, undefined, mail[2])) return true;
     await db.query('UPDATE aag_charges SET email_sent_at=NULL WHERE stripe_invoice_id=$1', [invoiceId]);
     return false;
   }
 
   // ------------------------------------------------------------------ reminder, 7 days before the first $67 charge
   async function sendReminder(subId, chargeAt) {
+    if (env.AAG_LEGACY_BILLING_REMINDER_ENABLED === 'false') return false;
     const claim = await db.query(`UPDATE aag_subscriptions SET reminder_sent_at=now() WHERE stripe_subscription_id=$1 AND reminder_sent_at IS NULL
       AND canceled_at IS NULL RETURNING order_id`, [subId]);
     if (!claim.rowCount) return false;

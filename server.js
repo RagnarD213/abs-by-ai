@@ -90,10 +90,21 @@ app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }), async
   res.json({ received: true });
 });
 
+// Funnel retention & abandoned-checkout email sequences for Great Again T and All American Greens (funnel-emails.js).
+// Gated by GAT_RETENTION_EMAILS_ENABLED, GAT_CART_RECOVERY_ENABLED, AAG_RETENTION_EMAILS_ENABLED, AAG_CART_RECOVERY_ENABLED.
+let funnelEmails = null;
+try {
+  funnelEmails = require('./funnel-emails').createFunnelEmails({ db, dbReady, express, rateLimit });
+  app.use(funnelEmails.router());
+  setInterval(() => { funnelEmails.sweep().catch(e => console.error('Funnel email sweep error:', e.message)); }, 10 * 60 * 1000).unref?.();
+  setTimeout(() => { funnelEmails.sweep().catch(e => console.error('Funnel email sweep error:', e.message)); }, 150 * 1000).unref?.();
+  console.log('Funnel email engine mounted');
+} catch (e) { console.error('Funnel email engine failed to mount:', e.message); }
+
 // Great Again T one-page order form on shop.sixpackabs.com (gat-checkout.js). It has its own Stripe keys
 // (GAT_*), its own webhook (raw body, so it is mounted here, before the JSON parser) and its own tables.
 // Unset keys leave it off; it never touches Abs By AI members, credits or the webhook above.
-const gatCheckout = require('./gat-checkout').createGatCheckout({ db, dbReady, express, rateLimit,
+const gatCheckout = require('./gat-checkout').createGatCheckout({ db, dbReady, express, rateLimit, funnelEmails,
   eligibleLifetime: async email => {
     const {rows} = await db.query("SELECT membership_status, membership_plan FROM users WHERE email=$1",[email]);
     return !rows.some(row => ['active','trialing','past_due'].includes(row.membership_status));
@@ -114,7 +125,7 @@ setTimeout(() => { gatCheckout.sweep().catch(e => console.error('GAT sweep error
 // settings (AAG_*), webhook, tables and Stripe prices. Unset AAG_STRIPE_* keys leave it off. A failure to load it
 // must never take down the app or the Great Again T order form, so it is wrapped.
 try {
-  const aagCheckout = require('./aag-checkout').createAagCheckout({ db, dbReady, express, rateLimit,
+  const aagCheckout = require('./aag-checkout').createAagCheckout({ db, dbReady, express, rateLimit, funnelEmails,
     eligibleLifetime: async email => {
       const {rows} = await db.query("SELECT membership_status FROM users WHERE email=$1",[email]);
       return !rows.some(row => ['active','trialing','past_due'].includes(row.membership_status));

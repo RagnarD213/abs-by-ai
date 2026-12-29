@@ -1,0 +1,532 @@
+[
+  {
+    "id": "gat-post-1",
+    "brand": "Great Again T",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 0",
+    "trigger": "Immediately after order",
+    "subject": "Your Great Again T order is confirmed (and what's coming next)",
+    "subject_alt": "Order {{order_number}} is in, plus your T-boosting playbook",
+    "preview_text": "Your first bottle is getting packed up, plus a quick note on what I'm sending next.",
+    "cta_label": "Check Your Order",
+    "cta_url_token": "{{account_url}}",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Thanks so much for grabbing your first bottle of Great Again T. I'm really glad you're giving it a shot, and I appreciate you trusting us with your order.",
+      "Your order ({{order_number}}) is confirmed and in line at our warehouse right now. Orders ship out within 2 to 5 business days, and as soon as it leaves the warehouse, we'll email you a live tracking link so you can follow it to your door.",
+      "One quick note for your bank or card statement: today's $9.99 shipping charge will show up as SIXPACKABS.COM.",
+      "While your bottle is on the way, keep an eye on your inbox over the next few weeks. Taking your 2 daily tablets of Great Again T is the foundation. On top of that, I'm going to send you short, practical testosterone-boosting tips over the next month: the exact food swaps, sleep fixes, and smart over-40 training moves I use myself, plus a few of my best videos.",
+      "Everything I send is built to stack right on top of your 2 daily tablets so you get the biggest jump in energy, strength, and drive.",
+      "If you ever want to check on your order, you can pull it up anytime using the link below. And if you have any questions, just hit reply. My team and I read every email."
+    ],
+    "signoff_lines": [
+      "Talk soon,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Whitelist this email address if you can, so you don't miss your tracking link or the T-boosting tips I'm sending over the next few weeks."
+  },
+  {
+    "id": "gat-post-2",
+    "brand": "Great Again T",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 3",
+    "trigger": "Day 3 after order",
+    "subject": "The 7-second habit before your bottle lands",
+    "subject_alt": "How to take Great Again T (and the #1 mistake to avoid)",
+    "preview_text": "Two tablets, one glass of water, and the simple trick that makes it automatic.",
+    "cta_label": "Check Your Order Status",
+    "cta_url_token": "{{account_url}}",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Hope your week is going well. Your bottle of Great Again T should be showing up any day now, or it might already be sitting on your counter.",
+      "Before you crack it open, I want to give you the exact routine so you get everything out of it. It takes about 7 seconds a day. Take 2 tablets once a day with an 8 oz glass of water, about 20 to 30 minutes before a meal.",
+      "That's it. And here is the #1 mistake I see guys make with any supplement: taking it four days on, then forgetting for three days, then starting back up again.",
+      "Your bottle has 60 tablets packed with full clinical doses like 400 mg of tongkat ali and 50 mg of zinc, plus Panax ginseng, maca, and boron. Those ingredients work best when they stay steady in your system every single day. The easiest way to never miss a day is to put the bottle right next to your coffee maker, your toothbrush, or your keys so taking it becomes automatic.",
+      "Also, don't judge the bottle on day one. Most guys start feeling steadier energy, better drive, and stronger stamina after a week or two of daily use, and the benefits really build month over month as you stay consistent.",
+      "One quick reminder: I'm not a doctor, so always check with yours before adding a new supplement to your routine, especially if you're on TRT or taking any medication."
+    ],
+    "signoff_lines": [
+      "Talk soon,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Still waiting on your package? You can check your latest order status with the link above, or just hit reply and we'll look it up for you."
+  },
+  {
+    "id": "gat-post-3",
+    "brand": "Great Again T",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 6",
+    "trigger": "Day 6 after order",
+    "subject": "Stop throwing out your egg yolks (Breakfast Swap #1)",
+    "subject_alt": "The breakfast swap that boosted T, strength, and fat loss",
+    "preview_text": "Why whole eggs beat egg whites in a 12-week lifting study, plus a quick stove swap.",
+    "cta_label": "",
+    "cta_url_token": "",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Checking in as you wrap up your first week. Hopefully your Great Again T is already in your hands and part of your daily routine. If shipping ran slow at all, just hit reply and my team will check your tracking right away.",
+      "Today I want to give you a simple food swap you can use tomorrow morning to back up what your 2 tablets are doing: stop eating sad egg-white omelets and eat the whole egg.",
+      "For years, guys like us were told to throw out the yolks and only eat the whites. That advice is terrible for your testosterone.",
+      "In a 12-week study, scientists took 30 men who lift weights and split them into two groups. Both groups did the exact same workouts. After training, one group ate 3 whole eggs, and the other group ate 6 egg whites, which gave them the exact same amount of protein. After 12 weeks, the whole-egg guys had a bigger rise in testosterone, gained more strength, and lost more body fat.",
+      "The only difference was the yolk. The yolk has the fat and vitamin D your body uses to make testosterone. Throw it out, and you're throwing out the good stuff.",
+      "One bonus swap at the stove: cook those eggs in extra virgin olive oil instead of butter.",
+      "Great Again T gives you the herbal roots like tongkat ali, Panax ginseng, and maca that you can't get at the grocery store. Simple whole-food swaps like this give your body the raw building blocks to match."
+    ],
+    "signoff_lines": [
+      "Enjoy breakfast tomorrow,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": ""
+  },
+  {
+    "id": "gat-post-4",
+    "brand": "Great Again T",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 10",
+    "trigger": "Day 10 after order",
+    "subject": "Why 8 hours in bed still tanks your testosterone (Video)",
+    "subject_alt": "The hidden hormone fighting your T every night",
+    "preview_text": "How cortisol wrecks sleep and T, plus the 10 p.m. to 2 a.m. window that matters most.",
+    "cta_label": "Watch: 8 Hours In Bed Is Not 8 Hours Of Sleep",
+    "cta_url_token": "https://www.youtube.com/watch?v=o1v3wPkNI2I",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Hope you're feeling good about ten days in. Today I want to talk about something most men over 40 completely miss.",
+      "You can eat right, hit the gym hard, and still drag through the day if one hidden hormone is working against you: cortisol.",
+      "Cortisol is your stress hormone, and cortisol and testosterone are in a constant tug-of-war. When cortisol goes up, testosterone goes down. That's a big reason we put a full 400 mg of tongkat ali in Great Again T. In a 4-week study of stressed adults, tongkat ali cut cortisol by 16% and raised testosterone by 37%.",
+      "If you want to double down on what that 400 mg of tongkat ali is already doing for you, look at your sleep quality, not just how many hours you spend lying in bed.",
+      "From tracking my own sleep, two things jumped out fast. First, the 10 p.m. to 2 a.m. window is prime recovery time for your body. Second, late-night stress or adrenaline spikes your heart rate and wrecks your deep and REM sleep, even if you still stay in bed for eight hours. Stuff like driving fast on the way home, getting into an argument, or staring at intense late-night screens can keep your nervous system revved up for hours.",
+      "I filmed a short video breaking down how to fix this so you actually recover at night. Give it a watch below."
+    ],
+    "signoff_lines": [
+      "Sleep well tonight,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. If you tend to feel wired at night, watch this quick follow-up clip too (Cut The Adrenaline Before Bed): https://www.youtube.com/watch?v=AsGigxB9Edo"
+  },
+  {
+    "id": "gat-post-5",
+    "brand": "Great Again T",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 14",
+    "trigger": "Day 14 after order",
+    "subject": "Two weeks in: the low-carb trap that kills your T",
+    "subject_alt": "Why protein shakes and zero carbs can drop your testosterone",
+    "preview_text": "A dinner plate upgrade that works right alongside your 2 daily tablets.",
+    "cta_label": "",
+    "cta_url_token": "",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "You're right around the two-week mark now. If you've been taking your 2 tablets of Great Again T every day, this is right around when a lot of guys start noticing steadier afternoon energy without that 2 p.m. crash, better recovery, and stronger drive.",
+      "To help you keep that going, here's a nutrition trap I see guys over 40 fall into all the time. When they want to drop their gut, they cut out every carb and live on protein shakes and protein bars.",
+      "Turns out, going ultra-high-protein and zero-carb can hammer your testosterone. In a controlled study, the same men had 26% higher testosterone and lower cortisol on a high-carb diet than they did on a high-protein, low-carb diet. And a 2022 review of 27 studies across over 300 men confirmed that very high-protein, low-carb diets cause a big drop in T.",
+      "So here's a much better dinner plate: put a baked potato right next to a sirloin steak. Ounce for ounce, sirloin packs 5x the zinc of dry chicken breast. Oysters, crab, and pumpkin seeds are also loaded with zinc, and you can add boron-rich foods like avocados, raisins, or plums.",
+      "Your 2 daily tablets already lock in 50 mg of zinc and boron alongside 400 mg of tongkat ali, maca, and Panax ginseng. Everything is made in the USA in an FDA-registered, GMP-certified facility (reply anytime if you ever want to see the Certificate of Analysis). Eating like this lets the formula hit on all cylinders."
+    ],
+    "signoff_lines": [
+      "Keep it rolling,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": ""
+  },
+  {
+    "id": "gat-post-6",
+    "brand": "Great Again T",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 20",
+    "trigger": "Day 20 after order",
+    "subject": "How I lift after 40 to boost strength without wrecking my back (Video)",
+    "subject_alt": "Why I stopped deadlifting at 40 (and the 4 moves I do instead)",
+    "preview_text": "Don't let an ego injury kill your momentum. Use these 4 safer swaps instead.",
+    "cta_label": "Watch: Why I Stopped Deadlifting at 40",
+    "cta_url_token": "https://www.youtube.com/watch?v=9nfvwfo52Z0",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Hope week three is treating you well. As your strength and recovery start climbing, there's one mistake I really want you to avoid: getting sidelined by an ego injury.",
+      "I learned this one the hard way. Deadlifts gave me more injuries than every other lift combined. When you're over 40, one bad back strain can knock you out of the gym for weeks and kill all the momentum you worked so hard to build.",
+      "You don't need heavy floor deadlifts to build real muscle and a leaner V-taper. Here are the 4 safer swaps I use in my own workouts now:",
+      "1. T-bar rows for thick back strength without beating up your lower back.\n2. Wide-grip lat pulldowns to build width up top.\n3. Leg presses with the safety stops set so you can push hard safely.\n4. Rear delt flys to keep your shoulders strong and healthy.",
+      "One more huge tip on training: lift in the morning if your schedule allows it. Morning training lines up well with your hormones, and it keeps late-night workouts from firing you up and ruining your sleep.",
+      "I walked through all four exercises and how I set them up in a video on my channel. Click below to watch it before your next gym session."
+    ],
+    "signoff_lines": [
+      "Train smart this week,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": ""
+  },
+  {
+    "id": "gat-post-7",
+    "brand": "Great Again T",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 27",
+    "trigger": "Day 27 after order",
+    "subject": "Why Month 2 and Month 3 are where the real shift happens",
+    "subject_alt": "Month one down: how to keep your momentum building",
+    "preview_text": "Why the 12-week trials ran three months, plus my 5-minute daily workout rule.",
+    "cta_label": "Watch: Why You MUST Work Out Every Day",
+    "cta_url_token": "https://www.youtube.com/watch?v=VXwJVVQqmPU",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "You're almost through your first full month with Great Again T, and I wanted to check in and give you some real encouragement for what comes next.",
+      "The ingredients in your bottle, including tongkat ali, zinc, Panax ginseng, maca, and boron, work cumulatively. Month one wakes your system up and lifts your daily energy. Month two is when a lot of guys tell us they start feeling like a new man. And month three is where the strength, fat loss, and drive really lock in.",
+      "There's a reason the clinical studies I showed you weren't seven-day tests. The tongkat ali trial in men aged 50 to 70 ran 12 weeks, and the maca trials ran 12 weeks too. Staying consistent over a full three months is where the real payoff lives.",
+      "Here's the easiest way I've found to keep your workouts and recovery compounding right alongside your 2 daily tablets: my no-decision 5-minute daily morning workout rule.",
+      "You don't need an hour in the gym every morning. Just commit to 5 minutes every single morning, no negotiating with yourself. That simple 5-minute habit builds the identity of a guy who never skips, just like brushing your teeth or taking your 2 tablets.",
+      "I filmed a short video showing the exact 5-minute beginner workout you can start with tomorrow morning. Watch it below, and hit reply to let me know what changes you've noticed most in your first month. I'd genuinely love to hear how you're feeling."
+    ],
+    "signoff_lines": [
+      "To your best months ahead,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": ""
+  },
+  {
+    "id": "gat-cart-1",
+    "brand": "Great Again T",
+    "sequence": "abandoned-checkout",
+    "day_label": "+1 Hour",
+    "trigger": "1 hour after abandoned checkout on shop.sixpackabs.com/pages/great-again-t-order",
+    "subject": "Did something get in the way? (plus a quick T tip)",
+    "subject_alt": "Your free bottle of Great Again T is still saved",
+    "preview_text": "Your free 30-day bottle is still waiting, plus one breakfast swap that boosts T.",
+    "cta_label": "Finish Claiming My Free Bottle",
+    "cta_url_token": "{{checkout_url}}",
+    "body_paragraphs": [
+      "Hey {{first_name_or_there}},",
+      "Hope you're having a good day!",
+      "I saw you started claiming your free first bottle of Great Again T over on SixPackAbs.com a little while ago, and got pulled away before finishing up. Happens all the time.",
+      "I just wanted to let you know your offer is still saved right where you left it. You still get a full 60-tablet, 30-day supply of Great Again T for free, and you just cover $9.99 shipping today. And if you'd rather skip monthly delivery and just grab one bottle, the $97 one-time option with free shipping is right there on the page too.",
+      "Even if you don't order right this second, I want to give you one quick tip you can use tomorrow morning. Stop throwing out your egg yolks at breakfast. In a 12-week study of men who lift weights, the guys who ate three whole eggs beat the guys eating six egg whites on testosterone, strength, and fat loss, even with the same protein. The yolk is where the fat and vitamin D are, and your body needs those nutrients to make T.",
+      "Whenever you have a minute, click the button below to pick up right where you left off. And if you stopped because you have a question about the ingredients or taking Great Again T with TRT, just hit reply and ask."
+    ],
+    "signoff_lines": [
+      "Talk soon,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Great Again T is only available direct on SixPackAbs.com (never Amazon or retail stores), and charges show up on your statement as SIXPACKABS.COM."
+  },
+  {
+    "id": "gat-cart-2",
+    "brand": "Great Again T",
+    "sequence": "abandoned-checkout",
+    "day_label": "+24 Hours",
+    "trigger": "24 hours after abandoned checkout (if still not purchased)",
+    "subject": "Why this isn't another store-shelf T booster",
+    "subject_alt": "What's actually in a bottle of Great Again T",
+    "preview_text": "Full 400 mg tongkat ali, 50 mg zinc, and made right here in the USA.",
+    "cta_label": "Claim My Free 30-Day Bottle",
+    "cta_url_token": "{{checkout_url}}",
+    "body_paragraphs": [
+      "Hey {{first_name_or_there}},",
+      "Hope your week is going well.",
+      "If you paused yesterday because you've been burned by weak store-shelf T boosters before, I totally get it. Most of the stuff sitting on store shelves is junk.",
+      "I actually put Great Again T together for myself after I turned 40 and my energy, drive, and abs took a serious hit. When I looked at other T boosters, every single one had the same problems. They skimp on the expensive stuff like tongkat ali, giving you only 100 to 200 mg, they give you almost no zinc, and they're made in sketchy overseas factories.",
+      "So I built the formula I wanted to take myself. Great Again T gives you a full 400 mg of tongkat ali, which has been studied for cutting cortisol and raising testosterone, plus 50 mg of zinc, Panax ginseng, maca, boron, and 9 more science-backed ingredients for 14 in total. It's made right here in the USA in an FDA-registered, GMP-certified facility, and if you ever want to see the Certificate of Analysis, just ask and we'll send it right over.",
+      "The whole thing takes 7 seconds a day. Just take 2 tablets, and test out a full 30-day bottle at my risk for $9.99 shipping."
+    ],
+    "signoff_lines": [
+      "Best,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. You won't find Great Again T on Amazon or in stores. Selling direct on SixPackAbs.com is how we keep full doses of all 14 ingredients in the bottle without middlemen taking a cut."
+  },
+  {
+    "id": "gat-cart-3",
+    "brand": "Great Again T",
+    "sequence": "abandoned-checkout",
+    "day_label": "+72 Hours",
+    "trigger": "72 hours after abandoned checkout (if still not purchased)",
+    "subject": "Zero hoops, zero risk (last note on your free bottle)",
+    "subject_alt": "One last note on your free bottle of Great Again T",
+    "preview_text": "Try a full 30-day bottle at my risk for $9.99 shipping. Cancel anytime.",
+    "cta_label": "Claim My Free Bottle Risk-Free",
+    "cta_url_token": "{{checkout_url}}",
+    "body_paragraphs": [
+      "Hey {{first_name_or_there}},",
+      "Hope you're having a great week! I wanted to send one last quick check-in before I stop bugging you about your cart.",
+      "No fake countdown timers here and no nagging. I just want to give you the straight talk on how the free bottle works so you know there's no catch.",
+      "Today, you pay just $9.99 shipping for your full 60-tablet first bottle, and you put Great Again T to the test for a full 30 days at my risk. If you love how you feel, stay on monthly delivery at $67 a month with shipping included, which is 31% off the regular $97 price.",
+      "And if it's not for you, you can cancel anytime online or by emailing support@sixpackabs.com with zero fees and zero hoops. Keep your free bottle, and you pay nothing more. Plus every paid bottle is backed by our 1-year 100% money-back guarantee on unopened bottles.",
+      "If you'd rather skip monthly delivery completely, the one-time $97 bottle with free shipping is right there on the page too.",
+      "This is the last reminder I'll send about your cart, so if you want to give Great Again T a shot, click the button below and finish up."
+    ],
+    "signoff_lines": [
+      "Wishing you the best,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Still have a question before you decide? Just hit reply and ask. No pressure either way."
+  },
+  {
+    "id": "aag-post-1",
+    "brand": "All American Greens",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 0",
+    "trigger": "Immediately after order",
+    "subject": "Your All American Greens order is confirmed",
+    "subject_alt": "Order {{order_number}} is in (plus what I'm sending next)",
+    "preview_text": "Order {{order_number}} is confirmed. Here is when your tub ships and what comes next.",
+    "cta_label": "Check Your Order Status",
+    "cta_url_token": "{{account_url}}",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Thank you for grabbing your first tub of All American Greens! I'm really glad you're giving this a shot, and I can't wait for you to take that first ice-cold sip.",
+      "Your order ({{order_number}}) is locked in and our fulfillment team is getting it packed up. Your tub {{shipping_eta_note}}. The second your package leaves our warehouse, we'll email you a live tracking link so you can watch it head straight to your door.",
+      "Quick note for your records: today's $9.99 shipping charge will show up on your card statement as SIXPACKABS.COM, so you'll recognize it right away.",
+      "Over the next few weeks, I'm going to send you my personal daily detox playbook by email. Drinking your 7-second glass of All American Greens every morning is the easiest win you can make, and I want to pair it with the exact real-world habits I use every day for clean energy, smoother digestion, better sleep, and simple clean eating. I'll also send over a few of my most popular videos, including how I prep a full week of fresh $4 salads in 10 minutes flat.",
+      "If you ever want to check on your order, you can pop into your account page anytime using the button below. And if you have any questions at all, just hit reply. I'd love to hear from you."
+    ],
+    "signoff_lines": [
+      "Talk soon,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Watch your inbox in a few days. I'll send you the exact 7-second way I mix All American Greens so that watermelon flavor tastes even better."
+  },
+  {
+    "id": "aag-post-2",
+    "brand": "All American Greens",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 3",
+    "trigger": "3 days after order",
+    "subject": "The 7-second way I mix my All American Greens",
+    "subject_alt": "Do this with your very first scoop of All American Greens",
+    "preview_text": "Ice-cold water, 7 seconds, and one counter trick so your tub never gets forgotten.",
+    "cta_label": "",
+    "cta_url_token": "",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Hope your week is off to a great start. Your tub of All American Greens should be showing up at your door very soon, or maybe it's already sitting on your kitchen counter.",
+      "Before you mix your first glass, here's the exact way I drink mine every day. Drop 1 scoop (11.4 g) into 8 to 12 oz of ice-cold water, give it a quick stir or shake for 7 seconds, and drink it down. Using really cold water makes that crisp watermelon flavor pop even more. There's zero added sugar since it's lightly sweetened with natural stevia leaf extract, zero caffeine jitters, and zero grassy aftertaste.",
+      "Most people love taking it first thing in the morning to start the day clean, or right before that 2 p.m. afternoon slump hits instead of reaching for another coffee, soda, or juice.",
+      "One quick habit trick that makes a huge difference: leave your tub right next to your water glasses or coffee maker. When a supplement gets shoved into the back of a dark cabinet, it gets forgotten. Keep it in plain sight and it turns into an automatic 7-second morning win.",
+      "One quick note straight from our Supplement Facts label: because our #1 ingredient is 6,000 mg of organic wheatgrass leaf powder, the tub carries a Contains Wheat notice. If you have a wheat allergy, a medical condition, or take prescription meds, check with your doctor first.",
+      "Once you take that first ice-cold sip, hit reply and tell me what you think of the taste!"
+    ],
+    "signoff_lines": [
+      "Enjoy that first glass,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. If your tracking looks slow or you need a hand with anything on your order, just reply to this email and my team at support@sixpackabs.com will take care of you."
+  },
+  {
+    "id": "aag-post-3",
+    "brand": "All American Greens",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 6",
+    "trigger": "6 days after order",
+    "subject": "My $4 daily salad system that pairs with your greens (Video)",
+    "subject_alt": "How I prep 7 crisp salads in 10 minutes for $4 a bowl",
+    "preview_text": "One simple whole-food habit that stacks with your 7-second morning greens.",
+    "cta_label": "Watch: How I Make My Daily Salad",
+    "cta_url_token": "https://www.youtube.com/watch?v=d2gksIHPMEM",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Checking in on week one! I hope you've had your first few glasses of All American Greens by now. (If your tracking is moving slow or you need help with your shipment, just hit reply and let me know.)",
+      "Now that you've got your daily greens scoop rolling, I want to share the #1 whole-food habit I pair with it every single day.",
+      "When the CDC surveyed the country, only 1 in 10 American adults was actually getting the recommended 3 servings of vegetables and 2 servings of fruit a day. That's a huge problem for how you feel, because natural fiber from raw veggies is what keeps food moving smoothly through your digestive tract instead of sitting around in your gut for days.",
+      "All American Greens already gives you 7,000 mg of real organic greens plus plant fibers and a probiotic in 7 seconds. Pair that with one simple raw-veggie bowl a day, and your digestion and energy go to another level.",
+      "In this short video, I show you how I prep 7 full salads in just 10 minutes. I use arugula (or spinach or kale), a cruciferous veggie like broccolini, carrots, grape tomatoes, and peeled English cucumber. The real secret is storing them in sealed glass containers instead of cheap plastic. That cuts out plastic exposure, keeps every bowl crisp for a full 7 days, and costs about $4 instead of $20 at a salad bar.",
+      "Click below to watch the quick walkthrough."
+    ],
+    "signoff_lines": [
+      "Talk soon,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Hold off on buying bottled dressing for those salads. In my next email I'll show you the 15-second swap I pour right onto the bowl instead."
+  },
+  {
+    "id": "aag-post-4",
+    "brand": "All American Greens",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 10",
+    "trigger": "10 days after order",
+    "subject": "Stop buying bottled salad dressing (plus the 1967 Corvette rule)",
+    "subject_alt": "The 1967 Corvette rule for daily detox (and one kitchen swap)",
+    "preview_text": "Why daily maintenance beats crash cleanses, plus a 15-second dressing swap.",
+    "cta_label": "Watch: Stop Buying Salad Dressing",
+    "cta_url_token": "https://www.youtube.com/watch?v=dI9cLnWGyYc",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Hope your morning greens routine is feeling easy and automatic by now. Today I want to connect two big daily detox ideas that work together like crazy.",
+      "First, remember the 1967 Corvette rule from my video. Picture two classic 1967 Corvettes that rolled out of the same factory. One owner changes the oil on schedule and runs clean fuel through it, so decades later that engine still roars like new. The other owner drives it hard with zero maintenance until dirt and gunk clog up the engine. Detoxing isn't some weird weekend crash cleanse you do once a year. It's daily oil-change maintenance. Every scoop of All American Greens feeds your body organic wheatgrass, spirulina, broccoli sprouts, chlorella, and artichoke leaf day after day so gunk never gets a chance to pile up.",
+      "Second, stop undoing your healthy meals with one sneaky kitchen staple: store-bought salad dressing. Flip over almost any bottle at the grocery store and you'll see it's loaded with cheap polyunsaturated shelf-life oils like soybean oil or rapeseed oil.",
+      "My swap is faster, cleaner, and honestly tastes way better. Skip the bottle completely and pour extra virgin olive oil, vinegar, black pepper, and garlic powder straight onto your salad bowl, then toss it.",
+      "Watch my quick video below to see why ditching bottled dressing is one of the easiest health upgrades you can make this week."
+    ],
+    "signoff_lines": [
+      "Keep the engine clean,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Try that olive oil, vinegar, black pepper, and garlic powder combo on your next salad and tell me you ever miss the bottled stuff."
+  },
+  {
+    "id": "aag-post-5",
+    "brand": "All American Greens",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 14",
+    "trigger": "14 days after order",
+    "subject": "Two weeks in: beating the 2 p.m. crash (and cutting hidden BPA)",
+    "subject_alt": "How is your digestion and afternoon energy at week two?",
+    "preview_text": "Two easy tips that stack with your daily scoop for steadier afternoon energy.",
+    "cta_label": "",
+    "cta_url_token": "",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "You're about two weeks in now, and this is right around the time most people start noticing smoother digestion, less bloating after meals, and steadier energy through the afternoon.",
+      "If you want to push those results even further this week, here are two simple tricks that stack right on top of your All American Greens.",
+      "1. Use your scoop to beat afternoon cravings. Try mixing up your crisp watermelon glass right around lunch or early afternoon. In human clinical trials, taking 1,000 mg of spirulina a day (the exact dose inside every scoop of All American Greens) helped tame hunger and appetite. Plus, that refreshing watermelon flavor knocks out sweet cravings with zero added sugar and zero caffeine crash later.",
+      "2. Cut out one sneaky source of daily toxins. Remember the Harvard study from my video? Researchers had people eat just 1 serving of canned soup a day for 5 days, and the BPA in their urine jumped by more than 1,000%. Swapping canned lunches and plastic food tubs for fresh food in glass containers cuts down what your liver has to filter every day, while your daily broccoli sprouts, chlorella, and artichoke leaf support your body's natural cleanup.",
+      "Hit reply and let me know how your digestion and afternoon energy are feeling at the two-week mark. I'd love to hear how it's going for you."
+    ],
+    "signoff_lines": [
+      "Cheering you on,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Even a quick one-line reply helps me know what tips you want more of next."
+  },
+  {
+    "id": "aag-post-6",
+    "brand": "All American Greens",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 20",
+    "trigger": "20 days after order",
+    "subject": "Why 8 hours in bed can still leave you dragging (Video)",
+    "subject_alt": "8 hours in bed is not 8 hours of sleep",
+    "preview_text": "Broken sleep quietly spikes cortisol and cravings all day. Here is how to fix it.",
+    "cta_label": "Watch: 8 Hours In Bed Is Not 8 Hours Of Sleep",
+    "cta_url_token": "https://www.youtube.com/watch?v=o1v3wPkNI2I",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Hope you're having a strong week. Quick question for you: have you ever spent a full 8 hours in bed and still woken up feeling like you got hit by a truck?",
+      "Most people blame getting older or an afternoon food coma when they feel drained. A lot of the time, the real culprit is broken sleep, which quietly drives up cortisol and triggers junk-food cravings all day long.",
+      "One big lesson I learned the hard way is that time lying in bed is not the same thing as real deep and REM sleep. Aiming to be asleep during the 10 p.m. to 2 a.m. window, avoiding heavy late meals or alcohol right before bed, and winding down adrenaline at night makes a massive difference. When you actually get deep sleep, waking up clear-headed and sticking to healthy choices becomes ten times easier.",
+      "Try pairing a better night of sleep with your cold 7-second morning glass of All American Greens. Because there are zero caffeine jitters in your scoop, you start the morning clean and steady instead of riding a coffee rollercoaster all day.",
+      "Click below to watch my full breakdown on why 8 hours in bed isn't enough and the simple fixes that work."
+    ],
+    "signoff_lines": [
+      "Sleep well tonight,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Try moving dinner up an hour tonight and skipping late-night alcohol. You'll notice the difference the second your alarm goes off."
+  },
+  {
+    "id": "aag-post-7",
+    "brand": "All American Greens",
+    "sequence": "post-purchase-stick-rate",
+    "day_label": "Day 27",
+    "trigger": "27 days after order",
+    "subject": "Why Days 30 to 90 are where everything clicks",
+    "subject_alt": "My 5-minute morning habit (plus why month two gets even better)",
+    "preview_text": "Day 1 is the watermelon taste. Days 60 to 90 are where the real payoff builds up.",
+    "cta_label": "Watch: Why You MUST Work Out Every Day",
+    "cta_url_token": "https://www.youtube.com/watch?v=VXwJVVQqmPU",
+    "body_paragraphs": [
+      "Hey {{first_name}},",
+      "Can you believe you're almost through your first month with All American Greens? If you've been knocking out your 7-second glass every day, give yourself real credit because most people never stick with a healthy habit past week one.",
+      "I want to remind you of the real payoff curve I talked about in my video. On day one, you fall in love with the crisp watermelon taste. In the first couple of weeks, you start feeling lighter after meals. But 60 to 90 days of daily consistency is where smoother digestion, steady afternoon energy, and staying lean really lock in. Every single scoop gives you 31 openly labeled ingredients, led by 7,000 mg of core organic greens, with zero proprietary blends, made right here in the USA in an FDA-registered, GMP-certified facility.",
+      "Now that your 7-second morning scoop is automatic, I want to give you one more tiny daily habit to stack right next to it: my 5-minute morning workout rule.",
+      "No long commute to a gym. No debating with yourself about willpower. Just 5 minutes of movement every single morning so staying fit becomes automatic, just like brushing your teeth.",
+      "Click below to watch the quick 5-minute beginner routine, and hit reply to tell me the biggest difference you've noticed in your first month!"
+    ],
+    "signoff_lines": [
+      "Keep going strong,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Seriously, reply and let me know what you've noticed most in month one. Hearing your wins is the best part of my day."
+  },
+  {
+    "id": "aag-cart-1",
+    "brand": "All American Greens",
+    "sequence": "abandoned-checkout",
+    "day_label": "+1 Hour",
+    "trigger": "1 hour after checkout started without completing payment",
+    "subject": "Left your free tub behind? (plus one quick kitchen swap)",
+    "subject_alt": "Your free tub of All American Greens is still waiting",
+    "preview_text": "Your free 30-serving tub is still waiting, plus one quick oil swap to make today.",
+    "cta_label": "Claim Your Free Tub (Just $9.99 Shipping)",
+    "cta_url_token": "{{checkout_url}}",
+    "body_paragraphs": [
+      "Hey {{first_name_or_there}},",
+      "It's Dan from SixPackAbs.com. I noticed you started claiming your free first tub of All American Greens a little while ago and didn't quite finish checking out.",
+      "No problem at all. Things come up, or maybe you just wanted a second to think it over. Either way, your deal is still waiting for you: your first full 30-serving tub is free, and you just cover $9.99 shipping today. If you'd rather skip the monthly plan altogether, the $97 one-time single tub with free shipping is right there on the page too.",
+      "Before you decide, here's one quick detox tip you can use in your kitchen today. Check the back of your bottled salad dressing. Most of them are loaded with cheap seed oils like soybean or rapeseed oil. Ditch those and switch to extra virgin olive oil and vinegar. It takes ten seconds, tastes better, and cuts out a big source of junk most people eat every day without even realizing it.",
+      "Whenever you're ready to grab your free tub, you can pick up right where you left off below."
+    ],
+    "signoff_lines": [
+      "Talk soon,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Got a question before you order? Just hit reply to this email. Whether it's about the watermelon flavor, any of the 31 ingredients, or the \"Contains: Wheat\" note on the label (from the 6,000 mg of organic wheatgrass leaf powder in every scoop), we're happy to help."
+  },
+  {
+    "id": "aag-cart-2",
+    "brand": "All American Greens",
+    "sequence": "abandoned-checkout",
+    "day_label": "+24 Hours",
+    "trigger": "24 hours after checkout started without completing payment",
+    "subject": "Why most greens tubs end up in the back of the cabinet",
+    "subject_alt": "If other greens tasted like lawn clippings, read this",
+    "preview_text": "Two big differences: crisp watermelon taste and 7,000 mg of open-label organic greens.",
+    "cta_label": "Try a Full 30-Day Tub for $9.99 Shipping",
+    "cta_url_token": "{{checkout_url}}",
+    "body_paragraphs": [
+      "Hey {{first_name_or_there}},",
+      "If you hesitated on All American Greens because other greens powders tasted like lawn clippings or swamp water, I completely get it. That's how so many tubs end up in the back of the cabinet with three scoops missing.",
+      "That's why we built All American Greens differently in two big ways.",
+      "First is the taste. We went through hundreds of reformulations to get a crisp, refreshing watermelon flavor with zero grassy aftertaste. There's zero added sugar (lightly sweetened with stevia), zero caffeine jitters, and it mixes in cold water in 7 seconds. You'll actually look forward to drinking it.",
+      "Second is real open-label doses, with zero proprietary blends. Most big-name tubs hide behind proprietary blends with only 500 to 1,300 mg of total greens. Every 11.4 g scoop of All American Greens prints 7,000 mg of real organic greens right on the label (6,000 mg organic wheatgrass and 1,000 mg organic spirulina), plus broccoli sprouts, chlorella, artichoke leaf extract, superfruits, natural plant fibers, and the probiotic Lactobacillus acidophilus. That's 31 ingredients total, made in the USA in an FDA-registered, GMP-certified facility.",
+      "Put it to the test yourself. Grab a full 30-day tub for just $9.99 shipping below."
+    ],
+    "signoff_lines": [
+      "To your health,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. You don't have to take my word on the taste. Test a full 30-day tub for $9.99 shipping, and if you don't love it, cancel anytime with zero hoops."
+  },
+  {
+    "id": "aag-cart-3",
+    "brand": "All American Greens",
+    "sequence": "abandoned-checkout",
+    "day_label": "+72 Hours",
+    "trigger": "72 hours after checkout started without completing payment",
+    "subject": "No hoops, no hidden contract (last note on your free tub)",
+    "subject_alt": "Last check-in on your free tub of All American Greens",
+    "preview_text": "Try a full 30-serving tub for $9.99 shipping at my risk, or grab a one-time tub.",
+    "cta_label": "Claim Your Free 30-Serving Tub Now",
+    "cta_url_token": "{{checkout_url}}",
+    "body_paragraphs": [
+      "Hey {{first_name_or_there}},",
+      "Quick final check-in on the All American Greens checkout you started a few days ago. I don't do fake urgency or flood your inbox, so this is the last email I'll send about this checkout.",
+      "If you were wondering how the free tub works, here's the deal straight up.",
+      "Today, you pay just $9.99 shipping for your full 30-serving tub and try All American Greens for a full month at my risk. If you love the taste and how light and energized you feel, stay on monthly delivery at $67 a month with shipping included. That's 31% off the regular $97 price, or about $2.23 a day.",
+      "If you don't love it for any reason, cancel anytime online or by emailing support@sixpackabs.com with zero fees and zero hoops, keep your free tub, and pay nothing more. Plus every paid tub is backed by our 1-year 100% money-back guarantee on unopened tubs.",
+      "And if you'd rather just buy a single tub once with no monthly plan, the $97 one-time option with free shipping is right there on the page too.",
+      "If you want to give it a shot, your checkout link is right below."
+    ],
+    "signoff_lines": [
+      "All the best,",
+      "Dan Rose",
+      "Founder, SixPackAbs.com"
+    ],
+    "ps_line": "P.S. Grab your free 30-serving tub for $9.99 shipping above and test it for a full month at my risk. If now isn't the right time, no worries at all."
+  }
+]
