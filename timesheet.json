@@ -1,5 +1,13 @@
 {
-  "active": null,
+  "active": {
+    "startedAt": "2026-12-29T16:41:54.688Z",
+    "segments": [
+      {
+        "from": 0,
+        "task": "Do pool chemicals"
+      }
+    ]
+  },
   "entries": [],
   "payments": [
     {
