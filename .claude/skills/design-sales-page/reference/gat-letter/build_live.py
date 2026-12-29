@@ -216,6 +216,8 @@ LAYOUT = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<m
           '{% assign gat = template.suffix | remove: \'gat-\' %}\n'
           '{% if gat == \'quiz\' %}{{ \'gat-quiz.css\' | asset_url | stylesheet_tag }}{% else %}{{ \'gat.css\' | asset_url | stylesheet_tag }}{% endif %}\n'
           '<script>{% raw %}' + PH + '{% endraw %}</script>\n'
+          '<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18361229851"></script>\n'
+          '<script>{% raw %}window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){if(arguments[0]===\x27set\x27&&arguments[1]===\x27user_data\x27&&arguments[2]&&typeof arguments[2]===\x27object\x27){try{sessionStorage.setItem(\x27__spa_ec_ud\x27,JSON.stringify(arguments[2]))}catch(x){}}window.dataLayer.push(arguments)};gtag(\x27js\x27,new Date());gtag(\x27config\x27,\x27AW-18361229851\x27,{allow_enhanced_conversions:true});(function(){try{var p=new URLSearchParams(location.search),ks=[\x27gclid\x27,\x27gbraid\x27,\x27wbraid\x27,\x27utm_source\x27,\x27utm_medium\x27,\x27utm_campaign\x27,\x27utm_content\x27,\x27utm_term\x27],c={};ks.forEach(function(k){var v=p.get(k);if(v)c[k]=v.slice(0,200)});if(Object.keys(c).length)sessionStorage.setItem(\x27gat_attr\x27,JSON.stringify(c));var u=sessionStorage.getItem(\x27__spa_ec_ud\x27);if(u)gtag(\x27set\x27,\x27user_data\x27,JSON.parse(u))}catch(e){}})();{% endraw %}</script>\n'
           '{{ content_for_header }}\n</head>\n'
           '<body data-gat="{{ gat }}" class="{% case gat %}{% when \'sales\' %}pre bar-top{% when \'order\' or \'thanks\' or \'account\' %}checkout{% when \'info\' %}info-page{% endcase %}">\n'
           '<script>{% raw %}' + EARLY + '{% endraw %}</script>\n'

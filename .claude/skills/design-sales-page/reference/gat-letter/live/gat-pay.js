@@ -160,12 +160,14 @@
       var billing = billdiff.checked ? { address1: val('op-b-addr1'), address2: val('op-b-addr2'), city: val('op-b-city'), state: val('op-b-state'), zip: val('op-b-zip') } : null;
       var b = billing || ship;
       var initialTotalUsd = o === 'trial' ? CFG.shipping / 100 : CFG.singlePrice / 100;
+      var initialGpUsd = o === 'trial' ? 95 : 80;
       ready.then(function () {
         return api('/api/gat/order', { option: o, orderId: orderId || undefined, firstName: val('op-first'), lastName: val('op-last'), email: val('op-email'),
           phone: val('op-phone'), shipping: ship, billing: billing, agree: o === 'trial' ? agree.checked : false, sms: $('#op-sms').checked, attribution: attr });
       }).then(function (r) {
         orderId = r.orderId;
         if (r.quote && Number.isSafeInteger(r.quote.total) && r.quote.total > 0) initialTotalUsd = r.quote.total / 100;
+        if (Number.isSafeInteger(r.initialGrossProfitCents) && r.initialGrossProfitCents > 0) initialGpUsd = r.initialGrossProfitCents / 100;
         try { if (r.offerToken) sessionStorage.setItem('gat-upgrades-' + orderId, r.offerToken); } catch (e) {}
         if (r.quote && !window.confirm('Subtotal $' + (r.quote.base/100).toFixed(2) + ' · Sales tax $' + (r.quote.tax/100).toFixed(2) + ' · Pay $' + (r.quote.total/100).toFixed(2) + ' today?')) {
           setBusy(false); return {cancelled:true};
@@ -197,7 +199,7 @@
           if (e164) ud.phone_number = e164;
           var initKey = o === 'single' ? 'single' : 'trial';
           var events = [
-            { key: 'gat-ads-fired-' + orderId, label: CFG.ads.label, value: initialTotalUsd, transactionId: orderId }
+            { key: 'gat-ads-fired-' + orderId, label: CFG.ads.label, value: initialGpUsd, transactionId: orderId }
           ];
           if (CFG.ads.labels && CFG.ads.labels[initKey]) {
             events.push({ key: 'gat-ads-init-' + orderId, label: CFG.ads.labels[initKey], value: initialTotalUsd, transactionId: orderId + '-' + initKey });
@@ -228,8 +230,9 @@
         track('gat_purchase', props);
         if (window.gatFireAdsBatch && d.total > 0) {
           var initKey = d.option === 'single' ? 'single' : 'trial';
+          var gpVal = Number(d.grossProfitCents || d.initialGrossProfitCents || 0) > 0 ? Number(d.grossProfitCents || d.initialGrossProfitCents) / 100 : (d.option === 'single' ? 80 : 95);
           var fallbackEvents = [
-            { key: 'gat-ads-fired-' + id, label: CFG.ads.label, value: d.total, transactionId: id }
+            { key: 'gat-ads-fired-' + id, label: CFG.ads.label, value: gpVal, transactionId: id }
           ];
           if (CFG.ads.labels && CFG.ads.labels[initKey]) {
             fallbackEvents.push({ key: 'gat-ads-init-' + id, label: CFG.ads.labels[initKey], value: d.total, transactionId: id + '-' + initKey });
