@@ -1,29 +1,6 @@
 {
   "active": null,
-  "entries": [
-    {
-      "start": "2026-12-22T20:13:06.239Z",
-      "end": "2026-12-22T21:36:02.709Z",
-      "seconds": 4976,
-      "segments": [
-        {
-          "from": 0,
-          "task": null
-        }
-      ]
-    },
-    {
-      "start": "2026-12-26T22:07:40.277Z",
-      "end": "2026-12-27T00:15:38.275Z",
-      "seconds": 7678,
-      "segments": [
-        {
-          "from": 0,
-          "task": null
-        }
-      ]
-    }
-  ],
+  "entries": [],
   "payments": [
     {
       "paidAt": "2026-09-01T21:48:43.000Z",
@@ -392,6 +369,35 @@
             },
             {
               "from": 7860,
+              "task": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "paidAt": "2026-12-29T14:41:15.032Z",
+      "seconds": 12654,
+      "sessions": 2,
+      "entries": [
+        {
+          "start": "2026-12-22T20:13:06.239Z",
+          "end": "2026-12-22T21:36:02.709Z",
+          "seconds": 4976,
+          "segments": [
+            {
+              "from": 0,
+              "task": null
+            }
+          ]
+        },
+        {
+          "start": "2026-12-26T22:07:40.277Z",
+          "end": "2026-12-27T00:15:38.275Z",
+          "seconds": 7678,
+          "segments": [
+            {
+              "from": 0,
               "task": null
             }
           ]
