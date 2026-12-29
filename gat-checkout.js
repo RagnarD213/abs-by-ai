@@ -156,7 +156,7 @@ function createGatCheckout({ db, dbReady, express, rateLimit, env = process.env,
     if (option === 'trial' && b.agree !== true) throw new GatError(400, 'Please tick the box to agree to the terms of the offer.', 'agree');
     const at = b.attribution && typeof b.attribution === 'object' ? b.attribution : {};
     const attribution = {};
-    for (const k of ['ph', 'gclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (at[k]) attribution[k] = clean(at[k], 200);
+    for (const k of ['ph', 'gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (at[k]) attribution[k] = clean(at[k], 200);
     return { option, firstName, lastName, email, phone, ship, bill, agree: b.agree === true, sms: b.sms === true, attribution, orderId: clean(b.orderId, 40) };
   }
   const stripeAddress = a => ({ line1: a.address1, line2: a.address2 || undefined, city: a.city, state: a.state, postal_code: a.zip, country: 'US' });
