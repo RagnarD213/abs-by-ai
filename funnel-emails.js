@@ -877,8 +877,8 @@ function createFunnelEmails({ db, dbReady, express, rateLimit, env = process.env
         templatesLoaded: catalog.list.length,
         dryRun: DRY_RUN,
         allowlistCount: ALLOWLIST.size,
-        gat: { mode: brandMode('gat'), ...brandFlags('gat') },
-        aag: { mode: brandMode('aag'), ...brandFlags('aag'), trialDays: Math.max(30, Number(env.AAG_TRIAL_DAYS) || 30), backorderDelay: clean(env.AAG_BACKORDER_DELAY || '', 80) || null },
+        gat: { mode: brandMode('gat'), ...brandFlags('gat'), legacyBillingReminder: env.GAT_LEGACY_BILLING_REMINDER_ENABLED !== 'false' },
+        aag: { mode: brandMode('aag'), ...brandFlags('aag'), legacyBillingReminder: env.AAG_LEGACY_BILLING_REMINDER_ENABLED !== 'false', trialDays: Math.max(30, Number(env.AAG_TRIAL_DAYS) || 30), backorderDelay: clean(env.AAG_BACKORDER_DELAY || '', 80) || null },
       });
     });
 

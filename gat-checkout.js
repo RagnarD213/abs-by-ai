@@ -384,7 +384,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
 <p>Your bottle ships within 2 to 5 business days. We will email you a tracking link when it leaves.</p>
 <h2 style="font-size:18px;margin:22px 0 8px;color:#14201d">How your monthly delivery works</h2>
 <p>You have 30 days to try Great Again T. If you continue, we ship you a fresh bottle every 30 days and charge your card ${money(PRICE.monthly)} per bottle, shipping included, until you cancel.</p>
-<p><b>Your first ${money(PRICE.monthly)} charge is on ${longDate(firstCharge)}.</b> We will email you a reminder at least 7 days before it.</p>
+<p><b>Your first ${money(PRICE.monthly)} charge is on ${longDate(firstCharge)}.</b>${env.GAT_LEGACY_BILLING_REMINDER_ENABLED === 'false' ? '' : ' We will email you a reminder at least 7 days before it.'}</p>
 <p>You can cancel, skip a month or update your card at any time on your account page. If you cancel before ${longDate(firstCharge)}, you keep your free bottle and you are not billed again.</p>`
       + button(link, 'Open My Account Page')
       + `<p>You can also cancel by emailing ${SUPPORT}. Charges appear on your statement as ${DESCRIPTOR}. Full terms: <a href="${PAGES.terms}">Terms and Conditions</a>.</p>`)];

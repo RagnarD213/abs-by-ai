@@ -518,7 +518,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       + `<p><b>Shipping to</b><br>${shipTo(o)}</p>` + arrivalDelayed + howTo + `
 <h2 style="font-size:18px;margin:22px 0 8px;color:#061E14">How your monthly delivery works</h2>
 <p>${trialCopy}</p>
-<p><b>Your first ${money(PRICE.monthly)} charge is on ${longDate(firstCharge)}.</b> We will email you a reminder at least 7 days before it.</p>
+<p><b>Your first ${money(PRICE.monthly)} charge is on ${longDate(firstCharge)}.</b>${env.AAG_LEGACY_BILLING_REMINDER_ENABLED === 'false' ? '' : ' We will email you a reminder at least 7 days before it.'}</p>
 <p>You can cancel, skip a month or update your card at any time on your account page. If you cancel before ${longDate(firstCharge)}, you keep your free tub and you are not billed again.</p>`
       + button(link, 'Open My Account Page')
       + `<p>You can also cancel by emailing ${SUPPORT}. Charges appear on your statement as ${DESCRIPTOR}. Full terms: <a href="${PAGES.terms}">Terms and Conditions</a>.</p>`)];

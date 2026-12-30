@@ -113,7 +113,7 @@ def thanks_body(gen):
             '<tr><td>Shipping and handling</td><td>$0.00</td></tr><tr class="tot"><td>Charged today</td><td>$97.00</td></tr></table>'
             '<div class="trial trial-only"><h3>What Happens Next</h3>'
             '<p>Your free bottle ships within 2 to 5 business days. We will email you a tracking link when it leaves.</p>'
-            '<p>Your first $67 charge is on <b id="ty-first"></b>. We will email you a reminder at least 7 days before it. '
+            '<p>Your first $67 charge is on <b id="ty-first"></b>. '
             'After that, a fresh bottle ships every 30 days at $67, shipping included, until you cancel.</p>'
             f'<p>You can cancel, skip a month or update your card at any time. Use the account page link in your confirmation email, or email {S}. '
             'If you cancel before your first $67 charge, you keep your free bottle and you are not billed again.</p></div>'

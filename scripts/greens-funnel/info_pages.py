@@ -38,7 +38,6 @@ def info_pages(links):
 <ul>
 <li>Your first full 30-serving tub of All American Greens is free. You pay only $9.99 shipping today.</li>
 <li>You are enrolled in Monthly Delivery. About 30 days after your order, and every 30 days after that, we ship a fresh tub and bill your card $67, shipping included (31% off the regular $97 price), until you cancel.</li>
-<li>We email you a reminder at least 7 days before your first $67 charge.</li>
 <li>You can cancel, skip a month, or update your card anytime from your account link in your confirmation email, or by emailing <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</li>
 <li>If you cancel before your first $67 charge, you keep your free tub and will not be billed again.</li>
 </ul>
@@ -170,7 +169,7 @@ def info_pages(links):
 
 <h2>3. How We Use Information</h2>
 <ul>
-<li>To process, ship, and support your orders, including monthly deliveries, billing reminders, returns, and refunds.</li>
+<li>To process, ship, and support your orders, including monthly deliveries, returns, and refunds.</li>
 <li>To answer your questions and requests.</li>
 <li>To send transactional order, shipping, and account emails.</li>
 <li>To send marketing emails or SMS updates only if you have requested them. You can opt out at any time.</li>
@@ -246,7 +245,6 @@ def info_pages(links):
 <li>By selecting this offer, you enroll in Monthly Delivery.</li>
 <li>About 30 days after your initial order, and every 30 days after that, we ship a fresh tub and charge your payment method $67 plus any applicable tax, shipping included, until you cancel.</li>
 <li>If you accept a prepaid All American Greens pack on the post-order upgrade page and leave the "Keep my monthly $67 shipments on top of this package" box unchecked, your monthly subscription is automatically canceled so there are no recurring monthly charges.</li>
-<li>We email you a reminder at least 7 days before your first $67 charge.</li>
 <li>You can cancel, skip a month, or update your card anytime online from your account page or by emailing <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Cancel before your next billing date to avoid the next charge.</li>
 <li>If you cancel before the first $67 charge, you keep your free tub and are not billed again.</li>
 <li>The Free First Month offer is limited to one per customer and one per household.</li>
