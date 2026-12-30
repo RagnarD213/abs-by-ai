@@ -12,6 +12,7 @@ goal images of Dan). Every video was read back after upload: processed, HD, embe
 
 | Ad | Version | Aspect | Length | Link | Approved? | Thumbnail |
 |---|---|---|---|---|---|---|
+| Great Again T \| Daniel Rose (Horizontal) | WV-13 R8 (Main VSL) | 16:9 | 23:44.36 | [Unlisted HD](https://youtu.be/cBwA9XeE1U0) | yes (2026-12-30) | [16:9 backup frame (`t=10.95s`, clean kitchen Dan matching `gat-poster-clean.jpg`) installed and verified](WV13_GAT_VSL_HORIZONTAL_SETUP_RECEIPT_20261230.md) |
 | How Many Vegetables You Need Every Day (Why 90% Of Americans Must Detox) | All American Greens L07 · RA-42 R4 | 16:9 | 2:11.67 | [Unlisted HD](https://youtu.be/eRUnaaIMD5Y) | yes (2026-12-22) | [Revised X1 installed and verified](RA42_AAG_L07_AD_SETUP_RECEIPT_20261223.md) |
 | Stop Eating Broccoli! Eat This Instead | All American Greens S07 · RA-49 R2 | 9:16 | 0:58.99 | [Unlisted HD](https://youtu.be/pIsaiX0Upx8) | yes (2026-12-22) | [Round 1 X1 installed and verified](RA49_AAG_S07_AD_SETUP_RECEIPT_20261223.md) |
 | Artichoke Hearts vs Artichoke Leaves (The Bitter Leaf You Throw Away That Beats Bloating) | All American Greens S10 · RA-52 R1 | 9:16 | 0:56.99 | [Unlisted HD](https://youtu.be/5y0_8WpasGw) | yes (2026-12-22) | [Revised X4 installed and verified](RA52_AAG_S10_AD_SETUP_RECEIPT_20261223.md) |
