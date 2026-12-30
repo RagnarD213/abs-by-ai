@@ -96,7 +96,6 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 **Joint Vigor F6:SENT:2026-12-11:Claude:M6.** Awaiting Eric.
 
-**[RO-42:R5:2026-12-16:Dan-review](http://127.0.0.1:10917/?at=214.5)**
 
 **RA-22:ADS-DRAFT:2026-12-04:Codex.** Unlisted HD https://youtu.be/L9cTsS4Pw8Y with approvedR2X1,English captions and private backups verified. Paid draft awaits GATcampaign/account/budget and quiz eating-plan output. `Docs/RA22_GAT_L07_AD_SETUP_RECEIPT_20261204.md`.
 
