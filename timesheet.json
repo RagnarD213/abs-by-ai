@@ -5,6 +5,10 @@
       {
         "from": 0,
         "task": null
+      },
+      {
+        "from": 36,
+        "task": "Load dishwasher"
       }
     ]
   },
