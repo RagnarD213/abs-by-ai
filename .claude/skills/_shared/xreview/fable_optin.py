@@ -204,7 +204,7 @@ def registered_scope(ref,base,title,key,number):
 def scope_round(text,number):
     return set(re.findall(r'(?i)(?<![a-z0-9])r(?:ound[ -]*)?(\d+)(?![0-9])',text))=={str(number)}
 
-def find_request(ref,key,number,now=None):
+def find_request(ref,key,number,now=None,*,pair_context=False):
     title,turns=native_turns(ref)
     current=time.time() if now is None else now
     if not re.fullmatch(r'[A-Z0-9-]+',key) or type(number) is not int or number<1:
@@ -220,9 +220,11 @@ def find_request(ref,key,number,now=None):
     if not initial and registered_scope(ref,base,title,key,number):
         initial=[number]
     current_round=initial[0] if initial else None
+    paired=None
     candidate=None
     relative_open=False
     for i,(step,text,seen) in enumerate(turns):
+        if candidate is None: paired=None
         explicit=rounds(text) if has_key(text) else []
         # A new, one-use, conditional owner turn after review feedback. Do not
         # interpret questions, standing rules or a pre-approval as a rejection.
@@ -270,6 +272,15 @@ def find_request(ref,key,number,now=None):
         if (pair or POSITIVE.search(plain) or BARE.fullmatch(plain)) and (scope(text,key,number) or initial):
             if not 0<=current-seen<=7*86400:
                 continue
+            # A follow-through direction can confirm the first use of an
+            # explicit pair. A limit of one, a changed round, or any intervening
+            # denial cancels this connection. Never add the two budgets.
+            if (candidate and candidate.get('exports')==2 and not pair
+                    and re.search(r"(?i)\b(?:once|after) (?:that|it|the review) passes\b",plain)
+                    and not re.search(r"(?i)\b(?:only|one|single|just once|no more|instead|limit|restrict|stop|revoke|cancel|last review)\b",plain)):
+                paired=(candidate,seen)
+            else:
+                paired=None
             candidate={'ref':ref,'step':step,'request_sha256':hashlib.sha256(text.encode()).hexdigest(),
                        'job':key,'round':number}
             if pair:
@@ -278,7 +289,49 @@ def find_request(ref,key,number,now=None):
     if not candidate:
         raise ValueError('No current, explicit owner Fable request for this job and round'
                          + (' (native job or round unresolved)' if current_round!=number else ' (check wording or revocation)'))
+    if pair_context:
+        return candidate,paired
     return candidate
+
+def corrected_export(ledger,request,paired,path,sha):
+    """Charge a verified, failed first use against the explicit pair, once.
+    Keep the failed comparison's immutable ticket. No retries or same bytes.
+    """
+    root=Path(ledger)/'fable-explicit-spent'
+    marker=root/digest(request)
+    if not paired or not marker.exists():
+        return request
+    pair,seen=paired
+    try:
+        receipt=json.loads(marker.read_text())
+        proof=receipt['proof']
+        if (not pair.get('exports')==2 or (root/digest(pair)).exists()
+                or marker.with_suffix('.launched').read_text()!=receipt['ticket']
+                or proof['request_id']!=digest(request) or proof['sha256']==sha
+                or any(proof[k]!=v for k,v in request.items())
+                or Path(proof['source']).name!=path.name
+                or Path(proof['source']).parent.parent!=path.parent.parent):
+            return request
+        # Require exactly one comparison on this job/round since the owner
+        # asked to proceed, with a start and a verified negative end.
+        records=[]
+        with (Path(ledger)/'launches.jsonl').open() as stream:
+            for line in stream:
+                if request['job'] not in line:continue
+                r=json.loads(line)
+                if (r.get('job','').split(' ')[0]==request['job'] and r.get('round')==request['round']
+                        and r.get('model','').startswith('claude-fable-') and parse_time(r['time'])>=seen):
+                    records.append(r)
+        if len(records)!=2:return request
+        a,b=records
+        if (a['stage']=='start' and b['stage']=='end' and a['launch']==b['launch']
+                and b['verdict']=='DOES NOT SHIP' and not b.get('error')
+                and all(r['provider']=='claude-max' and r['file']==proof['source']
+                        and r['reason']=='comparison' and r['sha256']==proof['sha256'] for r in records)):
+            return dict(pair,ordinal=2)
+    except (OSError,KeyError,ValueError,TypeError):
+        pass
+    return request
 
 def make_proof(ref,key,number,sha,source,ledger):
     path=Path(source).resolve(strict=True)
@@ -291,10 +344,11 @@ def make_proof(ref,key,number,sha,source,ledger):
         raise ValueError('Fable export must belong to the named job and round')
     if file_digest(path)!=sha:
         raise ValueError('Exact export SHA256 changed')
-    request=find_request(ref,key,number)
+    request,paired=find_request(ref,key,number,pair_context=True)
+    request=corrected_export(ledger,request,paired,path,sha)
     if request.get('correcting_rejection')==sha:
         raise ValueError('A failed comparison requires a changed export')
-    if request.get('exports')==2:
+    if request.get('exports')==2 and not request.get('ordinal'):
         # A pair is a ceiling, not a retry instruction. One separately invoked
         # comparison per distinct export. Never fall back to an older turn.
         first=Path(ledger)/'fable-explicit-spent'/digest(request)

@@ -72,3 +72,37 @@ class Refresh(unittest.TestCase):
             with patch.object(budget,'_usage_reading',side_effect=errors),patch.object(budget.sp,'run') as cli:
                 with self.assertRaises(urllib.error.HTTPError):budget.usage_reading()
                 self.assertEqual(cli.call_count,len(errors)-1)
+
+class Correction(Matching):
+    def test_confirmed_pair(self):
+        self.turns.append(('4','Do a Fable review. Once that passes, continue.',time.time()-1))
+        def get(i,video=b'different'):
+            p=self.root/'WV-17'/'r5'/str(i)/'subject.mp4'
+            p.parent.mkdir(exist_ok=True,parents=True)
+            p.write_bytes(video)
+            return f.make_proof(self.ref,'WV-17',5,f.file_digest(p),p,self.root)
+        def use(r):
+            t=f.reserve(r,self.root)
+            self.assertTrue(f.check_reserved(r,t,self.root,r['source'],r['sha256'],'WV-17',5))
+        r=get(1,b'first')
+        use(r)
+        with self.assertRaises(ValueError):get(2)
+        def write(verdict):
+            row=dict(launch='test',provider='claude-max',file=r['source'],reason='comparison',sha256=r['sha256'],
+                model='claude-fable-test',time=f.dt.datetime.now(f.dt.timezone.utc).isoformat(),job='WV-17',round=5)
+            (self.root/'launches.jsonl').write_text(json.dumps(dict(row,stage='start'))+'\n'+json.dumps(dict(row,stage='end',verdict=verdict)))
+        write('SHIP')
+        with self.assertRaises(ValueError):get(2)
+        write('DOES NOT SHIP')
+        with self.assertRaises(ValueError):get(2,b'first')
+        other=get(2)
+        self.assertEqual(other['step'],'2')
+        self.assertEqual(other['ordinal'],2)
+        use(other)
+        with self.assertRaises(ValueError):get(3,b'third')
+    def test_single_or_revocation(self):
+        self.turns.append(('5','Do only one Fable review. Once it passes, go ahead.',time.time()))
+        self.assertIsNone(f.find_request(self.ref,'WV-17',5,pair_context=True)[1])
+        self.turns.append(('6','Cancel the Fable review.',time.time()))
+        self.turns.append(('7','Do a Fable review. After it passes, go ahead.',time.time()))
+        self.assertIsNone(f.find_request(self.ref,'WV-17',5,pair_context=True)[1])
