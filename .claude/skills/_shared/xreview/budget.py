@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess as sp
 import tempfile
 import urllib.request
+import urllib.error
 import uuid
 from zoneinfo import ZoneInfo
 from conservation import HOME, HOST, RESET, EARLY, now
@@ -34,6 +35,23 @@ def atomic(path,data):
     os.replace(f.name,path)
 
 def usage_reading():
+    try:
+        return _usage_reading()
+    except urllib.error.HTTPError as exc:
+        if exc.code!=401 or b'access token has expired' not in exc.read(2048).lower():
+            raise
+    # Ask the installed CLI to maintain its own subscription login. Empty
+    # stream, no user message, no model request, no workspace, no session.
+    env={k:v for k,v in os.environ.items() if not k.startswith(('ANTHROPIC_','CLAUDE_','CLAUDECODE','ABS_REVIEW_PACKET'))}
+    env['PATH']=str(Path.home()/'.local/bin')+os.pathsep+env.get('PATH',os.defpath)
+    with tempfile.TemporaryDirectory() as folder:
+        sp.run(['claude','--print','--input-format','stream-json','--output-format','stream-json',
+                '--verbose','--no-session-persistence','--no-chrome','--strict-mcp-config',
+                '--tools','','--setting-sources',''],input=b'',cwd=folder,env=env,
+               stdout=sp.DEVNULL,stderr=sp.DEVNULL,check=True,timeout=25)
+    return _usage_reading()
+
+def _usage_reading():
     raw=sp.check_output(['/usr/bin/security','find-generic-password','-s','Claude Code-credentials','-w'],
                          timeout=8,stderr=sp.DEVNULL)
     auth=json.loads(raw)['claudeAiOauth']

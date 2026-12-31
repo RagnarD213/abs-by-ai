@@ -1,5 +1,6 @@
 """Review policy, shared by interactive work, the queue and client gates."""
 import contextvars
+import fable_optin
 import review_categories as categories
 import datetime as dt
 import hashlib
@@ -294,10 +295,23 @@ def video_permission(job,kind,number,digest):
     return 'standing:'+hashlib.sha256(json.dumps(['subscription-video',job,kind,number,digest]).encode()).hexdigest()
 
 
-def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=None,video_fable=False):
+def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=None,video_fable=False,fable_owner_chat=None):
     hold=paused() if at>=EARLY else False
     if at>=FABLE_PAUSE and only and 'fable' in only.split(','):
-        raise ValueError(FABLE_STOP)
+        if not fable_owner_chat:
+            raise ValueError(FABLE_STOP)
+        if only!='fable' or editor=='fable':
+            raise ValueError('Explicit Fable must be an independent single-model review with included usage available')
+        key=categories.identity(job,source)
+        if not key:
+            raise ValueError('Exact job required for explicit Fable review')
+        proof=fable_optin.make_proof(fable_owner_chat,key,number,digest,source,HOME)
+        return ['fable'],dict(policy='review-explicit-fable-20261229',job=key+' '+job,kind=kind,
+            at=at.isoformat(),paused=hold,provider='claude-max',video_fable=True,approved=['fable'],
+            authorization=proof['request_id'],fable_proof=proof,editor=editor,tier=tier,title=title,
+            number=number,digest=digest)
+    if fable_owner_chat:
+        raise ValueError('Owner Fable evidence applies only to --only fable')
     if only and video_fable and at<FABLE_PAUSE:
         raise ValueError('Choose either a production review or a comparison')
     if at>=BY_CATEGORY:
@@ -373,9 +387,23 @@ def route(editor,tier,only,job,kind,at,title='',number=None,digest=None,source=N
 
 def guard(name,consume=False):
     # Use the actual launch time even if an older selection is replayed.
-    if name=='fable' and now()>=FABLE_PAUSE:
-        raise ValueError(FABLE_STOP)
     c=CONTEXT.get()
+    if name=='fable' and now()>=FABLE_PAUSE:
+        if (not c or c.get('policy')!='review-explicit-fable-20261229' or c.get('approved')!=['fable']
+                or not c.get('comparison') or c.get('provider')!='claude-max' or c.get('editor')=='fable'
+                or not c.get('fable_proof')):
+            raise ValueError(FABLE_STOP)
+        proof=c['fable_proof']
+        if (proof['job']!=c['job'].split()[0].upper() or proof['round']!=c['number']
+                or proof['sha256']!=c['digest'] or proof['source']!=str(Path(c['file']).resolve())
+                or c.get('authorization')!=proof['request_id']):
+            raise ValueError('Wrong explicit Fable review scope')
+        fable_optin.recheck(proof,HOME)
+        if consume:
+            import budget
+            c['allowance']=included(*budget.usage_reading(),now(),model_name='fable')
+            c['fable_ticket']=fable_optin.reserve(proof,HOME)
+        return 'claude-max'
     if not c or name not in c['approved']:
         raise ValueError('Direct Claude reviews disabled. Use xreview.')
     if now()>=BY_CATEGORY:

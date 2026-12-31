@@ -16,7 +16,8 @@ def block(data,argv):
     # Check the actual requested model before considering any packet,
     # including a mismatched or stale Opus permit.
     automated=re.search(r'(?:^|\s)(?:-p|--print|--agent)(?:\s|=|$)',argv)
-    if automated and re.search(r'(?:^|\s)--model(?:\s+|=)["\']?(?:claude-)?fable',argv,re.I):
+    actual_fable=bool(automated and re.search(r'(?:^|\s)--model(?:\s+|=)["\']?(?:claude-)?fable',argv,re.I))
+    if actual_fable and os.getenv('ABS_REVIEW_PACKET')!=str(cwd):
         return True
     if os.getenv('ABS_REVIEW_PACKET')==str(cwd):
         try:
@@ -24,11 +25,17 @@ def block(data,argv):
             proof=json.loads(permit.read_text())
             if (proof['expires']>=time.time() and proof['prompt']==hashlib.sha256(prompt.encode()).hexdigest()
                 and proof['model'] in ('opus','fable') and 'ra-reviewer' in argv):
-                if proof['model']=='fable':
-                    # Owner suspended all standing Fable review permissions on Dec. 18.
-                    # A later explicit request must be recorded for the exact export
-                    # by its dispatcher; generic launch permits never grant Fable.
-                    return True
+                if proof['model']=='fable' or actual_fable:
+                    if proof['model']!='fable' or not actual_fable:
+                        return True
+                    from conservation import HOME
+                    from fable_optin import check_reserved
+                    if not check_reserved(proof.get('fable_proof') or {},proof.get('fable_ticket') or '',
+                            HOME,proof['source'],proof['sha256'],proof['job'],proof['round']):
+                        return True
+                    # Consume the matching, time-limited launch packet atomically.
+                    permit.unlink()
+                    return False
                 from conservation import ALL_OPUS_AT, DUET_ONLY_AT, categories, main_film, now
                 if DUET_ONLY_AT<=now()<ALL_OPUS_AT and (
                     categories.identity(proof.get('job',''),proof.get('source'))!='SRM-JV-R5'

@@ -631,7 +631,8 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                         env['ABS_REVIEW_PACKET']=str(folder)
                         (folder/'.launch.json').write_text(json.dumps(dict(pid=os.getpid(),model=name,
                             expires=time.time()+60,sha256=digest,prompt=hashlib.sha256(prompt.encode()).hexdigest(),
-                            job=c['job'],kind=c['kind'],source=c['file'])))
+                            job=c['job'],kind=c['kind'],source=c['file'],round=c['number'],
+                            fable_proof=c.get('fable_proof'),fable_ticket=c.get('fable_ticket'))))
                 if c:
                     rec.update(launch=uuid.uuid4().hex,retry=c['retry'],started_at=policy_rules.now().isoformat())
                     policy_rules.log(c,rec,'start')
@@ -711,6 +712,30 @@ def loan(job, number, digest, timeout):
         yield event
     finally:
         event('incomplete')  # idempotent after a successful result
+
+
+def handed_back_fable(policy,job,number,digest):
+    """A supplemental owner-requested comparison on a handed-back exact export.
+
+    No editor ownership is taken, no slot is reopened, no queue state changes.
+    The ordinary production owner/slot checks still govern active edits.
+    """
+    if policy.get('policy')!='review-explicit-fable-20261229':
+        return False
+    sys.path.insert(0,str(HERE.parent/'editcap'))
+    import editcap as ec
+    import hostcfg
+    key=policy['fable_proof']['job']
+    with ec._locked():
+        entry=ec._load().get('edits',{}).get(key,{})
+        if (entry.get('state')!='with-dan' or entry.get('host')!=hostcfg.this_host()
+                or entry.get('round')!=number or entry.get('share')):
+            return False
+    prior=job/f'round{number}'/'xreview'/'merged.json'
+    if not prior.is_file():
+        return False
+    m=read(prior)
+    return m.get('sha256')==digest and m.get('round')==number
 
 
 def fingerprint(obj):
@@ -794,7 +819,8 @@ def run(a):
         checks = Path(a.checks) if a.checks else SKILLS/skill(ident, kind)/'SKILL.md'
         names,policy=review_route(a.editor,tier,a.only,False,label,kind,policy_rules.now(),
                                   title=a.title or job.name,number=a.round,digest=digest,source=str(video),
-                                  video_fable=getattr(a,'fable',False))
+                                  video_fable=getattr(a,'fable',False),
+                                  fable_owner_chat=getattr(a,'fable_owner_chat',None))
         # Dan's standing permission. This path consumes only a private receipt, never uploads
         # or starts Duet. A missing or invalid receipt cannot clear any reviewer.
         duet_source=out
@@ -881,11 +907,12 @@ def run(a):
                 print(astra_pause.MESSAGE,flush=True)
         pending=[n for n in names if not (n=='fable' and retained_fable)]
         extra=[a.segments] if getattr(a,'segments',None) else []
-        with loan(ident,a.round,digest,a.timeout) as event:
+        supplemental=handed_back_fable(policy,job,a.round,digest)
+        with (contextlib.nullcontext() if supplemental else loan(ident,a.round,digest,a.timeout)) as event:
             reports = {}
             with tempfile.TemporaryDirectory(prefix='candidate-', dir=workspace(job)) as tmp:
                 packet = Path(tmp)
-                if event:
+                if event or supplemental:
                     sys.path.insert(0,str(HERE.parent/'renderq'))
                     import renderq
                     previous=os.environ.get('GATE_REVIEW_CHECK')
@@ -1092,7 +1119,8 @@ def main():
     ap.add_argument('--kind', default='')
     ap.add_argument('--only')
     ap.add_argument('--dan-asked-astra',help="Dan's own words asking for Astra on this review, during the pause")
-    ap.add_argument('--fable',action='store_true',help='Legacy flag, ignored while Fable reviews are paused')
+    ap.add_argument('--fable',action='store_true',help='Legacy flag, not an authorization')
+    ap.add_argument('--fable-owner-chat',help='Native app:UUID of an explicit owner Fable request for this job and round; requires --only fable')
     ap.add_argument('--skip-opus-if-short', action='store_true')
     ap.add_argument('--brief')
     ap.add_argument('--checks')
@@ -1106,6 +1134,15 @@ def main():
     if a.round < 1 or a.timeout < 1:
         ap.error('Round and timeout must be positive')
     if a.action == 'run':
+        if a.fable_owner_chat or a.only=='fable' or a.fable:
+            if a.fable and not a.only:
+                a.only='fable'
+            if not a.fable_owner_chat and a.only=='fable':
+                for app,vars in [('codex',('CODEX_THREAD_ID',)),('claude',('CLAUDE_CODE_SESSION_ID','CLAUDE_CODE_HOST_SESSION_ID')),('antigravity',('ANTIGRAVITY_CONVERSATION_ID','AGY_CONVERSATION_ID'))]:
+                    native_id=next((os.getenv(k) for k in vars if os.getenv(k)),None)
+                    if native_id:
+                        a.fable_owner_chat=app+':'+native_id
+                        break
         if a.segments and not Path(a.segments).is_file():
             ap.error('--segments is not on disk')
         return run(a)
