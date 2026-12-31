@@ -196,7 +196,7 @@ async function check(name, fn) {
     assert.strictEqual(t.pubShortNoOar, 'short');
     const listCalls = fetch.calls.filter((c) => c.url.includes('/playlistItems'));
     assert.strictEqual(listCalls.filter((c) => c.url.includes('maxResults=50')).length, 2);
-    assert.strictEqual(listCalls.filter((c) => c.url.includes('maxResults=20')).length, 2);
+    assert.strictEqual(listCalls.filter((c) => c.url.includes('maxResults=49')).length, 2);
   });
 
   await check('YouTube paging drift: a duplicate at a page boundary and a skipped video are both fixed', async () => {
@@ -280,7 +280,7 @@ async function check(name, fn) {
     assert.ok(!JSON.stringify(r.body).includes(IG_TOKEN));
   });
 
-  await check('five-minute expiry discovers a newly public release; Instagram stays hourly', async () => {
+  await check('thirty-minute expiry discovers a newly public release; Instagram stays hourly', async () => {
     let t = 0;
     const upstream = makeFetch();
     const f = createSixpackabsFeeds({ fetch: upstream, env: ENV, now: () => t, log });
@@ -289,10 +289,10 @@ async function check(name, fn) {
     await f.instagram.get();
     draft.status.privacyStatus = 'public';
     try {
-      t = 299999;
+      t = 1799999;
       assert.ok(!(await f.channel.get()).videos.some((v) => v.id === draft.id));
       const before = upstream.calls.length;
-      t = 300000;
+      t = 1800000;
       assert.ok((await f.channel.get()).videos.some((v) => v.id === draft.id));
       assert.ok(upstream.calls.length > before);
       const graphBefore = upstream.calls.filter((c) => c.url.includes('graph.facebook.com')).length;

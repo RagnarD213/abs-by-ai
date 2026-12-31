@@ -244,4 +244,23 @@ function makeSnapshot(ads = [], overrides = {}) {
   assert.ok(after49h.commands.some(c => c.op === 'createVideoAd' && c.role === 'rescue'));
 }
 
+// 9. Fail-open when live YouTube stats are unavailable (e.g. API quota 403): never pause enabled ads
+{
+  const pub10h = new Date(NOW - 10 * H).toISOString();
+  const videos = [{ id: 'V8yYbySumJs', title: 'What Every Body Fat Percentage Looks Like (On Me)', description: '', published: pub10h, isShort: false }];
+  const existing = [
+    { campaignId: '1001', adGroupId: '2001', adId: '51', name: 'VV · Body Fat · yt:V8yYbySumJs · us-warm · 2026-12-30', status: 'ENABLED', approval: 'APPROVED', videoId: 'V8yYbySumJs', costUsd: 0, views: 0 },
+    { campaignId: '1001', adGroupId: '2002', adId: '52', name: 'VV · Body Fat · yt:V8yYbySumJs · us-fitness · 2026-12-30', status: 'ENABLED', approval: 'APPROVED', videoId: 'V8yYbySumJs', costUsd: 0, views: 0 },
+  ];
+  const res = vv.planVideoViews({
+    snapshot: makeSnapshot(existing),
+    videos,
+    ytStats: new Map(),
+    ytStatsUnavailable: true,
+    now: NOW,
+  });
+  assert.strictEqual(res.commands.length, 0, 'must not pause or mutate ads when YouTube stats fail');
+  assert.ok(res.warnings.some(w => /fail-open/i.test(w)));
+}
+
 console.log('ALL VIDEO VIEWS PACING TESTS PASSED');

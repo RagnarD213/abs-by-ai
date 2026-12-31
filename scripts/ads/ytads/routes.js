@@ -412,8 +412,14 @@ module.exports = function mountYtads(app, { pool }) {
         ...snapshot.ads.map(a => a.videoId).filter(Boolean),
       ];
       let ytStats = new Map();
-      try { ytStats = await fetchLiveYtStats(allVideoIds); }
-      catch (e) { warnings.push(`YouTube stats unreadable: ${e.message}`); }
+      let ytStatsUnavailable = false;
+      try {
+        ytStats = await fetchLiveYtStats(allVideoIds);
+        if (allVideoIds.length > 0 && ytStats.size === 0) ytStatsUnavailable = true;
+      } catch (e) {
+        ytStatsUnavailable = true;
+        warnings.push(`YouTube stats unreadable: ${e.message}`);
+      }
 
       const evRows = (await pool.query(
         "SELECT video_id, campaign_key, ad_id, event, detail, at FROM ytads_events WHERE event IN ('headlines','retrycopy','vv:spotlight','vv:bid_bump') ORDER BY at"
@@ -438,6 +444,7 @@ module.exports = function mountYtads(app, { pool }) {
         snapshot, videos, ytStats, copyByVideo, tameCopyByVideo,
         state: { lastSpotlightByGeo, spotlightSinceByVideo, lastBumpAtByAdGroup },
         now: new Date(), skiplist: cfg.skiplist, startDate: '2026-12-01',
+        ytStatsUnavailable,
       });
 
       let planned = planOnce();

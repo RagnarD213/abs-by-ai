@@ -130,6 +130,7 @@ function planVideoViews({
   now = new Date(),
   skiplist = { videoIds: [], titlePatterns: [] },
   startDate = '2026-12-01',
+  ytStatsUnavailable = false,
 }) {
   const commands = [];
   const needCopy = [];
@@ -223,6 +224,13 @@ function planVideoViews({
         });
       }
     }
+  }
+
+  // Fail-open guard (2026-12-31): if YouTube live stats could not be fetched (e.g. API
+  // quota 403 or transient outage), NEVER pause existing enabled spotlight ads or campaigns.
+  if (ytStatsUnavailable || ((videoMap.size > 0 || managedAds.length > 0) && ytStats.size === 0)) {
+    warnings.push('YouTube live stats unavailable; keeping existing Video Views ads untouched (fail-open).');
+    return { commands, needCopy, needTameCopy, warnings, report };
   }
 
   // 3. Determine which videos are under 1,200 views and pick the #1 Newest-First Spotlight

@@ -38,9 +38,9 @@ const IG_USERNAME = 'danrosefit';
 
 const SHORT_MAX_SECONDS = 180;         // Short = public video of 180 s or less
 const IG_IMAGE_COUNT = 6;
-const REFRESH_MS = 5 * 60 * 1000;      // video freshness budget
+const REFRESH_MS = 30 * 60 * 1000;     // 30-min cadence keeps YouTube Data API well under 10k/day quota
 const INSTAGRAM_REFRESH_MS = 60 * 60 * 1000;
-const RETRY_AFTER_FAILURE_MS = 5 * 60 * 1000;
+const RETRY_AFTER_FAILURE_MS = 15 * 60 * 1000;
 const UPSTREAM_TIMEOUT_MS = 20 * 1000;
 
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
@@ -234,10 +234,10 @@ function createSixpackabsFeeds({ fetch, env = process.env, now = Date.now, log =
   async function loadChannel() {
     const headers = { Authorization: `Bearer ${await youtubeToken()}` };
 
-    // Two page sizes so a drifting page boundary can't hide the same video twice,
-    // plus everything that was public last time (see the note at the top).
-    const [byFifty, byTwenty] = await Promise.all([listUploads(headers, 50), listUploads(headers, 20)]);
-    const ids = [...new Set([...byFifty, ...byTwenty, ...lastPublicIds])];
+    // Two offset page sizes (50 & 49) so a drifting page boundary can't hide the same video twice,
+    // without burning 2.5x extra quota on pageSize=20, plus every video public last time.
+    const [byFifty, byFortyNine] = await Promise.all([listUploads(headers, 50), listUploads(headers, 49)]);
+    const ids = [...new Set([...byFifty, ...byFortyNine, ...lastPublicIds])];
 
     const raw = [];
     for (let i = 0; i < ids.length; i += 50) {
