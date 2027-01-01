@@ -1,9 +1,10 @@
 """Real store pages with only the quiz files swapped for the local build. Nothing is uploaded; analytics are caught and dropped."""
-import re,json,pathlib,urllib.parse
+import re,json,pathlib,urllib.parse,os
 O=pathlib.Path(__file__).resolve().parent.parent/'out'
 SHOP='https://shop.sixpackabs.com'; QUIZ=SHOP+'/pages/great-again-t-quiz'
 MT={'.js':'application/javascript','.css':'text/css','.jpg':'image/jpeg','.webp':'image/webp'}
 def ctx(b,w,h,new=True,log=None,mobile=True,fast=False,**k):
+    if os.environ.get('LIVE'): new=False   # LIVE=1: the store's own files, nothing swapped
     c=b.new_context(viewport={'width':w,'height':h},device_scale_factor=k.pop('dpr',2),is_mobile=mobile,has_touch=mobile,**k)
     def analytics(r):
         if log is not None and r.request.method=='POST': log.append(r.request)

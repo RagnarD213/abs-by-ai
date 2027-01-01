@@ -80,9 +80,18 @@ People with an ad click ID, Georgetown tests excluded. Before = Dec 18 to launch
 - 12 people were still watching at 5 minutes or later, 6 reached the offer. No Great Again T order page visit, no purchase.
 - Quiz: 4 of the 5 who started finished it. Getting the first answer is still the weak point.
 
-## Round 2, quiz first screen: DRAFT, waiting for Dan's yes (2026-12-28)
+## Round 2, quiz first screen: LIVE since 2027-01-01 23:41:32 UTC (5:41 PM Central)
 
-Dan, 2026-12-28: "Yes, draft it". Nothing is on the store yet, live or preview. Review page: same link as above, top section, with a tap-through preview.
+Dan, 2026-12-28: "Yes, draft it". Dan, 2027-01-01: "Yes, put it live". Live theme is now `198106284354` "SixPackAbs Live (Speed Dec 30)", not `196663869762`.
+
+- **Rebased before the push:** the Dec 30 speed work (Gemini) had changed `gat.js`, `layout/gat.liquid` and `gat-first-screen.css`, so the draft was rebuilt on a fresh pull of the live theme. Only the quiz edits differ from it. Pushed: 4 pictures, then `gat-first-screen.css`, `gat.js`, `layout/gat.liquid`, `templates/page.gat-quiz.liquid`. All 8 read back identical; no other `gat*` file changed.
+- **Exact live files:** `quiz-r2/live/` in the source folder below. WARNING: `gat-letter/live/gat.js` and `build_live.py` do NOT contain the Dec 30 speed work or the wide video. The quiz edits are in `live/gat.js`, but never push a `build_live.py` output over the live theme without pulling and rebasing first. The speed job's own source is on the M6: `~/.gemini/antigravity/brain/cdef380a-8837-41a9-a350-50e74bb9d9bd/scratch/speed-build/`.
+- **Rollback:** push the same four code files from the M2, `~/funnelfix_20261223/quiz-r2-20270101/live-now/` (copy on the M6 in `quiz-r2/live-20270101/`), to theme `198106284354`.
+- **Checked on the live page:** 5 ad versions, 30 ad links, 40 WebKit checks, 5 runs to the offer, no page errors, no answers sent to analytics. Not checked on a real iPhone.
+- **Traffic changed before launch:** all quiz ads were paused 2026-12-29 17:32 (API); L04, L05, L22 and S05 came back 2026-12-30 pointing at the video page; L17 and L20 were turned back on in the Ads website 2027-01-01 11:28. Only L17 and L20 send people to the quiz now, so only the "Personalized Plan" version gets traffic. L23, L07, S11 and S21 stay paused.
+- **Baseline:** 11 of 88 ad visitors answered question 1, Dec 24 to 29 (counted per day). Read again after about 100 ad visitors with `screen = quiz-ad-match`.
+
+History of the draft (2026-12-28): Review page: same link as above, top section, with a tap-through preview.
 
 - **Why:** of 51 ad visitors since Dec 23, 43 stayed 3 s or more and 27 of those left before 10 s; 5 answered. 22 came from L23 (Frog Study), 19 from the remarketing campaign. Three visitors tapped the logo to get around the quiz to the video.
 - **What:** a still from the ad he tapped, that ad's promise as the headline, then question 1 in a white card. The four questions, their order and the plan are unchanged: L07, L17, L20, L22, L23 and S05 show question 1 on a phone inside the ad.
@@ -93,7 +102,7 @@ Dan, 2026-12-28: "Yes, draft it". Nothing is on the store yet, live or preview. 
 - **Source:** `.claude/skills/design-sales-page/reference/funnel-first-screens-20261223/quiz-r2/`. Work folder on the M6: `Media/research/funnel-fix-20261223/quiz-r2/` (`python3 build.py` writes `out/`).
 - **Tested on the M6 with the live store pages and only the quiz files swapped locally:** 13 screen sizes x 4 questions x 2 versions, 40 WebKit checks, 30 live ad links, 5 runs to the offer, early tap, double tap, Back, menu, slow 4G speed equal to live.
 
-**To put it live after his yes:** confirm the live files still match `theme-new/`, back them up, push `assets/gat-quiz-*.webp` (4) first, then `assets/gat-first-screen.css`, `assets/gat.js`, `layout/gat.liquid`, `templates/page.gat-quiz.liquid`. Rerun `tests/` on the live page and fold the change into `gat-letter/live/gat.js` and `fold.py`. Store access: the M2's Shopify command-line tool (M2 was unreachable on 2026-12-28; the M6 is not signed in).
+**Push plan as written on Dec 28 (done, see above):** confirm the live files still match `theme-new/`, back them up, push `assets/gat-quiz-*.webp` (4) first, then `assets/gat-first-screen.css`, `assets/gat.js`, `layout/gat.liquid`, `templates/page.gat-quiz.liquid`. Rerun `tests/` on the live page and fold the change into `gat-letter/live/gat.js` and `fold.py`. Store access: the M2's Shopify command-line tool (M2 was unreachable on 2026-12-28; the M6 is not signed in).
 **Then measure:** first answer rate against 5 of 51, after about 100 ad visitors.
 
 ## Open

@@ -133,7 +133,7 @@
   };
   if ((campaignKeys.length && ['quiz', 'sales', 'order'].indexOf(page) !== -1) || page === 'order' || page === 'thanks') window.gatWithAds();
 
-  trackNow('gat_' + (page || 'page') + '_view', { info: body.getAttribute('data-info') || undefined, layout: LAYOUT.layout, in_app: LAYOUT.in_app, screen: LAYOUT.screen });
+  trackNow('gat_' + (page || 'page') + '_view', { info: body.getAttribute('data-info') || undefined, layout: LAYOUT.layout, in_app: LAYOUT.in_app, screen: page === 'quiz' ? 'quiz-ad-match' : LAYOUT.screen, ad: window.gatAd ? window.gatAd.code : undefined, promise: window.gatAd ? window.gatAd.promise : undefined });
 
   /* how long the page is really looked at (counts only while it is on screen) */
   if (page === 'quiz' || page === 'sales') {
@@ -264,7 +264,7 @@
     var qEl = $('#question'), label = $('#progress-label'), bar = $('.progress'), fill = $('.progress span');
     /* These ads promise the video, not a quiz. Their visitors also get a plain link straight to it. */
     var skip = $('#quiz-skip');
-    if (skip && /(^|-)(l04|l05|s05)(-|$)/.test(campaign.utm_campaign || '')) {
+    if (skip && window.gatAd && window.gatAd.promise === 'video') {
       skip.href = campaignLink(CFG.links.sales);
       skip.hidden = false;
       skip.addEventListener('click', function () { trackNow('gat_quiz_skip', { step: cur + 1 }); });
@@ -275,7 +275,7 @@
         var now = Date.now();
         if (now - lastTap < 350) return;   /* a double tap must not answer two questions */
         lastTap = now;
-        if (!started) { started = true; trackNow('gat_quiz_start'); }
+        if (!started) { started = true; trackNow('gat_quiz_start', window.gatAd ? { ad: window.gatAd.code, promise: window.gatAd.promise } : {}); }
         if (cur >= qs.length) { cur = qs.length - 1; answers = answers.slice(0, cur); }   /* came back with the Back button: this tap changes the last answer */
         answers += /^y/i.test(b.textContent.trim()) ? 'y' : /sure/i.test(b.textContent) ? 's' : 'n';
         cur++;
@@ -298,6 +298,7 @@
         }
         var hid = $('.answer[hidden]'); if (hid) hid.removeAttribute('hidden');
         body.classList.add('past-first');
+        body.setAttribute('data-q', cur + 1);
         qEl.textContent = qs[cur];
         label.textContent = 'Question ' + (cur + 1) + ' of ' + qs.length;
         bar.setAttribute('aria-valuenow', cur + 1);

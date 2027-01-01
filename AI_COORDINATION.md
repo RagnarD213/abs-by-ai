@@ -28,7 +28,7 @@ History: [`AI_COORDINATION_ARCHIVE.md`](AI_COORDINATION_ARCHIVE.md). Facts: `Doc
 
 # ACTIVE
 
-**[GAT-quiz-screen:DAN-REVIEW:2026-12-28:Claude:M6](https://claude.ai/artifact/YZEoKVQ76iKZR7MRFTj3C7).** New first screen for the Great Again T quiz, matched to each ad. Draft only, nothing on the store. Next: on Dan's yes, put it live and retest in the same chat. ⚠ Don't edit the live `gat.js`, `gat.liquid` or quiz template meanwhile. Detail: `Docs/GAT_QUIZ_PLAN_SCREEN_RECEIPT_20261221.md`, Round 2.
+**[GAT-quiz-screen:LIVE:2027-01-01:Claude:M6](https://claude.ai/artifact/YZEoKVQ76iKZR7MRFTj3C7).** New Great Again T quiz first screen live on theme `198106284354`. Next: read the result after about 100 quiz ad visitors (baseline 11 of 88 answered). ⚠ `build_live.py` is behind the live theme: pull and rebase before any push. Only L17 and L20 feed the quiz. Detail: `Docs/GAT_QUIZ_PLAN_SCREEN_RECEIPT_20261221.md`, Round 2.
 
 **[RA-42:R1:M2:Codex01a28f8c:2026-12-20:Dan-review](http://127.0.0.1:18444/)**
 

@@ -1,0 +1,138 @@
+/* Great Again T first screens, 2026-12-23. Loaded after gat.css / gat-quiz.css on the quiz and sales pages only. */
+
+/* ---- sales page: video first ---- */
+.player .gat-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0e1615;z-index:2;pointer-events:none;transition:opacity .3s ease}
+.player.has-preview .yt-box{z-index:1;opacity:1}
+.player.film-on .gat-preview{opacity:0}
+.player.has-preview .poster{object-fit:cover}
+.player .sound{top:44%}
+.player.is-wide{aspect-ratio:16/9}
+.player.is-wide .player-fill{display:none}
+.player.is-wide .poster,.player.is-wide .gat-preview{object-fit:cover;background:#0e1615}
+@media(min-width:768px){.player.is-wide{aspect-ratio:16/9;height:auto}}
+@media(max-width:767px){
+  [data-gat=sales] .strip-in{height:48px}
+  [data-gat=sales] .hero{padding-top:8px}
+}
+@media(min-width:768px){.player .gat-preview,.player.has-preview .poster{object-fit:contain;background:#000}}
+.plan-ready{text-align:center;color:#e3c481;font-size:15px;line-height:1.35;font-weight:600;margin:0 0 4px}
+
+/* this picture sits far down the letter; its shadow drew a black patch at the top of the page on iPhone-type browsers */
+.letter .reveal img{filter:none}
+
+/* ---- the plan ---- */
+.plan{background:#fbfbf8;color:#222b2b;border-bottom:1px solid #e0e4de}
+.plan-in{max-width:640px;margin:0 auto;padding:26px 20px 28px}
+.plan h2{font-size:25px;line-height:1.16;font-weight:750;letter-spacing:-.5px;margin:0 0 12px;text-wrap:balance}
+.plan-said{font-size:17px;line-height:1.5;margin:0 0 6px}
+.plan-rows{list-style:none;margin:0;padding:0}
+.plan-rows li{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:start;padding:16px 0;border-top:1px solid #e0e4de}
+.plan-rows li:first-child{border-top:0}
+.plan-pics{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.plan-pics.one{grid-template-columns:1fr}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;overflow:hidden;background:#fff;border:1px solid #dcdfd8;border-radius:5px}
+.one .tile{aspect-ratio:116/74}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile.less img{filter:saturate(.75);opacity:.8}
+.tile.less:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 2.5px),#c62f2f calc(50% - 2.5px),#c62f2f calc(50% + 2.5px),transparent calc(50% + 2.5px)),linear-gradient(to bottom right,transparent calc(50% - 2.5px),#c62f2f calc(50% - 2.5px),#c62f2f calc(50% + 2.5px),transparent calc(50% + 2.5px))}
+.tile.q{background:#192d31;color:#e3c481;font-size:34px;font-weight:800}
+.tile.veil b{position:absolute;inset:0;background:#0e161599;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;text-shadow:0 2px 10px #000a}
+.plan h3{font-size:18px;line-height:1.22;font-weight:750;letter-spacing:-.2px;margin:0 0 4px}
+.plan-tx p{font-size:16px;line-height:1.42;margin:0;color:#3a4544}
+.plan-go{display:block;width:100%;min-height:58px;margin-top:10px;font:750 18px Archivo,Arial,sans-serif;background:#ed811d;color:#1b231f;border:1px solid #cf6613;border-radius:5px;box-shadow:0 3px 0 #b85a14;cursor:pointer}
+@media(min-width:768px){
+  .plan-in{max-width:760px;padding:40px 24px 44px}
+  .plan h2{font-size:33px}
+  .plan-said{font-size:19px}
+  .plan-rows li{grid-template-columns:168px 1fr;gap:24px;align-items:center;padding:20px 0}
+  .plan h3{font-size:21px}
+  .plan-tx p{font-size:18px}
+  .plan-go{max-width:420px;margin:18px auto 0}
+}
+
+/* ---- a phone held sideways: people tap from a full-screen YouTube ad ---- */
+@media(orientation:landscape) and (max-height:520px){
+  /* sales: headline centered above the video on all screens */
+  [data-gat=sales] .site-top{position:static}
+  [data-gat=sales] .strip-in{height:40px}
+  [data-gat=sales] .hero{padding:6px 20px 10px;overflow:hidden}
+  [data-gat=sales] .hero-bg{display:none}
+  [data-gat=sales] .stage{display:block;max-width:740px;margin:0 auto;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+  [data-gat=sales] .stage h1{text-align:center;font-size:clamp(15px,4.6vh,22px);line-height:1.16;margin:0 auto 8px;max-width:680px}
+  [data-gat=sales] .plan-ready{text-align:center;font-size:13px;margin:0 auto 4px}
+  [data-gat=sales] .player{height:calc(100vh - 112px);height:calc(100svh - 112px);min-height:160px;width:auto;aspect-ratio:9/16;max-width:none;margin:0 auto;overflow:hidden;border-radius:4px}
+  [data-gat=sales] .player-fill{display:none}
+  [data-gat=sales] .player .sound{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(270px,88%);padding:10px 12px}
+  [data-gat=sales] .player.is-wide{height:auto;min-height:0;width:min(100%,calc((100vh - 112px) * 16 / 9));width:min(100%,calc((100svh - 112px) * 16 / 9));max-width:680px;aspect-ratio:16/9;margin:0 auto;overflow:hidden}
+  [data-gat=sales] .player.is-wide .sound{left:50%;right:auto;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(270px,84%);padding:10px 12px}
+  .letter img,.letter svg{filter:none}
+  .plan-in{max-width:none;padding:18px 24px 22px}
+  .plan-rows{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+  .plan-rows li:nth-child(2){border-top:0}
+  .plan-go{max-width:360px;margin:8px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.player .gat-preview{transition:none}}
+/* ---- quiz, 2026-12-28: a still and the promise from the ad he just watched, then the question in a white card.
+        Design: Astra. Every size works from the screen height, so the question and all answers always fit. ---- */
+body[data-gat=quiz]{--vh:1vh;--gutter:clamp(12px,4vw,22px);--bar:clamp(40px,calc(var(--vh)*7.2),58px);--space:clamp(10px,calc(var(--vh)*5 - 17px),24px);--pad:clamp(12px,calc(var(--vh)*4 - 10px),22px);--tap:clamp(54px,calc(var(--vh)*9.8),76px);--gap:10px;--extra:clamp(52px,calc(var(--vh)*8),64px);--size:min(6.72vw,calc(var(--vh)*4),32px);--title:min(7.95vw,calc(var(--vh)*4.95),40px);--copy:clamp(15px,calc(var(--vh)*2.6),20px);background:#172322}
+@supports(height:1svh){body[data-gat=quiz]{--vh:1svh}}
+[data-gat=quiz] main.quiz{max-width:none;width:100%;margin:0;min-height:0;background:#172322;border-radius:0;box-shadow:none}
+.quiz-screen{max-width:560px;margin:0 auto;padding:0 var(--gutter)}
+.quiz .brand{height:var(--bar);padding:0;background:none;border:0}
+.quiz .brand img{width:clamp(151px,43vw,184px);height:auto}
+.quiz .quiz-content{display:flex;flex-direction:column;min-height:0;gap:var(--space);height:min(calc(var(--vh)*100 - var(--bar)),830px);padding:0 0 clamp(8px,calc(var(--vh)*1.8),20px);text-align:center;color:#fff}
+.quiz-hero{display:flex;flex-direction:column;flex:1 0 auto;justify-content:center}
+.hero-frame{position:relative;flex:1;min-height:min(27vw,149px);max-height:min(50vw,280px);margin-bottom:var(--space)}
+.hero-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:8px;background:#0e1615}
+.hero-head{font-size:var(--title);line-height:1.055;font-weight:770;letter-spacing:-.025em;word-spacing:.07em;margin:0}
+.hero-head span{display:block;color:#e3c481}
+[data-promise=video] .hero-head{font-size:calc(var(--title)*.835)}
+[data-promise=plan] .hero-head{font-size:calc(var(--title)*.94)}
+.quiz .hero-line{margin:calc(var(--space)*.5) 0 0;font-size:var(--copy);line-height:1.29;text-wrap:balance}
+.quiz-ask{background:#fff;color:#172322;padding:var(--pad);border-radius:12px;margin-bottom:calc(var(--extra) + var(--gap))}   /* room for the third answer, so nothing moves when it appears */
+.past-first .quiz-ask{margin-bottom:0}
+.quiz-step{display:flex;align-items:center;gap:14px}
+.quiz .quiz-label{flex:none;margin:0;font-size:clamp(15px,calc(var(--vh)*2.4),18px);font-weight:650;line-height:1.15;color:#435451}
+.quiz .progress{flex:1;height:6px;padding:0;margin:0;border:0;border-radius:0;background:#e1e6e4;overflow:hidden;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 5px),transparent 0) 0 0/25% 100%;mask:linear-gradient(90deg,#000 calc(100% - 5px),transparent 0) 0 0/25% 100%}
+.quiz .progress span{display:block;height:100%;border-radius:0;background:#b38a3e}
+.quiz-q{display:grid;align-items:center;margin:calc(var(--space)*.8) 0 var(--space)}
+.quiz-q>*{grid-area:1/1}
+.quiz h1,.past-first .quiz h1,.quiz .quiz-longest{margin:0;min-height:0;font-size:var(--size);line-height:1.15;font-weight:735;letter-spacing:-.021em;word-spacing:.05em;text-wrap:balance}
+.quiz h1:focus{outline:none}
+[data-q="2"] .quiz h1,[data-q="4"] .quiz h1{font-size:calc(var(--size)*.89)}
+[data-q="3"] .quiz h1,.quiz .quiz-longest{font-size:max(17px,calc(var(--size)*.757))}
+.quiz .quiz-longest{visibility:hidden}
+.quiz .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:0}
+.quiz .answer{min-height:0;height:var(--tap);margin:0;padding:0;color:#172322;background:#ed811d;border:0;border-bottom:5px solid #b85a14;border-radius:7px;box-shadow:none;font:800 clamp(22px,calc(var(--vh)*3.9),30px)/1 Archivo,Arial,sans-serif;touch-action:manipulation}
+.quiz .answer:last-child{grid-column:1/-1;height:var(--extra);font-size:clamp(19px,calc(var(--vh)*3),25px)}
+@media(hover:none){.quiz .answer:hover{background:#ed811d}}   /* phones keep the hover shade on the button after a tap */
+.quiz .answer:active{border-bottom-width:2px;background:#e67916}
+.quiz .answer:focus-visible{outline:3px solid #172322;outline-offset:2px}
+.quiz .quiz-skip:focus-visible{outline:3px solid #e3c481;outline-offset:-8px}
+/* the link sits in the room kept for the third answer, so the answers never move */
+.quiz-ask{position:relative}
+.quiz .quiz-skip{position:absolute;left:0;right:0;top:100%;height:calc(var(--extra) + var(--gap));margin:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:clamp(16px,calc(var(--vh)*2.6),19px);line-height:1.3;font-weight:500;text-underline-offset:4px}
+.quiz .quiz-skip[hidden],.past-first .quiz .quiz-skip{display:none}
+.quiz .answer[hidden]{display:none}
+.has-plan .quiz .plan{border:0}
+@media(max-height:615px),(max-width:350px){
+  body[data-gat=quiz]{--space:10px;--pad:12px;--gap:8px;--bar:40px;--copy:15px;--gutter:12px}
+  .quiz .quiz-content{padding-bottom:8px}.quiz .hero-line{line-height:1.22}.hero-frame{margin-bottom:12px}.quiz .quiz-label{font-size:15px}
+}
+/* a phone held sideways, or a computer: the ad on the left, the question on the right */
+@media(min-width:568px) and (orientation:landscape){
+  body[data-gat=quiz]{--gutter:min(3vw,42px);--bar:clamp(37px,calc(var(--vh)*12),84px);--space:clamp(9px,calc(var(--vh)*3.9),26px);--pad:clamp(12px,min(2.7vw,calc(var(--vh)*5)),44px);--gap:12px;--size:min(3.45vw,calc(var(--vh)*6.8),39px);--title:min(3.95vw,calc(var(--vh)*7.3),49px);--copy:clamp(15px,calc(var(--vh)*4.2),22px);--tap:clamp(52px,calc(var(--vh)*15),82px);--extra:clamp(52px,calc(var(--vh)*13.5),72px)}
+  .quiz-screen{max-width:1320px}
+  .quiz .brand img{width:clamp(152px,21vw,231px)}
+  .quiz .quiz-content{display:grid;grid-template-columns:minmax(0,48fr) minmax(0,52fr);align-items:center;column-gap:var(--gutter);height:calc(var(--vh)*100 - var(--bar));padding-bottom:min(calc(var(--vh)*4),28px)}
+  .quiz-hero{height:100%;max-height:590px;text-align:left}
+  .hero-frame{min-height:min(13vw,165px);max-height:min(24vw,300px)}
+  .quiz-ask{margin-top:clamp(0px,calc(var(--vh)*23 - 92px),80px)}
+  .quiz-q{margin:var(--space) 0}
+  .quiz .quiz-label{font-size:clamp(15px,1.8vw,20px)}
+  [data-q="3"] .quiz h1,.quiz .quiz-longest{font-size:max(17px,calc(var(--size)*.75))}
+}
+@media(min-width:568px) and (orientation:landscape) and (max-height:550px){
+  body[data-gat=quiz]{--pad:clamp(10px,calc(var(--vh)*3.8),16px);--space:clamp(8px,calc(var(--vh)*2.9),14px);--gap:10px;--gutter:2.5vw}
+  .hero-frame{min-height:min(12vw,165px)}.quiz .hero-line{line-height:1.25}
+}
