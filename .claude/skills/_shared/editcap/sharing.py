@@ -264,6 +264,12 @@ def signal(ec, job, action, attempt, number=None, digest=None, model=None, timeo
                 raise ValueError('Need candidate SHA256 and round')
             if int(number)<e.get('round',0) or attempt in e.get('attempts',[]):
                 raise ValueError('Old review attempt')
+            # Keep the opening timestamp across variants and supplemental
+            # checks, so a short owner request cannot follow a new round.
+            if e.get('round')!=int(number):
+                e['round_since']=now
+            elif 'round_since' not in e:
+                e['round_since']=s.get('started',now)
             e.setdefault('attempts',[]).append(attempt)
             e.update(round=int(number), share=dict(attempt=attempt,round=int(number),candidate=digest,
                      phase='review',models=[],started=now,pid=os.getpid(),

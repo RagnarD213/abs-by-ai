@@ -167,6 +167,33 @@ PROJECTS=HOME/'Projects/Claude/Projects'
 PAIR=re.compile(r"(?i)^(?:okay[, ]+)?(?:you(?:'re| are) authorized for|i authorize (?:you (?:to (?:do|run) |for ))?|(?:please )?(?:run|do|perform))\s*(?:two|2) fable reviews(?:[.!]?| and as many reviews with other AIs as you want[.!]?)$")
 DENY=re.compile(r"(?i)\b(?:don't|do not|never|skip|cancel|stop|hold off(?: on)?|no more|revoke)\b[^.!?\n]{0,60}\bfable\b")
 
+# Only the native user's standalone instruction may rely on the registered
+# round. Quoted examples, questions and permission for future work do not.
+DIRECT_REVIEW=re.compile(
+    r"(?i)(?:please[, ]+)?(?:do|run|start|perform|get|give me) (?:a|one|the) fable review"
+    r"(?: (?:please|on this|for this|of this|too|as well|now))?[.!]*")
+
+def owner_round(ref,key,number,seen):
+    """Resolve identity only. Leave explicit permission and export checks intact."""
+    app,_,native=ref.partition(':')
+    ai={'codex':'codex','claude':'claude','antigravity':'gemini'}.get(app)
+    if not ai or not re.fullmatch(IDENT,native):
+        return False
+    try:
+        entries=json.loads(REGISTRY.read_text())['edits']
+        if [k for k,v in entries.items() if v.get('wake')==native] != [key]:
+            return False
+        row=entries[key]
+        share=row.get('share',{})
+        since=row.get('round_since',share.get('started',row.get('review_event')))
+        return (row['ai']==ai and row['job']==key and row['owner']==hashlib.sha256(native.encode()).hexdigest()
+                and row['state'] in ('active','review','checked','returning','with-dan')
+                and type(row['round']) is int and row['round']==number
+                and (not share or share['round']==number)
+                and 0<row['request_at']<=since<=seen)
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):
+        return False
+
 def registered_scope(ref,base,title,key,number):
     """A named edit may use a human title. Resolve identity, never permission,
     from the owner's explicit project file and the native edit registry together.
@@ -258,18 +285,28 @@ def find_request(ref,key,number,now=None,*,pair_context=False):
                 candidate=None
                 relative_open=False
             current_round=explicit[0]
+        plain=text.strip().replace('’', "'")
+        # No job code in a human-readable title or opening message. Bind a
+        # direct request at its own timestamp, never at the time of a retry.
+        direct=DIRECT_REVIEW.fullmatch(plain) or BARE.fullmatch(plain)
+        bound=False
+        if direct and not initial:
+            candidate=paired=None
+            if not owner_round(ref,key,number,seen):
+                continue
+            current_round=number
+            bound=True
         # Never resurrect a prior grant once the task moves to a different round.
         if current_round!=number:
             candidate=None
             continue
-        plain=text.strip().replace('’', "'")
         if NEGATIVE.search(plain) or DENY.search(plain):
             candidate=None
             continue
         if CONDITIONAL.search(text) or QUESTION.search(text):
             continue
         pair=PAIR.fullmatch(plain)
-        if (pair or POSITIVE.search(plain) or BARE.fullmatch(plain)) and (scope(text,key,number) or initial):
+        if (pair or POSITIVE.search(plain) or BARE.fullmatch(plain)) and (scope(text,key,number) or initial or bound):
             if not 0<=current-seen<=7*86400:
                 continue
             # A follow-through direction can confirm the first use of an
