@@ -422,7 +422,7 @@ module.exports = function mountYtads(app, { pool }) {
       }
 
       const evRows = (await pool.query(
-        "SELECT video_id, campaign_key, ad_id, event, detail, at FROM ytads_events WHERE event IN ('headlines','retrycopy','vv:spotlight','vv:bid_bump') ORDER BY at"
+        "SELECT video_id, campaign_key, ad_id, event, detail, at FROM ytads_events WHERE event IN ('headlines','retrycopy','vv:spotlight','vv:bid_bump','vv:rescue_force') ORDER BY at"
       )).rows;
 
       const copyByVideo = new Map();
@@ -430,6 +430,7 @@ module.exports = function mountYtads(app, { pool }) {
       const lastSpotlightByGeo = {};
       const spotlightSinceByVideo = {};
       const lastBumpAtByAdGroup = {};
+      const rescueForcedVideoIds = [];
       for (const e of evRows) {
         if (e.event === 'headlines' && e.detail && e.detail.set) copyByVideo.set(e.video_id, e.detail.set);
         if (e.event === 'retrycopy' && e.detail && e.detail.set) tameCopyByVideo.set(e.video_id, e.detail.set);
@@ -438,11 +439,12 @@ module.exports = function mountYtads(app, { pool }) {
           if (!spotlightSinceByVideo[e.video_id]) spotlightSinceByVideo[e.video_id] = new Date(e.at).toISOString();
         }
         if (e.event === 'vv:bid_bump' && e.ad_id) lastBumpAtByAdGroup[String(e.ad_id)] = new Date(e.at).toISOString();
+        if (e.event === 'vv:rescue_force' && e.video_id) rescueForcedVideoIds.push(e.video_id);
       }
 
       const planOnce = () => videoViews.planVideoViews({
         snapshot, videos, ytStats, copyByVideo, tameCopyByVideo,
-        state: { lastSpotlightByGeo, spotlightSinceByVideo, lastBumpAtByAdGroup },
+        state: { lastSpotlightByGeo, spotlightSinceByVideo, lastBumpAtByAdGroup, rescueForcedVideoIds },
         now: new Date(), skiplist: cfg.skiplist, startDate: '2026-12-01',
         ytStatsUnavailable,
       });

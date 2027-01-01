@@ -236,6 +236,7 @@ function planVideoViews({
   // 3. Determine which videos are under 1,200 views and pick the #1 Newest-First Spotlight
   const hasSpotlightClock = state && Object.prototype.hasOwnProperty.call(state, 'spotlightSinceByVideo');
   const spotlightSinceByVideo = (state && state.spotlightSinceByVideo) || {};
+  const rescueForcedIds = new Set((state && state.rescueForcedVideoIds) || []);
   const rescueHoursFor = (videoId, ageHours) => {
     if (!hasSpotlightClock) return ageHours;
     const sinceIso = spotlightSinceByVideo[videoId];
@@ -285,7 +286,12 @@ function planVideoViews({
 
   under1200.sort((a, b) => b.pubMs - a.pubMs);
   const spotlight = under1200[0] || null;
-  const rescueActive = spotlight ? shouldTriggerRescue(spotlight.viewCount, spotlight.rescueHours) : false;
+  const spotlightHasRunningRescueAd = spotlight
+    ? managedAds.some(a => a.videoId === spotlight.id && a.ag.role === 'rescue' && a.status === 'ENABLED' && a.ag.status === 'ENABLED')
+    : false;
+  const rescueActive = spotlight
+    ? (rescueForcedIds.has(spotlight.id) || spotlightHasRunningRescueAd || shouldTriggerRescue(spotlight.viewCount, spotlight.rescueHours))
+    : false;
   report.spotlight = spotlight
     ? { videoId: spotlight.id, title: spotlight.title, viewCount: spotlight.viewCount, ageHours: spotlight.ageHours, spotlightHours: spotlight.rescueHours, rescueActive }
     : null;

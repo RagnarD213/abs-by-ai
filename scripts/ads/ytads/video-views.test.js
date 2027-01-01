@@ -263,4 +263,39 @@ function makeSnapshot(ads = [], overrides = {}) {
   assert.ok(res.warnings.some(w => /fail-open/i.test(w)));
 }
 
+// 10. Forced/active In-Stream Rescue stays active past 500 views until 1,200 views, then auto-pauses
+{
+  const pub30h = new Date(NOW - 30 * H).toISOString();
+  const videos = [{ id: 'V8yYbySumJs', title: 'What Every Body Fat Percentage Looks Like (On Me)', description: '', published: pub30h, isShort: false }];
+  const snap = {
+    today: '2026-12-31',
+    hourOfDay: 20,
+    campaigns: [
+      { id: '1001', name: '[1.2K VIEWS] [VIDEO IN-FEED] US ONLY | $20/day', status: 'PAUSED', budgetUsd: 20, todaySpendUsd: 0,
+        adGroups: [{ id: '2001', name: 'High-Intent Fitness Men | In-Feed', status: 'ENABLED', cpvBidUsd: 0.09 }] },
+      { id: '1003', name: '[1.2K VIEWS] [VIDEO RESCUE IN-STREAM] US ONLY | $20/day', status: 'ENABLED', budgetUsd: 20, todaySpendUsd: 10,
+        adGroups: [{ id: '4001', name: 'Last-Resort In-Stream Rescue', status: 'ENABLED', cpvBidUsd: 0.07 }] },
+    ],
+    ads: [{ campaignId: '1003', adGroupId: '4001', adId: '901', name: 'VV · Body Fat · yt:V8yYbySumJs · us-rescue · 2026-12-31', status: 'ENABLED', approval: 'APPROVED', videoId: 'V8yYbySumJs', costUsd: 10, views: 200 }],
+  };
+  const at700 = vv.planVideoViews({
+    snapshot: snap, videos,
+    ytStats: new Map([['V8yYbySumJs', { viewCount: 700, publishedAt: pub30h, title: videos[0].title }]]),
+    state: { rescueForcedVideoIds: ['V8yYbySumJs'] },
+    now: NOW,
+  });
+  assert.strictEqual(at700.report.rescueActive, true);
+  assert.ok(!at700.commands.some(c => c.op === 'pauseCampaign' && c.campaignId === '1003'));
+
+  const at1210 = vv.planVideoViews({
+    snapshot: snap, videos,
+    ytStats: new Map([['V8yYbySumJs', { viewCount: 1210, publishedAt: pub30h, title: videos[0].title }]]),
+    state: { rescueForcedVideoIds: ['V8yYbySumJs'] },
+    now: NOW,
+  });
+  assert.strictEqual(at1210.report.rescueActive, false);
+  assert.ok(at1210.commands.some(c => c.op === 'pauseCampaign' && c.campaignId === '1003'));
+  assert.ok(at1210.commands.some(c => c.op === 'pauseAd' && c.adId === '901'));
+}
+
 console.log('ALL VIDEO VIEWS PACING TESTS PASSED');
