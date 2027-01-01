@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [7 Fitness Rules That Are Completely Made Up | Round 2, Codex Sol High](video-editing/RO-43-7-fitness-rules-that-are-completely-made-up-R2.md), January 1, 2027. Dan starts now on M6. Four new openings and the full review cut on M2.
+
 - [Private project library | Gemini, M6](</Users/danrrose/Projects/Gemini/Revenue Projects/Handoffs/handoff-20270101-revenue-projects-gemini.md>), Jan 1, 2027. Dan starts in Antigravity.
 
 - [Why Bulking Is a Scam | Gemini long-form setup](handoff-20261230-ro42-why-bulking-is-a-scam-gemini-lfc-setup.md), 2026-12-30. Dan approved Round 9. Dan starts Gemini in Antigravity on M6. Ten blind thumbnails first.
