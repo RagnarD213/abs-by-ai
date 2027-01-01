@@ -1,13 +1,12 @@
 ---
 name: client-message
-description: "Draft or revise client replies for Upwork or email in Dan's voice. Use for “reply to the client,” delivery notes, revision updates, access fixes and follow-ups, including client VSLs. Learn from Dan's sent edits. Leave sourcing, proposals and pricing to their own workflows."
+description: "Draft or revise client replies for Slack, Upwork or email in Dan's voice. Use for “reply to the client,” delivery notes, revision updates, access fixes and follow-ups, including client VSLs. Learn from Dan's sent edits. Leave sourcing, proposals and pricing to their own workflows."
 ---
 For Abs By AI, first read `Docs/rules/client-work.md` from the project root.
 
 ## When to use
 
-Draft and revise Dan's client messages, delivery notes, revision replies, access fixes and follow-ups for Upwork or email. Learn from his sent edits. Use for client communication, including client VSL deliveries; proposal sourcing and pricing stay in their existing skills.
-
+Draft and revise Dan's client messages, delivery notes, revision replies, access fixes and follow-ups for Slack, Upwork or email. Learn from his sent edits. Use for client communication, including client VSL deliveries; proposal sourcing and pricing stay in their existing skills.
 
 # Client message
 
@@ -25,10 +24,18 @@ For a client VSL, also follow the project's client ledger instructions. Record i
 
 For active client video edits, classify each new message before drafting a reply. Route actual edit instructions to the current production owner via the [live feedback workflow](../client-vsl/reference/CLIENT-LEDGER.md#live-feedback-during-an-active-edit). An access request or a status question does not change the edit; handle it here without interrupting the render. If a message does both, separate the notes and route each once. The feedback check does not authorize a reply or a Drive permission change.
 
+## First line and tone across client channels (Dan, 2027-01-01)
+
+- In an active thread, lead with what the person needs to know. Say the page is ready, give the answer, explain the change, or ask the one question that moves the work forward. A short greeting can share that sentence. Use the client's name the way Dan does in that thread.
+- Skip automatic agreement and praise. Drop “You’re absolutely right,” “Agreed,” “Good catch,” “Thanks for catching that,” “Great feedback” and similar reactions, including paraphrases and little acknowledgments before each point. Don't replace one with another. If the client flagged a problem, say what changed. If it's still open, say what remains. A genuine thank-you for a specific favor or a personal reply belongs where it would come naturally.
+- Read Dan’s own recent messages in the thread and, when useful, a comparable sent email or message he wrote or edited. Notice how directly he gets to the point, his contractions, and the way he asks for a decision. Give more weight to his own edits than to drafts an assistant wrote and he approved. Never bring private details from one exchange into another.
+- Before showing or sending a draft, read the first two lines without the pleasantries. If the reader loses no information or personal connection, delete the filler. Apply the same test to the rest. Keep a fresh greeting for new relationships. Don't invent a personal line to meet a template.
+- For a limited change to approved text, compare against the approved version. Preserve every other line, link, order and sign-off. Dan's explicit wording takes precedence.
+
 ## Dan's voice and delivery framing
 
-- Any email or message to a person, client or not: first read "Emails and messages to people: sound like a person, greeting first" in `Docs/rules/personal-ops.md` (Dan, 2026-12-22). Never send a purely informational message with no human line in it.
-- Use “Hi <first name>,” and sign “Dan”. Answer a personal greeting naturally without inventing facts about Dan's day or holiday.
+- Any email or message to a person, client or not: first read "Emails and messages to people: sound like a person, greeting first" in `Docs/rules/personal-ops.md` (Dan, 2026-12-22). In active client threads, apply the January 1 first-line rule above.
+- Match the greeting to the conversation and sign “Dan” when appropriate. Answer a personal greeting naturally without inventing facts about Dan's day or holiday.
 - Be plain, direct and accountable. A short apology plus the verified fix is enough for an access mistake. Avoid lengthy self-blame, defensive explanations and em or en dashes.
 - Lead with what has been done and the useful link. For a substantially completed revision, explain the scope covered before the small remaining list. Do not make a nearly finished draft sound like a failed delivery. Remain explicit about outstanding work; never imply all feedback is finished when it is not.
 - Substantiate progress with useful specifics, such as the feedback documents covered, a revision table and timestamps. Include a revision count or page total only when supported for that job; never reuse another client's number or inflate a page count into a completed-change count.
@@ -47,10 +54,9 @@ For active client video edits, classify each new message before drafting a reply
 Dan rejected a short reply to a client's numbered notes as reading "a little weird" and AI-written, then approved the rewrite as "significantly more human." What changed:
 
 - **No number-led fragments.** Don't open a paragraph with the client's item number ("8 and 11. You're right." / "9. Agreed, ..."). For a handful of notes, write one short paragraph per topic and name the thing in plain words: "On the bottles for the CTA and the end card, ..." / "On the warehouse shot, ...". A numbered list is fine only when the message really is a list of many parallel items, such as what's on a review page. Then every item uses the same format. Never mix prose with one stray numbered or indented line.
-- **Vary the acknowledgement, and make it specific.** Don't repeat one formula per note ("You're right." "Agreed." "Good catch."). Own a miss plainly in your own words ("I only bumped them up a little last time, so it's hard to see the difference"). Show you understood a point by restating it ("It does look more like a factory than a fulfillment center").
 - **Write the way Dan talks.** Use contractions and everyday verbs: "bumped them up," "a lot bigger," "really stand out," "As for the full VSL." Plain, warm and short. Don't use stiff summary lines like "I've got them all, and X is next."
 - **Read it aloud before handing it to Dan.** If it sounds like a status report or a checklist, rewrite it as a person typing to a client they know.
-- **Fresh first sentence, no stock openers (Dan, 2026-12-11).** Never open with "As promised" or any phrase Dan has already used to start recent messages. Before handing over a draft, read the opening lines of Dan's last several sent messages in that thread and make sure the new first sentence repeats none of them word for word or in the same shape. A recycled opener reads as an AI template.
+- **Fresh first sentence, no stock openers (Dan, 2026-12-11).** Avoid “As promised” and canned warm-ups. A plain statement can reuse everyday words. Do not invent a different pleasantry to vary the opening.
 - **Don't imply earlier rounds were less careful (Dan, 2026-12-11).** When mentioning a self-review or extra fixes, frame it as continuing what Dan always does: "Like every round, I reviewed the whole video myself before sending it. This time I went through it several times..." Never write it so the client could infer Dan skipped a full review before ("I also went through the whole video myself this time").
 
 ## Pick versus note conflicts: deliver the pick, list the alternatives (Dan, 2026-12-11)
@@ -61,10 +67,6 @@ When a client's pick on a review page contradicts their written note (for exampl
 - Under it, give a short bullet list of the ready alternatives, closest to the note first, with a link where the client can watch them (the existing samples page anchor is fine).
 - Say these are ready to swap in if they meant the note. Don't re-render alternatives in advance.
 - List only real conflicts. Check the rendered frames before calling something a conflict; a padded list makes the review look careless.
-
-The approved version, in outline: thanks plus what's starting now, one paragraph per note led by its topic, the committed delivery day, a separate short paragraph for any other open delivery, then "Dan".
-
-A useful delivery flow is greeting, verified access fix if relevant, completed scope, revision-table link, remaining corrections and why this draft is being shared now, files link, current next action and feedback request, sign-off. Adapt to the message; this is not a mandatory template for every reply.
 
 For a video review or revision delivery, put a direct, client-accessible link to the exact current cut near the top of the message. Include the revision table as a separate link. Verify the video version, recipient access and logged-out playback or download before handing Dan the draft. A request to add or replace a supporting document keeps the video link in the message.
 
@@ -91,4 +93,4 @@ When Dan edits and sends a reply, preserve his final wording privately, compare 
 
 ### Repeat requests after a partial fix (Dan, 2026-12-13)
 
-When a client spots something that still repeats, acknowledge what the last round already changed and name what remains. Use Dan's specific finish condition, including any count and where the remaining example is allowed. Use his natural first-person voice for the review and “we” where he describes the team's work. Keep the reply brief. Save his actual sent wording and transfer every concrete promise into the edit checks. Verify the count across the whole delivered timeline, including later callbacks, and keep explicit exceptions intact.
+When a client spots something that still repeats, state what the last round changed and what remains. Use Dan's specific finish condition, including any count and where the remaining example is allowed. Use his natural first-person voice for the review and “we” where he describes the team's work. Keep the reply brief. Save his actual sent wording and transfer every concrete promise into the edit checks. Verify the count across the whole delivered timeline, including later callbacks, and keep explicit exceptions intact.
