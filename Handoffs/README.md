@@ -11,6 +11,8 @@ Anything not in the Open table is executed, superseded or dead — history only.
 
 ## OPEN — not yet executed
 
+- [Private project library | Gemini, M6](</Users/danrrose/Projects/Gemini/Revenue Projects/Handoffs/handoff-20270101-revenue-projects-gemini.md>), Jan 1, 2027. Dan starts in Antigravity.
+
 - [Why Bulking Is a Scam | Gemini long-form setup](handoff-20261230-ro42-why-bulking-is-a-scam-gemini-lfc-setup.md), 2026-12-30. Dan approved Round 9. Dan starts Gemini in Antigravity on M6. Ten blind thumbnails first.
 
 - [January launch: remarketing campaigns and campaign plan (Great Again T + All American Greens)](handoff-20261223-january-launch-remarketing-claude.md), Dec 23. **Dan starts now** in Claude Code (Opus 5.6, High) on M6. Audiences first, both remarketing campaigns built PAUSED, then a one-page January plan for Dan. Nothing is enabled.
