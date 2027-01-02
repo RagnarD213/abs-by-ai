@@ -94,6 +94,37 @@
   var revealed = /[?&](revealed|offer)=1(&|$)/.test(window.location.search);
   var busy = false;
   var stripe = null;
+  var greensSoldOut = false;
+
+  function applyStep1SoldOut() {
+    if (step !== 1 || !greensSoldOut) return;
+    var rootEl = $('#upsell-root') || $('#app-main');
+    if (rootEl && !$('#aag-soldout-banner')) {
+      var b = document.createElement('div');
+      b.id = 'aag-soldout-banner';
+      b.setAttribute('role', 'status');
+      b.style.cssText = 'padding:14px 16px;background:#faf6ee;border-bottom:1.5px solid #c9a766;color:#151412;font:600 15px/1.45 Archivo,Arial,sans-serif;text-align:center';
+      b.textContent = 'All American Greens is currently sold out. Skip this offer to continue.';
+      rootEl.insertBefore(b, rootEl.firstChild);
+    }
+    $$('[data-accept-offer]').forEach(function (btnEl) {
+      btnEl.disabled = true;
+      btnEl.style.opacity = '0.6';
+      btnEl.style.cursor = 'not-allowed';
+      var sp = btnEl.querySelector('span');
+      if (sp) sp.textContent = 'Sold out'; else btnEl.textContent = 'Sold out';
+    });
+    $$('#pinned-bar-mount .pinned-cta').forEach(function (a) {
+      a.setAttribute('aria-disabled', 'true');
+      a.removeAttribute('href');
+      a.style.pointerEvents = 'none';
+      a.style.opacity = '0.6';
+      a.textContent = 'Sold out';
+    });
+    var pSub = $('#pinned-bar-mount .pinned-sub');
+    if (pSub) pSub.textContent = 'Currently sold out';
+    $$('input[data-pkg-idx], input[data-keep-monthly]').forEach(function (el) { el.disabled = true; });
+  }
 
   /* Default recurring hint for preview or before server status resolves */
   if (/[?&]plan=once(&|$)/.test(window.location.search)) {
@@ -262,6 +293,7 @@
     renderPinnedBar();
     syncSelections();
     if (busy) setBusy(true);
+    applyStep1SoldOut();
   }
 
   function triggerReveal(source) {
@@ -288,6 +320,10 @@
   }
   function act(action) {
     if (busy || $('[data-extra-unit]')) return;
+    if (step === 1 && greensSoldOut && action === 'accept') {
+      setError('All American Greens is currently sold out. Skip this offer to continue.');
+      return;
+    }
     checks = 0;
     setError('');
     var pkg = META.packages[selectedIdx] || META.packages[0];
@@ -425,6 +461,17 @@
   }
 
   renderTopReveal();
+
+  if (step === 1 && API) {
+    fetch(API + '/config', { cache: 'no-store', referrerPolicy: 'no-referrer' })
+      .then(function (r) { return r.json(); })
+      .then(function (c) {
+        if (c && (c.soldOut || c.paused || c.open === false)) {
+          greensSoldOut = true;
+          applyStep1SoldOut();
+        }
+      }).catch(function () {});
+  }
 
   /* Sync live step & recurring status from backend when arriving from checkout */
   if (orderId && token) {

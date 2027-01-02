@@ -308,9 +308,10 @@ function createFunnelEmails({ db, dbReady, express, rateLimit, env = process.env
     const sk = b === 'gat' ? (env.GAT_STRIPE_SECRET_KEY || '') : (env.AAG_STRIPE_SECRET_KEY || '');
     return sk.startsWith('sk_live_') ? 'live' : sk.startsWith('sk_test_') ? 'test' : 'off';
   };
+  const aagPaused = () => env.AAG_SALES_PAUSED === '1' || env.AAG_SALES_PAUSED === 'true';
   const brandFlags = b => ({
     retention: (b === 'gat' ? env.GAT_RETENTION_EMAILS_ENABLED : env.AAG_RETENTION_EMAILS_ENABLED) === 'true',
-    cart: (b === 'gat' ? env.GAT_CART_RECOVERY_ENABLED : env.AAG_CART_RECOVERY_ENABLED) === 'true',
+    cart: (b === 'gat' ? env.GAT_CART_RECOVERY_ENABLED : env.AAG_CART_RECOVERY_ENABLED) === 'true' && !(b === 'aag' && aagPaused()),
   });
   const brandResendKey = b => b === 'gat'
     ? (env.GAT_RESEND_API_KEY || env.RESEND_API_KEY || '')
@@ -878,7 +879,7 @@ function createFunnelEmails({ db, dbReady, express, rateLimit, env = process.env
         dryRun: DRY_RUN,
         allowlistCount: ALLOWLIST.size,
         gat: { mode: brandMode('gat'), ...brandFlags('gat'), legacyBillingReminder: env.GAT_LEGACY_BILLING_REMINDER_ENABLED !== 'false' },
-        aag: { mode: brandMode('aag'), ...brandFlags('aag'), legacyBillingReminder: env.AAG_LEGACY_BILLING_REMINDER_ENABLED !== 'false', trialDays: Math.max(30, Number(env.AAG_TRIAL_DAYS) || 30), backorderDelay: clean(env.AAG_BACKORDER_DELAY || '', 80) || null },
+        aag: { mode: brandMode('aag'), ...brandFlags('aag'), paused: aagPaused(), legacyBillingReminder: env.AAG_LEGACY_BILLING_REMINDER_ENABLED !== 'false', trialDays: Math.max(30, Number(env.AAG_TRIAL_DAYS) || 30), backorderDelay: aagPaused() ? null : (clean(env.AAG_BACKORDER_DELAY || '', 80) || null) },
       });
     });
 

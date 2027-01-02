@@ -649,6 +649,22 @@
       });
     }
     renderStep();
+    if (CFG.api) {
+      fetch(CFG.api + '/config', { cache: 'no-store', referrerPolicy: 'no-referrer' })
+        .then(function (r) { return r.json(); })
+        .then(function (c) {
+          if (!c || (!c.soldOut && !c.paused && c.open !== false)) return;
+          var frame = $('.quiz-frame');
+          if (frame && !$('#aag-soldout-banner')) {
+            var b = document.createElement('div');
+            b.id = 'aag-soldout-banner';
+            b.setAttribute('role', 'status');
+            b.style.cssText = 'margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#faf6ee;border:1.5px solid #c9a766;color:#151412;font:600 14.5px/1.45 Archivo,Arial,sans-serif;text-align:center';
+            b.innerHTML = 'All American Greens is currently sold out. <a href="/collections/all" style="color:#0a3827;text-decoration:underline">Browse available supplements</a>';
+            frame.insertBefore(b, frame.firstChild);
+          }
+        }).catch(function () {});
+    }
   }
 
   /* ---------------- sales page (/pages/greens) ---------------- */
@@ -724,6 +740,35 @@
       }
     })();
 
+    var isSoldOut = false;
+    var applySoldOut = function () {
+      if (!isSoldOut) return;
+      var mainEl = $('#app-main');
+      if (mainEl && !$('#aag-soldout-banner')) {
+        var b = document.createElement('div');
+        b.id = 'aag-soldout-banner';
+        b.setAttribute('role', 'status');
+        b.style.cssText = 'padding:14px 16px;background:#faf6ee;border-bottom:1.5px solid #c9a766;color:#151412;font:600 15px/1.45 Archivo,Arial,sans-serif;text-align:center';
+        b.innerHTML = 'All American Greens is currently sold out. <a href="/collections/all" style="color:#0a3827;text-decoration:underline">Browse available supplements</a>';
+        mainEl.insertBefore(b, mainEl.firstChild);
+      }
+      $$('a.letter-cta-btn, a.aag-o5-claim, a.pinned-cta').forEach(function (a) {
+        a.setAttribute('aria-disabled', 'true');
+        a.removeAttribute('href');
+        a.style.background = '#d8cfbf';
+        a.style.color = '#4a443c';
+        a.style.borderColor = '#bfb5a3';
+        a.style.boxShadow = 'none';
+        a.style.cursor = 'not-allowed';
+        a.style.pointerEvents = 'none';
+        a.textContent = 'Sold out';
+      });
+      $$('.pinned-offer-bar .pinned-sub, .cta-notes, .aag-o5-notes').forEach(function (el) {
+        el.textContent = 'Currently sold out';
+      });
+      syncStickyHeight();
+    };
+
     var paintReveal = function () {
       body.classList.toggle('is-revealed', revealed);
       if (a4Read) a4Read.hidden = revealed;
@@ -731,6 +776,7 @@
       placePlan();
       if (pinnedBar) pinnedBar.hidden = !revealed;
       if (toggleBtn) toggleBtn.textContent = revealed ? 'Preview pre-reveal state' : 'Preview offer reveal';
+      applySoldOut();
       syncStickyHeight();
     };
 
@@ -763,12 +809,24 @@
     if (readLink) readLink.addEventListener('click', function () { track('aag_read_click'); });
 
     $$('a.letter-cta-btn, a.aag-o5-claim, a.pinned-cta').forEach(function (a) {
-      a.addEventListener('click', function () {
+      a.addEventListener('click', function (e) {
+        if (isSoldOut) { e.preventDefault(); return; }
         var sec = a.closest('section[id]');
         var pos = a.closest('.pinned-offer-bar') ? 'top-bar' : (sec ? sec.id : 'other');
         track('aag_button_click', { position: pos, revealed: revealed });
       });
     });
+
+    if (CFG.api) {
+      fetch(CFG.api + '/config', { cache: 'no-store', referrerPolicy: 'no-referrer' })
+        .then(function (r) { return r.json(); })
+        .then(function (c) {
+          if (c && (c.soldOut || c.paused || c.open === false)) {
+            isSoldOut = true;
+            applySoldOut();
+          }
+        }).catch(function () {});
+    }
 
     var salesVideo = (CFG.videos && CFG.videos.sales) || {};
     mountPlayer({

@@ -162,10 +162,33 @@
       }
       return attempt;
     }
-    var orderId = null, busy = false, started = false, upsellsOn = true;
+    var orderId = null, busy = false, started = false, upsellsOn = true, soldOutPaused = false;
     var isPreview = /[?&]preview=1(&|$)/.test(window.location.search);
 
+    var markSoldOut = function () {
+      soldOutPaused = true;
+      var sec = $('.gat-co');
+      if (sec && !$('#aag-soldout-banner')) {
+        var box = document.createElement('div');
+        box.id = 'aag-soldout-banner';
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'max-width:980px;margin:0 auto 20px;padding:18px 20px;border-radius:12px;background:#faf6ee;border:1.5px solid #c9a766;color:#151412;font:500 16px/1.5 Archivo,Arial,sans-serif;text-align:center';
+        box.innerHTML = '<strong style="display:block;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;margin-bottom:4px">Sold out</strong>'
+          + '<span>All American Greens is currently sold out. </span>'
+          + '<a href="/collections/all" style="color:#0a3827;font-weight:700;text-decoration:underline">Browse available supplements</a>';
+        sec.insertBefore(box, sec.firstChild);
+      }
+      var noteEl = $('#co-note');
+      if (noteEl) noteEl.textContent = 'All American Greens is currently sold out.';
+      $$('.gat-co input, .gat-co select, .gat-co button').forEach(function (el) { el.disabled = true; });
+      if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; btn.style.cursor = 'not-allowed'; }
+      if (label) label.textContent = 'Sold out';
+      say('All American Greens is currently sold out.');
+      track('aag_checkout_error', { reason: 'sold-out', flow: 'one-page' });
+    };
+
     var closed = function (why) {
+      if (soldOutPaused) return;
       if (isPreview) return;
       say('Ordering is not open yet. Please email ' + CFG.support + ' and we will let you know when it is.');
       if (btn) btn.disabled = true;
@@ -181,6 +204,10 @@
     };
 
     var ready = api('/config').then(function (c) {
+      if (c.soldOut || c.paused) {
+        markSoldOut();
+        throw new Error('sold-out');
+      }
       if (!c.open || !c.publishableKey || c.checkoutVersion !== 3 ||
           c.mode !== (CFG.launched ? 'live' : 'test') ||
           c.publishableKey.indexOf(CFG.launched ? 'pk_live_' : 'pk_test_') !== 0) throw new Error('closed');
@@ -234,6 +261,7 @@
 
     var lastLeadEmail = '';
     var sendLead = function () {
+      if (soldOutPaused) return;
       var em = val('op-email').toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || em === lastLeadEmail) return;
       lastLeadEmail = em;
@@ -302,6 +330,7 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (soldOutPaused) { say('All American Greens is currently sold out.'); return; }
       if (busy) return;
       var o = option();
       // Clearing the decline must not move Pay out from under the second tap.

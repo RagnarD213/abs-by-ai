@@ -26,6 +26,7 @@ const inventoryQuery = `query {
 function createGreens({db,env,mode,shopify,stripe,makeOrder,GatError}) {
   const taxCode = env[mode==='live'?'GAT_TAX_CODE_SUPPLEMENT':'GAT_TEST_TAX_CODE_SUPPLEMENT'];
   async function available(order) {
+    if (env.AAG_SALES_PAUSED === '1' || env.AAG_SALES_PAUSED === 'true') return false;
     const a=order.ship;
     if (env.GAT_GREENS_UPSELL !== mode+':Rocktomic:ROC937' || !['live','test'].includes(mode) ||
         env.AAG_SHOPIFY_VARIANT_ID !== variant || env.GAT_SHOPIFY_SHOP !== '1yar3v-ie.myshopify.com' ||

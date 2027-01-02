@@ -38,6 +38,7 @@ function createReceiptUnit({f, db, mode, env, stripe, shopify, makeOrder, onPaid
   }
 }`;
   async function available() {
+    if (target === 'aag' && (env.AAG_SALES_PAUSED === '1' || env.AAG_SALES_PAUSED === 'true')) return false;
     const flag = env[f.toUpperCase()+'_RECEIPT_ADDON'];
     if (mode === 'test') return flag === 'test:'+target+':4700';
     // Both checkouts must have finished launch. A test key or a paused
@@ -115,7 +116,8 @@ function createReceiptUnit({f, db, mode, env, stripe, shopify, makeOrder, onPaid
     if (base?.state !== 'done' || !base.shopify_order_name || base.amount_cents !== o.amount_cents ||
         !['first','single'].includes(base.kind)) return unavailable;
     const choices = (await c.query('SELECT * FROM '+f+'_offer_choices WHERE order_id=$1',[o.id])).rows;
-    if (![1,2,3,4].every(step=>choices.some(r=>r.step===step && ['done','declined'].includes(r.state))) ||
+    const reqSteps = (f === 'aag' && (env.AAG_SALES_PAUSED === '1' || env.AAG_SALES_PAUSED === 'true')) ? [2,3,4] : [1,2,3,4];
+    if (!reqSteps.every(step=>choices.some(r=>r.step===step && ['done','declined'].includes(r.state))) ||
         choices.some(r=>r.state==='done' && r.product_id==='all-american-greens')) return unavailable;
     const extra = (await c.query('SELECT * FROM '+f+'_addon WHERE order_id=$1',[o.id])).rows[0];
     if (extra && !['declined','done'].includes(extra.state)) return unavailable;

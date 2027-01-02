@@ -109,8 +109,9 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
   const LINK_SECRET = env.AAG_LINK_SECRET || (WH ? crypto.createHash('sha256').update('aag-link:' + WH).digest('hex') : '');
   const TEST_KEY = MODE === 'test' ? (env.AAG_TEST_KEY || '') : '';
   const TRIAL_DAYS_LIVE = Math.max(30, Number(env.AAG_TRIAL_DAYS) || TRIAL_DAYS);
-  const BACKORDER_DELAY = clean(env.AAG_BACKORDER_DELAY || '', 80);
-  const BACKORDER_MODE = env.AAG_BACKORDER_MODE === '1' || !!BACKORDER_DELAY;
+  const PAUSED = env.AAG_SALES_PAUSED === '1' || env.AAG_SALES_PAUSED === 'true';
+  const BACKORDER_DELAY = PAUSED ? '' : clean(env.AAG_BACKORDER_DELAY || '', 80);
+  const BACKORDER_MODE = !PAUSED && (env.AAG_BACKORDER_MODE === '1' || !!BACKORDER_DELAY);
   const IMMEDIATE_VARIANTS = new Set(['68049477796162', VARIANTS.ebAm, VARIANTS.ebPm, ...(packs['2:1'] || []), ...(packs['2:3'] || []), ...(packs['2:6'] || [])]
     .filter(Boolean).map(id => 'gid://shopify/ProductVariant/' + id));
 
@@ -220,11 +221,33 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
   // ------------------------------------------------------------------ create (or reuse) the order and its first payment
   async function createOrder(body, meta) {
     await ready();
-    const s = stripe(), p = parse(body);
+    const s = stripe();
+    const attempt = body && body.checkoutAttempt;
+    if (PAUSED) {
+      const reqOrderId = clean(body && body.orderId, 40);
+      const validAttempt = typeof attempt === 'string' && /^[a-f0-9]{64}$/.test(attempt);
+      const pausedDigest = validAttempt ? crypto.createHash('sha256').update(MODE + ':' + attempt).digest('hex') : null;
+      const existingId = pausedDigest
+        ? (await one('SELECT order_id FROM aag_attempts WHERE digest=$1', [pausedDigest]))?.order_id
+        : reqOrderId;
+      if (!existingId || (reqOrderId && reqOrderId !== existingId))
+        throw new AagError(409, 'All American Greens is currently sold out.');
+      const paidRow = await one('SELECT * FROM aag_orders WHERE id=$1 AND mode=$2', [existingId, MODE]);
+      if (!paidRow) throw new AagError(409, 'All American Greens is currently sold out.');
+      const pi = await s.paymentIntents.retrieve(paidRow.stripe_payment_intent_id);
+      if (!pi || pi.customer !== paidRow.stripe_customer_id ||
+          !(paidRow.status === 'paid' || ['succeeded', 'processing', 'requires_capture'].includes(pi.status)))
+        throw new AagError(409, 'All American Greens is currently sold out.');
+      const pPaid = parse(body);
+      if (!pausedDigest || paidRow.email !== pPaid.email) throw new AagError(409, 'Please return to your order confirmation.');
+      const initialGpCents = paidRow.option === 'single' ? GROSS_PROFIT.single : GROSS_PROFIT.trialActive;
+      return { orderId: existingId, mode: MODE, resume: true, option: paidRow.option, initialGrossProfitCents: initialGpCents,
+        processing: paidRow.status !== 'paid' && pi.status !== 'succeeded', ...upgrades.session(existingId) };
+    }
+    const p = parse(body);
     // The browser creates the secret before its first POST. Store only its digest.
     // Lock through invoice creation, including across workers. A retry after a
     // rolled-back transaction uses the same provider keys and order identity.
-    const attempt = body.checkoutAttempt;
     if (MODE === 'live' && !attempt)
       throw new AagError(409, 'Please reload checkout before paying.');
     if (attempt != null && (typeof attempt !== 'string' || !/^[a-f0-9]{64}$/.test(attempt)))
@@ -372,6 +395,8 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
   // Stripe checkout bypasses the store cart. Check the actual pack variants
   // before issuing a payable secret. Shopify also enforces inventory on write.
   async function available(step, quantity) {
+    if (PAUSED && (step === 0 || step === 1 || step === 'extra-unit'))
+      throw new AagError(409, 'All American Greens is currently sold out.');
     if (MODE !== 'live' || fixture || step === 4) return;
     const lines = step === 0 || step === 'extra-unit'
       ? [{variantId:'gid://shopify/ProductVariant/' + VARIANTS.greens, quantity:1}]
@@ -382,7 +407,7 @@ function createAagCheckout({ db, dbReady, express, rateLimit, env = process.env,
     const data = await shopify(`query($ids:[ID!]!){nodes(ids:$ids){... on ProductVariant {
       id availableForSale inventoryQuantity inventoryPolicy inventoryItem { tracked requiresShipping } product { status }
     }}}`,{ids});
-    const backorderOk = BACKORDER_MODE && (step === 0 || step === 1 || step === 3 || step === 'extra-unit');
+    const backorderOk = !PAUSED && BACKORDER_MODE && (step === 0 || step === 1 || step === 3 || step === 'extra-unit');
     for (const id of ids) {
       const v = data.nodes.find(item=>item?.id===id);
       if (!v || !v.inventoryItem?.requiresShipping || v.product?.status !== 'ACTIVE')
@@ -939,7 +964,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
   }
 
   // ------------------------------------------------------------------ routes
-  const upgrades = createOffers({ db, stripe, shopify, env, mode: MODE, key: LINK_SECRET, ready, available, makeOrder: createShopifyOrder,
+  const upgrades = createOffers({ db, stripe, shopify, env, mode: MODE, key: LINK_SECRET, ready, available, greensPaused: PAUSED, makeOrder: createShopifyOrder,
     grant: grantLifetime || (async () => { throw new Error('Lifetime grant is not wired'); }),
     eligible: eligibleLifetime || (async () => false), onPaid: sendUpgradeEmail, variants: VARIANTS, AagError, log });
 
@@ -963,7 +988,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
       log.error(`AAG ${what} failed:`, e && e.message);
       res.status(500).json({ error: `Something went wrong and your order was not placed. Please try again, or email ${SUPPORT}.` });
     };
-    const open = () => MODE !== 'off' && !!PK && LIVE_READY;
+    const open = () => !PAUSED && MODE !== 'off' && !!PK && LIVE_READY;
 
     r.post('/api/aag/stripe-webhook', express.raw({ type: 'application/json' }), async (req, res) => {
       if (MODE === 'off' || !WH) return res.status(503).send('not configured');
@@ -976,7 +1001,7 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
 
     r.get('/api/aag/config', (req, res) => {
       res.set('Cache-Control', 'no-store');
-      res.json({ mode: MODE, checkoutVersion: 3, offerVersion: 2, open: open(), publishableKey: PK || null, upsells: upgrades.enabled(),
+      res.json({ mode: MODE, checkoutVersion: 3, offerVersion: 2, open: open(), paused: PAUSED, soldOut: PAUSED, publishableKey: PK || null, upsells: upgrades.enabled(),
         trialDays: TRIAL_DAYS_LIVE, backorderDelay: BACKORDER_DELAY || null,
         prices: { single: PRICE.single, shipping: PRICE.ship, monthly: PRICE.monthly },
         offers: Object.fromEntries(Object.entries(OFFERS).map(([k, o]) => [k, { title: o.title, packages: o.packages }])), states: STATES });
@@ -984,7 +1009,11 @@ SixPackAbs.com is owned and operated by Rose Digital Holdings LLC, 3520 Cavu Rd,
 
     r.post('/api/aag/order', origin, limiter(20, 10), json, async (req, res) => {
       try {
-        if (!open()) throw new AagError(503, `Ordering is not open yet. Please email ${SUPPORT} and we will let you know when it is.`);
+        if (PAUSED && !(req.body && (req.body.checkoutAttempt || req.body.orderId)))
+          throw new AagError(409, 'All American Greens is currently sold out.');
+        if (!PAUSED && !open()) throw new AagError(503, `Ordering is not open yet. Please email ${SUPPORT} and we will let you know when it is.`);
+        if (PAUSED && (MODE === 'off' || !PK || !LIVE_READY))
+          throw new AagError(409, 'All American Greens is currently sold out.');
         res.json(await createOrder(req.body, { ip: clientIp(req), ua: req.headers['user-agent'], testKey: req.headers['x-aag-test-key'] }));
       } catch (e) { fail(res, e, 'order'); }
     });

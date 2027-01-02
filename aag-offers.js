@@ -60,17 +60,18 @@ function variantsReady(variants = {}) {
   catch { return false; }
 }
 
-function createOffers({ db, stripe, shopify, env, mode, key, ready, available, makeOrder, grant, eligible, onPaid, variants, AagError, log = console }) {
+function createOffers({ db, stripe, shopify, env, mode, key, ready, available, greensPaused = false, makeOrder, grant, eligible, onPaid, variants, AagError, log = console }) {
   // Only the token issued with the first order authorizes a one-click charge. No order id, emailed link or
   // publishable key does.
   const token = id => crypto.createHmac('sha256', key).update('aag-checkout-offers:' + id).digest('hex');
   const enabled = () => Boolean(key && (mode === 'test' || (mode === 'live' && env.AAG_UPSELLS_OPEN === '1' && variantsReady(variants))));
   const session = id => enabled() ? { offerToken: token(id) } : {};
   const receiptUnit = linked.createReceiptUnit({f:'aag',db,mode,env,stripe,shopify,makeOrder,onPaid,OrderError:AagError});
-  const addon = extra.createAddon({f:'aag',db,mode,env,stripe,makeOrder,onPaid,OrderError:AagError});
+  const addon = extra.createAddon({f:'aag',db,mode,env,stripe,makeOrder,onPaid,OrderError:AagError,paused:greensPaused,available});
   const progress = async (c, order) => {
     const { rows } = await c.query('SELECT step,state,quantity,keep_monthly,charged_cents,shop_order FROM aag_offer_choices WHERE order_id=$1 ORDER BY step', [order.id]);
-    const step = [1, 2, 3, 4].find(n => !rows.some(r => r.step === n && ['done', 'declined'].includes(r.state))) || 5;
+    const steps = greensPaused ? [2, 3, 4] : [1, 2, 3, 4];
+    const step = steps.find(n => !rows.some(r => r.step === n && ['done', 'declined'].includes(r.state))) || 5;
     return addon.describe(c,order,{ mode, step, monthly: order.option === 'trial', history: rows.filter(r => r.state === 'done') });
   };
   async function locked(id, fn) {
@@ -139,9 +140,28 @@ function createOffers({ db, stripe, shopify, env, mode, key, ready, available, m
       if (o.status !== 'paid') throw new AagError(409, 'Your original payment is still being confirmed.');
       if (!o.paid_at || Date.now() - new Date(o.paid_at).getTime() > 2 * 60 * 60 * 1000) throw new AagError(410, 'Your upgrade session has ended.');
       if (body.step === linked.ID) return receiptUnit.handle(c,o,body);
+      if (greensPaused && (body.step === 1 || body.step === extra.ID)) {
+        // Settle any invoice paid before the pause; block new/unpaid Greens add-ons while letting buyers continue.
+        if (body.step === 1) {
+          const prev1 = (await c.query('SELECT * FROM aag_offer_choices WHERE order_id=$1 AND step=1', [id])).rows[0];
+          if (prev1?.invoice_id && prev1.state !== 'done') {
+            const inv1 = await stripe().invoices.retrieve(prev1.invoice_id, { expand: ['payment_intent'] });
+            if (inv1.status === 'paid') await settle(c, o, prev1, inv1);
+          }
+          if (body.action === 'accept') throw new AagError(409, 'All American Greens is currently sold out.');
+        } else {
+          const existingAddon = (await c.query('SELECT * FROM aag_addon WHERE order_id=$1', [id])).rows[0];
+          if (existingAddon?.invoice_id && existingAddon.state !== 'done') {
+            const invA = await stripe().invoices.retrieve(existingAddon.invoice_id, { expand: ['payment_intent'] });
+            if (invA.status === 'paid') await addon.settle(c, o, invA);
+          }
+          if (body.action === 'accept' || body.action === 'quote')
+            throw new AagError(409, 'All American Greens is currently sold out.');
+        }
+        return progress(c, o);
+      }
       const state = await progress(c, o), step = state.step;
       if (step === extra.ID) {
-        if (body.step === step && body.action === 'accept') await available(step,1);
         return addon.handle(c,o,state,body,progress);
       }
       if (step === 5 || (body.action !== 'status' && body.step !== step)) return state;

@@ -23,7 +23,7 @@ function schema(f) {
     CREATE TABLE IF NOT EXISTS ${f}_addon_dispatch (invoice_id TEXT PRIMARY KEY)`;
 }
 
-function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, testTax = false}) {
+function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, testTax = false, paused = false, available = null}) {
   const product = products[f], table = f + '_addon';
   const variant = env[f.toUpperCase() + '_SHOPIFY_VARIANT_ID'] || (f === 'gat' ? product.variant : '');
   const mapped = mode === 'test' || variant === product.variant;
@@ -35,7 +35,7 @@ function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, t
     return {base, tax:0, total:base};
   };
   async function begin(c,o,body) {
-    if (!o.addon_eligible || !mapped || body.supportsExtraUnit !== PRICE || !['trial','single'].includes(o.option)) return;
+    if (paused || !o.addon_eligible || !mapped || body.supportsExtraUnit !== PRICE || !['trial','single'].includes(o.option)) return;
     await c.query("INSERT INTO "+table+" (order_id,state,base_cents) VALUES ($1,'pending',$2) ON CONFLICT DO NOTHING",[o.id,PRICE]);
   }
   async function describe(c,o,state) {
@@ -45,7 +45,7 @@ function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, t
     const pending = ['pending','open'].includes(row.state);
     const addon = {state:row.state, id:ID, title:product.title, unit:product.unit, quantity:1,
       chargedCents:row.charged_cents, taxCents:row.tax_cents, orderName:row.shop_order};
-    if (pending && state.step === 2) {
+    if (pending && !paused && state.step === 2) {
       state.step = ID;
       addon.base = amountFor(row);
       if (!testTax) addon.quote = quote(null, addon.base);
@@ -118,6 +118,8 @@ function createAddon({f, db, mode, env, stripe, makeOrder, onPaid, OrderError, t
       return progress(c,o);
     }
     if (!inv && (action === 'status' || (action === 'quote' && !testTax))) return state;
+    if (paused) throw new OrderError(409, product.title + ' is currently sold out.');
+    if (available && (action === 'accept' || action === 'quote')) await available(ID, 1);
     if (!mapped || inv?.status === 'void') throw new OrderError(409,'This offer is unavailable.');
     if (!testTax && action === 'accept' && body.total !== base) throw new OrderError(400,'Invalid total.');
     const original = await s.paymentIntents.retrieve(o.stripe_payment_intent_id);
