@@ -369,8 +369,14 @@ def prepare(video, packet, brief, checks, digest, frames, segments=None):
     texture_frames.emit(clip, FF, wanted)
     if os.environ.get('XREVIEW_EXACT_AV_INDEX'):
         import exact_views
-        exact_views.stage(clip, digest, Path(os.environ['XREVIEW_EXACT_AV_INDEX']),
-                          packet/'exact', FP, clone, sha)
+        manifest = exact_views.stage(clip, digest, Path(os.environ['XREVIEW_EXACT_AV_INDEX']),
+                                     packet/'exact', FP, clone, sha)
+        if os.environ.get('XREVIEW_NEON_DECODES'):
+            import reader_decodes
+            reader_decodes.stage(packet/'exact', Path(os.environ['XREVIEW_NEON_DECODES']),
+                                 manifest, FF, FP, clone, sha)
+    elif os.environ.get('XREVIEW_NEON_DECODES'):
+        raise ValueError('Native decoder views require the verified original packet index')
     return clip.name, duration
 
 
@@ -594,6 +600,7 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                            '0.5s per tile from 0s, black padding at end), plus audio.txt. '
                            'Last sheet: ' + sorted(folder.glob('sheet-*.jpg'))[-1].name)
             pages = None
+            decoded = None
             if exact and name in WATCH:
                 import exact_views
                 manifest = read(packet/'exact/views.json')
@@ -602,12 +609,21 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                 exact_views.recheck(folder/'exact', manifest, sha)
                 rec['exact_views'] = manifest
                 small = name == 'astra' and os.getenv('XREVIEW_SHORT_PAGES') == '1'
-                prompt += exact_views.instruction(name, len(manifest['parts']), small)
+                if name == 'neon' and os.environ.get('XREVIEW_NEON_DECODES'):
+                    import reader_decodes
+                    decoded = read(packet/'exact/decoded/index.json')
+                    reader_decodes.recheck(folder/'exact', manifest, decoded, sha)
+                    rec['decoder_views'] = decoded
+                    prompt += reader_decodes.instruction(manifest)
+                else:
+                    prompt += exact_views.instruction(name, len(manifest['parts']), small)
                 if name=='astra':
                     pages = exact_views.Pages(folder/'exact',manifest,small)
             env = clean_env()
             with (available_google_slot() if name == 'neon' or google else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
                 args = command(name, folder, prompt, env)
+                if decoded is not None:
+                    args[args.index('--print-timeout')+1] = str(timeout)+'s'
                 if google:
                     import io
                     def probe(cmd):
@@ -674,6 +690,9 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                 report = response(name, out, rec, pages) if pages is not None else response(name, out, rec)
             if exact and name in WATCH:
                 exact_views.recheck(folder/'exact',manifest,sha)
+                if decoded is not None:
+                    reader_decodes.recheck(folder/'exact', manifest, decoded, sha)
+                    reader_decodes.confirm(decoded, report)
                 if name=='neon' and not all(row['part'] in report.get('evidence','') for row in
                                             (manifest['parts'][0],manifest['parts'][-1])):
                     raise ValueError('Native review missing the viewing range in evidence')
@@ -1035,6 +1054,9 @@ def run(a):
                             proof['exact_av'] = [sha(packet/'exact/views.json'),sha(HERE/'exact_views.py')]
                             if model == 'astra' and os.getenv('XREVIEW_SHORT_PAGES') == '1':
                                 proof['short_pages'] = True
+                            if model == 'neon' and os.environ.get('XREVIEW_NEON_DECODES'):
+                                proof['decoder_views'] = [sha(packet/'exact/decoded/index.json'),
+                                                          sha(HERE/'reader_decodes.py')]
                         key=hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()
                         proofs[model]=key
                         memo=cache/(key+'.json')
