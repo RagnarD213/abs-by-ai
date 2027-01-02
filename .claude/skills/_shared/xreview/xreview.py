@@ -367,6 +367,10 @@ def prepare(video, packet, brief, checks, digest, frames, segments=None):
     if stamp.is_file():
         wanted += [s for s in texture_frames.segments(read(stamp), digest, duration) if s not in wanted]
     texture_frames.emit(clip, FF, wanted)
+    if os.environ.get('XREVIEW_EXACT_AV_INDEX'):
+        import exact_views
+        exact_views.stage(clip, digest, Path(os.environ['XREVIEW_EXACT_AV_INDEX']),
+                          packet/'exact', FP, clone, sha)
     return clip.name, duration
 
 
@@ -377,6 +381,7 @@ def clean_env():
 
     # launchd and ssh do not inherit the interactive PATH.
     env.pop('ABS_REVIEW_PACKET',None)
+    env.pop('XREVIEW_EXACT_AV_INDEX',None)
     env['PATH'] = os.pathsep.join([
         str(Path.home()/'.absbyai-edit-runtime/tools/0.177.1/bin'),
         str(Path.home()/'.local/bin'),
@@ -420,7 +425,7 @@ def command(name, folder, prompt, env):
             '--disallowedTools','Agent,Task','--allowedTools','Read','--no-session-persistence','--output-format','json','--',prompt]
 
 
-def response(name, file, record):
+def response(name, file, record, pages=None):
     if name == 'astra':
         media, refs, text = set(), set(), ''
         for line in file:
@@ -435,6 +440,8 @@ def response(name, file, record):
             if it['type'] == 'agent_message':
                 text = it['text']
             if it.get('status') == 'completed' and it.get('type') == 'mcp_tool_call':
+                if pages is not None:
+                    pages.consume(it)
                 result = it.get('result') or {}
                 if it['tool'].endswith('video_understanding.get_metadata'):
                     meta = result.get('structured_content') or {}
@@ -442,7 +449,9 @@ def response(name, file, record):
                         refs.add(meta['source_ref'])
                 if it['tool'].endswith('video_understanding.video_view') and it['arguments'].get('source_ref') in refs:
                     media.update(o['type'] for o in result.get('content', []))
-        if not {'image','audio'} <= media:
+        if pages is not None:
+            record['exact_pages'] = pages.finish()
+        elif not {'image','audio'} <= media:
             raise ValueError('Missing actual video frames or audio from Video Understanding')
     else:
         event = json.load(file)
@@ -566,7 +575,9 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
         google=rec.get('provider')=='antigravity'
         with tempfile.TemporaryDirectory(prefix='blind-', dir=workspace(packet.parent)) as tmp:
             folder = Path(tmp).resolve()
-            shutil.copytree(packet, folder, dirs_exist_ok=True, copy_function=clone)
+            exact = (packet/'exact').is_dir()
+            shutil.copytree(packet, folder, dirs_exist_ok=True, copy_function=clone,
+                            ignore=shutil.ignore_patterns('exact') if exact and name not in WATCH else None)
             if sha(folder/clip) != digest:
                 raise ValueError('Review copy hash mismatch')
             prompt = (HERE/'BRIEF.md').read_text() + f'\nFile {clip}, {duration:.3f} seconds. SHA256 {digest}. '
@@ -582,6 +593,17 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                 prompt += ('Use frames+measurements only. Read all sheet-*.jpg files (4 columns by 4 rows in time order, '
                            '0.5s per tile from 0s, black padding at end), plus audio.txt. '
                            'Last sheet: ' + sorted(folder.glob('sheet-*.jpg'))[-1].name)
+            pages = None
+            if exact and name in WATCH:
+                import exact_views
+                manifest = read(packet/'exact/views.json')
+                if manifest['sha256'] != digest:
+                    raise ValueError('Viewing manifest mismatch')
+                exact_views.recheck(folder/'exact', manifest, sha)
+                rec['exact_views'] = manifest
+                prompt += exact_views.instruction(name, len(manifest['parts']))
+                if name=='astra':
+                    pages = exact_views.Pages(folder/'exact',manifest)
             env = clean_env()
             with (available_google_slot() if name == 'neon' or google else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
                 args = command(name, folder, prompt, env)
@@ -648,7 +670,12 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                 out.seek(0)
                 if proc.returncode:
                     raise ValueError(f'Exit {proc.returncode}: {proc.stderr[-350:]} {out.read(300)}')
-                report = response(name, out, rec)
+                report = response(name, out, rec, pages) if pages is not None else response(name, out, rec)
+            if exact and name in WATCH:
+                exact_views.recheck(folder/'exact',manifest,sha)
+                if name=='neon' and not all(row['part'] in report.get('evidence','') for row in
+                                            (manifest['parts'][0],manifest['parts'][-1])):
+                    raise ValueError('Native review missing the viewing range in evidence')
             verify(report, name, duration)
             if sha(folder/clip) != digest:
                 raise ValueError('Review copy changed during review')
@@ -931,7 +958,7 @@ def run(a):
                     shutil.copyfile(rules,packet/'VIDEO-RULES.md')
                 if inputs!={p.name:sha(p) for p in packet.glob('*.md')}:
                     raise ValueError('Review inputs changed while preparing')
-                evidence={p.name:sha(p) for p in packet.iterdir() if p.name!=clip and p.suffix!='.md'}
+                evidence={p.name:sha(p) for p in packet.iterdir() if p.name!=clip and p.suffix!='.md' and p.name!='exact'}
                 cache=out/'completed'
                 cache.mkdir(exist_ok=True)
                 proofs={}
@@ -945,6 +972,8 @@ def run(a):
                                'tier':tier,'provider':policy['provider'] if model in ('opus','duet','fable') else None,
                                'evidence':{k:evidence[k] for k in ('schema.json','texture.json') if k in evidence} if model in WATCH else evidence,
                                'instructions':sha(HERE/'BRIEF.md')}
+                        if model in WATCH and (packet/'exact').is_dir():
+                            proof['exact_av'] = [sha(packet/'exact/views.json'),sha(HERE/'exact_views.py')]
                         key=hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()
                         proofs[model]=key
                         memo=cache/(key+'.json')
