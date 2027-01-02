@@ -3,7 +3,7 @@ name: client-vsl
 description: "Edit a client's front-end or upsell VSL for Social Response Marketing from spokesperson footage, narration and the master script. Use for “client VSL,” “Joint Vigor,” a new block, approval round or revision. Excludes Dan's own website videos, organic edits and copywriting."
 ---
 
-**Revision scope (Dan, 2027-01-02).** Choose the review scope first. For [limited revisions to an approved cut](../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02), check only the changes, transitions and affected variants. Use the scoped delivery record in place of the whole-film reviews and receipt requirements below. Apply this on resume and before starting any automatic review.
+**Revision scope (Dan, 2027-01-02).** Choose the review scope first. For [limited revisions to an approved cut](../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02), check only the changes, transitions and affected variants. Use the scoped delivery record in place of the whole-film reviews and receipt requirements below. Apply this on resume and before starting any automatic review. Flexible timing keeps the same scope. Give Dan a send window and warn him before a likely overnight delay.
 
 For every video edit, run the [smudge check](../_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
 

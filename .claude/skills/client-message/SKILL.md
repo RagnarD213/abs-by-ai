@@ -3,7 +3,7 @@ name: client-message
 description: "Draft or revise client replies for Slack, Upwork or email in Dan's voice. Use for “reply to the client,” delivery notes, revision updates, access fixes and follow-ups, including client VSLs. Learn from Dan's sent edits. Leave sourcing, proposals and pricing to their own workflows."
 ---
 
-**Revision scope (Dan, 2027-01-02).** For [limited revisions to an approved cut](../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02), base readiness on the requested changes and working delivery links. Answer timing questions directly. If ready, lead with availability. Preserve the approved text and links outside the requested edit. A request to see the revised message before sending holds the message until Dan approves it.
+**Revision scope (Dan, 2027-01-02).** For [limited revisions to an approved cut](../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02), base readiness on the requested changes and working delivery links. Answer timing questions directly. If ready, lead with availability. Preserve the approved text and links outside the requested edit. A request to see the revised message before sending holds the message until Dan approves it. Flexible timing keeps the same scope. Give Dan a send window and warn him before a likely overnight delay.
 
 For Abs By AI, first read `Docs/rules/client-work.md` from the project root.
 

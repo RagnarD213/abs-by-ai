@@ -3,7 +3,7 @@ name: revisions
 description: "Review an editor's cut and prepare timestamped revision notes in Dan's format with exact replacements and links to assets. Use for “review this draft,” “send revisions,” checking fixes or an editor message. Use the editing workflow for changes we render ourselves."
 ---
 
-**Revision scope (Dan, 2027-01-02).** For [limited revisions to an approved cut](../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02), verify the requested edits in context and preserve the other approved choices. Do not assign a new full-film review or reopen settled notes when checking a fix.
+**Revision scope (Dan, 2027-01-02).** For [limited revisions to an approved cut](../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02), verify the requested edits in context and preserve the other approved choices. Do not assign a new full-film review or reopen settled notes when checking a fix. Flexible timing keeps the same scope. Give Dan a send window and warn him before a likely overnight delay.
 
 For every video edit, run the [smudge check](../_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
 
