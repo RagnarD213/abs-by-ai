@@ -743,7 +743,7 @@
     var isSoldOut = false;
     var applySoldOut = function () {
       if (!isSoldOut) return;
-      var mainEl = $('#app-main');
+      var mainEl = $('#app-main') || $('#letter-root') || document.querySelector('main');
       if (mainEl && !$('#aag-soldout-banner')) {
         var b = document.createElement('div');
         b.id = 'aag-soldout-banner';
