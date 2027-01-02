@@ -599,6 +599,11 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                 prompt += ('Use frames+measurements only. Read all sheet-*.jpg files (4 columns by 4 rows in time order, '
                            '0.5s per tile from 0s, black padding at end), plus audio.txt. '
                            'Last sheet: ' + sorted(folder.glob('sheet-*.jpg'))[-1].name)
+            ordered = name == 'opus' and not google and os.getenv('XREVIEW_SHEET_GROUPS') == '1'
+            if ordered:
+                import sheet_reading
+                sheets_in_order = [p.name for p in folder.glob('sheet-*.jpg')]
+                prompt += sheet_reading.instruction(sheets_in_order)
             pages = None
             decoded = None
             if exact and name in WATCH:
@@ -686,6 +691,9 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                                   timeout=timeout, text=True)
                 out.seek(0)
                 if proc.returncode:
+                    if ordered:
+                        summary = sheet_reading.diagnostics(out, MODELS[name], proc.stderr or '')
+                        raise ValueError(f'Exit {proc.returncode}: {summary}')
                     raise ValueError(f'Exit {proc.returncode}: {proc.stderr[-350:]} {out.read(300)}')
                 report = response(name, out, rec, pages) if pages is not None else response(name, out, rec)
             if exact and name in WATCH:
@@ -697,6 +705,12 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                                             (manifest['parts'][0],manifest['parts'][-1])):
                     raise ValueError('Native review missing the viewing range in evidence')
             verify(report, name, duration)
+            if ordered:
+                try:
+                    sheet_reading.check(report, sheets_in_order)
+                except ValueError:
+                    rec['unverified_report'] = report
+                    raise
             if sha(folder/clip) != digest:
                 raise ValueError('Review copy changed during review')
             rec.update(report)
@@ -1050,6 +1064,11 @@ def run(a):
                                'tier':tier,'provider':policy['provider'] if model in ('opus','duet','fable') else None,
                                'evidence':{k:evidence[k] for k in ('schema.json','texture.json') if k in evidence} if model in WATCH else evidence,
                                'instructions':sha(HERE/'BRIEF.md')}
+                        if (model == 'opus' and policy['provider'] == 'claude-max'
+                                and os.getenv('XREVIEW_SHEET_GROUPS') == '1'):
+                            import sheet_reading
+                            plan = sheet_reading.instruction(evidence)
+                            proof['evidence'] = dict(evidence, ordered_sheet_plan=hashlib.sha256(plan.encode()).hexdigest())
                         if model in WATCH and (packet/'exact').is_dir():
                             proof['exact_av'] = [sha(packet/'exact/views.json'),sha(HERE/'exact_views.py')]
                             if model == 'astra' and os.getenv('XREVIEW_SHORT_PAGES') == '1':
