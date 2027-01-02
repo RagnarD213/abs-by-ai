@@ -165,11 +165,19 @@ function adDateMsFromName(name) {
 
 // Pure: plan Subscriber Acquisition Top-3 winners & $10 / 60-day pruning for ONE campaign.
 // ads: [{ key, adGroupId, adId, name, status, approval, videoId, cost, conversions, publishedAt }]
-function planSubs({ ads, now = new Date() }) {
+function planSubs({ ads, now = new Date(), skiplist = null }) {
   const nowMs = now.getTime();
-  // 1. Rank ads that cleared $10 spend with >= 1 conversion, lowest cost/sub first, max 1 slot per videoId
+  // 1. Rank eligible ads that cleared $10 spend with >= 1 conversion, lowest cost/sub first, max 1 slot per videoId.
+  //    Exclude DISAPPROVED/APPROVED_LIMITED, skipped, and drug-restricted ads so paused ghosts never hog Top 3 slots.
   const candidates = ads
-    .filter(a => a.cost >= SPEND_LIMIT && a.conversions > 0 && a.approval !== 'DISAPPROVED')
+    .filter(a =>
+      a.cost >= SPEND_LIMIT &&
+      a.conversions > 0 &&
+      a.approval !== 'DISAPPROVED' &&
+      a.approval !== 'APPROVED_LIMITED' &&
+      !isDrugRestricted({ title: a.name }) &&
+      !(skiplist && engine.isSkipped({ id: a.videoId, title: a.name }, skiplist))
+    )
     .map(a => ({ ...a, cpa: a.cost / a.conversions }))
     .sort((x, y) => (x.cpa - y.cpa) || (y.conversions - x.conversions) || (Number(y.adId) - Number(x.adId)));
 
@@ -185,6 +193,14 @@ function planSubs({ ads, now = new Date() }) {
 
   const pause = [];
   const keep = [];
+  const enable = [];
+
+  // Re-enable any PAUSED ad that legitimately ranks in Top 3 (e.g. delayed conversions pushed it back into Top 3)
+  for (const c of top3) {
+    if (c.status === 'PAUSED') {
+      enable.push({ ...c, reason: `top${TOP_N}_winner_reenable`, cpa: +c.cpa.toFixed(3) });
+    }
+  }
 
   for (const a of ads) {
     if (a.status !== 'ENABLED') continue;
@@ -207,7 +223,7 @@ function planSubs({ ads, now = new Date() }) {
     }
   }
 
-  return { top3: top3.map(c => ({ adId: c.adId, videoId: c.videoId, name: c.name, cost: +c.cost.toFixed(2), conversions: c.conversions, cpa: +c.cpa.toFixed(3) })), pause, keep };
+  return { top3: top3.map(c => ({ adId: c.adId, videoId: c.videoId, name: c.name, cost: +c.cost.toFixed(2), conversions: c.conversions, cpa: +c.cpa.toFixed(3) })), enable, pause, keep };
 }
 
 // Fetch live public YouTube viewCount + publishedAt in batches of 50 via YouTube Data API.
@@ -418,7 +434,10 @@ async function runViewsPass({ ads, db, apply, now = new Date(), log = console.lo
   return p;
 }
 
-async function runSubsPass({ ads, db, apply, now = new Date(), log = console.log, fetchImpl = fetch, env = process.env }) {
+async function runSubsPass({ ads, db, apply, skiplist = null, now = new Date(), log = console.log, fetchImpl = fetch, env = process.env }) {
+  const effectiveSkiplist = skiplist || (() => {
+    try { return require('./skiplist.json'); } catch { return { videoIds: [], titlePatterns: [] }; }
+  })();
   const list = await readCampaignAds(ads, SUB_KEYS, { includeMetrics: true });
   const ytStats = await fetchYouTubeStats(list.map(a => a.videoId), { fetchImpl, env });
   const enriched = list.map(a => ({ ...a, publishedAt: ytStats.get(a.videoId)?.publishedAt || null }));
@@ -426,17 +445,25 @@ async function runSubsPass({ ads, db, apply, now = new Date(), log = console.log
 
   for (const key of SUB_KEYS) {
     const mine = enriched.filter(a => a.key === key);
-    const p = planSubs({ ads: mine, now });
+    const p = planSubs({ ads: mine, now, skiplist: effectiveSkiplist });
     results[key] = p;
-    log(`YTADS v2 subs [${key}]: ${mine.length} ad(s), top3=${p.top3.length}, keep=${p.keep.length}, pause=${p.pause.length}${apply ? '' : ' (dry run)'}`);
-    for (const c of p.top3) log(`  TOP3  ${c.adId} $${c.cpa}/sub ($${c.cost}, ${c.conversions} subs) ${c.name}`);
-    for (const a of p.pause) log(`  PAUSE ${a.adId} (${a.reason}, $${a.cost.toFixed(2)}, ${a.conversions} subs, ${a.ageDays}d) ${a.name}`);
-    if (apply && p.pause.length) {
+    log(`YTADS v2 subs [${key}]: ${mine.length} ad(s), top3=${p.top3.length}, keep=${p.keep.length}, enable=${p.enable.length}, pause=${p.pause.length}${apply ? '' : ' (dry run)'}`);
+    for (const c of p.top3) log(`  TOP3   ${c.adId} $${c.cpa}/sub ($${c.cost}, ${c.conversions} subs) ${c.name}`);
+    for (const a of p.enable) log(`  ENABLE ${a.adId} (${a.reason}, $${a.cpa}/sub, $${a.cost.toFixed(2)}, ${a.conversions} subs) ${a.name}`);
+    for (const a of p.pause) log(`  PAUSE  ${a.adId} (${a.reason}, $${a.cost.toFixed(2)}, ${a.conversions} subs, ${a.ageDays}d) ${a.name}`);
+    if (apply && (p.enable.length || p.pause.length)) {
+      const ops = [
+        ...p.enable.map(a => ({ adGroupAdOperation: { update: { resourceName: `customers/${ads.CID}/adGroupAds/${a.adGroupId}~${a.adId}`, status: 'ENABLED' }, updateMask: 'status' } })),
+        ...p.pause.map(a => ({ adGroupAdOperation: { update: { resourceName: `customers/${ads.CID}/adGroupAds/${a.adGroupId}~${a.adId}`, status: 'PAUSED' }, updateMask: 'status' } })),
+      ];
       await ads.mutate(
-        p.pause.map(a => ({ adGroupAdOperation: { update: { resourceName: `customers/${ads.CID}/adGroupAds/${a.adGroupId}~${a.adId}`, status: 'PAUSED' }, updateMask: 'status' } })),
-        { note: `v2 subs [${key}]: pause ${p.pause.length} ad(s)`, reason: 'ytads-v2-subs' }
+        ops,
+        { note: `v2 subs [${key}]: enable ${p.enable.length}, pause ${p.pause.length} ad(s)`, reason: 'ytads-v2-subs' }
       );
-      if (db) for (const a of p.pause) await db.event(a.videoId, key, a.adId, 'v2:subs_paused', { reason: a.reason, cost: +a.cost.toFixed(2), conversions: a.conversions, ageDays: a.ageDays, name: a.name });
+      if (db) {
+        for (const a of p.enable) await db.event(a.videoId, key, a.adId, 'v2:subs_reenabled', { reason: a.reason, cost: +a.cost.toFixed(2), conversions: a.conversions, cpa: a.cpa, name: a.name });
+        for (const a of p.pause) await db.event(a.videoId, key, a.adId, 'v2:subs_paused', { reason: a.reason, cost: +a.cost.toFixed(2), conversions: a.conversions, ageDays: a.ageDays, name: a.name });
+      }
     }
   }
   return results;
@@ -653,7 +680,7 @@ function start({ pool, db, writeHeadlinesFor, writeTameHeadlinesFor, config, ads
     if (busySubs) return;
     busySubs = true;
     try {
-      await withLock(LOCK_SUBS, () => runSubsPass({ ads, db, apply: true }));
+      await withLock(LOCK_SUBS, () => runSubsPass({ ads, db, apply: true, skiplist: config().skiplist }));
     } catch (e) {
       console.error('YTADS v2 tickSubs:', e.message);
       await db.event(null, null, null, 'error', { op: 'v2Subs', error: e.message }).catch(() => {});

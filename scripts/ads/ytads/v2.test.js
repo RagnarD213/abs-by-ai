@@ -90,4 +90,21 @@ assert.strictEqual(v2.TOP_N, 3);
   assert.deepStrictEqual(v2.dueBudgetRamps({ now: after, doneIds: new Set(['budget_ramp_20261226']) }), []);
 }
 
+// 6. Ghost-slot fix (2027-01-02): paused Top 3 winners auto-reenable; skipped or APPROVED_LIMITED ads cannot hold Top 3 slots
+{
+  const ads = [
+    { key: 'subs-us', adId: '201', videoId: 'skip1111111', status: 'PAUSED',  approval: 'APPROVED',         cost: 20, conversions: 100, publishedAt: new Date(NOW - 20 * D).toISOString(), name: 'Skipped · yt:skip1111111 · 2026-12-09' }, // $0.20 but skipped -> excluded
+    { key: 'subs-us', adId: '202', videoId: 'lim22222222', status: 'PAUSED',  approval: 'APPROVED_LIMITED', cost: 20, conversions: 80,  publishedAt: new Date(NOW - 20 * D).toISOString(), name: 'Limited · yt:lim22222222 · 2026-12-09' }, // $0.25 but limited -> excluded
+    { key: 'subs-us', adId: '203', videoId: 'win11111111', status: 'PAUSED',  approval: 'APPROVED',         cost: 49, conversions: 114, publishedAt: new Date(NOW - 20 * D).toISOString(), name: 'Ab Wheel · yt:win11111111 · 2026-12-09' }, // $0.43 -> #1 RE-ENABLE
+    { key: 'subs-us', adId: '204', videoId: 'win22222222', status: 'PAUSED',  approval: 'APPROVED',         cost: 20, conversions: 46,  publishedAt: new Date(NOW - 20 * D).toISOString(), name: 'Martial Art · yt:win22222222 · 2026-12-09' }, // $0.435 -> #2 RE-ENABLE
+    { key: 'subs-us', adId: '205', videoId: 'win33333333', status: 'ENABLED', approval: 'APPROVED',         cost: 12, conversions: 22,  publishedAt: new Date(NOW - 20 * D).toISOString(), name: 'Millionaire · yt:win33333333 · 2026-12-10' }, // $0.545 -> #3 KEEP
+    { key: 'subs-us', adId: '206', videoId: 'los44444444', status: 'ENABLED', approval: 'APPROVED',         cost: 15, conversions: 20,  publishedAt: new Date(NOW - 10 * D).toISOString(), name: 'Fourth · yt:los44444444 · 2026-12-11' }, // $0.75 -> #4 PAUSE
+  ];
+  const res = v2.planSubs({ ads, now: NOW, skiplist: { videoIds: ['skip1111111'], titlePatterns: [] } });
+  assert.deepStrictEqual(res.top3.map(c => c.adId), ['203', '204', '205']);
+  assert.deepStrictEqual(res.enable.map(a => a.adId), ['203', '204']);
+  assert.deepStrictEqual(res.keep.map(a => a.adId), ['205']);
+  assert.deepStrictEqual(res.pause.map(a => a.adId), ['206']);
+}
+
 console.log('ALL YTADS V2 TESTS PASSED');
