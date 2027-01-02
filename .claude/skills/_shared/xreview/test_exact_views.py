@@ -123,3 +123,82 @@ class Input(unittest.TestCase):
     def test_partial_coverage(self):
         self.index_data['ranges'][1]['source_start']=2.5
         with self.assertRaisesRegex(ValueError,'timeline gap'):self.stage()
+
+class Subranges(unittest.TestCase):
+    def setUp(self):
+        self.folder = Path.cwd().resolve()
+        self.name = 'view-0000.mp4'
+        self.pages = ev.Pages(self.folder,{'parts':[dict(part=self.name,duration=13.25)]})
+        self.meta('original')
+
+    def meta(self,ref):
+        self.pages.consume(dict(tool='video_understanding.get_metadata',
+                            arguments={'path':str(self.folder/self.name)},
+                            result={'structured_content':dict(duration_seconds=13.25,has_audio=True,source_ref=ref)}))
+
+    def page(self,start,end,*,audio=True,count=12,terminal=True,ref='original',resolution=160,observed=None):
+        args=dict(source_ref=ref,modalities=['frames','audio'],fps=2,resolution=resolution,start=start)
+        if end is not None:
+            args['end']=end
+        h=dict(window_seconds=observed or [start,end or 13.25],frame_count=count,has_audio=True,
+               next_cursor=None if terminal else 'next',audio_status='present')
+        items=[dict(type='text',text=json.dumps(h))]+[dict(type='image')]*count
+        if audio:
+            items.append(dict(type='audio'))
+        self.pages.consume(dict(tool='video_understanding.video_view',arguments=args,result=dict(content=items)))
+
+    def middle(self,**kwargs):
+        self.page(0,6)
+        self.page(5,11,**kwargs)
+        self.page(10,None,count=7)
+
+    def reject(self):
+        with self.assertRaisesRegex(ValueError,'incomplete'):
+            self.pages.finish()
+
+    def test_complete(self):
+        self.middle()
+        result=self.pages.finish()[self.name]
+        self.assertEqual((result['audio'],result['images'],result['pages']),(3,31,3))
+        self.assertEqual(result['ranges'][-1]['end'],13.25)
+
+    def test_missing_window(self):
+        self.page(0,6)
+        self.page(10,None)
+        self.reject()
+
+    def test_wrong_window(self):
+        self.middle(observed=[6,11])
+        self.reject()
+
+    def test_mixed_sources(self):
+        self.meta('alternate')
+        self.middle(ref='alternate')
+        self.reject()
+
+    def test_changed_settings(self):
+        self.middle(resolution=180)
+        self.reject()
+
+    def test_missing_cursor(self):
+        self.middle(terminal=False)
+        self.reject()
+
+    def test_missing_sound(self):
+        self.middle(audio=False)
+        self.reject()
+
+    def test_missing_picture(self):
+        self.middle(count=11)
+        self.reject()
+
+    def test_no_tail(self):
+        self.page(0,6)
+        self.page(5,11)
+        self.page(10,13)
+        self.reject()
+
+    def test_alignment(self):
+        self.assertEqual(list(ev.playback_ranges(6)),[(0,6)])
+        self.assertEqual(list(ev.playback_ranges(11.01)),[(0,6),(5,11),(10,11.01)])
+        self.assertEqual(list(ev.playback_ranges(11)),[(0,6),(5,11)])

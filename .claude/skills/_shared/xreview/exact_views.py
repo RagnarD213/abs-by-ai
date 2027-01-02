@@ -90,12 +90,27 @@ def instruction(model, count):
               'Describe coverage in evidence. If any part is unavailable, report incomplete. ')
     if model=='astra':
         return prompt+('Call video_understanding.get_metadata for each exact/ file by its absolute path. '
-                       'For each returned source_ref, use video_view on the entire part with frames and audio together, '
-                       'fps=2 or higher, no start or end, and follow every next_cursor to null with unchanged settings. '
+                       'Use video_view for each source_ref with both frames and audio in EVERY call at fps=2, resolution=160. '
+                       'Cover each part with overlapping six-second ranges. Start at 0, then 5, 10, 15 and so on. '
+                       'For each call set end to start+6 except on the LAST call when start+6 reaches or exceeds '
+                       'duration_seconds. Omit end on that call to play the entire tail. For a 13 second part, '
+                       'use [0,6], [5,11], [10,to end]. Finish all ranges for this part before moving on. '
+                       'Follow every non-null next_cursor with unchanged settings to null. If a range lacks sound '
+                       'or frames, retry the complete range. Never claim full viewing for a partial range. '
                        'Recheck detail as needed. Use direct tools for every call so the review has actual media records.')
     return prompt+('Use native read_file with sound on each exact/ MP4 separately. No transcoding. '
                    'In evidence give the first and last exact MP4 filenames you actually opened, '
                    'the time span checked, any missing ranges and concrete timed observations.')
+
+def playback_ranges(duration):
+    """One second of overlap, full tail. Each range fits 12 frames at 2 fps."""
+    require(math.isfinite(duration) and duration>0, 'invalid duration')
+    start = 0
+    while start+6 < duration:
+        yield start,start+6
+        start += 5
+    yield start,duration
+
 
 class Pages:
     """Astra tool-event coverage. A cursor chain cannot span different sources, settings or ranges."""
@@ -103,6 +118,8 @@ class Pages:
         self.folder = folder.resolve()
         self.parts = {r['part']:r for r in manifest['parts']}
         self.refs,self.chains,self.done = {},{},{}
+        self.windows = {}
+        self.best = {}
         require(len(self.parts)==len(manifest['parts']), 'duplicate part')
     def consume(self,it):
         args = it.get('arguments') or {}
@@ -128,7 +145,10 @@ class Pages:
         if set(args.get('modalities') or [])!={'frames','audio'} or float(args.get('fps') or 0)<2:
             return
         name,duration = self.refs[args['source_ref']]
-        if name in self.done or args.get('start') not in (None,0) or args.get('end') is not None:
+        start = args.get('start') or 0
+        end = duration if args.get('end') is None else args['end']
+        whole = start==0 and end==duration
+        if name in self.done or (not whole and (start,end) not in playback_ranges(duration)):
             return
         content = result.get('content') or []
         if not content or content[0].get('type')!='text':
@@ -137,7 +157,7 @@ class Pages:
             h = json.loads(content[0]['text'])
         except (ValueError,KeyError):
             return
-        if not h.get('has_audio') or h.get('window_seconds')!=[0,duration]:
+        if not h.get('has_audio') or h.get('window_seconds')!=[start,end]:
             return
         key = json.dumps({k:v for k,v in args.items() if k!='cursor'},sort_keys=True)
         cursor = args.get('cursor')
@@ -154,9 +174,28 @@ class Pages:
         state['pages']+=1
         state['next']=h['next_cursor']
         if (state['next'] is None and h.get('audio_status')=='present' and state['audio']
-                and state['images']>=max(1,math.floor(duration*float(args['fps'])))):
-            self.done[name]={k:state[k] for k in ('images','audio','pages')}
+                and state['images']>=max(1,math.floor((end-start)*float(args['fps'])))):
+            counts = {k:state[k] for k in ('images','audio','pages')}
+            if whole:
+                self.done[name]=counts
+                return
+            # A subrange must stand on its own, including the terminal cursor,
+            # actual sound and all its pictures. Never mix references or settings.
+            group = json.dumps({k:v for k,v in args.items() if k not in ('cursor','start','end')},sort_keys=True)
+            pieces = self.windows.setdefault(group,{})
+            pieces[start,end] = counts
+            required = list(playback_ranges(duration))
+            absent = [row for row in required if row not in pieces]
+            if len(absent)<len(self.best.get(name,required)):
+                self.best[name] = absent
+            if not absent:
+                totals = {k:sum(pieces[row][k] for row in required) for k in counts}
+                totals['ranges'] = [dict(start=a,end=b,**pieces[a,b]) for a,b in required]
+                self.done[name] = totals
     def finish(self):
         missing = sorted(set(self.parts)-set(self.done))
-        require(self.parts and not missing, f'{len(missing)} incomplete image/audio chains, first {missing[:3]}')
+        if not self.parts or missing:
+            gaps = {name:self.best.get(name,[])[:3] or 'no complete range' for name in missing[:3]}
+            require(False, f'{len(missing)} incomplete image/audio chains, {len(self.refs)} sources, '
+                    f'{len(self.chains)} page chains, first gaps {gaps}')
         return self.done
