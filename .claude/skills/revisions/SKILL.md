@@ -3,6 +3,8 @@ name: revisions
 description: "Review an editor's cut and prepare timestamped revision notes in Dan's format with exact replacements and links to assets. Use for “review this draft,” “send revisions,” checking fixes or an editor message. Use the editing workflow for changes we render ourselves."
 ---
 
+**Revision scope (Dan, 2027-01-02).** For [limited revisions to an approved cut](../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02), verify the requested edits in context and preserve the other approved choices. Do not assign a new full-film review or reopen settled notes when checking a fix.
+
 For every video edit, run the [smudge check](../_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
 
 **Technical reuse (2026-12-15).** For authorized edits use .claude/skills/_shared/production/README.md at intake and before export. Start retained native ranges when known, use verified intermediates and keep every admission, approval and independent review. Only Dan starts rounds.

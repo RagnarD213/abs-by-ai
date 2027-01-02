@@ -3,6 +3,8 @@ name: client-vsl
 description: "Edit a client's front-end or upsell VSL for Social Response Marketing from spokesperson footage, narration and the master script. Use for “client VSL,” “Joint Vigor,” a new block, approval round or revision. Excludes Dan's own website videos, organic edits and copywriting."
 ---
 
+**Revision scope (Dan, 2027-01-02).** Choose the review scope first. For [limited revisions to an approved cut](../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02), check only the changes, transitions and affected variants. Use the scoped delivery record in place of the whole-film reviews and receipt requirements below. Apply this on resume and before starting any automatic review.
+
 For every video edit, run the [smudge check](../_shared/smudge/README.md) on new and reused layers before compositing. Inspect the actual export in motion in every framing and record coverage in the existing review.
 
 **Round 1.** If anything sits on a virtual counter, [compare many realistic setups first](../../../Docs/rules/video-editing.md#first-round-realism-for-virtual-counters). After required intake and admission, make this the first creative task. Give every option maximum effort on the actual footage. Preserve approved setups unless a change is requested.
@@ -16,7 +18,7 @@ For Abs By AI, first read `Docs/rules/video-editing.md`, `Docs/rules/client-work
 Edit a CLIENT's long-form direct-response VSL (front-end or upsell/OTO) for the Social Response Marketing agency from the client's spokesperson footage, voice-over and master script, to the Joint Vigor standard Dan approved 2026-11-18. Covers the whole job: $5 trial lead, style-options page, key-visuals and script-cuts page, full uncut build with parallel block agents, recommended-cut split-test render, upsells and the mobile vertical, plus the review gates that took Joint Vigor to SHIP and the numbers for quoting. Use it whenever anyone mentions a client VSL, an agency, Upwork or SRM video edit, a sales video for a client's product, a trial edit of a lead, a style-options or key-visuals page for a client, a client upsell or OTO video, or any Goldenroots / Joint Vigor round, even without "/client-vsl". Not for Dan-on-camera Abs By AI work (/ad-edit, /website-video, /longform-edit); sales copy is /dan-copywriting.
 
 
-Run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.
+For full builds, run [xreview](../_shared/xreview/README.md) on the exact delivery after self-QA and the existing gates. Give the reviewers only the approved brief, checks and delivery. Resolve every merged finding and pass `xreview.py check` before showing Dan. The queue runs the review for unattended edits.
 
 **Client unhappy with a full edit? Run [the micro-approval round](reference/RECOVERY-ROUND.md) (Dan's standard since 2026-12-10).** The next thing the client sees is a page with every change as a short clip in context, our recommendation pre-picked, one "Skip To A Clip" menu and a "My Picks" button. It is never another full render.
 
@@ -90,7 +92,7 @@ Use the [live feedback workflow](reference/CLIENT-LEDGER.md#live-feedback-during
   feedback doc on the trial lead never reached the full film, although we told him three times it would; full analysis
   and the method in [reference/CLIENT-LEDGER.md](reference/CLIENT-LEDGER.md)). Every instruction the client writes and
   every promise we send goes into `CLIENT-LEDGER.json` in his exact words the turn it arrives
-  (`tools/client_ledger.py`). Run `gate --stage plan` at the start of every round and every new chat, `--stage build`
+  (`tools/client_ledger.py`). For full builds, run `gate --stage plan` at the start of the round, `--stage build`
   before full assembly or render, `--stage review` before the reviewer, and `--stage deliver` before final owner review and any
   full-film delivery. Short decision packets use the separate preview checks above. Resolve a failed requirement before the affected release step and keep unaffected work moving.
 - **Read the client's thread yourself at the start of every round**, to its newest message, and fetch every doc he has
@@ -188,7 +190,7 @@ above after three rounds (ALL PASS); a second fresh agent that saw ONLY the clie
 trial film then found 2 visible glitches (a stray mark and two pointer lines in the praised animation, likely added by a
 later fix) and 7 near-misses on the client's own notes (his 2:29 red highlight visible 0.3 s, a casting doubt, possible
 stills). Why the first missed them: it saw our claimed film times (anchoring), judged presence not visibility (a highlight
-"exists" = PASS), and later rounds re-checked the fixes rather than the whole file. So, on every client delivery: after
+"exists" = PASS), and later rounds re-checked the fixes rather than the whole file. For a new or substantially rebuilt film, after
 the SHIP, one more brand-new agent (no plans, no ledger, no earlier reviews, no claimed times) reviews the WHOLE final file continuously
 with synchronized audio and checks densely around each client timestamp. It judges each note as the client would see it at speed,
 including whether text stays up long enough to read, the people are right, and the footage moves. Any FAIL or UNSURE is fixed, then that same

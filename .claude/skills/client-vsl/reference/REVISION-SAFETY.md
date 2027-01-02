@@ -1,5 +1,7 @@
 # Difficult client revisions and micro-approvals
 
+**Revision scope (Dan, 2027-01-02).** Route [limited revisions to an approved cut](../../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02) before using the full-build commands below. Keep the client decisions and a record of the changed scenes and delivery checks. The full-film review and receipt requirements below apply to full builds.
+
 Use this on each client round, including a resumed job, before committing to a full edit. Keep sources, decisions, receipts and tests in the private job. These commands run from the skill's tools directory.
 
 ## Decide what needs the client

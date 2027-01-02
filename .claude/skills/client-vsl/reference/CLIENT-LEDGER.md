@@ -1,5 +1,7 @@
 # The client ledger: nothing a client writes is ever lost again
 
+**Revision scope (Dan, 2027-01-02).** Route [limited revisions to an approved cut](../../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02) before using the full-build commands below. Keep the client decisions and a record of the changed scenes and delivery checks. The full-film review and receipt requirements below apply to full builds.
+
 Follow [cumulative checks and micro-approvals](REVISION-SAFETY.md) at intake and on resume. Resolve edits inside old paragraphs before itemizing. The plan gate permits short decision previews. The full build, review and delivery gates check the complete history even when the page covers a subset.
 
 **Rule.** Every instruction a client gives (brief, feedback doc, Upwork message, review-page picks and notes) and every

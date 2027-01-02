@@ -1,5 +1,7 @@
 # Quality gates, and what each Joint Vigor review found
 
+**Revision scope (Dan, 2027-01-02).** Route [limited revisions to an approved cut](../../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02) before using the full-build commands below. Keep the client decisions and a record of the changed scenes and delivery checks. The full-film review and receipt requirements below apply to full builds.
+
 First run the [revision checks](REVISION-SAFETY.md). Reconcile the entire history and verify individual client choices before full assembly. Check all repeated uses and the ending, then confirm every delivered file separately. Technical checks cannot establish client approval.
 
 Joint Vigor took seven fresh Fable 5.2 reviews to reach SHIP: block 1, then A and B (two halves of the first full

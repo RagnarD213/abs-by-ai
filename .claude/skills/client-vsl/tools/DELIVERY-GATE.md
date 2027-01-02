@@ -1,5 +1,7 @@
 # Client video delivery gate (AD)
 
+**Revision scope (Dan, 2027-01-02).** Route [limited revisions to an approved cut](../../../../Docs/rules/client-work.md#limited-revisions-to-an-approved-cut-dan-2027-01-02) before using the full-build commands below. Keep the client decisions and a record of the changed scenes and delivery checks. The full-film review and receipt requirements below apply to full builds.
+
 Version 3 requires the [cumulative plan, micro-approvals and per-export review](../reference/REVISION-SAFETY.md) before issuing a full-film receipt. Earlier receipts cannot authorize another release. Short decision previews use their own packet checks. Keep all records private.
 
 Use the final export with its actual sound. Keep the evidence in the private client job folder. Run the gate separately on every full-film MP4 that will go on Dan's page or to the client, including any clean master or alternate pace. The review page builder and the delivery ledger both recheck the receipt before proceeding.

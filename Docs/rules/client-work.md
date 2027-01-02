@@ -11,6 +11,16 @@ For Google Drive sharing, check both viewer settings at creation and the excepti
 - Google Drive sharing: always public (Dan, 2026-09-24)
 - Client deadlines alert Dan's phone (Dan, 2026-12-23)
 
+## Limited revisions to an approved cut (Dan, 2027-01-02)
+
+Choose the scope before queuing any work, including on resume. When the client or Dan has approved a cut and the new request is confined to identifiable edits or selected alternatives, use the procedure below. It supersedes older instructions for automatic whole-film reviews, repeat checks of historical notes, and full-film delivery receipts in this situation, even when delivering complete files in several formats.
+
+1. Identify the approved cut, the current request and the affected versions. Carry forward settled choices and existing evidence. A status question, a new download link or a different preference from a reviewer does not reopen the edit.
+2. Check each requested change in context in the affected exports. Include the transitions on both sides and the elements that could have changed, such as audio sync, captions, framing or offer details. Reuse existing checks on the same files. Do not repeat a full viewing for each format, check unrelated stock or dialogue, or require a new review of unchanged footage. Keep any review Dan expressly requests within his scope.
+3. Record the baseline, changes, files and actual results in the private job notes. Use that record for a limited revision. Leave historical and incomplete reports intact. Never issue or claim a full-film pass from a partial check. Skip the full-build review queue, whole-film receipt commands and page builders that require those receipts for this route. Use the existing approved page and normal delivery tools.
+4. Prepare uploads and the page while checking the edits. Confirm the right files are present, the intended recipient can open them, and the live links and affected players work. Honor Dan's limits on publication and sending. Once authorized and ready, check for a newer instruction or duplicate and send promptly. Stop superseded jobs and reminders.
+5. Expand the check only for a concrete issue that could affect delivery. If a revision changes the entire timeline or soundtrack, check that change across the affected film. Keep the full process for a new or substantially rebuilt film, a missing reliable baseline, or an explicit request for a full review. If a real blocker delays delivery, tell Dan what failed, what you are doing and the revised ETA promptly. Keep optional diagnostics and tool improvements off the delivery path.
+
 ## Pair each client comment with the revision on every review page (Dan, 2026-12-15)
 
 For all client revisions, show the client's exact feedback and the revision made in response together on every item of the review page. Apply this to the private review and the version prepared for the client, including items carried forward and any work with no choice to make. Put both directly above the relevant clip or example. Label the two parts “Your feedback” and “What changed” for the client. Use the client’s name on the internal page.
