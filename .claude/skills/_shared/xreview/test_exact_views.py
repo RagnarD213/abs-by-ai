@@ -156,6 +156,37 @@ class Subranges(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'incomplete'):
             self.pages.finish()
 
+
+    def small_ranges(self):
+        self.pages = ev.Pages(self.folder,{'parts':[dict(part=self.name,duration=13.25)]},small=True)
+        self.meta('original')
+        return list(ev.playback_ranges(13.25,True))
+
+    def test_short_pages(self):
+        ranges = self.small_ranges()
+        self.assertEqual(ranges, [(0,2.5),(2,4.5),(4,6.5),(6,8.5),(8,10.5),(10,12.5),(12,13.25)])
+        self.assertIn('2.5-second',ev.instruction('astra',1,True))
+        self.assertNotIn('2.5-second',ev.instruction('astra',1))
+        for start,end in ranges:
+            self.page(start,end if end!=13.25 else None,count=5 if end!=13.25 else 3)
+        self.assertEqual(len(self.pages.finish()[self.name]['ranges']),7)
+
+    def test_short_page_too_few_images(self):
+        for start,end in self.small_ranges():
+            self.page(start,end,count=4 if start==6 else 5)
+        self.reject()
+
+    def test_short_page_missing_audio(self):
+        for start,end in self.small_ranges():
+            self.page(start,end,count=5,audio=start!=2)
+        self.reject()
+
+    def test_no_mixing_page_sizes(self):
+        for start,end in self.small_ranges()[:-1]:
+            self.page(start,end,count=5)
+        self.page(10,None,count=7)
+        self.reject()
+
     def test_complete(self):
         self.middle()
         result=self.pages.finish()[self.name]

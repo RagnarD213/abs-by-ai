@@ -83,7 +83,7 @@ def recheck(folder, manifest, sha):
         path = folder/row['part']
         require(not path.is_symlink() and sha(path)==row['sha256'], 'changed review copy '+row['part'])
 
-def instruction(model, count):
+def instruction(model, count, small=False):
     prompt = (' Read exact/views.json. The intact original is retained. Its size exceeds the whole-file reader. '
               f'Inspect ALL {count} overlapping original-packet MP4s in exact/ in order, with both sound and picture. '
               'At joins check the preceding tail and the following head. For original times, add source_start to video-relative times or video_offset to file PTS. '
@@ -91,10 +91,14 @@ def instruction(model, count):
     if model=='astra':
         return prompt+('Call video_understanding.get_metadata for each exact/ file by its absolute path. '
                        'Use video_view for each source_ref with both frames and audio in EVERY call at fps=2, resolution=160. '
+                       + ('Use overlapping 2.5-second ranges at starts 0, 2, 4, 6 and so on for each part. '
+                          'Set end to start+2.5 unless that reaches or exceeds duration_seconds, then omit end '
+                          'and play to the end. For 5 seconds use [0,2.5], [2,4.5], [4,to end]. '
+                          'Finish the entire part before moving on. ' if small else
                        'Cover each part with overlapping six-second ranges. Start at 0, then 5, 10, 15 and so on. '
                        'For each call set end to start+6 except on the LAST call when start+6 reaches or exceeds '
                        'duration_seconds. Omit end on that call to play the entire tail. For a 13 second part, '
-                       'use [0,6], [5,11], [10,to end]. Finish all ranges for this part before moving on. '
+                       'use [0,6], [5,11], [10,to end]. Finish all ranges for this part before moving on. ') +
                        'Follow every non-null next_cursor with unchanged settings to null. If a range lacks sound '
                        'or frames, retry the complete range. Never claim full viewing for a partial range. '
                        'Recheck detail as needed. Use direct tools for every call so the review has actual media records.')
@@ -102,19 +106,21 @@ def instruction(model, count):
                    'In evidence give the first and last exact MP4 filenames you actually opened, '
                    'the time span checked, any missing ranges and concrete timed observations.')
 
-def playback_ranges(duration):
-    """One second of overlap, full tail. Each range fits 12 frames at 2 fps."""
+def playback_ranges(duration, small=False):
+    """Overlapping ranges through the last sample. Keep short pages below the media response ceiling."""
     require(math.isfinite(duration) and duration>0, 'invalid duration')
     start = 0
-    while start+6 < duration:
-        yield start,start+6
-        start += 5
+    width,step = (2.5,2) if small else (6,5)
+    while start+width < duration:
+        yield start,start+width
+        start += step
     yield start,duration
 
 
 class Pages:
     """Astra tool-event coverage. A cursor chain cannot span different sources, settings or ranges."""
-    def __init__(self,folder,manifest):
+    def __init__(self,folder,manifest,small=False):
+        self.small = small
         self.folder = folder.resolve()
         self.parts = {r['part']:r for r in manifest['parts']}
         self.refs,self.chains,self.done = {},{},{}
@@ -148,7 +154,7 @@ class Pages:
         start = args.get('start') or 0
         end = duration if args.get('end') is None else args['end']
         whole = start==0 and end==duration
-        if name in self.done or (not whole and (start,end) not in playback_ranges(duration)):
+        if name in self.done or (not whole and (start,end) not in playback_ranges(duration,self.small)):
             return
         content = result.get('content') or []
         if not content or content[0].get('type')!='text':
@@ -184,7 +190,7 @@ class Pages:
             group = json.dumps({k:v for k,v in args.items() if k not in ('cursor','start','end')},sort_keys=True)
             pieces = self.windows.setdefault(group,{})
             pieces[start,end] = counts
-            required = list(playback_ranges(duration))
+            required = list(playback_ranges(duration,self.small))
             absent = [row for row in required if row not in pieces]
             if len(absent)<len(self.best.get(name,required)):
                 self.best[name] = absent

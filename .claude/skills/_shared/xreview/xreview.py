@@ -601,9 +601,10 @@ def review(name, packet, clip, duration, digest, timeout, signal=None):
                     raise ValueError('Viewing manifest mismatch')
                 exact_views.recheck(folder/'exact', manifest, sha)
                 rec['exact_views'] = manifest
-                prompt += exact_views.instruction(name, len(manifest['parts']))
+                small = name == 'astra' and os.getenv('XREVIEW_SHORT_PAGES') == '1'
+                prompt += exact_views.instruction(name, len(manifest['parts']), small)
                 if name=='astra':
-                    pages = exact_views.Pages(folder/'exact',manifest)
+                    pages = exact_views.Pages(folder/'exact',manifest,small)
             env = clean_env()
             with (available_google_slot() if name == 'neon' or google else contextlib.nullcontext()), tempfile.TemporaryFile(mode='w+') as out:
                 args = command(name, folder, prompt, env)
@@ -1032,6 +1033,8 @@ def run(a):
                                'instructions':sha(HERE/'BRIEF.md')}
                         if model in WATCH and (packet/'exact').is_dir():
                             proof['exact_av'] = [sha(packet/'exact/views.json'),sha(HERE/'exact_views.py')]
+                            if model == 'astra' and os.getenv('XREVIEW_SHORT_PAGES') == '1':
+                                proof['short_pages'] = True
                         key=hashlib.sha256(json.dumps(proof,sort_keys=True).encode()).hexdigest()
                         proofs[model]=key
                         memo=cache/(key+'.json')
