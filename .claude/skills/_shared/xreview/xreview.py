@@ -818,6 +818,43 @@ def duet_record(out,digest,number,duration):
                     error=f'Duet (promo-only) pending. See Docs/rules/claude-review-budget.md. {file.name}: {exc}'[:600])
 
 
+def retained_opus(out, pin, current, names, route, digest, number, editor, tier, inputs, segments):
+    """Continue only the failed Neon leg of a pinned, current production review."""
+    def require(ok):
+        if not ok:
+            raise ValueError('Cannot retain the exact completed Opus review for playback retry')
+    require(re.fullmatch('[0-9a-f]{64}', pin) and sha(out/'merged.json') == pin)
+    m = read(out/'merged.json')
+    require(m == current and not m['test_only'] and m['sha256'] == digest and m['round'] == number
+            and m['editor'] == editor and m['tier'] == tier and m['inputs'] == inputs
+            and m.get('segments') == segments and 'neon' in m['failures']
+            and set(m['failures']) <= {'neon', 'watch'} and m['verdict'] == 'INCOMPLETE')
+    old = m['review_route']
+    require(names == ['neon', 'opus'] == m['reviewers'] == receipt_route(m, editor, out.parents[1].name)
+            and old['policy'] == policy_rules.ALL_OPUS_POLICY and old['provider'] == 'claude-max'
+            and all(route.get(k) == old.get(k) for k in ('policy','provider','approved','assignment',
+                    'editor','tier','title','job','kind','digest','number','video_fable','paused')))
+    key = m['review_proof']['opus']
+    require(re.fullmatch('[0-9a-f]{64}', key))
+    memo = read(out/'completed'/(key+'.json'))
+    r = read(out/'opus.json')
+    require(sha(out/'opus.json') == m['hashes']['opus'] and memo['report'] == r
+            and memo['hash'] == fingerprint(r) and not r.get('error') and r['complete'] is True
+            and r['sha256'] == digest and r['model'] == MODELS['opus'])
+    proof = memo['proof']
+    evidence = proof['evidence']
+    require(fingerprint(proof) == key and evidence['schema.json'] == sha(HERE/'schema.json')
+            and 'audio.txt' in evidence and 'texture.json' in evidence and 'sheet-00001.jpg' in evidence
+            and all(re.fullmatch('[a-f0-9]{64}', value) for value in evidence.values())
+            and proof == dict(comparison=False, inputs=inputs, file=digest, round=number, editor=editor,
+                              model=MODELS['opus'], tier=tier, provider='claude-max',
+                              evidence=evidence, instructions=sha(HERE/'BRIEF.md')))
+    verify_direct(r, 'opus')
+    verify_allowance(r, 'opus')
+    verify({k:r[k] for k in read(HERE/'schema.json')['required']}, 'opus', m['duration'])
+    return r, key
+
+
 def run(a):
     video = Path(a.video).resolve(strict=True)
     job = resolve_job(a.job, video)
@@ -885,6 +922,14 @@ def run(a):
             out.mkdir(parents=True,exist_ok=True)
         current=out/'merged.json'
         retained_fable=None
+        pin = os.getenv('XREVIEW_RESUME_NEON_SHA256')
+        saved_opus = None
+        if pin:
+            if a.only or a.frozen or not current.is_file() or not os.getenv('XREVIEW_EXACT_AV_INDEX'):
+                raise ValueError('Need a current production review and exact viewing windows')
+            segments = fingerprint(read(a.segments)) if getattr(a,'segments',None) else None
+            saved_opus = retained_opus(out, pin, read(current), names, policy, digest, a.round,
+                                       a.editor, tier, inputs, segments)
         if current.exists():
             m=read(current)
             if (not a.only and not m['test_only'] and not m['failures'] and m['editor']==a.editor and m['sha256']==digest
@@ -932,7 +977,7 @@ def run(a):
                     raise ValueError(astra_pause.MESSAGE)
                 policy=dict(policy,approved=names,astra_dropped_at=policy_rules.now().isoformat())
                 print(astra_pause.MESSAGE,flush=True)
-        pending=[n for n in names if not (n=='fable' and retained_fable)]
+        pending=[n for n in names if not (n=='fable' and retained_fable) and not (n=='opus' and saved_opus)]
         extra=[a.segments] if getattr(a,'segments',None) else []
         supplemental=handed_back_fable(policy,job,a.round,digest)
         with (contextlib.nullcontext() if supplemental else loan(ident,a.round,digest,a.timeout)) as event:
@@ -966,6 +1011,19 @@ def run(a):
                     shutil.copyfile(history/'fable.json',out/'fable.json')
                     reports['fable']=retained_fable
                     proofs['fable']=m.get('review_proof',{}).get('fable')
+                if saved_opus:
+                    report, proof_key = saved_opus
+                    original_proof = read(cache/(proof_key+'.json'))['proof']
+                    if (duration != m['duration'] or not (packet/'exact').is_dir() or
+                            fingerprint(original_proof) != proof_key or
+                            any(original_proof['evidence'].get(k) != v for k,v in evidence.items()) or
+                            sha(history/'opus.json') != m['hashes']['opus'] or
+                            read(history/'opus.json') != report or sha(history/'merged.json') != pin):
+                        raise ValueError('Original review changed during playback retry')
+                    shutil.copyfile(history/'opus.json',out/'opus.json')
+                    reports['opus'] = report
+                    proofs['opus'] = proof_key
+                    print('Retained exact Opus report and original proof', proof_key, flush=True)
                 def group(models):
                     for model in models:
                         proof={'comparison':bool(a.only),'inputs':inputs,'file':digest,'round':a.round,'editor':a.editor,'model':MODELS[model],
@@ -1025,6 +1083,8 @@ def run(a):
                     for future in jobs:
                         future.result()
             merged = merge(reports, names)
+            if saved_opus:
+                merged['resumed_neon_from'] = pin
             if reports.get('fable',{}).get('pending_until'):
                 merged['pending_fable']={'retry_after':reports['fable']['pending_until'],'provider':'claude-max'}
             if not a.only and policy.get('assignment'):
