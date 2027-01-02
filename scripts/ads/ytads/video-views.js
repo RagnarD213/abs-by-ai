@@ -226,10 +226,36 @@ function planVideoViews({
     }
   }
 
+  // Aggregate Google Ads paid TrueView views per video across all managed Video Views ads.
+  // Faster paid-views auto-pause guard (Dan, 2027-01-02): YouTube's public view counter lags
+  // Google Ads paid views by 2-4 hours. Using effectiveViews = max(ytPublicViews, paidViews)
+  // pauses ads as soon as paid views clear 1,200 instead of overshooting while waiting on YouTube.
+  const paidViewsByVideo = new Map();
+  for (const a of managedAds) {
+    const pv = Number(a.views || 0);
+    if (pv > 0) paidViewsByVideo.set(a.videoId, (paidViewsByVideo.get(a.videoId) || 0) + pv);
+  }
+
   // Fail-open guard (2026-12-31): if YouTube live stats could not be fetched (e.g. API
-  // quota 403 or transient outage), NEVER pause existing enabled spotlight ads or campaigns.
+  // quota 403 or transient outage), keep under-1,200 spotlight ads untouched — but STILL
+  // pause any ad whose Google Ads paid views have already reached 1,200.
   if (ytStatsUnavailable || ((videoMap.size > 0 || managedAds.length > 0) && ytStats.size === 0)) {
-    warnings.push('YouTube live stats unavailable; keeping existing Video Views ads untouched (fail-open).');
+    for (const a of managedAds) {
+      const paidViews = paidViewsByVideo.get(a.videoId) || 0;
+      if (paidViews >= VIEW_THRESHOLD && a.status === 'ENABLED') {
+        commands.push({
+          id: `pause-1200-${a.adId}`,
+          op: 'pauseAd',
+          campaignId: a.campaignId,
+          adGroupId: a.adGroupId,
+          adId: String(a.adId),
+          videoId: a.videoId,
+          reason: `paid_views>=${VIEW_THRESHOLD} (paid=${paidViews}, yt=unavailable)`,
+        });
+        report.counts.pause++;
+      }
+    }
+    warnings.push('YouTube live stats unavailable; keeping under-1,200 Video Views ads untouched (fail-open).');
     return { commands, needCopy, needTameCopy, warnings, report };
   }
 
@@ -252,35 +278,39 @@ function planVideoViews({
       warnings.push(`No live YouTube stats for ${v.id} (${v.title})`);
       continue;
     }
+    const paidViews = paidViewsByVideo.get(v.id) || 0;
+    const effectiveViews = Math.max(v.viewCount, paidViews);
     const ageHours = v.pubMs ? +((nowMs - v.pubMs) / 3600e3).toFixed(1) : 0;
     const rescueHours = rescueHoursFor(v.id, ageHours);
     const entry = {
       videoId: v.id,
       title: v.title,
       viewCount: v.viewCount,
+      paidViews,
+      effectiveViews,
       ageHours,
       spotlightHours: rescueHours,
       expectedViews: expectedViewsAt(ageHours),
-      rescueEligible: shouldTriggerRescue(v.viewCount, rescueHours),
-      slaStatus: v.viewCount >= VIEW_THRESHOLD
+      rescueEligible: shouldTriggerRescue(effectiveViews, rescueHours),
+      slaStatus: effectiveViews >= VIEW_THRESHOLD
         ? 'HIT_1200'
         : ageHours >= SLA_HOURS
           ? 'MISSED_72H_SLA'
-          : shouldTriggerRescue(v.viewCount, rescueHours)
+          : shouldTriggerRescue(effectiveViews, rescueHours)
             ? 'IN_STREAM_RESCUE'
-            : v.viewCount >= expectedViewsAt(ageHours) * 0.75
+            : effectiveViews >= expectedViewsAt(ageHours) * 0.75
               ? 'ON_PACE'
               : 'BEHIND_PACE',
     };
     report.candidates.push(entry);
     if (entry.slaStatus === 'MISSED_72H_SLA') report.slaAlerts.push(entry);
 
-    if (v.viewCount < VIEW_THRESHOLD) {
+    if (effectiveViews < VIEW_THRESHOLD) {
       // Skip video only if EVERY existing r2 ad for it is permanently DISAPPROVED
       const vAds = managedAds.filter(a => a.videoId === v.id);
       const r2Ads = vAds.filter(a => a.isR2);
       const permanentlyDead = r2Ads.length > 0 && r2Ads.every(a => a.approval === 'DISAPPROVED');
-      if (!permanentlyDead) under1200.push({ ...v, ageHours, rescueHours });
+      if (!permanentlyDead) under1200.push({ ...v, paidViews, effectiveViews, ageHours, rescueHours });
     }
   }
 
@@ -290,14 +320,14 @@ function planVideoViews({
     ? managedAds.some(a => a.videoId === spotlight.id && a.ag.role === 'rescue' && a.status === 'ENABLED' && a.ag.status === 'ENABLED')
     : false;
   const rescueActive = spotlight
-    ? (rescueForcedIds.has(spotlight.id) || spotlightHasRunningRescueAd || shouldTriggerRescue(spotlight.viewCount, spotlight.rescueHours))
+    ? (rescueForcedIds.has(spotlight.id) || spotlightHasRunningRescueAd || shouldTriggerRescue(spotlight.effectiveViews, spotlight.rescueHours))
     : false;
   report.spotlight = spotlight
-    ? { videoId: spotlight.id, title: spotlight.title, viewCount: spotlight.viewCount, ageHours: spotlight.ageHours, spotlightHours: spotlight.rescueHours, rescueActive }
+    ? { videoId: spotlight.id, title: spotlight.title, viewCount: spotlight.viewCount, paidViews: spotlight.paidViews, effectiveViews: spotlight.effectiveViews, ageHours: spotlight.ageHours, spotlightHours: spotlight.rescueHours, rescueActive }
     : null;
   report.rescueActive = rescueActive;
 
-  // 4. Pause every ad for videos >= 1,200 views OR non-spotlight videos
+  // 4. Pause every ad for videos >= 1,200 views (YouTube public OR Google Ads paid) OR non-spotlight videos
   const adsByAgAndVideo = new Map();
   for (const a of managedAds) {
     const k = `${a.adGroupId}:${a.videoId}`;
@@ -306,8 +336,13 @@ function planVideoViews({
 
     const st = ytStats.get(a.videoId);
     const views = st ? st.viewCount : null;
-    if (views != null && views >= VIEW_THRESHOLD) {
+    const paidViews = paidViewsByVideo.get(a.videoId) || 0;
+    const effectiveViews = views != null ? Math.max(views, paidViews) : paidViews;
+    if (effectiveViews >= VIEW_THRESHOLD) {
       if (a.status === 'ENABLED') {
+        const reason = (views != null && views >= VIEW_THRESHOLD)
+          ? `views>=${VIEW_THRESHOLD} (${views})`
+          : `paid_views>=${VIEW_THRESHOLD} (paid=${paidViews}, yt=${views == null ? 'n/a' : views})`;
         commands.push({
           id: `pause-1200-${a.adId}`,
           op: 'pauseAd',
@@ -315,7 +350,7 @@ function planVideoViews({
           adGroupId: a.adGroupId,
           adId: String(a.adId),
           videoId: a.videoId,
-          reason: `views>=${VIEW_THRESHOLD} (${views})`,
+          reason,
         });
         report.counts.pause++;
       }

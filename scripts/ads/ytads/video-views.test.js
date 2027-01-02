@@ -298,4 +298,49 @@ function makeSnapshot(ads = [], overrides = {}) {
   assert.ok(at1210.commands.some(c => c.op === 'pauseAd' && c.adId === '901'));
 }
 
+// 11. Faster paid-views auto-pause guard: pause immediately when Google Ads paid views >= 1,200 even if YouTube public counter lags at 450
+{
+  const pub8h = new Date(NOW - 8 * H).toISOString();
+  const videos = [{ id: 'vidFast1111', title: 'Fast Video', description: '', published: pub8h, isShort: false }];
+  const ytStats = new Map([['vidFast1111', { viewCount: 450, publishedAt: pub8h, title: 'Fast Video' }]]);
+  const existing = [
+    { campaignId: '1001', adGroupId: '2002', adId: '701', name: 'VV · Fast · yt:vidFast1111 · us-fitness · 2027-01-02', status: 'ENABLED', approval: 'APPROVED', videoId: 'vidFast1111', costUsd: 10, views: 640 },
+    { campaignId: '1002', adGroupId: '3002', adId: '702', name: 'VV · Fast · yt:vidFast1111 · tier1-fitness · 2027-01-02', status: 'ENABLED', approval: 'APPROVED', videoId: 'vidFast1111', costUsd: 7, views: 610 },
+  ];
+  const res = vv.planVideoViews({ snapshot: makeSnapshot(existing), videos, ytStats, now: NOW });
+  assert.strictEqual(res.report.spotlight, null);
+  assert.strictEqual(res.report.candidates[0].slaStatus, 'HIT_1200');
+  assert.strictEqual(res.report.candidates[0].paidViews, 1250);
+  const pausedIds = res.commands.filter(c => c.op === 'pauseAd').map(c => c.adId).sort();
+  assert.deepStrictEqual(pausedIds, ['701', '702']);
+  assert.ok(res.commands.some(c => c.op === 'pauseAd' && /paid_views>=1200/.test(c.reason)));
+}
+
+// 12. Paid views >= 500 blocks premature In-Stream Rescue even if YouTube public counter lags < 500 at 50h
+{
+  const pub50h = new Date(NOW - 50 * H).toISOString();
+  const videos = [{ id: 'vidLag11111', title: 'Lagging YT Counter Video', description: '', published: pub50h, isShort: false }];
+  const ytStats = new Map([['vidLag11111', { viewCount: 300, publishedAt: pub50h, title: 'Lagging YT Counter Video' }]]);
+  const existing = [
+    { campaignId: '1001', adGroupId: '2002', adId: '711', name: 'VV · Lag · yt:vidLag11111 · us-fitness · 2027-01-02', status: 'ENABLED', approval: 'APPROVED', videoId: 'vidLag11111', costUsd: 6, views: 320 },
+    { campaignId: '1002', adGroupId: '3002', adId: '712', name: 'VV · Lag · yt:vidLag11111 · tier1-fitness · 2027-01-02', status: 'ENABLED', approval: 'APPROVED', videoId: 'vidLag11111', costUsd: 4, views: 280 },
+  ];
+  const res = vv.planVideoViews({ snapshot: makeSnapshot(existing), videos, ytStats, copyByVideo: new Map([['vidLag11111', BASE_COPY]]), now: NOW });
+  assert.strictEqual(res.report.rescueActive, false);
+  assert.strictEqual(res.report.spotlight.effectiveViews, 600);
+}
+
+// 13. Even when YouTube Data API fails (fail-open), paid views >= 1,200 still pauses runaway ads
+{
+  const pub10h = new Date(NOW - 10 * H).toISOString();
+  const videos = [{ id: 'vidQuota111', title: 'Quota Outage Video', description: '', published: pub10h, isShort: false }];
+  const existing = [
+    { campaignId: '1001', adGroupId: '2002', adId: '721', name: 'VV · Quota · yt:vidQuota111 · us-fitness · 2027-01-02', status: 'ENABLED', approval: 'APPROVED', videoId: 'vidQuota111', costUsd: 12, views: 700 },
+    { campaignId: '1002', adGroupId: '3002', adId: '722', name: 'VV · Quota · yt:vidQuota111 · tier1-fitness · 2027-01-02', status: 'ENABLED', approval: 'APPROVED', videoId: 'vidQuota111', costUsd: 9, views: 580 },
+  ];
+  const res = vv.planVideoViews({ snapshot: makeSnapshot(existing), videos, ytStats: new Map(), ytStatsUnavailable: true, now: NOW });
+  const pausedIds = res.commands.filter(c => c.op === 'pauseAd').map(c => c.adId).sort();
+  assert.deepStrictEqual(pausedIds, ['721', '722']);
+}
+
 console.log('ALL VIDEO VIEWS PACING TESTS PASSED');
